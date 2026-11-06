@@ -1,0 +1,92 @@
+name: Katha Kosh daily post
+
+on:
+  schedule:
+    - cron: "30 13 * * *"   # 19:00 IST every day
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode id to force (e.g. 02_diwali). Empty = today's scheduled episode."
+        required: false
+        default: ""
+      dry_run:
+        description: "Render only, don't post"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: katha-kosh-daily
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages (ffmpeg, Devanagari fonts, text shaping)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core libfribidi0 libharfbuzz0b
+
+      - name: Python packages
+        run: pip install -r requirements.txt
+
+      - name: Check Devanagari text shaping
+        run: |
+          python -c "from PIL import features; assert features.check('raqm'), 'raqm missing - Hindi text would render broken'"
+
+      - name: Cache voice models
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+
+      - name: Download voice models
+        run: |
+          mkdir -p models
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            [ -s "models/$f" ] || curl -sSL -o "models/$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"
+          done
+          ls -la models
+
+      - name: Render and publish
+        id: run
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'default' }}
+          KK_PLATFORMS: ${{ vars.KK_PLATFORMS || 'instagram' }}
+          KK_IG_HANDLE: ${{ vars.KK_IG_HANDLE || '@kathakosh_official' }}
+          KK_HANDLE: ${{ vars.KK_HANDLE || '@KathaKosh' }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.episode }}" ]; then ARGS="$ARGS --episode ${{ github.event.inputs.episode }}"; fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python run.py $ARGS
+
+      - name: Keep the video as a download
+        if: steps.run.outputs.video != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.run.outputs.episode }}
+          path: ${{ steps.run.outputs.video }}
+          retention-days: 14
+
+      - name: Record posted episode
+        run: |
+          if [ -n "$(git status --porcelain state)" ]; then
+            git config user.name "katha-kosh-bot"
+            git config user.email "katha-kosh-bot@users.noreply.github.com"
+            git add state
+            git commit -m "Posted ${{ steps.run.outputs.episode }}"
+            git push
+          fi

@@ -1,0 +1,79 @@
+"""Katha Kosh daily runner.
+
+python run.py                      # today's episode (IST date), render + publish
+python run.py --episode 02_diwali  # force a specific episode
+python run.py --dry-run            # render only, no upload
+python run.py --stills 3 20 40     # quick preview frames only
+"""
+import argparse, datetime, glob, json, os, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+from kk import tts, music, render  # noqa: E402
+
+STATE = os.path.join(ROOT, "state", "posted.json")
+
+
+def load_state():
+    return json.load(open(STATE)) if os.path.exists(STATE) else {}
+
+
+def pick(ep_id=None):
+    eps = {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))}
+    if ep_id:
+        return eps[ep_id]
+    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+    posted = load_state()
+    for e in eps.values():
+        if e.get("date") == today and e["id"] not in posted:
+            return e
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--stills", nargs="*", type=float)
+    a = ap.parse_args()
+
+    ep = pick(a.episode)
+    if not ep:
+        print("No episode scheduled for today (or already posted). Nothing to do.")
+        return
+    print("Episode:", ep["id"], ep["title"])
+    work = os.path.join(ROOT, "build", ep["id"]); os.makedirs(work, exist_ok=True)
+    out = os.path.join(ROOT, "build", f"katha_kosh_{ep['id']}.mp4")
+
+    if ep.get("prebuilt") and not a.stills:
+        out = os.path.join(ROOT, ep["prebuilt"])
+    else:
+        models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
+        tts.synth(ep, work, models)
+        if a.stills is not None:
+            for p in render.render(ep, work, None, stills=a.stills or [3, 15, 30]): print("still:", p)
+            return
+        music.mix(work, seed=sum(map(ord, ep["id"])))
+        render.render(ep, work, out)
+    print("Video:", out)
+    with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
+        gh.write(f"video={out}\nepisode={ep['id']}\n")
+
+    if a.dry_run:
+        return
+    key = os.environ.get("UPLOAD_POST_API_KEY")
+    if not key:
+        sys.exit("UPLOAD_POST_API_KEY is not set")
+    from kk.publish import publish
+    platforms = [p.strip() for p in os.environ.get("KK_PLATFORMS", "instagram").split(",") if p.strip()]
+    res = publish(ep, out, platforms, os.environ.get("UPLOAD_POST_USER", "default"), key,
+                  ig_handle=os.environ.get("KK_IG_HANDLE", "@kathakosh_official"),
+                  yt_handle=os.environ.get("KK_HANDLE", "@KathaKosh"))
+    st = load_state()
+    st[ep["id"]] = {"posted_at": datetime.datetime.utcnow().isoformat() + "Z", "platforms": platforms}
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
+    print("Posted:", res)
+
+
+if __name__ == "__main__":
+    main()

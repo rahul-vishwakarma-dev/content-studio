@@ -1,0 +1,35 @@
+# Katha Kosh bot (कथा कोश)
+
+Makes one Hindi Ramayan Short/Reel a day and posts it automatically.
+
+Every day at **7:00 PM IST**, GitHub Actions:
+1. picks the episode in `episodes/` whose `date` is today,
+2. generates the Hindi narration (Kokoro TTS, offline), tanpura/bell music, illustrated scenes and karaoke captions,
+3. posts it via the **Upload-Post** API (Instagram Reels, plus YouTube Shorts when enabled),
+4. records it in `state/posted.json` and keeps the MP4 as a downloadable artifact for 14 days.
+
+## One-time setup
+1. **Secret:** Settings → Secrets and variables → Actions → *New repository secret*
+   `UPLOAD_POST_API_KEY` = your key from app.upload-post.com → API Keys.
+2. **Variables** (same page, *Variables* tab), optional:
+   - `KK_PLATFORMS` = `instagram` (default) or `instagram,youtube` once YouTube is connected in Upload-Post.
+   - `UPLOAD_POST_USER` = Upload-Post profile name (default `default`).
+3. **Test:** Actions → *Katha Kosh daily post* → *Run workflow* → episode `02_diwali`, tick *dry run*. Download the artifact and check it.
+
+## Adding episodes
+Copy any file in `episodes/`, change `id`, `date`, texts and scenes. Each segment has:
+- `text` — Hindi narration (one or two sentences)
+- `bg` — `sea`, `night`, `palace`, `forest`, `river`, `mountain`, `divine`, `dusk_sky`, `cta`
+- `icon` — `diya`, `gada`, `bow`, `bow_broken`, `arrow`, `paduka`, `crown`, `lotus`, `tulsi`, `berries`, `thali`, `thali_empty`, `footprints`, `stone`, `serpent`, `bird`, `boat`, `squirrel`
+- props — `hook` (first segment, shows title), `label` (big word on screen), `fly`, `grow`, `shrink`, `wounded`, `glow`, `hut`, `herbs`, `lift`, `lights`, `lights_grow`, `bridge`, `bridge_grow`, `bell`
+
+Rules: divine figures appear only as light, bow, footprints or gada, never drawn as people; folk stories use “कहते हैं”; no film/TV footage.
+
+## Local preview
+```
+pip install -r requirements.txt   # plus ffmpeg + fonts-noto-core
+python run.py --episode 03_hanuman_bhookh --stills 3 20 40
+python run.py --episode 03_hanuman_bhookh --dry-run
+```
+
+Upload-Post free plan = 10 uploads/month; daily posting needs Basic.
