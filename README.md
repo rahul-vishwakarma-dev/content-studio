@@ -2,8 +2,8 @@
 
 Makes one Hindi Ramayan Short/Reel a day and posts it automatically.
 
-Every day at **7:00 PM IST**, GitHub Actions:
-1. picks the episode in `episodes/` whose `date` is today,
+Twice a day, at **9:00 AM** and **7:00 PM IST**, GitHub Actions:
+1. picks the episode in `episodes/` whose `date` is today and whose `slot` (`am` / `pm`) matches the run,
 2. generates the Hindi narration (Kokoro TTS, offline), tanpura/bell music, illustrated scenes and karaoke captions,
 3. posts it via the **Upload-Post** API (Instagram Reels, plus YouTube Shorts when enabled),
 4. records it in `state/posted.json` and keeps the MP4 as a downloadable artifact for 14 days.

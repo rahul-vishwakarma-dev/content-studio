@@ -22,10 +22,15 @@ def pick(ep_id=None):
     eps = {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))}
     if ep_id:
         return eps[ep_id]
-    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+    now = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+    today = now.date().isoformat()
+    slot = os.environ.get("KK_SLOT", "auto")
+    if slot not in ("am", "pm"):
+        slot = "am" if now.hour < 14 else "pm"
     posted = load_state()
+    print(f"IST {now:%Y-%m-%d %H:%M}, slot {slot}")
     for e in eps.values():
-        if e.get("date") == today and e["id"] not in posted:
+        if e.get("date") == today and e.get("slot", "pm") == slot and e["id"] not in posted:
             return e
     return None
 

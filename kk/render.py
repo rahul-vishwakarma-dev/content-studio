@@ -338,12 +338,50 @@ def icon_squirrel(stripes=0.0):
         d.line(P(pts), fill=(255, 220, 120, 255), width=11 * S, joint="curve")
     return _finish(im, GOLD)
 
+def icon_ring():
+    im, d = _canvas()
+    d.ellipse(P([(170, 230), (430, 490)]), outline=GOLD + (255,), width=34 * S)
+    d.polygon(P([(300, 120), (360, 200), (300, 265), (240, 200)]), fill=(80, 170, 230, 255), outline=(255, 240, 200, 255))
+    d.polygon(P([(300, 140), (335, 200), (300, 235)]), fill=(170, 225, 255, 255))
+    d.text((300 * S, 405 * S), "राम", font=SERIF(64 * S), fill=GOLD + (255,), anchor="mm")
+    return _finish(im, (255, 210, 120), 0.9)
+
+def icon_sindoor():
+    im, d = _canvas()
+    d.chord(P([(130, 280), (470, 520)]), 0, 180, fill=(190, 140, 40, 255), outline=GOLD + (255,), width=6 * S)
+    d.pieslice(P([(160, 250), (440, 470)]), 180, 360, fill=(235, 70, 30, 255))
+    rng = np.random.default_rng(1)
+    for _ in range(40):
+        x, y = rng.uniform(190, 410), rng.uniform(230, 360)
+        E(d, x - 5, y - 5, x + 5, y + 5, (255, 110, 40, 200))
+    return _finish(im, (255, 120, 60), 0.9)
+
+def icon_deer():
+    im, d = _canvas(700, 600)
+    g = (240, 185, 60, 255)
+    E(d, 220, 260, 480, 380, g)
+    E(d, 440, 170, 540, 250, g); d.polygon(P([(450, 250), (500, 230), (470, 300)]), fill=g)
+    d.polygon(P([(535, 205), (590, 225), (540, 238)]), fill=g)
+    for x0 in (240, 290, 420, 460):
+        d.line(P([(x0, 360), (x0 + 8, 520)]), fill=g, width=14 * S)
+    for sx in (-1, 1):
+        d.line(P([(490 + sx * 12, 175), (470 + sx * 40, 90), (450 + sx * 70, 60)]), fill=g, width=8 * S)
+        d.line(P([(475 + sx * 30, 115), (500 + sx * 60, 100)]), fill=g, width=6 * S)
+    d.line(P([(225, 300), (180, 270)]), fill=g, width=12 * S)
+    rng = np.random.default_rng(4)
+    for _ in range(22):
+        x, y = rng.uniform(250, 460), rng.uniform(280, 360)
+        E(d, x - 7, y - 7, x + 7, y + 7, (255, 240, 170, 255))
+    E(d, 505, 195, 517, 207, (40, 20, 10, 255))
+    return _finish(im, (255, 220, 120), 1.0)
+
 _ICON_FUNCS = {
     "diya": icon_diya, "gada": icon_gada, "bow": icon_bow, "bow_broken": lambda: icon_bow(True), "arrow": icon_arrow,
     "paduka": icon_paduka, "crown": icon_crown, "lotus": icon_lotus, "tulsi": icon_tulsi, "berries": icon_berries,
     "thali": icon_thali, "thali_empty": lambda: icon_thali(True), "footprints": icon_footprints, "stone": icon_stone,
     "stone_glow": lambda: icon_stone(True), "serpent": icon_serpent, "bird": icon_bird, "bird_wounded": lambda: icon_bird(True),
-    "boat": icon_boat, "squirrel": icon_squirrel,
+    "boat": icon_boat, "squirrel": icon_squirrel, "ring": icon_ring, "sindoor": icon_sindoor, "deer": icon_deer,
+    "stone_plain": lambda: icon_stone(False),
 }
 _icons = {}
 def get_icon(name):
@@ -478,7 +516,7 @@ class Renderer:
             paste(c, RAYS.rotate(lt * 6, resample=Image.BILINEAR).crop((300, 300, 2100, 2100)), W / 2, 760, 1, eo(lt / 1.0))
             halo = _layer(); ImageDraw.Draw(halo).ellipse([W / 2 - 230, 530, W / 2 + 230, 990], fill=(255, 245, 210, 140))
             c.alpha_composite(halo.filter(ImageFilter.GaussianBlur(40)))
-        if bg in ("sea", "night", "dusk_sky", "divine", "cta"):
+        if bg in ("sea", "night", "dusk_sky", "divine", "cta", "sky"):
             self.shimmer(c, t, (255, 235, 180) if bg in ("divine", "cta") else (255, 200, 120))
         if bg == "sea":
             b = seg.get("bridge", 0)
@@ -493,6 +531,17 @@ class Renderer:
                 fl = 1 + 0.25 * math.sin(t * 9 + i)
                 d.ellipse([x - 14 * fl, y - 14 * fl, x + 14 * fl, y + 14 * fl], fill=(255, 150, 40, 70))
                 d.ellipse([x - 5, y - 8 * fl, x + 5, y + 4], fill=(255, 215, 110, 255))
+            fv = seg.get("fire", 0)
+            if seg.get("fire_grow"): fv = 0.15 + 0.85 * eio(prog)
+            if fv:
+                fl = _layer(); fd = ImageDraw.Draw(fl)
+                n = int(len(PALACE_LIGHTS) * fv * 0.6)
+                for i, (x, y) in enumerate(PALACE_LIGHTS[:n]):
+                    h = 60 + 50 * math.sin(t * 7 + i * 1.3)
+                    fd.polygon([(x - 26, y + 10), (x, y - h), (x + 26, y + 10)], fill=(255, 120 + (i % 3) * 40, 30, 200))
+                c.alpha_composite(fl.filter(ImageFilter.GaussianBlur(5)))
+                glow = _layer(); ImageDraw.Draw(glow).rectangle([0, 600, W, 1000], fill=(255, 90, 20, int(70 * fv)))
+                c.alpha_composite(glow.filter(ImageFilter.GaussianBlur(60)))
         elif bg == "forest":
             c.alpha_composite(FOREST)
             if seg.get("hut"): c.alpha_composite(HUT)

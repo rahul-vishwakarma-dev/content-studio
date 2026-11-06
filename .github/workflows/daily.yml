@@ -2,7 +2,8 @@ name: Katha Kosh daily post
 
 on:
   schedule:
-    - cron: "30 13 * * *"   # 19:00 IST every day
+    - cron: "30 3 * * *"    # 09:00 IST, morning katha
+    - cron: "30 13 * * *"   # 19:00 IST, evening katha
   workflow_dispatch:
     inputs:
       episode:
@@ -26,6 +27,21 @@ on:
           - 13_vibhishan
           - 14_tairte_patthar
           - 15_dhanush_bhang
+          - 16_sindoor
+          - 17_bal_hanuman_surya
+          - 18_ram_mudrika
+          - 19_lanka_dahan
+          - 20_jamvant
+          - 21_sita_janm
+          - 22_shravan
+          - 23_kumbhkaran
+          - 24_angad_pair
+          - 25_valmiki
+          - 26_urmila
+          - 27_hanuman_hriday
+          - 28_manthara
+          - 29_swarn_mrig
+          - 30_ramrajya
       dry_run:
         description: "Render only, don't post"
         type: boolean
