@@ -605,7 +605,7 @@ def make_covers(ep, workdir):
     plain = finish_rgb(bg.convert("RGB")).convert("RGBA")
     c = bg.copy()
     if hook.get("icon"):
-        paste(c, get_icon(hook["icon"]), W / 2, 1120, 1.35)
+        paste(c, get_icon(hook["icon"]), W / 2, ep.get("cover_icon_y", 1120), ep.get("cover_icon_scale", 1.35))
     base = finish_rgb(c.convert("RGB")).convert("RGBA")
 
     v = base.copy(); v.alpha_composite(VIG); v.alpha_composite(BORDER)
@@ -626,7 +626,7 @@ def make_covers(ep, workdir):
     h = Image.new("RGBA", (1280, 720), (0, 0, 0, 255))
     crop = plain.crop((0, 560, W, 560 + 608)).resize((1280, 720), Image.LANCZOS); h.alpha_composite(crop)
     if hook.get("icon"):
-        paste(h, get_icon(hook["icon"]), 980, 390, 0.95)
+        paste(h, get_icon(hook["icon"]), 980, 390, 0.95 * ep.get("cover_icon_scale", 1.35) / 1.35)
     hf = SERIF(96); y = 300 - (len(_wrap(ep["title"], hf, 640)) - 1) * 60
     for ln in _wrap(ep["title"], hf, 640):
         paste(h, text_img(ln, hf, GOLD, stroke=4, stroke_fill=(70, 20, 10), glow=(160, 50, 10)), 400, y); y += 125
