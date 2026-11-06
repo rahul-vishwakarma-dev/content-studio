@@ -6,9 +6,26 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Episode id to force (e.g. 02_diwali). Empty = today's scheduled episode."
-        required: false
-        default: ""
+        description: "Episode to run (auto = today's scheduled episode)"
+        type: choice
+        default: auto
+        options:
+          - auto
+          - 01_gilahari
+          - 02_diwali
+          - 03_hanuman_bhookh
+          - 04_surasa
+          - 05_ahilya
+          - 06_shabri
+          - 07_ravan_seekh
+          - 08_kevat
+          - 09_nagpash
+          - 10_jatayu
+          - 11_bharat
+          - 12_sanjeevani
+          - 13_vibhishan
+          - 14_tairte_patthar
+          - 15_dhanush_bhang
       dry_run:
         description: "Render only, don't post"
         type: boolean
@@ -69,7 +86,7 @@ jobs:
           KK_HANDLE: ${{ vars.KK_HANDLE || '@KathaKosh' }}
         run: |
           ARGS=""
-          if [ -n "${{ github.event.inputs.episode }}" ]; then ARGS="$ARGS --episode ${{ github.event.inputs.episode }}"; fi
+          if [ -n "${{ github.event.inputs.episode }}" ] && [ "${{ github.event.inputs.episode }}" != "auto" ]; then ARGS="$ARGS --episode ${{ github.event.inputs.episode }}"; fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python run.py $ARGS
 

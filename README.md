@@ -14,7 +14,7 @@ Every day at **7:00 PM IST**, GitHub Actions:
 2. **Variables** (same page, *Variables* tab), optional:
    - `KK_PLATFORMS` = `instagram` (default) or `instagram,youtube` once YouTube is connected in Upload-Post.
    - `UPLOAD_POST_USER` = Upload-Post profile name (default `default`).
-3. **Test:** Actions → *Katha Kosh daily post* → *Run workflow* → episode `02_diwali`, tick *dry run*. Download the artifact and check it.
+3. **Test:** Actions → *Katha Kosh daily post* → *Run workflow* → pick an episode from the dropdown, tick *dry run*. Download the artifact and check it.
 
 ## Adding episodes
 Copy any file in `episodes/`, change `id`, `date`, texts and scenes. Each segment has:
@@ -33,3 +33,5 @@ python run.py --episode 03_hanuman_bhookh --dry-run
 ```
 
 Upload-Post free plan = 10 uploads/month; daily posting needs Basic.
+
+When you add a new episode file, also add its id to the `options` list in `.github/workflows/daily.yml` so it shows in the dropdown. (Daily runs pick episodes by date automatically, so this is only for manual runs.)
