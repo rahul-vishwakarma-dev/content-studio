@@ -9,12 +9,14 @@ def build_caption(ep, handle):
             f"{cta}\nऐसी ही कथाओं के लिए {handle} को फॉलो करें 🪔\n\n{tags}")
 
 
-def publish(ep, video_path, platforms, user, api_key, ig_handle="@kathakosh_official", yt_handle="@KathaKosh"):
+def publish(ep, video_path, platforms, user, api_key, cover=None, ig_handle="@kathakosh_official", yt_handle="@KathaKosh"):
     from upload_post import UploadPostClient
     client = UploadPostClient(api_key=api_key)
     kw = {}
     if "instagram" in platforms:
         kw.update(instagram_title=build_caption(ep, ig_handle) + " #reels", media_type="REELS", share_to_feed=True)
+        if cover and os.path.exists(cover):
+            kw["cover_url"] = cover  # SDK uploads a local file as the Reel cover
     if "youtube" in platforms:
         kw.update(youtube_title=ep["yt_title"][:100], youtube_description=build_caption(ep, yt_handle) + " #shorts",
                   tags=[t.lstrip("#") for t in ep.get("tags", [])], privacyStatus="public", selfDeclaredMadeForKids=False,

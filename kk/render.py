@@ -8,7 +8,7 @@ footprints; Hanuman ji is the gada.
 """
 import json, math, os, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 W, H, FPS = 1080, 1920, 30
 HZ = 1060
@@ -121,6 +121,30 @@ for i in range(16):
 PRNG = np.random.default_rng(11)
 PART = [(PRNG.uniform(0, W), PRNG.uniform(0, H), PRNG.uniform(1.5, 4.5), PRNG.uniform(15, 45), PRNG.uniform(0, 6.28)) for _ in range(55)]
 STARS = [(PRNG.uniform(60, W - 60), PRNG.uniform(80, 900), PRNG.uniform(1, 3), PRNG.uniform(0, 6.28)) for _ in range(70)]
+
+CLOUDS = Image.new("RGBA", (W * 2, 520), (0, 0, 0, 0)); _cd = ImageDraw.Draw(CLOUDS)
+_cr = np.random.default_rng(9)
+for _ in range(26):
+    cx, cy = _cr.uniform(0, W * 2), _cr.uniform(120, 420)
+    rx, ry = _cr.uniform(120, 300), _cr.uniform(30, 70)
+    _cd.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(255, 236, 220, int(_cr.uniform(18, 40))))
+CLOUDS = CLOUDS.filter(ImageFilter.GaussianBlur(28))
+
+def _curve(x, lift=0.0, gain=1.0):
+    y = x / 255.0
+    y = y * y * (3 - 2 * y) * 0.35 + y * 0.65          # gentle S-curve for contrast
+    return int(max(0, min(255, (lift + y * gain) * 255)))
+GRADE = [_curve(i, 0.0, 1.02) for i in range(256)] + [_curve(i, 0.0, 0.99) for i in range(256)] + [_curve(i, 0.01, 0.94) for i in range(256)]
+
+def finish_rgb(rgb, zoom=1.0):
+    """Camera push-in, bloom on highlights and warm filmic grade."""
+    if zoom > 1.001:
+        zw, zh = int(W * zoom), int(H * zoom)
+        rgb = rgb.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+    small = rgb.resize((W // 4, H // 4), Image.BILINEAR).point(lambda v: max(0, v - 165) * 3)
+    glow = small.filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR)
+    rgb = Image.blend(rgb, ImageChops.screen(rgb, glow), 0.45)
+    return rgb.point(GRADE)
 
 
 # ---------------------------------------------------------------- icons
@@ -361,7 +385,7 @@ class Renderer:
         self.segs = timing["segments"]
         self.dur = timing["duration"] + 1.0
         self.cap_font = SANS(70)
-        self.chunks = [self._chunks(s) for s in self.segs]
+        self._lines = {}
         self.title = text_img(ep["title"], SERIF(92 if len(ep["title"]) < 18 else 76), GOLD, stroke=3, stroke_fill=(60, 20, 10), glow=(120, 40, 10))
         self.sub = text_img(ep.get("subtitle", ""), SANS(50), CREAM, stroke=3, stroke_fill=(40, 10, 10)) if ep.get("subtitle") else None
         self.brand = text_img("॥ कथा कोश ॥", SERIF(44), GOLD, stroke=2, stroke_fill=(50, 15, 10))
@@ -369,40 +393,47 @@ class Renderer:
         self.edges = [s["start"] - 0.2 for s in self.segs[1:]
                       if (s["bg"], s.get("icon")) != (self.segs[self.segs.index(s) - 1]["bg"], self.segs[self.segs.index(s) - 1].get("icon"))]
 
-    def _chunks(self, seg):
-        words = seg["text"].split(); wts = [len(w) + 2 for w in words]; tot = sum(wts)
-        t = seg["start"]; span = seg["end"] - seg["start"]; timed = []
-        for w, wt in zip(words, wts):
-            dd = span * wt / tot; timed.append((w, t, t + dd)); t += dd
-        out, cur = [], []
-        for it in timed:
-            cur.append(it)
-            if len(cur) >= 4 or it[0][-1] in ",।?":
-                out.append(cur); cur = []
-        if cur: out.append(cur)
-        return out
-
     def seg_at(self, t):
         idx = 0
         for i, s in enumerate(self.segs):
             if t >= s["start"] - 0.2: idx = i
         return idx, self.segs[idx]
 
+    def _line_img(self, si, li, active):
+        key = (si, li, active)
+        if key in self._lines: return self._lines[key]
+        seg = self.segs[si]; a0, a1 = seg["lines"][li]
+        words = [w for w, _, _ in seg["words"][a0:a1]]
+        f = self.cap_font; d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        sp = d.textlength(" ", font=f) + 14
+        ws = [d.textlength(w, font=f) for w in words]
+        tot = int(sum(ws) + sp * (len(ws) - 1)); pad = 40; hgt = 230; base = 150
+        im = Image.new("RGBA", (tot + pad * 2, hgt), (0, 0, 0, 0))
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+        x = pad
+        for w, wd in zip(words, ws):
+            sd.text((x, base + 6), w, font=f, fill=(0, 0, 0, 210), anchor="ls", stroke_width=9, stroke_fill=(0, 0, 0, 210)); x += wd + sp
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)))
+        dr = ImageDraw.Draw(im); x = pad
+        for i, (w, wd) in enumerate(zip(words, ws)):
+            col = GOLD if a0 + i == active else CREAM
+            dr.text((x, base), w, font=f, fill=col, anchor="ls", stroke_width=5, stroke_fill=(30, 10, 10)); x += wd + sp
+        self._lines[key] = im
+        return im
+
     def caption(self, c, t, cy=1560):
-        for s, chs in zip(self.segs, self.chunks):
-            if not (s["start"] <= t <= s["end"] + 0.4): continue
-            for ci, ch in enumerate(chs):
-                st, en = ch[0][1], ch[-1][2]
-                if st <= t < en + (0.4 if ci == len(chs) - 1 else 0):
-                    d = ImageDraw.Draw(c); f = self.cap_font
-                    sp = d.textlength(" ", font=f) + 14
-                    ws = [d.textlength(w, font=f) for w, _, _ in ch]
-                    tot = sum(ws) + sp * (len(ws) - 1)
-                    sc = min(1.0, (W - 160) / tot) * (0.9 + 0.1 * eob((t - st) / 0.2))
-                    x = W / 2 - tot * sc / 2
-                    for (w, a, b), wd in zip(ch, ws):
-                        paste(c, text_img(w, f, GOLD if a <= t < b else CREAM, stroke=5, stroke_fill=(30, 10, 10)), x + wd * sc / 2, cy, sc)
-                        x += (wd + sp) * sc
+        for si, s in enumerate(self.segs):
+            if not (s["start"] - 0.05 <= t <= s["end"] + 0.4): continue
+            words = s["words"]
+            for li, (a0, a1) in enumerate(s["lines"]):
+                st, en = words[a0][1], words[a1 - 1][2]
+                last = li == len(s["lines"]) - 1
+                nxt = words[s["lines"][li + 1][0]][1] if not last else en + 0.4
+                if st - 0.05 <= t < max(en, nxt):
+                    active = next((a0 + i for i, (_, ws_, we_) in enumerate(words[a0:a1]) if ws_ <= t < we_), -1)
+                    im = self._line_img(si, li, active)
+                    sc = min(1.0, (W - 150) / im.width) * (0.92 + 0.08 * eob((t - st) / 0.18))
+                    paste(c, im, W / 2, cy, sc)
                     return
 
     def embers(self, c, t, col=GOLD, k=1.0):
@@ -440,6 +471,9 @@ class Renderer:
             for x, y, r, ph in STARS:
                 a = int(120 + 120 * math.sin(t * 1.5 + ph))
                 d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 245, 220, max(a, 0)))
+        if sky != "divine":
+            off = int((t * 10) % W)
+            c.alpha_composite(CLOUDS.crop((off, 0, off + W, 520)), (0, 160))
         if bg in ("divine", "cta"):
             paste(c, RAYS.rotate(lt * 6, resample=Image.BILINEAR).crop((300, 300, 2100, 2100)), W / 2, 760, 1, eo(lt / 1.0))
             halo = _layer(); ImageDraw.Draw(halo).ellipse([W / 2 - 230, 530, W / 2 + 230, 990], fill=(255, 245, 210, 140))
@@ -489,7 +523,7 @@ class Renderer:
             cx, cy = W / 2, (1170 if name == "boat" else 1000)
             if seg["bg"] == "mountain" and seg.get("lift"):
                 cy = 1250 - eio(prog) * 300
-            sc = base * eob(lt / 0.45)
+            sc = base * (1.0 if seg.get("hook") else eob(lt / 0.45))
             if seg.get("grow"): sc *= 1 + 0.45 * eio(prog)
             if seg.get("shrink"): sc *= 1 - 0.65 * eio(prog * 1.6) + 0.25 * eio((prog - 0.75) * 4)
             rot = -20 if seg.get("wounded") else 0
@@ -506,8 +540,8 @@ class Renderer:
             float_y = math.sin(t * 1.6) * 12
             paste(c, ic, cx, cy + float_y, sc, 1, rot)
         if seg.get("hook"):
-            paste(c, self.title, W / 2, 330, 0.7 + 0.3 * eob(lt / 0.6), min(1, lt / 0.3))
-            if self.sub: paste(c, self.sub, W / 2, 450, 1, min(1, max(0, (lt - 0.6) / 0.5)))
+            paste(c, self.title, W / 2, 330)
+            if self.sub: paste(c, self.sub, W / 2, 450)
         elif seg.get("label"):
             lab = text_img(seg["label"], SERIF(130), GOLD, stroke=4, stroke_fill=(70, 20, 10), glow=(150, 50, 10))
             paste(c, lab, W / 2, 400, eob((lt - 0.2) / 0.45))
@@ -527,13 +561,16 @@ class Renderer:
     def frame(self, t):
         i, seg = self.seg_at(t)
         lt = t - (seg["start"] - 0.2)
-        prog = min(max((t - seg["start"]) / max(seg["end"] - seg["start"], 0.1), 0), 1)
+        span = max(seg["end"] - seg["start"], 0.1)
+        prog = min(max((t - seg["start"]) / span, 0), 1)
         c = self.background(seg, t, lt, prog)
         if seg["bg"] == "cta":
             self.cta(c, t, lt)
         else:
             self.foreground(c, seg, t, lt, prog)
         self.embers(c, t, (255, 240, 190) if seg["bg"] in ("divine", "cta") else GOLD, 1.0 if seg["bg"] in ("divine", "cta") else 0.6)
+        zoom = 1.0 + 0.045 * eio(min(max(lt / (span + 0.6), 0), 1))
+        c = finish_rgb(c.convert("RGB"), zoom).convert("RGBA")
         c.alpha_composite(VIG); c.alpha_composite(BORDER)
         paste(c, self.brand, W / 2, 112, 1, 0.9)
         self.caption(c, t)
@@ -541,10 +578,61 @@ class Renderer:
         for e in self.edges:
             dd = abs(t - e)
             if dd < 0.25: dip = max(dip, 1 - dd / 0.25)
-        a = min(1, t / 0.6, max(0, (self.dur - t) / 0.8)) * (1 - 0.7 * dip)
+        a = min(1, max(0, (self.dur - t) / 0.8)) * (1 - 0.7 * dip)
         if a < 0.999:
             c = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), c, a)
         return c.convert("RGB")
+
+
+def _wrap(text, fnt, maxw):
+    d = ImageDraw.Draw(Image.new("RGBA", (1, 1))); lines, cur = [], ""
+    for w in text.split():
+        tst = (cur + " " + w).strip()
+        if d.textlength(tst, font=fnt) <= maxw: cur = tst
+        else: lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    return lines
+
+
+def make_covers(ep, workdir):
+    """Instagram Reel / Shorts cover (1080x1920) and a 16:9 thumbnail (1280x720)."""
+    hook = next((s for s in ep["segments"] if s.get("hook")), ep["segments"][0])
+    timing = {"segments": [dict(hook, start=0, end=4, words=[], lines=[])], "duration": 4}
+    r = Renderer(ep, timing)
+    seg = timing["segments"][0]
+    bg = r.background(seg, 2.0, 2.0, 0.6)
+    r.embers(bg, 2.0, k=0.8)
+    plain = finish_rgb(bg.convert("RGB")).convert("RGBA")
+    c = bg.copy()
+    if hook.get("icon"):
+        paste(c, get_icon(hook["icon"]), W / 2, 1120, 1.35)
+    base = finish_rgb(c.convert("RGB")).convert("RGBA")
+
+    v = base.copy(); v.alpha_composite(VIG); v.alpha_composite(BORDER)
+    paste(v, text_img("॥ कथा कोश ॥", SERIF(58), GOLD, stroke=2, stroke_fill=(50, 15, 10)), W / 2, 360)
+    tf = SERIF(124)
+    lines = _wrap(ep["title"], tf, 900)
+    y = 560 - (len(lines) - 1) * 80
+    for ln in lines:
+        paste(v, text_img(ln, tf, GOLD, stroke=5, stroke_fill=(70, 20, 10), glow=(160, 50, 10)), W / 2, y); y += 165
+    if ep.get("subtitle"):
+        sub = text_img(ep["subtitle"], SANS(54), CREAM, stroke=0)
+        pill = Image.new("RGBA", (sub.width + 10, sub.height - 20), (0, 0, 0, 0))
+        ImageDraw.Draw(pill).rounded_rectangle([0, 0, pill.width - 1, pill.height - 1], pill.height // 2, fill=(170, 30, 30, 235), outline=GOLD + (255,), width=4)
+        pill.alpha_composite(sub, (5, -10))
+        paste(v, pill, W / 2, 1480)
+    vp = os.path.join(workdir, "cover_vertical.jpg"); v.convert("RGB").save(vp, quality=92)
+
+    h = Image.new("RGBA", (1280, 720), (0, 0, 0, 255))
+    crop = plain.crop((0, 560, W, 560 + 608)).resize((1280, 720), Image.LANCZOS); h.alpha_composite(crop)
+    if hook.get("icon"):
+        paste(h, get_icon(hook["icon"]), 980, 390, 0.95)
+    hf = SERIF(96); y = 300 - (len(_wrap(ep["title"], hf, 640)) - 1) * 60
+    for ln in _wrap(ep["title"], hf, 640):
+        paste(h, text_img(ln, hf, GOLD, stroke=4, stroke_fill=(70, 20, 10), glow=(160, 50, 10)), 400, y); y += 125
+    paste(h, text_img("॥ कथा कोश ॥", SERIF(44), CREAM, stroke=2, stroke_fill=(50, 15, 10)), 400, 620)
+    hp = os.path.join(workdir, "cover_landscape.jpg"); h.convert("RGB").save(hp, quality=92)
+    return vp, hp
 
 
 def render(ep, workdir, out_path, stills=None):
@@ -557,8 +645,11 @@ def render(ep, workdir, out_path, stills=None):
         return paths
     nfr = int(r.dur * FPS)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-i", os.path.join(workdir, "mix.wav"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                          "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
+                          "-i", os.path.join(workdir, "mix.wav"),
+                          "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                          "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-tune", "animation",
+                          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+                          "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
     for k in range(nfr):
         p.stdin.write(r.frame(k / FPS).tobytes())
         if k % 300 == 0: print(f"  frame {k}/{nfr}", flush=True)

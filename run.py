@@ -51,12 +51,17 @@ def main():
         tts.synth(ep, work, models)
         if a.stills is not None:
             for p in render.render(ep, work, None, stills=a.stills or [3, 15, 30]): print("still:", p)
+            print("Covers:", render.make_covers(ep, work))
             return
         music.mix(work, seed=sum(map(ord, ep["id"])))
         render.render(ep, work, out)
+    covers = (None, None)
+    if not ep.get("prebuilt"):
+        covers = render.make_covers(ep, work)
+        print("Covers:", covers)
     print("Video:", out)
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
-        gh.write(f"video={out}\nepisode={ep['id']}\n")
+        gh.write(f"video={out}\nepisode={ep['id']}\nbuild={work}\n")
 
     if a.dry_run:
         return
@@ -65,7 +70,7 @@ def main():
         sys.exit("UPLOAD_POST_API_KEY is not set")
     from kk.publish import publish
     platforms = [p.strip() for p in os.environ.get("KK_PLATFORMS", "instagram").split(",") if p.strip()]
-    res = publish(ep, out, platforms, os.environ.get("UPLOAD_POST_USER", "default"), key,
+    res = publish(ep, out, platforms, os.environ.get("UPLOAD_POST_USER", "default"), key, cover=covers[0],
                   ig_handle=os.environ.get("KK_IG_HANDLE", "@kathakosh_official"),
                   yt_handle=os.environ.get("KK_HANDLE", "@KathaKosh"))
     st = load_state()
