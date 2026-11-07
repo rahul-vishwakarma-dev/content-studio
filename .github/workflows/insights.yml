@@ -1,0 +1,32 @@
+name: Engagement insights
+on:
+  schedule:
+    - cron: "41 18 * * *"   # daily, ~00:11 IST
+  workflow_dispatch:
+concurrency: { group: state-writer, cancel-in-progress: false }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/insights.py
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'default' }}
+      - name: Commit snapshot
+        run: |
+          cp state/insights.json /tmp/ins.json
+          git config user.name "katha-kosh-bot"; git config user.email "bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/ins.json state/insights.json
+            git add state/insights.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "insights snapshot" && git push -q origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
