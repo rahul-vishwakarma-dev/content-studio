@@ -42,6 +42,15 @@ on:
           - 28_manthara
           - 29_swarn_mrig
           - 30_ramrajya
+      platforms:
+        description: "Where to post (default = repo variable KK_PLATFORMS)"
+        type: choice
+        default: default
+        options:
+          - default
+          - instagram
+          - youtube
+          - instagram,youtube
       dry_run:
         description: "Render only, don't post"
         type: boolean
@@ -97,7 +106,12 @@ jobs:
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'default' }}
-          KK_PLATFORMS: ${{ vars.KK_PLATFORMS || 'instagram' }}
+          KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
+          KK_YT_MODE: ${{ vars.KK_YT_MODE || 'upload-post' }}
+          KK_YT_PRIVACY: ${{ vars.KK_YT_PRIVACY || 'public' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           KK_IG_HANDLE: ${{ vars.KK_IG_HANDLE || '@kathakosh_official' }}
           KK_HANDLE: ${{ vars.KK_HANDLE || '@KathaKosh' }}
         run: |

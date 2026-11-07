@@ -35,3 +35,11 @@ python run.py --episode 03_hanuman_bhookh --dry-run
 Upload-Post free plan = 10 uploads/month; daily posting needs Basic.
 
 When you add a new episode file, also add its id to the `options` list in `.github/workflows/daily.yml` so it shows in the dropdown. (Daily runs pick episodes by date automatically, so this is only for manual runs.)
+
+## YouTube
+Two ways, switch with the repo variable `KK_YT_MODE`:
+- `upload-post` (default): posts through Upload-Post (an audited app, so videos go public). Free plan = 10 uploads/month.
+- `api`: free direct YouTube Data API (about 100 uploads/day). One-time setup: run `python tools/yt_auth.py` (instructions inside) and add secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+  Google locks uploads from unaudited API projects to **private**, so first submit the free YouTube API compliance audit for your Google Cloud project; until it's approved keep `upload-post`, or test with `KK_YT_PRIVACY=private`.
+
+Turn YouTube on by setting `KK_PLATFORMS` = `instagram,youtube`. To post an old episode to YouTube only, run the workflow manually: pick the episode, platforms = `youtube`.

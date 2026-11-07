@@ -3,3 +3,5 @@ soundfile==0.14.0
 numpy==2.5.3
 pillow==12.3.0
 upload-post==2.14.0
+google-api-python-client==2.187.0
+google-auth==2.43.0

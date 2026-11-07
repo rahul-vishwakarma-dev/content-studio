@@ -71,15 +71,25 @@ def main():
     if a.dry_run:
         return
     key = os.environ.get("UPLOAD_POST_API_KEY")
-    if not key:
-        sys.exit("UPLOAD_POST_API_KEY is not set")
-    from kk.publish import publish
+    from kk.publish import publish, build_caption
     platforms = [p.strip() for p in os.environ.get("KK_PLATFORMS", "instagram").split(",") if p.strip()]
-    res = publish(ep, out, platforms, os.environ.get("UPLOAD_POST_USER", "default"), key, cover=covers[0],
-                  ig_handle=os.environ.get("KK_IG_HANDLE", "@kathakosh_official"),
-                  yt_handle=os.environ.get("KK_HANDLE", "@KathaKosh"))
+    yt_mode = os.environ.get("KK_YT_MODE", "upload-post")
+    res = {}
+    via_up = [p for p in platforms if not (p == "youtube" and yt_mode == "api")]
+    if via_up:
+        if not key:
+            sys.exit("UPLOAD_POST_API_KEY is not set")
+        res["upload_post"] = publish(ep, out, via_up, os.environ.get("UPLOAD_POST_USER", "default"), key, cover=covers[0],
+                                     ig_handle=os.environ.get("KK_IG_HANDLE", "@kathakosh_official"),
+                                     yt_handle=os.environ.get("KK_HANDLE", "@KathaKosh"))
+    if "youtube" in platforms and yt_mode == "api":
+        from kk import youtube
+        desc = build_caption(ep, os.environ.get("KK_HANDLE", "@KathaKosh")) + " #shorts"
+        res["youtube"] = youtube.upload(ep, out, desc)
     st = load_state()
-    st[ep["id"]] = {"posted_at": datetime.datetime.utcnow().isoformat() + "Z", "platforms": platforms}
+    prev = st.get(ep["id"], {})
+    st[ep["id"]] = {"posted_at": datetime.datetime.utcnow().isoformat() + "Z",
+                    "platforms": sorted(set(prev.get("platforms", [])) | set(platforms))}
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
     print("Posted:", res)
