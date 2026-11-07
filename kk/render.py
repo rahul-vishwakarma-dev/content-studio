@@ -375,13 +375,87 @@ def icon_deer():
     E(d, 505, 195, 517, 207, (40, 20, 10, 255))
     return _finish(im, (255, 220, 120), 1.0)
 
+def icon_flute():
+    im, d = _canvas()
+    d.line(P([(90, 470), (510, 150)]), fill=(150, 90, 40, 255), width=34 * S)
+    for k in range(6):
+        x, y = 200 + k * 50, 386 - k * 38
+        E(d, x - 9, y - 9, x + 9, y + 9, (40, 20, 10, 255))
+    for x, y in ((150, 425), (455, 192)):
+        d.line(P([(x - 10, y - 18), (x + 10, y + 18)]), fill=GOLD + (255,), width=12 * S)
+    pk = [(470, 140), (540, 60), (560, 120)]
+    E(d, 495, 60, 575, 150, (40, 140, 120, 255)); E(d, 515, 82, 555, 128, (40, 70, 160, 255)); E(d, 527, 96, 543, 114, (240, 200, 60, 255))
+    return _finish(im, (255, 210, 120))
+
+def icon_chakra():
+    im, d = _canvas()
+    E(d, 120, 120, 480, 480, GOLD + (255,)); E(d, 160, 160, 440, 440, (255, 120, 40, 255)); E(d, 200, 200, 400, 400, GOLD + (255,))
+    for ang in range(0, 360, 20):
+        x1 = 300 + 180 * math.cos(math.radians(ang)); y1 = 300 + 180 * math.sin(math.radians(ang))
+        x2 = 300 + 215 * math.cos(math.radians(ang + 10)); y2 = 300 + 215 * math.sin(math.radians(ang + 10))
+        x3 = 300 + 180 * math.cos(math.radians(ang + 20)); y3 = 300 + 180 * math.sin(math.radians(ang + 20))
+        d.polygon(P([(x1, y1), (x2, y2), (x3, y3)]), fill=GOLD + (255,))
+    for ang in range(0, 360, 30):
+        d.line(P([(300, 300), (300 + 100 * math.cos(math.radians(ang)), 300 + 100 * math.sin(math.radians(ang)))]), fill=(200, 80, 20, 255), width=6 * S)
+    E(d, 270, 270, 330, 330, (255, 240, 200, 255))
+    return _finish(im, (255, 170, 60), 1.0)
+
+def icon_shankh():
+    im, d = _canvas()
+    body = (250, 242, 230, 255); shade = (225, 205, 185, 255)
+    d.polygon(P([(90, 300), (200, 220), (360, 190), (480, 240), (520, 320), (470, 400), (330, 420), (190, 380)]), fill=body)
+    for k, x in enumerate((230, 290, 350, 410)):
+        d.polygon(P([(x - 22, 222 - k * 4), (x, 170 - k * 6), (x + 22, 218 - k * 6)]), fill=body)
+    for k in range(4):
+        r = 70 - k * 15
+        d.arc(P([(110 + k * 8 - r, 300 - r), (110 + k * 8 + r, 300 + r)]), 90, 330, fill=shade, width=7 * S)
+    d.polygon(P([(90, 300), (40, 285), (55, 320)]), fill=body)
+    d.chord(P([(330, 300), (520, 440)]), 180, 360, fill=(245, 180, 160, 255))
+    d.line(P([(200, 360), (470, 395)]), fill=GOLD + (255,), width=10 * S)
+    return _finish(im, (255, 230, 180), 0.9)
+
+def icon_trishul():
+    im, d = _canvas()
+    g = (210, 210, 225, 255)
+    d.line(P([(300, 560), (300, 170)]), fill=g, width=18 * S)
+    d.polygon(P([(300, 40), (330, 160), (300, 190), (270, 160)]), fill=g)
+    for sx in (-1, 1):
+        d.arc(P([(300 + sx * 30 - 110, 90), (300 + sx * 30 + 110, 300)]), 180 if sx < 0 else 270, 270 if sx < 0 else 360, fill=g, width=16 * S)
+        d.polygon(P([(300 + sx * 140, 80), (300 + sx * 160, 190), (300 + sx * 120, 190)]), fill=g)
+    d.rectangle(P([(255, 240), (345, 270)]), fill=GOLD + (255,))
+    E(d, 270, 300, 330, 360, (120, 70, 40, 255))
+    return _finish(im, (190, 210, 255), 0.8)
+
+def icon_star():
+    im, d = _canvas()
+    pts = []
+    for k in range(10):
+        r = 230 if k % 2 == 0 else 95
+        a = math.radians(-90 + k * 36)
+        pts.append((300 + r * math.cos(a), 300 + r * math.sin(a)))
+    d.polygon(P(pts), fill=(255, 240, 180, 255))
+    E(d, 255, 255, 345, 345, (255, 255, 240, 255))
+    return _finish(im, (255, 240, 170), 1.0)
+
+def icon_kalash():
+    im, d = _canvas()
+    E(d, 160, 220, 440, 500, GOLD + (255,))
+    d.rectangle(P([(230, 160), (370, 240)]), fill=(220, 150, 40, 255))
+    E(d, 210, 140, 390, 190, GOLD + (255,))
+    for k, ang in enumerate((-50, -20, 20, 50)):
+        d.polygon(P([(300, 150), (300 + 150 * math.sin(math.radians(ang)), 150 - 110 * math.cos(math.radians(ang))), (300 + 40 * math.sin(math.radians(ang + 15)), 120)]), fill=(70, 150, 60, 255))
+    E(d, 255, 50, 345, 140, (180, 110, 50, 255))
+    d.text((300 * S, 370 * S), "ॐ", font=SERIF(90 * S), fill=(170, 40, 20, 255), anchor="mm")
+    return _finish(im, (255, 200, 90))
+
 _ICON_FUNCS = {
     "diya": icon_diya, "gada": icon_gada, "bow": icon_bow, "bow_broken": lambda: icon_bow(True), "arrow": icon_arrow,
     "paduka": icon_paduka, "crown": icon_crown, "lotus": icon_lotus, "tulsi": icon_tulsi, "berries": icon_berries,
     "thali": icon_thali, "thali_empty": lambda: icon_thali(True), "footprints": icon_footprints, "stone": icon_stone,
     "stone_glow": lambda: icon_stone(True), "serpent": icon_serpent, "bird": icon_bird, "bird_wounded": lambda: icon_bird(True),
     "boat": icon_boat, "squirrel": icon_squirrel, "ring": icon_ring, "sindoor": icon_sindoor, "deer": icon_deer,
-    "stone_plain": lambda: icon_stone(False),
+    "stone_plain": lambda: icon_stone(False), "flute": icon_flute, "chakra": icon_chakra, "shankh": icon_shankh,
+    "trishul": icon_trishul, "star": icon_star, "kalash": icon_kalash,
 }
 _icons = {}
 def get_icon(name):

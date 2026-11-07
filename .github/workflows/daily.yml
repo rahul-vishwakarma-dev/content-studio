@@ -44,6 +44,38 @@ on:
           - 28_manthara
           - 29_swarn_mrig
           - 30_ramrajya
+          - 31_lakshman_rekha
+          - 32_ram_hanuman_milan
+          - 33_ekalavya
+          - 34_karn_daan
+          - 35_bhishma
+          - 36_abhimanyu
+          - 37_krishna_sudama
+          - 38_matsya_netra
+          - 39_geeta_karm
+          - 40_yaksha_prashna
+          - 41_barbarik
+          - 42_govardhan
+          - 43_kaliya
+          - 44_yashoda_brahmand
+          - 45_ganesh_sir
+          - 46_ganesh_parikrama
+          - 47_prahlad
+          - 48_dhruv
+          - 49_neelkanth
+          - 50_ganga_avtaran
+          - 51_savitri
+          - 52_nachiketa
+          - 53_kaikeyi_vardan
+          - 54_sampati
+          - 55_luv_kush
+          - 56_sugriv_mitrata
+          - 57_hanuman_lanka_pravesh
+          - 58_ram_naam_mahima
+          - 59_shabri_guru
+          - 60_draupadi_raksha
+          - 61_shiv_parvati
+          - 62_ram_rajyabhishek
       platforms:
         description: "Where to post (default = repo variable KK_PLATFORMS)"
         type: choice
@@ -72,9 +104,18 @@ jobs:
     env:
       KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
       KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
-      KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'upload-post,zernio' }}
+      KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'meta,upload-post' }}
       KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10,zernio:20' }}
       KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
+      KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am,pm' }}
+      KK_YT_SLOTS: ${{ vars.KK_YT_SLOTS || 'pm' }}
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -125,13 +166,8 @@ jobs:
         if: steps.check.outputs.due == 'true'
         id: run
         env:
-          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'default' }}
-          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           KK_YT_PRIVACY: ${{ vars.KK_YT_PRIVACY || 'public' }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           KK_IG_HANDLE: ${{ vars.KK_IG_HANDLE || '@kathakosh_official' }}
           KK_HANDLE: ${{ vars.KK_HANDLE || '@KathaKosh' }}
         run: |

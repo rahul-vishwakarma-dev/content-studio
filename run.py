@@ -14,6 +14,9 @@ Schedule rules
   is still due for YouTube.
 - An overdue katha is still posted up to KK_MAX_LATE_DAYS (default 3) after its slot;
   older ones are not posted late.
+- YouTube gets the evening (pm) katha only by default (KK_YT_SLOTS), Instagram both
+  (KK_IG_SLOTS), so the free YouTube posts last the month.
+- Providers that aren't set up (no secret) are skipped.
 - Free-plan budgets are counted per provider per month (KK_CAPS, e.g.
   "upload-post:10,zernio:20"). A provider at its cap is skipped; if every provider
   for a platform is used up, that platform waits (still due) until capacity returns.
@@ -60,8 +63,15 @@ def wanted_platforms():
     return [p.strip() for p in os.environ.get("KK_PLATFORMS", "instagram").split(",") if p.strip()]
 
 
+NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN"}
+
+
+def configured(prov):
+    return bool(os.environ.get(NEEDS.get(prov, ""), "")) or os.environ.get("KK_ASSUME_CONFIGURED") == "1"
+
+
 def providers_for(plat):
-    default = {"instagram": "upload-post,zernio", "youtube": "zernio,upload-post"}[plat]
+    default = {"instagram": "meta,upload-post,zernio", "youtube": "zernio,upload-post"}[plat]
     env = {"instagram": "KK_IG_PROVIDERS", "youtube": "KK_YT_PROVIDERS"}[plat]
     return [x.strip() for x in os.environ.get(env, default).split(",") if x.strip()]
 
@@ -86,7 +96,13 @@ def provider_has_room(st, prov):
 
 
 def platform_has_room(st, plat):
-    return any(provider_has_room(st, p) for p in providers_for(plat))
+    return any(configured(p) and provider_has_room(st, p) for p in providers_for(plat))
+
+
+def platform_slots(plat):
+    env = {"instagram": "KK_IG_SLOTS", "youtube": "KK_YT_SLOTS"}[plat]
+    default = {"instagram": "am,pm", "youtube": "pm"}[plat]
+    return [x.strip() for x in os.environ.get(env, default).split(",") if x.strip()]
 
 
 def due_work(st):
@@ -99,7 +115,8 @@ def due_work(st):
         if now - slot_dt(ep) > max_late:
             continue  # too old to post late (e.g. a Diwali katha weeks after Diwali)
         have = set(st.get(ep["id"], {}).get("platforms", []))
-        missing = [p for p in wanted_platforms() if p not in have and platform_has_room(st, p)]
+        missing = [p for p in wanted_platforms() if p not in have and ep.get("slot", "pm") in platform_slots(p)
+                   and platform_has_room(st, p)]
         if missing:
             out.append((ep, missing))
     return out
@@ -162,6 +179,8 @@ def main():
     for plat in platforms:
         cap = build_caption(ep, ig_h if plat == "instagram" else yt_h) + (" #reels" if plat == "instagram" else " #shorts")
         for prov in providers_for(plat):
+            if not configured(prov):
+                print(f"-- {plat}: {prov} not configured, skipping"); continue
             if not provider_has_room(st, prov):
                 print(f"-- {plat}: {prov} monthly cap reached, skipping"); continue
             try:
@@ -174,6 +193,9 @@ def main():
                     if not os.environ.get("ZERNIO_API_KEY"): raise RuntimeError("ZERNIO_API_KEY not set")
                     from kk import zernio
                     zernio.publish(ep, out, plat, cap)
+                elif prov == "meta" and plat == "instagram":
+                    from kk import meta
+                    meta.publish(ep, out, cap)
                 elif prov == "api" and plat == "youtube":
                     from kk import youtube
                     youtube.upload(ep, out, cap)
