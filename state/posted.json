@@ -15,7 +15,27 @@
  },
  "_usage": {
   "2026-11": {
-   "upload-post": 4
+   "upload-post": 5,
+   "zernio": 1
   }
+ },
+ "03_hanuman_bhookh": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "upload-post",
+    "at": "2026-11-07T18:08:43.484440+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-07T18:08:51.360687+00:00"
+   }
+  ],
+  "posted_at": "2026-11-07T18:08:51.360687+00:00"
  }
 }
