@@ -37,5 +37,24 @@
    }
   ],
   "posted_at": "2026-11-07T18:08:51.360687+00:00"
+ },
+ "17_bal_hanuman_surya": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "upload-post",
+    "at": "2026-11-07T18:17:10.861838+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-07T18:17:18.123632+00:00"
+   }
+  ],
+  "posted_at": "2026-11-07T18:17:18.123632+00:00"
  }
 }
