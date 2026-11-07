@@ -9,7 +9,13 @@
  "16_sindoor": {
   "posted_at": "2026-11-07T05:03:55.606458Z",
   "platforms": [
-   "instagram"
+   "instagram",
+   "youtube"
   ]
+ },
+ "_usage": {
+  "2026-11": {
+   "upload-post": 4
+  }
  }
 }

@@ -69,6 +69,12 @@ jobs:
   post:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
+      KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
+      KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'upload-post,zernio' }}
+      KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10,zernio:20' }}
+      KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -79,8 +85,6 @@ jobs:
 
       - name: Anything due?
         id: check
-        env:
-          KK_SLOT: auto
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.episode }}" ] && [ "${{ github.event.inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ github.event.inputs.episode }}"; fi
@@ -123,9 +127,6 @@ jobs:
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'default' }}
-          KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
-          KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
-          KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'upload-post,zernio' }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           KK_YT_PRIVACY: ${{ vars.KK_YT_PRIVACY || 'public' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -150,11 +151,34 @@ jobs:
           retention-days: 14
 
       - name: Record posted episode
+        if: always()
         run: |
           if [ -n "$(git status --porcelain state)" ]; then
             git config user.name "katha-kosh-bot"
             git config user.email "katha-kosh-bot@users.noreply.github.com"
-            git add state
-            git commit -m "Posted ${{ steps.run.outputs.episode }}"
-            git push
+            cp state/posted.json /tmp/mine.json
+            for i in 1 2 3 4 5; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python - <<'PY'
+          import json
+          mine = json.load(open('/tmp/mine.json')); cur = json.load(open('state/posted.json'))
+          for k, v in mine.items():
+              if k == '_usage':
+                  u = cur.setdefault('_usage', {})
+                  for m, d in v.items():
+                      for p, n in d.items():
+                          u.setdefault(m, {})[p] = max(u.get(m, {}).get(p, 0), n)
+              else:
+                  c = cur.setdefault(k, {})
+                  c['platforms'] = sorted(set(c.get('platforms', [])) | set(v.get('platforms', [])))
+                  logs = c.get('log', []) + [x for x in v.get('log', []) if x not in c.get('log', [])]
+                  if logs: c['log'] = logs
+                  c['posted_at'] = max(c.get('posted_at', ''), v.get('posted_at', ''))
+          json.dump(cur, open('state/posted.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+              git add state && git commit -qm "Posted ${{ steps.run.outputs.episode }}" || exit 0
+              git push -q origin HEAD:main && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi
