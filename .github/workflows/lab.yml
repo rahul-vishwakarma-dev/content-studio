@@ -1,0 +1,16 @@
+name: Lab (experiments)
+on: workflow_dispatch
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q edge-tts
+      - run: python tools/lab.py
+        env:
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with: { name: lab, path: lab_out }
