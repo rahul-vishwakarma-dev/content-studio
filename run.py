@@ -9,7 +9,6 @@ import argparse, datetime, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from kk import tts, music, render  # noqa: E402
 
 STATE = os.path.join(ROOT, "state", "posted.json")
 
@@ -39,12 +38,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--stills", nargs="*", type=float)
+    ap.add_argument("--check", action="store_true", help="only report whether an episode is due")
     a = ap.parse_args()
 
     ep = pick(a.episode)
+    if a.check:
+        with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
+            gh.write(f"due={'true' if ep else 'false'}\n")
+        print("Due:", ep["id"] if ep else "nothing")
+        return
     if not ep:
         print("No episode scheduled for today (or already posted). Nothing to do.")
         return
+    from kk import tts, music, render
     print("Episode:", ep["id"], ep["title"])
     work = os.path.join(ROOT, "build", ep["id"]); os.makedirs(work, exist_ok=True)
     out = os.path.join(ROOT, "build", f"katha_kosh_{ep['id']}.mp4")
