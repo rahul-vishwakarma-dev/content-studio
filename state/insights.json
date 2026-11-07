@@ -1,7 +1,399 @@
 {
- "at": "2026-11-07T06:00:22+00:00",
+ "at": "2026-11-07T22:15:07+00:00",
  "zernio": {
-  "posts_error": "HTTP Error 503: Service Unavailable",
+  "posts": {
+   "overview": {
+    "totalPosts": 4,
+    "publishedPosts": 4,
+    "scheduledPosts": 0,
+    "lastSync": "2026-11-07T21:42:35.649Z",
+    "dataStaleness": {
+     "staleAccountCount": 0,
+     "syncTriggered": false
+    }
+   },
+   "posts": [
+    {
+     "_id": "6aef6c9f1985979727afc576",
+     "latePostId": "6aef6b2a8615215be05d071f",
+     "content": "बाल हनुमान ने सूर्य को फल समझकर क्यों निगला? ☀️ #shorts\n\nबाल हनुमान ने सूर्य को फल समझकर क्यों निगला? ☀️\n\nबचपन में हनुमान जी ने उगते सूर्य को लाल फल समझा और उसे पकड़ने आकाश में उड़ चले। ☀️\nहनुमान जी की शक्ति जन्म से ही अपार थी।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #hanuman #balhanuman #jaibajrangbali #shorts",
+     "publishedAt": "2026-11-07T18:17:47.000Z",
+     "scheduledFor": "2026-11-07T18:17:47.000Z",
+     "status": "published",
+     "analytics": {
+      "impressions": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 4,
+      "follows": 0,
+      "igReelsAvgWatchTime": 0,
+      "igReelsVideoViewTotalTime": 0,
+      "reelsSkipRate": 0,
+      "completionRate": 0,
+      "profileViews": 0,
+      "websiteClicks": 0,
+      "impressionSources": {},
+      "audienceTypes": {},
+      "audienceCountries": {},
+      "retentionCurve": {},
+      "replays": 0,
+      "reposts": 0,
+      "videoDurationSeconds": 46,
+      "engagementRate": 0,
+      "lastUpdated": "2026-11-07T21:42:35Z"
+     },
+     "platforms": [
+      {
+       "platform": "youtube",
+       "status": "published",
+       "platformPostId": "wzmIpEUSOAg",
+       "accountId": "6aeeb4f9fd0e2da1953068f2",
+       "accountUsername": "kathaakoshofficial",
+       "analytics": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 4,
+        "follows": 0,
+        "igReelsAvgWatchTime": 0,
+        "igReelsVideoViewTotalTime": 0,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "impressionSources": {},
+        "audienceTypes": {},
+        "audienceCountries": {},
+        "retentionCurve": {},
+        "replays": 0,
+        "reposts": 0,
+        "videoDurationSeconds": 46,
+        "engagementRate": 0,
+        "lastUpdated": "2026-11-07T21:42:35Z"
+       },
+       "syncStatus": "synced",
+       "platformPostUrl": "https://www.youtube.com/watch?v=wzmIpEUSOAg",
+       "errorMessage": null,
+       "errorCode": null,
+       "isOwner": null
+      }
+     ],
+     "platform": "youtube",
+     "platformPostUrl": "https://www.youtube.com/watch?v=wzmIpEUSOAg",
+     "isExternal": true,
+     "isAd": false,
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "thumbnailUrl": "https://i.ytimg.com/vi/wzmIpEUSOAg/maxresdefault.jpg",
+     "mediaType": "video",
+     "mediaItems": [
+      {
+       "type": "video",
+       "url": null,
+       "thumbnail": "https://i.ytimg.com/vi/wzmIpEUSOAg/maxresdefault.jpg",
+       "mediaStatus": "unavailable",
+       "unavailableReason": "platform_withheld"
+      }
+     ]
+    },
+    {
+     "_id": "6aef6c9f1985979727afc575",
+     "latePostId": "6aef692fdce4d0423a979bf8",
+     "content": "हनुमान जी की भूख एक तुलसी पत्ते से कैसे शांत हुई? 🙏 | अद्भुत कथा #shorts\n\nहनुमान जी की भूख एक तुलसी पत्ते से कैसे शांत हुई? 🙏 | अद्भुत कथा\n\nजिनकी भूख पूरे महल का भोजन भी शांत न कर सका, उनकी भूख एक तुलसी पत्ते ने शांत कर दी। 🌿\nभक्त की असली भूख भोजन की नहीं, प्रभु के नाम की होती है।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #hanuman #hanumanji #tulsi #jaibajrangbali #shorts",
+     "publishedAt": "2026-11-07T18:09:11.000Z",
+     "scheduledFor": "2026-11-07T18:09:11.000Z",
+     "status": "published",
+     "analytics": {
+      "impressions": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 7,
+      "follows": 0,
+      "igReelsAvgWatchTime": 0,
+      "igReelsVideoViewTotalTime": 0,
+      "reelsSkipRate": 0,
+      "completionRate": 0,
+      "profileViews": 0,
+      "websiteClicks": 0,
+      "impressionSources": {},
+      "audienceTypes": {},
+      "audienceCountries": {},
+      "retentionCurve": {},
+      "replays": 0,
+      "reposts": 0,
+      "videoDurationSeconds": 68,
+      "engagementRate": 0,
+      "lastUpdated": "2026-11-07T21:42:35Z"
+     },
+     "platforms": [
+      {
+       "platform": "youtube",
+       "status": "published",
+       "platformPostId": "VyjE46xA1xA",
+       "accountId": "6aeeb4f9fd0e2da1953068f2",
+       "accountUsername": "kathaakoshofficial",
+       "analytics": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 7,
+        "follows": 0,
+        "igReelsAvgWatchTime": 0,
+        "igReelsVideoViewTotalTime": 0,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "impressionSources": {},
+        "audienceTypes": {},
+        "audienceCountries": {},
+        "retentionCurve": {},
+        "replays": 0,
+        "reposts": 0,
+        "videoDurationSeconds": 68,
+        "engagementRate": 0,
+        "lastUpdated": "2026-11-07T21:42:35Z"
+       },
+       "syncStatus": "synced",
+       "platformPostUrl": "https://www.youtube.com/watch?v=VyjE46xA1xA",
+       "errorMessage": null,
+       "errorCode": null,
+       "isOwner": null
+      }
+     ],
+     "platform": "youtube",
+     "platformPostUrl": "https://www.youtube.com/watch?v=VyjE46xA1xA",
+     "isExternal": true,
+     "isAd": false,
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "thumbnailUrl": "https://i.ytimg.com/vi/VyjE46xA1xA/maxresdefault.jpg",
+     "mediaType": "video",
+     "mediaItems": [
+      {
+       "type": "video",
+       "url": null,
+       "thumbnail": "https://i.ytimg.com/vi/VyjE46xA1xA/maxresdefault.jpg",
+       "mediaStatus": "unavailable",
+       "unavailableReason": "platform_withheld"
+      }
+     ]
+    },
+    {
+     "_id": "6aeeb4fa83c70a40b2b53b2d",
+     "latePostId": null,
+     "content": "हनुमान जी को सिंदूर क्यों चढ़ाते हैं? 🧡 | अद्भुत कथा #shorts\n\nहनुमान जी को सिंदूर क्यों चढ़ाते हैं? 🧡 | अद्भुत कथा\n\nमाता सीता की माँग का सिंदूर देखकर हनुमान जी ने जो किया, वह भक्ति की अनोखी मिसाल है। 🧡\nसच्ची भक्ति में कोई हिसाब नहीं होता, केवल प्रेम होता है।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #hanuman #sindoor #jaibajrangbali #shorts",
+     "publishedAt": "2026-11-07T05:19:14.000Z",
+     "scheduledFor": "2026-11-07T05:19:14.000Z",
+     "status": "published",
+     "analytics": {
+      "impressions": 0,
+      "reach": 0,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 22,
+      "follows": 0,
+      "igReelsAvgWatchTime": 0,
+      "igReelsVideoViewTotalTime": 0,
+      "reelsSkipRate": 0,
+      "completionRate": 0,
+      "profileViews": 0,
+      "websiteClicks": 0,
+      "impressionSources": {},
+      "audienceTypes": {},
+      "audienceCountries": {},
+      "retentionCurve": {},
+      "replays": 0,
+      "reposts": 0,
+      "videoDurationSeconds": 50,
+      "engagementRate": 9.09,
+      "lastUpdated": "2026-11-07T21:42:35Z"
+     },
+     "platforms": [
+      {
+       "platform": "youtube",
+       "status": "published",
+       "platformPostId": "owwE2GCSioc",
+       "accountId": "6aeeb4f9fd0e2da1953068f2",
+       "accountUsername": "kathaakoshofficial",
+       "analytics": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 22,
+        "follows": 0,
+        "igReelsAvgWatchTime": 0,
+        "igReelsVideoViewTotalTime": 0,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "impressionSources": {},
+        "audienceTypes": {},
+        "audienceCountries": {},
+        "retentionCurve": {},
+        "replays": 0,
+        "reposts": 0,
+        "videoDurationSeconds": 50,
+        "engagementRate": 9.09,
+        "lastUpdated": "2026-11-07T21:42:35Z"
+       },
+       "syncStatus": "synced",
+       "platformPostUrl": "https://www.youtube.com/watch?v=owwE2GCSioc",
+       "errorMessage": null,
+       "errorCode": null,
+       "isOwner": null
+      }
+     ],
+     "platform": "youtube",
+     "platformPostUrl": "https://www.youtube.com/watch?v=owwE2GCSioc",
+     "isExternal": true,
+     "isAd": false,
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "thumbnailUrl": "https://i.ytimg.com/vi/owwE2GCSioc/maxresdefault.jpg",
+     "mediaType": "video",
+     "mediaItems": [
+      {
+       "type": "video",
+       "url": null,
+       "thumbnail": "https://i.ytimg.com/vi/owwE2GCSioc/maxresdefault.jpg",
+       "mediaStatus": "unavailable",
+       "unavailableReason": "platform_withheld"
+      }
+     ]
+    },
+    {
+     "_id": "6aeeb4fa83c70a40b2b53b2e",
+     "latePostId": null,
+     "content": "गिलहरी की पीठ पर तीन धारियाँ क्यों हैं? 🐿️ | रामायण कथा #shorts\n\nगिलहरी की पीठ पर तीन धारियाँ क्यों हैं? 🐿️ | रामायण कथा\n\nरामसेतु के निर्माण के समय एक नन्ही गिलहरी ने जो किया, उसने भगवान श्री राम का हृदय छू लिया। 🙏\nहर योगदान मायने रखता है, चाहे वह कितना भी छोटा हो।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #ramsetu #gilahari #shorts",
+     "publishedAt": "2026-11-07T05:11:27.000Z",
+     "scheduledFor": "2026-11-07T05:11:27.000Z",
+     "status": "published",
+     "analytics": {
+      "impressions": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 49,
+      "follows": 0,
+      "igReelsAvgWatchTime": 0,
+      "igReelsVideoViewTotalTime": 0,
+      "reelsSkipRate": 0,
+      "completionRate": 0,
+      "profileViews": 0,
+      "websiteClicks": 0,
+      "impressionSources": {},
+      "audienceTypes": {},
+      "audienceCountries": {},
+      "retentionCurve": {},
+      "replays": 0,
+      "reposts": 0,
+      "videoDurationSeconds": 57,
+      "engagementRate": 2.04,
+      "lastUpdated": "2026-11-07T21:42:35Z"
+     },
+     "platforms": [
+      {
+       "platform": "youtube",
+       "status": "published",
+       "platformPostId": "tQjr61TGpxk",
+       "accountId": "6aeeb4f9fd0e2da1953068f2",
+       "accountUsername": "kathaakoshofficial",
+       "analytics": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 49,
+        "follows": 0,
+        "igReelsAvgWatchTime": 0,
+        "igReelsVideoViewTotalTime": 0,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "impressionSources": {},
+        "audienceTypes": {},
+        "audienceCountries": {},
+        "retentionCurve": {},
+        "replays": 0,
+        "reposts": 0,
+        "videoDurationSeconds": 57,
+        "engagementRate": 2.04,
+        "lastUpdated": "2026-11-07T21:42:35Z"
+       },
+       "syncStatus": "synced",
+       "platformPostUrl": "https://www.youtube.com/watch?v=tQjr61TGpxk",
+       "errorMessage": null,
+       "errorCode": null,
+       "isOwner": null
+      }
+     ],
+     "platform": "youtube",
+     "platformPostUrl": "https://www.youtube.com/watch?v=tQjr61TGpxk",
+     "isExternal": true,
+     "isAd": false,
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "thumbnailUrl": "https://i.ytimg.com/vi/tQjr61TGpxk/maxresdefault.jpg",
+     "mediaType": "video",
+     "mediaItems": [
+      {
+       "type": "video",
+       "url": null,
+       "thumbnail": "https://i.ytimg.com/vi/tQjr61TGpxk/maxresdefault.jpg",
+       "mediaStatus": "unavailable",
+       "unavailableReason": "platform_withheld"
+      }
+     ]
+    }
+   ],
+   "pagination": {
+    "page": 1,
+    "limit": 100,
+    "total": 4,
+    "pages": 1
+   },
+   "accounts": [
+    {
+     "_id": "6aeeb4f9fd0e2da1953068f2",
+     "platform": "youtube",
+     "username": "kathaakoshofficial",
+     "displayName": "Katha Kosh",
+     "profilePicture": "https://yt3.ggpht.com/y4oKrEN6DeSzJpBrAaneK9v52GhPrNDR8ht2XzDZudc99SPCaaV7ekgVy1cpIysXkeUObZLmcg=s88-c-k-c0x00ffffff-no-rj",
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "followersCount": 0,
+     "followersLastUpdated": "2026-11-07T12:42:49.943Z"
+    }
+   ],
+   "hasAnalyticsAccess": true
+  },
   "followers": {
    "accounts": [
     {
@@ -13,14 +405,23 @@
      "displayName": "Katha Kosh",
      "profilePicture": "https://yt3.ggpht.com/y4oKrEN6DeSzJpBrAaneK9v52GhPrNDR8ht2XzDZudc99SPCaaV7ekgVy1cpIysXkeUObZLmcg=s88-c-k-c0x00ffffff-no-rj",
      "currentFollowers": 0,
-     "lastUpdated": "2026-11-07T05:19:53.074Z",
+     "lastUpdated": "2026-11-07T12:42:49.943Z",
      "growth": 0,
      "growthPercentage": 0,
-     "dataPoints": 0
+     "dataPoints": 1,
+     "accountStats": {
+      "totalViews": 0,
+      "videoCount": 2
+     }
     }
    ],
    "stats": {
-    "6aeeb4f9fd0e2da1953068f2": []
+    "6aeeb4f9fd0e2da1953068f2": [
+     {
+      "date": "2026-11-07",
+      "followers": 0
+     }
+    ]
    },
    "dateRange": {
     "from": "2025-01-01T00:00:00.000Z",
@@ -31,20 +432,16 @@
  },
  "upload_post": {
   "instagram": {
-   "followers": 2,
-   "reach": 1545.0,
-   "views": 1709.0,
-   "impressions": 1709.0,
-   "profileViews": 61.0,
-   "likes": 51.0,
-   "comments": 2.0,
+   "followers": 3,
+   "reach": 1932.0,
+   "views": 2172.0,
+   "impressions": 2172.0,
+   "profileViews": 71.0,
+   "likes": 60.0,
+   "comments": 4.0,
    "shares": 2.0,
    "saves": 5.0,
    "reach_timeseries": [
-    {
-     "date": "2026-10-09",
-     "value": 0.0
-    },
     {
      "date": "2026-10-10",
      "value": 0.0
@@ -155,14 +552,18 @@
     },
     {
      "date": "2026-11-06",
-     "value": 1545.0
+     "value": 1582.0
+    },
+    {
+     "date": "2026-11-07",
+     "value": 350.0
     }
    ],
    "follower_demographics": {},
    "engaged_audience_demographics": {},
    "metric_type": "reach",
-   "accounts_engaged": 61.0,
-   "total_interactions": 63.0,
+   "accounts_engaged": 71.0,
+   "total_interactions": 74.0,
    "replies": 0.0,
    "reposts": 1.0,
    "follows_and_unfollows": 0.0,
@@ -193,9 +594,9 @@
   "youtube": {
    "followers": 0,
    "reach": 0,
-   "impressions": 0,
-   "likes": 0,
-   "comments": 1,
+   "impressions": 82,
+   "likes": 1,
+   "comments": 2,
    "shares": 0,
    "saves": 0,
    "profileViews": 0,
@@ -318,7 +719,7 @@
     },
     {
      "date": "2026-11-07",
-     "value": 0
+     "value": 82
     }
    ],
    "watch_time_minutes": 0,
