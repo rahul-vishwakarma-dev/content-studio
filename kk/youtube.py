@@ -4,7 +4,7 @@ Needs three repo secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 (get them once with `python tools/yt_auth.py`).
 
 Note: Google locks uploads from *unaudited* API projects to private. Until the
-project passes YouTube's (free) API compliance audit, keep KK_YT_MODE=upload-post
+project passes YouTube's (free) API compliance audit, keep "api" out of KK_YT_PROVIDERS
 or set KK_YT_PRIVACY=private for testing.
 """
 import os

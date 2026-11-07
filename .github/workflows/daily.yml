@@ -124,7 +124,9 @@ jobs:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'default' }}
           KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
-          KK_YT_MODE: ${{ vars.KK_YT_MODE || 'upload-post' }}
+          KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
+          KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'upload-post,zernio' }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           KK_YT_PRIVACY: ${{ vars.KK_YT_PRIVACY || 'public' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

@@ -79,19 +79,38 @@ def main():
     key = os.environ.get("UPLOAD_POST_API_KEY")
     from kk.publish import publish, build_caption
     platforms = [p.strip() for p in os.environ.get("KK_PLATFORMS", "instagram").split(",") if p.strip()]
-    yt_mode = os.environ.get("KK_YT_MODE", "upload-post")
-    res = {}
-    via_up = [p for p in platforms if not (p == "youtube" and yt_mode == "api")]
-    if via_up:
-        if not key:
-            sys.exit("UPLOAD_POST_API_KEY is not set")
-        res["upload_post"] = publish(ep, out, via_up, os.environ.get("UPLOAD_POST_USER", "default"), key, cover=covers[0],
-                                     ig_handle=os.environ.get("KK_IG_HANDLE", "@kathakosh_official"),
-                                     yt_handle=os.environ.get("KK_HANDLE", "@KathaKosh"))
-    if "youtube" in platforms and yt_mode == "api":
-        from kk import youtube
-        desc = build_caption(ep, os.environ.get("KK_HANDLE", "@KathaKosh")) + " #shorts"
-        res["youtube"] = youtube.upload(ep, out, desc)
+    order = {
+        "instagram": os.environ.get("KK_IG_PROVIDERS", "upload-post,zernio"),
+        "youtube": os.environ.get("KK_YT_PROVIDERS", "zernio,upload-post"),
+    }
+    ig_h = os.environ.get("KK_IG_HANDLE", "@kathakosh_official"); yt_h = os.environ.get("KK_HANDLE", "@KathaKosh")
+    res, done, errors = {}, [], []
+    for plat in platforms:
+        cap = build_caption(ep, ig_h if plat == "instagram" else yt_h) + (" #reels" if plat == "instagram" else " #shorts")
+        for prov in [x.strip() for x in order.get(plat, "upload-post").split(",") if x.strip()]:
+            try:
+                print(f"--> {plat} via {prov}")
+                if prov == "upload-post":
+                    if not key: raise RuntimeError("UPLOAD_POST_API_KEY not set")
+                    res[plat] = publish(ep, out, [plat], os.environ.get("UPLOAD_POST_USER", "default"), key,
+                                        cover=covers[0], ig_handle=ig_h, yt_handle=yt_h)
+                elif prov == "zernio":
+                    if not os.environ.get("ZERNIO_API_KEY"): raise RuntimeError("ZERNIO_API_KEY not set")
+                    from kk import zernio
+                    res[plat] = zernio.publish(ep, out, plat, cap)
+                elif prov == "api" and plat == "youtube":
+                    from kk import youtube
+                    res[plat] = youtube.upload(ep, out, cap)
+                else:
+                    raise RuntimeError(f"unknown provider {prov}")
+                done.append(plat); print(f"OK {plat} via {prov}")
+                break
+            except Exception as e:
+                msg = f"{plat} via {prov} failed: {e}"
+                print("!!", msg); errors.append(msg)
+    if not done:
+        sys.exit("Nothing was posted:\n" + "\n".join(errors))
+    platforms = done
     st = load_state()
     prev = st.get(ep["id"], {})
     st[ep["id"]] = {"posted_at": datetime.datetime.utcnow().isoformat() + "Z",

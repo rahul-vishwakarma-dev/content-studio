@@ -1,0 +1,59 @@
+"""Publish through Zernio (free plan: 20 posts/month). Docs: https://docs.zernio.com"""
+import json, os, time, urllib.request
+
+BASE = "https://zernio.com/api/v1"
+
+
+def _req(method, path, body=None, key=None):
+    data = json.dumps(body).encode() if body is not None else None
+    r = urllib.request.Request(BASE + path, data=data, method=method, headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "katha-kosh-bot"})
+    with urllib.request.urlopen(r, timeout=120) as resp:
+        txt = resp.read().decode() or "{}"
+        return json.loads(txt)
+
+
+def _account(platform, key):
+    accts = _req("GET", "/accounts", key=key).get("accounts", [])
+    for a in accts:
+        if a.get("platform") == platform:
+            return a["_id"]
+    raise RuntimeError(f"Zernio: no connected {platform} account")
+
+
+def _upload(video_path, key):
+    size = os.path.getsize(video_path)
+    p = _req("POST", "/media/presign", {"filename": os.path.basename(video_path), "contentType": "video/mp4", "size": size}, key)
+    with open(video_path, "rb") as f:
+        r = urllib.request.Request(p["uploadUrl"], data=f.read(), method="PUT", headers={"Content-Type": "video/mp4"})
+        urllib.request.urlopen(r, timeout=600).read()
+    return p["publicUrl"]
+
+
+def publish(ep, video_path, platform, caption, key=None):
+    key = key or os.environ["ZERNIO_API_KEY"]
+    acct = _account(platform, key)
+    url = _upload(video_path, key)
+    entry = {"platform": platform, "accountId": acct}
+    body = {"content": caption, "mediaItems": [{"type": "video", "url": url}], "platforms": [entry], "publishNow": True}
+    if platform == "youtube":
+        entry["platformSpecificData"] = {"title": ep["yt_title"][:100], "visibility": "public", "categoryId": "24", "madeForKids": False}
+        tags, total = [], 0
+        for t in [x.lstrip("#") for x in ep.get("tags", [])] + ["katha kosh", "hindi kahani"]:
+            if total + len(t) + 1 > 480: break
+            tags.append(t); total += len(t) + 1
+        body["tags"] = tags
+    res = _req("POST", "/posts", body, key)
+    post = res.get("post", res)
+    pid = post.get("_id")
+    print("Zernio post:", pid, post.get("status"))
+    for _ in range(40):  # wait up to ~13 min for the platform result
+        st = _req("GET", f"/posts/{pid}", key=key).get("post", {}) if pid else post
+        statuses = [str(p.get("status", "")).lower() for p in st.get("platforms", [])] + [str(st.get("status", "")).lower()]
+        print("  zernio status:", statuses)
+        if any(s in ("failed", "error") for s in statuses):
+            raise RuntimeError(f"Zernio publish failed: {json.dumps(st)[:800]}")
+        if any(s in ("published", "success", "completed", "posted") for s in statuses):
+            return st
+        time.sleep(20)
+    return post
