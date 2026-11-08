@@ -1,18 +1,108 @@
 {
- "at": "2026-11-07T22:15:07+00:00",
+ "at": "2026-11-08T22:25:40+00:00",
  "zernio": {
   "posts": {
    "overview": {
-    "totalPosts": 4,
-    "publishedPosts": 4,
+    "totalPosts": 5,
+    "publishedPosts": 5,
     "scheduledPosts": 0,
-    "lastSync": "2026-11-07T21:42:35.649Z",
+    "lastSync": "2026-11-08T21:06:32.858Z",
     "dataStaleness": {
      "staleAccountCount": 0,
      "syncTriggered": false
     }
    },
    "posts": [
+    {
+     "_id": "6af0e458abdd26366b5bdd34",
+     "latePostId": "6af0bfd5382bab87a3e423ca",
+     "content": "दिवाली पर दीये क्यों जलाते हैं? 🪔 | अयोध्या की पहली दिवाली #shorts\n\nदिवाली पर दीये क्यों जलाते हैं? 🪔 | अयोध्या की पहली दिवाली\n\nचौदह वर्ष के वनवास के बाद जब श्री राम अयोध्या लौटे, तो पूरी नगरी दीयों से जगमगा उठी। 🪔\nअँधेरे पर प्रकाश की, और अधर्म पर धर्म की जीत।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #diwali #happydiwali #ayodhya #deepavali #shorts",
+     "publishedAt": "2026-11-08T18:31:12.000Z",
+     "scheduledFor": "2026-11-08T18:31:12.000Z",
+     "status": "published",
+     "analytics": {
+      "impressions": 0,
+      "reach": 0,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 3,
+      "follows": 0,
+      "igReelsAvgWatchTime": 0,
+      "igReelsVideoViewTotalTime": 0,
+      "reelsSkipRate": 0,
+      "completionRate": 0,
+      "profileViews": 0,
+      "websiteClicks": 0,
+      "impressionSources": {},
+      "audienceTypes": {},
+      "audienceCountries": {},
+      "retentionCurve": {},
+      "replays": 0,
+      "reposts": 0,
+      "videoDurationSeconds": 65,
+      "engagementRate": 33.33,
+      "lastUpdated": "2026-11-08T21:06:32Z"
+     },
+     "platforms": [
+      {
+       "platform": "youtube",
+       "status": "published",
+       "platformPostId": "KVPNPkdrRaY",
+       "accountId": "6aeeb4f9fd0e2da1953068f2",
+       "accountUsername": "kathaakoshofficial",
+       "analytics": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 3,
+        "follows": 0,
+        "igReelsAvgWatchTime": 0,
+        "igReelsVideoViewTotalTime": 0,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "impressionSources": {},
+        "audienceTypes": {},
+        "audienceCountries": {},
+        "retentionCurve": {},
+        "replays": 0,
+        "reposts": 0,
+        "videoDurationSeconds": 65,
+        "engagementRate": 33.33,
+        "lastUpdated": "2026-11-08T21:06:32Z"
+       },
+       "syncStatus": "synced",
+       "platformPostUrl": "https://www.youtube.com/watch?v=KVPNPkdrRaY",
+       "errorMessage": null,
+       "errorCode": null,
+       "isOwner": null
+      }
+     ],
+     "platform": "youtube",
+     "platformPostUrl": "https://www.youtube.com/watch?v=KVPNPkdrRaY",
+     "isExternal": true,
+     "isAd": false,
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "thumbnailUrl": "https://i.ytimg.com/vi/KVPNPkdrRaY/maxresdefault.jpg",
+     "mediaType": "video",
+     "mediaItems": [
+      {
+       "type": "video",
+       "url": null,
+       "thumbnail": "https://i.ytimg.com/vi/KVPNPkdrRaY/maxresdefault.jpg",
+       "mediaStatus": "unavailable",
+       "unavailableReason": "platform_withheld"
+      }
+     ]
+    },
     {
      "_id": "6aef6c9f1985979727afc576",
      "latePostId": "6aef6b2a8615215be05d071f",
@@ -28,7 +118,7 @@
       "shares": 0,
       "saves": 0,
       "clicks": 0,
-      "views": 4,
+      "views": 26,
       "follows": 0,
       "igReelsAvgWatchTime": 0,
       "igReelsVideoViewTotalTime": 0,
@@ -44,7 +134,7 @@
       "reposts": 0,
       "videoDurationSeconds": 46,
       "engagementRate": 0,
-      "lastUpdated": "2026-11-07T21:42:35Z"
+      "lastUpdated": "2026-11-08T21:06:32Z"
      },
      "platforms": [
       {
@@ -61,7 +151,7 @@
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 4,
+        "views": 26,
         "follows": 0,
         "igReelsAvgWatchTime": 0,
         "igReelsVideoViewTotalTime": 0,
@@ -77,7 +167,7 @@
         "reposts": 0,
         "videoDurationSeconds": 46,
         "engagementRate": 0,
-        "lastUpdated": "2026-11-07T21:42:35Z"
+        "lastUpdated": "2026-11-08T21:06:32Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=wzmIpEUSOAg",
@@ -113,12 +203,12 @@
      "analytics": {
       "impressions": 0,
       "reach": 0,
-      "likes": 0,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "saves": 0,
       "clicks": 0,
-      "views": 7,
+      "views": 22,
       "follows": 0,
       "igReelsAvgWatchTime": 0,
       "igReelsVideoViewTotalTime": 0,
@@ -133,8 +223,8 @@
       "replays": 0,
       "reposts": 0,
       "videoDurationSeconds": 68,
-      "engagementRate": 0,
-      "lastUpdated": "2026-11-07T21:42:35Z"
+      "engagementRate": 9.09,
+      "lastUpdated": "2026-11-08T21:06:32Z"
      },
      "platforms": [
       {
@@ -146,12 +236,12 @@
        "analytics": {
         "impressions": 0,
         "reach": 0,
-        "likes": 0,
+        "likes": 2,
         "comments": 0,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 7,
+        "views": 22,
         "follows": 0,
         "igReelsAvgWatchTime": 0,
         "igReelsVideoViewTotalTime": 0,
@@ -166,8 +256,8 @@
         "replays": 0,
         "reposts": 0,
         "videoDurationSeconds": 68,
-        "engagementRate": 0,
-        "lastUpdated": "2026-11-07T21:42:35Z"
+        "engagementRate": 9.09,
+        "lastUpdated": "2026-11-08T21:06:32Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=VyjE46xA1xA",
@@ -208,7 +298,7 @@
       "shares": 0,
       "saves": 0,
       "clicks": 0,
-      "views": 22,
+      "views": 21,
       "follows": 0,
       "igReelsAvgWatchTime": 0,
       "igReelsVideoViewTotalTime": 0,
@@ -223,8 +313,8 @@
       "replays": 0,
       "reposts": 0,
       "videoDurationSeconds": 50,
-      "engagementRate": 9.09,
-      "lastUpdated": "2026-11-07T21:42:35Z"
+      "engagementRate": 9.52,
+      "lastUpdated": "2026-11-08T21:06:32Z"
      },
      "platforms": [
       {
@@ -241,7 +331,7 @@
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 22,
+        "views": 21,
         "follows": 0,
         "igReelsAvgWatchTime": 0,
         "igReelsVideoViewTotalTime": 0,
@@ -256,8 +346,8 @@
         "replays": 0,
         "reposts": 0,
         "videoDurationSeconds": 50,
-        "engagementRate": 9.09,
-        "lastUpdated": "2026-11-07T21:42:35Z"
+        "engagementRate": 9.52,
+        "lastUpdated": "2026-11-08T21:06:32Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=owwE2GCSioc",
@@ -298,7 +388,7 @@
       "shares": 0,
       "saves": 0,
       "clicks": 0,
-      "views": 49,
+      "views": 50,
       "follows": 0,
       "igReelsAvgWatchTime": 0,
       "igReelsVideoViewTotalTime": 0,
@@ -313,8 +403,8 @@
       "replays": 0,
       "reposts": 0,
       "videoDurationSeconds": 57,
-      "engagementRate": 2.04,
-      "lastUpdated": "2026-11-07T21:42:35Z"
+      "engagementRate": 2,
+      "lastUpdated": "2026-11-08T21:06:32Z"
      },
      "platforms": [
       {
@@ -331,7 +421,7 @@
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 49,
+        "views": 50,
         "follows": 0,
         "igReelsAvgWatchTime": 0,
         "igReelsVideoViewTotalTime": 0,
@@ -346,8 +436,8 @@
         "replays": 0,
         "reposts": 0,
         "videoDurationSeconds": 57,
-        "engagementRate": 2.04,
-        "lastUpdated": "2026-11-07T21:42:35Z"
+        "engagementRate": 2,
+        "lastUpdated": "2026-11-08T21:06:32Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=tQjr61TGpxk",
@@ -377,7 +467,7 @@
    "pagination": {
     "page": 1,
     "limit": 100,
-    "total": 4,
+    "total": 5,
     "pages": 1
    },
    "accounts": [
@@ -389,7 +479,7 @@
      "profilePicture": "https://yt3.ggpht.com/y4oKrEN6DeSzJpBrAaneK9v52GhPrNDR8ht2XzDZudc99SPCaaV7ekgVy1cpIysXkeUObZLmcg=s88-c-k-c0x00ffffff-no-rj",
      "profileId": "6aeeb4c85f291b6e352d4ebe",
      "followersCount": 0,
-     "followersLastUpdated": "2026-11-07T12:42:49.943Z"
+     "followersLastUpdated": "2026-11-08T09:10:02.848Z"
     }
    ],
    "hasAnalyticsAccess": true
@@ -405,13 +495,13 @@
      "displayName": "Katha Kosh",
      "profilePicture": "https://yt3.ggpht.com/y4oKrEN6DeSzJpBrAaneK9v52GhPrNDR8ht2XzDZudc99SPCaaV7ekgVy1cpIysXkeUObZLmcg=s88-c-k-c0x00ffffff-no-rj",
      "currentFollowers": 0,
-     "lastUpdated": "2026-11-07T12:42:49.943Z",
+     "lastUpdated": "2026-11-08T09:10:02.848Z",
      "growth": 0,
      "growthPercentage": 0,
-     "dataPoints": 1,
+     "dataPoints": 2,
      "accountStats": {
       "totalViews": 0,
-      "videoCount": 2
+      "videoCount": 4
      }
     }
    ],
@@ -420,12 +510,16 @@
      {
       "date": "2026-11-07",
       "followers": 0
+     },
+     {
+      "date": "2026-11-08",
+      "followers": 0
      }
     ]
    },
    "dateRange": {
     "from": "2025-01-01T00:00:00.000Z",
-    "to": "2026-11-07T23:59:59.999Z"
+    "to": "2026-11-08T23:59:59.999Z"
    },
    "granularity": "daily"
   }
@@ -433,19 +527,15 @@
  "upload_post": {
   "instagram": {
    "followers": 3,
-   "reach": 1932.0,
-   "views": 2172.0,
-   "impressions": 2172.0,
-   "profileViews": 71.0,
-   "likes": 60.0,
-   "comments": 4.0,
+   "reach": 2176.0,
+   "views": 2437.0,
+   "impressions": 2437.0,
+   "profileViews": 75.0,
+   "likes": 64.0,
+   "comments": 6.0,
    "shares": 2.0,
    "saves": 5.0,
    "reach_timeseries": [
-    {
-     "date": "2026-10-10",
-     "value": 0.0
-    },
     {
      "date": "2026-10-11",
      "value": 0.0
@@ -556,14 +646,18 @@
     },
     {
      "date": "2026-11-07",
-     "value": 350.0
+     "value": 360.0
+    },
+    {
+     "date": "2026-11-08",
+     "value": 234.0
     }
    ],
    "follower_demographics": {},
    "engaged_audience_demographics": {},
    "metric_type": "reach",
-   "accounts_engaged": 71.0,
-   "total_interactions": 74.0,
+   "accounts_engaged": 75.0,
+   "total_interactions": 80.0,
    "replies": 0.0,
    "reposts": 1.0,
    "follows_and_unfollows": 0.0,
@@ -594,17 +688,13 @@
   "youtube": {
    "followers": 0,
    "reach": 0,
-   "impressions": 82,
-   "likes": 1,
-   "comments": 2,
+   "impressions": 0,
+   "likes": 0,
+   "comments": 0,
    "shares": 0,
    "saves": 0,
    "profileViews": 0,
    "reach_timeseries": [
-    {
-     "date": "2026-10-09",
-     "value": 0
-    },
     {
      "date": "2026-10-10",
      "value": 0
@@ -719,7 +809,11 @@
     },
     {
      "date": "2026-11-07",
-     "value": 82
+     "value": 0
+    },
+    {
+     "date": "2026-11-08",
+     "value": 0
     }
    ],
    "watch_time_minutes": 0,
