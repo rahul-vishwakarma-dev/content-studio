@@ -15,8 +15,8 @@
  },
  "_usage": {
   "2026-11": {
-   "upload-post": 6,
-   "zernio": 1
+   "upload-post": 7,
+   "zernio": 2
   }
  },
  "03_hanuman_bhookh": {
@@ -69,5 +69,24 @@
    }
   ],
   "posted_at": "2026-11-08T10:22:48.169323+00:00"
+ },
+ "02_diwali": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "upload-post",
+    "at": "2026-11-08T18:30:40.718413+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-08T18:30:50.200875+00:00"
+   }
+  ],
+  "posted_at": "2026-11-08T18:30:50.200875+00:00"
  }
 }
