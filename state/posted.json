@@ -15,7 +15,7 @@
  },
  "_usage": {
   "2026-11": {
-   "upload-post": 5,
+   "upload-post": 6,
    "zernio": 1
   }
  },
@@ -56,5 +56,18 @@
    }
   ],
   "posted_at": "2026-11-07T18:17:18.123632+00:00"
+ },
+ "18_ram_mudrika": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "upload-post",
+    "at": "2026-11-08T10:22:48.169323+00:00"
+   }
+  ],
+  "posted_at": "2026-11-08T10:22:48.169323+00:00"
  }
 }
