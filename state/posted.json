@@ -15,7 +15,7 @@
  },
  "_usage": {
   "2026-11": {
-   "upload-post": 7,
+   "upload-post": 8,
    "zernio": 2
   }
  },
@@ -88,5 +88,18 @@
    }
   ],
   "posted_at": "2026-11-08T18:30:50.200875+00:00"
+ },
+ "19_lanka_dahan": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "upload-post",
+    "at": "2026-11-09T11:35:43.017272+00:00"
+   }
+  ],
+  "posted_at": "2026-11-09T11:35:43.017272+00:00"
  }
 }
