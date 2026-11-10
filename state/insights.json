@@ -1,24 +1,24 @@
 {
- "at": "2026-11-10T01:44:33+00:00",
+ "at": "2026-11-10T23:40:38+00:00",
  "zernio": {
   "posts": {
    "overview": {
-    "totalPosts": 5,
-    "publishedPosts": 5,
+    "totalPosts": 6,
+    "publishedPosts": 6,
     "scheduledPosts": 0,
-    "lastSync": "2026-11-10T00:03:48.162Z",
+    "lastSync": "2026-11-10T22:37:27.019Z",
     "dataStaleness": {
-     "staleAccountCount": 1,
-     "syncTriggered": true
+     "staleAccountCount": 0,
+     "syncTriggered": false
     }
    },
    "posts": [
     {
-     "_id": "6af0e458abdd26366b5bdd34",
-     "latePostId": "6af0bfd5382bab87a3e423ca",
-     "content": "दिवाली पर दीये क्यों जलाते हैं? 🪔 | अयोध्या की पहली दिवाली #shorts\n\nदिवाली पर दीये क्यों जलाते हैं? 🪔 | अयोध्या की पहली दिवाली\n\nचौदह वर्ष के वनवास के बाद जब श्री राम अयोध्या लौटे, तो पूरी नगरी दीयों से जगमगा उठी। 🪔\nअँधेरे पर प्रकाश की, और अधर्म पर धर्म की जीत।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #diwali #happydiwali #ayodhya #deepavali #shorts",
-     "publishedAt": "2026-11-08T18:31:12.000Z",
-     "scheduledFor": "2026-11-08T18:31:12.000Z",
+     "_id": "6af39ca6aa2b23b2ba5621f9",
+     "latePostId": "6af380bd477ccc4f0fad553e",
+     "content": "समुद्र के बीच हनुमान जी का रास्ता किसने रोका? 🌊 | सुरसा की कथा #shorts\n\nसमुद्र के बीच हनुमान जी का रास्ता किसने रोका? 🌊 | सुरसा की कथा\n\nसीता माता की खोज में समुद्र लांघते हनुमान जी की नागमाता सुरसा ने परीक्षा ली। 🌊\nहर लड़ाई बल से नहीं, बुद्धि से भी जीती जाती है।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #hanuman #sundarkand #jaibajrangbali #shorts",
+     "publishedAt": "2026-11-10T20:39:04.000Z",
+     "scheduledFor": "2026-11-10T20:39:04.000Z",
      "status": "published",
      "analytics": {
       "impressions": 0,
@@ -42,15 +42,18 @@
       "retentionCurve": {},
       "replays": 0,
       "reposts": 0,
-      "videoDurationSeconds": 65,
+      "totalViews": null,
+      "totalLikes": null,
+      "totalComments": null,
+      "videoDurationSeconds": 70,
       "engagementRate": 8.33,
-      "lastUpdated": "2026-11-10T00:03:48Z"
+      "lastUpdated": "2026-11-10T22:37:26Z"
      },
      "platforms": [
       {
        "platform": "youtube",
        "status": "published",
-       "platformPostId": "KVPNPkdrRaY",
+       "platformPostId": "fMph95WsnDk",
        "accountId": "6aeeb4f9fd0e2da1953068f2",
        "accountUsername": "kathaakoshofficial",
        "analytics": {
@@ -75,9 +78,108 @@
         "retentionCurve": {},
         "replays": 0,
         "reposts": 0,
-        "videoDurationSeconds": 65,
+        "totalViews": null,
+        "totalLikes": null,
+        "totalComments": null,
+        "videoDurationSeconds": 70,
         "engagementRate": 8.33,
-        "lastUpdated": "2026-11-10T00:03:48Z"
+        "lastUpdated": "2026-11-10T22:37:26Z"
+       },
+       "syncStatus": "synced",
+       "platformPostUrl": "https://www.youtube.com/watch?v=fMph95WsnDk",
+       "errorMessage": null,
+       "errorCode": null,
+       "isOwner": null
+      }
+     ],
+     "platform": "youtube",
+     "platformPostUrl": "https://www.youtube.com/watch?v=fMph95WsnDk",
+     "isExternal": true,
+     "isAd": false,
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "thumbnailUrl": "https://i.ytimg.com/vi/fMph95WsnDk/maxresdefault.jpg",
+     "mediaType": "video",
+     "mediaItems": [
+      {
+       "type": "video",
+       "url": null,
+       "thumbnail": "https://i.ytimg.com/vi/fMph95WsnDk/maxresdefault.jpg",
+       "mediaStatus": "unavailable",
+       "unavailableReason": "platform_withheld"
+      }
+     ]
+    },
+    {
+     "_id": "6af0e458abdd26366b5bdd34",
+     "latePostId": "6af0bfd5382bab87a3e423ca",
+     "content": "दिवाली पर दीये क्यों जलाते हैं? 🪔 | अयोध्या की पहली दिवाली #shorts\n\nदिवाली पर दीये क्यों जलाते हैं? 🪔 | अयोध्या की पहली दिवाली\n\nचौदह वर्ष के वनवास के बाद जब श्री राम अयोध्या लौटे, तो पूरी नगरी दीयों से जगमगा उठी। 🪔\nअँधेरे पर प्रकाश की, और अधर्म पर धर्म की जीत।\n\nकमेंट में लिखें — जय श्री राम 🚩\nऐसी ही कथाओं के लिए @kathaakoshofficial को फॉलो करें 🪔\n\n#ramayan #jaishreeram #shriram #hindumythology #sanatandharma #bhakti #kahani #diwali #happydiwali #ayodhya #deepavali #shorts",
+     "publishedAt": "2026-11-08T18:31:12.000Z",
+     "scheduledFor": "2026-11-08T18:31:12.000Z",
+     "status": "published",
+     "analytics": {
+      "impressions": 0,
+      "reach": 0,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 13,
+      "follows": 0,
+      "igReelsAvgWatchTime": 0,
+      "igReelsVideoViewTotalTime": 0,
+      "reelsSkipRate": 0,
+      "completionRate": 0,
+      "profileViews": 0,
+      "websiteClicks": 0,
+      "impressionSources": {},
+      "audienceTypes": {},
+      "audienceCountries": {},
+      "retentionCurve": {},
+      "replays": 0,
+      "reposts": 0,
+      "totalViews": null,
+      "totalLikes": null,
+      "totalComments": null,
+      "videoDurationSeconds": 65,
+      "engagementRate": 7.69,
+      "lastUpdated": "2026-11-10T22:37:26Z"
+     },
+     "platforms": [
+      {
+       "platform": "youtube",
+       "status": "published",
+       "platformPostId": "KVPNPkdrRaY",
+       "accountId": "6aeeb4f9fd0e2da1953068f2",
+       "accountUsername": "kathaakoshofficial",
+       "analytics": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 13,
+        "follows": 0,
+        "igReelsAvgWatchTime": 0,
+        "igReelsVideoViewTotalTime": 0,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "impressionSources": {},
+        "audienceTypes": {},
+        "audienceCountries": {},
+        "retentionCurve": {},
+        "replays": 0,
+        "reposts": 0,
+        "totalViews": null,
+        "totalLikes": null,
+        "totalComments": null,
+        "videoDurationSeconds": 65,
+        "engagementRate": 7.69,
+        "lastUpdated": "2026-11-10T22:37:26Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=KVPNPkdrRaY",
@@ -132,9 +234,12 @@
       "retentionCurve": {},
       "replays": 0,
       "reposts": 0,
+      "totalViews": null,
+      "totalLikes": null,
+      "totalComments": null,
       "videoDurationSeconds": 46,
       "engagementRate": 0,
-      "lastUpdated": "2026-11-10T00:03:48Z"
+      "lastUpdated": "2026-11-10T22:37:26Z"
      },
      "platforms": [
       {
@@ -165,9 +270,12 @@
         "retentionCurve": {},
         "replays": 0,
         "reposts": 0,
+        "totalViews": null,
+        "totalLikes": null,
+        "totalComments": null,
         "videoDurationSeconds": 46,
         "engagementRate": 0,
-        "lastUpdated": "2026-11-10T00:03:48Z"
+        "lastUpdated": "2026-11-10T22:37:26Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=wzmIpEUSOAg",
@@ -222,9 +330,12 @@
       "retentionCurve": {},
       "replays": 0,
       "reposts": 0,
+      "totalViews": null,
+      "totalLikes": null,
+      "totalComments": null,
       "videoDurationSeconds": 68,
       "engagementRate": 8.33,
-      "lastUpdated": "2026-11-10T00:03:48Z"
+      "lastUpdated": "2026-11-10T22:37:26Z"
      },
      "platforms": [
       {
@@ -255,9 +366,12 @@
         "retentionCurve": {},
         "replays": 0,
         "reposts": 0,
+        "totalViews": null,
+        "totalLikes": null,
+        "totalComments": null,
         "videoDurationSeconds": 68,
         "engagementRate": 8.33,
-        "lastUpdated": "2026-11-10T00:03:48Z"
+        "lastUpdated": "2026-11-10T22:37:26Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=VyjE46xA1xA",
@@ -312,9 +426,12 @@
       "retentionCurve": {},
       "replays": 0,
       "reposts": 0,
+      "totalViews": null,
+      "totalLikes": null,
+      "totalComments": null,
       "videoDurationSeconds": 50,
       "engagementRate": 8.7,
-      "lastUpdated": "2026-11-10T00:03:48Z"
+      "lastUpdated": "2026-11-10T22:37:26Z"
      },
      "platforms": [
       {
@@ -345,9 +462,12 @@
         "retentionCurve": {},
         "replays": 0,
         "reposts": 0,
+        "totalViews": null,
+        "totalLikes": null,
+        "totalComments": null,
         "videoDurationSeconds": 50,
         "engagementRate": 8.7,
-        "lastUpdated": "2026-11-10T00:03:48Z"
+        "lastUpdated": "2026-11-10T22:37:26Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=owwE2GCSioc",
@@ -402,9 +522,12 @@
       "retentionCurve": {},
       "replays": 0,
       "reposts": 0,
+      "totalViews": null,
+      "totalLikes": null,
+      "totalComments": null,
       "videoDurationSeconds": 57,
       "engagementRate": 2,
-      "lastUpdated": "2026-11-10T00:03:48Z"
+      "lastUpdated": "2026-11-10T22:37:26Z"
      },
      "platforms": [
       {
@@ -435,9 +558,12 @@
         "retentionCurve": {},
         "replays": 0,
         "reposts": 0,
+        "totalViews": null,
+        "totalLikes": null,
+        "totalComments": null,
         "videoDurationSeconds": 57,
         "engagementRate": 2,
-        "lastUpdated": "2026-11-10T00:03:48Z"
+        "lastUpdated": "2026-11-10T22:37:26Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=tQjr61TGpxk",
@@ -467,7 +593,7 @@
    "pagination": {
     "page": 1,
     "limit": 100,
-    "total": 5,
+    "total": 6,
     "pages": 1
    },
    "accounts": [
@@ -479,7 +605,7 @@
      "profilePicture": "https://yt3.ggpht.com/y4oKrEN6DeSzJpBrAaneK9v52GhPrNDR8ht2XzDZudc99SPCaaV7ekgVy1cpIysXkeUObZLmcg=s88-c-k-c0x00ffffff-no-rj",
      "profileId": "6aeeb4c85f291b6e352d4ebe",
      "followersCount": 0,
-     "followersLastUpdated": "2026-11-09T09:47:39.085Z"
+     "followersLastUpdated": "2026-11-10T12:37:30.292Z"
     }
    ],
    "hasAnalyticsAccess": true
@@ -495,12 +621,12 @@
      "displayName": "Katha Kosh",
      "profilePicture": "https://yt3.ggpht.com/y4oKrEN6DeSzJpBrAaneK9v52GhPrNDR8ht2XzDZudc99SPCaaV7ekgVy1cpIysXkeUObZLmcg=s88-c-k-c0x00ffffff-no-rj",
      "currentFollowers": 0,
-     "lastUpdated": "2026-11-09T09:47:39.085Z",
+     "lastUpdated": "2026-11-10T12:37:30.292Z",
      "growth": 0,
      "growthPercentage": 0,
-     "dataPoints": 3,
+     "dataPoints": 4,
      "accountStats": {
-      "totalViews": 121,
+      "totalViews": 139,
       "videoCount": 5
      }
     }
@@ -517,6 +643,10 @@
      },
      {
       "date": "2026-11-09",
+      "followers": 0
+     },
+     {
+      "date": "2026-11-10",
       "followers": 0
      }
     ]
@@ -535,19 +665,15 @@
  "upload_post": {
   "instagram": {
    "followers": 3,
-   "reach": 2362.0,
-   "views": 2640.0,
-   "impressions": 2640.0,
-   "profileViews": 83.0,
-   "likes": 71.0,
-   "comments": 7.0,
+   "reach": 2479.0,
+   "views": 2774.0,
+   "impressions": 2774.0,
+   "profileViews": 84.0,
+   "likes": 72.0,
+   "comments": 8.0,
    "shares": 2.0,
    "saves": 5.0,
    "reach_timeseries": [
-    {
-     "date": "2026-10-12",
-     "value": 0.0
-    },
     {
      "date": "2026-10-13",
      "value": 0.0
@@ -658,16 +784,20 @@
     },
     {
      "date": "2026-11-09",
-     "value": 129.0
+     "value": 131.0
+    },
+    {
+     "date": "2026-11-10",
+     "value": 115.0
     }
    ],
    "follower_demographics": {},
    "engaged_audience_demographics": {},
    "metric_type": "reach",
-   "accounts_engaged": 83.0,
-   "total_interactions": 88.0,
+   "accounts_engaged": 84.0,
+   "total_interactions": 91.0,
    "replies": 0.0,
-   "reposts": 1.0,
+   "reposts": 2.0,
    "follows_and_unfollows": 0.0,
    "profile_links_taps": 0.0,
    "breakdowns": {
@@ -694,10 +824,10 @@
    "primary_impressions_field": "reach"
   },
   "youtube": {
-   "followers": 0,
+   "followers": 1,
    "reach": 0,
-   "impressions": 19,
-   "likes": 0,
+   "impressions": 112,
+   "likes": 3,
    "comments": 0,
    "shares": 0,
    "saves": 0,
@@ -821,7 +951,7 @@
     },
     {
      "date": "2026-11-10",
-     "value": 0
+     "value": 93
     }
    ],
    "watch_time_minutes": 0,
