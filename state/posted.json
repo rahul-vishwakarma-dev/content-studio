@@ -15,7 +15,7 @@
  },
  "_usage": {
   "2026-11": {
-   "upload-post": 8,
+   "upload-post": 9,
    "zernio": 2
   }
  },
@@ -101,5 +101,18 @@
    }
   ],
   "posted_at": "2026-11-09T11:35:43.017272+00:00"
+ },
+ "20_jamvant": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "upload-post",
+    "at": "2026-11-10T11:16:35.371417+00:00"
+   }
+  ],
+  "posted_at": "2026-11-10T11:16:35.371417+00:00"
  }
 }
