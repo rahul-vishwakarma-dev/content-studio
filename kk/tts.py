@@ -126,6 +126,98 @@ def synth_edge(ep, workdir):
     return segs, out, t
 
 
+# ------------------------------------------------------------------ Gemini (expressive storyteller)
+GEM_MODELS = os.environ.get("KK_GEMINI_TTS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts").split(",")
+GEM_VOICE = os.environ.get("KK_GEMINI_VOICE", "Charon")
+GEM_STYLE = os.environ.get("KK_GEMINI_STYLE",
+    "Read this aloud in Hindi as a warm, deep-voiced kathavachak telling a devotional story to a family at night: "
+    "natural human storytelling, emotional and expressive, gentle pace, soft pauses after commas, "
+    "real wonder and devotion in the voice, never robotic or flat. Pause for about one and a half seconds "
+    "after each paragraph. Read exactly these words and nothing else:")
+
+
+def _gemini_pcm(text):
+    import base64, requests
+    key = os.environ["GEMINI_API_KEY"]; errs = []
+    for m in GEM_MODELS:
+        for attempt in range(2):
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m.strip()}:generateContent",
+                                  params={"key": key}, timeout=300, json={
+                    "contents": [{"parts": [{"text": text}]}],
+                    "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEM_VOICE}}}}})
+                if r.status_code == 429: errs.append(f"{m}: quota"); break
+                r.raise_for_status()
+                part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                pcm = np.frombuffer(base64.b64decode(part["data"]), dtype=np.int16).astype(np.float32) / 32768
+                rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "rate=24000")).group(1))
+                if rate != SR:
+                    pcm = np.interp(np.arange(0, len(pcm), rate / SR), np.arange(len(pcm)), pcm).astype(np.float32)
+                print("Gemini TTS model:", m, "voice:", GEM_VOICE)
+                return pcm
+            except Exception as e:
+                errs.append(f"{m}: {str(e)[:120]}")
+    raise RuntimeError("gemini tts failed: " + " | ".join(errs))
+
+
+def _pauses(a, min_gap):
+    """[(start, end)] of silent stretches (seconds) longer than min_gap."""
+    hop = int(0.01 * SR)
+    env = np.sqrt(np.convolve(a ** 2, np.ones(hop) / hop, mode="same"))[::hop]
+    quiet = env < max(0.004, np.percentile(env, 30) * 0.6)
+    out, i = [], 0
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]: j += 1
+            if (j - i) * 0.01 >= min_gap: out.append((i * 0.01, j * 0.01))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def synth_gemini(ep, workdir):
+    segs = [dict(s) for s in ep["segments"]]
+    a = _gemini_pcm(GEM_STYLE + "\n\n" + "\n\n".join(s["text"] for s in segs))
+    a = _trim(a); dur = len(a) / SR
+    gaps = [g for g in _pauses(a, 0.45) if 0.3 < g[0] < dur - 0.3]
+    need = len(segs) - 1
+    if len(gaps) < need:
+        raise RuntimeError(f"could not find {need} paragraph pauses (got {len(gaps)})")
+    # the longest pauses are paragraph breaks; keep them in time order
+    cut = sorted(sorted(gaps, key=lambda g: g[1] - g[0], reverse=True)[:need])
+    bounds = [0.0] + [(g0 + g1) / 2 for g0, g1 in cut] + [dur]
+    out, t = [np.zeros(int(0.5 * SR), dtype=np.float32)], 0.5
+    for i, s in enumerate(segs):
+        x = _trim(a[int(bounds[i] * SR): int(bounds[i + 1] * SR)])
+        d = len(x) / SR; words = s["text"].split()
+        # clause pauses inside the segment anchor the clause groups; words spread by length within a clause
+        clauses, cur = [], []
+        for w in words:
+            cur.append(w)
+            if re.search(r"[,।?!]$", w): clauses.append(cur); cur = []
+        if cur: clauses.append(cur)
+        inner = sorted(sorted(_pauses(x, 0.12), key=lambda g: g[1] - g[0], reverse=True)[:len(clauses) - 1])
+        if len(inner) == len(clauses) - 1:
+            spans = [(0.0, inner[0][0] if inner else d)] + [(inner[k][1], inner[k + 1][0] if k + 1 < len(inner) else d) for k in range(len(inner))]
+        else:
+            tot = sum(len("".join(c)) for c in clauses); spans, c0 = [], 0.0
+            for c in clauses:
+                c1 = c0 + d * len("".join(c)) / tot; spans.append((c0, c1)); c0 = c1
+        s["start"] = t; s["words"] = []
+        for c, (c0, c1) in zip(clauses, spans):
+            w8 = [len(w) + 2 for w in c]; tw = sum(w8); wt = c0
+            for w, k in zip(c, w8):
+                wd = (c1 - c0) * k / tw
+                s["words"].append([w, round(t + wt, 3), round(t + wt + wd, 3)]); wt += wd
+        s["lines"] = _lines_for(s["words"])
+        out += [x.astype(np.float32), np.zeros(int(SEG_GAP * SR), dtype=np.float32)]
+        t += d; s["end"] = t; t += SEG_GAP
+    return segs, out, t
+
+
 # ------------------------------------------------------------------ Kokoro
 def synth_kokoro(ep, models_dir, voice="hm_omega", speed=1.0):
     from kokoro_onnx import Kokoro
@@ -167,14 +259,18 @@ def synth_kokoro(ep, models_dir, voice="hm_omega", speed=1.0):
 
 
 def synth(ep, workdir, models_dir):
-    engine = "edge"
-    try:
-        if os.environ.get("KK_TTS", "edge") != "edge": raise RuntimeError("edge disabled")
-        segs, out, t = synth_edge(ep, workdir)
-    except Exception as e:
-        print("edge-tts unavailable, using Kokoro:", e)
-        engine = "kokoro"
-        segs, out, t = synth_kokoro(ep, models_dir)
+    """Most natural first: Gemini storyteller -> Microsoft neural (edge) -> Kokoro (offline)."""
+    order = os.environ.get("KK_TTS", "gemini,edge,kokoro").split(",")
+    if not os.environ.get("GEMINI_API_KEY") and "gemini" in order: order.remove("gemini")
+    fns = {"gemini": lambda: synth_gemini(ep, workdir), "edge": lambda: synth_edge(ep, workdir),
+           "kokoro": lambda: synth_kokoro(ep, models_dir)}
+    for engine in order:
+        try:
+            segs, out, t = fns[engine.strip()](); break
+        except Exception as e:
+            print(f"TTS {engine} unavailable:", e)
+    else:
+        raise RuntimeError("no TTS engine worked")
     sf.write(os.path.join(workdir, "voice.wav"), np.concatenate(out), SR)
     timing = {"segments": segs, "duration": t, "engine": engine}
     json.dump(timing, open(os.path.join(workdir, "timing.json"), "w"), ensure_ascii=False, indent=1)
