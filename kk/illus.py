@@ -39,6 +39,8 @@ class IllusRenderer(R.Renderer):
         self.story = [i for i, s in enumerate(self.segs) if s["bg"] != "cta"]
         last = self.imgs[-1].resize((W, H), Image.BILINEAR)
         self.cta_bg = Image.blend(last.filter(ImageFilter.GaussianBlur(14)), Image.new("RGB", (W, H), (20, 6, 4)), 0.45)
+        self.num = text_img(f"कथा #{ep['num']}", SANS(46), (255, 255, 255), stroke=4, stroke_fill=(120, 20, 10), glow=(0, 0, 0)) if ep.get("num") else None
+        self.next = text_img(f"अगली कथा: {ep['next_title']}", SANS(52), (255, 255, 255), stroke=5, stroke_fill=(10, 5, 5), glow=(0, 0, 0)) if ep.get("next_title") else None
         self.title_big = text_img(ep["title"], SERIF(108 if len(ep["title"]) < 16 else 86), GOLD, stroke=5, stroke_fill=(60, 15, 5), glow=(0, 0, 0))
 
     def _shot(self, k, lt, span):
@@ -76,6 +78,7 @@ class IllusRenderer(R.Renderer):
                 last = self._shot(len(self.imgs) - 1, t - self.segs[k]["start"], 6).convert("RGBA")
                 c = Image.blend(last, c, eio(lt / XF))
             self.cta(c, t, lt)
+            if self.next: paste(c, self.next, W / 2, 1180, 1, min(1, max(0, (lt - 0.8) / 0.4)))
             self.embers(c, t, (255, 230, 170), 0.9)
         else:
             vis = self._scene_at(t)
@@ -92,6 +95,7 @@ class IllusRenderer(R.Renderer):
         if t < 3.2 and seg.get("hook") or (i == 0 and t < 3.2):
             a = min(1, t / 0.4) * min(1, (3.2 - t) / 0.5)
             paste(c, self.title_big, W / 2, 330, 0.9 + 0.1 * eob(min(t / 0.5, 1)), a)
+            if self.num: paste(c, self.num, W / 2, 230, 1, a)
         self.caption(c, t, cy=1500)
         a = min(1, max(0, (self.dur - t) / 0.8)) * min(1, t / 0.35 + 0.2)
         if a < 0.999:

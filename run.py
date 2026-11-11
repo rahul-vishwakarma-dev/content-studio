@@ -53,6 +53,22 @@ def episodes():
     return {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))}
 
 
+def enrich(ep):
+    """Series hooks: episode number, a teaser for the next katha and a short CTA (keeps reels ~30-40 s)."""
+    eps = sorted(episodes().values(), key=slot_dt)
+    ids = [e["id"] for e in eps]
+    i = ids.index(ep["id"]) if ep["id"] in ids else 0
+    ep["num"] = i + 1
+    nxt = eps[i + 1] if i + 1 < len(eps) else None
+    ep["next_title"] = nxt["title"] if nxt else None
+    jay = ep.get("cta_title", "जय श्री राम")
+    for s in ep["segments"]:
+        if s["bg"] == "cta":
+            s["text"] = (f"{jay} लिखिए, और फॉलो कीजिए। अगली कथा, {ep['next_title']}।" if ep["next_title"]
+                         else f"{jay} लिखिए, और फॉलो कीजिए।")
+    return ep
+
+
 def slot_dt(ep):
     h, m = SLOT_TIME[ep.get("slot", "pm")]
     d = datetime.date.fromisoformat(ep["date"])
@@ -149,6 +165,7 @@ def main():
         return
 
     from kk import tts, music, render, illus, scenes
+    enrich(ep)
     print("Episode:", ep["id"], ep["title"], "->", platforms)
     work = os.path.join(ROOT, "build", ep["id"]); os.makedirs(work, exist_ok=True)
     out = os.path.join(ROOT, "build", f"katha_kosh_{ep['id']}.mp4")

@@ -8,9 +8,9 @@ import numpy as np, soundfile as sf
 
 SR = 24000
 CLAUSE_GAP = 0.14   # Kokoro only: pause after a comma-type break
-SEG_GAP = 0.35      # pause between segments
+SEG_GAP = 0.22      # pause between segments
 EDGE_VOICE = os.environ.get("KK_VOICE", "hi-IN-MadhurNeural")
-EDGE_RATE = os.environ.get("KK_VOICE_RATE", "-6%")
+EDGE_RATE = os.environ.get("KK_VOICE_RATE", "+4%")
 EDGE_PITCH = os.environ.get("KK_VOICE_PITCH", "-2Hz")
 
 
@@ -99,7 +99,7 @@ def _align(words, bounds, dur):
 
 def synth_edge(ep, workdir):
     segs = [dict(s) for s in ep["segments"]]
-    out, t = [np.zeros(int(0.5 * SR), dtype=np.float32)], 0.5
+    out, t = [np.zeros(int(0.15 * SR), dtype=np.float32)], 0.15
     for i, s in enumerate(segs):
         mp3 = os.path.join(workdir, f"seg{i:02d}.mp3")
         for attempt in range(3):
@@ -131,8 +131,8 @@ GEM_MODELS = os.environ.get("KK_GEMINI_TTS", "gemini-3.1-flash-tts-preview,gemin
 GEM_VOICE = os.environ.get("KK_GEMINI_VOICE", "Charon")
 GEM_STYLE = os.environ.get("KK_GEMINI_STYLE",
     "Read this aloud in Hindi as a warm, deep-voiced kathavachak telling a devotional story to a family at night: "
-    "natural human storytelling, emotional and expressive, gentle pace, soft pauses after commas, "
-    "real wonder and devotion in the voice, never robotic or flat. Pause for about one and a half seconds "
+    "natural human storytelling, emotional and expressive, lively engaging pace like a popular reels storyteller, short natural pauses after commas, "
+    "real wonder and devotion in the voice, never robotic or flat. Pause for about one second "
     "after each paragraph. Read exactly these words and nothing else:")
 
 
@@ -189,7 +189,7 @@ def synth_gemini(ep, workdir):
     # the longest pauses are paragraph breaks; keep them in time order
     cut = sorted(sorted(gaps, key=lambda g: g[1] - g[0], reverse=True)[:need])
     bounds = [0.0] + [(g0 + g1) / 2 for g0, g1 in cut] + [dur]
-    out, t = [np.zeros(int(0.5 * SR), dtype=np.float32)], 0.5
+    out, t = [np.zeros(int(0.15 * SR), dtype=np.float32)], 0.15
     for i, s in enumerate(segs):
         x = _trim(a[int(bounds[i] * SR): int(bounds[i + 1] * SR)])
         d = len(x) / SR; words = s["text"].split()

@@ -5,8 +5,10 @@ import os, time
 def build_caption(ep, handle):
     tags = " ".join(ep.get("tags", []))
     cta = ep.get("cta_line", "कमेंट में लिखें — जय श्री राम 🚩")
-    return (f"{ep['yt_title'].replace(' #shorts', '')}\n\n{ep['summary']}\n{ep['moral']}\n\n"
-            f"{cta}\nऐसी ही कथाओं के लिए {handle} को फॉलो करें 🪔\n\n{tags}")
+    num = f"कथा #{ep['num']} · " if ep.get("num") else ""
+    nxt = f"\n⏭️ अगली कथा: {ep['next_title']} — फॉलो करें ताकि छूटे नहीं!" if ep.get("next_title") else ""
+    return (f"{num}{ep['yt_title'].replace(' #shorts', '')}\n\n{ep['summary']}\n{ep['moral']}\n\n"
+            f"{cta}{nxt}\nऐसी ही कथाओं के लिए {handle} को फॉलो करें 🪔\n\n{tags}")
 
 
 def publish(ep, video_path, platforms, user, api_key, cover=None, ig_handle="@kathakosh_official", yt_handle="@KathaKosh"):
