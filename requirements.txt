@@ -5,3 +5,5 @@ pillow==12.3.0
 upload-post==2.14.0
 google-api-python-client==2.187.0
 google-auth==2.43.0
+edge-tts==7.2.3
+requests==2.32.5

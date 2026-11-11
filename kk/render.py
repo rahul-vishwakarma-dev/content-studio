@@ -758,9 +758,9 @@ def make_covers(ep, workdir):
     return vp, hp
 
 
-def render(ep, workdir, out_path, stills=None):
+def render(ep, workdir, out_path, stills=None, cls=None):
     timing = json.load(open(os.path.join(workdir, "timing.json")))
-    r = Renderer(ep, timing)
+    r = (cls or Renderer)(ep, timing)
     if stills:
         paths = []
         for ts in stills:

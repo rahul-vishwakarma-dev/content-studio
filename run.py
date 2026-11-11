@@ -148,7 +148,7 @@ def main():
         print("Nothing due. All slots are posted (or waiting for free-plan capacity).")
         return
 
-    from kk import tts, music, render
+    from kk import tts, music, render, illus, scenes
     print("Episode:", ep["id"], ep["title"], "->", platforms)
     work = os.path.join(ROOT, "build", ep["id"]); os.makedirs(work, exist_ok=True)
     out = os.path.join(ROOT, "build", f"katha_kosh_{ep['id']}.mp4")
@@ -156,6 +156,13 @@ def main():
         out = os.path.join(ROOT, ep["prebuilt"])
     else:
         models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
+        if not illus.scene_paths(ep) and scenes.available():
+            try:
+                scenes.prepare(ep)  # just-in-time art if the nightly job hasn't drawn it
+            except Exception as e:
+                print("Scene art unavailable, using classic look:", e)
+        if illus.scene_paths(ep):
+            render = illus; print("Look: illustrated scenes")
         tts.synth(ep, work, models)
         if a.stills is not None:
             for p in render.render(ep, work, None, stills=a.stills or [3, 15, 30]): print("still:", p)
