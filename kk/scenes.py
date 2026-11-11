@@ -17,11 +17,11 @@ W, H = 1080, 1920
 CF_IMG_MODEL = os.environ.get("KK_IMG_MODEL", "@cf/black-forest-labs/flux-2-klein-4b")
 CF_LLM_MODEL = os.environ.get("KK_LLM_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
 
-STYLE = ("Style: premium 2D flat vector animation still, Indian mythology storybook, clean bold shapes with subtle gradients, "
+STYLE = ("Style: premium 2D cel-shaded cartoon animation still (Indian animated series look), clean thick outlines, flat vector shading, NOT photorealistic, NOT 3D, Indian mythology storybook, clean bold shapes with subtle gradients, "
          "soft rim light, warm cinematic lighting with glowing diyas, rich saffron, maroon, gold and deep indigo palette, "
          "expressive faces, ornate traditional costumes and jewellery, detailed temple or forest backgrounds, "
-         "vertical 9:16 composition with the main subject in the upper two thirds, empty darker area at the bottom for subtitles. "
-         "No text, no letters, no watermark, no frame.")
+         "full-bleed vertical 9:16 composition, the painting fills the entire canvas edge to edge, main subject in the upper two thirds. "
+         "No text, no letters, no watermark, no frame, no borders, no black bars.")
 
 SYSTEM = """You are the art director of a Hindi devotional storytelling channel (Ramayan, Mahabharat, Puran).
 Given an episode script split into numbered segments, return STRICT JSON:
@@ -29,7 +29,9 @@ Given an episode script split into numbered segments, return STRICT JSON:
  "scenes": ["<prompt for segment 1>", "<prompt for segment 2>", ...]}
 Rules:
 - Exactly one scene per segment, same order. Each scene prompt 30-60 English words: who is in frame (by name AND short look), what they do, setting, camera framing (close-up / medium / wide), lighting and mood.
-- Show the key moment of that line so the images tell the story on their own. Vary framing between scenes.
+- Show exactly the moment that line describes, with only the characters that line (or the story at that point) involves; never add characters who are not there. Vary framing between scenes.
+- Hanuman and all vanaras have monkey faces (vanara), never a human face. Ravan has ten heads. Demons are stylised, not scary.
+- Fire, battle and danger are shown in a gentle storybook way (glow, smoke, silhouettes), never violent.
 - Deities are always shown respectfully, serene and dignified, with traditional iconography (Shiva: blue-grey skin, matted hair, crescent moon, trishul, Ganga; Krishna: blue skin, peacock feather, flute, yellow dhoti; Ram: blue-green skin, bow, saffron-gold attire; Hanuman: strong vanara with golden-orange fur, gada; Vishnu: four arms, chakra, conch). Never comical, never gore, no blood.
 - No text or letters in the image.
 Return only the JSON."""
@@ -82,8 +84,21 @@ def plan(ep):
 
 
 # ---------------------------------------------------------------- images
+def _trim_bars(im):
+    """Cut flat dark/light letterbox bands the model sometimes paints at the edges."""
+    import numpy as np
+    a = np.asarray(im.convert("L")).astype(float); rows = a.mean(1); var = a.std(1)
+    flat = (var < 6) & ((rows < 30) | (rows > 235))
+    b = len(rows)
+    while b > len(rows) * 0.5 and flat[b - 1]: b -= 1
+    t = 0
+    while t < len(rows) * 0.3 and flat[t]: t += 1
+    return im.crop((0, t, im.width, b)) if (t or b < len(rows)) else im
+
+
 def _fit(data):
-    im = Image.open(io.BytesIO(data)).convert("RGB")
+    im = Image.open(io.BytesIO(data)).convert("RGB") if isinstance(data, (bytes, bytearray)) else data.convert("RGB")
+    im = _trim_bars(im)
     s = max(W / im.width, H / im.height)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     x, y = (im.width - W) // 2, (im.height - H) // 2
@@ -118,6 +133,7 @@ def _poll_image(prompt, seed):
 def draw(prompt, seed, ref=None):
     errs = []
     for attempt in range(3):
+        if errs and "flagged" in errs[-1]: break
         if _cf()[0]:
             try:
                 return _fit(_cf_image(prompt, seed, ref))
@@ -162,7 +178,17 @@ def prepare(ep, budget=None):
         prompt = f"{sc}\nCharacters: {meta['characters']}\n{STYLE}"
         if ref is not None:
             prompt = "Keep the exact art style, colour palette and character designs of the reference image. " + prompt
-        im = draw(prompt, seed + i, ref)
+        try:
+            im = draw(prompt, seed + i, ref)
+        except RuntimeError as e:
+            if "flagged" not in str(e): raise
+            try:  # safety filter: retry once with a softer prompt and no reference
+                im = draw(f"{sc}\nGentle, peaceful, family-friendly devotional storybook scene.\n{STYLE}", seed + 100 + i)
+            except RuntimeError:
+                prev = os.path.join(d, f"scene_{i - 1:02d}.jpg") if i else None
+                if not prev or not os.path.exists(prev): raise
+                print("  flagged twice, reusing previous scene for", i)
+                im = Image.open(prev).transpose(Image.FLIP_LEFT_RIGHT)
         im.save(p, "JPEG", quality=90, optimize=True); n += 1
         if ref is None: ref = im
         print("  drew", p)
