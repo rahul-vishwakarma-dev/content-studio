@@ -111,8 +111,14 @@ def provider_has_room(st, prov):
     return st["_usage"].get(month_key(), {}).get(prov, 0) < cap
 
 
+def linked(st, prov, plat):
+    """False if the provider told us (within the last day) it has no account for this platform."""
+    t = st.get("_unlinked", {}).get(f"{prov}:{plat}")
+    return not t or (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(t)).total_seconds() > 86400
+
+
 def platform_has_room(st, plat):
-    return any(configured(p) and provider_has_room(st, p) for p in providers_for(plat))
+    return any(configured(p) and provider_has_room(st, p) and linked(st, p, plat) for p in providers_for(plat))
 
 
 def platform_slots(plat):
@@ -235,6 +241,8 @@ def do_episode(ep, platforms, st, a):
                 print(f"-- {plat}: {prov} not configured, skipping"); continue
             if not provider_has_room(st, prov):
                 print(f"-- {plat}: {prov} monthly cap reached, skipping"); continue
+            if not linked(st, prov, plat):
+                print(f"-- {plat}: no {plat} account linked on {prov}, skipping"); continue
             try:
                 print(f"--> {plat} via {prov}")
                 if prov == "upload-post":
@@ -263,7 +271,10 @@ def do_episode(ep, platforms, st, a):
                 break
             except Exception as e:
                 msg = f"{plat} via {prov} failed: {e}"; print("!!", msg); errors.append(msg)
-                if any(h in str(e).lower() for h in QUOTA_HINTS):
+                if "no connected" in str(e).lower() or "not connected" in str(e).lower():
+                    st.setdefault("_unlinked", {})[f"{prov}:{plat}"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+                    save_state(st); print(f"   {plat} not linked on {prov}: rechecking in 24h")
+                elif any(h in str(e).lower() for h in QUOTA_HINTS):
                     mark_exhausted(st, prov); print(f"   {prov} allowance used up: parked until next month")
                 else:
                     quota_only = False

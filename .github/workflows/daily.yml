@@ -207,6 +207,8 @@ jobs:
                   for m, d in v.items():
                       for p, n in d.items():
                           u.setdefault(m, {})[p] = max(u.get(m, {}).get(p, 0), n)
+              elif k.startswith('_'):
+                  cur[k] = {**cur.get(k, {}), **v}
               else:
                   c = cur.setdefault(k, {})
                   c['platforms'] = sorted(set(c.get('platforms', [])) | set(v.get('platforms', [])))
