@@ -16,12 +16,14 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 4
+   "zernio": 5,
+   "telegram": 3
   }
  },
  "03_hanuman_bhookh": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -34,9 +36,14 @@
     "platform": "youtube",
     "provider": "zernio",
     "at": "2026-11-07T18:08:51.360687+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-12T06:29:24.204650+00:00"
    }
   ],
-  "posted_at": "2026-11-07T18:08:51.360687+00:00"
+  "posted_at": "2026-11-12T06:29:24.204650+00:00"
  },
  "17_bal_hanuman_surya": {
   "platforms": [
@@ -104,19 +111,27 @@
  },
  "20_jamvant": {
   "platforms": [
-   "instagram"
+   "instagram",
+   "telegram"
   ],
   "log": [
    {
     "platform": "instagram",
     "provider": "upload-post",
     "at": "2026-11-10T11:16:35.371417+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-12T06:31:44.341754+00:00"
    }
   ],
-  "posted_at": "2026-11-10T11:16:35.371417+00:00"
+  "posted_at": "2026-11-12T06:31:44.341754+00:00"
  },
  "04_surasa": {
   "platforms": [
+   "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -124,9 +139,19 @@
     "platform": "youtube",
     "provider": "zernio",
     "at": "2026-11-10T20:38:27.510986+00:00"
+   },
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-12T06:38:10.786590+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-12T06:38:16.773806+00:00"
    }
   ],
-  "posted_at": "2026-11-10T20:38:27.510986+00:00"
+  "posted_at": "2026-11-12T06:38:16.773806+00:00"
  },
  "05_ahilya": {
   "platforms": [
