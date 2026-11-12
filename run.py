@@ -76,10 +76,16 @@ def slot_dt(ep):
 
 
 def wanted_platforms():
-    return [p.strip() for p in os.environ.get("KK_PLATFORMS", "instagram").split(",") if p.strip()]
+    """Main platforms plus free extras (Telegram, Threads). A platform with no credentials is simply skipped."""
+    ps = [p.strip() for p in os.environ.get("KK_PLATFORMS", "instagram").split(",") if p.strip()]
+    if not os.environ.get("KK_PLATFORMS_ONLY"):
+        ps += [p.strip() for p in os.environ.get("KK_EXTRA_PLATFORMS", "telegram,threads").split(",")
+               if p.strip() and p.strip() not in ps]
+    return ps
 
 
-NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN"}
+NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
+         "telegram": "TELEGRAM_BOT_TOKEN", "threads": "THREADS_ACCESS_TOKEN"}
 
 
 def configured(prov):
@@ -87,8 +93,10 @@ def configured(prov):
 
 
 def providers_for(plat):
-    default = {"instagram": "meta,upload-post,zernio", "youtube": "zernio,upload-post"}[plat]
-    env = {"instagram": "KK_IG_PROVIDERS", "youtube": "KK_YT_PROVIDERS"}[plat]
+    default = {"instagram": "meta,upload-post,zernio", "youtube": "zernio,upload-post",
+               "telegram": "telegram", "threads": "threads"}[plat]
+    env = {"instagram": "KK_IG_PROVIDERS", "youtube": "KK_YT_PROVIDERS",
+           "telegram": "KK_TG_PROVIDERS", "threads": "KK_TH_PROVIDERS"}[plat]
     return [x.strip() for x in os.environ.get(env, default).split(",") if x.strip()]
 
 
@@ -122,8 +130,8 @@ def platform_has_room(st, plat):
 
 
 def platform_slots(plat):
-    env = {"instagram": "KK_IG_SLOTS", "youtube": "KK_YT_SLOTS"}[plat]
-    default = {"instagram": "am,pm", "youtube": "pm"}[plat]
+    env = {"instagram": "KK_IG_SLOTS", "youtube": "KK_YT_SLOTS", "telegram": "KK_TG_SLOTS", "threads": "KK_TH_SLOTS"}[plat]
+    default = {"instagram": "am,pm", "youtube": "pm", "telegram": "am,pm", "threads": "am,pm"}[plat]
     return [x.strip() for x in os.environ.get(env, default).split(",") if x.strip()]
 
 
@@ -234,7 +242,7 @@ def do_episode(ep, platforms, st, a):
     ig_h = os.environ.get("KK_IG_HANDLE", "@kathakosh_official"); yt_h = os.environ.get("KK_HANDLE", "@KathaKosh")
     done, errors, hard = [], [], 0
     for plat in platforms:
-        cap = build_caption(ep, ig_h if plat == "instagram" else yt_h) + (" #reels" if plat == "instagram" else " #shorts")
+        cap = build_caption(ep, yt_h if plat == "youtube" else ig_h) + {"instagram": " #reels", "youtube": " #shorts"}.get(plat, "")
         ok = False; quota_only = True
         for prov in providers_for(plat):
             if not configured(prov):
@@ -256,6 +264,12 @@ def do_episode(ep, platforms, st, a):
                 elif prov == "meta" and plat == "instagram":
                     from kk import meta
                     meta.publish(ep, out, cap)
+                elif prov == "telegram":
+                    from kk import telegram
+                    telegram.publish(ep, out, cap, cover=covers[0])
+                elif prov == "threads":
+                    from kk import threads
+                    threads.publish(ep, out, cap)
                 elif prov == "api" and plat == "youtube":
                     from kk import youtube
                     youtube.upload(ep, out, cap)

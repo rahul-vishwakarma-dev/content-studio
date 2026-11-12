@@ -7,7 +7,9 @@ Uploads the local MP4 directly (resumable upload), no public URL needed.
 import json, os, time, urllib.parse, urllib.request
 
 VER = os.environ.get("META_GRAPH_VERSION", "v24.0")
-GRAPH = f"https://graph.facebook.com/{VER}"
+# Instagram-Login tokens (start with "IG") use graph.instagram.com; Facebook-Login Page tokens use graph.facebook.com
+_IG_LOGIN = os.environ.get("META_ACCESS_TOKEN", "").startswith("IG")
+GRAPH = f"https://graph.instagram.com/{VER}" if _IG_LOGIN else f"https://graph.facebook.com/{VER}"
 
 
 def _call(method, url, params=None, data=None, headers=None):
@@ -22,7 +24,8 @@ def _call(method, url, params=None, data=None, headers=None):
 
 
 def publish(ep, video_path, caption):
-    token = os.environ["META_ACCESS_TOKEN"]; ig = os.environ["META_IG_USER_ID"]
+    token = os.environ["META_ACCESS_TOKEN"]
+    ig = os.environ.get("META_IG_USER_ID") or _call("GET", f"{GRAPH}/me", {"fields": "user_id", "access_token": token}).get("user_id")
     c = _call("POST", f"{GRAPH}/{ig}/media", {
         "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
         "share_to_feed": "true", "thumb_offset": "0", "access_token": token})
