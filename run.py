@@ -138,6 +138,15 @@ def due_work(st):
     return out
 
 
+QUOTA_HINTS = ("monthly limit", "exceed", "quota", "limit of", "remaining this period", "upgrade")
+
+
+def mark_exhausted(st, prov):
+    """Provider says its allowance is used up: stop asking it until next month."""
+    u = st["_usage"].setdefault(month_key(), {}); u[prov] = max(u.get(prov, 0), caps().get(prov, 10 ** 9))
+    save_state(st)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
@@ -148,25 +157,43 @@ def main():
 
     if a.episode:
         ep, platforms = episodes()[a.episode], wanted_platforms()
-    else:
-        work_list = due_work(st)
-        print(f"IST {now_ist():%Y-%m-%d %H:%M} | usage {month_key()}: {st['_usage'].get(month_key(), {})} | caps {caps()}")
-        for e, m in work_list:
-            print(f"  due: {e['id']} ({e['date']} {e.get('slot', 'pm')}) -> {m}")
-        ep, platforms = (work_list[0] if work_list else (None, []))
+        done, blocked = do_episode(ep, platforms, st, a)
+        if not a.dry_run and a.stills is None and not done:
+            sys.exit("Nothing was posted this run.")
+        return
 
+    work_list = due_work(st)
+    print(f"IST {now_ist():%Y-%m-%d %H:%M} | usage {month_key()}: {st['_usage'].get(month_key(), {})} | caps {caps()}")
+    for e, m in work_list:
+        print(f"  due: {e['id']} ({e['date']} {e.get('slot', 'pm')}) -> {m}")
     if a.check:
         with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
-            gh.write(f"due={'true' if ep else 'false'}\n")
-        print("Due now:", f"{ep['id']} -> {platforms}" if ep else "nothing")
+            gh.write(f"due={'true' if work_list else 'false'}\n")
+        print("Due now:", f"{work_list[0][0]['id']} -> {work_list[0][1]}" if work_list else "nothing")
         return
-    if not ep:
+    if not work_list:
         print("Nothing due. All slots are posted (or waiting for free-plan capacity).")
         return
 
+    # Work through the backlog oldest-first. One stuck platform never blocks the others:
+    # a provider that reports its quota is used up is parked for the month and we move on.
+    tried, posted, failed = set(), 0, 0
+    for _ in range(int(os.environ.get("KK_MAX_EPISODES_PER_RUN", "3"))):
+        work_list = [(e, m) for e, m in due_work(st) if e["id"] not in tried]
+        if not work_list: break
+        ep, platforms = work_list[0]; tried.add(ep["id"])
+        done, hard_fail = do_episode(ep, platforms, st, a)
+        posted += len(done); failed += hard_fail
+        if a.dry_run: break
+    print(f"Run summary: posted {posted}, hard failures {failed}")
+    if posted == 0 and failed:
+        sys.exit("Nothing was posted this run.")
+
+
+def do_episode(ep, platforms, st, a):
     from kk import tts, music, render, illus, scenes
     enrich(ep)
-    print("Episode:", ep["id"], ep["title"], "->", platforms)
+    print("\nEpisode:", ep["id"], ep["title"], "->", platforms)
     work = os.path.join(ROOT, "build", ep["id"]); os.makedirs(work, exist_ok=True)
     out = os.path.join(ROOT, "build", f"katha_kosh_{ep['id']}.mp4")
     if ep.get("prebuilt") and not a.stills:
@@ -184,7 +211,7 @@ def main():
         if a.stills is not None:
             for p in render.render(ep, work, None, stills=a.stills or [3, 15, 30]): print("still:", p)
             print("Covers:", render.make_covers(ep, work))
-            return
+            return [], 0
         music.mix(work, seed=sum(map(ord, ep["id"])))
         render.render(ep, work, out)
     covers = (None, None)
@@ -194,14 +221,15 @@ def main():
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
         gh.write(f"video={out}\nepisode={ep['id']}\nbuild={work}\n")
     if a.dry_run:
-        return
+        return [], 0
 
     from kk.publish import publish, build_caption
     key = os.environ.get("UPLOAD_POST_API_KEY")
     ig_h = os.environ.get("KK_IG_HANDLE", "@kathakosh_official"); yt_h = os.environ.get("KK_HANDLE", "@KathaKosh")
-    done, errors = [], []
+    done, errors, hard = [], [], 0
     for plat in platforms:
         cap = build_caption(ep, ig_h if plat == "instagram" else yt_h) + (" #reels" if plat == "instagram" else " #shorts")
+        ok = False; quota_only = True
         for prov in providers_for(plat):
             if not configured(prov):
                 print(f"-- {plat}: {prov} not configured, skipping"); continue
@@ -231,14 +259,19 @@ def main():
                 rec.setdefault("log", []).append({"platform": plat, "provider": prov, "at": datetime.datetime.now(datetime.timezone.utc).isoformat()})
                 rec["posted_at"] = rec["log"][-1]["at"]
                 save_state(st)  # save after every success so nothing is double-posted
-                done.append(plat); print(f"OK {plat} via {prov}")
+                done.append(plat); ok = True; print(f"OK {plat} via {prov}")
                 break
             except Exception as e:
                 msg = f"{plat} via {prov} failed: {e}"; print("!!", msg); errors.append(msg)
+                if any(h in str(e).lower() for h in QUOTA_HINTS):
+                    mark_exhausted(st, prov); print(f"   {prov} allowance used up: parked until next month")
+                else:
+                    quota_only = False
+        if not ok and not quota_only:
+            hard += 1
     if errors:
         print("\n".join(["Problems:"] + errors))
-    if not done:
-        sys.exit("Nothing was posted this run.")
+    return done, hard
 
 
 if __name__ == "__main__":
