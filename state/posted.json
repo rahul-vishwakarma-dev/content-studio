@@ -16,8 +16,8 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 10,
-   "telegram": 7
+   "zernio": 11,
+   "telegram": 8
   }
  },
  "03_hanuman_bhookh": {
@@ -240,5 +240,24 @@
    }
   ],
   "posted_at": "2026-11-12T20:52:47.784327+00:00"
+ },
+ "23_kumbhkaran": {
+  "platforms": [
+   "instagram",
+   "telegram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-13T11:00:41.983904+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-13T11:01:10.372767+00:00"
+   }
+  ],
+  "posted_at": "2026-11-13T11:01:10.372767+00:00"
  }
 }
