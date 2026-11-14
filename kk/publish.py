@@ -3,7 +3,10 @@ import os, time
 
 
 def build_caption(ep, handle):
-    tags = " ".join(ep.get("tags", []))
+    # 5 focused hashtags beat 12 generic ones on Reels/Shorts
+    base = {"#hindumythology", "#sanatandharma", "#bhakti", "#kahani"}
+    tl = ep.get("tags", []); specific = [t for t in tl if t not in base]
+    tags = " ".join((specific + [t for t in tl if t in base])[:5])
     cta = ep.get("cta_line", "कमेंट में लिखें — जय श्री राम 🚩")
     num = f"कथा #{ep['num']} · " if ep.get("num") else ""
     nxt = f"\n⏭️ अगली कथा: {ep['next_title']} — फॉलो करें ताकि छूटे नहीं!" if ep.get("next_title") else ""

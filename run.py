@@ -64,8 +64,7 @@ def enrich(ep):
     jay = ep.get("cta_title", "जय श्री राम")
     for s in ep["segments"]:
         if s["bg"] == "cta":
-            s["text"] = (f"{jay} लिखिए, और फॉलो कीजिए। अगली कथा, {ep['next_title']}।" if ep["next_title"]
-                         else f"{jay} लिखिए, और फॉलो कीजिए।")
+            s["text"] = f"{jay} लिखिए, और फॉलो कीजिए।"  # next-katha teaser stays on screen + caption only
     return ep
 
 
@@ -135,6 +134,20 @@ def platform_slots(plat):
     return [x.strip() for x in os.environ.get(env, default).split(",") if x.strip()]
 
 
+def last_post_at(st, plat):
+    ts = [l["at"] for k, v in st.items() if not k.startswith("_") for l in v.get("log", []) if l.get("platform") == plat]
+    return datetime.datetime.fromisoformat(max(ts)) if ts else None
+
+
+def spaced(st, plat):
+    """Never post two reels minutes apart: Instagram/YouTube split reach between them. Keep a gap (default 3h)."""
+    gap = float(os.environ.get("KK_MIN_GAP_HOURS", "3"))
+    if plat in ("telegram",) or gap <= 0:
+        return True
+    last = last_post_at(st, plat)
+    return not last or (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() >= gap * 3600
+
+
 def due_work(st):
     """[(episode, [missing platforms with capacity])], oldest slot first."""
     now = now_ist(); out = []
@@ -146,7 +159,7 @@ def due_work(st):
             continue  # too old to post late (e.g. a Diwali katha weeks after Diwali)
         have = set(st.get(ep["id"], {}).get("platforms", []))
         missing = [p for p in wanted_platforms() if p not in have and ep.get("slot", "pm") in platform_slots(p)
-                   and platform_has_room(st, p)]
+                   and platform_has_room(st, p) and spaced(st, p)]
         if missing:
             out.append((ep, missing))
     return out

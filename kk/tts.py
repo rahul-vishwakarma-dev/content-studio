@@ -10,7 +10,7 @@ SR = 24000
 CLAUSE_GAP = 0.14   # Kokoro only: pause after a comma-type break
 SEG_GAP = 0.22      # pause between segments
 EDGE_VOICE = os.environ.get("KK_VOICE", "hi-IN-MadhurNeural")
-EDGE_RATE = os.environ.get("KK_VOICE_RATE", "+4%")
+EDGE_RATE = os.environ.get("KK_VOICE_RATE", "+10%")
 EDGE_PITCH = os.environ.get("KK_VOICE_PITCH", "-2Hz")
 
 
@@ -131,7 +131,7 @@ GEM_MODELS = os.environ.get("KK_GEMINI_TTS", "gemini-3.1-flash-tts-preview,gemin
 GEM_VOICE = os.environ.get("KK_GEMINI_VOICE", "Charon")
 GEM_STYLE = os.environ.get("KK_GEMINI_STYLE",
     "Read this aloud in Hindi as a warm, deep-voiced kathavachak telling a devotional story to a family at night: "
-    "natural human storytelling, emotional and expressive, lively engaging pace like a popular reels storyteller, short natural pauses after commas, "
+    "natural human storytelling, emotional and expressive, brisk, gripping pace like a top Instagram reels storyteller (no dragging), with suspense in the voice, short natural pauses after commas, "
     "real wonder and devotion in the voice, never robotic or flat. Pause for about one second "
     "after each paragraph. Read exactly these words and nothing else:")
 
