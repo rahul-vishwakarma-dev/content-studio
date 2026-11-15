@@ -1,0 +1,61 @@
+{
+ "id": "88_ganesh_kuber",
+ "title": "कुबेर का घमंड",
+ "title_en": "Kubera's Pride",
+ "subtitle": "गणेश जी की भूख",
+ "hook_en": "THE GOD OF *WEALTH* COULDN'T FEED A *CHILD*",
+ "yt_title": "The God Of Wealth Couldn'T Feed A Child 😲 | कुबेर का घमंड #shorts",
+ "summary": "The god of wealth could not feed one small child.\nधन के देवता कुबेर, एक छोटे बालक का, पेट तक नहीं भर सके।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#ganesha",
+  "#kuber",
+  "#shiva",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "धन के देवता कुबेर, एक छोटे बालक का, पेट तक नहीं भर सके।",
+   "en": "The god of *wealth* could not feed one small *child*.",
+   "bg": "palace",
+   "icon": "thali",
+   "hook": true
+  },
+  {
+   "text": "कुबेर को अपने धन पर घमंड था। उन्होंने शिव को, भव्य भोज का न्योता दिया।",
+   "en": "*Kubera* was proud of his riches. He invited Shiva to a grand feast.",
+   "bg": "palace",
+   "icon": "crown"
+  },
+  {
+   "text": "शिव ने कहा, मैं नहीं, मेरा बेटा गणेश आएगा।",
+   "en": "Shiva said: I won't come — send my son *Ganesha*.",
+   "bg": "mountain",
+   "icon": "trishul"
+  },
+  {
+   "text": "गणेश जी खाते गए, खाते गए। पूरा भंडार खत्म, पर भूख नहीं मिटी।",
+   "en": "Ganesha ate the feast, the stores, *everything* — still *hungry*.",
+   "bg": "palace",
+   "icon": "thali_empty"
+  },
+  {
+   "text": "हारकर कुबेर शिव के पास पहुँचे। शिव ने, प्रेम से, एक मुट्ठी चावल दिए। गणेश जी तृप्त हो गए।",
+   "en": "Shiva gave one handful of rice, with *love*. Ganesha was finally *full*.",
+   "bg": "divine",
+   "icon": "kalash"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय गणेश",
+ "cta_line": "कमेंट में लिखें — जय गणेश 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-28",
+ "slot": "pm"
+}

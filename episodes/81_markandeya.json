@@ -1,0 +1,61 @@
+{
+ "id": "81_markandeya",
+ "title": "मार्कण्डेय",
+ "title_en": "Markandeya",
+ "subtitle": "जिसने यम को लौटाया",
+ "hook_en": "THE BOY WHO SENT *DEATH* BACK",
+ "yt_title": "The Boy Who Sent Death Back 😲 | मार्कण्डेय #shorts",
+ "summary": "A sixteen-year-old boy who sent Yamraj back empty-handed.\nएक सोलह साल का बालक, जिसने यमराज को भी, खाली हाथ लौटा दिया।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#markandeya",
+  "#mahamrityunjaya",
+  "#shiva",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक सोलह साल का बालक, जिसने यमराज को भी, खाली हाथ लौटा दिया।",
+   "en": "A sixteen-year-old boy who sent *Yamraj* back *empty-handed*.",
+   "bg": "night",
+   "icon": "diya",
+   "hook": true
+  },
+  {
+   "text": "ऋषि मृकंडु को वरदान मिला, पुत्र बहुत ज्ञानी होगा, पर आयु केवल सोलह वर्ष।",
+   "en": "His parents were told: a *brilliant* son, but only sixteen *years*.",
+   "bg": "forest",
+   "icon": "lotus"
+  },
+  {
+   "text": "सोलहवें जन्मदिन पर, मार्कण्डेय शिवलिंग से लिपटकर, महामृत्युंजय जपने लगे।",
+   "en": "On that day, *Markandeya* hugged the Shivling and chanted *Mahamrityunjaya*.",
+   "bg": "divine",
+   "icon": "trishul"
+  },
+  {
+   "text": "यमराज आए, और अपना पाश फेंका। पर वो, शिवलिंग पर भी जा गिरा।",
+   "en": "Yamraj threw his *noose* — and it fell around the Shivling too.",
+   "bg": "night",
+   "icon": "serpent"
+  },
+  {
+   "text": "शिवलिंग से महाकाल प्रकट हुए। यमराज लौट गए, और मार्कण्डेय, चिरंजीवी हो गए।",
+   "en": "Shiva burst out as *Mahakal*. Death retreated. The boy became *immortal*.",
+   "bg": "divine",
+   "icon": "trishul"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "cta_line": "कमेंट में लिखें — हर हर महादेव 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-25",
+ "slot": "am"
+}

@@ -1,0 +1,61 @@
+{
+ "id": "66_ganga_putra",
+ "title": "गंगा के सात पुत्र",
+ "title_en": "Ganga's Seven Sons",
+ "subtitle": "भीष्म के जन्म का रहस्य",
+ "hook_en": "SHE GAVE *SEVEN SONS* TO THE RIVER",
+ "yt_title": "She Gave Seven Sons To The River 😲 | गंगा के सात पुत्र #shorts",
+ "summary": "A mother who gave her seven newborn sons to the river.\nएक माँ, जिसने अपने सात नवजात बेटों को, खुद नदी को सौंप दिया।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#ganga",
+  "#bhishma",
+  "#mahabharat",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक माँ, जिसने अपने सात नवजात बेटों को, खुद नदी को सौंप दिया।",
+   "en": "A mother who gave her seven newborn sons to the *river*.",
+   "bg": "river",
+   "icon": "lotus",
+   "hook": true
+  },
+  {
+   "text": "राजा शांतनु ने गंगा से विवाह किया, एक शर्त पर, वे कभी कुछ नहीं पूछेंगे।",
+   "en": "King Shantanu married *Ganga* on one condition: never *question* her.",
+   "bg": "palace",
+   "icon": "ring"
+  },
+  {
+   "text": "हर बेटे के जन्म पर, गंगा उसे नदी में ले जातीं। सात बार। शांतनु चुप रहे।",
+   "en": "With every birth, she took the baby to the river. *Seven* times. He stayed *silent*.",
+   "bg": "river",
+   "icon": "kalash"
+  },
+  {
+   "text": "आठवें बेटे पर, शांतनु से रहा न गया। तब गंगा ने रहस्य बताया।",
+   "en": "At the *eighth*, he finally stopped her. Then Ganga revealed the *secret*.",
+   "bg": "river",
+   "icon": "star"
+  },
+  {
+   "text": "वे आठ वसु थे, एक श्राप से जन्मे। गंगा ने उन्हें मुक्ति दी। आठवें बचे, और बने, भीष्म।",
+   "en": "They were eight *Vasus*, cursed to be born. She freed them. The eighth lived — *Bhishma*.",
+   "bg": "divine",
+   "icon": "bow"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय गंगा मैया",
+ "cta_line": "कमेंट में लिखें — जय गंगा मैया 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-17",
+ "slot": "pm"
+}

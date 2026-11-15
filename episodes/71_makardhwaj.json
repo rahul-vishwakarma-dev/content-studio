@@ -1,0 +1,61 @@
+{
+ "id": "71_makardhwaj",
+ "title": "हनुमान का पुत्र",
+ "title_en": "Hanuman's Son",
+ "subtitle": "मकरध्वज",
+ "hook_en": "HANUMAN HAD A *SON*",
+ "yt_title": "Hanuman Had A Son 😲 | हनुमान का पुत्र #shorts",
+ "summary": "Hanuman was a lifelong brahmachari. Yet he had a son.\nहनुमान जी ब्रह्मचारी थे। फिर भी, उनका एक पुत्र था।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#makardhwaj",
+  "#hanuman",
+  "#ramayan",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "हनुमान जी ब्रह्मचारी थे। फिर भी, उनका एक पुत्र था।",
+   "en": "Hanuman was a lifelong *brahmachari*. Yet he had a *son*.",
+   "bg": "dusk_sky",
+   "icon": "gada",
+   "hook": true
+  },
+  {
+   "text": "लंका जलाने के बाद, हनुमान जी ने समुद्र में, अपनी पूँछ की आग बुझाई।",
+   "en": "After burning Lanka, he cooled his blazing *tail* in the ocean.",
+   "bg": "sea",
+   "icon": "diya"
+  },
+  {
+   "text": "उनके पसीने की एक बूँद, एक विशाल मछली ने निगल ली।",
+   "en": "A drop of his *sweat* was swallowed by a giant *fish*.",
+   "bg": "sea",
+   "icon": "star"
+  },
+  {
+   "text": "उसी से जन्मा, मकरध्वज। जो बड़ा होकर, पाताल के द्वार का रक्षक बना।",
+   "en": "From it was born *Makardhwaj* — who became guardian of *Patal*.",
+   "bg": "night",
+   "icon": "gada"
+  },
+  {
+   "text": "जब हनुमान राम-लक्ष्मण को बचाने पाताल पहुँचे, तो द्वार पर, उनका अपना बेटा खड़ा था।",
+   "en": "When Hanuman came to rescue Ram, the guard at the gate was his own *son*.",
+   "bg": "night",
+   "icon": "bow"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय बजरंगबली",
+ "cta_line": "कमेंट में लिखें — जय बजरंगबली 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-20",
+ "slot": "am"
+}

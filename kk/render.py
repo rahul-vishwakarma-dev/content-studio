@@ -16,6 +16,14 @@ NOTO = os.environ.get("KK_FONT_DIR", "/usr/share/fonts/truetype/noto/")
 SERIF = lambda s: ImageFont.truetype(NOTO + "NotoSerifDevanagari-Bold.ttf", s)
 SANS = lambda s: ImageFont.truetype(NOTO + "NotoSansDevanagari-Bold.ttf", s)
 LATIN = lambda s: ImageFont.truetype(NOTO + "NotoSans-Bold.ttf", s)
+_CZ = {}
+def CINZEL(s, w=b"Bold"):
+    """Classical serif caps for English captions (fonts/Cinzel.ttf, OFL)."""
+    if (s, w) not in _CZ:
+        f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts", "Cinzel.ttf"), s)
+        f.set_variation_by_name(w); _CZ[(s, w)] = f
+    return _CZ[(s, w)]
+TEAL = (78, 222, 205)
 GOLD = (255, 196, 74); SAFFRON = (255, 140, 30); CREAM = (255, 244, 220); INK = (28, 14, 16)
 HANDLE = os.environ.get("KK_HANDLE", "@KathaKosh")
 
@@ -533,7 +541,53 @@ class Renderer:
         self._lines[key] = im
         return im
 
+    def en_img(self, chunk, size=96):
+        """One caption chunk: centred serif caps, soft shadow, highlighted word in teal; wraps to 2 lines."""
+        key = ("en", tuple(chunk), size)
+        if key in self._lines: return self._lines[key]
+        f = CINZEL(size); d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        sp = d.textlength(" ", font=f) + 6
+        rows, cur, cw = [], [], 0
+        for w, h in chunk:
+            ww = d.textlength(w, font=f)
+            if cur and cw + sp + ww > W - 160: rows.append(cur); cur, cw = [], 0
+            cur.append((w, h, ww)); cw += ww + (sp if len(cur) > 1 else 0)
+        rows.append(cur)
+        lh = int(size * 1.22); pad = 40
+        wid = int(max(sum(x[2] for x in r) + sp * (len(r) - 1) for r in rows)) + pad * 2
+        im = Image.new("RGBA", (wid, lh * len(rows) + pad * 2), (0, 0, 0, 0))
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); dr = ImageDraw.Draw(im)
+        for pass_ in (0, 1):
+            for ri, r in enumerate(rows):
+                rw = sum(x[2] for x in r) + sp * (len(r) - 1); x = (wid - rw) / 2; y = pad + ri * lh + size * 0.92
+                for w, h, ww in r:
+                    if pass_ == 0:
+                        sd.text((x, y + 5), w, font=f, fill=(0, 0, 0, 235), anchor="ls", stroke_width=9, stroke_fill=(0, 0, 0, 235))
+                    else:
+                        dr.text((x, y), w, font=f, fill=TEAL if h else (255, 250, 238), anchor="ls", stroke_width=3, stroke_fill=(20, 14, 22))
+                    x += ww + sp
+            if pass_ == 0: im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+        self._lines[key] = im
+        return im
+
+    def en_caption(self, c, t, cy):
+        from kk import english
+        for si, s in enumerate(self.segs):
+            if not s.get("en") or not (s["start"] - 0.05 <= t <= s["end"] + 0.4): continue
+            if "_en" not in s: s["_en"] = english.timed(s)
+            ts = s["_en"]
+            for k, (st, en, ch) in enumerate(ts):
+                nxt = ts[k + 1][0] if k + 1 < len(ts) else en + 0.4
+                if st - 0.05 <= t < nxt:
+                    im = self.en_img(ch)
+                    p = min(1, max(0, (t - st) / 0.16))
+                    paste(c, im, W / 2, cy + 18 * (1 - eo(p)), min(1.0, (W - 90) / im.width), eo(p))
+                    return True
+            return True
+        return False
+
     def caption(self, c, t, cy=1560):
+        if self.en_caption(c, t, getattr(self, "en_cy", cy)): return
         for si, s in enumerate(self.segs):
             if not (s["start"] - 0.05 <= t <= s["end"] + 0.4): continue
             words = s["words"]

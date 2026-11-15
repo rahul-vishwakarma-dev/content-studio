@@ -1,0 +1,61 @@
+{
+ "id": "73_narad_vanar",
+ "title": "नारद का श्राप",
+ "title_en": "Narad's Curse",
+ "subtitle": "राम-सीता वियोग का रहस्य",
+ "hook_en": "ONE *CURSE* SEPARATED RAM AND SITA",
+ "yt_title": "One Curse Separated Ram And Sita 😲 | नारद का श्राप #shorts",
+ "summary": "One curse is why Ram was separated from Sita.\nएक श्राप, जिसकी वजह से, श्री राम को सीता से बिछड़ना पड़ा।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#narad",
+  "#vishnu",
+  "#ramayan",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक श्राप, जिसकी वजह से, श्री राम को सीता से बिछड़ना पड़ा।",
+   "en": "One *curse* is why Ram was *separated* from Sita.",
+   "bg": "dusk_sky",
+   "icon": "bow",
+   "hook": true
+  },
+  {
+   "text": "नारद मुनि को घमंड हो गया, कि उन्होंने इच्छाओं पर विजय पा ली है।",
+   "en": "Narad muni grew *proud* — he believed he had conquered desire.",
+   "bg": "sky",
+   "icon": "star"
+  },
+  {
+   "text": "फिर एक राजकुमारी के स्वयंवर में, उन्होंने विष्णु से, उनका सुंदर रूप माँगा।",
+   "en": "At a princess's swayamvar, he asked Vishnu for his *handsome* face.",
+   "bg": "palace",
+   "icon": "ring"
+  },
+  {
+   "text": "विष्णु ने, उनके भले के लिए, उन्हें बंदर का मुख दे दिया। सभा हँस पड़ी।",
+   "en": "Vishnu gave him a *monkey's* face — for his own good. The court *laughed*.",
+   "bg": "palace",
+   "icon": "crown"
+  },
+  {
+   "text": "क्रोधित नारद ने श्राप दिया, तुम भी पत्नी से बिछड़ोगे, और बंदर ही तुम्हारी मदद करेंगे।",
+   "en": "Narad cursed: you'll lose your *wife*, and only *monkeys* will help you.",
+   "bg": "divine",
+   "icon": "chakra"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "cta_line": "कमेंट में लिखें — जय श्री राम 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-21",
+ "slot": "am"
+}

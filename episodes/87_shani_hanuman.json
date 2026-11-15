@@ -1,0 +1,61 @@
+{
+ "id": "87_shani_hanuman",
+ "title": "शनि और हनुमान",
+ "title_en": "Shani and Hanuman",
+ "subtitle": "तेल चढ़ाने का रहस्य",
+ "hook_en": "WHY *OIL* ON SATURDAYS?",
+ "yt_title": "Why Oil On Saturdays? 😲 | शनि और हनुमान #shorts",
+ "summary": "Why offer oil to Hanuman on Saturdays? Shani Dev made a promise.\nशनिवार को हनुमान जी को, तेल क्यों चढ़ाते हैं? ये वचन, शनिदेव ने दिया था।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#shanidev",
+  "#hanuman",
+  "#saturday",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "शनिवार को हनुमान जी को, तेल क्यों चढ़ाते हैं? ये वचन, शनिदेव ने दिया था।",
+   "en": "Why offer *oil* to Hanuman on Saturdays? Shani Dev made a *promise*.",
+   "bg": "night",
+   "icon": "diya",
+   "hook": true
+  },
+  {
+   "text": "रावण ने, सभी ग्रहों को, लंका में कैद कर रखा था। शनिदेव भी वहीं बंदी थे।",
+   "en": "Ravan had imprisoned all the *planets* in Lanka — Shani too.",
+   "bg": "night",
+   "icon": "star"
+  },
+  {
+   "text": "लंका जलाते समय, हनुमान जी ने, शनिदेव को मुक्त कराया।",
+   "en": "While burning Lanka, Hanuman set *Shani* free.",
+   "bg": "dusk_sky",
+   "icon": "gada"
+  },
+  {
+   "text": "शनिदेव के शरीर पर, गहरे घाव थे। हनुमान जी ने, उन पर तेल लगाया, और दर्द दूर हुआ।",
+   "en": "His wounds were deep. Hanuman soothed them with *oil*.",
+   "bg": "night",
+   "icon": "kalash"
+  },
+  {
+   "text": "शनिदेव ने वचन दिया, जो हनुमान को तेल चढ़ाएगा, उसे मैं कभी कष्ट नहीं दूँगा।",
+   "en": "Shani vowed: whoever offers Hanuman oil, I will never *trouble*.",
+   "bg": "divine",
+   "icon": "diya"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय बजरंगबली",
+ "cta_line": "कमेंट में लिखें — जय बजरंगबली 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-28",
+ "slot": "am"
+}

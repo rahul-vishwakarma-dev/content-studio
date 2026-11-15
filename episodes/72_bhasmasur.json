@@ -1,0 +1,61 @@
+{
+ "id": "72_bhasmasur",
+ "title": "भस्मासुर",
+ "title_en": "Bhasmasur",
+ "subtitle": "मोहिनी का नृत्य",
+ "hook_en": "ONE TOUCH = *ASH*",
+ "yt_title": "One Touch = Ash 😲 | भस्मासुर #shorts",
+ "summary": "A demon got a boon: whoever's head he touched would turn to ash.\nएक असुर को वरदान मिला, जिसके सिर पर हाथ रखे, वो भस्म हो जाए।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#bhasmasur",
+  "#mohini",
+  "#shiva",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक असुर को वरदान मिला, जिसके सिर पर हाथ रखे, वो भस्म हो जाए।",
+   "en": "A demon got a boon: whoever's head he touched would turn to *ash*.",
+   "bg": "night",
+   "icon": "diya",
+   "hook": true
+  },
+  {
+   "text": "ये वरदान उसे शिव से मिला। और फिर, वो शिव पर ही हाथ रखने दौड़ा।",
+   "en": "He got it from *Shiva* — then ran to test it on Shiva *himself*.",
+   "bg": "mountain",
+   "icon": "trishul"
+  },
+  {
+   "text": "शिव को भी वहाँ से जाना पड़ा। तब विष्णु, एक सुंदर स्त्री, मोहिनी बनकर आए।",
+   "en": "Shiva had to *vanish*. Then Vishnu came as *Mohini*, the enchantress.",
+   "bg": "divine",
+   "icon": "lotus"
+  },
+  {
+   "text": "मोहिनी ने कहा, मेरे साथ नृत्य करो। जैसा मैं करूँ, वैसा ही करना।",
+   "en": "Mohini said: *dance* with me. Copy every *move*.",
+   "bg": "palace",
+   "icon": "flute"
+  },
+  {
+   "text": "नाचते-नाचते, मोहिनी ने सिर पर हाथ रखा। भस्मासुर ने भी रखा, और खुद भस्म हो गया।",
+   "en": "She touched her own head. He *copied* — and turned to *ash*.",
+   "bg": "divine",
+   "icon": "diya"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "cta_line": "कमेंट में लिखें — हर हर महादेव 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-20",
+ "slot": "pm"
+}

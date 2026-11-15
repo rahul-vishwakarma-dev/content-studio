@@ -1,0 +1,61 @@
+{
+ "id": "65_shanta",
+ "title": "राम की बहन",
+ "title_en": "Ram's Sister",
+ "subtitle": "शांता की अनकही कथा",
+ "hook_en": "RAM HAD AN *ELDER SISTER*",
+ "yt_title": "Ram Had An Elder Sister 😲 | राम की बहन #shorts",
+ "summary": "Shri Ram had an elder sister. Almost nobody talks about her.\nश्री राम की एक बड़ी बहन भी थीं, जिनके बारे में, बहुत कम लोग जानते हैं।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#shanta",
+  "#ramayan",
+  "#untoldstories",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "श्री राम की एक बड़ी बहन भी थीं, जिनके बारे में, बहुत कम लोग जानते हैं।",
+   "en": "Shri Ram had an elder *sister*. Almost *nobody* talks about her.",
+   "bg": "palace",
+   "icon": "crown",
+   "hook": true
+  },
+  {
+   "text": "उनका नाम था शांता। राजा दशरथ और रानी कौशल्या की पहली संतान।",
+   "en": "Her name was *Shanta* — the first child of Dasharath and Kaushalya.",
+   "bg": "palace",
+   "icon": "lotus"
+  },
+  {
+   "text": "दशरथ ने उन्हें, अपने मित्र, अंगदेश के राजा रोमपाद को, गोद दे दिया।",
+   "en": "Dasharath gave her to his friend, King *Rompad*, to raise as his own.",
+   "bg": "palace",
+   "icon": "ring"
+  },
+  {
+   "text": "बड़ी होकर, शांता का विवाह हुआ, महान ऋषि शृंगी से।",
+   "en": "Shanta grew up and married the great sage *Rishyashringa*.",
+   "bg": "forest",
+   "icon": "kalash"
+  },
+  {
+   "text": "और उन्हीं ऋषि ने, पुत्रकामेष्टि यज्ञ कराया, जिससे राम का जन्म हुआ।",
+   "en": "That sage performed the *yagna* that brought *Ram* into this world.",
+   "bg": "divine",
+   "icon": "diya"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "cta_line": "कमेंट में लिखें — जय श्री राम 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-17",
+ "slot": "am"
+}

@@ -1,0 +1,61 @@
+{
+ "id": "64_ashwatthama",
+ "title": "अश्वत्थामा",
+ "title_en": "Ashwatthama",
+ "subtitle": "जो आज भी जीवित है",
+ "hook_en": "HE IS *STILL ALIVE*",
+ "yt_title": "He Is Still Alive 😲 | अश्वत्थामा #shorts",
+ "summary": "One warrior of the Mahabharat is said to be alive — even today.\nमहाभारत का एक योद्धा, कहते हैं, आज भी धरती पर भटक रहा है।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#ashwatthama",
+  "#mahabharat",
+  "#krishna",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "महाभारत का एक योद्धा, कहते हैं, आज भी धरती पर भटक रहा है।",
+   "en": "One warrior of the Mahabharat is said to be *alive* — even *today*.",
+   "bg": "night",
+   "icon": "star",
+   "hook": true
+  },
+  {
+   "text": "वो है, द्रोणाचार्य का पुत्र, अश्वत्थामा। जिसके माथे पर, जन्म से एक दिव्य मणि थी।",
+   "en": "*Ashwatthama*, son of Drona — born with a divine *gem* on his forehead.",
+   "bg": "palace",
+   "icon": "crown"
+  },
+  {
+   "text": "युद्ध के बाद, क्रोध में, उसने रात में पांडवों के शिविर पर हमला किया, और ब्रह्मास्त्र छोड़ दिया।",
+   "en": "After the war, in *rage*, he raided the Pandava camp and released the *Brahmastra*.",
+   "bg": "night",
+   "icon": "arrow"
+  },
+  {
+   "text": "तब श्री कृष्ण ने उसकी मणि ले ली, और श्राप दिया, तू कलियुग के अंत तक भटकेगा।",
+   "en": "Krishna took his gem and *cursed* him: wander until the *end* of Kaliyug.",
+   "bg": "divine",
+   "icon": "chakra"
+  },
+  {
+   "text": "कहते हैं, आज भी कुछ जगहों पर, एक घायल, लंबा साधु दिखता है, जो घाव के लिए तेल माँगता है।",
+   "en": "Some say a tall, *wounded* sage still appears — asking for *oil*.",
+   "bg": "forest",
+   "icon": "diya"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "कमेंट में लिखें — जय श्री कृष्ण 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-16",
+ "slot": "pm"
+}

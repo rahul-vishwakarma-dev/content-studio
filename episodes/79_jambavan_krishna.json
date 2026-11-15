@@ -1,0 +1,61 @@
+{
+ "id": "79_jambavan_krishna",
+ "title": "कृष्ण बनाम जाम्बवान",
+ "title_en": "Krishna vs Jambavan",
+ "subtitle": "28 दिन का युद्ध",
+ "hook_en": "KRISHNA FOUGHT A *BEAR* FOR *28 DAYS*",
+ "yt_title": "Krishna Fought A Bear For 28 Days 😲 | कृष्ण बनाम जाम्बवान #shorts",
+ "summary": "Krishna fought a bear for twenty-eight days.\nश्री कृष्ण ने, एक भालू से, पूरे अट्ठाईस दिन तक युद्ध किया।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#krishna",
+  "#jambavan",
+  "#syamantaka",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "श्री कृष्ण ने, एक भालू से, पूरे अट्ठाईस दिन तक युद्ध किया।",
+   "en": "Krishna fought a *bear* for twenty-eight *days*.",
+   "bg": "forest",
+   "icon": "chakra",
+   "hook": true
+  },
+  {
+   "text": "स्यमंतक मणि की चोरी का आरोप, कृष्ण पर लगा। सच खोजने, वे एक गुफा में पहुँचे।",
+   "en": "Accused of stealing the *Syamantaka* gem, he followed the trail to a *cave*.",
+   "bg": "mountain",
+   "icon": "star"
+  },
+  {
+   "text": "मणि थी, ऋक्षराज जाम्बवान के पास। वही जाम्बवान, जो राम की सेना में थे।",
+   "en": "The gem was with *Jambavan* — the bear king who fought for *Ram*.",
+   "bg": "night",
+   "icon": "gada"
+  },
+  {
+   "text": "दोनों में युद्ध हुआ, दिन-रात, अट्ठाईस दिन। बूढ़े जाम्बवान थकने लगे।",
+   "en": "They fought day and night. At last, old Jambavan grew *weary*.",
+   "bg": "night",
+   "icon": "gada"
+  },
+  {
+   "text": "तब उन्होंने पहचाना, ये तो मेरे प्रभु राम ही हैं। उन्होंने मणि दी, और बेटी जाम्बवती का हाथ भी।",
+   "en": "He realised — this is my Lord *Ram*. He gave the gem, and his daughter's *hand*.",
+   "bg": "divine",
+   "icon": "ring"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "कमेंट में लिखें — जय श्री कृष्ण 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-24",
+ "slot": "am"
+}

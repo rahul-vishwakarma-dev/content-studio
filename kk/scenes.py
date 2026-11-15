@@ -17,13 +17,17 @@ W, H = 1080, 1920
 CF_IMG_MODEL = os.environ.get("KK_IMG_MODEL", "@cf/black-forest-labs/flux-2-klein-4b")
 CF_LLM_MODEL = os.environ.get("KK_LLM_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
 
-STYLE = ("Style: premium 2D cel-shaded cartoon animation still (Indian animated series look), clean thick outlines, flat vector shading, NOT photorealistic, NOT 3D, Indian mythology storybook, clean bold shapes with subtle gradients, "
-         "soft rim light, warm cinematic lighting with glowing diyas, rich saffron, maroon, gold and deep indigo palette, "
-         "expressive faces, ornate traditional costumes and jewellery, detailed temple or forest backgrounds, "
-         "full-bleed vertical 9:16 composition, the painting fills the entire canvas edge to edge, main subject in the upper two thirds. "
+STYLE = ("Style: flat 2D Indian paper-cut puppet illustration, like a storybook shadow-puppet theatre (tholu bommalata), "
+         "characters built from flat cardstock pieces with small visible joint pins at shoulders, elbows and knees, "
+         "simple flat colour shapes with subtle paper-grain texture and soft hand-painted gradients, delicate ornamental pattern details, "
+         "either a warm parchment cream-and-ochre background or a deep violet-indigo night sky full of tiny golden stars, "
+         "soft golden god-rays of light, minimal uncluttered background, characters in side or three-quarter profile, "
+         "NOT photorealistic, NOT 3D, NOT anime. Full-bleed vertical 9:16 composition filling the canvas edge to edge, "
+         "main subject in the upper half, calm empty space in the lower middle. "
          "No text, no letters, no watermark, no frame, no borders, no black bars.")
+STYLE_VER = "puppet1"  # bump to redraw art in a new look
 
-SYSTEM = """You are the art director of a Hindi devotional storytelling channel (Ramayan, Mahabharat, Puran).
+SYSTEM = """You are the art director of a mythology storytelling channel that tells hidden, little-known stories from the Puranas, Ramayan and Mahabharat in a flat 2D paper-puppet style.
 Given an episode script split into numbered segments, return STRICT JSON:
 {"characters": "<one paragraph: fixed visual description of every recurring character - age, skin tone, hair, costume colours, jewellery, divine attributes>",
  "scenes": ["<prompt for segment 1>", "<prompt for segment 2>", ...]}
@@ -154,9 +158,14 @@ def asset_dir(ep):
     return os.path.join(ASSETS, ep["id"])
 
 
+def _style_ok(d):
+    pj = os.path.join(d, "scenes.json")
+    return os.path.exists(pj) and json.load(open(pj)).get("style") == STYLE_VER
+
+
 def ready(ep):
     d = asset_dir(ep)
-    return all(os.path.exists(os.path.join(d, f"scene_{i:02d}.jpg")) for i in range(len(story_segments(ep))))
+    return _style_ok(d) and all(os.path.exists(os.path.join(d, f"scene_{i:02d}.jpg")) for i in range(len(story_segments(ep))))
 
 
 def prepare(ep, budget=None):
@@ -165,8 +174,13 @@ def prepare(ep, budget=None):
     pj = os.path.join(d, "scenes.json")
     if os.path.exists(pj):
         meta = json.load(open(pj))
+        if meta.get("style") != STYLE_VER:  # old look: keep it as a fallback, redraw in the new style
+            od = os.path.join(d, "old"); os.makedirs(od, exist_ok=True)
+            for f in os.listdir(d):
+                if f.startswith("scene_") and f.endswith(".jpg"): os.replace(os.path.join(d, f), os.path.join(od, f))
+            meta["style"] = STYLE_VER; json.dump(meta, open(pj, "w"), ensure_ascii=False, indent=1)
     else:
-        meta = plan(ep); json.dump(meta, open(pj, "w"), ensure_ascii=False, indent=1)
+        meta = plan(ep); meta["style"] = STYLE_VER; json.dump(meta, open(pj, "w"), ensure_ascii=False, indent=1)
     seed = sum(map(ord, ep["id"])) % 100000
     n = 0; ref = None
     first = os.path.join(d, "scene_00.jpg")

@@ -1,0 +1,61 @@
+{
+ "id": "67_kumbhkaran_vardan",
+ "title": "कुंभकर्ण की नींद",
+ "title_en": "Kumbhakaran's Sleep",
+ "subtitle": "एक शब्द की गलती",
+ "hook_en": "ONE *WRONG WORD*",
+ "yt_title": "One Wrong Word 😲 | कुंभकर्ण की नींद #shorts",
+ "summary": "Why did Kumbhakaran sleep for six months? One wrong word.\nकुंभकर्ण, छह महीने क्यों सोता था? इसकी वजह, एक शब्द की गलती थी।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#kumbhakaran",
+  "#ramayan",
+  "#saraswati",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "कुंभकर्ण, छह महीने क्यों सोता था? इसकी वजह, एक शब्द की गलती थी।",
+   "en": "Why did Kumbhakaran sleep for six *months*? One wrong *word*.",
+   "bg": "night",
+   "icon": "star",
+   "hook": true
+  },
+  {
+   "text": "कठोर तपस्या के बाद, ब्रह्मा जी वरदान देने आए। देवता डर गए।",
+   "en": "After his fierce *tapasya*, Brahma came to grant a boon. The gods *panicked*.",
+   "bg": "mountain",
+   "icon": "lotus"
+  },
+  {
+   "text": "वो इंद्रासन माँगने वाला था, यानि, इंद्र का सिंहासन।",
+   "en": "He was about to ask for *Indrasan* — the throne of Indra.",
+   "bg": "palace",
+   "icon": "crown"
+  },
+  {
+   "text": "तब देवी सरस्वती, उसकी जीभ पर बैठ गईं। और मुँह से निकला, निद्रासन।",
+   "en": "Goddess Saraswati sat on his *tongue*. He said *Nidrasan* — a bed of sleep.",
+   "bg": "divine",
+   "icon": "lotus"
+  },
+  {
+   "text": "वरदान मिल गया। और वो महाबली, लंबी नींद में खो गया।",
+   "en": "The boon was *granted*. The mighty giant fell into *endless* sleep.",
+   "bg": "night",
+   "icon": "diya"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "cta_line": "कमेंट में लिखें — जय श्री राम 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-18",
+ "slot": "am"
+}

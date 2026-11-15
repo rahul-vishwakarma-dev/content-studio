@@ -1,0 +1,61 @@
+{
+ "id": "63_vishnu_netra",
+ "title": "विष्णु की आँख",
+ "title_en": "Vishnu's Eye",
+ "subtitle": "सुदर्शन चक्र का रहस्य",
+ "hook_en": "VISHNU *OFFERED* HIS OWN *EYE*",
+ "yt_title": "Vishnu Offered His Own Eye 😲 | विष्णु की आँख #shorts",
+ "summary": "Vishnu once decided to offer his own eye to Shiva.\nभगवान विष्णु ने, एक दिन, अपनी ही आँख निकालकर, शिव को चढ़ाने का निश्चय किया।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#sudarshanchakra",
+  "#vishnu",
+  "#shiva",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "भगवान विष्णु ने, एक दिन, अपनी ही आँख निकालकर, शिव को चढ़ाने का निश्चय किया।",
+   "en": "Vishnu once decided to *offer* his own *eye* to Shiva.",
+   "bg": "night",
+   "icon": "lotus",
+   "hook": true
+  },
+  {
+   "text": "असुरों से लड़ने के लिए, उन्हें एक अजेय अस्त्र चाहिए था। इसलिए उन्होंने शिव की पूजा शुरू की।",
+   "en": "To defeat the asuras, he needed an *unbeatable* weapon. So he worshipped *Shiva*.",
+   "bg": "divine",
+   "icon": "trishul"
+  },
+  {
+   "text": "प्रण था, हर दिन, एक हज़ार कमल। पर एक दिन, गिनती में, एक कमल कम निकला।",
+   "en": "His vow: a *thousand* lotuses a day. One day, one lotus was *missing*.",
+   "bg": "river",
+   "icon": "lotus"
+  },
+  {
+   "text": "विष्णु को कमलनयन कहते हैं। तो उन्होंने सोचा, मेरी आँख भी तो कमल ही है।",
+   "en": "Vishnu is *Kamalnayan* — lotus-eyed. So he thought: my *eye* is a lotus too.",
+   "bg": "divine",
+   "icon": "lotus"
+  },
+  {
+   "text": "जैसे ही वे आँख चढ़ाने लगे, शिव प्रकट हुए, और उन्हें दिया, सुदर्शन चक्र।",
+   "en": "The moment he tried, Shiva *appeared* — and gave him the *Sudarshan Chakra*.",
+   "bg": "divine",
+   "icon": "chakra"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "cta_line": "कमेंट में लिखें — हर हर महादेव 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-16",
+ "slot": "am"
+}

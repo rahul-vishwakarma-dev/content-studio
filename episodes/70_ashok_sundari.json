@@ -1,0 +1,61 @@
+{
+ "id": "70_ashok_sundari",
+ "title": "शिव की बेटी",
+ "title_en": "Shiva's Daughter",
+ "subtitle": "अशोक सुंदरी",
+ "hook_en": "SHIVA HAD A *DAUGHTER*",
+ "yt_title": "Shiva Had A Daughter 😲 | शिव की बेटी #shorts",
+ "summary": "Lord Shiva had a daughter. Few people know her name.\nभगवान शिव की एक बेटी भी थीं। उनका नाम, बहुत कम लोग जानते हैं।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#ashoksundari",
+  "#shiva",
+  "#parvati",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "भगवान शिव की एक बेटी भी थीं। उनका नाम, बहुत कम लोग जानते हैं।",
+   "en": "Lord Shiva had a *daughter*. Few people know her *name*.",
+   "bg": "mountain",
+   "icon": "trishul",
+   "hook": true
+  },
+  {
+   "text": "कैलाश पर, माता पार्वती, अक्सर अकेलापन महसूस करती थीं।",
+   "en": "On Kailash, Mother Parvati often felt *alone*.",
+   "bg": "mountain",
+   "icon": "lotus"
+  },
+  {
+   "text": "उन्होंने कल्पवृक्ष से, एक बेटी की इच्छा माँगी। और प्रकट हुई, एक सुंदर कन्या।",
+   "en": "She wished upon the *Kalpavriksha* — and a beautiful girl *appeared*.",
+   "bg": "divine",
+   "icon": "tulsi"
+  },
+  {
+   "text": "उसने माँ का शोक दूर किया, इसलिए नाम पड़ा, अशोक सुंदरी।",
+   "en": "She took away her mother's sorrow. So she was named *Ashok Sundari*.",
+   "bg": "divine",
+   "icon": "lotus"
+  },
+  {
+   "text": "पद्म पुराण के अनुसार, उनका विवाह हुआ, चंद्रवंश के राजा नहुष से।",
+   "en": "The Padma Purana says she married *Nahusha*, a great king of the Moon dynasty.",
+   "bg": "palace",
+   "icon": "ring"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "cta_line": "कमेंट में लिखें — हर हर महादेव 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-19",
+ "slot": "pm"
+}

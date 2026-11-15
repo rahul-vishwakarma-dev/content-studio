@@ -1,0 +1,61 @@
+{
+ "id": "82_aravan",
+ "title": "इरावान",
+ "title_en": "Aravan",
+ "subtitle": "एक रात का विवाह",
+ "hook_en": "HE MARRIED *KRISHNA*",
+ "yt_title": "He Married Krishna 😲 | इरावान #shorts",
+ "summary": "A warrior who married Krishna — one night before his sacrifice.\nएक योद्धा, जिसका विवाह, बलिदान से एक रात पहले, स्वयं कृष्ण से हुआ।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#aravan",
+  "#krishna",
+  "#mohini",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक योद्धा, जिसका विवाह, बलिदान से एक रात पहले, स्वयं कृष्ण से हुआ।",
+   "en": "A warrior who *married* Krishna — one night before his *sacrifice*.",
+   "bg": "dusk_sky",
+   "icon": "ring",
+   "hook": true
+  },
+  {
+   "text": "वो था, अर्जुन और नाग कन्या उलूपी का पुत्र, इरावान।",
+   "en": "*Aravan*, son of Arjun and the Naga princess Ulupi.",
+   "bg": "river",
+   "icon": "serpent"
+  },
+  {
+   "text": "युद्ध में विजय के लिए, एक वीर के बलिदान की ज़रूरत थी। इरावान आगे आया।",
+   "en": "Victory needed a brave warrior's *sacrifice*. Aravan stepped *forward*.",
+   "bg": "night",
+   "icon": "bow"
+  },
+  {
+   "text": "उसकी एक ही इच्छा थी, कि उससे पहले, उसका विवाह हो। पर कोई कन्या तैयार नहीं हुई।",
+   "en": "His one wish: to be *married* first. No bride came forward.",
+   "bg": "palace",
+   "icon": "sindoor"
+  },
+  {
+   "text": "तब कृष्ण ने मोहिनी रूप लिया, और उससे विवाह किया। आज भी तमिलनाडु में, ये उत्सव मनाया जाता है।",
+   "en": "So Krishna became *Mohini* and married him. Tamil Nadu still *celebrates* it.",
+   "bg": "divine",
+   "icon": "flute"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "कमेंट में लिखें — जय श्री कृष्ण 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-25",
+ "slot": "pm"
+}

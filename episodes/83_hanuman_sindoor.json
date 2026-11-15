@@ -1,0 +1,61 @@
+{
+ "id": "83_hanuman_sindoor",
+ "title": "हनुमान जी का सिंदूर",
+ "title_en": "Hanuman's Sindoor",
+ "subtitle": "लाल रंग का रहस्य",
+ "hook_en": "WHY IS HANUMAN *ORANGE*?",
+ "yt_title": "Why Is Hanuman Orange? 😲 | हनुमान जी का सिंदूर #shorts",
+ "summary": "Why is Hanuman orange? Because of one pinch of sindoor.\nहनुमान जी का रंग, लाल-नारंगी क्यों है? इसकी वजह, एक चुटकी सिंदूर है।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#hanuman",
+  "#sindoor",
+  "#sitaram",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "हनुमान जी का रंग, लाल-नारंगी क्यों है? इसकी वजह, एक चुटकी सिंदूर है।",
+   "en": "Why is Hanuman *orange*? Because of one pinch of *sindoor*.",
+   "bg": "palace",
+   "icon": "sindoor",
+   "hook": true
+  },
+  {
+   "text": "एक सुबह, हनुमान जी ने देखा, माता सीता माँग में सिंदूर लगा रही हैं।",
+   "en": "One morning, Hanuman saw Mother *Sita* applying sindoor.",
+   "bg": "palace",
+   "icon": "lotus"
+  },
+  {
+   "text": "उन्होंने पूछा, माँ, ये क्यों? सीता बोलीं, इससे प्रभु राम की आयु लंबी होती है।",
+   "en": "Why, Mother? She smiled: it gives Ram a *long* life.",
+   "bg": "palace",
+   "icon": "sindoor"
+  },
+  {
+   "text": "हनुमान जी ने सोचा, एक चुटकी से इतना, तो पूरे शरीर पर लगाऊँ तो?",
+   "en": "Hanuman thought: if a pinch does that… what about my *whole* body?",
+   "bg": "forest",
+   "icon": "gada"
+  },
+  {
+   "text": "वे सिर से पाँव तक, सिंदूर में रंगकर, दरबार पहुँचे। राम ने हँसकर उन्हें गले लगा लिया।",
+   "en": "He arrived covered head to toe. Ram *laughed* — and hugged him *tight*.",
+   "bg": "divine",
+   "icon": "bow"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय बजरंगबली",
+ "cta_line": "कमेंट में लिखें — जय बजरंगबली 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-26",
+ "slot": "am"
+}

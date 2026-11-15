@@ -1,0 +1,61 @@
+{
+ "id": "85_ganesh_chandra",
+ "title": "गणेश और चंद्रमा",
+ "title_en": "Ganesha and the Moon",
+ "subtitle": "चतुर्थी का श्राप",
+ "hook_en": "THE MOON *LAUGHED* AT GANESHA",
+ "yt_title": "The Moon Laughed At Ganesha 😲 | गणेश और चंद्रमा #shorts",
+ "summary": "Why not look at the moon on Ganesh Chaturthi? It laughed at Ganesha.\nगणेश चतुर्थी पर, चाँद देखना मना क्यों है? क्योंकि चाँद, गणेश जी पर हँसा था।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#ganesha",
+  "#ganeshchaturthi",
+  "#moon",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "गणेश चतुर्थी पर, चाँद देखना मना क्यों है? क्योंकि चाँद, गणेश जी पर हँसा था।",
+   "en": "Why not look at the moon on Ganesh *Chaturthi*? It *laughed* at Ganesha.",
+   "bg": "night",
+   "icon": "star",
+   "hook": true
+  },
+  {
+   "text": "एक रात, ढेर सारे लड्डू खाकर, गणेश जी अपने मूषक पर लौट रहे थे।",
+   "en": "One night, full of *laddoos*, Ganesha rode home on his little *mouse*.",
+   "bg": "night",
+   "icon": "thali"
+  },
+  {
+   "text": "एक साँप देखकर मूषक डर गया। गणेश जी गिर पड़े, और लड्डू बिखर गए।",
+   "en": "A snake scared the mouse. Ganesha *tumbled* — laddoos everywhere.",
+   "bg": "night",
+   "icon": "serpent"
+  },
+  {
+   "text": "ऊपर से चंद्रमा, ज़ोर-ज़ोर से हँसने लगा।",
+   "en": "Up above, the *Moon* burst out laughing.",
+   "bg": "sky",
+   "icon": "star"
+  },
+  {
+   "text": "गणेश जी ने श्राप दिया, जो आज तुम्हें देखेगा, उस पर झूठा कलंक लगेगा।",
+   "en": "Ganesha cursed: whoever sees you tonight will face *false* blame.",
+   "bg": "divine",
+   "icon": "kalash"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय गणेश",
+ "cta_line": "कमेंट में लिखें — जय गणेश 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-27",
+ "slot": "am"
+}

@@ -1,0 +1,61 @@
+{
+ "id": "68_bhim_hanuman",
+ "title": "भीम और बूढ़ा बंदर",
+ "title_en": "Bhima and the Old Monkey",
+ "subtitle": "हनुमान जी की परीक्षा",
+ "hook_en": "HE COULD NOT LIFT A *TAIL*",
+ "yt_title": "He Could Not Lift A Tail 😲 | भीम और बूढ़ा बंदर #shorts",
+ "summary": "The strongest man alive could not move an old monkey's tail.\nदुनिया का सबसे बलवान भीम, एक बूढ़े बंदर की पूँछ तक नहीं हिला सका।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#hanuman",
+  "#bhima",
+  "#mahabharat",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "दुनिया का सबसे बलवान भीम, एक बूढ़े बंदर की पूँछ तक नहीं हिला सका।",
+   "en": "The strongest man alive could not move an old monkey's *tail*.",
+   "bg": "forest",
+   "icon": "gada",
+   "hook": true
+  },
+  {
+   "text": "वनवास में, भीम द्रौपदी के लिए, सौगंधिक फूल लेने निकले।",
+   "en": "In exile, Bhima went to fetch a rare *flower* for Draupadi.",
+   "bg": "forest",
+   "icon": "lotus"
+  },
+  {
+   "text": "रास्ते में, एक बूढ़ा बंदर लेटा था, जिसकी पूँछ रास्ता रोके थी।",
+   "en": "On the path lay an old *monkey*, its tail blocking the way.",
+   "bg": "forest",
+   "icon": "footprints"
+  },
+  {
+   "text": "भीम ने कहा, पूँछ हटाओ। बंदर बोला, तुम ही हटा दो। भीम पूरी ताकत लगाकर भी हार गए।",
+   "en": "Bhima pushed with all his *strength*. The tail did not move an *inch*.",
+   "bg": "forest",
+   "icon": "gada"
+  },
+  {
+   "text": "तब बंदर ने असली रूप दिखाया। वे थे, उनके बड़े भाई, पवनपुत्र हनुमान।",
+   "en": "Then the monkey revealed himself — his elder brother, *Hanuman*.",
+   "bg": "divine",
+   "icon": "gada"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय बजरंगबली",
+ "cta_line": "कमेंट में लिखें — जय बजरंगबली 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-18",
+ "slot": "pm"
+}

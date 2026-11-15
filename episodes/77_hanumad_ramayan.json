@@ -1,0 +1,61 @@
+{
+ "id": "77_hanumad_ramayan",
+ "title": "हनुमान की रामायण",
+ "title_en": "Hanuman's Ramayan",
+ "subtitle": "जो समुद्र में डूब गई",
+ "hook_en": "HANUMAN WROTE HIS OWN *RAMAYAN*",
+ "yt_title": "Hanuman Wrote His Own Ramayan 😲 | हनुमान की रामायण #shorts",
+ "summary": "Besides Valmiki's, another Ramayan was written — and it sank into the sea.\nवाल्मीकि की रामायण के अलावा, एक और रामायण लिखी गई थी, जो समुद्र में डूब गई।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#hanuman",
+  "#valmiki",
+  "#ramayan",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "वाल्मीकि की रामायण के अलावा, एक और रामायण लिखी गई थी, जो समुद्र में डूब गई।",
+   "en": "Besides Valmiki's, another Ramayan was written — and it sank into the *sea*.",
+   "bg": "sea",
+   "icon": "star",
+   "hook": true
+  },
+  {
+   "text": "कहते हैं, ये रामायण हनुमान जी ने, हिमालय की चट्टानों पर, अपने नाखूनों से लिखी।",
+   "en": "Hanuman carved it on Himalayan *rocks* with his own *nails*.",
+   "bg": "mountain",
+   "icon": "gada"
+  },
+  {
+   "text": "जब वाल्मीकि ने उसे पढ़ा, तो उनकी आँखें भर आईं। वो उनकी रामायण से भी सुंदर थी।",
+   "en": "Valmiki read it and *wept*. It was more beautiful than his own.",
+   "bg": "mountain",
+   "icon": "lotus"
+  },
+  {
+   "text": "हनुमान जी ने देखा, कि ऋषि उदास हैं।",
+   "en": "Hanuman saw the sage's *sorrow*.",
+   "bg": "forest",
+   "icon": "diya"
+  },
+  {
+   "text": "उन्होंने वो चट्टानें उठाईं, और समुद्र में डाल दीं। ताकि दुनिया, वाल्मीकि की रामायण पढ़े।",
+   "en": "He cast every rock into the ocean — so the world would read *Valmiki*.",
+   "bg": "sea",
+   "icon": "stone"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय बजरंगबली",
+ "cta_line": "कमेंट में लिखें — जय बजरंगबली 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-23",
+ "slot": "am"
+}

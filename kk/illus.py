@@ -5,7 +5,7 @@ import math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from kk import render as R
-from kk.render import W, H, FPS, GOLD, CREAM, SERIF, SANS, text_img, paste, eob, eio
+from kk.render import W, H, FPS, GOLD, CREAM, SERIF, SANS, CINZEL, TEAL, text_img, paste, eob, eio
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XF = 0.55  # crossfade seconds
@@ -23,8 +23,10 @@ VIG = Image.new("RGBA", (W, H), (0, 0, 0, 255)); VIG.putalpha(Image.fromarray((_
 def scene_paths(ep):
     d = os.path.join(ROOT, "assets", ep["id"])
     n = sum(1 for s in ep["segments"] if s["bg"] != "cta")
-    ps = [os.path.join(d, f"scene_{i:02d}.jpg") for i in range(n)]
-    return ps if ps and all(os.path.exists(p) for p in ps) else None
+    for sub in ("", "old"):  # new-style art first, previous look as fallback
+        ps = [os.path.join(d, sub, f"scene_{i:02d}.jpg") for i in range(n)]
+        if ps and all(os.path.exists(p) for p in ps): return ps
+    return None
 
 
 class IllusRenderer(R.Renderer):
@@ -42,6 +44,14 @@ class IllusRenderer(R.Renderer):
         self.num = text_img(f"कथा #{ep['num']}", SANS(46), (255, 255, 255), stroke=4, stroke_fill=(120, 20, 10), glow=(0, 0, 0)) if ep.get("num") else None
         self.next = text_img(f"अगली कथा: {ep['next_title']}", SANS(52), (255, 255, 255), stroke=5, stroke_fill=(10, 5, 5), glow=(0, 0, 0)) if ep.get("next_title") else None
         self.title_big = text_img(ep["title"], SERIF(108 if len(ep["title"]) < 16 else 86), GOLD, stroke=5, stroke_fill=(60, 15, 5), glow=(0, 0, 0))
+        self.en_cy = 1290
+        if ep.get("hook_en") and os.environ.get("KK_CAPTIONS", "en") == "en":
+            from kk import english
+            words = [w for ch in english.chunks(ep["hook_en"], maxw=9, maxc=99) for w in ch]
+            self.title_big = self.en_img(words, size=104)
+            if ep.get("num"): self.num = text_img(f"KATHA #{ep['num']}", CINZEL(44), (255, 250, 238), stroke=3, stroke_fill=(20, 14, 22), glow=(0, 0, 0))
+            nt = ep.get("next_title_en")
+            if nt: self.next = text_img(f"NEXT: {nt.upper()}", CINZEL(50), TEAL, stroke=3, stroke_fill=(20, 14, 22), glow=(0, 0, 0))
 
     def _shot(self, k, lt, span):
         """Ken Burns: alternate push-in / pull-out and pan direction per scene."""
@@ -78,7 +88,7 @@ class IllusRenderer(R.Renderer):
                 last = self._shot(len(self.imgs) - 1, t - self.segs[k]["start"], 6).convert("RGBA")
                 c = Image.blend(last, c, eio(lt / XF))
             self.cta(c, t, lt)
-            if self.next: paste(c, self.next, W / 2, 1180, 1, min(1, max(0, (lt - 0.8) / 0.4)))
+            if self.next: paste(c, self.next, W / 2, 1500, 1, min(1, max(0, (lt - 0.8) / 0.4)))
             self.embers(c, t, (255, 230, 170), 0.9)
         else:
             vis = self._scene_at(t)
@@ -94,9 +104,10 @@ class IllusRenderer(R.Renderer):
         paste(c, self.brand, W / 2, 110, 0.9, 0.85)
         if t < 3.2 and seg.get("hook") or (i == 0 and t < 3.2):
             a = min(1, t / 0.4) * min(1, (3.2 - t) / 0.5)
-            paste(c, self.title_big, W / 2, 330, 0.9 + 0.1 * eob(min(t / 0.5, 1)), a)
-            if self.num: paste(c, self.num, W / 2, 230, 1, a)
-        self.caption(c, t, cy=1500)
+            paste(c, self.title_big, W / 2, 330 + max(0, self.title_big.height / 2 - 150), 0.9 + 0.1 * eob(min(t / 0.5, 1)), a)
+            if self.num: paste(c, self.num, W / 2, 200, 1, a)
+        if not (self.ep.get("hook_en") and i == 0 and t < 3.2 and self.segs[0].get("en")):
+            self.caption(c, t, cy=1500)  # English chunks use self.en_cy
         a = min(1, max(0, (self.dur - t) / 0.8)) * min(1, t / 0.35 + 0.2)
         if a < 0.999:
             c = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), c, a)

@@ -53,6 +53,11 @@ def episodes():
     return {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))}
 
 
+JAY_EN = {"जय श्री राम": "Jai Shri Ram", "जय श्री कृष्ण": "Jai Shri Krishna", "हर हर महादेव": "Har Har Mahadev",
+          "जय बजरंगबली": "Jai Bajrangbali", "जय गणेश": "Jai Ganesh", "जय माता दी": "Jai Mata Di",
+          "ॐ नमः शिवाय": "Om Namah Shivaya", "जय श्री हरि": "Jai Shri Hari", "हरि ॐ": "Hari Om", "जय गंगा मैया": "Jai Ganga Maiya"}
+
+
 def enrich(ep):
     """Series hooks: episode number, a teaser for the next katha and a short CTA (keeps reels ~30-40 s)."""
     eps = sorted(episodes().values(), key=slot_dt)
@@ -61,10 +66,13 @@ def enrich(ep):
     ep["num"] = i + 1
     nxt = eps[i + 1] if i + 1 < len(eps) else None
     ep["next_title"] = nxt["title"] if nxt else None
+    ep["next_title_en"] = nxt.get("title_en") if nxt else None
     jay = ep.get("cta_title", "जय श्री राम")
+    jay_en = ep.get("cta_en") or JAY_EN.get(jay, "Jai Shri Ram")
     for s in ep["segments"]:
         if s["bg"] == "cta":
             s["text"] = f"{jay} लिखिए, और फॉलो कीजिए।"  # next-katha teaser stays on screen + caption only
+            s["en"] = f"Comment *{jay_en}* and follow"
     return ep
 
 
@@ -227,13 +235,16 @@ def do_episode(ep, platforms, st, a):
         out = os.path.join(ROOT, ep["prebuilt"])
     else:
         models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
-        if not illus.scene_paths(ep) and scenes.available():
+        if not scenes.ready(ep) and scenes.available():
             try:
                 scenes.prepare(ep)  # just-in-time art if the nightly job hasn't drawn it
             except Exception as e:
                 print("Scene art unavailable, using classic look:", e)
         if illus.scene_paths(ep):
             render = illus; print("Look: illustrated scenes")
+        if os.environ.get("KK_CAPTIONS", "en") == "en":
+            from kk import english
+            english.ensure(ep, work)  # English on-screen captions, Hindi voice
         tts.synth(ep, work, models)
         if a.stills is not None:
             for p in render.render(ep, work, None, stills=a.stills or [3, 15, 30]): print("still:", p)

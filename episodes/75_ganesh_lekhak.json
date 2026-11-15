@@ -1,0 +1,61 @@
+{
+ "id": "75_ganesh_lekhak",
+ "title": "गणेश का टूटा दाँत",
+ "title_en": "Ganesha's Broken Tusk",
+ "subtitle": "महाभारत किसने लिखी",
+ "hook_en": "WRITTEN WITH A *BROKEN TUSK*",
+ "yt_title": "Written With A Broken Tusk 😲 | गणेश का टूटा दाँत #shorts",
+ "summary": "The longest epic ever was written with a broken tusk.\nदुनिया का सबसे लंबा महाकाव्य, गणेश जी ने, अपने टूटे दाँत से लिखा।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#ganesha",
+  "#mahabharat",
+  "#vedvyas",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "दुनिया का सबसे लंबा महाकाव्य, गणेश जी ने, अपने टूटे दाँत से लिखा।",
+   "en": "The longest epic ever was written with a *broken tusk*.",
+   "bg": "palace",
+   "icon": "kalash",
+   "hook": true
+  },
+  {
+   "text": "वेद व्यास को महाभारत लिखवाने के लिए, एक लेखक चाहिए था।",
+   "en": "Ved Vyas needed a scribe to write the *Mahabharat*.",
+   "bg": "forest",
+   "icon": "lotus"
+  },
+  {
+   "text": "गणेश जी मान गए, पर शर्त रखी, आप एक पल भी रुके, तो मैं चला जाऊँगा।",
+   "en": "Ganesha agreed — but if you *pause* even once, I *leave*.",
+   "bg": "divine",
+   "icon": "star"
+  },
+  {
+   "text": "व्यास जी ने भी शर्त रखी, हर श्लोक समझकर ही लिखना। इससे उन्हें सोचने का समय मिल जाता।",
+   "en": "Vyas replied: write only what you *understand*. That bought him *time*.",
+   "bg": "forest",
+   "icon": "diya"
+  },
+  {
+   "text": "लिखते-लिखते कलम टूट गई। गणेश जी ने, अपना दाँत तोड़ा, और लिखना जारी रखा।",
+   "en": "The pen broke. Ganesha snapped his own *tusk* — and kept *writing*.",
+   "bg": "divine",
+   "icon": "kalash"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय गणेश",
+ "cta_line": "कमेंट में लिखें — जय गणेश 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-11-22",
+ "slot": "am"
+}
