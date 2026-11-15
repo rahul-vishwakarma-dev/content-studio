@@ -196,6 +196,10 @@ def main():
     a = ap.parse_args()
     st = load_state()
 
+    if a.episode and a.check:  # a manual run of a named episode is always due
+        with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
+            gh.write("due=true\n")
+        print("Manual run:", a.episode); return
     if a.episode:
         ep, platforms = episodes()[a.episode], wanted_platforms()
         done, blocked = do_episode(ep, platforms, st, a)
