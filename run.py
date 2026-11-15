@@ -295,7 +295,7 @@ def do_episode(ep, platforms, st, a):
                 elif prov == "zernio":
                     if not os.environ.get("ZERNIO_API_KEY"): raise RuntimeError("ZERNIO_API_KEY not set")
                     from kk import zernio
-                    zernio.publish(ep, out, plat, cap)
+                    zernio.publish(ep, out, plat, cap, cover=covers[0] if plat == "instagram" else covers[1])
                 elif prov == "meta" and plat == "instagram":
                     from kk import meta
                     meta.publish(ep, out, cap)

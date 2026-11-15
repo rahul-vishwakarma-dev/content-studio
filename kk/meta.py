@@ -28,7 +28,7 @@ def publish(ep, video_path, caption):
     ig = os.environ.get("META_IG_USER_ID") or _call("GET", f"{GRAPH}/me", {"fields": "user_id", "access_token": token}).get("user_id")
     c = _call("POST", f"{GRAPH}/{ig}/media", {
         "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
-        "share_to_feed": "true", "thumb_offset": "0", "access_token": token})
+        "share_to_feed": "true", "thumb_offset": "1500", "access_token": token})
     cid = c["id"]
     size = os.path.getsize(video_path)
     with open(video_path, "rb") as f:

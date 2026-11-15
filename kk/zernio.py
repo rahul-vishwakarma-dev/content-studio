@@ -21,21 +21,33 @@ def _account(platform, key):
     raise RuntimeError(f"Zernio: no connected {platform} account")
 
 
-def _upload(video_path, key):
+def _upload(video_path, key, ctype="video/mp4"):
     size = os.path.getsize(video_path)
-    p = _req("POST", "/media/presign", {"filename": os.path.basename(video_path), "contentType": "video/mp4", "size": size}, key)
+    p = _req("POST", "/media/presign", {"filename": os.path.basename(video_path), "contentType": ctype, "size": size}, key)
     with open(video_path, "rb") as f:
-        r = urllib.request.Request(p["uploadUrl"], data=f.read(), method="PUT", headers={"Content-Type": "video/mp4"})
+        r = urllib.request.Request(p["uploadUrl"], data=f.read(), method="PUT", headers={"Content-Type": ctype})
         urllib.request.urlopen(r, timeout=600).read()
     return p["publicUrl"]
 
 
-def publish(ep, video_path, platform, caption, key=None):
+def publish(ep, video_path, platform, caption, key=None, cover=None):
     key = key or os.environ["ZERNIO_API_KEY"]
     acct = _account(platform, key)
     url = _upload(video_path, key)
     entry = {"platform": platform, "accountId": acct}
-    body = {"content": caption, "mediaItems": [{"type": "video", "url": url}], "platforms": [entry], "publishNow": True}
+    item = {"type": "video", "url": url}
+    body = {"content": caption, "mediaItems": [item], "platforms": [entry], "publishNow": True}
+    cover_url = None
+    if cover and os.path.exists(cover):
+        try:
+            cover_url = _upload(cover, key, "image/jpeg")
+        except Exception as e:
+            print("cover upload failed:", e)
+    if platform == "instagram":
+        # designed cover; without it Instagram uses frame 0 (was dark from the fade-in)
+        entry["platformSpecificData"] = {"instagramThumbnail": cover_url} if cover_url else {"thumbOffset": 1500}
+    elif cover_url:
+        item["thumbnail"] = {"url": cover_url}
     if platform == "youtube":
         entry["platformSpecificData"] = {"title": ep["yt_title"][:100], "visibility": "public", "categoryId": "24", "madeForKids": False}
         tags, total = [], 0

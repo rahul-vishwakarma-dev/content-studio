@@ -108,7 +108,7 @@ class IllusRenderer(R.Renderer):
             if self.num: paste(c, self.num, W / 2, 200, 1, a)
         if not (self.ep.get("hook_en") and i == 0 and t < 3.2 and self.segs[0].get("en")):
             self.caption(c, t, cy=1500)  # English chunks use self.en_cy
-        a = min(1, max(0, (self.dur - t) / 0.8)) * min(1, t / 0.35 + 0.2)
+        a = min(1, max(0, (self.dur - t) / 0.8))  # no fade-in: frame 0 is the reel's default cover
         if a < 0.999:
             c = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), c, a)
         return c.convert("RGB")
@@ -143,11 +143,18 @@ def make_covers(ep, workdir):
     top = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = np.clip((700 - np.arange(H)) / 700, 0, 1) ** 1.3 * 170
     top.putalpha(Image.fromarray(np.repeat(g[:, None], W, 1).astype(np.uint8))); v.alpha_composite(top)
     paste(v, text_img("॥ कथा कोश ॥", SERIF(56), GOLD, stroke=2, stroke_fill=(50, 15, 10)), W / 2, 200)
-    tf = SERIF(124); lines = R._wrap(ep["title"], tf, 940); y = 380
-    for ln in lines:
-        paste(v, text_img(ln, tf, GOLD, stroke=6, stroke_fill=(50, 12, 5), glow=(0, 0, 0)), W / 2, y); y += 160
+    if ep.get("hook_en") and os.environ.get("KK_CAPTIONS", "en") == "en":
+        from kk import english
+        class _C: _lines = {}
+        words = [w for ch in english.chunks(ep["hook_en"], maxw=9, maxc=99) for w in ch]
+        hk = R.Renderer.en_img(_C(), words, size=118)
+        paste(v, hk, W / 2, 330 + hk.height / 2 - 120)
+    else:
+        tf = SERIF(124); lines = R._wrap(ep["title"], tf, 940); y = 380
+        for ln in lines:
+            paste(v, text_img(ln, tf, GOLD, stroke=6, stroke_fill=(50, 12, 5), glow=(0, 0, 0)), W / 2, y); y += 160
     if ep.get("subtitle"):
-        paste(v, text_img(ep["subtitle"], SANS(62), (255, 255, 255), stroke=6, stroke_fill=(10, 5, 5), glow=(0, 0, 0)), W / 2, 1560)
+        paste(v, text_img(ep.get("title_en", "").upper() if ep.get("hook_en") and ep.get("title_en") else ep["subtitle"], CINZEL(64) if ep.get("hook_en") and ep.get("title_en") else SANS(62), (255, 255, 255), stroke=6, stroke_fill=(10, 5, 5), glow=(0, 0, 0)), W / 2, 1560)
     vp = os.path.join(workdir, "cover_vertical.jpg"); v.convert("RGB").save(vp, quality=92)
 
     h = base.crop((0, 300, W, 300 + 608)).resize((1280, 720), Image.LANCZOS)
