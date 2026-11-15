@@ -123,7 +123,12 @@ def provider_has_room(st, prov):
     cap = caps().get(prov)
     if cap is None:
         return True  # e.g. "api": no monthly cap
-    return st["_usage"].get(month_key(), {}).get(prov, 0) < cap
+    if st["_usage"].get(month_key(), {}).get(prov, 0) < cap:
+        return True
+    # Free plans reset on the provider's own billing date, not the 1st: probe again every few days
+    b = st.get("_blocked", {}).get(prov)
+    probe = float(os.environ.get("KK_PROBE_DAYS", "3")) * 86400
+    return bool(b) and (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(b)).total_seconds() > probe
 
 
 def linked(st, prov, plat):
@@ -177,8 +182,9 @@ QUOTA_HINTS = ("monthly limit", "exceed", "quota", "limit of", "remaining this p
 
 
 def mark_exhausted(st, prov):
-    """Provider says its allowance is used up: stop asking it until next month."""
+    """Provider says its allowance is used up: pause it, re-probe every KK_PROBE_DAYS until its period resets."""
     u = st["_usage"].setdefault(month_key(), {}); u[prov] = max(u.get(prov, 0), caps().get(prov, 10 ** 9))
+    st.setdefault("_blocked", {})[prov] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     save_state(st)
 
 
@@ -299,7 +305,10 @@ def do_episode(ep, platforms, st, a):
                     youtube.upload(ep, out, cap)
                 else:
                     raise RuntimeError(f"unknown provider {prov}")
-                u = st["_usage"].setdefault(month_key(), {}); u[prov] = u.get(prov, 0) + 1
+                u = st["_usage"].setdefault(month_key(), {})
+                if u.get(prov, 0) >= caps().get(prov, 10 ** 9):  # a probe went through: new billing period
+                    u[prov] = 0; st.get("_blocked", {}).pop(prov, None)
+                u[prov] = u.get(prov, 0) + 1
                 rec = st.setdefault(ep["id"], {"platforms": []})
                 rec["platforms"] = sorted(set(rec.get("platforms", [])) | {plat})
                 rec.setdefault("log", []).append({"platform": plat, "provider": prov, "at": datetime.datetime.now(datetime.timezone.utc).isoformat()})
