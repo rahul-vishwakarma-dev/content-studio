@@ -76,6 +76,33 @@ on:
           - 60_draupadi_raksha
           - 61_shiv_parvati
           - 62_ram_rajyabhishek
+          - 63_vishnu_netra
+          - 64_ashwatthama
+          - 65_shanta
+          - 66_ganga_putra
+          - 67_kumbhkaran_vardan
+          - 68_bhim_hanuman
+          - 69_brahma_mandir
+          - 70_ashok_sundari
+          - 71_makardhwaj
+          - 72_bhasmasur
+          - 73_narad_vanar
+          - 74_jara_krishna
+          - 75_ganesh_lekhak
+          - 76_brihannala
+          - 77_hanumad_ramayan
+          - 78_ravan_naam
+          - 79_jambavan_krishna
+          - 80_gandhari_drishti
+          - 81_markandeya
+          - 82_aravan
+          - 83_hanuman_sindoor
+          - 84_shikhandi
+          - 85_ganesh_chandra
+          - 86_yudhishthir_shwan
+          - 87_shani_hanuman
+          - 88_ganesh_kuber
+          - 89_trishanku
       platforms:
         description: "Where to post (default = repo variable KK_PLATFORMS)"
         type: choice
