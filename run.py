@@ -241,7 +241,8 @@ def do_episode(ep, platforms, st, a):
         out = os.path.join(ROOT, ep["prebuilt"])
     else:
         models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
-        if not scenes.ready(ep) and scenes.available():
+        fresh = now_ist() - slot_dt(ep) < datetime.timedelta(hours=6)
+        if scenes.available() and (not illus.scene_paths(ep) or (fresh and not scenes.ready(ep))):
             try:
                 scenes.prepare(ep)  # just-in-time art if the nightly job hasn't drawn it
             except Exception as e:

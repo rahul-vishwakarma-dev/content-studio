@@ -11,7 +11,7 @@ st = run.load_state(); now = run.now_ist(); drawn = 0
 for ep in sorted(run.episodes().values(), key=run.slot_dt):
     if ep.get("prebuilt") or run.slot_dt(ep) > now + datetime.timedelta(days=days): continue
     if set(run.wanted_platforms()) <= set(st.get(ep["id"], {}).get("platforms", [])): continue
-    if run.now_ist() - run.slot_dt(ep) > datetime.timedelta(days=3) or scenes.ready(ep): continue
+    if run.slot_dt(ep) < now or scenes.ready(ep): continue  # past slots backfill with existing art
     try:
         n = scenes.prepare(ep, budget - drawn); drawn += n
         print(ep["id"], "drew", n, "ready" if scenes.ready(ep) else "partial")

@@ -1,7 +1,7 @@
 name: Scene art (nightly)
 on:
   schedule:
-    - cron: "7 19 * * *"   # 00:37 IST, after Cloudflare's daily reset
+    - cron: "20 0 * * *"   # 05:50 IST, just after Cloudflare's 00:00 UTC free-quota reset
   workflow_dispatch:
 concurrency: { group: state-writer, cancel-in-progress: false }
 jobs:
