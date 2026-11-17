@@ -17,7 +17,7 @@
   "2026-11": {
    "upload-post": 10,
    "zernio": 20,
-   "telegram": 15
+   "telegram": 16
   }
  },
  "03_hanuman_bhookh": {
@@ -404,5 +404,18 @@
    }
   ],
   "posted_at": "2026-11-16T22:58:43.851806+00:00"
+ },
+ "66_ganga_putra": {
+  "platforms": [
+   "telegram"
+  ],
+  "log": [
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-17T11:52:19.258390+00:00"
+   }
+  ],
+  "posted_at": "2026-11-17T11:52:19.258390+00:00"
  }
 }
