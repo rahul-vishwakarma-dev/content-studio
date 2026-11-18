@@ -14,10 +14,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -q -r requirements.txt
+      - name: Check existing art for broken faces
+        run: python tools/qa_art.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: python tools/prepare_art.py
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KK_PLATFORMS: ${{ vars.KK_PLATFORMS || 'instagram,youtube' }}
       - name: Commit art
         run: |

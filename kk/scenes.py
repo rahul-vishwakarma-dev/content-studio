@@ -22,6 +22,8 @@ STYLE = ("Style: flat 2D Indian paper-cut puppet illustration, like a storybook 
          "simple flat colour shapes with subtle paper-grain texture and soft hand-painted gradients, delicate ornamental pattern details, "
          "either a warm parchment cream-and-ochre background or a deep violet-indigo night sky full of tiny golden stars, "
          "soft golden god-rays of light, minimal uncluttered background, characters in side or three-quarter profile, "
+         "Clean, carefully drawn faces: both eyes the same size, level and looking the same way, small well-shaped nose, "
+         "natural ears, correct hands with five fingers, correct anatomy, no extra or merged limbs. "
          "NOT photorealistic, NOT 3D, NOT anime. Full-bleed vertical 9:16 composition filling the canvas edge to edge, "
          "main subject in the upper half, calm empty space in the lower middle. "
          "No text, no letters, no watermark, no frame, no borders, no black bars.")
@@ -154,6 +156,43 @@ def draw(prompt, seed, ref=None):
     raise RuntimeError("image failed: " + " | ".join(errs[-3:]))
 
 
+QA_PROMPT = ("You are the art QA reviewer for a 2D storybook illustration (flat paper-puppet style is intended, keep that). "
+             "Reject ONLY clear drawing errors a viewer would notice: eyes misaligned, different sizes or pointing in different "
+             "directions, melted or lopsided faces, blob/round deformed noses or ears, missing or extra eyes, extra or missing "
+             "limbs or fingers, bodies merged together, garbled text or letters, black borders. "
+             'Reply with JSON only: {"ok": true} or {"ok": false, "issue": "<short description>"}')
+
+
+def qa(im):
+    """Vision check for anatomy errors (Gemini). Returns (ok, issue). Never blocks if unavailable."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or os.environ.get("KK_ART_QA", "1") == "0": return True, ""
+    b = io.BytesIO(); r = im.copy(); r.thumbnail((576, 1024)); r.save(b, "JPEG", quality=88)
+    body = {"contents": [{"parts": [{"text": QA_PROMPT}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    for m in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        try:
+            resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
+            if not resp.ok: continue
+            d = json.loads(resp.json()["candidates"][0]["content"]["parts"][0]["text"])
+            return bool(d.get("ok", True)), d.get("issue", "")
+        except Exception as e:
+            print("  qa error:", str(e)[:120])
+    return True, ""
+
+
+def draw_checked(prompt, seed, ref=None, tries=None):
+    """Draw, check anatomy, redraw with a new seed (max KK_ART_QA_TRIES) if faces/bodies are broken."""
+    tries = int(os.environ.get("KK_ART_QA_TRIES", "2")) if tries is None else tries
+    im = draw(prompt, seed, ref)
+    for k in range(tries):
+        ok, issue = qa(im)
+        if ok: return im
+        print(f"  qa reject ({issue}); redrawing")
+        im = draw(prompt + f"\nAvoid this mistake: {issue}. Draw faces and hands carefully and correctly.", seed + 1000 * (k + 1), ref)
+    return im
+
+
 def asset_dir(ep):
     return os.path.join(ASSETS, ep["id"])
 
@@ -193,7 +232,7 @@ def prepare(ep, budget=None):
         if ref is not None:
             prompt = "Keep the exact art style, colour palette and character designs of the reference image. " + prompt
         try:
-            im = draw(prompt, seed + i, ref)
+            im = draw_checked(prompt, seed + i, ref)
         except RuntimeError as e:
             if "flagged" not in str(e): raise
             try:  # safety filter: retry once with a softer prompt and no reference
