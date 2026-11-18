@@ -587,7 +587,7 @@ class Renderer:
         return False
 
     def caption(self, c, t, cy=1560):
-        if self.en_caption(c, t, getattr(self, "en_cy", cy)): return
+        if os.environ.get("KK_CAPTIONS", "hi") == "en" and self.en_caption(c, t, getattr(self, "en_cy", cy)): return
         for si, s in enumerate(self.segs):
             if not (s["start"] - 0.05 <= t <= s["end"] + 0.4): continue
             words = s["words"]

@@ -106,7 +106,7 @@ class IllusRenderer(R.Renderer):
             a = min(1, t / 0.4) * min(1, (3.2 - t) / 0.5)
             paste(c, self.title_big, W / 2, 330 + max(0, self.title_big.height / 2 - 150), 0.9 + 0.1 * eob(min(t / 0.5, 1)), a)
             if self.num: paste(c, self.num, W / 2, 200, 1, a)
-        if not (self.ep.get("hook_en") and i == 0 and t < 3.2 and self.segs[0].get("en")):
+        if not (self.ep.get("hook_en") and os.environ.get("KK_CAPTIONS", "hi") == "en" and i == 0 and t < 3.2 and self.segs[0].get("en")):
             self.caption(c, t, cy=1500)  # English chunks use self.en_cy
         a = min(1, max(0, (self.dur - t) / 0.8))  # no fade-in: frame 0 is the reel's default cover
         if a < 0.999:
