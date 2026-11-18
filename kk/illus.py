@@ -45,7 +45,7 @@ class IllusRenderer(R.Renderer):
         self.next = text_img(f"अगली कथा: {ep['next_title']}", SANS(52), (255, 255, 255), stroke=5, stroke_fill=(10, 5, 5), glow=(0, 0, 0)) if ep.get("next_title") else None
         self.title_big = text_img(ep["title"], SERIF(108 if len(ep["title"]) < 16 else 86), GOLD, stroke=5, stroke_fill=(60, 15, 5), glow=(0, 0, 0))
         self.en_cy = 1290
-        if ep.get("hook_en") and os.environ.get("KK_CAPTIONS", "en") == "en":
+        if ep.get("hook_en") and os.environ.get("KK_CAPTIONS", "hi") == "en":
             from kk import english
             words = [w for ch in english.chunks(ep["hook_en"], maxw=9, maxc=99) for w in ch]
             self.title_big = self.en_img(words, size=104)
@@ -143,7 +143,7 @@ def make_covers(ep, workdir):
     top = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = np.clip((700 - np.arange(H)) / 700, 0, 1) ** 1.3 * 170
     top.putalpha(Image.fromarray(np.repeat(g[:, None], W, 1).astype(np.uint8))); v.alpha_composite(top)
     paste(v, text_img("॥ कथा कोश ॥", SERIF(56), GOLD, stroke=2, stroke_fill=(50, 15, 10)), W / 2, 200)
-    if ep.get("hook_en") and os.environ.get("KK_CAPTIONS", "en") == "en":
+    if ep.get("hook_en") and os.environ.get("KK_CAPTIONS", "hi") == "en":
         from kk import english
         class _C: _lines = {}
         words = [w for ch in english.chunks(ep["hook_en"], maxw=9, maxc=99) for w in ch]

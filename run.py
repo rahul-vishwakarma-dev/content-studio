@@ -253,7 +253,7 @@ def do_episode(ep, platforms, st, a):
                 print("Scene art unavailable, using classic look:", e)
         if illus.scene_paths(ep):
             render = illus; print("Look: illustrated scenes")
-        if os.environ.get("KK_CAPTIONS", "en") == "en":
+        if os.environ.get("KK_CAPTIONS", "hi") == "en":
             from kk import english
             english.ensure(ep, work)  # English on-screen captions, Hindi voice
         tts.synth(ep, work, models)
