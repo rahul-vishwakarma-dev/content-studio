@@ -127,7 +127,7 @@ def synth_edge(ep, workdir):
 
 
 # ------------------------------------------------------------------ ElevenLabs (studio-quality Hindi storyteller)
-EL_VOICE = os.environ.get("KK_ELEVEN_VOICE", "155GLW4Oe2u0boyJzqnF")  # "Manoj Kumar - Storyteller"
+EL_VOICE = os.environ.get("KK_ELEVEN_VOICE", "3AMU7jXQuQa3oRvRqUmb")  # "Viraj - Expressive & Natural Storyteller"
 EL_MODEL = os.environ.get("KK_ELEVEN_MODEL", "eleven_multilingual_v2")
 
 
