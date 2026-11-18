@@ -17,7 +17,7 @@
   "2026-11": {
    "upload-post": 10,
    "zernio": 20,
-   "telegram": 18
+   "telegram": 19
   }
  },
  "03_hanuman_bhookh": {
@@ -443,5 +443,18 @@
    }
   ],
   "posted_at": "2026-11-18T11:41:50.664360+00:00"
+ },
+ "69_brahma_mandir": {
+  "platforms": [
+   "telegram"
+  ],
+  "log": [
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-18T21:29:15.830952+00:00"
+   }
+  ],
+  "posted_at": "2026-11-18T21:29:15.830952+00:00"
  }
 }
