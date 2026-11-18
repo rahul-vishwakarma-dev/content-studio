@@ -126,6 +126,60 @@ def synth_edge(ep, workdir):
     return segs, out, t
 
 
+# ------------------------------------------------------------------ ElevenLabs (studio-quality Hindi storyteller)
+EL_VOICE = os.environ.get("KK_ELEVEN_VOICE", "155GLW4Oe2u0boyJzqnF")  # "Manoj Kumar - Storyteller"
+EL_MODEL = os.environ.get("KK_ELEVEN_MODEL", "eleven_multilingual_v2")
+
+
+def _eleven_one(text, mp3, prev=None, nxt=None):
+    import base64, requests
+    body = {"text": text, "model_id": EL_MODEL,
+            "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True, "speed": 1.05}}
+    if prev: body["previous_text"] = prev
+    if nxt: body["next_text"] = nxt
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}/with-timestamps?output_format=mp3_44100_128",
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, json=body, timeout=120)
+    if not r.ok: raise RuntimeError(f"elevenlabs {r.status_code}: {r.text[:300]}")
+    d = r.json()
+    open(mp3, "wb").write(base64.b64decode(d["audio_base64"]))
+    al = d.get("alignment") or d.get("normalized_alignment") or {}
+    chars, st, en = al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])
+    bounds, cur, a0 = [], "", None
+    for c, t0, t1 in zip(chars, st, en):
+        if c.isspace():
+            if cur: bounds.append((cur, a0, last)); cur = ""
+            continue
+        if not cur: a0 = t0
+        cur += c; last = t1
+    if cur: bounds.append((cur, a0, last))
+    return bounds
+
+
+def synth_eleven(ep, workdir):
+    if not os.environ.get("ELEVENLABS_API_KEY"): raise RuntimeError("no ELEVENLABS_API_KEY")
+    segs = [dict(s) for s in ep["segments"]]
+    out, t = [np.zeros(int(0.15 * SR), dtype=np.float32)], 0.15
+    for i, s in enumerate(segs):
+        mp3 = os.path.join(workdir, f"el{i:02d}.mp3")
+        bounds = _eleven_one(s["text"], mp3, segs[i - 1]["text"] if i else None, segs[i + 1]["text"] if i + 1 < len(segs) else None)
+        a = _decode(mp3)
+        lead = 0.0
+        nz = np.where(np.abs(a) > 0.008)[0]
+        if len(nz):
+            lead = max(nz[0] - 240, 0) / SR
+            a = a[max(nz[0] - 240, 0): nz[-1] + 2400]
+        dur = len(a) / SR
+        al = _align(s["text"].split(), bounds, dur + lead)
+        s["start"] = t
+        s["words"] = [[w, round(t + max(a0 - lead, 0), 3), round(t + max(a1 - lead, 0.05), 3)] for w, a0, a1 in al]
+        s["lines"] = _lines_for(s["words"])
+        out += [a.astype(np.float32), np.zeros(int(SEG_GAP * SR), dtype=np.float32)]
+        t += dur
+        s["end"] = t
+        t += SEG_GAP
+    return segs, out, t
+
+
 # ------------------------------------------------------------------ Gemini (expressive storyteller)
 GEM_MODELS = os.environ.get("KK_GEMINI_TTS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts").split(",")
 GEM_VOICE = os.environ.get("KK_GEMINI_VOICE", "Charon")
@@ -260,9 +314,10 @@ def synth_kokoro(ep, models_dir, voice="hm_omega", speed=1.0):
 
 def synth(ep, workdir, models_dir):
     """Most natural first: Gemini storyteller -> Microsoft neural (edge) -> Kokoro (offline)."""
-    order = os.environ.get("KK_TTS", "gemini,edge,kokoro").split(",")
+    order = os.environ.get("KK_TTS", "eleven,gemini,edge,kokoro").split(",")
     if not os.environ.get("GEMINI_API_KEY") and "gemini" in order: order.remove("gemini")
-    fns = {"gemini": lambda: synth_gemini(ep, workdir), "edge": lambda: synth_edge(ep, workdir),
+    if not os.environ.get("ELEVENLABS_API_KEY") and "eleven" in order: order.remove("eleven")
+    fns = {"eleven": lambda: synth_eleven(ep, workdir), "gemini": lambda: synth_gemini(ep, workdir), "edge": lambda: synth_edge(ep, workdir),
            "kokoro": lambda: synth_kokoro(ep, models_dir)}
     for engine in order:
         try:
