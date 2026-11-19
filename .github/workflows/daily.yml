@@ -4,8 +4,9 @@ on:
   schedule:
     # GitHub can delay or skip scheduled runs, so each slot is checked every
     # 30 min for ~3 hours; a run only posts if that slot's katha isn't posted yet.
-    - cron: "17,47 3-5 * * *"    # 09:00-11:30 IST, morning katha
-    - cron: "17,47 13-15 * * *"  # 19:00-21:30 IST, evening katha
+    - cron: "7,27,47 3-6 * * *"    # 08:37-12:17 IST, morning katha (GitHub often drops/delays scheduled runs)
+    - cron: "7,27,47 13-16 * * *"  # 18:37-22:17 IST, evening katha
+    - cron: "37 * * * *"           # hourly backstop: catch-up for anything missed
   workflow_dispatch:
     inputs:
       episode:
