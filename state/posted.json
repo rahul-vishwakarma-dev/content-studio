@@ -17,7 +17,7 @@
   "2026-11": {
    "upload-post": 10,
    "zernio": 20,
-   "telegram": 25
+   "telegram": 26
   }
  },
  "03_hanuman_bhookh": {
@@ -425,9 +425,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-19T05:46:24.316761+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-19T07:08:44.387880+00:00"
    }
   ],
-  "posted_at": "2026-11-19T05:46:24.316761+00:00"
+  "posted_at": "2026-11-19T07:08:44.387880+00:00"
  },
  "67_kumbhkaran_vardan": {
   "platforms": [
