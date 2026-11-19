@@ -164,20 +164,24 @@ def spaced(st, plat):
 
 
 def due_work(st):
-    """[(episode, [missing platforms with capacity])], oldest slot first."""
-    now = now_ist(); out = []
+    """[(episode, [missing platforms with capacity])]: on-time slots first (oldest first), then the YouTube backlog."""
+    now = now_ist(); out, backlog = [], []
     max_late = datetime.timedelta(days=float(os.environ.get("KK_MAX_LATE_DAYS", "3")))
     for ep in sorted(episodes().values(), key=slot_dt):
         if slot_dt(ep) > now:
             continue
-        if now - slot_dt(ep) > max_late:
-            continue  # too old to post late (e.g. a Diwali katha weeks after Diwali)
         have = set(st.get(ep["id"], {}).get("platforms", []))
+        if now - slot_dt(ep) > max_late:
+            # too old for a late post, except YouTube: anything already on Instagram drips onto YouTube (3h apart)
+            if "instagram" in have and "youtube" not in have and "youtube" in wanted_platforms() \
+                    and platform_has_room(st, "youtube") and spaced(st, "youtube"):
+                backlog.append((ep, ["youtube"]))
+            continue
         missing = [p for p in wanted_platforms() if p not in have and ep.get("slot", "pm") in platform_slots(p)
                    and platform_has_room(st, p) and spaced(st, p)]
         if missing:
             out.append((ep, missing))
-    return out
+    return out + backlog[:1]
 
 
 QUOTA_HINTS = ("monthly limit", "exceed", "quota", "limit of", "remaining this period", "upgrade")
