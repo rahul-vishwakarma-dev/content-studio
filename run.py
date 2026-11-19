@@ -203,7 +203,10 @@ def main():
             gh.write("due=true\n")
         print("Manual run:", a.episode); return
     if a.episode:
-        ep, platforms = episodes()[a.episode], wanted_platforms()
+        ep = episodes()[a.episode]
+        have = {l.get("platform") for l in st.get(ep["id"], {}).get("log", [])}
+        platforms = [p for p in wanted_platforms() if p not in have]  # never post the same episode twice to a platform
+        print("Already on:", sorted(have), "| posting to:", platforms)
         done, blocked = do_episode(ep, platforms, st, a)
         if not a.dry_run and a.stills is None and not done:
             sys.exit("Nothing was posted this run.")

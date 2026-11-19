@@ -50,7 +50,7 @@ def publish(ep, video_path, platform, caption, key=None, cover=None):
         # designed cover; without it Instagram uses frame 0 (was dark from the fade-in)
         entry["platformSpecificData"] = {"instagramThumbnail": cover_url} if cover_url else {"thumbOffset": 1500}
     elif cover_url:
-        item["thumbnail"] = {"url": cover_url}
+        item["thumbnail"] = cover_url
     if platform == "youtube":
         entry["platformSpecificData"] = {"title": ep["yt_title"][:100], "visibility": "public", "categoryId": "24", "madeForKids": False}
         tags, total = [], 0
