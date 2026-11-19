@@ -16,8 +16,8 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 21,
-   "telegram": 26
+   "zernio": 23,
+   "telegram": 27
   }
  },
  "03_hanuman_bhookh": {
@@ -443,7 +443,8 @@
  "67_kumbhkaran_vardan": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -460,9 +461,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-19T06:33:50.736199+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-19T14:42:09.750978+00:00"
    }
   ],
-  "posted_at": "2026-11-19T06:33:50.736199+00:00"
+  "posted_at": "2026-11-19T14:42:09.750978+00:00"
  },
  "68_bhim_hanuman": {
   "platforms": [
@@ -538,5 +544,24 @@
    }
   ],
   "posted_at": "2026-11-19T06:57:56.060592+00:00"
+ },
+ "71_makardhwaj": {
+  "platforms": [
+   "instagram",
+   "telegram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-19T14:45:53.909579+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-19T14:46:12.632310+00:00"
+   }
+  ],
+  "posted_at": "2026-11-19T14:46:12.632310+00:00"
  }
 }
