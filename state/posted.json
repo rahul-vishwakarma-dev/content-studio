@@ -17,7 +17,7 @@
   "2026-11": {
    "upload-post": 10,
    "zernio": 20,
-   "telegram": 19
+   "telegram": 20
   }
  },
  "03_hanuman_bhookh": {
@@ -456,5 +456,21 @@
    }
   ],
   "posted_at": "2026-11-18T21:29:15.830952+00:00"
+ },
+ "_blocked": {
+  "upload-post": "2026-11-19T05:34:38.319325+00:00"
+ },
+ "70_ashok_sundari": {
+  "platforms": [
+   "telegram"
+  ],
+  "log": [
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-19T05:37:20.547391+00:00"
+   }
+  ],
+  "posted_at": "2026-11-19T05:37:20.547391+00:00"
  }
 }
