@@ -17,7 +17,7 @@
   "2026-11": {
    "upload-post": 10,
    "zernio": 20,
-   "telegram": 22
+   "telegram": 23
   }
  },
  "03_hanuman_bhookh": {
@@ -455,6 +455,7 @@
  },
  "68_bhim_hanuman": {
   "platforms": [
+   "instagram",
    "telegram"
   ],
   "log": [
@@ -462,9 +463,19 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-18T11:41:50.664360+00:00"
+   },
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-19T06:39:28.161235+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-19T06:39:38.716413+00:00"
    }
   ],
-  "posted_at": "2026-11-18T11:41:50.664360+00:00"
+  "posted_at": "2026-11-19T06:39:38.716413+00:00"
  },
  "69_brahma_mandir": {
   "platforms": [
