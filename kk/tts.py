@@ -131,10 +131,14 @@ EL_VOICE = os.environ.get("KK_ELEVEN_VOICE", "3AMU7jXQuQa3oRvRqUmb")  # "Viraj -
 EL_MODEL = os.environ.get("KK_ELEVEN_MODEL", "eleven_multilingual_v2")
 
 
-def _eleven_one(text, mp3, prev=None, nxt=None):
+# Hook = excited, curious, fast; story = lively storyteller (not a slow, flat katha)
+EL_HOOK = {"stability": 0.28, "similarity_boost": 0.8, "style": 0.65, "use_speaker_boost": True, "speed": 1.1}
+EL_STORY = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": 1.08}
+
+
+def _eleven_one(text, mp3, prev=None, nxt=None, hook=False):
     import base64, requests
-    body = {"text": text, "model_id": EL_MODEL,
-            "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True, "speed": 1.05}}
+    body = {"text": text, "model_id": EL_MODEL, "voice_settings": EL_HOOK if hook else EL_STORY}
     if prev: body["previous_text"] = prev
     if nxt: body["next_text"] = nxt
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}/with-timestamps?output_format=mp3_44100_128",
@@ -158,15 +162,15 @@ def _eleven_one(text, mp3, prev=None, nxt=None):
 VOICE_CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "voice")
 
 
-def _eleven_cached(ep, i, text, prev, nxt, workdir):
+def _eleven_cached(ep, i, text, prev, nxt, workdir, hook=False):
     """Each line is voiced once and kept in assets/voice/<episode>/ so re-renders (backfills) cost no credits."""
     import hashlib, json, shutil
-    h = hashlib.sha1(f"{EL_VOICE}|{EL_MODEL}|{text}".encode()).hexdigest()[:10]
+    h = hashlib.sha1(f"{EL_VOICE}|{EL_MODEL}|{EL_HOOK if hook else EL_STORY}|{text}".encode()).hexdigest()[:10]
     d = os.path.join(VOICE_CACHE, ep["id"]); mp3c = os.path.join(d, f"{i:02d}_{h}.mp3"); jc = mp3c[:-4] + ".json"
     mp3 = os.path.join(workdir, f"el{i:02d}.mp3")
     if os.path.exists(mp3c) and os.path.exists(jc):
         shutil.copy(mp3c, mp3); return mp3, [tuple(b) for b in json.load(open(jc))]
-    bounds = _eleven_one(text, mp3, prev, nxt)
+    bounds = _eleven_one(text, mp3, prev, nxt, hook)
     os.makedirs(d, exist_ok=True); shutil.copy(mp3, mp3c); json.dump(bounds, open(jc, "w"), ensure_ascii=False)
     return mp3, bounds
 
@@ -176,7 +180,7 @@ def synth_eleven(ep, workdir):
     segs = [dict(s) for s in ep["segments"]]
     out, t = [np.zeros(int(0.15 * SR), dtype=np.float32)], 0.15
     for i, s in enumerate(segs):
-        mp3, bounds = _eleven_cached(ep, i, s["text"], segs[i - 1]["text"] if i else None, segs[i + 1]["text"] if i + 1 < len(segs) else None, workdir)
+        mp3, bounds = _eleven_cached(ep, i, s["text"], segs[i - 1]["text"] if i else None, segs[i + 1]["text"] if i + 1 < len(segs) else None, workdir, hook=bool(s.get("hook") or i == 0))
         a = _decode(mp3)
         lead = 0.0
         nz = np.where(np.abs(a) > 0.008)[0]
