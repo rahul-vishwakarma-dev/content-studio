@@ -127,9 +127,8 @@ def provider_has_room(st, prov):
         return True
     # Free plans reset on the provider's own billing date, not the 1st: probe again every few days
     b = st.get("_blocked", {}).get(prov)
-    if not b:  # cap reached by our own count: probe 3 days after the provider's last successful post
-        ts = [l["at"] for k, v in st.items() if not k.startswith("_") for l in v.get("log", []) if l.get("provider") == prov]
-        b = max(ts) if ts else None
+    if not b:  # only our own count says full; the provider never refused, so keep trying until it does
+        return True
     probe = float(os.environ.get("KK_PROBE_DAYS", "3")) * 86400
     return bool(b) and (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(b)).total_seconds() > probe
 
