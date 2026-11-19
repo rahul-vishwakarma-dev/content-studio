@@ -155,13 +155,28 @@ def _eleven_one(text, mp3, prev=None, nxt=None):
     return bounds
 
 
+VOICE_CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "voice")
+
+
+def _eleven_cached(ep, i, text, prev, nxt, workdir):
+    """Each line is voiced once and kept in assets/voice/<episode>/ so re-renders (backfills) cost no credits."""
+    import hashlib, json, shutil
+    h = hashlib.sha1(f"{EL_VOICE}|{EL_MODEL}|{text}".encode()).hexdigest()[:10]
+    d = os.path.join(VOICE_CACHE, ep["id"]); mp3c = os.path.join(d, f"{i:02d}_{h}.mp3"); jc = mp3c[:-4] + ".json"
+    mp3 = os.path.join(workdir, f"el{i:02d}.mp3")
+    if os.path.exists(mp3c) and os.path.exists(jc):
+        shutil.copy(mp3c, mp3); return mp3, [tuple(b) for b in json.load(open(jc))]
+    bounds = _eleven_one(text, mp3, prev, nxt)
+    os.makedirs(d, exist_ok=True); shutil.copy(mp3, mp3c); json.dump(bounds, open(jc, "w"), ensure_ascii=False)
+    return mp3, bounds
+
+
 def synth_eleven(ep, workdir):
     if not os.environ.get("ELEVENLABS_API_KEY"): raise RuntimeError("no ELEVENLABS_API_KEY")
     segs = [dict(s) for s in ep["segments"]]
     out, t = [np.zeros(int(0.15 * SR), dtype=np.float32)], 0.15
     for i, s in enumerate(segs):
-        mp3 = os.path.join(workdir, f"el{i:02d}.mp3")
-        bounds = _eleven_one(s["text"], mp3, segs[i - 1]["text"] if i else None, segs[i + 1]["text"] if i + 1 < len(segs) else None)
+        mp3, bounds = _eleven_cached(ep, i, s["text"], segs[i - 1]["text"] if i else None, segs[i + 1]["text"] if i + 1 < len(segs) else None, workdir)
         a = _decode(mp3)
         lead = 0.0
         nz = np.where(np.abs(a) > 0.008)[0]

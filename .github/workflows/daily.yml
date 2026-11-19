@@ -228,12 +228,14 @@ jobs:
       - name: Record posted episode
         if: always()
         run: |
-          if [ -n "$(git status --porcelain state)" ]; then
+          if [ -n "$(git status --porcelain state assets/voice)" ]; then
             git config user.name "katha-kosh-bot"
             git config user.email "katha-kosh-bot@users.noreply.github.com"
             cp state/posted.json /tmp/mine.json
+            rm -rf /tmp/voice; [ -d assets/voice ] && cp -r assets/voice /tmp/voice
             for i in 1 2 3 4 5; do
               git fetch -q origin main && git reset -q --hard origin/main
+              [ -d /tmp/voice ] && mkdir -p assets/voice && cp -r /tmp/voice/. assets/voice/
               python - <<'PY'
           import json
           mine = json.load(open('/tmp/mine.json')); cur = json.load(open('state/posted.json'))
@@ -253,7 +255,7 @@ jobs:
                   c['posted_at'] = max(c.get('posted_at', ''), v.get('posted_at', ''))
           json.dump(cur, open('state/posted.json', 'w'), ensure_ascii=False, indent=1)
           PY
-              git add state && git commit -qm "Posted ${{ steps.run.outputs.episode }}" || exit 0
+              git add state assets/voice 2>/dev/null; git commit -qm "Posted ${{ steps.run.outputs.episode }}" || exit 0
               git push -q origin HEAD:main && exit 0
               sleep $((i * 5))
             done
