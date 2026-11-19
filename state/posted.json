@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 20,
+   "zernio": 21,
    "telegram": 26
   }
  },
@@ -408,7 +408,8 @@
  "66_ganga_putra": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -430,9 +431,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-19T07:08:44.387880+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-19T07:12:48.223018+00:00"
    }
   ],
-  "posted_at": "2026-11-19T07:08:44.387880+00:00"
+  "posted_at": "2026-11-19T07:12:48.223018+00:00"
  },
  "67_kumbhkaran_vardan": {
   "platforms": [
