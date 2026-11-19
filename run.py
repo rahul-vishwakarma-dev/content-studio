@@ -18,7 +18,7 @@ Schedule rules
   (KK_IG_SLOTS), so the free YouTube posts last the month.
 - Providers that aren't set up (no secret) are skipped.
 - Free-plan budgets are counted per provider per month (KK_CAPS, e.g.
-  "upload-post:10,zernio:20"). A provider at its cap is skipped; if every provider
+  "upload-post:10"). A provider at its cap is skipped; if every provider
   for a platform is used up, that platform waits (still due) until capacity returns.
 """
 import argparse, datetime, glob, json, os, sys
@@ -109,7 +109,7 @@ def providers_for(plat):
 
 def caps():
     out = {}
-    for part in os.environ.get("KK_CAPS", "upload-post:10,zernio:20").split(","):
+    for part in os.environ.get("KK_CAPS", "upload-post:10").split(","):
         if ":" in part:
             k, v = part.split(":"); out[k.strip()] = int(v)
     return out

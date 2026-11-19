@@ -1,5 +1,5 @@
-"""Publish through Zernio (free plan: 20 posts/month). Docs: https://docs.zernio.com"""
-import json, os, time, urllib.request
+"""Publish through Zernio (free plan: 2 accounts, unlimited posts). Docs: https://docs.zernio.com"""
+import json, os, time, urllib.request, urllib.error
 
 BASE = "https://zernio.com/api/v1"
 
@@ -8,9 +8,12 @@ def _req(method, path, body=None, key=None):
     data = json.dumps(body).encode() if body is not None else None
     r = urllib.request.Request(BASE + path, data=data, method=method, headers={
         "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "katha-kosh-bot"})
-    with urllib.request.urlopen(r, timeout=120) as resp:
-        txt = resp.read().decode() or "{}"
-        return json.loads(txt)
+    try:
+        with urllib.request.urlopen(r, timeout=120) as resp:
+            txt = resp.read().decode() or "{}"
+            return json.loads(txt)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}") from None
 
 
 def _account(platform, key):
