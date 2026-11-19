@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 23,
+   "zernio": 24,
    "telegram": 27
   }
  },
@@ -502,7 +502,8 @@
  "69_brahma_mandir": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -519,9 +520,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-19T06:47:44.423656+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-19T21:28:33.398736+00:00"
    }
   ],
-  "posted_at": "2026-11-19T06:47:44.423656+00:00"
+  "posted_at": "2026-11-19T21:28:33.398736+00:00"
  },
  "_blocked": {
   "upload-post": "2026-11-19T05:34:38.319325+00:00"
