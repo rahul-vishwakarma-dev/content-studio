@@ -1,4 +1,4 @@
-name: Engagement insights
+name: "Katha Kosh · engagement insights (daily)"
 on:
   schedule:
     - cron: "41 18 * * *"   # daily, ~00:11 IST

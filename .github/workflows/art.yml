@@ -1,4 +1,4 @@
-name: Scene art (nightly)
+name: "Katha Kosh · nightly scene art"
 on:
   schedule:
     - cron: "20 0 * * *"   # 05:50 IST, just after Cloudflare's 00:00 UTC free-quota reset

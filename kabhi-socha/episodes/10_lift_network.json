@@ -1,0 +1,52 @@
+{
+ "slug": "lift_network",
+ "title": "लिफ़्ट में मोबाइल नेटवर्क क्यों चला जाता है? 📶 #shorts",
+ "cover": "लिफ़्ट में नेटवर्क गायब?",
+ "tags": [
+  "mobile",
+  "physics",
+  "network"
+ ],
+ "scenes": [
+  {
+   "say": "कभी सोचा है? लिफ़्ट का दरवाज़ा बंद होते ही मोबाइल का नेटवर्क क्यों गायब हो जाता है?",
+   "img": "a person in a steel elevator looking at a phone with no signal, cold light"
+  },
+  {
+   "say": "क्योंकि लिफ़्ट असल में एक धातु का डिब्बा है, और धातु रेडियो तरंगों को रोक देती है।",
+   "img": "close-up of brushed steel elevator walls and closed doors",
+   "badge": "धातु का डिब्बा",
+   "color": "blue"
+  },
+  {
+   "say": "मोबाइल का सिग्नल हवा में तरंगों की तरह चलता है। धातु की दीवारें इन तरंगों को अंदर आने ही नहीं देतीं।",
+   "img": "visual of radio waves bouncing off a metal box, glowing lines, dark background",
+   "title": "फ़ैराडे केज",
+   "sub": "FARADAY CAGE"
+  },
+  {
+   "say": "इसे फ़ैराडे केज कहते हैं। यही वजह है कि माइक्रोवेव की तरंगें बाहर नहीं आतीं।",
+   "img": "a microwave oven door with metal mesh, macro",
+   "chips": [
+    "लिफ़्ट",
+    "माइक्रोवेव",
+    "प्लेन"
+   ]
+  },
+  {
+   "say": "और अगली बार लिफ़्ट में नेटवर्क दिखे, तो समझ जाना कि बिल्डिंग में अलग से सिग्नल बूस्टर लगा है।",
+   "img": "a small indoor mobile signal antenna on a building ceiling",
+   "badge": "नेटवर्क दिखा = बूस्टर",
+   "color": "green"
+  },
+  {
+   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "img": "blurred building lobby lights bokeh, soft and dreamy, empty center"
+  }
+ ],
+ "desc": "लिफ़्ट धातु का डिब्बा है जो Faraday cage की तरह रेडियो तरंगों को रोकता है, इसलिए नेटवर्क चला जाता है।",
+ "id": "10_lift_network",
+ "date": "2026-11-29",
+ "time_ist": "19:00",
+ "description": "लिफ़्ट धातु का डिब्बा है जो Faraday cage की तरह रेडियो तरंगों को रोकता है, इसलिए नेटवर्क चला जाता है।\n\nऐसी ही रोज़ की चीज़ों की छुपी वजह जानने के लिए @KabhiSochaOfficial को सब्सक्राइब करें 🔔\n\n#KabhiSocha #facts #hindifacts #didyouknow #mobile #physics #network #shorts"
+}

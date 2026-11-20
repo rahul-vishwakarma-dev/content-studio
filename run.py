@@ -204,7 +204,7 @@ def main():
 
     if a.episode and a.check:  # a manual run of a named episode is always due
         with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
-            gh.write("due=true\n")
+            gh.write(f"due=true\nlabel={a.episode} (manual)\n")
         print("Manual run:", a.episode); return
     if a.episode:
         ep = episodes()[a.episode]
@@ -223,6 +223,10 @@ def main():
     if a.check:
         with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
             gh.write(f"due={'true' if work_list else 'false'}\n")
+            if work_list:
+                e0, m0 = work_list[0]
+                more = f" +{len(work_list) - 1} more" if len(work_list) > 1 else ""
+                gh.write(f"label={e0['id']} -> {', '.join(m0)}{more}\n")
         print("Due now:", f"{work_list[0][0]['id']} -> {work_list[0][1]}" if work_list else "nothing")
         return
     if not work_list:

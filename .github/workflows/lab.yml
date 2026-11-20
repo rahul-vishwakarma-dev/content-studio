@@ -1,4 +1,4 @@
-name: Lab (experiments)
+name: "Lab · experiments (manual)"
 on: workflow_dispatch
 jobs:
   lab:

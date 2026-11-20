@@ -1,0 +1,114 @@
+name: "Kabhi Socha · YouTube Shorts"
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' && format('Kabhi Socha · manual · {0}{1}', inputs.episode, inputs.dry_run && ' (test render)' || '') ||
+      github.event.schedule == '17,47 13-14 * * *' && 'Kabhi Socha · 7 PM Short' ||
+      'Kabhi Socha · catch-up check' }}
+
+on:
+  schedule:
+    - cron: "17,47 13-14 * * *"  # 18:47-20:17 IST: the daily 7 PM Short
+    - cron: "7 */4 * * *"        # every 4 h: catch-up if GitHub skipped a run
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode (auto = today's)"
+        type: choice
+        default: auto
+        options:
+          - auto
+          - 02_pahad_dal
+          - 03_qr_fata
+          - 04_train_pahiye
+          - 05_note_500
+          - 06_petrol_pump
+          - 07_matka
+          - 08_car_sheesha
+          - 09_atm_pin
+          - 10_lift_network
+          - 11_plane_bijli
+          - 12_black_box
+          - 13_shahad
+          - 14_plane_khidki
+          - 15_pani_expiry
+          - 16_barf_machli
+          - 17_machis
+          - 18_pyaz_aansu
+          - 19_jeans_jeb
+          - 20_keyboard_fj
+          - 21_plane_shade
+      dry_run:
+        description: "Test render only (don't upload)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kabhi-socha
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Anything due?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+      label: ${{ steps.check.outputs.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.episode }}" ] && [ "${{ inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ inputs.episode }}"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 kabhi-socha/ks_run.py --check $ARGS
+
+  make:
+    name: "Make & upload: ${{ needs.check.outputs.label }}"
+    needs: check
+    if: needs.check.outputs.due == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm, cache-dependency-path: kabhi-socha/remotion/package-lock.json }
+      - name: Install (ffmpeg, Python, Remotion)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q -r requirements.txt
+          cd kabhi-socha/remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Voice → photos → video → upload
+        id: run
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.episode }}" ] && [ "${{ inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ inputs.episode }}"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python kabhi-socha/ks_run.py $ARGS
+      - name: Keep video + thumbnail as a download
+        if: steps.run.outputs.video != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kabhi-socha-${{ steps.run.outputs.episode }}
+          path: |
+            ${{ steps.run.outputs.video }}
+            ${{ steps.run.outputs.cover }}
+          retention-days: 14
+      - name: Save state + voice cache
+        if: always()
+        run: |
+          [ -n "$(git status --porcelain kabhi-socha/state.json assets/voice)" ] || exit 0
+          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git add kabhi-socha/state.json assets/voice; git commit -qm "Kabhi Socha: ${{ steps.run.outputs.episode }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1

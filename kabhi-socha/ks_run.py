@@ -1,0 +1,194 @@
+"""Kabhi Socha: make and publish one YouTube Short.
+
+  python kabhi-socha/ks_run.py --check            # writes due=, episode=, label= to $GITHUB_OUTPUT (stdlib only)
+  python kabhi-socha/ks_run.py [--episode ID] [--dry-run]
+
+Steps: voice (ElevenLabs Viraj, per scene, cached in assets/voice/ks_<id>) -> scene photos (Cloudflare FLUX)
+-> mix (bed + whoosh/impact) -> Remotion render (video + cover thumbnail) -> bundle.social -> state.
+"""
+import argparse, datetime, glob, json, os, re, shutil, subprocess, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(ROOT)
+sys.path.insert(0, REPO)
+STATE = os.path.join(ROOT, "state.json")
+REM = os.path.join(ROOT, "remotion")
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+MAX_LATE = datetime.timedelta(days=float(os.environ.get("KS_MAX_LATE_DAYS", "2")))
+STY = ", ultra realistic cinematic photograph, 9:16 vertical, shallow depth of field, rich color grade, high detail, no text, no watermark, no logo"
+
+
+def episodes():
+    return {e["id"]: e for e in (json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json"))))}
+
+
+def state():
+    return json.load(open(STATE)) if os.path.exists(STATE) else {}
+
+
+def slot(e):
+    h, m = map(int, e.get("time_ist", "19:00").split(":"))
+    return datetime.datetime.fromisoformat(e["date"]).replace(hour=h, minute=m, tzinfo=IST)
+
+
+def due(st, now=None):
+    now = now or datetime.datetime.now(IST)
+    for e in sorted(episodes().values(), key=slot):
+        if e["id"] not in st and slot(e) <= now <= slot(e) + MAX_LATE:
+            return e
+    return None
+
+
+def gh_out(**kv):
+    with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f:
+        for k, v in kv.items(): f.write(f"{k}={v}\n")
+
+
+# ---------------------------------------------------------------- voice
+def voice(e, work):
+    import numpy as np, soundfile as sf
+    from kk import tts
+    SR, GAP = 48000, 0.28
+    parts, words, bounds, t = [np.zeros(int(0.15 * SR))], [], [], 0.15
+    sc = e["scenes"]
+    for i, s in enumerate(sc):
+        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, i, s["say"], sc[i - 1]["say"] if i else None,
+                                    sc[i + 1]["say"] if i + 1 < len(sc) else None, work, hook=(i == 0))
+        wav = os.path.join(work, f"v{i:02d}.wav")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
+        a, _ = sf.read(wav)
+        nz = np.where(np.abs(a) > 0.01)[0]; lead = nz[0] / SR if len(nz) else 0; tail = nz[-1] / SR if len(nz) else len(a) / SR
+        a = a[int(max(0, lead - 0.03) * SR): int(min(len(a) / SR, tail + 0.08) * SR)]; off = t - max(0, lead - 0.03)
+        start = t
+        for w, t0, t1 in b: words.append({"w": w, "t": round(t0 + off, 3), "scene": i})
+        t += len(a) / SR
+        bounds.append((start, t))
+        parts += [a, np.zeros(int(GAP * SR))]; t += GAP
+    v = np.concatenate(parts + [np.zeros(int(0.6 * SR))])
+    sf.write(os.path.join(work, "vo.wav"), v, SR)
+    return words, bounds, len(v) / SR
+
+
+# ---------------------------------------------------------------- images
+def images(e, pub):
+    from kk import scenes
+    os.makedirs(os.path.join(pub, "img"), exist_ok=True)
+    for i, s in enumerate(e["scenes"]):
+        p = os.path.join(pub, "img", f"{i:02d}.jpg")
+        if os.path.exists(p): continue
+        im = scenes.draw(s["img"] + STY, 7000 + i * 13 + sum(map(ord, e["id"])) % 997)
+        im.convert("RGB").save(p, quality=93)
+        print("  image", i, "ok")
+
+
+# ---------------------------------------------------------------- mix
+def mix(work, pub, dur, cuts, punches):
+    import numpy as np, soundfile as sf
+    sr = 48000; n = int(dur * sr); t = np.arange(n) / sr; rng = np.random.default_rng(3)
+    V = np.zeros(n); vo, _ = sf.read(os.path.join(work, "vo.wav")); V[:min(n, len(vo))] = vo[:n]
+    def env(L, a=.005, d=1.): x = np.arange(L) / sr; return np.minimum(1, x / a) * np.exp(-x * d)
+    def add(buf, at, sig, g=1.):
+        s = int(at * sr); L = min(len(sig), n - s)
+        if L > 0 and s >= 0: buf[s:s + L] += sig[:L] * g
+    bed = np.zeros(n); beat = 60 / 100
+    chords = [[146.8, 220, 293.7, 370], [123.5, 185, 246.9, 311.1], [110, 164.8, 220, 277.2], [130.8, 196, 261.6, 329.6]]
+    for i in range(int(dur / (beat / 2))):
+        at = i * beat / 2; f0 = chords[(i // 8) % 4][i % 4] * 2; L = int(.6 * sr); x = np.arange(L) / sr
+        add(bed, at, (np.sin(2 * np.pi * f0 * x) + .35 * np.sin(4 * np.pi * f0 * x)) * env(L, .003, 5), .10)
+    for i in range(int(dur / beat)):
+        L = int(.35 * sr); x = np.arange(L) / sr
+        if i * beat < dur - .6: add(bed, i * beat, np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-x * 40)) / sr) * env(L, .002, 9), .45)
+    bed += sum(np.sin(2 * np.pi * f * t) for f in (73.4, 110, 146.8)) * .012
+    sfx = np.zeros(n)
+    for c in cuts:
+        m = int(.45 * sr); x = np.arange(m) / sr; w = np.convolve(rng.standard_normal(m), np.ones(96) / 96, "same")
+        add(sfx, c - .25, w * np.sin(np.pi * x / .45) ** 2, .3)
+    for p in punches:
+        L = int(1.0 * sr); x = np.arange(L) / sr
+        add(sfx, p, np.sin(2 * np.pi * np.cumsum(38 + 80 * np.exp(-x * 12)) / sr) * env(L, .002, 3.2) + .25 * rng.standard_normal(L) * env(L, .001, 25), .7)
+    act = np.convolve((np.abs(V) > .02).astype(float), np.ones(int(.25 * sr)) / (.25 * sr), "same")
+    out = V + bed * (1 - .55 * np.clip(act * 3, 0, 1)) * .75 + sfx * .8
+    out *= np.clip((dur - t) / .6, 0, 1); out /= max(1, np.abs(out).max() / .95)
+    sf.write(os.path.join(work, "mix_raw.wav"), out, sr)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(work, "mix_raw.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-ar", "48000", os.path.join(pub, "mix.wav")], check=True)
+
+
+# ---------------------------------------------------------------- props for the Remotion template
+def props(e, words, bounds, dur):
+    zooms = [((1.3, 1.12), (0, 0)), ((1.05, 1.25), (40, 0)), ((1.2, 1.08), (0, -30)), ((1.08, 1.24), (-40, 0)), ((1.25, 1.1), (0, 30))]
+    shots, cuts, punches = [], [], []
+    for i, (s, (a, b)) in enumerate(zip(e["scenes"], bounds)):
+        a0 = 0 if i == 0 else a - 0.14
+        b0 = bounds[i + 1][0] - 0.14 if i + 1 < len(bounds) else dur
+        z, pan = zooms[i % len(zooms)]
+        sh = {"img": f"{i:02d}", "a": round(a0, 3), "b": round(b0, 3), "zoom": list(z), "pan": list(pan)}
+        last = i == len(e["scenes"]) - 1
+        if last: sh.update(end=True, zoom=[1.1, 1.0], tint="rgba(10,16,48,.35)")
+        if s.get("badge"): sh.update(badge=s["badge"], color=s.get("color", "coral"), shake=s.get("color", "coral") == "coral"); punches.append(a0 + .6)
+        if s.get("title"): sh.update(title=s["title"], sub=s.get("sub")); punches.append(a0 + .6)
+        if s.get("chips"):
+            n = len(s["chips"]); span = max(1.2, (b - a) - 1.0)
+            sh["chips"] = [{"text": c, "t": round(a + 0.5 + k * span / n, 3)} for k, c in enumerate(s["chips"])]
+        shots.append(sh)
+        if i: cuts.append(a0)
+    key = set()
+    for s in e["scenes"]:
+        for txt in [s.get("badge", ""), s.get("title", "")] + s.get("chips", []):
+            key |= {re.sub(r"[^\wऀ-ॿ]", "", w) for w in txt.split() if len(w) > 2}
+    caps, cur = [], []
+    def flush():
+        if cur: caps.append({"words": [{"w": w["w"], "t": w["t"], "hi": re.sub(r"[^\wऀ-ॿ]", "", w["w"]) in key or w["w"].endswith("?")} for w in cur]})
+    for w in words:
+        if cur and (len(cur) >= 3 or w["scene"] != cur[-1]["scene"] or re.search(r"[,।?!]$", cur[-1]["w"])):
+            flush(); cur = []
+        cur.append(w)
+    flush()
+    for k, c in enumerate(caps):
+        c["start"] = c["words"][0]["t"]; c["end"] = caps[k + 1]["words"][0]["t"] if k + 1 < len(caps) else dur - 0.3
+    cover_img = f"{e.get('cover_scene', 0):02d}"
+    return {"dur": round(dur, 3), "shots": shots, "captions": caps, "cover": {"q": e["cover"], "img": cover_img}, "coverHold": 0.7}, cuts, punches
+
+
+def render(pub, prop_path, out_mp4, out_cover):
+    env = dict(os.environ)
+    base = ["npx", "remotion"]
+    br = os.environ.get("KS_BROWSER")
+    extra = [f"--browser-executable={br}"] if br else []
+    subprocess.run(base + ["render", "src/index.ts", "Short", out_mp4, f"--props={prop_path}", "--concurrency=4", "--crf=20", "--log=error"] + extra, cwd=REM, check=True, env=env)
+    subprocess.run(base + ["still", "src/index.ts", "Cover", out_cover, f"--props={prop_path}", "--image-format=jpeg", "--jpeg-quality=92", "--log=error"] + extra, cwd=REM, check=True, env=env)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true"); ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    st = state()
+    e = episodes()[a.episode] if a.episode else due(st)
+    if a.check:
+        if e and a.episode and e["id"] in st and not a.dry_run:
+            print(f"{e['id']} already posted: {st[e['id']].get('url')}"); e = None
+        gh_out(due="true" if e else "false", episode=e["id"] if e else "", label=(e["title"].replace(" #shorts", "") if e else "nothing due"))
+        print("due:", e["id"] if e else "nothing"); return
+    if not e: print("nothing due"); return
+    print(f"== {e['id']}  ({e['date']} {e.get('time_ist')})  {e['title']}")
+    work = os.path.join(REPO, "build", "ks_" + e["id"]); pub = os.path.join(REM, "public")
+    os.makedirs(work, exist_ok=True); shutil.rmtree(os.path.join(pub, "img"), ignore_errors=True)
+    words, bounds, dur = voice(e, work); print(f"  voice {dur:.1f}s, {len(words)} words")
+    images(e, pub)
+    p, cuts, punches = props(e, words, bounds, dur)
+    mix(work, pub, dur, cuts, punches)
+    pp = os.path.join(work, "props.json"); json.dump(p, open(pp, "w"), ensure_ascii=False)
+    mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")
+    render(pub, pp, mp4, cover); print("  rendered", mp4)
+    gh_out(video=mp4, cover=cover, episode=e["id"])
+    if a.dry_run: print("  dry run: not posting"); return
+    from kk import bundle
+    url = bundle.publish_youtube(mp4, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"), cover=cover)
+    st[e["id"]] = {"url": url, "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": "bundle.social"}
+    json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
+    print("  POSTED", url)
+
+
+if __name__ == "__main__":
+    main()

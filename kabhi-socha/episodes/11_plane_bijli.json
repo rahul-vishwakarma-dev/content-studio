@@ -1,0 +1,51 @@
+{
+ "slug": "plane_bijli",
+ "title": "प्लेन पर बिजली गिरे तो क्या होता है? ⚡✈️ #shorts",
+ "cover": "प्लेन पर बिजली?",
+ "tags": [
+  "aviation",
+  "physics",
+  "lightning"
+ ],
+ "scenes": [
+  {
+   "say": "कभी सोचा है? उड़ते हुए हवाई जहाज़ पर बिजली गिर जाए, तो अंदर बैठे लोगों का क्या होता है?",
+   "img": "a commercial airplane flying through a thunderstorm with a lightning bolt striking it, dramatic night sky"
+  },
+  {
+   "say": "जवाब सुनकर हैरान रह जाओगे। ज़्यादातर बार, यात्रियों को पता भी नहीं चलता।",
+   "img": "calm passengers inside an airplane cabin at night, soft light",
+   "badge": "पता भी नहीं चलता!",
+   "color": "coral"
+  },
+  {
+   "say": "प्लेन का बाहरी ढाँचा धातु और ख़ास परतों का बना होता है। बिजली उसकी बाहरी सतह से होकर बहती है, और दूसरी तरफ़ से निकल जाती है।",
+   "img": "close-up of an airplane wing metal skin with glowing electricity streaks along the surface",
+   "title": "बाहर-बाहर से",
+   "sub": "CURRENT FLOWS OUTSIDE"
+  },
+  {
+   "say": "अंदर का हिस्सा फ़ैराडे केज की तरह सुरक्षित रहता है। और पंखों पर लगी ये छोटी छड़ें बचा हुआ चार्ज हवा में छोड़ देती हैं।",
+   "img": "close-up of static discharge wicks on the trailing edge of an airplane wing",
+   "chips": [
+    "धातु का ढाँचा",
+    "डिस्चार्ज छड़ें"
+   ]
+  },
+  {
+   "say": "हर कमर्शियल प्लेन पर औसतन साल में करीब एक बार बिजली गिरती है, और प्लेन इसके लिए पूरी तरह टेस्ट होकर बनते हैं।",
+   "img": "an airliner parked at a gate under dark storm clouds",
+   "badge": "साल में ~1 बार",
+   "color": "yellow"
+  },
+  {
+   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "img": "blurred airport runway lights bokeh at night, soft and dreamy, empty center"
+  }
+ ],
+ "desc": "प्लेन पर बिजली उसकी बाहरी सतह से बहकर निकल जाती है; अंदर का केबिन Faraday cage की तरह सुरक्षित रहता है।",
+ "id": "11_plane_bijli",
+ "date": "2026-11-30",
+ "time_ist": "19:00",
+ "description": "प्लेन पर बिजली उसकी बाहरी सतह से बहकर निकल जाती है; अंदर का केबिन Faraday cage की तरह सुरक्षित रहता है।\n\nऐसी ही रोज़ की चीज़ों की छुपी वजह जानने के लिए @KabhiSochaOfficial को सब्सक्राइब करें 🔔\n\n#KabhiSocha #facts #hindifacts #didyouknow #aviation #physics #lightning #shorts"
+}

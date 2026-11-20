@@ -1,12 +1,16 @@
-name: Katha Kosh daily post
+name: "Katha Kosh · Instagram + YouTube + Telegram"
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' && format('Katha Kosh · manual · {0}', inputs.episode) ||
+      github.event.schedule == '17,47 3-4 * * *' && 'Katha Kosh · 9 AM slot' ||
+      github.event.schedule == '17,47 13-14 * * *' && 'Katha Kosh · 7 PM slot' ||
+      'Katha Kosh · catch-up check' }}
 
 on:
   schedule:
-    # GitHub can delay or skip scheduled runs, so each slot is checked every
-    # 30 min for ~3 hours; a run only posts if that slot's katha isn't posted yet.
-    - cron: "7,27,47 3-6 * * *"    # 08:37-12:17 IST, morning katha (GitHub often drops/delays scheduled runs)
-    - cron: "7,27,47 13-16 * * *"  # 18:37-22:17 IST, evening katha
-    - cron: "37 * * * *"           # hourly backstop: catch-up for anything missed
+    # A run only posts if a slot is due and not yet posted; otherwise the "Post" job shows as skipped.
+    - cron: "17,47 3-4 * * *"    # 08:47-10:17 IST: 9 AM katha
+    - cron: "17,47 13-14 * * *"  # 18:47-20:17 IST: 7 PM katha
+    - cron: "37 */3 * * *"       # every 3 h: catch-up if GitHub skipped a run
   workflow_dispatch:
     inputs:
       episode:
@@ -128,7 +132,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    name: Anything due?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+      label: ${{ steps.check.outputs.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
+          KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
+          KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'meta,upload-post,zernio' }}
+          KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
+          KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
+          KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am,pm' }}
+          KK_YT_SLOTS: ${{ vars.KK_YT_SLOTS || 'pm' }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.episode }}" ] && [ "${{ github.event.inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ github.event.inputs.episode }}"; fi
+          python3 run.py --check $ARGS
+
   post:
+    name: "Post ${{ needs.check.outputs.label }}"
+    needs: check
+    if: needs.check.outputs.due == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -163,37 +199,25 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Anything due?
-        id: check
-        run: |
-          ARGS=""
-          if [ -n "${{ github.event.inputs.episode }}" ] && [ "${{ github.event.inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ github.event.inputs.episode }}"; fi
-          python run.py --check $ARGS
-
       - name: System packages (ffmpeg, Devanagari fonts, text shaping)
-        if: steps.check.outputs.due == 'true'
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg fonts-noto-core libfribidi0 libharfbuzz0b
 
       - name: Python packages
-        if: steps.check.outputs.due == 'true'
         run: pip install -r requirements.txt
 
       - name: Check Devanagari text shaping
-        if: steps.check.outputs.due == 'true'
         run: |
           python -c "from PIL import features; assert features.check('raqm'), 'raqm missing - Hindi text would render broken'"
 
       - name: Cache voice models
-        if: steps.check.outputs.due == 'true'
         uses: actions/cache@v4
         with:
           path: models
           key: kokoro-v1.0
 
       - name: Download voice models
-        if: steps.check.outputs.due == 'true'
         run: |
           mkdir -p models
           for f in kokoro-v1.0.onnx voices-v1.0.bin; do
@@ -202,7 +226,6 @@ jobs:
           ls -la models
 
       - name: Render and publish
-        if: steps.check.outputs.due == 'true'
         id: run
         env:
           UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'default' }}

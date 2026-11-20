@@ -41,17 +41,21 @@ def upload(path, team, mime="video/mp4"):
     size = os.path.getsize(path)
     init = _req("POST", "/upload/init", {"teamId": team, "fileName": os.path.basename(path), "mimeType": mime, "fileSize": size})
     _req("PUT", None, raw=open(path, "rb").read(), headers={"content-type": mime}, url=init["url"])
-    return _req("POST", "/upload/finalize", {"teamId": team, "path": init["path"]})["id"]
+    return _req("POST", "/upload/finalize", {"teamId": team, "path": init["path"]})
 
 
-def publish_youtube(video, title, description, channel=None, privacy="PUBLIC", lang="hi", wait=900):
+def publish_youtube(video, title, description, channel=None, privacy="PUBLIC", lang="hi", wait=900, cover=None):
     team = team_for("YOUTUBE", channel)
-    up = upload(video, team)
+    up = upload(video, team)["id"]
+    thumb = None
+    if cover:
+        try: thumb = upload(cover, team, "image/jpeg").get("url")
+        except Exception as e: print("  thumbnail upload failed:", e)
     post = _req("POST", "/post/", {
         "teamId": team, "title": title[:100], "postDate": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()),
         "status": "SCHEDULED", "socialAccountTypes": ["YOUTUBE"],
         "data": {"YOUTUBE": {"type": "SHORT", "uploadIds": [up], "text": title[:100], "description": description[:4900],
-                             "privacy": privacy, "madeForKids": False, "containsSyntheticMedia": True,
+                             "privacy": privacy, "madeForKids": False, **({"thumbnail": thumb} if thumb else {}), "containsSyntheticMedia": True,
                              "defaultLanguage": lang, "defaultAudioLanguage": lang}}})
     pid = post["id"]; t0 = time.time()
     while time.time() - t0 < wait:
