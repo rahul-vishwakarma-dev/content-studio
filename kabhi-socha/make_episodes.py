@@ -10,7 +10,7 @@ import json, os, datetime
 
 CTA = "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!"
 STYLE = ""  # style suffix is added by the image generator
-START = datetime.date(2026, 11, 21)  # one Short a day, 19:00 IST
+START = datetime.date(2026, 11, 21)  # two Shorts a day, 13:00 + 19:00 IST
 
 E = []
 def ep(slug, title, q, tags, scenes, desc):
@@ -431,10 +431,10 @@ assert len(E) == 20, len(E)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "episodes")
 os.makedirs(out, exist_ok=True)
 for i, e in enumerate(E):
-    d = START + datetime.timedelta(days=i)
+    d = START + datetime.timedelta(days=i // 2)   # two Shorts a day: 13:00 and 19:00 IST
     e["id"] = f"{i + 2:02d}_{e['slug']}"
     e["date"] = d.isoformat()
-    e["time_ist"] = "19:00"
+    e["time_ist"] = "13:00" if i % 2 == 0 else "19:00"
     tags = " ".join("#" + t for t in e["tags"])
     e["description"] = (f"{e['desc']}\n\nऐसी ही रोज़ की चीज़ों की छुपी वजह जानने के लिए @KabhiSochaOfficial को सब्सक्राइब करें 🔔\n\n"
                         f"#KabhiSocha #facts #hindifacts #didyouknow {tags} #shorts")
