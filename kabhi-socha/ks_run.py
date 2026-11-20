@@ -186,6 +186,11 @@ def main():
     ap.add_argument("--check", action="store_true"); ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     st = state()
+    if a.episode == "buffer-check":
+        from kk import buffer
+        for c in buffer.channels(): print("buffer channel:", c["service"], c.get("displayName") or c.get("name"), c["id"])
+        print("media host token set:", bool(os.environ.get("MEDIA_REPO_TOKEN")))
+        gh_out(due="false", label="buffer check"); return
     e = episodes()[a.episode] if a.episode else due(st)
     if a.check:
         if e and a.episode and e["id"] in st and not a.dry_run:
@@ -206,9 +211,24 @@ def main():
     shutil.copytree(os.path.join(pub, "img"), os.path.join(work, "scenes"), dirs_exist_ok=True)
     gh_out(video=mp4, cover=cover, episode=e["id"], scenes=os.path.join(work, "scenes"))
     if a.dry_run: print("  dry run: not posting"); return
-    from kk import bundle
-    url = bundle.publish_youtube(mp4, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"), cover=cover)
-    st[e["id"]] = {"url": url, "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": "bundle.social"}
+    url, used, errs = None, None, []
+    for prov in [x.strip() for x in os.environ.get("KS_PROVIDERS", "buffer,bundle").split(",") if x.strip()]:
+        try:
+            if prov == "buffer" and os.environ.get("BUFFER_API_KEY"):
+                from kk import buffer, media_host
+                link = media_host.public_url({"id": "ks-" + e["id"], "title": e["title"]}, mp4)
+                url = buffer.publish_youtube(link, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"))
+            elif prov == "bundle" and os.environ.get("BUNDLE_SOCIAL_API_KEY"):
+                from kk import bundle
+                url = bundle.publish_youtube(mp4, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"), cover=cover)
+            else:
+                continue
+            used = prov; break
+        except Exception as ex:
+            errs.append(f"{prov}: {ex}"); print("  !!", prov, "failed:", str(ex)[:300])
+    if not url:
+        raise RuntimeError("all providers failed: " + " | ".join(errs))
+    st[e["id"]] = {"url": url, "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": used}
     json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
     print("  POSTED", url)
 

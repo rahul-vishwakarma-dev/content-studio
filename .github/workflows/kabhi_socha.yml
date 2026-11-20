@@ -16,6 +16,7 @@ on:
         default: auto
         options:
           - auto
+          - buffer-check
           - 02_pahad_dal
           - 03_qr_fata
           - 04_train_pahiye
@@ -59,6 +60,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: check
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.episode }}" ] && [ "${{ inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ inputs.episode }}"; fi
@@ -78,6 +82,10 @@ jobs:
       POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
+      KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
+      KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'buffer,bundle' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
