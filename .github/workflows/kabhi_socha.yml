@@ -104,6 +104,7 @@ jobs:
           path: |
             ${{ steps.run.outputs.video }}
             ${{ steps.run.outputs.cover }}
+            ${{ steps.run.outputs.scenes }}
           retention-days: 14
       - name: Save state + voice cache
         if: always()

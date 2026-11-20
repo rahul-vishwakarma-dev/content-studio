@@ -70,15 +70,42 @@ def voice(e, work):
 
 
 # ---------------------------------------------------------------- images
+def matches(im, want):
+    """Gemini vision: does this photo clearly show what the scene is about? (ok, issue). Never blocks if unavailable."""
+    import base64, io, requests
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key: return True, ""
+    b = io.BytesIO(); r = im.copy(); r.thumbnail((576, 1024)); r.convert("RGB").save(b, "JPEG", quality=85)
+    q = ("You check stock photos for a Hindi explainer Short. The scene must clearly show: " + want +
+         ". Reject if the main subject is missing or a different object, if there is visible text/logo/watermark, or if it looks broken. "
+         'Reply JSON only: {"ok": true} or {"ok": false, "issue": "<short>"}')
+    body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    for m in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        try:
+            resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
+            if resp.ok:
+                d = json.loads(resp.json()["candidates"][0]["content"]["parts"][0]["text"]); return bool(d.get("ok", True)), d.get("issue", "")
+        except Exception as ex:
+            print("   qa error:", str(ex)[:100])
+    return True, ""
+
+
 def images(e, pub):
+    """One photo per scene, generated fresh from that scene's own prompt, checked that it actually shows the topic."""
     from kk import scenes
-    os.makedirs(os.path.join(pub, "img"), exist_ok=True)
+    d = os.path.join(pub, "img"); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    base = sum(map(ord, e["id"])) % 997
     for i, s in enumerate(e["scenes"]):
-        p = os.path.join(pub, "img", f"{i:02d}.jpg")
-        if os.path.exists(p): continue
-        im = scenes.draw(s["img"] + STY, 7000 + i * 13 + sum(map(ord, e["id"])) % 997)
-        im.convert("RGB").save(p, quality=93)
-        print("  image", i, "ok")
+        best = None
+        for k in range(3):
+            im = scenes.draw(s["img"] + STY, 7000 + base + i * 13 + k * 101)
+            ok, issue = matches(im, s["img"]); best = best or im
+            print(f"  image {i} try {k + 1}: {'ok' if ok else 'redraw - ' + issue}")
+            if ok: best = im; break
+        best.convert("RGB").save(os.path.join(d, f"{i:02d}.jpg"), quality=93)
+    missing = [i for i in range(len(e["scenes"])) if not os.path.exists(os.path.join(d, f"{i:02d}.jpg"))]
+    if missing: raise RuntimeError(f"scene images missing: {missing}")
 
 
 # ---------------------------------------------------------------- mix
@@ -155,7 +182,7 @@ def render(pub, prop_path, out_mp4, out_cover):
     base = ["npx", "remotion"]
     br = os.environ.get("KS_BROWSER")
     extra = [f"--browser-executable={br}"] if br else []
-    subprocess.run(base + ["render", "src/index.ts", "Short", out_mp4, f"--props={prop_path}", "--concurrency=4", "--crf=20", "--log=error"] + extra, cwd=REM, check=True, env=env)
+    subprocess.run(base + ["render", "src/index.ts", "Short", out_mp4, f"--props={prop_path}", "--concurrency=100%", "--crf=20", "--log=error"] + extra, cwd=REM, check=True, env=env)
     subprocess.run(base + ["still", "src/index.ts", "Cover", out_cover, f"--props={prop_path}", "--image-format=jpeg", "--jpeg-quality=92", "--log=error"] + extra, cwd=REM, check=True, env=env)
 
 
@@ -173,7 +200,7 @@ def main():
     if not e: print("nothing due"); return
     print(f"== {e['id']}  ({e['date']} {e.get('time_ist')})  {e['title']}")
     work = os.path.join(REPO, "build", "ks_" + e["id"]); pub = os.path.join(REM, "public")
-    os.makedirs(work, exist_ok=True); shutil.rmtree(os.path.join(pub, "img"), ignore_errors=True)
+    os.makedirs(work, exist_ok=True)
     words, bounds, dur = voice(e, work); print(f"  voice {dur:.1f}s, {len(words)} words")
     images(e, pub)
     p, cuts, punches = props(e, words, bounds, dur)
@@ -181,7 +208,8 @@ def main():
     pp = os.path.join(work, "props.json"); json.dump(p, open(pp, "w"), ensure_ascii=False)
     mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")
     render(pub, pp, mp4, cover); print("  rendered", mp4)
-    gh_out(video=mp4, cover=cover, episode=e["id"])
+    shutil.copytree(os.path.join(pub, "img"), os.path.join(work, "scenes"), dirs_exist_ok=True)
+    gh_out(video=mp4, cover=cover, episode=e["id"], scenes=os.path.join(work, "scenes"))
     if a.dry_run: print("  dry run: not posting"); return
     from kk import bundle
     url = bundle.publish_youtube(mp4, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"), cover=cover)
