@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? सौ से ज़्यादा की रफ़्तार, तीखे मोड़, फिर भी ट्रेन के पहिए पटरी से फिसलते क्यों नहीं?",
+   "say": "तेज़ रफ़्तार, तीखे मोड़, फिर भी ट्रेन के पहिए पटरी से फिसलते क्यों नहीं?",
    "img": "an Indian Railways express train leaning into a curve on tracks at speed, motion blur, golden hour"
   },
   {
-   "say": "ज़्यादातर लोग सोचते हैं कि अंदर की तरफ़ बना किनारा, यानी फ्लेंज, ट्रेन को पकड़ता है। पर असली राज़ कुछ और है।",
+   "say": "राज़ अंदर वाला किनारा नहीं है।",
    "img": "close-up of a steel train wheel flange touching the rail, sparks, dramatic light",
    "badge": "राज़ फ्लेंज नहीं है!",
    "color": "coral"
   },
   {
-   "say": "ट्रेन के पहिए सीधे नहीं होते। वो हल्के से तिरछे कटे होते हैं, अंदर मोटे और बाहर पतले।",
+   "say": "ट्रेन के पहिए तिरछे कटे होते हैं। अंदर मोटे, बाहर पतले।",
    "img": "macro side view of a train wheel showing its conical tapered running surface on a rail",
    "title": "शंकु पहिया",
    "sub": "CONED WHEEL"
   },
   {
-   "say": "मोड़ पर ट्रेन बाहर खिसकती है, तो बाहर वाला पहिया अपने मोटे हिस्से पर और अंदर वाला पतले हिस्से पर चलने लगता है।",
+   "say": "मोड़ पर बाहर वाला पहिया बड़े घेरे पर, अंदर वाला छोटे घेरे पर चलता है।",
    "img": "top view of a curved railway track with a train bogie, clear rails",
    "chips": [
     "बाहर: बड़ा घेरा",
@@ -33,13 +33,13 @@
    ]
   },
   {
-   "say": "दोनों पहिए एक ही धुरी पर हैं, तो ये फ़र्क ट्रेन को अपने आप वापस बीच में ले आता है। बिना किसी स्टीयरिंग के!",
+   "say": "और ट्रेन अपने आप वापस बीच में आ जाती है। बिना किसी स्टीयरिंग के!",
    "img": "close-up of a train axle with two wheels on rails, workshop lighting",
    "badge": "खुद-ब-खुद सीधी!",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred warm bokeh of railway station lights at night, soft and dreamy, empty center"
   }
  ],

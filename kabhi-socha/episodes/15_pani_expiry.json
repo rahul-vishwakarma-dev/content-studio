@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? पानी तो कभी खराब नहीं होता, फिर पानी की बोतल पर एक्सपायरी डेट क्यों लिखी होती है?",
+   "say": "पानी तो कभी खराब नहीं होता, फिर बोतल पर एक्सपायरी क्यों?",
    "img": "a plastic mineral water bottle on a table with a printed best before date, close-up"
   },
   {
-   "say": "दरअसल वो तारीख़ पानी की कम, बोतल और पैकिंग की ज़्यादा है।",
+   "say": "वो तारीख़ पानी की कम, बोतल की ज़्यादा है।",
    "img": "macro of a plastic bottle surface with condensation",
    "badge": "पानी नहीं, बोतल!",
    "color": "coral"
   },
   {
-   "say": "प्लास्टिक की बोतल लंबे समय तक, ख़ासकर धूप और गर्मी में रखी रहे, तो उसके कुछ तत्व धीरे-धीरे पानी में आ सकते हैं, और स्वाद भी बदल सकता है।",
+   "say": "धूप और गर्मी में प्लास्टिक के कुछ तत्व पानी में आ सकते हैं, स्वाद बदल सकता है।",
    "img": "plastic water bottles lying in hot sunlight on a car dashboard",
    "title": "धूप + प्लास्टिक",
    "sub": "HEAT & PLASTIC"
   },
   {
-   "say": "प्लास्टिक पूरी तरह हवा-बंद भी नहीं होता। आस-पास की तेज़ गंध भी समय के साथ पानी में आ सकती है।",
+   "say": "आस-पास की तेज़ गंध भी धीरे-धीरे अंदर आ सकती है।",
    "img": "water bottles stored next to cleaning chemicals on a shelf",
    "chips": [
     "स्वाद बदले",
@@ -33,13 +33,13 @@
    ]
   },
   {
-   "say": "इसीलिए बोतल वाला पानी ठंडी, छाँव वाली जगह पर रखो, और गाड़ी में धूप में पड़ी बोतल से बचो।",
+   "say": "तो बोतल छाँव में रखो, और धूप में पड़ी गाड़ी वाली बोतल से बचो।",
    "img": "water bottles stored in a cool dark pantry shelf",
    "badge": "ठंडी, छाँव वाली जगह",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred cool blue water bokeh, soft and dreamy, empty center"
   }
  ],

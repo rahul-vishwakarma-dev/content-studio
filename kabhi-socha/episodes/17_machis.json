@@ -9,17 +9,17 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? माचिस की तीली को दीवार पर रगड़ो, नहीं जलती। पर डिब्बी की उस भूरी पट्टी पर रगड़ो, तुरंत जल जाती है। क्यों?",
+   "say": "माचिस दीवार पर नहीं जलती, पर डिब्बी पर तुरंत! क्यों?",
    "img": "a hand striking a matchstick on a matchbox side with a burst of flame, dark background, macro"
   },
   {
-   "say": "क्योंकि आग का आधा सामान तीली में है, और आधा उस पट्टी में।",
+   "say": "आग का आधा सामान तीली में है, आधा पट्टी में।",
    "img": "macro of match heads and the brown striking strip of a matchbox",
    "badge": "आधा-आधा राज़",
    "color": "coral"
   },
   {
-   "say": "पट्टी में लाल फ़ॉस्फ़ोरस होता है, और तीली के सिरे पर ऐसा केमिकल जो ऑक्सीजन देता है।",
+   "say": "पट्टी में लाल फ़ॉस्फ़ोरस, तीली में ऑक्सीजन देने वाला केमिकल।",
    "img": "extreme macro of red match heads lined up",
    "chips": [
     "पट्टी: लाल फ़ॉस्फ़ोरस",
@@ -27,19 +27,19 @@
    ]
   },
   {
-   "say": "रगड़ से गर्मी बनती है, फ़ॉस्फ़ोरस का थोड़ा हिस्सा तीली पर आता है और चिंगारी पैदा करता है, जो तीली के बाकी केमिकल को आग पकड़ा देती है।",
+   "say": "रगड़ से चिंगारी बनती है, और तीली जल उठती है।",
    "img": "high speed photo of a match igniting with sparks",
    "title": "सेफ़्टी माचिस",
    "sub": "SAFETY MATCH"
   },
   {
-   "say": "इसे सेफ़्टी माचिस इसीलिए कहते हैं, क्योंकि जेब में गलती से रगड़ खाकर ये अपने आप नहीं जलती।",
+   "say": "इसीलिए नाम सेफ़्टी माचिस। जेब में अपने आप नहीं जलती।",
    "img": "a closed matchbox on a wooden table, warm light",
    "badge": "इसलिए सेफ़्टी",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred warm candle flame bokeh, soft and dreamy, empty center"
   }
  ],

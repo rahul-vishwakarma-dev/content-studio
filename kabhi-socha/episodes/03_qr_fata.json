@@ -9,29 +9,29 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? दुकान का QR कोड आधा फटा हो, फिर भी आपका पेमेंट हो जाता है। कैसे?",
+   "say": "QR कोड आधा फटा, फिर भी पेमेंट हो गया! कैसे?",
    "img": "a torn and crumpled UPI QR code sticker on a tea stall counter in India, phone camera scanning it"
   },
   {
-   "say": "क्योंकि QR कोड में आपकी जानकारी एक बार नहीं, बैकअप के साथ लिखी होती है।",
+   "say": "क्योंकि QR में डेटा बैकअप के साथ लिखा होता है।",
    "img": "macro close-up of black and white QR code squares, sharp detail",
    "badge": "डेटा + बैकअप",
    "color": "green"
   },
   {
-   "say": "इसे कहते हैं एरर करेक्शन। कोड का कुछ हिस्सा खराब हो जाए, तो बाकी हिस्से से गायब डेटा वापस बन जाता है।",
+   "say": "इसे कहते हैं एरर करेक्शन। खराब हिस्से का डेटा बाकी हिस्से से वापस बन जाता है।",
    "img": "a QR code partly covered with mud and scratches, still glowing on a phone screen scan",
    "title": "एरर करेक्शन",
    "sub": "ERROR CORRECTION"
   },
   {
-   "say": "सबसे मज़बूत लेवल में, लगभग तीस प्रतिशत कोड खराब होने पर भी वो पढ़ा जा सकता है।",
+   "say": "सबसे मज़बूत लेवल पर, तीस प्रतिशत तक खराब कोड भी पढ़ लिया जाता है!",
    "img": "close-up of a QR code with a big chunk missing, glowing scanning laser line over it",
    "badge": "30% तक खराब, फिर भी चलेगा!",
    "color": "coral"
   },
   {
-   "say": "और ये तीन बड़े चौकोर बॉक्स? ये कैमरे को बताते हैं कि कोड कहाँ है और किस दिशा में है।",
+   "say": "और ये तीन बड़े चौकोर? कैमरे को बताते हैं, कोड कहाँ है और किस दिशा में।",
    "img": "close-up of the three large square finder patterns in the corners of a QR code",
    "chips": [
     "कहाँ है?",
@@ -40,7 +40,7 @@
    ]
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred colorful bokeh lights of an Indian night market, soft and dreamy, empty center"
   }
  ],

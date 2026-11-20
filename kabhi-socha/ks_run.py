@@ -48,7 +48,10 @@ def gh_out(**kv):
 def voice(e, work):
     import numpy as np, soundfile as sf
     from kk import tts
-    SR, GAP = 48000, 0.28
+    # Kabhi Socha pace: quick, energetic explainer (ElevenLabs max speed is 1.2)
+    tts.EL_STORY = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.55, "use_speaker_boost": True, "speed": 1.15}
+    tts.EL_HOOK = {"stability": 0.28, "similarity_boost": 0.8, "style": 0.7, "use_speaker_boost": True, "speed": 1.18}
+    SR, GAP = 48000, 0.12
     parts, words, bounds, t = [np.zeros(int(0.15 * SR))], [], [], 0.15
     sc = e["scenes"]
     for i, s in enumerate(sc):
@@ -64,7 +67,7 @@ def voice(e, work):
         t += len(a) / SR
         bounds.append((start, t))
         parts += [a, np.zeros(int(GAP * SR))]; t += GAP
-    v = np.concatenate(parts + [np.zeros(int(0.6 * SR))])
+    v = np.concatenate(parts + [np.zeros(int(0.9 * SR))])
     sf.write(os.path.join(work, "vo.wav"), v, SR)
     return words, bounds, len(v) / SR
 

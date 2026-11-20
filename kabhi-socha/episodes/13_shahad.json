@@ -9,17 +9,17 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? मिस्र के प्राचीन मकबरों की खुदाई में हज़ारों साल पुराने शहद के बर्तन मिले, और कहा जाता है कि वो शहद आज भी खाने लायक था!",
+   "say": "मिस्र के मकबरों में हज़ारों साल पुराना शहद मिला, और कहते हैं वो खाने लायक था!",
    "img": "an ancient clay jar of honey inside an Egyptian tomb, torch light, golden glow"
   },
   {
-   "say": "आख़िर शहद खराब क्यों नहीं होता?",
+   "say": "शहद खराब क्यों नहीं होता?",
    "img": "golden honey dripping from a wooden dipper, macro, backlit",
    "badge": "राज़ क्या है?",
    "color": "yellow"
   },
   {
-   "say": "पहली वजह, शहद में पानी बहुत कम और चीनी बहुत ज़्यादा होती है। बैक्टीरिया इसमें घुसे, तो उल्टा उनका ही पानी खिंच जाता है।",
+   "say": "इसमें पानी बहुत कम, चीनी बहुत ज़्यादा। बैक्टीरिया का पानी ही खिंच जाता है।",
    "img": "extreme macro of thick honey texture with sugar crystals",
    "chips": [
     "कम पानी",
@@ -27,19 +27,19 @@
    ]
   },
   {
-   "say": "दूसरी, शहद हल्का अम्लीय होता है। और तीसरी, मधुमक्खियाँ इसमें एक एंज़ाइम मिलाती हैं, जिससे थोड़ी मात्रा में हाइड्रोजन पेरॉक्साइड बनता है, जो कीटाणुओं को रोकता है।",
+   "say": "ऊपर से ये हल्का अम्लीय है, और मधुमक्खियों का एंज़ाइम कीटाणुओं को रोकता है।",
    "img": "close-up of honey bees working on honeycomb cells",
    "title": "कुदरती कवच",
    "sub": "NATURAL PRESERVATIVE"
   },
   {
-   "say": "बस शर्त एक है। ढक्कन बंद रखो, ताकि हवा की नमी अंदर न जाए। जमने लगे तो घबराओ मत, वो खराब नहीं हुआ।",
+   "say": "बस ढक्कन बंद रखो। और जम जाए, तो भी खराब नहीं हुआ।",
    "img": "a sealed glass jar of crystallized honey on a kitchen shelf",
    "badge": "जमा = खराब नहीं",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred warm golden honey-colored bokeh, soft and dreamy, empty center"
   }
  ],

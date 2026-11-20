@@ -9,11 +9,11 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? हवाई जहाज़ की खिड़की में ये छोटा सा छेद क्यों होता है? कहीं ये ख़तरनाक तो नहीं?",
+   "say": "प्लेन की खिड़की में ये छोटा सा छेद क्यों? कहीं ख़तरा तो नहीं?",
    "img": "close-up of an airplane window with the tiny breather hole visible, clouds outside, sunlight"
   },
   {
-   "say": "दरअसल प्लेन की खिड़की में एक नहीं, तीन परतें होती हैं।",
+   "say": "खिड़की में एक नहीं, तीन परतें होती हैं।",
    "img": "an airplane window seen at an angle showing multiple acrylic layers",
    "chips": [
     "बाहरी परत",
@@ -22,25 +22,25 @@
    ]
   },
   {
-   "say": "ऊँचाई पर बाहर हवा का दबाव बहुत कम होता है, और अंदर ज़्यादा। ये पूरा दबाव सबसे बाहरी परत झेलती है।",
+   "say": "बाहर का कम दबाव, पूरी ताकत से सबसे बाहरी परत झेलती है।",
    "img": "an airplane wing above the clouds at high altitude, deep blue sky",
    "badge": "दबाव: बाहरी परत पर",
    "color": "blue"
   },
   {
-   "say": "ये छोटा छेद बीच की परत में होता है। ये दबाव को बराबर रखता है, ताकि बीच वाली परत बैकअप की तरह तैयार रहे।",
+   "say": "ये छेद बीच की परत में है, जो दबाव बराबर रखकर उसे बैकअप बनाए रखता है।",
    "img": "extreme macro of the small bleed hole in an airplane window pane",
    "title": "ब्रीदर होल",
    "sub": "BLEED HOLE"
   },
   {
-   "say": "और एक बोनस काम, ये परतों के बीच नमी निकाल देता है, ताकि खिड़की पर धुंध न जमे और आप बाहर का नज़ारा देख सको।",
+   "say": "बोनस, ये नमी निकालता है, ताकि खिड़की पर धुंध न जमे।",
    "img": "clear airplane window view of a sunrise above the clouds",
    "badge": "धुंध नहीं जमती",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred sunrise sky bokeh above clouds, soft and dreamy, empty center"
   }
  ],

@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? आपके कीबोर्ड पर F और J बटन पर एक छोटा सा उभार क्यों होता है?",
+   "say": "कीबोर्ड के F और J पर ये छोटा उभार क्यों?",
    "img": "extreme macro of the F key on a keyboard showing the small raised bump, dramatic light"
   },
   {
-   "say": "ये गलती नहीं, बहुत सोच-समझकर बनाया गया डिज़ाइन है।",
+   "say": "ये गलती नहीं, जानबूझकर बनाया गया है।",
    "img": "a laptop keyboard close-up with soft backlight",
    "badge": "जानबूझकर!",
    "color": "coral"
   },
   {
-   "say": "टाइपिंग सीखते वक़्त, उंगलियाँ बीच वाली लाइन पर रखी जाती हैं। बाएँ हाथ की तर्जनी F पर, और दाएँ हाथ की J पर।",
+   "say": "टाइपिंग में बाएँ हाथ की उंगली F पर, दाएँ की J पर रहती है।",
    "img": "hands resting on the home row of a keyboard, index fingers on F and J",
    "title": "होम रो",
    "sub": "HOME ROW"
   },
   {
-   "say": "ये उभार उंगलियों को बिना देखे बता देते हैं कि आप सही जगह पर हो। इसी से लोग स्क्रीन देखते हुए तेज़ टाइप कर पाते हैं।",
+   "say": "उभार बिना देखे बता देता है कि उंगली सही जगह है। तभी लोग तेज़ टाइप करते हैं।",
    "img": "a person typing fast while looking at a monitor, keyboard in foreground",
    "chips": [
     "बिना देखे",
@@ -33,13 +33,13 @@
    ]
   },
   {
-   "say": "और बोनस, फ़ोन के डायल पैड या कई कीपैड में पाँच नंबर पर भी ऐसा ही उभार मिलता है।",
+   "say": "बोनस, नंबर पैड के पाँच पर भी यही उभार होता है!",
    "img": "macro of a number keypad with a raised dot on the 5 key",
    "badge": "5 पर भी!",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred blue tech office bokeh, soft and dreamy, empty center"
   }
  ],

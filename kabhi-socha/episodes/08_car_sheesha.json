@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? ज़्यादातर कारों की खिड़की का शीशा टूटता है, तो नुकीले टुकड़ों में नहीं, छोटे-छोटे दानों में क्यों बिखरता है?",
+   "say": "कार की खिड़की का शीशा टूटे, तो नुकीले टुकड़े नहीं, छोटे दाने क्यों?",
    "img": "a shattered car side window with thousands of small glass cubes on a car seat"
   },
   {
-   "say": "क्योंकि ये आम शीशा नहीं, टफ़न्ड ग्लास होता है।",
+   "say": "क्योंकि ये टफ़न्ड ग्लास है।",
    "img": "close-up of tempered glass pebbles in a hand, safe blunt pieces",
    "title": "टफ़न्ड ग्लास",
    "sub": "TEMPERED GLASS"
   },
   {
-   "say": "बनाते वक़्त शीशे को बहुत गरम करके, उसकी सतह को तेज़ हवा से अचानक ठंडा किया जाता है।",
+   "say": "इसे बहुत गरम करके, ऊपर से अचानक ठंडा किया जाता है।",
    "img": "a sheet of glass glowing orange in an industrial furnace with cooling air nozzles",
    "badge": "गरम ➜ अचानक ठंडा",
    "color": "blue"
   },
   {
-   "say": "इससे शीशा कई गुना मज़बूत हो जाता है। और जब टूटता है, तो पूरी ताकत एक साथ छूटती है, और वो छोटे गोल दानों में बिखर जाता है जो उतना नहीं काटते।",
+   "say": "ये कई गुना मज़बूत होता है, और टूटे तो छोटे दानों में, जो कम काटते हैं।",
    "img": "slow motion photo of a glass pane exploding into small cubes, dramatic light",
    "chips": [
     "कई गुना मज़बूत",
@@ -33,13 +33,13 @@
    ]
   },
   {
-   "say": "पर सामने वाला शीशा अलग होता है। उसमें दो शीशों के बीच प्लास्टिक की परत होती है, ताकि टूटकर भी वो अपनी जगह पर टिका रहे।",
+   "say": "पर सामने वाले शीशे में बीच में प्लास्टिक की परत होती है, ताकि टूटकर भी टिका रहे।",
    "img": "a cracked car windshield with spider-web crack still in one piece",
    "badge": "सामने वाला: परत वाला",
    "color": "coral"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred city traffic bokeh lights at night, soft and dreamy, empty center"
   }
  ],

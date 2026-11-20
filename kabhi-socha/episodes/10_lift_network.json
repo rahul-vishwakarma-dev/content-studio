@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? लिफ़्ट का दरवाज़ा बंद होते ही मोबाइल का नेटवर्क क्यों गायब हो जाता है?",
+   "say": "लिफ़्ट का दरवाज़ा बंद, और नेटवर्क गायब! क्यों?",
    "img": "a person in a steel elevator looking at a phone with no signal, cold light"
   },
   {
-   "say": "क्योंकि लिफ़्ट असल में एक धातु का डिब्बा है, और धातु रेडियो तरंगों को रोक देती है।",
+   "say": "क्योंकि लिफ़्ट एक धातु का डिब्बा है।",
    "img": "close-up of brushed steel elevator walls and closed doors",
    "badge": "धातु का डिब्बा",
    "color": "blue"
   },
   {
-   "say": "मोबाइल का सिग्नल हवा में तरंगों की तरह चलता है। धातु की दीवारें इन तरंगों को अंदर आने ही नहीं देतीं।",
+   "say": "धातु मोबाइल की तरंगों को अंदर आने ही नहीं देती। इसे फ़ैराडे केज कहते हैं।",
    "img": "visual of radio waves bouncing off a metal box, glowing lines, dark background",
    "title": "फ़ैराडे केज",
    "sub": "FARADAY CAGE"
   },
   {
-   "say": "इसे फ़ैराडे केज कहते हैं। यही वजह है कि माइक्रोवेव की तरंगें बाहर नहीं आतीं।",
+   "say": "इसी वजह से माइक्रोवेव की तरंगें बाहर नहीं आतीं।",
    "img": "a microwave oven door with metal mesh, macro",
    "chips": [
     "लिफ़्ट",
@@ -34,13 +34,13 @@
    ]
   },
   {
-   "say": "और अगली बार लिफ़्ट में नेटवर्क दिखे, तो समझ जाना कि बिल्डिंग में अलग से सिग्नल बूस्टर लगा है।",
+   "say": "और लिफ़्ट में नेटवर्क मिले, तो समझो वहाँ सिग्नल बूस्टर लगा है।",
    "img": "a small indoor mobile signal antenna on a building ceiling",
    "badge": "नेटवर्क दिखा = बूस्टर",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred building lobby lights bokeh, soft and dreamy, empty center"
   }
  ],

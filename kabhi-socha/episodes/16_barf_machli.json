@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? अगर बर्फ़ पानी पर न तैरती, तो ठंडी जगहों की झीलों की लगभग सारी मछलियाँ मर जातीं!",
+   "say": "बर्फ़ पानी पर न तैरती, तो झीलों की सारी मछलियाँ मर जातीं!",
    "img": "a frozen mountain lake with a thick ice layer and dark water below, fish visible under the ice"
   },
   {
-   "say": "लगभग हर चीज़ जमने पर भारी हो जाती है और नीचे बैठ जाती है। पर पानी उल्टा है।",
+   "say": "हर चीज़ जमकर भारी होती है, पर पानी उल्टा है।",
    "img": "an ice cube floating in a clear glass of water, studio light",
    "badge": "पानी उल्टा है!",
    "color": "coral"
   },
   {
-   "say": "जमते वक़्त पानी के अणु एक जाली जैसी बनावट बना लेते हैं, जिसमें खाली जगह ज़्यादा होती है। इसलिए बर्फ़ पानी से हल्की होती है।",
+   "say": "जमते वक़्त इसकी बनावट में खाली जगह बढ़ती है, तो बर्फ़ हल्की हो जाती है।",
    "img": "macro of ice crystal hexagonal structure, frosty blue light",
    "title": "हल्की बर्फ़",
    "sub": "LESS DENSE THAN WATER"
   },
   {
-   "say": "सर्दी में झील ऊपर से जमती है, और बर्फ़ की ये परत कंबल की तरह नीचे के पानी को ठंड से बचाती है।",
+   "say": "झील ऊपर से जमती है, और बर्फ़ नीचे के पानी को कंबल की तरह बचाती है।",
    "img": "cross-section style view of a lake in winter with ice on top and liquid water below",
    "chips": [
     "ऊपर बर्फ़",
@@ -34,13 +34,13 @@
    ]
   },
   {
-   "say": "अगर बर्फ़ डूबती, तो झीलें नीचे से ऊपर तक पूरी जम जातीं, और उनमें ज़िंदगी बचना बहुत मुश्किल होता।",
+   "say": "बर्फ़ डूबती, तो झीलें पूरी जम जातीं।",
    "img": "fish swimming under a clear ice sheet in a lake, sunlight filtering",
    "badge": "बर्फ़ = कंबल",
    "color": "blue"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred icy blue bokeh, soft and dreamy, empty center"
   }
  ],

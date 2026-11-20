@@ -9,11 +9,11 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? हवाई जहाज़ का ब्लैक बॉक्स असल में काला होता ही नहीं। वो चमकीला नारंगी होता है!",
+   "say": "प्लेन का ब्लैक बॉक्स काला होता ही नहीं, वो नारंगी होता है!",
    "img": "a bright orange aircraft flight recorder box on a dark table, studio light"
   },
   {
-   "say": "ये बॉक्स उड़ान की हर बात रिकॉर्ड करता है। पायलटों की आवाज़, स्पीड, ऊँचाई, सब कुछ।",
+   "say": "ये उड़ान की हर बात रिकॉर्ड करता है। आवाज़, स्पीड, ऊँचाई।",
    "img": "an airplane cockpit at night with glowing instruments",
    "chips": [
     "आवाज़",
@@ -22,25 +22,25 @@
    ]
   },
   {
-   "say": "हादसे के बाद, मलबे या समुद्र में इसे जल्दी ढूँढना सबसे ज़रूरी होता है। और नारंगी रंग दूर से ही दिख जाता है।",
+   "say": "हादसे के बाद इसे जल्दी ढूँढना होता है, और नारंगी दूर से दिखता है।",
    "img": "an orange flight recorder lying among debris on a sandy seabed, divers light",
    "badge": "दूर से दिखे",
    "color": "coral"
   },
   {
-   "say": "ये इतना मज़बूत होता है कि भयानक टक्कर, आग और गहरे पानी का दबाव भी झेल लेता है। और पानी में ये आवाज़ वाले सिग्नल भी भेजता है।",
+   "say": "ये आग, टक्कर और गहरे पानी का दबाव झेल लेता है, और पानी में सिग्नल भी भेजता है।",
    "img": "a flight recorder being tested in fire in a lab",
    "title": "लगभग अटूट",
    "sub": "CRASH SURVIVABLE"
   },
   {
-   "say": "तो इसे ब्लैक बॉक्स क्यों कहते हैं? इसकी एक कहानी पुरानी फ़ोटो फ़िल्म वाली रिकॉर्डिंग से जुड़ी है, पर पक्की वजह आज भी बहस का मुद्दा है।",
+   "say": "तो नाम ब्लैक बॉक्स क्यों? इसकी असली वजह पर आज भी बहस है!",
    "img": "old photographic film reels on a desk, vintage light",
    "badge": "नाम का राज़?",
    "color": "blue"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred airport night lights bokeh, soft and dreamy, empty center"
   }
  ],

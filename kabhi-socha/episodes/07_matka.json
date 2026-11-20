@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? न बिजली, न फ्रिज, फिर भी मटके का पानी इतना ठंडा कैसे हो जाता है?",
+   "say": "न बिजली, न फ्रिज, फिर मटके का पानी इतना ठंडा कैसे?",
    "img": "a traditional red clay matka with a steel glass on a stand in a sunny Indian courtyard"
   },
   {
-   "say": "मटके की मिट्टी में बहुत बारीक छेद होते हैं। अंदर का थोड़ा पानी इनसे रिसकर बाहर सतह तक आ जाता है।",
+   "say": "मटके में बारीक छेद होते हैं, पानी रिसकर बाहर आता है।",
    "img": "extreme macro of porous terracotta clay surface with tiny water droplets",
    "badge": "बारीक छेद",
    "color": "blue"
   },
   {
-   "say": "बाहर आकर ये पानी भाप बनकर उड़ता है। और भाप बनने के लिए उसे गर्मी चाहिए, जो वो मटके और अंदर के पानी से ले लेता है।",
+   "say": "बाहर ये भाप बनकर उड़ता है, और साथ में अंदर की गर्मी ले जाता है।",
    "img": "close-up of a wet clay pot surface with faint vapour in warm sunlight",
    "title": "वाष्पीकरण",
    "sub": "EVAPORATIVE COOLING"
   },
   {
-   "say": "गर्मी निकलती है, तो पानी ठंडा होता जाता है। ठीक वैसे ही, जैसे पसीना सूखने पर हमें ठंडक लगती है।",
+   "say": "बिल्कुल वैसे, जैसे पसीना सूखने पर ठंडक लगती है।",
    "img": "a man wiping sweat on a hot Indian summer day, sunlight",
    "chips": [
     "पानी रिसा",
@@ -34,13 +34,13 @@
    ]
   },
   {
-   "say": "इसीलिए सूखी गर्मी में मटका सबसे अच्छा काम करता है, और उमस में थोड़ा कम।",
+   "say": "इसीलिए सूखी गर्मी में मटका सबसे ज़्यादा ठंडा करता है।",
    "img": "a row of clay matkas in a pottery shop under a hot dry sun",
    "badge": "सूखी गर्मी = ज़्यादा ठंडा",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred warm bokeh of a village courtyard at dusk, soft and dreamy, empty center"
   }
  ],

@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? जिस पाँच सौ के नोट को आप रोज़ छूते हो, उसमें कितने राज़ छुपे हैं?",
+   "say": "जिस पाँच सौ के नोट को रोज़ छूते हो, उसमें छुपे हैं ये राज़!",
    "img": "a crisp Indian 500 rupee banknote held up against a bright window, light passing through"
   },
   {
-   "say": "पहला, नोट को रोशनी में देखो, तो गांधी जी का वॉटरमार्क दिखता है।",
+   "say": "रोशनी में देखो, गांधी जी का वॉटरमार्क।",
    "img": "close-up of a banknote watermark portrait glowing when held against light",
    "badge": "वॉटरमार्क",
    "color": "yellow"
   },
   {
-   "say": "दूसरा, बीच का सुरक्षा धागा। नोट को झुकाओ, तो इसका रंग हरे से नीला हो जाता है।",
+   "say": "झुकाओ, तो सुरक्षा धागा हरे से नीला!",
    "img": "macro of a color-shifting security thread on a banknote, green to blue sheen",
    "badge": "हरा ➜ नीला",
    "color": "green"
   },
   {
-   "say": "तीसरा, नोट को आँख के लेवल पर तिरछा रखो, तो एक छुपा हुआ पाँच सौ दिखता है। और बहुत बारीक अक्षरों में RBI और पाँच सौ लिखा होता है।",
+   "say": "आँख के लेवल पर तिरछा करो, छुपा हुआ पाँच सौ। और बारीक अक्षरों में RBI।",
    "img": "extreme macro of tiny micro-lettering printed on a banknote under a magnifying glass",
    "chips": [
     "छुपी इमेज",
@@ -33,13 +33,13 @@
    ]
   },
   {
-   "say": "और ये उभरी हुई लाइनें? ये उन लोगों के लिए हैं जो देख नहीं सकते, ताकि वो छूकर नोट पहचान लें।",
+   "say": "किनारे की उभरी लाइनें? ताकि जो देख नहीं सकते, छूकर पहचान लें।",
    "img": "a finger touching raised printed lines on the edge of a banknote, macro",
    "title": "छूकर पहचान",
    "sub": "FOR THE BLIND"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred warm golden bokeh lights, soft and dreamy, empty center"
   }
  ],

@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? ATM पिन चार अंक का ही क्यों होता है? इसके पीछे एक पत्नी की कहानी है।",
+   "say": "ATM पिन चार अंक का ही क्यों? पीछे है एक पत्नी की कहानी!",
    "img": "a hand typing a PIN on an ATM keypad, close-up, cinematic"
   },
   {
-   "say": "दुनिया का पहला ATM, उन्नीस सौ सड़सठ में लंदन में लगा था। इसे बनाने वाले थे जॉन शेफ़र्ड-बैरन।",
+   "say": "पहला ATM, उन्नीस सौ सड़सठ, लंदन। बनाने वाले, जॉन शेफ़र्ड-बैरन।",
    "img": "a vintage 1960s cash machine on a London street, nostalgic film photo",
    "title": "1967, लंदन",
    "sub": "FIRST ATM"
   },
   {
-   "say": "वो पिन छह अंक का रखना चाहते थे। पर उनकी पत्नी कैरोलिन ने कहा, मुझे तो सिर्फ़ चार अंक ही याद रहते हैं।",
+   "say": "वो छह अंक चाहते थे। पर पत्नी बोलीं, मुझे तो चार ही याद रहते हैं।",
    "img": "a 1960s British couple talking at a kitchen table, warm vintage light",
    "badge": "6 नहीं, 4!",
    "color": "coral"
   },
   {
-   "say": "बस, यहीं से चार अंक वाला पिन आया, और आज तक दुनिया के ज़्यादातर कार्ड इसी पर चलते हैं।",
+   "say": "बस, चार अंक का पिन बन गया, और आज तक दुनिया इसी पर चल रही है।",
    "img": "many bank debit cards fanned out on a table, sharp detail",
    "chips": [
     "याद रखना आसान",
@@ -33,13 +33,13 @@
    ]
   },
   {
-   "say": "चार अंक में दस हज़ार अलग-अलग पिन बन सकते हैं, और ज़्यादातर बैंकों में तीन बार गलत डालते ही कार्ड ब्लॉक हो जाता है, इसलिए ये काफ़ी सुरक्षित है।",
+   "say": "दस हज़ार कॉम्बिनेशन, और कुछ गलत कोशिशों पर कार्ड ब्लॉक। काफ़ी सुरक्षित।",
    "img": "an ATM screen showing card blocked warning, dim light",
-   "badge": "3 गलती = ब्लॉक",
+   "badge": "गलती पर ब्लॉक",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred city bank lights bokeh at night, soft and dreamy, empty center"
   }
  ],

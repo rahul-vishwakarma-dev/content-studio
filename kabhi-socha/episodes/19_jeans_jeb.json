@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? जींस की बड़ी जेब के अंदर ये छोटी सी जेब क्यों होती है? इसमें तो कुछ आता भी नहीं!",
+   "say": "जींस की ये छोटी सी जेब क्यों? इसमें तो कुछ आता ही नहीं!",
    "img": "close-up of the small coin pocket inside the front pocket of blue jeans with copper rivets"
   },
   {
-   "say": "इसकी कहानी करीब डेढ़ सौ साल पुरानी है, अमेरिका के मज़दूरों और काउबॉय से जुड़ी।",
+   "say": "कहानी करीब डेढ़ सौ साल पुरानी है।",
    "img": "vintage 1870s American workers in denim, sepia photo style",
    "title": "1870 का दौर",
    "sub": "THE WATCH POCKET"
   },
   {
-   "say": "उस ज़माने में लोग कलाई घड़ी नहीं, जेब वाली घड़ी रखते थे। ये छोटी जेब उसी घड़ी के लिए बनी थी, ताकि वो टूटे नहीं।",
+   "say": "तब कलाई घड़ी नहीं, जेब वाली घड़ी होती थी। ये जेब उसी के लिए थी।",
    "img": "an antique gold pocket watch on a chain resting on denim",
    "badge": "घड़ी की जेब!",
    "color": "coral"
   },
   {
-   "say": "और जेब के कोनों पर ये तांबे के बटन? ये रिवेट हैं, जो भारी काम में जेब को फटने से बचाते थे।",
+   "say": "और ये तांबे के बटन? रिवेट, जो जेब को फटने से बचाते हैं।",
    "img": "macro of copper rivets on denim jeans pocket corners",
    "chips": [
     "छोटी जेब: घड़ी",
@@ -33,13 +33,13 @@
    ]
   },
   {
-   "say": "घड़ियाँ बदल गईं, पर जींस का ये डिज़ाइन आज भी वैसा ही है। अब इसमें सिक्के या चाबी रखो!",
+   "say": "घड़ियाँ बदल गईं, डिज़ाइन नहीं। अब इसमें सिक्के रखो!",
    "img": "a coin and a small key in a jeans coin pocket, sunlight",
    "badge": "आज: सिक्के-चाबी",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred denim blue bokeh, soft and dreamy, empty center"
   }
  ],

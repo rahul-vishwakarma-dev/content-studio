@@ -9,23 +9,23 @@
  ],
  "scenes": [
   {
-   "say": "कभी सोचा है? प्याज़ काटते ही आँखों से आँसू क्यों बहने लगते हैं? प्याज़ का कोई बदला है क्या?",
+   "say": "प्याज़ काटते ही आँसू क्यों? प्याज़ का कोई बदला है क्या?",
    "img": "a person cutting an onion on a wooden board with teary eyes, kitchen light"
   },
   {
-   "say": "असल में ये प्याज़ की अपनी सुरक्षा है।",
+   "say": "ये प्याज़ का अपना हथियार है।",
    "img": "a whole red onion split in half, macro, water droplets",
    "badge": "प्याज़ का हथियार",
    "color": "coral"
   },
   {
-   "say": "जब आप प्याज़ काटते हो, तो उसकी कोशिकाएँ टूटती हैं, और उनके अंदर के केमिकल मिलकर एक तेज़ गैस बना देते हैं।",
+   "say": "काटते ही कोशिकाएँ टूटती हैं, और एक जलन वाली गैस बनती है।",
    "img": "extreme macro of freshly cut onion layers releasing mist",
    "title": "जलन वाली गैस",
    "sub": "SYN-PROPANETHIAL-S-OXIDE"
   },
   {
-   "say": "ये गैस हवा से उड़कर आपकी आँख तक पहुँचती है, आँख की नसें जलन महसूस करती हैं, और उसे धोने के लिए आँसू आने लगते हैं।",
+   "say": "गैस आँख तक पहुँचती है, और उसे धोने के लिए आँसू आते हैं।",
    "img": "close-up of an eye with a tear drop, soft light",
    "chips": [
     "कोशिका टूटी",
@@ -34,13 +34,13 @@
    ]
   },
   {
-   "say": "जुगाड़? प्याज़ को काटने से पहले थोड़ी देर फ्रिज में रखो, और तेज़ धार वाला चाकू लो। कम कोशिकाएँ टूटेंगी, कम आँसू आएँगे।",
+   "say": "जुगाड़, प्याज़ फ्रिज में ठंडा करो, और तेज़ चाकू लो।",
    "img": "a sharp chef knife slicing an onion cleanly, sharp detail",
    "badge": "ठंडा प्याज़ + तेज़ चाकू",
    "color": "green"
   },
   {
-   "say": "ऐसी और छुपी वजहों के लिए, फॉलो करो, कभी सोचा!",
+   "say": "फॉलो करो, कभी सोचा!",
    "img": "blurred warm kitchen bokeh lights, soft and dreamy, empty center"
   }
  ],
