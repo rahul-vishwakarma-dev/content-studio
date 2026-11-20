@@ -1,0 +1,15 @@
+name: ks-post
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "post id from kabhi-socha/posts.json, or --accounts", default: "--accounts"}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: python tools/ks_post.py "${{ inputs.id }}"
+        env:
+          BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
