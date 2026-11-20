@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFr
 
 // Load every font before the first frame is captured (otherwise big serif titles can render invisible).
 const fontWait = delayRender('fonts');
-Promise.all([['Dev', 'fonts/NotoSansDevanagari-Bold.ttf'], ['Serif', 'fonts/NotoSerifDevanagari-Bold.ttf'], ['Pop', 'fonts/Poppins-Bold.ttf']]
+Promise.all([['Dev', 'fonts/NotoSansDevanagari-Bold.ttf'], ['KSerif', 'fonts/NotoSerifDevanagari-Bold.ttf'], ['Pop', 'fonts/Poppins-Bold.ttf']]
   .map(([n, u]) => new FontFace(n, `url(${staticFile(u)})`).load().then(ff => { (document.fonts as any).add(ff); })))
   .then(() => continueRender(fontWait)).catch((e) => { console.error(e); continueRender(fontWait); });
 
@@ -19,7 +19,7 @@ const YEL = '#FFC928', CORAL = '#FF6A40', NAVY = '#10183A';
 const COLORS: Record<string, string> = { coral: CORAL, green: '#18a058', blue: '#3b4bd8', yellow: '#e0a800' };
 const fontCss = `
 @font-face{font-family:Dev;src:url(${staticFile('fonts/NotoSansDevanagari-Bold.ttf')})}
-@font-face{font-family:Serif;src:url(${staticFile('fonts/NotoSerifDevanagari-Bold.ttf')})}
+@font-face{font-family:KSerif;src:url(${staticFile('fonts/NotoSerifDevanagari-Bold.ttf')})}
 @font-face{font-family:Pop;src:url(${staticFile('fonts/Poppins-Bold.ttf')})}`;
 
 const Badge: React.FC<{ text: string; at: number; t: number; color: string }> = ({ text, at, t, color }) => {
@@ -43,7 +43,7 @@ const Title: React.FC<{ t: number; at: number; big: string; small?: string }> = 
   const { fps } = useVideoConfig();
   if (t < at) return null; const k = spring({ frame: f(t - at), fps, config: { damping: 14 } });
   return <div style={{ position: 'absolute', top: 340, left: 40, right: 40, textAlign: 'center', transform: `scale(${0.6 + 0.4 * k})`, opacity: k }}>
-    <div style={{ fontFamily: 'Serif', fontSize: 140, color: YEL, WebkitTextStroke: '6px #111', paintOrder: 'stroke', textShadow: '0 10px 40px rgba(0,0,0,.6)', lineHeight: 1.15 }}>{big}</div>
+    <div style={{ fontFamily: 'KSerif', fontSize: 140, color: YEL, WebkitTextStroke: '6px #111', paintOrder: 'stroke', textShadow: '0 10px 40px rgba(0,0,0,.6)', lineHeight: 1.15 }}>{big}</div>
     {small && <div style={{ fontFamily: 'Pop', fontSize: 44, letterSpacing: 8, color: '#fff', marginTop: 10, textShadow: '0 4px 16px rgba(0,0,0,.7)' }}>{small}</div>}</div>;
 };
 
