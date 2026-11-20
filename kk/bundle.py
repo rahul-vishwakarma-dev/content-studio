@@ -59,7 +59,8 @@ def publish_youtube(video, title, description, channel=None, privacy="PUBLIC", l
         st = p.get("status")
         if st == "POSTED":
             ext = (p.get("externalData") or {}).get("YOUTUBE") or {}
-            return ext.get("permalink") or ext.get("id") or pid
+            vid = ext.get("id")
+            return f"https://www.youtube.com/shorts/{vid}" if vid else (ext.get("permalink") or pid)
         if st == "ERROR":
             raise RuntimeError(f"bundle post failed: {p.get('errors') or p.get('error')}")
         time.sleep(15)
