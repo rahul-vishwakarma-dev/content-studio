@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 26,
+   "zernio": 27,
    "telegram": 28
   }
  },
@@ -66,16 +66,22 @@
  },
  "18_ram_mudrika": {
   "platforms": [
-   "instagram"
+   "instagram",
+   "youtube"
   ],
   "log": [
    {
     "platform": "instagram",
     "provider": "upload-post",
     "at": "2026-11-08T10:22:48.169323+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-20T11:24:30.369187+00:00"
    }
   ],
-  "posted_at": "2026-11-08T10:22:48.169323+00:00"
+  "posted_at": "2026-11-20T11:24:30.369187+00:00"
  },
  "02_diwali": {
   "platforms": [
