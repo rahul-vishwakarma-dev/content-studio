@@ -1,5 +1,11 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing, delayRender, continueRender } from 'remotion';
+
+// Load every font before the first frame is captured (otherwise big serif titles can render invisible).
+const fontWait = delayRender('fonts');
+Promise.all([['Dev', 'fonts/NotoSansDevanagari-Bold.ttf'], ['Serif', 'fonts/NotoSerifDevanagari-Bold.ttf'], ['Pop', 'fonts/Poppins-Bold.ttf']]
+  .map(([n, u]) => new FontFace(n, `url(${staticFile(u)})`).load().then(ff => { (document.fonts as any).add(ff); })))
+  .then(() => continueRender(fontWait)).catch((e) => { console.error(e); continueRender(fontWait); });
 
 // Props come from public/ep.json, written by kabhi-socha/ks_run.py for each episode.
 export type Word = { w: string; t: number; hi?: boolean };
