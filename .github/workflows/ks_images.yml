@@ -1,5 +1,8 @@
 name: ks-images
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      list: {default: ks_biscuit}
 jobs:
   gen:
     runs-on: ubuntu-latest
@@ -8,7 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q requests pillow numpy
-      - run: python tools/gen_images.py tools/ks_biscuit.json out
+      - run: python tools/gen_images.py tools/${{ inputs.list || 'ks_biscuit' }}.json out
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
