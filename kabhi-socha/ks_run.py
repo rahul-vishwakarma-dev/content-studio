@@ -46,29 +46,26 @@ def gh_out(**kv):
 
 # ---------------------------------------------------------------- voice
 def voice(e, work):
+    """Whole script in ONE take, so tone and pitch stay the same from hook to CTA. Scene timings come from the word alignment."""
     import numpy as np, soundfile as sf
     from kk import tts
-    # Kabhi Socha pace: quick, energetic explainer (ElevenLabs max speed is 1.2)
-    tts.EL_STORY = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.55, "use_speaker_boost": True, "speed": 1.15}
-    tts.EL_HOOK = {"stability": 0.28, "similarity_boost": 0.8, "style": 0.7, "use_speaker_boost": True, "speed": 1.18}
-    SR, GAP = 48000, 0.12
-    parts, words, bounds, t = [np.zeros(int(0.15 * SR))], [], [], 0.15
-    sc = e["scenes"]
-    for i, s in enumerate(sc):
-        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, i, s["say"], sc[i - 1]["say"] if i else None,
-                                    sc[i + 1]["say"] if i + 1 < len(sc) else None, work, hook=(i == 0))
-        wav = os.path.join(work, f"v{i:02d}.wav")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
-        a, _ = sf.read(wav)
-        nz = np.where(np.abs(a) > 0.01)[0]; lead = nz[0] / SR if len(nz) else 0; tail = nz[-1] / SR if len(nz) else len(a) / SR
-        a = a[int(max(0, lead - 0.03) * SR): int(min(len(a) / SR, tail + 0.08) * SR)]; off = t - max(0, lead - 0.03)
-        start = t
-        for w, t0, t1 in b: words.append({"w": w, "t": round(t0 + off, 3), "scene": i})
-        t += len(a) / SR
-        bounds.append((start, t))
-        parts += [a, np.zeros(int(GAP * SR))]; t += GAP
-    v = np.concatenate(parts + [np.zeros(int(0.9 * SR))])
+    tts.EL_STORY = {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True, "speed": 1.05}
+    SR = 48000
+    says = [sc["say"] for sc in e["scenes"]]
+    mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, " ".join(says), None, None, work, hook=False)
+    wav = os.path.join(work, "v.wav")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
+    a, _ = sf.read(wav)
+    lead = 0.12
+    v = np.concatenate([np.zeros(int(lead * SR)), a, np.zeros(int(0.8 * SR))])
     sf.write(os.path.join(work, "vo.wav"), v, SR)
+    counts = [len(x.split()) for x in says]
+    words, bounds, k = [], [], 0
+    for i, n in enumerate(counts):
+        chunk = b[k:k + n]; k += n
+        for w, t0, t1 in chunk: words.append({"w": w, "t": round(t0 + lead, 3), "scene": i})
+        if chunk: bounds.append((chunk[0][1] + lead, chunk[-1][2] + lead))
+        else: bounds.append((bounds[-1][1] if bounds else lead, bounds[-1][1] if bounds else lead))
     return words, bounds, len(v) / SR
 
 
@@ -120,24 +117,19 @@ def mix(work, pub, dur, cuts, punches):
     def add(buf, at, sig, g=1.):
         s = int(at * sr); L = min(len(sig), n - s)
         if L > 0 and s >= 0: buf[s:s + L] += sig[:L] * g
-    bed = np.zeros(n); beat = 60 / 100
+    bed = np.zeros(n); beat = 60 / 96
     chords = [[146.8, 220, 293.7, 370], [123.5, 185, 246.9, 311.1], [110, 164.8, 220, 277.2], [130.8, 196, 261.6, 329.6]]
-    for i in range(int(dur / (beat / 2))):
-        at = i * beat / 2; f0 = chords[(i // 8) % 4][i % 4] * 2; L = int(.6 * sr); x = np.arange(L) / sr
-        add(bed, at, (np.sin(2 * np.pi * f0 * x) + .35 * np.sin(4 * np.pi * f0 * x)) * env(L, .003, 5), .10)
-    for i in range(int(dur / beat)):
-        L = int(.35 * sr); x = np.arange(L) / sr
-        if i * beat < dur - .6: add(bed, i * beat, np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-x * 40)) / sr) * env(L, .002, 9), .45)
-    bed += sum(np.sin(2 * np.pi * f * t) for f in (73.4, 110, 146.8)) * .012
+    for i in range(int(dur / (beat / 2))):   # light marimba-like pluck, no kick drum
+        at = i * beat / 2; f0 = chords[(i // 8) % 4][i % 4] * 2; L = int(.5 * sr); x = np.arange(L) / sr
+        add(bed, at, (np.sin(2 * np.pi * f0 * x) + .25 * np.sin(4 * np.pi * f0 * x)) * env(L, .004, 7), .07)
+    for j, f in enumerate((146.8, 220, 293.7)):   # soft warm pad
+        bed += np.sin(2 * np.pi * f * t + j) * .01 * (1 + .3 * np.sin(2 * np.pi * t / 6 + j))
     sfx = np.zeros(n)
-    for c in cuts:
-        m = int(.45 * sr); x = np.arange(m) / sr; w = np.convolve(rng.standard_normal(m), np.ones(96) / 96, "same")
-        add(sfx, c - .25, w * np.sin(np.pi * x / .45) ** 2, .3)
-    for p in punches:
-        L = int(1.0 * sr); x = np.arange(L) / sr
-        add(sfx, p, np.sin(2 * np.pi * np.cumsum(38 + 80 * np.exp(-x * 12)) / sr) * env(L, .002, 3.2) + .25 * rng.standard_normal(L) * env(L, .001, 25), .7)
+    for c in cuts:   # very soft air swish on cuts
+        m = int(.35 * sr); x = np.arange(m) / sr; w = np.convolve(rng.standard_normal(m), np.ones(160) / 160, "same")
+        add(sfx, c - .18, w * np.sin(np.pi * x / .35) ** 2, .12)
     act = np.convolve((np.abs(V) > .02).astype(float), np.ones(int(.25 * sr)) / (.25 * sr), "same")
-    out = V + bed * (1 - .55 * np.clip(act * 3, 0, 1)) * .75 + sfx * .8
+    out = V + bed * (1 - .5 * np.clip(act * 3, 0, 1)) * .8 + sfx
     out *= np.clip((dur - t) / .6, 0, 1); out /= max(1, np.abs(out).max() / .95)
     sf.write(os.path.join(work, "mix_raw.wav"), out, sr)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(work, "mix_raw.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
@@ -155,7 +147,7 @@ def props(e, words, bounds, dur):
         sh = {"img": f"{i:02d}", "a": round(a0, 3), "b": round(b0, 3), "zoom": list(z), "pan": list(pan)}
         last = i == len(e["scenes"]) - 1
         if last: sh.update(end=True, zoom=[1.1, 1.0], tint="rgba(10,16,48,.35)")
-        if s.get("badge"): sh.update(badge=s["badge"], color=s.get("color", "coral"), shake=s.get("color", "coral") == "coral"); punches.append(a0 + .6)
+        if s.get("badge"): sh.update(badge=s["badge"], color=s.get("color", "coral"), shake=False); punches.append(a0 + .6)
         if s.get("title"): sh.update(title=s["title"], sub=s.get("sub")); punches.append(a0 + .6)
         if s.get("chips"):
             n = len(s["chips"]); span = max(1.2, (b - a) - 1.0)

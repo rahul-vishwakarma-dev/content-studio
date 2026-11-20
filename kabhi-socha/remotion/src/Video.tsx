@@ -72,7 +72,7 @@ const ShotView: React.FC<{ s: Shot; t: number }> = ({ s, t }) => {
   const inK = interpolate(t - s.a, [0, 0.35], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
   const at = s.a + 0.6;
   return <AbsoluteFill>
-    <AbsoluteFill style={{ transform: `translate(${s.pan[0] * l + sx}px, ${s.pan[1] * l + sy}px) scale(${z * (1 + 0.12 * inK)})`, filter: inK > 0.01 ? `blur(${inK * 14}px) brightness(${1 + inK * 0.6})` : undefined }}>
+    <AbsoluteFill style={{ transform: `translate(${s.pan[0] * l + sx}px, ${s.pan[1] * l + sy}px) scale(${z * (1 + 0.04 * inK)})`, filter: inK > 0.01 ? `blur(${inK * 5}px) brightness(${1 + inK * 0.2})` : undefined }}>
       <Img src={staticFile(`img/${s.img}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
     </AbsoluteFill>
     {s.tint && <AbsoluteFill style={{ background: s.tint }} />}
@@ -125,7 +125,7 @@ export const Video: React.FC<EpProps> = (p) => {
         color: '#fff', fontFamily: 'Dev', fontSize: 40, padding: '10px 30px', borderRadius: 40 }}>
         <span style={{ width: 46, height: 46, borderRadius: 23, background: YEL, color: '#111', fontFamily: 'Pop', fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>?</span>कभी सोचा</div></div>
     {t >= p.coverHold && <Captions t={t} caps={p.captions} />}
-    <AbsoluteFill style={{ background: '#fff', opacity: flash * 0.75, mixBlendMode: 'screen' }} />
+    <AbsoluteFill style={{ background: '#fff', opacity: flash * 0.22, mixBlendMode: 'screen' }} />
     {coverK > 0 && <AbsoluteFill style={{ opacity: coverK }}><CoverCard q={p.cover.q} img={p.cover.img} k={interpolate(t, [0, 0.3], [1.12, 1], { extrapolateRight: 'clamp' })} /></AbsoluteFill>}
     <AbsoluteFill style={{ background: '#000', opacity: interpolate(t, [p.dur - 0.5, p.dur], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }} />
     <Audio src={staticFile('mix.wav')} />
