@@ -34,14 +34,14 @@ def channel_for(service="youtube", name=None):
     raise RuntimeError(f"no {service} channel '{name or ''}' connected on Buffer")
 
 
-def publish_youtube(video_url, title, description, channel=None, wait=900):
+def publish_youtube(video_url, title, description, channel=None, wait=900, privacy="public"):
     cid = channel_for("youtube", channel)
     q = """mutation($in: CreatePostInput!) { createPost(input: $in) {
       ... on PostActionSuccess { post { id status } }
       ... on MutationError { message } } }"""
     inp = {"text": description[:4900], "channelId": cid, "schedulingType": "automatic", "mode": "shareNow",
            "assets": [{"video": {"url": video_url}}],
-           "metadata": {"youtube": {"title": title[:100], "categoryId": "27", "privacy": "public", "madeForKids": False,
+           "metadata": {"youtube": {"title": title[:100], "categoryId": "27", "privacy": privacy, "madeForKids": False,
                                     "isAiGenerated": True, "notifySubscribers": True}}}
     res = gql(q, {"in": inp})["createPost"]
     if "post" not in res:

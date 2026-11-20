@@ -19,6 +19,7 @@ on:
         options:
           - auto
           - buffer-check
+          - buffer-test
           - 02_pahad_dal
           - 03_qr_fata
           - 04_train_pahiye
@@ -65,7 +66,9 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
+          KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
         run: |
+          pip install -q requests
           ARGS=""
           if [ -n "${{ inputs.episode }}" ] && [ "${{ inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ inputs.episode }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi

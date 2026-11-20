@@ -172,6 +172,14 @@ def props(e, words, bounds, dur):
     return {"dur": round(dur, 3), "shots": shots, "captions": caps, "cover": {"q": e["cover"], "img": cover_img}, "coverHold": 0.7}, cuts, punches
 
 
+def public_link(e, mp4):
+    if os.environ.get("MEDIA_REPO_TOKEN"):
+        from kk import media_host
+        return media_host.public_url({"id": "ks-" + e["id"], "title": e["title"]}, mp4)
+    from kk import temp_host
+    return temp_host.public_url(mp4)
+
+
 def render(pub, prop_path, out_mp4, out_cover):
     env = dict(os.environ)
     base = ["npx", "remotion"]
@@ -191,6 +199,11 @@ def main():
         for c in buffer.channels(): print("buffer channel:", c["service"], c.get("displayName") or c.get("name"), c["id"])
         print("media host token set:", bool(os.environ.get("MEDIA_REPO_TOKEN")))
         gh_out(due="false", label="buffer check"); return
+    if a.episode == "buffer-test":   # post the committed test clip as PRIVATE via Buffer, end to end
+        from kk import buffer
+        link = public_link({"id": "test", "title": "test"}, os.path.join(ROOT, "out", "01_biscuit.mp4")); print("hosted at", link)
+        print("posted (private):", buffer.publish_youtube(link, "Buffer test (private)", "pipeline test", channel="Kabhi", privacy="private"))
+        gh_out(due="false", label="buffer test"); return
     e = episodes()[a.episode] if a.episode else due(st)
     if a.check:
         if e and a.episode and e["id"] in st and not a.dry_run:
@@ -215,8 +228,8 @@ def main():
     for prov in [x.strip() for x in os.environ.get("KS_PROVIDERS", "buffer,bundle").split(",") if x.strip()]:
         try:
             if prov == "buffer" and os.environ.get("BUFFER_API_KEY"):
-                from kk import buffer, media_host
-                link = media_host.public_url({"id": "ks-" + e["id"], "title": e["title"]}, mp4)
+                from kk import buffer
+                link = public_link(e, mp4)
                 url = buffer.publish_youtube(link, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"))
             elif prov == "bundle" and os.environ.get("BUNDLE_SOCIAL_API_KEY"):
                 from kk import bundle
