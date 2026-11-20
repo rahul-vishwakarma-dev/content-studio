@@ -177,6 +177,15 @@ def public_link(e, mp4):
         from kk import media_host
         return media_host.public_url({"id": "ks-" + e["id"], "title": e["title"]}, mp4)
     from kk import temp_host
+    if os.environ.get("BUNDLE_SOCIAL_API_KEY"):   # upload-only (no post), gives a public CDN link; does not use post quota
+        try:
+            from kk import bundle
+            up = bundle.upload(mp4, bundle.team_for("YOUTUBE", os.environ.get("KS_CHANNEL", "Kabhi")))
+            url = up.get("url") or up.get("publicUrl")
+            print("  bundle upload ->", {k: v for k, v in up.items() if k in ("id", "url", "publicUrl", "type")})
+            if url and temp_host._ok(url): return url
+        except Exception as ex:
+            print("  bundle host failed:", str(ex)[:200])
     return temp_host.public_url(mp4)
 
 
