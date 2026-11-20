@@ -1,0 +1,13 @@
+# Kabhi Socha? — Short production method (approved 20 Nov 2026)
+
+Hindi curiosity explainers on everyday things ("बिस्किट में छेद क्यों होते हैं?"). 40s, 1080x1920, 30fps.
+
+1. **Script** (~40s Hindi): hook "कभी सोचा है?" + question → cause → what goes wrong without it → the fix → payoff + real name of the thing → relatable line → CTA "फॉलो करो, कभी सोचा!". Fact-check every claim.
+2. **Voice**: ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, eleven_multilingual_v2 (~530 credits / 40s).
+3. **Word timing**: silencedetect on the VO → chunks → words spread by length (`word_timing.py` → plan.json → captions.json, 3 words per caption).
+4. **Images**: 8–9 photoreal 9:16 scenes via Cloudflare FLUX (free) — `tools/gen_images.py` + `.github/workflows/ks_images.yml` (prompts in `tools/ks_biscuit.json`, style suffix adds "ultra realistic cinematic photograph…"). Do NOT use ElevenLabs images (~800 credits each).
+5. **Edit in Remotion** (`remotion/src/Video.tsx`): one photo per shot with slow zoom/pan, zoom-blur + flash on every cut, shake on impact words, vignette + top/bottom gradient, yellow progress bar, brand pill, big bold Hindi captions (Noto Sans Devanagari, black stroke, key words yellow, spring pop per word), badges / glass chips / rings / arrows / serif title for key reveals, end card with logo + "फॉलो करो".
+6. **Sound** (`sound_mix.py`): warm pluck + soft kick bed (drops out in the "problem" beat), whoosh on every cut, impact on punch words, riser into the reveal, pops on chips; voice ~11 dB above bed; loudnorm −14 LUFS.
+7. **Render**: `npx remotion render src/index.ts Short out.mp4 --concurrency=2 --crf=20` (~5 min). Public assets: img/*.jpg, mix.wav, icon.png, fonts.
+
+Not this: Three.js/WebGL 3D in a GPU-less sandbox (1 hour render, toy look — rejected).
