@@ -5,6 +5,7 @@ API = "https://api.bundle.social/api/v1"
 
 def _req(method, path, body=None, raw=None, headers=None, url=None):
     h = {"x-api-key": os.environ["BUNDLE_SOCIAL_API_KEY"]} if url is None else {}
+    h["User-Agent"] = "kabhi-socha-bot/1.0 (+github actions)"
     data = None
     if body is not None:
         data = json.dumps(body).encode(); h["content-type"] = "application/json"
