@@ -21,31 +21,74 @@
    "en": "The longest epic ever was written with a *broken tusk*.",
    "bg": "palace",
    "icon": "kalash",
-   "hook": true
+   "hook": true,
+   "cast": [
+    {
+     "who": "ganesha",
+     "action": "write",
+     "item": "tusk"
+    }
+   ]
   },
   {
    "text": "वेद व्यास को महाभारत लिखवाने के लिए, एक लेखक चाहिए था।",
    "en": "Ved Vyas needed a scribe to write the *Mahabharat*.",
    "bg": "forest",
-   "icon": "lotus"
+   "icon": "lotus",
+   "cast": [
+    {
+     "who": "vyas",
+     "action": "meditate"
+    }
+   ]
   },
   {
    "text": "गणेश जी मान गए, पर शर्त रखी, आप एक पल भी रुके, तो मैं चला जाऊँगा।",
    "en": "Ganesha agreed — but if you *pause* even once, I *leave*.",
    "bg": "divine",
-   "icon": "star"
+   "icon": "star",
+   "cast": [
+    {
+     "who": "vyas",
+     "pos": "left",
+     "action": "listen"
+    },
+    {
+     "who": "ganesha",
+     "pos": "right",
+     "action": "walk_in"
+    }
+   ]
   },
   {
    "text": "व्यास जी ने भी शर्त रखी, हर श्लोक समझकर ही लिखना। इससे उन्हें सोचने का समय मिल जाता।",
    "en": "Vyas replied: write only what you *understand*. That bought him *time*.",
    "bg": "forest",
-   "icon": "diya"
+   "icon": "diya",
+   "cast": [
+    {
+     "who": "vyas",
+     "pos": "left",
+     "action": "talk"
+    },
+    {
+     "who": "ganesha",
+     "pos": "right",
+     "action": "listen"
+    }
+   ]
   },
   {
    "text": "लिखते-लिखते कलम टूट गई। गणेश जी ने, अपना दाँत तोड़ा, और लिखना जारी रखा।",
    "en": "The pen broke. Ganesha snapped his own *tusk* — and kept *writing*.",
    "bg": "divine",
-   "icon": "kalash"
+   "icon": "kalash",
+   "cast": [
+    {
+     "who": "ganesha",
+     "action": "break_tusk"
+    }
+   ]
   },
   {
    "text": "",
@@ -57,5 +100,7 @@
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-21",
- "slot": "pm"
+ "slot": "pm",
+ "hero": "ganesha",
+ "heroItem": null
 }

@@ -209,6 +209,12 @@ jobs:
       - name: Python packages
         run: pip install -r requirements.txt
 
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm, cache-dependency-path: katha-puppet/package-lock.json }
+
+      - name: Puppet renderer (Remotion)
+        run: cd katha-puppet && npm ci --no-audit --no-fund && npx remotion browser ensure
+
       - name: Check Devanagari text shaping
         run: |
           python -c "from PIL import features; assert features.check('raqm'), 'raqm missing - Hindi text would render broken'"

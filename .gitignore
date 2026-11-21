@@ -2,3 +2,6 @@ build/
 models
 __pycache__/
 *.pyc
+katha-puppet/node_modules/
+katha-puppet/public/mix.wav
+katha-puppet/public/props.json

@@ -21,7 +21,7 @@ Schedule rules
   "upload-post:10"). A provider at its cap is skipped; if every provider
   for a platform is used up, that platform waits (still due) until capacity returns.
 """
-import argparse, datetime, glob, json, os, sys
+import argparse, subprocess, datetime, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -277,8 +277,22 @@ def do_episode(ep, platforms, st, a):
     print("\nEpisode:", ep["id"], ep["title"], "->", platforms)
     work = os.path.join(ROOT, "build", ep["id"]); os.makedirs(work, exist_ok=True)
     out = os.path.join(ROOT, "build", f"katha_kosh_{ep['id']}.mp4")
+    puppet = os.environ.get("KK_LOOK", "puppet") == "puppet" and not ep.get("prebuilt")
     if ep.get("prebuilt") and not a.stills:
         out = os.path.join(ROOT, ep["prebuilt"])
+    elif puppet:
+        # approved look (21 Nov 2026): flat 2D cut-out puppets drawn in code (katha-puppet/), voice from kk.tts
+        tts.synth(ep, work, os.environ.get("KK_MODELS", os.path.join(ROOT, "models")))
+        pdir = os.path.join(ROOT, "katha-puppet")
+        subprocess.run([sys.executable, os.path.join(pdir, "prep.py"), ep["id"], "--work", work], check=True)
+        r = ["npx", "remotion"]
+        subprocess.run(r + ["render", "src/index.ts", "Katha", out, "--concurrency=100%", "--crf=20", "--log=error"], cwd=pdir, check=True)
+        vc = os.path.join(work, "cover_vertical.jpg")
+        subprocess.run(r + ["still", "src/index.ts", "Cover", vc, "--image-format=jpeg", "--jpeg-quality=92", "--log=error"], cwd=pdir, check=True)
+        from PIL import Image
+        im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, 600, 1280, 1320))
+        hp = os.path.join(work, "cover_landscape.jpg"); bg.save(hp, quality=90)
+        print("Look: 2D puppet")
     else:
         models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
         fresh = now_ist() - slot_dt(ep) < datetime.timedelta(hours=6)
@@ -300,7 +314,9 @@ def do_episode(ep, platforms, st, a):
         music.mix(work, seed=sum(map(ord, ep["id"])))
         render.render(ep, work, out)
     covers = (None, None)
-    if not ep.get("prebuilt"):
+    if puppet:
+        covers = (os.path.join(work, "cover_vertical.jpg"), os.path.join(work, "cover_landscape.jpg"))
+    elif not ep.get("prebuilt"):
         covers = render.make_covers(ep, work)
     print("Video:", out)
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:

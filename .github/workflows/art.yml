@@ -1,7 +1,6 @@
 name: "Katha Kosh · nightly scene art"
 on:
-  schedule:
-    - cron: "20 0 * * *"   # 05:50 IST, just after Cloudflare's 00:00 UTC free-quota reset
+  # nightly AI scene art is retired: Katha Kosh now uses the 2D puppet renderer (katha-puppet/), manual runs only
   workflow_dispatch:
 concurrency: { group: state-writer, cancel-in-progress: false }
 jobs:
