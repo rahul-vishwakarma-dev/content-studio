@@ -655,22 +655,17 @@
  },
  "74_jara_krishna": {
   "platforms": [
-   "instagram",
    "telegram"
   ],
   "log": [
-   {
-    "platform": "instagram",
-    "provider": "zernio",
-    "at": "2026-11-21T11:17:03.501794+00:00"
-   },
    {
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-21T11:17:08.273064+00:00"
    }
   ],
-  "posted_at": "2026-11-21T11:17:08.273064+00:00"
+  "posted_at": "2026-11-21T11:17:08.273064+00:00",
+  "note": "old-style Instagram post deleted by Rahul on 21 Nov; reposted in puppet style"
  },
  "75_ganesh_lekhak": {
   "platforms": [],
