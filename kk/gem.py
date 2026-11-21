@@ -24,4 +24,5 @@ def models():
     found.sort(key=rank, reverse=True)
     out = pref + [n for n in found if n not in pref]
     print("   gemini models:", ", ".join(out[:3]) or "none")
-    return tuple(out[:3]) or ("gemini-flash-latest",)
+    lite = [n for n in out if "lite" in n][:1]
+    return tuple(dict.fromkeys(out[:3] + lite)) or ("gemini-flash-latest",)

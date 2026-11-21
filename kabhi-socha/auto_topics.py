@@ -58,8 +58,8 @@ def gemini(prompt, *, search=False, temp=0.9):
     for m in _gem_models():
         for _ in range(3):
             try:
-                r = requests.post(API.format(m=m, k=key), json=body, timeout=120)
-                if r.status_code == 429: time.sleep(20); continue
+                r = requests.post(API.format(m=m, k=key), json=body, timeout=90)
+                if r.status_code in (429, 500, 503): time.sleep(10); break   # busy: try the next model
                 if not r.ok: print("   gemini", m, r.status_code, r.text[:400]); break
                 txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
                 return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
