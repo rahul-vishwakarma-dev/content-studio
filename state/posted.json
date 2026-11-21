@@ -17,7 +17,7 @@
   "2026-11": {
    "upload-post": 10,
    "zernio": 38,
-   "telegram": 30
+   "telegram": 31
   }
  },
  "03_hanuman_bhookh": {
@@ -682,6 +682,7 @@
  "75_ganesh_lekhak": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -696,8 +697,13 @@
     "provider": "zernio",
     "at": "2026-11-21T13:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-21T13:37:56.269316+00:00"
    }
   ],
-  "posted_at": "2026-11-21T13:30:00+00:00"
+  "posted_at": "2026-11-21T13:37:56.269316+00:00"
  }
 }
