@@ -673,24 +673,8 @@
   "posted_at": "2026-11-21T11:17:08.273064+00:00"
  },
  "75_ganesh_lekhak": {
-  "platforms": [
-   "instagram",
-   "youtube"
-  ],
-  "log": [
-   {
-    "platform": "instagram",
-    "provider": "zernio",
-    "at": "2026-11-21T13:30:00+00:00",
-    "scheduled": true
-   },
-   {
-    "platform": "youtube",
-    "provider": "zernio",
-    "at": "2026-11-21T13:30:00+00:00",
-    "scheduled": true
-   }
-  ],
+  "platforms": [],
+  "log": [],
   "posted_at": "2026-11-21T13:30:00+00:00"
  }
 }
