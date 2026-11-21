@@ -3,7 +3,7 @@ run-name: >-
   ${{ github.event_name == 'workflow_dispatch' && format('Kabhi Socha · manual · {0}{1}', inputs.episode, inputs.dry_run && ' (test render)' || '') ||
       github.event.schedule == '17,47 7-8 * * *' && 'Kabhi Socha · 1 PM Short' ||
       github.event.schedule == '17,47 13-14 * * *' && 'Kabhi Socha · 7 PM Short' ||
-      'Kabhi Socha · catch-up check' }}
+      'Kabhi Socha · catch-up + topic refill' }}
 
 on:
   schedule:
@@ -20,6 +20,7 @@ on:
           - auto
           - buffer-check
           - buffer-test
+          - refill
           - 02_pahad_dal
           - 03_qr_fata
           - 04_train_pahiye
@@ -74,6 +75,27 @@ jobs:
           if [ -n "${{ inputs.episode }}" ] && [ "${{ inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ inputs.episode }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 kabhi-socha/ks_run.py --check $ARGS
+
+  refill:
+    name: Refill topic queue (fact-checked)
+    if: github.event.schedule == '7 */4 * * *' || inputs.episode == 'refill'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write + fact-check new episodes if under 5 days queued
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install -q requests
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python3 kabhi-socha/auto_topics.py --dry --batch 2; exit 0; fi
+          python3 kabhi-socha/auto_topics.py --min-days 5 --batch 10
+      - name: Save new episodes
+        run: |
+          [ -n "$(git status --porcelain kabhi-socha/episodes)" ] || exit 0
+          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git add kabhi-socha/episodes; git commit -qm "Kabhi Socha: new fact-checked topics"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
 
   make:
     name: "Make & upload: ${{ needs.check.outputs.label }}"

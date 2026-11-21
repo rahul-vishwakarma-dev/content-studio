@@ -213,6 +213,8 @@ def main():
         link = public_link({"id": "test", "title": "test"}, os.path.join(ROOT, "out", "01_biscuit.mp4")); print("hosted at", link)
         print("posted (private):", buffer.publish_youtube(link, "Buffer test (private)", "pipeline test", channel="Kabhi", privacy="private"))
         gh_out(due="false", label="buffer test"); return
+    if a.episode == "refill":        # handled by the refill job
+        gh_out(due="false", label="topic refill"); return
     e = episodes()[a.episode] if a.episode else due(st)
     if a.check:
         if e and a.episode and e["id"] in st and not a.dry_run:
