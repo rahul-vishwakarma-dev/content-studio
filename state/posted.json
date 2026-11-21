@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 37,
+   "zernio": 38,
    "telegram": 30
   }
  },
@@ -655,6 +655,7 @@
  },
  "74_jara_krishna": {
   "platforms": [
+   "instagram",
    "telegram",
    "youtube"
   ],
@@ -668,9 +669,14 @@
     "platform": "youtube",
     "provider": "zernio",
     "at": "2026-11-21T12:43:00.084951+00:00"
+   },
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-21T12:49:45.673959+00:00"
    }
   ],
-  "posted_at": "2026-11-21T12:43:00.084951+00:00",
+  "posted_at": "2026-11-21T12:49:45.673959+00:00",
   "note": "old-style Instagram post deleted by Rahul on 21 Nov; reposted in puppet style"
  },
  "75_ganesh_lekhak": {
