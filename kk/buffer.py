@@ -34,7 +34,8 @@ def channel_for(service="youtube", name=None):
     raise RuntimeError(f"no {service} channel '{name or ''}' connected on Buffer")
 
 
-def publish_youtube(video_url, title, description, channel=None, wait=900, privacy="public"):
+def publish_youtube(video_url, title, description, channel=None, wait=900, privacy="public", due_at=None):
+    """due_at (aware datetime) -> Buffer publishes it at that exact time; returns "buffer-scheduled:<post id>" right away."""
     cid = channel_for("youtube", channel)
     q = """mutation($in: CreatePostInput!) { createPost(input: $in) {
       ... on PostActionSuccess { post { id status } }
@@ -43,10 +44,14 @@ def publish_youtube(video_url, title, description, channel=None, wait=900, priva
            "assets": [{"video": {"url": video_url}}],
            "metadata": {"youtube": {"title": title[:100], "categoryId": "27", "privacy": privacy, "madeForKids": False,
                                     "isAiGenerated": True, "notifySubscribers": True}}}
+    if due_at:
+        inp["mode"] = "customScheduled"; inp["dueAt"] = due_at.astimezone(__import__("datetime").timezone.utc).isoformat().replace("+00:00", "Z")
     res = gql(q, {"in": inp})["createPost"]
     if "post" not in res:
         raise RuntimeError(f"buffer createPost: {res.get('message')}")
     pid = res["post"]["id"]; t0 = time.time(); st = res["post"]["status"]
+    if due_at:
+        return f"buffer-scheduled:{pid}"
     while time.time() - t0 < wait:
         p = gql("query($id: PostId!) { post(input: {id: $id}) { status externalLink error { message } } }", {"id": pid})["post"]
         st = p["status"]
@@ -57,6 +62,13 @@ def publish_youtube(video_url, title, description, channel=None, wait=900, priva
             raise RuntimeError(f"buffer post failed: {(p.get('error') or {}).get('message')}")
         time.sleep(15)
     raise RuntimeError(f"buffer post {pid} still {st} after {wait}s")
+
+
+def post_status(pid):
+    p = gql("query($id: PostId!) { post(input: {id: $id}) { status dueAt externalLink error { message } } }", {"id": pid})["post"]
+    link = p.get("externalLink")
+    if link and "youtube.com/watch" in link: p["externalLink"] = link.replace("/watch?v=", "/shorts/")
+    return p
 
 
 if __name__ == "__main__":

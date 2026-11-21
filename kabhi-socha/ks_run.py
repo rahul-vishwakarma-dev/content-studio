@@ -15,6 +15,8 @@ STATE = os.path.join(ROOT, "state.json")
 REM = os.path.join(ROOT, "remotion")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 MAX_LATE = datetime.timedelta(days=float(os.environ.get("KS_MAX_LATE_DAYS", "2")))
+# GitHub often runs scheduled jobs hours late, so we make each Short early and let Buffer publish it at the exact slot.
+LEAD = datetime.timedelta(hours=float(os.environ.get("KS_LEAD_HOURS", "12")))
 STY = ", ultra realistic cinematic photograph, 9:16 vertical, shallow depth of field, rich color grade, high detail, no text, no watermark, no logo"
 
 
@@ -34,7 +36,7 @@ def slot(e):
 def due(st, now=None):
     now = now or datetime.datetime.now(IST)
     for e in sorted(episodes().values(), key=slot):
-        if e["id"] not in st and slot(e) <= now <= slot(e) + MAX_LATE:
+        if e["id"] not in st and slot(e) - LEAD <= now <= slot(e) + MAX_LATE:
             return e
     return None
 
@@ -256,10 +258,15 @@ def main():
     url, used, errs = None, None, []
     for prov in [x.strip() for x in os.environ.get("KS_PROVIDERS", "buffer,bundle").split(",") if x.strip()]:
         try:
+            ahead = slot(e) - datetime.datetime.now(IST) > datetime.timedelta(minutes=10) and not a.episode
             if prov == "buffer" and os.environ.get("BUFFER_API_KEY"):
                 from kk import buffer
                 link = public_link(e, mp4)
-                url = buffer.publish_youtube(link, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"))
+                url = buffer.publish_youtube(link, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"),
+                                             due_at=slot(e) if ahead else None)
+                if ahead: print(f"  scheduled on Buffer for {slot(e):%d %b %H:%M} IST")
+            elif ahead:
+                continue   # other providers can't schedule; Buffer will be retried on the next run
             elif prov == "bundle" and os.environ.get("BUNDLE_SOCIAL_API_KEY"):
                 from kk import bundle
                 url = bundle.publish_youtube(mp4, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"), cover=cover)
@@ -270,7 +277,7 @@ def main():
             errs.append(f"{prov}: {ex}"); print("  !!", prov, "failed:", str(ex)[:300])
     if not url:
         raise RuntimeError("all providers failed: " + " | ".join(errs))
-    st[e["id"]] = {"url": url, "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": used}
+    st[e["id"]] = {"url": url, "slot": slot(e).isoformat(), "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": used}
     json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
     print("  POSTED", url)
 
