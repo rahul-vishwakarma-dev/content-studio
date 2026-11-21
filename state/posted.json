@@ -655,7 +655,6 @@
  },
  "74_jara_krishna": {
   "platforms": [
-   "instagram",
    "telegram",
    "youtube"
   ],
@@ -664,11 +663,6 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-21T11:17:08.273064+00:00"
-   },
-   {
-    "platform": "instagram",
-    "provider": "zernio",
-    "at": "2026-11-21T11:17:03.501794+00:00"
    },
    {
     "platform": "youtube",
