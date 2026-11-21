@@ -14,7 +14,7 @@ CAST = ["krishna", "kanha", "ram", "lakshman", "bharat", "sita", "hanuman", "rav
 ACTIONS = ["idle", "talk", "bless", "namaste", "point", "walk_in", "raise_weapon", "fight", "sad", "angry", "shoot", "flute", "lift",
            "kneel", "write", "break_tusk", "fly", "dance", "think", "listen", "fall", "carry", "meditate"]
 ITEMS = ["bow", "arrow", "flute", "mace", "trident", "chakra", "lotus", "sword", "damaru", "kamandal", "mountain", "lamp", "scroll", "mala"]
-BGS = ["palace", "forest", "divine", "night", "sky", "mountain", "river", "battle", "fire"]
+BGS = ["palace", "forest", "divine", "night", "sky", "mountain", "river", "sea", "dawn", "battle", "fire"]
 
 KEYS = [  # (hindi/english keyword, cast id)
     ("कान्हा", "kanha"), ("बाल कृष्ण", "kanha"), ("कृष्ण", "krishna"), ("श्री राम", "ram"), ("राम", "ram"), ("लक्ष्मण", "lakshman"),

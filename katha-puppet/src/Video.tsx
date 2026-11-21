@@ -36,6 +36,8 @@ const PALETTES: Record<string, {top: string; bot: string; glow: string; shape: s
   river: {top: "#04101a", bot: "#0f3346", glow: "#6fd6e8", shape: "#1a4a5e"},
   battle: {top: "#140404", bot: "#3a0e0a", glow: "#ff6a3a", shape: "#5a1a12"},
   fire: {top: "#140404", bot: "#3a140a", glow: "#ff8a3a", shape: "#5a2412"},
+  sea: {top: "#04101a", bot: "#0f3346", glow: "#6fd6e8", shape: "#1a4a5e"},
+  dawn: {top: "#1a0d14", bot: "#5a2a2a", glow: "#ffb070", shape: "#6a3a3a"},
 };
 
 const Particles: React.FC<{f: number; color: string; n?: number}> = ({f, color, n = 46}) => (
@@ -77,7 +79,7 @@ const Backdrop: React.FC<{kind: string; f: number}> = ({kind, f}) => {
         {(kind === "mountain" || kind === "sky") && [[-100, 620], [260, 820], [620, 700], [900, 860]].map(([x, h], i) => (
           <path key={i} d={`M ${x} 1500 L ${x + 260} ${1500 - h} L ${x + 520} 1500 Z`} fill={p.shape} opacity={0.8} />))}
         {(kind === "night" || kind === "sky") && <circle cx={820} cy={420} r={70} fill="#fff6d8" opacity={0.85} />}
-        {kind === "river" && Array.from({length: 6}, (_, i) => <path key={i} d={`M 0 ${1530 + i * 40} q 270 ${-20 + S2(f, i)} 540 0 t 540 0`} fill="none" stroke={p.glow} strokeOpacity={0.35} strokeWidth={4} />)}
+        {(kind === "river" || kind === "sea") && Array.from({length: 6}, (_, i) => <path key={i} d={`M 0 ${1530 + i * 40} q 270 ${-20 + S2(f, i)} 540 0 t 540 0`} fill="none" stroke={p.glow} strokeOpacity={0.35} strokeWidth={4} />)}
         {(kind === "battle" || kind === "fire") && Array.from({length: 7}, (_, i) => {
           const x = i * 170, h = 180 + 60 * Math.sin(f / 4 + i);
           return <path key={i} d={`M ${x} 1500 C ${x + 30} ${1500 - h} ${x + 60} ${1500 - h * 0.6} ${x + 80} ${1500 - h * 1.2} C ${x + 100} ${1500 - h * 0.5} ${x + 140} ${1500 - h * 0.7} ${x + 160} 1500 Z`} fill={p.glow} opacity={0.35} />;
