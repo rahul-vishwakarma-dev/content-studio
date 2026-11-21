@@ -163,12 +163,29 @@ def spaced(st, plat):
     return not last or (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() >= gap * 3600
 
 
+LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "10")))
+SCHEDULERS = ("zernio",)   # providers that can publish at an exact future time
+
+
+def ahead(ep):
+    """Slot is still in the future: we make the reel now and let the provider publish it at the exact time.
+    (GitHub's cron often runs hours late, so waiting for the slot made posts late.)"""
+    return slot_dt(ep) - now_ist() > datetime.timedelta(minutes=10)
+
+
 def due_work(st):
-    """[(episode, [missing platforms with capacity])]: on-time slots first (oldest first), then the YouTube backlog."""
+    """[(episode, [missing platforms with capacity])]: on-time slots first (oldest first), then the YouTube backlog.
+    Upcoming slots (within KK_LEAD_HOURS) are included for platforms a scheduling provider can publish at the exact time."""
     now = now_ist(); out, backlog = [], []
     max_late = datetime.timedelta(days=float(os.environ.get("KK_MAX_LATE_DAYS", "3")))
     for ep in sorted(episodes().values(), key=slot_dt):
         if slot_dt(ep) > now:
+            if slot_dt(ep) - now <= LEAD:
+                have = set(st.get(ep["id"], {}).get("platforms", []))
+                early = [p for p in wanted_platforms() if p not in have and ep.get("slot", "pm") in platform_slots(p)
+                         and any(configured(pr) and provider_has_room(st, pr) and linked(st, pr, p) for pr in providers_for(p) if pr in SCHEDULERS)]
+                if early:
+                    out.append((ep, early))
             continue
         have = set(st.get(ep["id"], {}).get("platforms", []))
         if now - slot_dt(ep) > max_late:
@@ -289,6 +306,9 @@ def do_episode(ep, platforms, st, a):
     key = os.environ.get("UPLOAD_POST_API_KEY")
     ig_h = os.environ.get("KK_IG_HANDLE", "@kathakosh_official"); yt_h = os.environ.get("KK_HANDLE", "@KathaKosh")
     done, errors, hard = [], [], 0
+    early = ahead(ep)
+    if early:
+        print(f"Slot {slot_dt(ep):%d %b %H:%M} IST is ahead: scheduling on the provider for the exact time")
     for plat in platforms:
         cap = build_caption(ep, yt_h if plat == "youtube" else ig_h) + {"instagram": " #reels", "youtube": " #shorts"}.get(plat, "")
         ok = False; quota_only = True
@@ -299,6 +319,8 @@ def do_episode(ep, platforms, st, a):
                 print(f"-- {plat}: {prov} monthly cap reached, skipping"); continue
             if not linked(st, prov, plat):
                 print(f"-- {plat}: no {plat} account linked on {prov}, skipping"); continue
+            if early and prov not in SCHEDULERS:
+                print(f"-- {plat}: {prov} can't schedule, will post after the slot"); continue
             try:
                 print(f"--> {plat} via {prov}")
                 if prov == "upload-post":
@@ -308,7 +330,8 @@ def do_episode(ep, platforms, st, a):
                 elif prov == "zernio":
                     if not os.environ.get("ZERNIO_API_KEY"): raise RuntimeError("ZERNIO_API_KEY not set")
                     from kk import zernio
-                    zernio.publish(ep, out, plat, cap, cover=covers[0] if plat == "instagram" else covers[1])
+                    zernio.publish(ep, out, plat, cap, cover=covers[0] if plat == "instagram" else covers[1],
+                                   scheduled_for=slot_dt(ep) if early else None)
                 elif prov == "meta" and plat == "instagram":
                     from kk import meta
                     meta.publish(ep, out, cap)
@@ -329,7 +352,8 @@ def do_episode(ep, platforms, st, a):
                 u[prov] = u.get(prov, 0) + 1
                 rec = st.setdefault(ep["id"], {"platforms": []})
                 rec["platforms"] = sorted(set(rec.get("platforms", [])) | {plat})
-                rec.setdefault("log", []).append({"platform": plat, "provider": prov, "at": datetime.datetime.now(datetime.timezone.utc).isoformat()})
+                at = slot_dt(ep).astimezone(datetime.timezone.utc) if early else datetime.datetime.now(datetime.timezone.utc)
+                rec.setdefault("log", []).append({"platform": plat, "provider": prov, "at": at.isoformat(), **({"scheduled": True} if early else {})})
                 rec["posted_at"] = rec["log"][-1]["at"]
                 save_state(st)  # save after every success so nothing is double-posted
                 done.append(plat); ok = True; print(f"OK {plat} via {prov}")

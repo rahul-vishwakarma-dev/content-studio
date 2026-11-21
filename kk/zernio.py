@@ -33,7 +33,8 @@ def _upload(video_path, key, ctype="video/mp4"):
     return p["publicUrl"]
 
 
-def publish(ep, video_path, platform, caption, key=None, cover=None):
+def publish(ep, video_path, platform, caption, key=None, cover=None, scheduled_for=None):
+    """scheduled_for (aware datetime): Zernio publishes at that exact time; returns as soon as it is scheduled."""
     key = key or os.environ["ZERNIO_API_KEY"]
     acct = _account(platform, key)
     url = _upload(video_path, key)
@@ -58,10 +59,16 @@ def publish(ep, video_path, platform, caption, key=None, cover=None):
             if total + len(t) + 1 > 480: break
             tags.append(t); total += len(t) + 1
         body["tags"] = tags
+    if scheduled_for:
+        body["publishNow"] = False; body["scheduledFor"] = scheduled_for.isoformat(); body["timezone"] = "Asia/Kolkata"
     res = _req("POST", "/posts", body, key)
     post = res.get("post", res)
     pid = post.get("_id")
-    print("Zernio post:", pid, post.get("status"))
+    print("Zernio post:", pid, post.get("status"), "scheduled for " + post.get("scheduledFor", "?") if scheduled_for else "")
+    if scheduled_for:
+        if not pid or str(post.get("status", "")).lower() in ("failed", "error"):
+            raise RuntimeError(f"Zernio schedule failed: {json.dumps(res)[:500]}")
+        return post
     for _ in range(40):  # wait up to ~13 min for the platform result
         st = _req("GET", f"/posts/{pid}", key=key).get("post", {}) if pid else post
         statuses = [str(p.get("status", "")).lower() for p in st.get("platforms", [])] + [str(st.get("status", "")).lower()]
