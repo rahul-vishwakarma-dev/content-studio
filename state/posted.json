@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 29,
+   "zernio": 30,
    "telegram": 29
   }
  },
@@ -104,16 +104,22 @@
  },
  "19_lanka_dahan": {
   "platforms": [
-   "instagram"
+   "instagram",
+   "youtube"
   ],
   "log": [
    {
     "platform": "instagram",
     "provider": "upload-post",
     "at": "2026-11-09T11:35:43.017272+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-21T02:48:06.562118+00:00"
    }
   ],
-  "posted_at": "2026-11-09T11:35:43.017272+00:00"
+  "posted_at": "2026-11-21T02:48:06.562118+00:00"
  },
  "20_jamvant": {
   "platforms": [
