@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "सुनकर यकीन नहीं होगा! एक योद्धा, जिसका विवाह, बलिदान से एक रात पहले, स्वयं कृष्ण से हुआ!",
+   "text": "कृष्ण का विवाह एक पुरुष योद्धा से! सुनकर यकीन नहीं होगा।",
    "en": "A warrior who *married* Krishna — one night before his *sacrifice*.",
    "bg": "dusk_sky",
    "icon": "ring",
-   "hook": true
+   "hook": true,
+   "text_orig": "सुनकर यकीन नहीं होगा! एक योद्धा, जिसका विवाह, बलिदान से एक रात पहले, स्वयं कृष्ण से हुआ!"
   },
   {
-   "text": "वो था, अर्जुन और नाग कन्या उलूपी का पुत्र, इरावान।",
+   "text": "ये थे अर्जुन और नाग कन्या उलूपी के पुत्र, इरावान।",
    "en": "*Aravan*, son of Arjun and the Naga princess Ulupi.",
    "bg": "river",
-   "icon": "serpent"
+   "icon": "serpent",
+   "text_orig": "वो था, अर्जुन और नाग कन्या उलूपी का पुत्र, इरावान।"
   },
   {
-   "text": "युद्ध में विजय के लिए, एक वीर के बलिदान की ज़रूरत थी। इरावान आगे आया।",
+   "text": "महाभारत युद्ध में विजय के लिए, इरावान ने बलिदान दिया।",
    "en": "Victory needed a brave warrior's *sacrifice*. Aravan stepped *forward*.",
    "bg": "night",
-   "icon": "bow"
+   "icon": "bow",
+   "text_orig": "युद्ध में विजय के लिए, एक वीर के बलिदान की ज़रूरत थी। इरावान आगे आया।"
   },
   {
-   "text": "उसकी एक ही इच्छा थी, कि उससे पहले, उसका विवाह हो। पर कोई कन्या तैयार नहीं हुई।",
+   "text": "शर्त थी कि मरने से पहले वो विवाह करे, पर कोई कन्या न मानी।",
    "en": "His one wish: to be *married* first. No bride came forward.",
    "bg": "palace",
-   "icon": "sindoor"
+   "icon": "sindoor",
+   "text_orig": "उसकी एक ही इच्छा थी, कि उससे पहले, उसका विवाह हो। पर कोई कन्या तैयार नहीं हुई।"
   },
   {
-   "text": "तब कृष्ण ने मोहिनी रूप लिया, और उससे विवाह किया। आज भी तमिलनाडु में, ये उत्सव मनाया जाता है।",
+   "text": "तब कृष्ण ने मोहिनी रूप धरकर उससे विवाह किया।",
    "en": "So Krishna became *Mohini* and married him. Tamil Nadu still *celebrates* it.",
    "bg": "divine",
-   "icon": "flute"
+   "icon": "flute",
+   "text_orig": "तब कृष्ण ने मोहिनी रूप लिया, और उससे विवाह किया। आज भी तमिलनाडु में, ये उत्सव मनाया जाता है।"
   },
   {
    "text": "",
@@ -57,5 +62,6 @@
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-25",
- "slot": "am"
+ "slot": "am",
+ "opt": 1
 }
