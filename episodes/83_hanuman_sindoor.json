@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "क्या आप जानते हैं? हनुमान जी का रंग, लाल-नारंगी क्यों है? इसकी वजह, एक चुटकी सिंदूर है।",
+   "text": "हनुमान जी का रंग लाल-नारंगी क्यों है? वजह हैरान कर देगी!",
    "en": "Why is Hanuman *orange*? Because of one pinch of *sindoor*.",
    "bg": "palace",
    "icon": "sindoor",
-   "hook": true
+   "hook": true,
+   "text_orig": "क्या आप जानते हैं? हनुमान जी का रंग, लाल-नारंगी क्यों है? इसकी वजह, एक चुटकी सिंदूर है।"
   },
   {
-   "text": "एक सुबह, हनुमान जी ने देखा, माता सीता माँग में सिंदूर लगा रही हैं।",
+   "text": "सुबह उन्होंने देखा कि माता सीता माँग में सिंदूर सजा रही हैं।",
    "en": "One morning, Hanuman saw Mother *Sita* applying sindoor.",
    "bg": "palace",
-   "icon": "lotus"
+   "icon": "lotus",
+   "text_orig": "एक सुबह, हनुमान जी ने देखा, माता सीता माँग में सिंदूर लगा रही हैं।"
   },
   {
-   "text": "उन्होंने पूछा, माँ, ये क्यों? सीता बोलीं, इससे प्रभु राम की आयु लंबी होती है।",
+   "text": "पूछने पर सीता बोलीं, इससे प्रभु राम की आयु लंबी होती है।",
    "en": "Why, Mother? She smiled: it gives Ram a *long* life.",
    "bg": "palace",
-   "icon": "sindoor"
+   "icon": "sindoor",
+   "text_orig": "उन्होंने पूछा, माँ, ये क्यों? सीता बोलीं, इससे प्रभु राम की आयु लंबी होती है।"
   },
   {
-   "text": "हनुमान जी ने सोचा, एक चुटकी से इतना, तो पूरे शरीर पर लगाऊँ तो?",
+   "text": "हनुमान ने सोचा, एक चुटकी से इतना, तो पूरे शरीर पर लगाऊँ?",
    "en": "Hanuman thought: if a pinch does that… what about my *whole* body?",
    "bg": "forest",
-   "icon": "gada"
+   "icon": "gada",
+   "text_orig": "हनुमान जी ने सोचा, एक चुटकी से इतना, तो पूरे शरीर पर लगाऊँ तो?"
   },
   {
-   "text": "वे सिर से पाँव तक, सिंदूर में रंगकर, दरबार पहुँचे। राम ने हँसकर उन्हें गले लगा लिया।",
+   "text": "वे सिर से पाँव तक सिंदूर में लिपटे, राम ने गले लगा लिया।",
    "en": "He arrived covered head to toe. Ram *laughed* — and hugged him *tight*.",
    "bg": "divine",
-   "icon": "bow"
+   "icon": "bow",
+   "text_orig": "वे सिर से पाँव तक, सिंदूर में रंगकर, दरबार पहुँचे। राम ने हँसकर उन्हें गले लगा लिया।"
   },
   {
    "text": "",
@@ -57,5 +62,6 @@
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-25",
- "slot": "pm"
+ "slot": "pm",
+ "opt": 1
 }

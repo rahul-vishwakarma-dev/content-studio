@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "क्या आपको पता है? महाबली अर्जुन, एक पूरा साल, एक स्त्री बनकर रहे!",
+   "text": "क्या आप जानते हैं? महाबली अर्जुन, एक साल तक स्त्री बने रहे!",
    "en": "The great archer *Arjun* lived one whole year as a *woman*.",
    "bg": "palace",
    "icon": "bow",
-   "hook": true
+   "hook": true,
+   "text_orig": "क्या आपको पता है? महाबली अर्जुन, एक पूरा साल, एक स्त्री बनकर रहे!"
   },
   {
-   "text": "स्वर्ग में, अप्सरा उर्वशी ने, अर्जुन से प्रेम निवेदन किया।",
+   "text": "स्वर्ग में अप्सरा उर्वशी ने, अर्जुन से प्रेम निवेदन किया था।",
    "en": "In heaven, the apsara *Urvashi* offered Arjun her love.",
    "bg": "divine",
-   "icon": "lotus"
+   "icon": "lotus",
+   "text_orig": "स्वर्ग में, अप्सरा उर्वशी ने, अर्जुन से प्रेम निवेदन किया।"
   },
   {
-   "text": "अर्जुन ने कहा, आप मेरे पूर्वजों की माता समान हैं। मैं ऐसा नहीं कर सकता।",
+   "text": "अर्जुन ने कहा, आप मेरे पूर्वजों की माता समान हैं।",
    "en": "Arjun refused: you are like a *mother* to my ancestors.",
    "bg": "divine",
-   "icon": "crown"
+   "icon": "crown",
+   "text_orig": "अर्जुन ने कहा, आप मेरे पूर्वजों की माता समान हैं। मैं ऐसा नहीं कर सकता।"
   },
   {
-   "text": "अपमानित उर्वशी ने श्राप दे दिया। इंद्र ने उसे, बस एक साल का कर दिया।",
+   "text": "अपमानित उर्वशी ने श्राप दिया, जिसे इंद्र ने एक साल किया।",
    "en": "Insulted, she *cursed* him. Indra softened it to just one *year*.",
    "bg": "sky",
-   "icon": "star"
+   "icon": "star",
+   "text_orig": "अपमानित उर्वशी ने श्राप दे दिया। इंद्र ने उसे, बस एक साल का कर दिया।"
   },
   {
-   "text": "वही श्राप, अज्ञातवास में वरदान बना। अर्जुन बने, नृत्य गुरु, बृहन्नला।",
+   "text": "वही श्राप अज्ञातवास में वरदान बना, और अर्जुन बृहन्नला बने।",
    "en": "In their year of hiding, the curse became a *blessing* — Arjun became *Brihannala*.",
    "bg": "palace",
-   "icon": "flute"
+   "icon": "flute",
+   "text_orig": "वही श्राप, अज्ञातवास में वरदान बना। अर्जुन बने, नृत्य गुरु, बृहन्नला।"
   },
   {
    "text": "",
@@ -57,5 +62,6 @@
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-22",
- "slot": "am"
+ "slot": "am",
+ "opt": 1
 }
