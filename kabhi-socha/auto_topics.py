@@ -55,12 +55,12 @@ def gemini(prompt, *, search=False, temp=0.9):
         body["tools"] = [{"google_search": {}}]
     else:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    for m in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for m in _gem_models():
         for _ in range(3):
             try:
                 r = requests.post(API.format(m=m, k=key), json=body, timeout=120)
                 if r.status_code == 429: time.sleep(20); continue
-                if not r.ok: print("   gemini", m, r.status_code, r.text[:150]); break
+                if not r.ok: print("   gemini", m, r.status_code, r.text[:400]); break
                 txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
                 return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
             except Exception as ex:
@@ -145,5 +145,14 @@ def main():
     if made == 0: sys.exit(1)
 
 
+def _gem_models():
+    try:
+        from kk.gem import models
+    except ImportError:
+        import sys as _s; _s.path.insert(0, __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))); from kk.gem import models
+    return models()
+
+
 if __name__ == "__main__":
     main()
+

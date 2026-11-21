@@ -170,7 +170,7 @@ def qa(im):
     b = io.BytesIO(); r = im.copy(); r.thumbnail((576, 1024)); r.save(b, "JPEG", quality=88)
     body = {"contents": [{"parts": [{"text": QA_PROMPT}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    for m in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for m in _gem_models():
         try:
             resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
             if not resp.ok: continue
@@ -246,3 +246,11 @@ def prepare(ep, budget=None):
         if ref is None: ref = im
         print("  drew", p)
     return n
+
+
+def _gem_models():
+    try:
+        from kk.gem import models
+    except ImportError:
+        import sys as _s; _s.path.insert(0, __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))); from kk.gem import models
+    return models()

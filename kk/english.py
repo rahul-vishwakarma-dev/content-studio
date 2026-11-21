@@ -68,7 +68,7 @@ most dramatic words in *asterisks*. Keep names (Krishna, Shiva, Hanuman...). Ret
 def _gemini(user):
     key = os.environ.get("GEMINI_API_KEY")
     if not key: raise RuntimeError("no gemini key")
-    for m in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for m in _gem_models():
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}",
                           json={"contents": [{"parts": [{"text": PROMPT + "\n\n" + user}]}],
                                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}, timeout=90)
@@ -105,3 +105,11 @@ def ensure(ep, workdir=None):
         for i in need: segs[i]["en"] = data["lines"][i]
         ep.setdefault("hook_en", data.get("hook"))
     return ep
+
+
+def _gem_models():
+    try:
+        from kk.gem import models
+    except ImportError:
+        import sys as _s; _s.path.insert(0, __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))); from kk.gem import models
+    return models()

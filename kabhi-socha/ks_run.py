@@ -81,7 +81,7 @@ def matches(im, want):
          'Reply JSON only: {"ok": true} or {"ok": false, "issue": "<short>"}')
     body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    for m in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for m in _gem_models():
         try:
             resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
             if resp.ok:
@@ -257,5 +257,14 @@ def main():
     print("  POSTED", url)
 
 
+def _gem_models():
+    try:
+        from kk.gem import models
+    except ImportError:
+        import sys as _s; _s.path.insert(0, __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))); from kk.gem import models
+    return models()
+
+
 if __name__ == "__main__":
     main()
+
