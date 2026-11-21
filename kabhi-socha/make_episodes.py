@@ -428,6 +428,9 @@ for e in E:
     e["scenes"][-1]["say"] = CTA
 
 assert len(E) == 20, len(E)
+MOOD = {sl: m for m, v in {
+    "energetic": "qr_fata train_pahiye car_sheesha keyboard_fj note_500 petrol_pump machis atm_pin",
+    "mystery": "plane_bijli black_box plane_khidki plane_shade lift_network barf_machli"}.items() for sl in v.split()}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "episodes")
 os.makedirs(out, exist_ok=True)
 for i, e in enumerate(E):
@@ -439,5 +442,6 @@ for i, e in enumerate(E):
     e["description"] = (f"{e['desc']}\n\nऐसी ही रोज़ की चीज़ों की छुपी वजह जानने के लिए @KabhiSochaOfficial को सब्सक्राइब करें 🔔\n\n"
                         f"#KabhiSocha #facts #hindifacts #didyouknow {tags} #shorts")
     e["title"] = e["title"] + " #shorts"
+    e["mood"] = MOOD.get(e["slug"], "curious")   # picks the Viraj voice profile (see ks_run.VOICES)
     json.dump(e, open(os.path.join(out, e["id"] + ".json"), "w"), ensure_ascii=False, indent=1)
 print("wrote", len(E), "episodes:", E[0]["date"], "->", E[-1]["date"])

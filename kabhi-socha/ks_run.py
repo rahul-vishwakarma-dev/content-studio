@@ -45,6 +45,16 @@ def gh_out(**kv):
 
 
 # ---------------------------------------------------------------- voice
+# Each topic gets the Viraj profile that fits its mood, so the channel never sounds the same every day.
+VOICES = {
+    "energetic": "FmBhnvP58BK0vz65OOj7",  # Viraj - Energetic & Clear Hindi Narrator (tech, vehicles, how-it-works)
+    "mystery":   "K24eC7JpUgk8zMtQYrpV",  # Viraj - Suspense Stories ka Badshah (planes, secrets, "what if")
+    "curious":   "pHG3exaXQt8bmTWbaVOs",  # Viraj - Viral Ad & Content Voice (home, food, everyday)
+}
+FALLBACK_VOICE = "3AMU7jXQuQa3oRvRqUmb"   # Viraj - Expressive & Natural Storyteller
+KS_MODEL = os.environ.get("KS_ELEVEN_MODEL", "eleven_turbo_v2_5")  # half the credits of multilingual v2
+
+
 def voice(e, work):
     """Whole script in ONE take, so tone and pitch stay the same from hook to CTA. Scene timings come from the word alignment."""
     import numpy as np, soundfile as sf
@@ -52,7 +62,15 @@ def voice(e, work):
     tts.EL_STORY = {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True, "speed": 1.05}
     SR = 48000
     says = [sc["say"] for sc in e["scenes"]]
-    mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, " ".join(says), None, None, work, hook=False)
+    tts.EL_MODEL = KS_MODEL
+    tts.EL_VOICE = VOICES.get(e.get("mood"), VOICES["curious"])
+    print("   voice:", e.get("mood", "curious"), tts.EL_VOICE, KS_MODEL)
+    try:
+        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, " ".join(says), None, None, work, hook=False)
+    except RuntimeError as ex:
+        print("   voice failed, using fallback Viraj:", str(ex)[:160])
+        tts.EL_VOICE = FALLBACK_VOICE
+        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, " ".join(says), None, None, work, hook=False)
     wav = os.path.join(work, "v.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
     a, _ = sf.read(wav)

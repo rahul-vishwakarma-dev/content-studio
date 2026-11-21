@@ -29,7 +29,8 @@ Every fact must be true and widely verifiable. No myths, no health advice, no po
 Do NOT repeat or closely resemble any of these existing topics: {used}
 
 Reply JSON only:
-{{"slug": "lowercase_ascii_two_words", "title": "<Hindi question title, max 60 chars, 1 emoji at end>",
+{{"slug": "lowercase_ascii_two_words",
+ "mood": "energetic (tech, vehicles, how-it-works) | mystery (planes, secrets, what-if, danger) | curious (home, food, body, everyday)", "title": "<Hindi question title, max 60 chars, 1 emoji at end>",
  "cover": "<Hindi 2-4 word teaser shown big on the thumbnail, ends with ?>",
  "tags": ["3 English lowercase tags"],
  "desc": "<2 Hindi sentences: the answer in plain words>",
@@ -127,6 +128,7 @@ def main():
         bad = valid(e)
         if bad: print("   skip (format):", bad); continue
         e["scenes"][-1]["say"] = CTA
+        if e.get("mood") not in ("energetic", "mystery", "curious"): e["mood"] = "curious"
         fc = gemini(CHECK.format(ep=json.dumps({k: e[k] for k in ("title", "desc", "scenes")}, ensure_ascii=False)), search=True, temp=0)
         if not fc or not fc.get("ok"):
             print("   skip (fact-check):", e["title"], "->", (fc or {}).get("issue", "no answer")); continue
