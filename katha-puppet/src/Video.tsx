@@ -138,6 +138,11 @@ const SLOTS: Record<number, number[]> = {1: [540], 2: [320, 770], 3: [230, 540, 
 const POS: Record<string, number> = {left: 300, center: 540, right: 780, "far-left": 200, "far-right": 880};
 type Placed = {node: React.ReactNode; flash: number; desk?: {x: number; y: number}};
 
+function stageXs(seg: Seg): number[] {
+  const cast = (seg.cast && seg.cast.length ? seg.cast : [{who: "rishi"}]).slice(0, 3) as Actor[];
+  return cast.map((a, k) => (a.pos && POS[a.pos] !== undefined ? POS[a.pos] : SLOTS[cast.length][k]));
+}
+
 function stage(seg: Seg, f: number, tl: number, dur: number): Placed[] {
   const cast = (seg.cast && seg.cast.length ? seg.cast : [{who: "rishi", action: "talk"}]).slice(0, 3);
   const xs = SLOTS[cast.length];
@@ -177,12 +182,22 @@ export const Katha: React.FC<Props> = (p) => {
   const flash = Math.max(0, ...placed.map((q) => q.flash));
   const fadeIn = clamp(tl / 0.35), fadeOut = clamp((segEnd - t) / 0.3);
   const vis = Math.min(fadeIn, i === CTA ? 1 : fadeOut);
-  const push = 1 + 0.05 * ease(tl / Math.max(1, dur));
+  // a new framing roughly every 3 s (YouTube Shorts retention: visual change every ~3 s): wide -> close on a character -> medium
+  const xsOn = (i === CTA ? [540] : stageXs(segs[i]));
+  const shotLen = 3.0, sh = Math.floor(tl / shotLen), into = tl - sh * shotLen;
+  const shot = (k: number) => {
+    if (k % 3 === 0) return {z: 1.0, x: 540, y: 1050};
+    const fx = xsOn[(k >> 1) % xsOn.length];
+    return k % 3 === 1 ? {z: 1.32, x: fx, y: 880} : {z: 1.14, x: fx, y: 980};
+  };
+  const a0 = shot(Math.max(0, sh - 1)), a1 = shot(sh), m = sh === 0 ? 1 : ease(into / 0.35);
+  const cam = {z: a0.z + (a1.z - a0.z) * m, x: a0.x + (a1.x - a0.x) * m, y: a0.y + (a1.y - a0.y) * m};
+  const push = cam.z * (1 + 0.03 * ease(into / shotLen));
   const glow = PALETTES[kind].glow;
 
   return (
     <AbsoluteFill style={{background: "#000"}}>
-      <AbsoluteFill style={{opacity: vis, transform: `scale(${push})`}}>
+      <AbsoluteFill style={{opacity: vis, transformOrigin: `${cam.x}px ${cam.y}px`, transform: `scale(${push})`}}>
         <Backdrop kind={kind} f={f} />
         <svg width={W} height={H} style={{position: "absolute", filter: `drop-shadow(0 0 22px ${glow}) drop-shadow(0 0 6px ${glow})`}}>
           {placed.map((q) => q.node)}

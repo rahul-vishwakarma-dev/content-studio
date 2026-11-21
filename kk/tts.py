@@ -132,8 +132,8 @@ EL_MODEL = os.environ.get("KK_ELEVEN_MODEL", "eleven_multilingual_v2")
 
 
 # Hook = excited, curious, fast; story = lively storyteller (not a slow, flat katha)
-EL_HOOK = {"stability": 0.28, "similarity_boost": 0.8, "style": 0.65, "use_speaker_boost": True, "speed": 1.1}
-EL_STORY = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": 1.08}
+EL_HOOK = {"stability": 0.28, "similarity_boost": 0.8, "style": 0.65, "use_speaker_boost": True, "speed": 1.15}
+EL_STORY = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": 1.12}
 
 
 def _eleven_one(text, mp3, prev=None, nxt=None, hook=False, seed=None):
