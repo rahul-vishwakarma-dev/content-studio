@@ -59,18 +59,21 @@ def main():
         orig = [s["text"] for s in segs]
         words = sum(len(t.split()) for t in orig)
         new = None
+        cand, nw = [], 0
         if words > 58:
-            d = ask(TIGHT.format(n=len(orig), lines="\n".join(f"{i+1}. {t}" for i, t in enumerate(orig))))
+          for attempt in range(3):
+            extra = "" if not cand else f"\nYour last version had {nw} words. Too long: cut harder, max {max(5, 52 // len(orig) + 2)} words per line."
+            d = ask(TIGHT.format(n=len(orig), lines="\n".join(f"{i+1}. {t}" for i, t in enumerate(orig))) + extra)
             cand = (d or {}).get("lines") or []
             nw = sum(len(t.split()) for t in cand)
-            if len(cand) == len(orig) and 38 <= nw <= 62 and all(c.strip() for c in cand):
-                g = ask(GUARD.format(a="\n".join(orig), b="\n".join(cand)))
-                if g and g.get("ok"):
-                    new = cand
-                else:
-                    print(f"   {e['id']}: kept original ({(g or {}).get('why', 'no check')})")
-            else:
-                print(f"   {e['id']}: rewrite unusable ({len(cand)} lines, {nw} words)")
+            if not (len(cand) == len(orig) and 38 <= nw <= 60 and all(c.strip() for c in cand)):
+                continue
+            g = ask(GUARD.format(a="\n".join(orig), b="\n".join(cand)))
+            if g and g.get("ok"):
+                new = cand; break
+            print(f"   {e['id']}: rejected by fact guard ({(g or {}).get('why', 'no check')})")
+          else:
+            print(f"   {e['id']}: no usable rewrite ({len(cand)} lines, {nw} words), will retry next run")
         if new:
             for s, t in zip(segs, new):
                 s["text_orig"] = s["text"]; s["text"] = t.strip()
@@ -78,7 +81,8 @@ def main():
                 s.pop("cast", None)
             e.pop("hero", None)
         e["cta_line"] = "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇"
-        e["opt"] = 1
+        if new or words <= 58:
+            e["opt"] = 1
         json.dump(e, open(f, "w"), ensure_ascii=False, indent=1)
         print(f"   {e['id']}: {words} -> {sum(len(s['text'].split()) for s in segs)} words")
 
