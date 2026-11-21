@@ -16,8 +16,8 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 30,
-   "telegram": 29
+   "zernio": 32,
+   "telegram": 30
   }
  },
  "03_hanuman_bhookh": {
@@ -124,7 +124,8 @@
  "20_jamvant": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -136,9 +137,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-12T06:31:44.341754+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-21T11:20:26.406121+00:00"
    }
   ],
-  "posted_at": "2026-11-12T06:31:44.341754+00:00"
+  "posted_at": "2026-11-21T11:20:26.406121+00:00"
  },
  "04_surasa": {
   "platforms": [
@@ -646,5 +652,24 @@
    }
   ],
   "posted_at": "2026-11-20T20:44:43.667900+00:00"
+ },
+ "74_jara_krishna": {
+  "platforms": [
+   "instagram",
+   "telegram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-21T11:17:03.501794+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-21T11:17:08.273064+00:00"
+   }
+  ],
+  "posted_at": "2026-11-21T11:17:08.273064+00:00"
  }
 }
