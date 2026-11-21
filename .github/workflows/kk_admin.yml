@@ -1,0 +1,22 @@
+name: "Katha Kosh · admin (cancel a scheduled reel)"
+run-name: "Katha Kosh · admin · cancel ${{ inputs.episode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode id whose scheduled Zernio posts should be cancelled", required: true, type: string }
+permissions: { contents: write }
+concurrency: { group: katha-kosh-daily, cancel-in-progress: false }
+jobs:
+  cancel:
+    name: "Cancel scheduled: ${{ inputs.episode }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env: { ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}" }
+        run: python3 tools/zernio_cancel.py "${{ inputs.episode }}"
+      - run: |
+          [ -n "$(git status --porcelain state)" ] || exit 0
+          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git add state; git commit -qm "Cancelled scheduled ${{ inputs.episode }}"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

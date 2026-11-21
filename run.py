@@ -233,6 +233,12 @@ def main():
             sys.exit("Nothing was posted this run.")
         return
 
+    hold = os.path.join(ROOT, "state", "hold.json")
+    if os.path.exists(hold):   # posting paused on purpose (e.g. while a new visual style is being approved)
+        print("Posting is on hold:", open(hold).read().strip())
+        if a.check:
+            with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh: gh.write("due=false\nlabel=on hold\n")
+        return
     work_list = due_work(st)
     print(f"IST {now_ist():%Y-%m-%d %H:%M} | usage {month_key()}: {st['_usage'].get(month_key(), {})} | caps {caps()}")
     for e, m in work_list:
