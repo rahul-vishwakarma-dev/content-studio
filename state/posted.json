@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 38,
+   "zernio": 40,
    "telegram": 31
   }
  },
@@ -199,7 +199,8 @@
  "21_sita_janm": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -211,9 +212,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-12T11:07:12.145146+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-21T19:49:12.596079+00:00"
    }
   ],
-  "posted_at": "2026-11-12T11:07:12.145146+00:00"
+  "posted_at": "2026-11-21T19:49:12.596079+00:00"
  },
  "22_shravan": {
   "platforms": [
@@ -705,5 +711,19 @@
    }
   ],
   "posted_at": "2026-11-21T13:37:56.269316+00:00"
+ },
+ "76_brihannala": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-22T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-11-22T03:30:00+00:00"
  }
 }
