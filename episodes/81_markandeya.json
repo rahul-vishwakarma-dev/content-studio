@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "बहुत कम लोग जानते हैं! एक सोलह साल का बालक, जिसने यमराज को भी, खाली हाथ लौटा दिया!",
+   "text": "सोलह साल के इस बालक ने, यमराज को भी, खाली हाथ लौटा दिया!",
    "en": "A sixteen-year-old boy who sent *Yamraj* back *empty-handed*.",
    "bg": "night",
    "icon": "diya",
-   "hook": true
+   "hook": true,
+   "text_orig": "बहुत कम लोग जानते हैं! एक सोलह साल का बालक, जिसने यमराज को भी, खाली हाथ लौटा दिया!"
   },
   {
-   "text": "ऋषि मृकंडु को वरदान मिला, पुत्र बहुत ज्ञानी होगा, पर आयु केवल सोलह वर्ष।",
+   "text": "ऋषि मृकंडु के ज्ञानी पुत्र की आयु, केवल सोलह वर्ष थी।",
    "en": "His parents were told: a *brilliant* son, but only sixteen *years*.",
    "bg": "forest",
-   "icon": "lotus"
+   "icon": "lotus",
+   "text_orig": "ऋषि मृकंडु को वरदान मिला, पुत्र बहुत ज्ञानी होगा, पर आयु केवल सोलह वर्ष।"
   },
   {
-   "text": "सोलहवें जन्मदिन पर, मार्कण्डेय शिवलिंग से लिपटकर, महामृत्युंजय जपने लगे।",
+   "text": "सोलहवें जन्मदिन पर बालक मार्कण्डेय, शिवलिंग से लिपट गए।",
    "en": "On that day, *Markandeya* hugged the Shivling and chanted *Mahamrityunjaya*.",
    "bg": "divine",
-   "icon": "trishul"
+   "icon": "trishul",
+   "text_orig": "सोलहवें जन्मदिन पर, मार्कण्डेय शिवलिंग से लिपटकर, महामृत्युंजय जपने लगे।"
   },
   {
-   "text": "यमराज आए, और अपना पाश फेंका। पर वो, शिवलिंग पर भी जा गिरा।",
+   "text": "यमराज ने पाश फेंका, जो सीधे शिवलिंग पर जा गिरा।",
    "en": "Yamraj threw his *noose* — and it fell around the Shivling too.",
    "bg": "night",
-   "icon": "serpent"
+   "icon": "serpent",
+   "text_orig": "यमराज आए, और अपना पाश फेंका। पर वो, शिवलिंग पर भी जा गिरा।"
   },
   {
-   "text": "शिवलिंग से महाकाल प्रकट हुए। यमराज लौट गए, और मार्कण्डेय, चिरंजीवी हो गए।",
+   "text": "शिवलिंग से महाकाल प्रकट हुए, और मार्कण्डेय चिरंजीवी हो गए।",
    "en": "Shiva burst out as *Mahakal*. Death retreated. The boy became *immortal*.",
    "bg": "divine",
-   "icon": "trishul"
+   "icon": "trishul",
+   "text_orig": "शिवलिंग से महाकाल प्रकट हुए। यमराज लौट गए, और मार्कण्डेय, चिरंजीवी हो गए।"
   },
   {
    "text": "",
@@ -53,9 +58,10 @@
   }
  ],
  "cta_title": "हर हर महादेव",
- "cta_line": "कमेंट में लिखें — हर हर महादेव 🙏",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-24",
- "slot": "pm"
+ "slot": "pm",
+ "opt": 1
 }
