@@ -63,6 +63,7 @@ jobs:
       label: ${{ steps.check.outputs.label }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
       - id: check
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
@@ -83,6 +84,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
       - name: Write + fact-check new episodes if under 5 days queued
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -116,6 +118,7 @@ jobs:
       KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'buffer,bundle' }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - uses: actions/setup-node@v4

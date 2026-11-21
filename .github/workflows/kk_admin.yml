@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
       - env: { ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}" }
         run: python3 tools/zernio_cancel.py "${{ inputs.episode }}"
       - run: |

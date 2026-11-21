@@ -141,6 +141,7 @@ jobs:
       label: ${{ steps.check.outputs.label }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
       - id: check
         env:
           KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
@@ -193,6 +194,7 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
 
       - uses: actions/setup-python@v5
         with:
