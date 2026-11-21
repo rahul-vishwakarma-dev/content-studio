@@ -5,7 +5,6 @@ import numpy as np, soundfile as sf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from kk.music import _pluck, _bell  # noqa: E402
 
 SR = 48000
 GAP = 0.35
@@ -61,27 +60,16 @@ voice.append(np.zeros(int(3.2 * SR)))
 v = np.concatenate(voice)
 n = len(v)
 
-# soft bed: tanpura cycle (Pa Sa Sa Sa) + low drone + a bell at every scene change. No drums, no bass hits.
-SRm = 24000
-L = int(n / SR * SRm) + SRm
-bed = np.zeros(L)
-sa = 138.6
-notes = [sa * 1.5 / 2, sa, sa, sa / 2]
-step = 0.9
-k = 0
-while k * step * SRm < L:
-    st = int(k * step * SRm); ln = min(int(3.5 * SRm), L - st)
-    bed[st:st + ln] += 0.22 * _pluck(notes[k % 4], ln, decay=0.9)
-    k += 1
-tt = np.arange(L) / SRm
-bed += 0.05 * np.sin(2 * np.pi * sa / 2 * tt) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.1 * tt))
-for s in out[1:] + [{"start": cta_start}]:
-    st = int(s["start"] * SRm); ln = min(int(4 * SRm), L - st)
-    bed[st:st + ln] += 0.12 * _bell(ln, 660)
+# light storytelling bed (see bed.py): warm major pad + sparse bright notes + shimmer on scene changes
+import bed as bedlib  # noqa: E402
+SRm = bedlib.SR
+cuts = [x["start"] for x in out[1:]] + [cta_start]
+bed = bedlib.make(n / SR, cuts, seed=sum(map(ord, ep["id"])))
+L = len(bed)
 bed = np.interp(np.arange(n) / SR, np.arange(L) / SRm, bed)
 env = np.convolve((np.abs(v) > 0.02).astype(float), np.ones(SR // 5) / (SR // 5), "same")
-bed *= 0.55 - 0.3 * np.clip(env, 0, 1)
-mix = v * 0.95 + bed * 0.5
+bed *= 0.32 - 0.17 * np.clip(env, 0, 1)   # quiet under the voice, a little fuller in gaps
+mix = v * 0.95 + bed
 fade = int(1.2 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 mix /= max(1e-6, np.abs(mix).max()) / 0.9
 pub = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
