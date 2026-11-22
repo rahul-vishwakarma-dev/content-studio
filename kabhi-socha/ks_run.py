@@ -227,6 +227,12 @@ def main():
         from kk import buffer
         for c in buffer.channels(): print("buffer channel:", c["service"], c.get("displayName") or c.get("name"), c["id"])
         print("media host token set:", bool(os.environ.get("MEDIA_REPO_TOKEN")))
+        for k, v in st.items():   # status of every Short handed to Buffer
+            if str(v.get("url", "")).startswith("buffer-scheduled:"):
+                try:
+                    print("buffer post", k, json.dumps(buffer.post_status(v["url"].split(":", 1)[1]), ensure_ascii=False)[:400])
+                except Exception as ex:
+                    print("buffer post", k, "status error:", str(ex)[:300])
         gh_out(due="false", label="buffer check"); return
     if a.episode == "buffer-test":   # post the committed test clip as PRIVATE via Buffer, end to end
         from kk import buffer
