@@ -198,7 +198,8 @@ def due_work(st):
                    and platform_has_room(st, p) and spaced(st, p)]
         if missing:
             out.append((ep, missing))
-    return out + backlog[:1]
+    # old YouTube backlog only in daytime IST: uploads at night got ~0 views (insights, 21-22 Nov)
+    return out + (backlog[:1] if 10 <= now.hour < 21 else [])
 
 
 QUOTA_HINTS = ("monthly limit", "exceed", "quota", "limit of", "remaining this period", "upgrade")
