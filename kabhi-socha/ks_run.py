@@ -33,6 +33,29 @@ def slot(e):
     return datetime.datetime.fromisoformat(e["date"]).replace(hour=h, minute=m, tzinfo=IST)
 
 
+def reconcile(st):
+    """Buffer may fail a scheduled post later (e.g. YouTube's daily upload limit on a new channel). Drop failed ones so
+    they get posted again; record the real link of the ones that went out."""
+    if not os.environ.get("BUFFER_API_KEY"):
+        return
+    from kk import buffer
+    for k, v in list(st.items()):
+        u = str(v.get("url", ""))
+        if not u.startswith("buffer-scheduled:") or not v.get("slot"):
+            continue
+        if datetime.datetime.fromisoformat(v["slot"]) > datetime.datetime.now(IST) - datetime.timedelta(minutes=10):
+            continue
+        try:
+            p = buffer.post_status(u.split(":", 1)[1])
+        except Exception as ex:
+            print("   buffer status error:", k, str(ex)[:120]); continue
+        if p.get("status") == "error":
+            print(f"   {k}: Buffer failed ({(p.get('error') or {}).get('message', '')[:120]}) -> will post again")
+            del st[k]
+        elif p.get("externalLink"):
+            v["url"] = p["externalLink"]
+
+
 def due(st, now=None):
     now = now or datetime.datetime.now(IST)
     for e in sorted(episodes().values(), key=slot):
@@ -241,6 +264,7 @@ def main():
         gh_out(due="false", label="buffer test"); return
     if a.episode == "refill":        # handled by the refill job
         gh_out(due="false", label="topic refill"); return
+    reconcile(st)
     e = episodes()[a.episode] if a.episode else due(st)
     if a.check:
         if e and a.episode and e["id"] in st and not a.dry_run:
