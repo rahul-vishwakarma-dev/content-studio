@@ -17,7 +17,7 @@
   "2026-11": {
    "upload-post": 10,
    "zernio": 43,
-   "telegram": 32
+   "telegram": 33
   }
  },
  "03_hanuman_bhookh": {
@@ -741,6 +741,7 @@
  "77_hanumad_ramayan": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -755,8 +756,13 @@
     "provider": "zernio",
     "at": "2026-11-22T13:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-11-22T13:40:10.378370+00:00"
    }
   ],
-  "posted_at": "2026-11-22T13:30:00+00:00"
+  "posted_at": "2026-11-22T13:40:10.378370+00:00"
  }
 }
