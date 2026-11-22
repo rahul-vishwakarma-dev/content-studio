@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 40,
+   "zernio": 41,
    "telegram": 31
   }
  },
@@ -224,7 +224,8 @@
  "22_shravan": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -236,9 +237,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-12T11:17:51.493475+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-11-22T01:42:08.861523+00:00"
    }
   ],
-  "posted_at": "2026-11-12T11:17:51.493475+00:00"
+  "posted_at": "2026-11-22T01:42:08.861523+00:00"
  },
  "06_shabri": {
   "platforms": [
