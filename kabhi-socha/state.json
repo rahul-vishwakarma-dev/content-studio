@@ -28,15 +28,21 @@
   "provider": "bundle"
  },
  "06_petrol_pump": {
-  "url": "buffer-scheduled:6b03513bd864a01105f30060",
+  "url": "https://www.youtube.com/shorts/J0sUteyWzBM",
   "slot": "2026-11-23T13:00:00+05:30",
   "posted_at": "2026-11-22T20:31:55+00:00",
   "provider": "buffer"
  },
  "07_matka": {
-  "url": "buffer-scheduled:6b03d1fbd5eabfb8cc0afe82",
+  "url": "https://www.youtube.com/shorts/0ZyKijUpXho",
   "slot": "2026-11-23T19:00:00+05:30",
   "posted_at": "2026-11-23T05:41:15+00:00",
+  "provider": "buffer"
+ },
+ "08_car_sheesha": {
+  "url": "buffer-scheduled:6b04e58b6734c08a269ed738",
+  "slot": "2026-11-24T13:00:00+05:30",
+  "posted_at": "2026-11-24T01:16:59+00:00",
   "provider": "buffer"
  }
 }
