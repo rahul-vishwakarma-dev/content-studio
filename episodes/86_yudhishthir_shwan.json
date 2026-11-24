@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "सुनकर यकीन नहीं होगा! स्वर्ग के द्वार पर, युधिष्ठिर ने, एक कुत्ते के लिए, स्वर्ग ठुकरा दिया!",
+   "text": "स्वर्ग के द्वार पर, युधिष्ठिर ने, एक कुत्ते के लिए, स्वर्ग ठुकरा दिया!",
    "en": "At heaven's gate, Yudhishthir *refused* heaven — for a *dog*.",
    "bg": "sky",
    "icon": "star",
-   "hook": true
+   "hook": true,
+   "text_orig": "सुनकर यकीन नहीं होगा! स्वर्ग के द्वार पर, युधिष्ठिर ने, एक कुत्ते के लिए, स्वर्ग ठुकरा दिया!"
   },
   {
-   "text": "जीवन के अंत में, पांडव हिमालय चढ़े। एक-एक कर, सब पीछे छूट गए।",
+   "text": "अंतिम यात्रा में, एक कुत्ता, युधिष्ठिर के साथ, पूरे रास्ते चला।",
    "en": "At life's end, the Pandavas climbed the *Himalayas*. One by one, they fell.",
    "bg": "mountain",
-   "icon": "footprints"
+   "icon": "footprints",
+   "text_orig": "जीवन के अंत में, पांडव हिमालय चढ़े। एक-एक कर, सब पीछे छूट गए।"
   },
   {
-   "text": "बस युधिष्ठिर बचे, और एक कुत्ता, जो पूरे रास्ते साथ चला।",
+   "text": "इंद्र ने कहा, कुत्ता स्वर्ग नहीं जाएगा।",
    "en": "Only Yudhishthir remained — and a *dog* who walked every step with him.",
    "bg": "mountain",
-   "icon": "footprints"
+   "icon": "footprints",
+   "text_orig": "बस युधिष्ठिर बचे, और एक कुत्ता, जो पूरे रास्ते साथ चला।"
   },
   {
-   "text": "इंद्र रथ लेकर आए, पर बोले, कुत्ता स्वर्ग नहीं जा सकता। युधिष्ठिर बोले, तो मैं भी नहीं।",
+   "text": "युधिष्ठिर बोले, इसे छोड़कर, मैं भी नहीं जाऊंगा।",
    "en": "Indra said: no dogs in heaven. Yudhishthir replied: then *neither* will I.",
    "bg": "sky",
-   "icon": "crown"
+   "icon": "crown",
+   "text_orig": "इंद्र रथ लेकर आए, पर बोले, कुत्ता स्वर्ग नहीं जा सकता। युधिष्ठिर बोले, तो मैं भी नहीं।"
   },
   {
-   "text": "तभी कुत्ता बदल गया, स्वयं धर्मराज में। ये, युधिष्ठिर की अंतिम परीक्षा थी।",
+   "text": "तभी कुत्ता बदल गया, स्वयं धर्मराज में, यह उनकी अंतिम परीक्षा थी।",
    "en": "The dog transformed into *Dharma* himself. It was his final *test*.",
    "bg": "divine",
-   "icon": "lotus"
+   "icon": "lotus",
+   "text_orig": "तभी कुत्ता बदल गया, स्वयं धर्मराज में। ये, युधिष्ठिर की अंतिम परीक्षा थी।"
   },
   {
    "text": "",
@@ -57,5 +62,6 @@
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-27",
- "slot": "am"
+ "slot": "am",
+ "opt": 1
 }
