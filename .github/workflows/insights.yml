@@ -22,6 +22,10 @@ jobs:
         continue-on-error: true
         run: python tools/ks_stats.py
         env: { BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}" }
+      - name: Save to Supabase (content-studio)
+        continue-on-error: true
+        run: pip install -q "psycopg[binary]" && python tools/db_sync.py
+        env: { SUPABASE_DB_URL: "${{ secrets.SUPABASE_DB_URL }}" }
       - name: Commit snapshot
         run: |
           cp state/insights.json /tmp/ins.json; cp state/ks_insights.json /tmp/ks.json 2>/dev/null || true
