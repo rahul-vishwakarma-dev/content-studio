@@ -1,0 +1,106 @@
+"""Keeps the Katha Kosh queue full (2 reels/day) with new, fact-checked "untold story" episodes.
+python tools/kk_topics.py [--min-days 4] [--batch 6]
+Format follows what performed best (insights Nov 2026): one shocking little-known fact as the hook, ~45-58 spoken words,
+twist by line 2-3, closing comment question. A separate Gemini call with Google Search checks every claim against the
+scriptures / well-known retellings; anything not confirmed is dropped."""
+import datetime, glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import requests
+from kk.gem import models
+
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+BGS = ["palace", "forest", "divine", "night", "sky", "mountain", "river", "sea", "dawn", "battle", "fire"]
+JAY = ["जय श्री राम", "जय श्री कृष्ण", "हर हर महादेव", "जय बजरंगबली", "जय गणेश", "जय माता दी", "ॐ नमः शिवाय", "जय श्री हरि"]
+
+WRITE = """You write one Hindi Instagram Reel / YouTube Short for "Katha Kosh": little-known stories from Ramayana, Mahabharata,
+Puranas. Audience: Indian Hindus 18-40. What performs best: a SHOCKING little-known fact as the hook (e.g. "Shiva had a daughter",
+"Ravana taught Lakshman", "Hanuman had a son"), not "why/how" questions.
+Rules:
+- 5 spoken lines in Devanagari Hindi, total 45-58 words. Line 1 (hook) max 12 words, states the shocking fact with energy.
+  The twist must be clear by line 2-3. Respectful tone. No greetings, no "दोस्तों".
+- Only facts found in the scriptures or widely known traditional retellings. No invented details, numbers or names.
+- Do NOT repeat any of these existing stories: {used}
+Reply JSON only:
+{{"title": "<Hindi 2-4 words>", "title_en": "<English 2-4 words>", "subtitle": "<Hindi 2-4 words>",
+ "hook_en": "<ENGLISH CAPS HOOK, 4-8 words, wrap 2 key words in *stars*>", "yt_en": "<English Title Case hook, 3-6 words>",
+ "summary_en": "<one English sentence>", "tags": ["#a", "#b", "#c", "#d", "#e"], "jay": "<one of: {jay}>",
+ "lines": [{{"text": "<Hindi>", "en": "<short English, 2 key words in *stars*>", "bg": "<one of: {bgs}>"}}, ...5 items]}}"""
+
+CHECK = """Fact-check this Hindi mythology reel strictly using Google Search. Every claim must appear in the Ramayana, Mahabharata,
+a Purana or a widely known traditional retelling. Flag anything invented, distorted or contradicted.
+{ep}
+Reply JSON only, no other text: {{"ok": true}} or {{"ok": false, "issue": "<short>"}}"""
+
+
+def gemini(prompt, search=False, temp=0.9):
+    key = os.environ["GEMINI_API_KEY"]
+    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": temp}}
+    if search:
+        body["tools"] = [{"google_search": {}}]
+    else:
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    for m in models():
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
+            if not r.ok:
+                continue
+            txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+        except Exception as ex:
+            print("   gemini:", str(ex)[:100])
+    return None
+
+
+def slot_dt(e):
+    return datetime.datetime.fromisoformat(e["date"]).replace(hour=9 if e.get("slot") == "am" else 19, tzinfo=IST)
+
+
+def main():
+    min_days = float(sys.argv[sys.argv.index("--min-days") + 1]) if "--min-days" in sys.argv else 4
+    batch = int(sys.argv[sys.argv.index("--batch") + 1]) if "--batch" in sys.argv else 6
+    if not os.environ.get("GEMINI_API_KEY"):
+        print("no GEMINI_API_KEY"); return
+    eps = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))]
+    now = datetime.datetime.now(IST)
+    ahead = [e for e in eps if slot_dt(e) > now]
+    print(f"queue: {len(ahead)} upcoming reels")
+    if len(ahead) >= min_days * 2:
+        return
+    last = max(eps, key=slot_dt)
+    d, sl = datetime.date.fromisoformat(last["date"]), last.get("slot", "pm")
+    seq = max(int(e["id"].split("_")[0]) for e in eps) + 1
+    used = [f"{e['title']} ({e.get('title_en', '')})" for e in eps]
+    made = tries = 0
+    while made < batch and tries < batch * 3:
+        tries += 1
+        x = gemini(WRITE.format(used="; ".join(used[-120:]), jay=", ".join(JAY), bgs=", ".join(BGS)))
+        lines = (x or {}).get("lines") or []
+        words = sum(len(l.get("text", "").split()) for l in lines)
+        if len(lines) != 5 or not 40 <= words <= 62 or not x.get("title"):
+            print("   skip (format)", len(lines), words); continue
+        fc = gemini(CHECK.format(ep=json.dumps({"title": x["title"], "lines": [l["text"] for l in lines]}, ensure_ascii=False)), search=True, temp=0)
+        if not fc or not fc.get("ok"):
+            print("   skip (fact-check):", x["title"], (fc or {}).get("issue", "no answer")); continue
+        sl, d = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
+        slug = re.sub(r"[^a-z0-9]+", "_", x.get("title_en", "katha").lower()).strip("_")[:24] or "katha"
+        segs = [{"text": l["text"].strip(), "en": l.get("en", ""), "bg": l.get("bg") if l.get("bg") in BGS else "divine"} for l in lines]
+        segs[0]["hook"] = True
+        segs.append({"text": "", "bg": "cta"})
+        ep = {"id": f"{seq}_{slug}", "title": x["title"], "title_en": x.get("title_en", ""), "subtitle": x.get("subtitle", ""),
+              "hook_en": x.get("hook_en", ""), "yt_title": f"{x.get('yt_en', x.get('title_en', ''))} 😲 | {x['title']} #shorts",
+              "summary": f"{x.get('summary_en', '')}\n{lines[0]['text']}", "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+              "palette": ["dawn", "night", "dusk"][seq % 3], "tags": (x.get("tags") or [])[:5] or ["#hindumythology"], "segments": segs,
+              "cta_title": x.get("jay") if x.get("jay") in JAY else "जय श्री हरि",
+              "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+              "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+              "series": "untold", "date": d.isoformat(), "slot": sl, "opt": 1, "auto": True}
+        json.dump(ep, open(os.path.join(ROOT, "episodes", ep["id"] + ".json"), "w"), ensure_ascii=False, indent=1)
+        used.append(f"{ep['title']} ({ep['title_en']})"); seq += 1; made += 1
+        print(f"   + {ep['id']} {d} {sl} {ep['title']} ({words} words)")
+    print("added", made)
+
+
+if __name__ == "__main__":
+    main()

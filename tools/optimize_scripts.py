@@ -61,12 +61,12 @@ def main():
         new = None
         cand, nw = [], 0
         if words > 58:
-          for attempt in range(3):
+          for attempt in range(4):
             extra = "" if not cand else f"\nYour last version had {nw} words. Too long: cut harder, max {max(5, 52 // len(orig) + 2)} words per line."
             d = ask(TIGHT.format(n=len(orig), lines="\n".join(f"{i+1}. {t}" for i, t in enumerate(orig))) + extra)
             cand = (d or {}).get("lines") or []
             nw = sum(len(t.split()) for t in cand)
-            if not (len(cand) == len(orig) and 38 <= nw <= 60 and all(c.strip() for c in cand)):
+            if not (len(cand) == len(orig) and 38 <= nw <= 66 and all(c.strip() for c in cand)):
                 continue
             g = ask(GUARD.format(a="\n".join(orig), b="\n".join(cand)))
             if g and g.get("ok"):

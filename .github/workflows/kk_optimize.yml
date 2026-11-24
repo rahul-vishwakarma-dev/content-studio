@@ -8,16 +8,18 @@ concurrency: { group: state-writer, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
   optimise:
-    name: "Tighten next 4 days of scripts"
+    name: "Refill queue (new fact-checked stories) + tighten next 4 days"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - run: pip install -q requests && python3 tools/optimize_scripts.py --days 4
+      - run: pip install -q requests && python3 tools/kk_topics.py --min-days 4 --batch 6
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+      - run: python3 tools/optimize_scripts.py --days 4
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
       - run: |
           [ -n "$(git status --porcelain episodes)" ] || exit 0
           git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
-          git add episodes; git commit -qm "Shorts optimiser: tightened upcoming scripts"
+          git add episodes; git commit -qm "Katha Kosh: new stories + tightened scripts"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
