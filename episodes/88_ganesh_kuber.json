@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "क्या आपको पता है? धन के देवता कुबेर, एक छोटे बालक का, पेट तक नहीं भर सके!",
+   "text": "धन के देवता कुबेर, एक छोटे बालक का, पेट तक नहीं भर सके!",
    "en": "The god of *wealth* could not feed one small *child*.",
    "bg": "palace",
    "icon": "thali",
-   "hook": true
+   "hook": true,
+   "text_orig": "क्या आपको पता है? धन के देवता कुबेर, एक छोटे बालक का, पेट तक नहीं भर सके!"
   },
   {
-   "text": "कुबेर को अपने धन पर घमंड था। उन्होंने शिव को, भव्य भोज का न्योता दिया।",
+   "text": "घमंड में चूर कुबेर ने, शिव को भव्य भोज पर बुलाया था।",
    "en": "*Kubera* was proud of his riches. He invited Shiva to a grand feast.",
    "bg": "palace",
-   "icon": "crown"
+   "icon": "crown",
+   "text_orig": "कुबेर को अपने धन पर घमंड था। उन्होंने शिव को, भव्य भोज का न्योता दिया।"
   },
   {
-   "text": "शिव ने कहा, मैं नहीं, मेरा बेटा गणेश आएगा।",
+   "text": "शिव ने कहा, मेरे बजाय मेरा बेटा गणेश आएगा।",
    "en": "Shiva said: I won't come — send my son *Ganesha*.",
    "bg": "mountain",
-   "icon": "trishul"
+   "icon": "trishul",
+   "text_orig": "शिव ने कहा, मैं नहीं, मेरा बेटा गणेश आएगा।"
   },
   {
-   "text": "गणेश जी खाते गए, खाते गए। पूरा भंडार खत्म, पर भूख नहीं मिटी।",
+   "text": "गणेश खाते गए, सारा भंडार खत्म, पर भूख नहीं मिटी!",
    "en": "Ganesha ate the feast, the stores, *everything* — still *hungry*.",
    "bg": "palace",
-   "icon": "thali_empty"
+   "icon": "thali_empty",
+   "text_orig": "गणेश जी खाते गए, खाते गए। पूरा भंडार खत्म, पर भूख नहीं मिटी।"
   },
   {
-   "text": "हारकर कुबेर शिव के पास पहुँचे। शिव ने, प्रेम से, एक मुट्ठी चावल दिए। गणेश जी तृप्त हो गए।",
+   "text": "अंत में शिव की एक मुट्ठी चावल से, गणेश तृप्त हो गए।",
    "en": "Shiva gave one handful of rice, with *love*. Ganesha was finally *full*.",
    "bg": "divine",
-   "icon": "kalash"
+   "icon": "kalash",
+   "text_orig": "हारकर कुबेर शिव के पास पहुँचे। शिव ने, प्रेम से, एक मुट्ठी चावल दिए। गणेश जी तृप्त हो गए।"
   },
   {
    "text": "",
@@ -53,9 +58,10 @@
   }
  ],
  "cta_title": "जय गणेश",
- "cta_line": "कमेंट में लिखें — जय गणेश 🙏",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-28",
- "slot": "am"
+ "slot": "am",
+ "opt": 1
 }

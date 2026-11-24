@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "बहुत कम लोग जानते हैं! गणेश चतुर्थी पर, चाँद देखना मना क्यों है? क्योंकि चाँद, गणेश जी पर हँसा था।",
+   "text": "गणेश चतुर्थी पर चाँद देखना मना क्यों है? क्योंकि वह हँसा था!",
    "en": "Why not look at the moon on Ganesh *Chaturthi*? It *laughed* at Ganesha.",
    "bg": "night",
    "icon": "star",
-   "hook": true
+   "hook": true,
+   "text_orig": "बहुत कम लोग जानते हैं! गणेश चतुर्थी पर, चाँद देखना मना क्यों है? क्योंकि चाँद, गणेश जी पर हँसा था।"
   },
   {
-   "text": "एक रात, ढेर सारे लड्डू खाकर, गणेश जी अपने मूषक पर लौट रहे थे।",
+   "text": "लड्डू खाकर लौटते वक्त, गणेश जी अपने मूषक से गिर पड़े।",
    "en": "One night, full of *laddoos*, Ganesha rode home on his little *mouse*.",
    "bg": "night",
-   "icon": "thali"
+   "icon": "thali",
+   "text_orig": "एक रात, ढेर सारे लड्डू खाकर, गणेश जी अपने मूषक पर लौट रहे थे।"
   },
   {
-   "text": "एक साँप देखकर मूषक डर गया। गणेश जी गिर पड़े, और लड्डू बिखर गए।",
+   "text": "साँप को देखकर मूषक डरा, और सारे लड्डू बिखर गए।",
    "en": "A snake scared the mouse. Ganesha *tumbled* — laddoos everywhere.",
    "bg": "night",
-   "icon": "serpent"
+   "icon": "serpent",
+   "text_orig": "एक साँप देखकर मूषक डर गया। गणेश जी गिर पड़े, और लड्डू बिखर गए।"
   },
   {
-   "text": "ऊपर से चंद्रमा, ज़ोर-ज़ोर से हँसने लगा।",
+   "text": "यह देखकर ऊपर आसमान से, चंद्रमा ज़ोर-जोड़ से हँसने लगा।",
    "en": "Up above, the *Moon* burst out laughing.",
    "bg": "sky",
-   "icon": "star"
+   "icon": "star",
+   "text_orig": "ऊपर से चंद्रमा, ज़ोर-ज़ोर से हँसने लगा।"
   },
   {
-   "text": "गणेश जी ने श्राप दिया, जो आज तुम्हें देखेगा, उस पर झूठा कलंक लगेगा।",
+   "text": "क्रोधित गणेश जी ने श्राप दिया, आज जो तुम्हें देखेगा, झूठा कलंक पाएगा।",
    "en": "Ganesha cursed: whoever sees you tonight will face *false* blame.",
    "bg": "divine",
-   "icon": "kalash"
+   "icon": "kalash",
+   "text_orig": "गणेश जी ने श्राप दिया, जो आज तुम्हें देखेगा, उस पर झूठा कलंक लगेगा।"
   },
   {
    "text": "",
@@ -57,5 +62,6 @@
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-26",
- "slot": "pm"
+ "slot": "pm",
+ "opt": 1
 }
