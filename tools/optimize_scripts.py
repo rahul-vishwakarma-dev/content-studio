@@ -80,7 +80,7 @@ def main():
             for s in segs:
                 s.pop("cast", None)
             e.pop("hero", None)
-        e["cta_line"] = "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇"
+        e["cta_line"] = "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏"
         if new or words <= 58:
             e["opt"] = 1
         json.dump(e, open(f, "w"), ensure_ascii=False, indent=1)

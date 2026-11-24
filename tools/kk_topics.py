@@ -93,7 +93,7 @@ def main():
               "summary": f"{x.get('summary_en', '')}\n{lines[0]['text']}", "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
               "palette": ["dawn", "night", "dusk"][seq % 3], "tags": (x.get("tags") or [])[:5] or ["#hindumythology"], "segments": segs,
               "cta_title": x.get("jay") if x.get("jay") in JAY else "जय श्री हरि",
-              "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+              "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
               "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
               "series": "untold", "date": d.isoformat(), "slot": sl, "opt": 1, "auto": True}
         json.dump(ep, open(os.path.join(ROOT, "episodes", ep["id"] + ".json"), "w"), ensure_ascii=False, indent=1)
