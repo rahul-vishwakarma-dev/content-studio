@@ -1,24 +1,10 @@
 """Daily snapshot of every channel's numbers into Postgres (Supabase project "content-studio").
-Needs secret SUPABASE_DB_URL (Session pooler connection string). Creates its tables itself. No-op if the secret is missing.
+Posts to the Supabase edge function "ingest", authenticated with the GitHub Actions OIDC token: no stored secret.
 Tables: account_daily (one row per channel/platform/day), post_daily (one row per post/day), view post_latest."""
-import json, os, re, datetime
+import json, os, re, datetime, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = os.environ.get("SUPABASE_DB_URL")
 
-DDL = """
-create table if not exists account_daily (
-  day date not null, channel text not null, platform text not null,
-  followers int, views numeric, reach numeric, likes numeric, comments numeric, shares numeric, saves numeric,
-  profile_views numeric, watch_min numeric, avg_view_s numeric, updated_at timestamptz default now(),
-  primary key (day, channel, platform));
-create table if not exists post_daily (
-  day date not null, channel text not null, platform text not null, post_key text not null,
-  title text, url text, published_at timestamptz, views numeric, reach numeric, likes numeric, comments numeric,
-  shares numeric, saves numeric, avg_watch_s numeric, skip_rate numeric, duration_s numeric, updated_at timestamptz default now(),
-  primary key (day, platform, post_key));
-create or replace view post_latest as
-  select distinct on (platform, post_key) * from post_daily order by platform, post_key, day desc;
-"""
+
 
 
 def n(x):
@@ -55,22 +41,34 @@ def rows():
     return acc, posts
 
 
+ACC = ["day", "channel", "platform", "followers", "views", "reach", "likes", "comments", "shares", "saves", "profile_views", "watch_min", "avg_view_s"]
+POST = ["day", "channel", "platform", "post_key", "title", "url", "published_at", "views", "reach", "likes", "comments", "shares", "saves",
+        "avg_watch_s", "skip_rate", "duration_s"]
+FN = "https://bthsvratilesxxuffffo.supabase.co/functions/v1/ingest"
+
+
+def oidc():
+    """GitHub Actions OIDC token (needs `permissions: id-token: write`); the edge function only accepts this repo's main branch."""
+    u, t = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+    if not u:
+        return None
+    r = urllib.request.Request(u + "&audience=content-studio", headers={"Authorization": f"bearer {t}"})
+    return json.loads(urllib.request.urlopen(r, timeout=30).read())["value"]
+
+
 def main():
-    if not URL:
-        print("SUPABASE_DB_URL not set, skipping DB sync"); return
-    import psycopg
+    tok = oidc()
+    if not tok:
+        print("no OIDC token (run inside GitHub Actions with id-token: write)"); return
     acc, posts = rows()
-    with psycopg.connect(URL, prepare_threshold=None) as c, c.cursor() as cur:
-        cur.execute(DDL)
-        cur.executemany("""insert into account_daily values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,now())
-          on conflict (day, channel, platform) do update set followers=excluded.followers, views=excluded.views, reach=excluded.reach,
-          likes=excluded.likes, comments=excluded.comments, shares=excluded.shares, saves=excluded.saves, profile_views=excluded.profile_views,
-          watch_min=excluded.watch_min, avg_view_s=excluded.avg_view_s, updated_at=now()""", acc)
-        cur.executemany("""insert into post_daily values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,now())
-          on conflict (day, platform, post_key) do update set title=excluded.title, url=excluded.url, views=excluded.views, reach=excluded.reach,
-          likes=excluded.likes, comments=excluded.comments, shares=excluded.shares, saves=excluded.saves, avg_watch_s=excluded.avg_watch_s,
-          skip_rate=excluded.skip_rate, duration_s=excluded.duration_s, updated_at=now()""", posts)
-    print(f"DB sync: {len(acc)} account rows, {len(posts)} post rows")
+    j = lambda cols, r: {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in zip(cols, r)}
+    body = {"account_rows": [j(ACC, r) for r in acc], "post_rows": [j(POST, r) for r in posts]}
+    req = urllib.request.Request(FN, data=json.dumps(body, ensure_ascii=False).encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    try:
+        print("DB sync:", urllib.request.urlopen(req, timeout=60).read().decode())
+    except urllib.error.HTTPError as e:
+        print("DB sync failed", e.code, e.read().decode()[:300]); raise SystemExit(1)
 
 
 if __name__ == "__main__":

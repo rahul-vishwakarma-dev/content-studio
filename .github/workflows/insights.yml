@@ -8,7 +8,7 @@ jobs:
   pull:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions: { contents: write }
+    permissions: { contents: write, id-token: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,8 +24,7 @@ jobs:
         env: { BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}" }
       - name: Save to Supabase (content-studio)
         continue-on-error: true
-        run: pip install -q "psycopg[binary]" && python tools/db_sync.py
-        env: { SUPABASE_DB_URL: "${{ secrets.SUPABASE_DB_URL }}" }
+        run: python tools/db_sync.py
       - name: Commit snapshot
         run: |
           cp state/insights.json /tmp/ins.json; cp state/ks_insights.json /tmp/ks.json 2>/dev/null || true
