@@ -23,7 +23,7 @@ def check(mp3_path, text):
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
     for m in models():
         try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=90)
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=45)
             if not r.ok:
                 continue
             txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
