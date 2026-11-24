@@ -268,6 +268,9 @@ def main():
                 except Exception as ex:
                     print("buffer post", k, "status error:", str(ex)[:300])
         gh_out(due="false", label="buffer check"); return
+    if a.episode == "stats":   # engagement via Buffer / bundle.social
+        import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(ROOT) if os.path.basename(ROOT)=="kabhi-socha" else ROOT, "tools", "ks_stats.py")])
+        gh_out(due="false", label="stats"); return
     if a.episode == "buffer-test":   # post the committed test clip as PRIVATE via Buffer, end to end
         from kk import buffer
         link = public_link({"id": "test", "title": "test"}, os.path.join(ROOT, "out", "01_biscuit.mp4")); print("hosted at", link)
