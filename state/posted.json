@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 46,
+   "zernio": 47,
    "telegram": 35
   }
  },
@@ -811,5 +811,19 @@
    }
   ],
   "posted_at": "2026-11-23T13:37:25.676989+00:00"
+ },
+ "80_gandhari_drishti": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-24T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-11-24T03:30:00+00:00"
  }
 }
