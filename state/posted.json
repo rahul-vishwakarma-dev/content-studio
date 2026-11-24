@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 49,
+   "zernio": 50,
    "telegram": 37
   }
  },
@@ -858,5 +858,19 @@
    }
   ],
   "posted_at": "2026-11-24T13:37:42.985134+00:00"
+ },
+ "82_aravan": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-25T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-11-25T03:30:00+00:00"
  }
 }
