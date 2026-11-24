@@ -8,6 +8,8 @@ from kk import buffer
 st = json.load(open(os.path.join(ROOT, "kabhi-socha", "state.json")))
 rows = []
 for k, v in sorted(st.items()):
+    if k.startswith("_") or not isinstance(v, dict) or "url" not in v:
+        continue
     u = str(v.get("url", ""))
     if not u.startswith("buffer-scheduled:"):
         rows.append({"id": k, "url": u, "note": "not via Buffer (no metrics here)"}); continue

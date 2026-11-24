@@ -300,7 +300,11 @@ def main():
     gh_out(video=mp4, cover=cover, episode=e["id"], scenes=os.path.join(work, "scenes"))
     if a.dry_run: print("  dry run: not posting"); return
     url, used, errs = None, None, []
+    blocked = st.setdefault("_blocked", {})
     for prov in [x.strip() for x in os.environ.get("KS_PROVIDERS", "buffer,bundle").split(",") if x.strip()]:
+        b = blocked.get(prov)   # monthly allowance used up: skip, re-probe every 3 days (free plans reset on their own date, 30 or 31 days)
+        if b and datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(b) < datetime.timedelta(days=3):
+            print(f"  {prov}: allowance used up, parked since {b[:10]}"); continue
         try:
             ahead = slot(e) - datetime.datetime.now(IST) > datetime.timedelta(minutes=10) and not a.episode
             if prov == "buffer" and os.environ.get("BUFFER_API_KEY"):
@@ -316,9 +320,11 @@ def main():
                 url = bundle.publish_youtube(mp4, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"), cover=cover)
             else:
                 continue
-            used = prov; break
+            used = prov; blocked.pop(prov, None); break
         except Exception as ex:
             errs.append(f"{prov}: {ex}"); print("  !!", prov, "failed:", str(ex)[:300])
+            if prov != "buffer" and any(h in str(ex).lower() for h in ("monthly", "quota", "limit of", "exceed", "upgrade", "remaining this period")):
+                blocked[prov] = datetime.datetime.now(datetime.timezone.utc).isoformat(); json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
     if not url:
         raise RuntimeError("all providers failed: " + " | ".join(errs))
     st[e["id"]] = {"url": url, "slot": slot(e).isoformat(), "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": used}
