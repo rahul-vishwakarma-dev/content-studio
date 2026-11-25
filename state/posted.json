@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 52,
+   "zernio": 53,
    "telegram": 39
   }
  },
@@ -905,5 +905,19 @@
    }
   ],
   "posted_at": "2026-11-25T13:36:54.925700+00:00"
+ },
+ "84_shikhandi": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-26T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-11-26T03:30:00+00:00"
  }
 }
