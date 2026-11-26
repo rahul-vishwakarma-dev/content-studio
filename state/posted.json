@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 55,
+   "zernio": 56,
    "telegram": 41
   }
  },
@@ -952,5 +952,19 @@
    }
   ],
   "posted_at": "2026-11-26T13:37:45.529569+00:00"
+ },
+ "86_yudhishthir_shwan": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-27T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-11-27T03:30:00+00:00"
  }
 }
