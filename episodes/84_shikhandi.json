@@ -17,35 +17,40 @@
  ],
  "segments": [
   {
-   "text": "क्या आपको पता है? भीष्म को कोई हरा नहीं सकता था। फिर एक स्त्री ने, अगले जन्म तक इंतज़ार किया!",
+   "text": "भीष्म को हराने, एक स्त्री ने अगले जन्म तक इंतज़ार किया!",
    "en": "No one could defeat *Bhishma*. So one woman waited a whole *lifetime*.",
    "bg": "night",
    "icon": "bow",
-   "hook": true
+   "hook": true,
+   "text_orig": "क्या आपको पता है? भीष्म को कोई हरा नहीं सकता था। फिर एक स्त्री ने, अगले जन्म तक इंतज़ार किया!"
   },
   {
-   "text": "काशी की राजकुमारी अंबा को, भीष्म स्वयंवर से ले आए। इससे उसका जीवन बिखर गया।",
+   "text": "भीष्म काशी की अंबा को स्वयंवर से लाए, उसका जीवन बिखर गया।",
    "en": "Bhishma carried princess *Amba* away from her swayamvar. Her life *shattered*.",
    "bg": "palace",
-   "icon": "crown"
+   "icon": "crown",
+   "text_orig": "काशी की राजकुमारी अंबा को, भीष्म स्वयंवर से ले आए। इससे उसका जीवन बिखर गया।"
   },
   {
-   "text": "उसने शिव की तपस्या की। शिव ने कहा, अगले जन्म में, तुम ही भीष्म की हार का कारण बनोगी।",
+   "text": "तपस्या पर शिव बोले, अगले जन्म में तुम भीष्म की हार बनोगी।",
    "en": "Shiva promised: in your *next* life, you will bring his *fall*.",
    "bg": "mountain",
-   "icon": "trishul"
+   "icon": "trishul",
+   "text_orig": "उसने शिव की तपस्या की। शिव ने कहा, अगले जन्म में, तुम ही भीष्म की हार का कारण बनोगी।"
   },
   {
-   "text": "वो जन्मी, राजा द्रुपद के घर, शिखंडी बनकर।",
+   "text": "वो जन्मी राजा द्रुपद के घर, शिखंडी बनकर।",
    "en": "She was reborn as *Shikhandi*, child of King Drupad.",
    "bg": "palace",
-   "icon": "diya"
+   "icon": "diya",
+   "text_orig": "वो जन्मी, राजा द्रुपद के घर, शिखंडी बनकर।"
   },
   {
-   "text": "युद्ध में, भीष्म ने शिखंडी पर शस्त्र नहीं उठाया। और उसी के पीछे से, अर्जुन के बाण चले।",
+   "text": "भीष्म शिखंडी पर शस्त्र नहीं उठाते, पीछे से अर्जुन के बाण चले।",
    "en": "Bhishma would not *fight* Shikhandi. And from behind, Arjun's *arrows* flew.",
    "bg": "night",
-   "icon": "arrow"
+   "icon": "arrow",
+   "text_orig": "युद्ध में, भीष्म ने शिखंडी पर शस्त्र नहीं उठाया। और उसी के पीछे से, अर्जुन के बाण चले।"
   },
   {
    "text": "",
@@ -57,5 +62,6 @@
  "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
  "series": "untold",
  "date": "2026-11-26",
- "slot": "am"
+ "slot": "am",
+ "opt": 1
 }
