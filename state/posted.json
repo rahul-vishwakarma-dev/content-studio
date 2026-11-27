@@ -16,7 +16,7 @@
  "_usage": {
   "2026-11": {
    "upload-post": 10,
-   "zernio": 58,
+   "zernio": 59,
    "telegram": 43
   }
  },
@@ -999,5 +999,19 @@
    }
   ],
   "posted_at": "2026-11-27T13:38:33.240561+00:00"
+ },
+ "88_ganesh_kuber": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-11-28T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-11-28T03:30:00+00:00"
  }
 }
