@@ -81,5 +81,11 @@
   "slot": "2026-11-27T13:00:00+05:30",
   "posted_at": "2026-11-26T22:28:16+00:00",
   "provider": "buffer"
+ },
+ "15_pani_expiry": {
+  "url": "buffer-scheduled:6b091716776ce21276ebcabe",
+  "slot": "2026-11-27T19:00:00+05:30",
+  "posted_at": "2026-11-27T05:37:26+00:00",
+  "provider": "buffer"
  }
 }
