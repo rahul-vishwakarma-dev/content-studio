@@ -214,7 +214,7 @@ export const Katha: React.FC<Props> = (p) => {
       </AbsoluteFill>
       {/* brand + title strip */}
       <div style={{position: "absolute", top: 120, width: W, textAlign: "center", fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.85, textShadow: "0 2px 8px #000"}}>॥ कथा कोश ॥</div>
-      {p.part ? <div style={{position: "absolute", top: 180, width: W, textAlign: "center"}}><PartBadge n={p.part} /></div> : null}
+      {p.part && i !== CTA ? <div style={{position: "absolute", top: 180, width: W, textAlign: "center"}}><PartBadge n={p.part} /></div> : null}
       {i !== CTA && <Caption segs={segs} t={t} f={f} fps={fps} />}
       {i === CTA && (
         <div style={{position: "absolute", top: 230, width: W, textAlign: "center", opacity: clamp(tl / 0.5)}}>

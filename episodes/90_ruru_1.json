@@ -95,7 +95,7 @@
    "bg": "sky",
    "cast": [
     {
-     "who": "indra",
+     "who": "narad",
      "pos": "right",
      "action": "talk"
     },
