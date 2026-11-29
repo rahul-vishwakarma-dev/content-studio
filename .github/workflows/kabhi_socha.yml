@@ -91,8 +91,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           pip install -q requests
-          if [ "${{ inputs.dry_run }}" = "true" ]; then python3 kabhi-socha/auto_topics.py --dry --batch 2; exit 0; fi
-          python3 kabhi-socha/auto_topics.py --min-days 5 --batch 10
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python3 -u kabhi-socha/auto_topics.py --dry --batch 2; exit 0; fi
+          python3 -u kabhi-socha/auto_topics.py --min-days 5 --batch 10
       - name: Save new episodes
         run: |
           [ -n "$(git status --porcelain kabhi-socha/episodes)" ] || exit 0

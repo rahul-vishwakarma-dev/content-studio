@@ -13,6 +13,7 @@ def load_audio(path, sr=44100):
 
 def write_wav(path, mono, sr=44100):
     import wave
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     pcm = (np.repeat(np.clip(mono, -1, 1)[:, None], 2, 1) * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
@@ -20,6 +21,7 @@ def write_wav(path, mono, sr=44100):
 
 def render_video(out, frame_fn, jobs, wav, workers=None):
     """frame_fn(job) -> BGRA bytes. jobs: picklable list, one per frame."""
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
                            "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
                            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)

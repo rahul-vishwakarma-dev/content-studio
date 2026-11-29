@@ -108,6 +108,7 @@ def main():
     ap.add_argument("--min-days", type=float, default=5)
     ap.add_argument("--batch", type=int, default=10)
     ap.add_argument("--dry", action="store_true", help="write + fact-check but only print, don't save")
+    ap.add_argument("--budget-min", type=float, default=13, help="stop starting new topics after this many minutes (job limit is 20)")
     a = ap.parse_args()
     if not os.environ.get("GEMINI_API_KEY"):
         print("no GEMINI_API_KEY, skipping refill"); return
@@ -121,7 +122,10 @@ def main():
     seq = max(int(e["id"].split("_")[0]) for e in eps) + 1
     slots = next_slots(max(eps, key=slot_dt), a.batch)
     made, tries = 0, 0
+    t0 = time.time()
     while made < a.batch and tries < a.batch * 3:
+        if time.time() - t0 > a.budget_min * 60:
+            print(f"time budget reached after {made} new episodes, stopping cleanly"); break
         tries += 1
         e = gemini(WRITE.format(used="; ".join(used[-80:]), cta=CTA))
         if not e: continue
