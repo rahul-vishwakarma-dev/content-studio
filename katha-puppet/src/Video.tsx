@@ -7,7 +7,7 @@ import {act} from "./actions";
 type Word = {w: string; t: number; e: number};
 type Actor = {who: string; pos?: string; action?: string; item?: Item; scale?: number};
 type Seg = {start: number; end: number; words: Word[]; en: string; bg: string; cast?: Actor[]; prop?: string};
-export type Props = {hero?: string; heroItem?: Item; coverBg?: string; title: string; subtitle: string; cta: string; cta_line: string; segments: Seg[]; ctaStart: number; duration: number};
+export type Props = {hero?: string; heroItem?: Item; coverBg?: string; title: string; subtitle: string; cta: string; cta_line: string; segments: Seg[]; ctaStart: number; duration: number; part?: number; series_name?: string};
 
 const fontsReady = (() => {
   if (typeof document === "undefined") return null;
@@ -167,6 +167,11 @@ function stage(seg: Seg, f: number, tl: number, dur: number): Placed[] {
 }
 
 // ---------------------------------------------------------------- composition
+const PartBadge: React.FC<{n: number; big?: boolean}> = ({n, big}) => (
+  <div style={{display: "inline-block", fontFamily: "KSerif", fontSize: big ? 92 : 46, color: "#2a1405", background: "linear-gradient(#ffe7a3,#f2b84b)",
+    padding: big ? "6px 46px 2px" : "2px 22px 0", borderRadius: 60, border: `${big ? 6 : 4}px solid ${INK}`, boxShadow: "0 6px 0 rgba(0,0,0,.45), 0 0 30px rgba(255,200,90,.6)"}}>भाग {n}</div>
+);
+
 export const Katha: React.FC<Props> = (p) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -209,6 +214,7 @@ export const Katha: React.FC<Props> = (p) => {
       </AbsoluteFill>
       {/* brand + title strip */}
       <div style={{position: "absolute", top: 120, width: W, textAlign: "center", fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.85, textShadow: "0 2px 8px #000"}}>॥ कथा कोश ॥</div>
+      {p.part ? <div style={{position: "absolute", top: 180, width: W, textAlign: "center"}}><PartBadge n={p.part} /></div> : null}
       {i !== CTA && <Caption segs={segs} t={t} f={f} fps={fps} />}
       {i === CTA && (
         <div style={{position: "absolute", top: 230, width: W, textAlign: "center", opacity: clamp(tl / 0.5)}}>
@@ -233,8 +239,9 @@ export const Cover: React.FC<Props> = (p) => {
       </svg>
       <div style={{position: "absolute", top: 300, width: W, textAlign: "center"}}>
         <div style={{fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.9}}>॥ कथा कोश ॥</div>
+        {p.part ? <div style={{margin: "26px 0 6px"}}><PartBadge n={p.part} big /></div> : null}
         <div style={{fontFamily: "KSerif", fontSize: 132, lineHeight: 1.15, color: "#ffe19a", padding: "0 50px",
-          textShadow: `0 0 28px rgba(255,190,80,.6), 0 7px 0 ${INK}, 0 0 4px ${INK}`}}>{p.title}</div>
+          textShadow: `0 0 28px rgba(255,190,80,.6), 0 7px 0 ${INK}, 0 0 4px ${INK}`}}>{p.part && p.series_name ? p.series_name : p.title}</div>
         <div style={{fontFamily: "Cinzel", fontSize: 54, color: "#fff4dc", marginTop: 14, letterSpacing: 3, textShadow: "0 3px 10px #000"}}>{p.subtitle}</div>
       </div>
     </AbsoluteFill>

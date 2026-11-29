@@ -22,7 +22,7 @@
  "summary": "Ruru raised his staff at an old Dundubha snake, which spoke: it was sage Sahasrapat, cursed by his friend Khagama, and taught Ruru that non-violence is the highest dharma (Mahabharata, Adi Parva).\nजिस साँप को रुरु मारने चला, वो एक श्रापित ऋषि निकला।",
  "segments": [
   {
-   "text": "एक दिन मैंने डंडा उठाया... और वो साँप, इंसान की आवाज़ में बोला।",
+   "text": "मैंने डंडा मारा ही था... कि वो साँप, इंसान की आवाज़ में बोला।",
    "en": "I raised my *staff*... and the snake *spoke*.",
    "bg": "forest",
    "hook": true,
@@ -110,5 +110,7 @@
  "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
  "first_comment": "रुरु की कहानी आपको कैसी लगी? अगली सीरीज़ किसकी हो? 👇",
  "date": "2026-12-03",
- "slot": "pm"
+ "slot": "pm",
+ "part": 3,
+ "series_name": "रुरु"
 }

@@ -77,6 +77,6 @@ mix = mix if not NOVOICE else mix
 sf.write("/tmp/_mix.wav", mix, SR)
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "/tmp/_mix.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", "48000", os.path.join(pub, "mix.wav")], check=True)
 props = {"hero": ep.get("hero"), "heroItem": ep.get("heroItem"), "coverBg": "divine", "id": ep["id"], "title": ep["title"], "subtitle": ep.get("subtitle", ""), "cta": ep.get("cta_title", "जय श्री राम"),
-         "cta_line": ep.get("cta_line", ""), "segments": out, "ctaStart": round(cta_start, 3), "duration": round(t, 3)}
+         "cta_line": ep.get("cta_line", ""), "segments": out, "ctaStart": round(cta_start, 3), "duration": round(t, 3), "part": ep.get("part"), "series_name": ep.get("series_name")}
 json.dump(props, open(os.path.join(pub, "props.json"), "w"), ensure_ascii=False, indent=1)
 print("duration", round(t, 1), "s;", [round(s["end"] - s["start"], 1) for s in out])

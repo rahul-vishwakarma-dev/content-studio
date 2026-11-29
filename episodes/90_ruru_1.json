@@ -90,12 +90,18 @@
    ]
   },
   {
-   "text": "मैं रोता हुआ जंगल भाग गया... तभी आसमान से एक आवाज़ आई।",
-   "en": "I ran into the forest *crying*... then a *voice* came from the sky.",
+   "text": "तभी आसमान से एक देवदूत उतरा। बोला: रुरु, वो लौट सकती है... पर...",
+   "en": "A messenger descended: *she can return*... but...",
    "bg": "sky",
    "cast": [
     {
+     "who": "indra",
+     "pos": "right",
+     "action": "talk"
+    },
+    {
      "who": "ruru",
+     "pos": "left",
      "action": "sad"
     }
    ]
@@ -105,9 +111,11 @@
    "bg": "cta"
   }
  ],
- "cta_title": "भाग 2 कल शाम 7 बजे",
- "cta_line": "आवाज़ ने क्या कहा? भाग 2 कल शाम 7 बजे, फॉलो करें 🙏",
- "first_comment": "आपको क्या लगता है, आसमान से आई आवाज़ ने क्या कहा होगा? 👇",
+ "cta_title": "भाग 2 के लिए फॉलो करें",
+ "cta_line": "पर क्या? आगे की कहानी भाग 2 में, फॉलो करें 🙏",
+ "first_comment": "आपको क्या लगता है, देवदूत ने क्या शर्त रखी होगी? 👇",
  "date": "2026-12-01",
- "slot": "pm"
+ "slot": "pm",
+ "part": 1,
+ "series_name": "रुरु"
 }

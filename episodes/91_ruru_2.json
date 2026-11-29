@@ -22,8 +22,8 @@
  "summary": "A messenger of the gods told Ruru his bride could live again if he gave her half his lifespan; Dharmaraja Yama agreed (Mahabharata, Adi Parva).\nरुरु ने अपनी आधी उम्र देकर, प्रमद्वरा को ज़िंदा किया।",
  "segments": [
   {
-   "text": "देवदूत बोला: वो ज़िंदा हो सकती है... पर कीमत है, तुम्हारी आधी उम्र।",
-   "en": "She can live... but the price is *half your life*.",
+   "text": "देवदूत बोला: वो लौट सकती है... पर कीमत है, तुम्हारी आधी उम्र।",
+   "en": "She can return... the price: *half your life*.",
    "bg": "divine",
    "hook": true,
    "cast": [
@@ -51,17 +51,6 @@
    ]
   },
   {
-   "text": "देवदूत मेरी बात लेकर, यमराज के पास गया।",
-   "en": "The messenger went to *Yamraj*.",
-   "bg": "night",
-   "cast": [
-    {
-     "who": "yama",
-     "action": "listen"
-    }
-   ]
-  },
-  {
    "text": "यमराज ने मेरी आधी उम्र, प्रमद्वरा को दे दी।",
    "en": "Yama gave *half my life* to *Pramadvara*.",
    "bg": "fire",
@@ -73,7 +62,7 @@
    ]
   },
   {
-   "text": "वो ऐसे उठी, जैसे नींद से जागी हो। और हमारी शादी हुई।",
+   "text": "वो ऐसे उठी, जैसे नींद से जागी हो। हमारी शादी हुई।",
    "en": "She rose as if from *sleep*. We were *married*.",
    "bg": "dawn",
    "cast": [
@@ -90,14 +79,31 @@
    ]
   },
   {
-   "text": "पर उसी दिन मैंने कसम खाई: अब जो भी साँप दिखेगा, मैं उसे मार डालूँगा।",
-   "en": "But I swore: every *snake* I see, I will *kill*.",
+   "text": "पर मैंने कसम खाई: जो भी साँप दिखेगा, उसे मार डालूँगा।",
+   "en": "But I swore: every *snake*... I will *kill*.",
    "bg": "battle",
    "cast": [
     {
      "who": "ruru",
+     "action": "angry"
+    }
+   ]
+  },
+  {
+   "text": "फिर एक दिन, जंगल में एक बूढ़ा साँप मेरे सामने आया... मैंने डंडा उठाया...",
+   "en": "One day, an old *snake*... I raised my *staff*...",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "ruru",
+     "pos": "left",
      "action": "raise_weapon",
      "item": "staff"
+    },
+    {
+     "who": "saanp",
+     "pos": "right",
+     "action": "talk"
     }
    ]
   },
@@ -106,9 +112,11 @@
    "bg": "cta"
   }
  ],
- "cta_title": "भाग 3 कल शाम 7 बजे",
- "cta_line": "क्या ये कसम सही थी? भाग 3 कल शाम 7 बजे, फॉलो करें 🙏",
+ "cta_title": "भाग 3 के लिए फॉलो करें",
+ "cta_line": "फिर क्या हुआ? भाग 3 में, फॉलो करें 🙏",
  "first_comment": "क्या आप किसी के लिए अपनी आधी उम्र दे सकते हैं? 👇",
  "date": "2026-12-02",
- "slot": "pm"
+ "slot": "pm",
+ "part": 2,
+ "series_name": "रुरु"
 }
