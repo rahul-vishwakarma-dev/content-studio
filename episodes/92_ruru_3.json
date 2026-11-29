@@ -4,7 +4,7 @@
  "series": "ruru",
  "voice": "3AMU7jXQuQa3oRvRqUmb",
  "opt": 1,
- "hero": "rishi",
+ "hero": "ruru",
  "heroItem": null,
  "tags": [
   "#mahabharat",
@@ -28,12 +28,13 @@
    "hook": true,
    "cast": [
     {
-     "who": "rishi",
+     "who": "ruru",
      "pos": "left",
-     "action": "lift"
+     "action": "raise_weapon",
+     "item": "staff"
     },
     {
-     "who": "kaliya",
+     "who": "saanp",
      "pos": "right",
      "action": "talk"
     }
@@ -45,7 +46,7 @@
    "bg": "forest",
    "cast": [
     {
-     "who": "kaliya",
+     "who": "saanp",
      "action": "talk"
     }
    ]
@@ -95,7 +96,7 @@
    "bg": "dawn",
    "cast": [
     {
-     "who": "rishi",
+     "who": "ruru",
      "action": "meditate"
     }
    ]

@@ -4,7 +4,7 @@
  "series": "ruru",
  "voice": "3AMU7jXQuQa3oRvRqUmb",
  "opt": 1,
- "hero": "rishi",
+ "hero": "ruru",
  "heroItem": null,
  "tags": [
   "#mahabharat",
@@ -28,7 +28,7 @@
    "hook": true,
    "cast": [
     {
-     "who": "rishi",
+     "who": "ruru",
      "action": "listen"
     }
    ]
@@ -39,7 +39,7 @@
    "bg": "forest",
    "cast": [
     {
-     "who": "rishi",
+     "who": "ruru",
      "action": "namaste"
     }
    ]
@@ -50,7 +50,7 @@
    "bg": "dawn",
    "cast": [
     {
-     "who": "rishi",
+     "who": "ruru",
      "pos": "left",
      "action": "talk"
     },
@@ -72,7 +72,7 @@
      "action": "walk_in"
     },
     {
-     "who": "kaliya",
+     "who": "saanp",
      "pos": "right",
      "action": "fight"
     }
@@ -95,7 +95,7 @@
    "bg": "sky",
    "cast": [
     {
-     "who": "rishi",
+     "who": "ruru",
      "action": "meditate"
     }
    ]

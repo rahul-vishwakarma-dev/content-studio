@@ -9,7 +9,7 @@ const along = (x0: number, y0: number, x1: number, y1: number, n: number): [numb
   Array.from({length: n}, (_, i) => [x0 + ((x1 - x0) * (i + 0.5)) / n, y0 + ((y1 - y0) * (i + 0.5)) / n]);
 
 // ------------------------------------------------------------------ held items
-export type Item = "none" | "bow" | "arrow" | "flute" | "mace" | "trident" | "chakra" | "lotus" | "sword" | "damaru" | "kamandal"
+export type Item = "none" | "staff" | "bow" | "arrow" | "flute" | "mace" | "trident" | "chakra" | "lotus" | "sword" | "damaru" | "kamandal"
   | "palm" | "quill" | "tusk" | "modak" | "veena" | "conch" | "lamp" | "mountain" | "mala" | "scroll";
 
 export const Held: React.FC<{item: Item}> = ({item}) => {
@@ -22,6 +22,7 @@ export const Held: React.FC<{item: Item}> = ({item}) => {
       <path d="M 200 -12 L 230 0 L 200 12 Z" fill="#cfd3d6" stroke={INK} strokeWidth={3} /><path d="M -20 0 l -22 -14 M -20 0 l -22 14" stroke="#c23b30" strokeWidth={6} /></g>);
     case "flute": return (<g transform="translate(0 8) rotate(-70)"><rect x={-20} y={-8} width={230} height={16} rx={8} fill="#c9893a" stroke={INK} strokeWidth={3} />
       <Dots pts={along(40, 0, 190, 0, 5)} r={3.5} c={INK} /><rect x={150} y={-10} width={10} height={20} fill={GOLD} /></g>);
+    case "staff": return (<g transform="translate(0 14)"><rect x={-8} y={-230} width={16} height={290} rx={7} fill="#8a5a2b" stroke={INK} strokeWidth={3} /></g>);
     case "mace": return (<g transform="translate(0 14)"><rect x={-7} y={-140} width={14} height={170} rx={5} fill="#b4874a" stroke={INK} strokeWidth={3} />
       <circle cx={0} cy={-175} r={46} fill={GOLD} stroke={INK} strokeWidth={4} /><path d="M -46 -175 h 92 M 0 -221 v 92" stroke="#b07a1e" strokeWidth={4} />
       <Dots pts={[[-22, -197], [22, -197], [-22, -153], [22, -153]]} r={4} c="#fff4cf" /><circle cx={0} cy={-224} r={8} fill={GOLD} stroke={INK} strokeWidth={3} /></g>);
@@ -262,10 +263,10 @@ export const Serpent: React.FC<{c: Spec; p: Pose}> = ({c, p}) => (
     <path d="M -260 300 C -260 150 260 150 260 300 C 260 400 -260 400 -260 300 Z" fill={c.bottom} stroke={INK} strokeWidth={SW} />
     <path d="M -160 280 C -100 60 100 -40 0 -200" fill="none" stroke={INK} strokeWidth={70} strokeLinecap="round" />
     <path d="M -160 280 C -100 60 100 -40 0 -200" fill="none" stroke={c.bottom} strokeWidth={60} strokeLinecap="round" />
-    {Array.from({length: c.heads || 5}, (_, i, arr) => {
-      const a = (i - (arr.length - 1) / 2) * 0.42 + p.head / 40;
+    {Array.from({length: c.heads || 5}, (_, i) => {
+      const a = (i - ((c.heads || 5) - 1) / 2) * 0.42 + p.head / 40;
       return (
-        <g key={i} transform={`translate(0 -200) rotate(${a * 57}) translate(0 -150)`}>
+        <g key={i} transform={`translate(0 -200) rotate(${a * 57}) translate(0 ${(c.heads || 5) === 1 ? -30 : -150})`}>
           <path d="M -46 40 C -60 -40 -30 -80 0 -82 C 30 -80 60 -40 46 40 Z" fill={c.skin} stroke={INK} strokeWidth={SW} />
           <circle cx={-14} cy={-36} r={6} fill="#ffd23f" /><circle cx={14} cy={-36} r={6} fill="#ffd23f" />
           <path d="M 0 -6 l -6 18 M 0 -6 l 6 18" stroke="#c23b30" strokeWidth={3} />
@@ -301,6 +302,7 @@ export const CAST: Record<string, Spec> = {
   brahma: {skin: "#f0c08a", crown: "mukut", bottom: "#e8923a", beard: "#f3efe6", itemR: "kamandal", tilak: "dot"},
   narad: {skin: PEACH, crown: "bun", bottom: "#f3efe6", top: "#f3efe6", sash: "#e8923a", beard: "#2b2320", itemL: "veena", tilak: "u", hair: "#2b2320"},
   rishi: {skin: BROWN, crown: "bun", top: "#e8923a", bottom: "#e8923a", sash: "#c8662a", beard: "#f3efe6", hair: "#f3efe6", tilak: "tri", itemR: "kamandal"},
+  ruru: {skin: "#a8744f", crown: "bun", top: "#f0b048", bottom: "#f3efe6", sash: "#c8662a", hair: "#1c1410", tilak: "tri"},
   vyas: {skin: "#7a5240", crown: "bun", top: "#e8923a", bottom: "#e8923a", sash: "#c8662a", beard: "#f3efe6", hair: "#f3efe6", tilak: "tri", itemR: "mala"},
   arjun: {skin: TAN, crown: "mukut", bottom: "#2f6fa8", armor: true, itemL: "bow", moustache: true},
   karna: {skin: "#e0a870", crown: "mukut", bottom: "#c23b30", armor: true, itemL: "bow", aura: "#ffd36a"},
@@ -334,6 +336,7 @@ export const CAST: Record<string, Spec> = {
   ganesha: {kind: "ganesha", skin: "#f2a96a", bottom: "#e9772a"},
   jatayu: {kind: "bird", skin: "#d8cfc0", bottom: "#7a5232", wings: "#8a5a2b", crown: "mukut"},
   garuda: {kind: "bird", skin: "#e8b26a", bottom: "#c23b30", wings: "#e8892a", crown: "mukut"},
+  saanp: {kind: "serpent", skin: "#6b7a3a", bottom: "#55622d", heads: 1},
   kaliya: {kind: "serpent", skin: "#2f5a46", bottom: "#24473a", heads: 5},
   shesh: {kind: "serpent", skin: "#4a6e8a", bottom: "#3a5a72", heads: 7},
 };
