@@ -22,7 +22,7 @@ def render_video(out, frame_fn, jobs, wav, workers=None):
     """frame_fn(job) -> BGRA bytes. jobs: picklable list, one per frame."""
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
                            "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-                           "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+                           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     with Pool(workers or int(os.environ.get("WORKERS", os.cpu_count() or 2))) as pool:
         for k, buf in enumerate(pool.imap(frame_fn, jobs, chunksize=2)):
             ff.stdin.write(buf)
