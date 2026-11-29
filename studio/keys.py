@@ -9,6 +9,21 @@ Without an explicit order a task uses its own key first (…_<TASK>), then every
 """
 import os
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load_env(path=os.path.join(ROOT, ".env")):
+    """Load KEY=VALUE lines from the repo-root .env (if present) without overriding real env vars / GitHub Secrets."""
+    if not os.path.exists(path): return
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line: continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+load_env()
+
 
 class KeyExhausted(Exception):
     """Raise from a call when this key is out of credits / rate-limited / revoked, so the next key is tried."""
