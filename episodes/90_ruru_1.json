@@ -29,7 +29,7 @@
    "cast": [
     {
      "who": "ruru",
-     "action": "listen"
+     "action": "sad"
     }
    ]
   },
@@ -85,7 +85,7 @@
    "cast": [
     {
      "who": "urvashi",
-     "action": "listen"
+     "action": "fall"
     }
    ]
   },
@@ -96,7 +96,7 @@
    "cast": [
     {
      "who": "ruru",
-     "action": "meditate"
+     "action": "sad"
     }
    ]
   },
