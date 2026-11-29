@@ -1,0 +1,113 @@
+{
+ "moral": "आगे क्या हुआ? भाग देखते रहिए 🙏",
+ "palette": "night",
+ "series": "ruru",
+ "voice": "3AMU7jXQuQa3oRvRqUmb",
+ "opt": 1,
+ "hero": "rishi",
+ "heroItem": null,
+ "tags": [
+  "#mahabharat",
+  "#ruru",
+  "#untoldstories",
+  "#hindumythology",
+  "#kathakosh"
+ ],
+ "id": "92_ruru_3",
+ "title": "रुरु · भाग 3",
+ "title_en": "Ruru · Part 3",
+ "subtitle": "साँप जो ऋषि निकला",
+ "hook_en": "THE SNAKE *SPOKE* TO ME",
+ "yt_title": "The Snake Was A Cursed Sage 😲 | रुरु भाग 3 #shorts",
+ "summary": "Ruru raised his staff at an old Dundubha snake, which spoke: it was sage Sahasrapat, cursed by his friend Khagama, and taught Ruru that non-violence is the highest dharma (Mahabharata, Adi Parva).\nजिस साँप को रुरु मारने चला, वो एक श्रापित ऋषि निकला।",
+ "segments": [
+  {
+   "text": "एक दिन मैंने डंडा उठाया... और वो साँप, इंसान की आवाज़ में बोला।",
+   "en": "I raised my *staff*... and the snake *spoke*.",
+   "bg": "forest",
+   "hook": true,
+   "cast": [
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "lift"
+    },
+    {
+     "who": "kaliya",
+     "pos": "right",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "मैंने तुम्हारा क्या बिगाड़ा है? मुझमें तो ज़हर भी नहीं है।",
+   "en": "What harm did I do? I have *no venom*.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "kaliya",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "वो कोई साँप नहीं, ऋषि सहस्रपात थे, एक श्राप में बंधे हुए।",
+   "en": "He was sage *Sahasrapat*, bound by a *curse*.",
+   "bg": "divine",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "bless"
+    }
+   ]
+  },
+  {
+   "text": "मज़ाक में उन्होंने दोस्त खगम को, घास का साँप दिखाकर डराया था।",
+   "en": "As a joke, he scared friend *Khagama* with a *grass snake*.",
+   "bg": "dawn",
+   "cast": [
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "talk"
+    },
+    {
+     "who": "villager",
+     "pos": "right",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "उन्होंने समझाया: किसी को न मारना, यही सबसे बड़ा धर्म है।",
+   "en": "*Non-violence* is the highest *dharma*.",
+   "bg": "divine",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "bless"
+    }
+   ]
+  },
+  {
+   "text": "उस दिन, मेरा गुस्सा हमेशा के लिए ख़त्म हो गया।",
+   "en": "That day, my *anger* ended forever.",
+   "bg": "dawn",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "meditate"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री हरि",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "रुरु की कहानी आपको कैसी लगी? अगली सीरीज़ किसकी हो? 👇",
+ "date": "2026-12-03",
+ "slot": "pm"
+}

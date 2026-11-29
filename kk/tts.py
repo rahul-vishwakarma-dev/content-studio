@@ -136,13 +136,13 @@ EL_HOOK = {"stability": 0.28, "similarity_boost": 0.8, "style": 0.65, "use_speak
 EL_STORY = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": 1.12}
 
 
-def _eleven_one(text, mp3, prev=None, nxt=None, hook=False, seed=None):
+def _eleven_one(text, mp3, prev=None, nxt=None, hook=False, seed=None, voice=None):
     import base64, requests
     body = {"text": text, "model_id": EL_MODEL, "voice_settings": EL_HOOK if hook else EL_STORY}
     if seed is not None: body["seed"] = seed
     if prev: body["previous_text"] = prev
     if nxt: body["next_text"] = nxt
-    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}/with-timestamps?output_format=mp3_44100_128",
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice or EL_VOICE}/with-timestamps?output_format=mp3_44100_128",
                       headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, json=body, timeout=120)
     if not r.ok: raise RuntimeError(f"elevenlabs {r.status_code}: {r.text[:300]}")
     d = r.json()
@@ -166,18 +166,19 @@ VOICE_CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 def _eleven_cached(ep, i, text, prev, nxt, workdir, hook=False):
     """Each line is voiced once and kept in assets/voice/<episode>/ so re-renders (backfills) cost no credits."""
     import hashlib, json, shutil
-    h = hashlib.sha1(f"{EL_VOICE}|{EL_MODEL}|{EL_HOOK if hook else EL_STORY}|{text}".encode()).hexdigest()[:10]
+    V = ep.get("voice") or EL_VOICE   # an episode/series can pick its own voice
+    h = hashlib.sha1(f"{V}|{EL_MODEL}|{EL_HOOK if hook else EL_STORY}|{text}".encode()).hexdigest()[:10]
     d = os.path.join(VOICE_CACHE, ep["id"]); mp3c = os.path.join(d, f"{i:02d}_{h}.mp3"); jc = mp3c[:-4] + ".json"
     mp3 = os.path.join(workdir, f"el{i:02d}.mp3")
     if os.path.exists(mp3c) and os.path.exists(jc):
         shutil.copy(mp3c, mp3); return mp3, [tuple(b) for b in json.load(open(jc))]
-    bounds = _eleven_one(text, mp3, prev, nxt, hook)
+    bounds = _eleven_one(text, mp3, prev, nxt, hook, voice=V)
     if os.environ.get("KK_VOICE_QA", "1") == "1":   # proof-listen; one fresh take if it sounds wrong
         from kk import voice_qa
         ok, issue = voice_qa.check(mp3, text)
         if not ok:
             print(f"   voice QA: line {i} rejected ({issue}), recording a fresh take")
-            bounds = _eleven_one(text, mp3, prev, nxt, hook, seed=1000 + i)
+            bounds = _eleven_one(text, mp3, prev, nxt, hook, seed=1000 + i, voice=V)
             ok2, issue2 = voice_qa.check(mp3, text)
             print("   voice QA retake:", "ok" if ok2 else f"still: {issue2}")
     os.makedirs(d, exist_ok=True); shutil.copy(mp3, mp3c); json.dump(bounds, open(jc, "w"), ensure_ascii=False)

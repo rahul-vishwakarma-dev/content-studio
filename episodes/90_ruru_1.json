@@ -1,0 +1,113 @@
+{
+ "moral": "आगे क्या हुआ? भाग देखते रहिए 🙏",
+ "palette": "night",
+ "series": "ruru",
+ "voice": "3AMU7jXQuQa3oRvRqUmb",
+ "opt": 1,
+ "hero": "rishi",
+ "heroItem": null,
+ "tags": [
+  "#mahabharat",
+  "#ruru",
+  "#untoldstories",
+  "#hindumythology",
+  "#kathakosh"
+ ],
+ "id": "90_ruru_1",
+ "title": "रुरु · भाग 1",
+ "title_en": "Ruru · Part 1",
+ "subtitle": "दुल्हन को साँप ने डसा",
+ "hook_en": "MY BRIDE DIED *BEFORE* OUR WEDDING",
+ "yt_title": "My Bride Died Before Our Wedding 😲 | रुरु भाग 1 #shorts",
+ "summary": "Ruru, grandson of sage Chyavana, lost his bride Pramadvara to a snakebite days before the wedding (Mahabharata, Adi Parva).\nशादी से कुछ दिन पहले, रुरु की दुल्हन को साँप ने डस लिया।",
+ "segments": [
+  {
+   "text": "मेरी शादी से कुछ दिन पहले... मेरी दुल्हन मर गई।",
+   "en": "My bride *died* days before our *wedding*.",
+   "bg": "night",
+   "hook": true,
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "मैं रुरु। महर्षि च्यवन का पोता।",
+   "en": "I am *Ruru*, grandson of sage *Chyavana*.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "namaste"
+    }
+   ]
+  },
+  {
+   "text": "मेरी होने वाली पत्नी थी प्रमद्वरा, अप्सरा मेनका की बेटी।",
+   "en": "My bride: *Pramadvara*, daughter of *Menaka*.",
+   "bg": "dawn",
+   "cast": [
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "talk"
+    },
+    {
+     "who": "urvashi",
+     "pos": "right",
+     "action": "namaste"
+    }
+   ]
+  },
+  {
+   "text": "सखियों के साथ खेलते हुए, उसका पैर एक सोए साँप पर पड़ गया।",
+   "en": "Playing with friends, she stepped on a *sleeping snake*.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "urvashi",
+     "pos": "left",
+     "action": "walk_in"
+    },
+    {
+     "who": "kaliya",
+     "pos": "right",
+     "action": "fight"
+    }
+   ]
+  },
+  {
+   "text": "साँप ने डस लिया... और वो वहीं गिर पड़ी।",
+   "en": "The snake *bit* her... and she *fell*.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "urvashi",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "मैं रोता हुआ जंगल भाग गया... तभी आसमान से एक आवाज़ आई।",
+   "en": "I ran into the forest *crying*... then a *voice* came from the sky.",
+   "bg": "sky",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "meditate"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "भाग 2 कल शाम 7 बजे",
+ "cta_line": "आवाज़ ने क्या कहा? भाग 2 कल शाम 7 बजे, फॉलो करें 🙏",
+ "first_comment": "आपको क्या लगता है, आसमान से आई आवाज़ ने क्या कहा होगा? 👇",
+ "date": "2026-12-01",
+ "slot": "pm"
+}

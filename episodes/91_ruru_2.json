@@ -1,0 +1,113 @@
+{
+ "moral": "आगे क्या हुआ? भाग देखते रहिए 🙏",
+ "palette": "night",
+ "series": "ruru",
+ "voice": "3AMU7jXQuQa3oRvRqUmb",
+ "opt": 1,
+ "hero": "rishi",
+ "heroItem": null,
+ "tags": [
+  "#mahabharat",
+  "#ruru",
+  "#untoldstories",
+  "#hindumythology",
+  "#kathakosh"
+ ],
+ "id": "91_ruru_2",
+ "title": "रुरु · भाग 2",
+ "title_en": "Ruru · Part 2",
+ "subtitle": "आधी उम्र का सौदा",
+ "hook_en": "THE PRICE: *HALF MY LIFE*",
+ "yt_title": "He Gave Half His Life For Her 😲 | रुरु भाग 2 #shorts",
+ "summary": "A messenger of the gods told Ruru his bride could live again if he gave her half his lifespan; Dharmaraja Yama agreed (Mahabharata, Adi Parva).\nरुरु ने अपनी आधी उम्र देकर, प्रमद्वरा को ज़िंदा किया।",
+ "segments": [
+  {
+   "text": "देवदूत बोला: वो ज़िंदा हो सकती है... पर कीमत है, तुम्हारी आधी उम्र।",
+   "en": "She can live... but the price is *half your life*.",
+   "bg": "divine",
+   "hook": true,
+   "cast": [
+    {
+     "who": "indra",
+     "pos": "right",
+     "action": "talk"
+    },
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "मैंने एक पल भी नहीं सोचा। मैंने कहा, ले लो।",
+   "en": "I didn't think for a *second*. Take it.",
+   "bg": "sky",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "namaste"
+    }
+   ]
+  },
+  {
+   "text": "देवदूत मेरी बात लेकर, यमराज के पास गया।",
+   "en": "The messenger went to *Yamraj*.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "yama",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "यमराज ने मेरी आधी उम्र, प्रमद्वरा को दे दी।",
+   "en": "Yama gave *half my life* to *Pramadvara*.",
+   "bg": "fire",
+   "cast": [
+    {
+     "who": "yama",
+     "action": "bless"
+    }
+   ]
+  },
+  {
+   "text": "वो ऐसे उठी, जैसे नींद से जागी हो। और हमारी शादी हुई।",
+   "en": "She rose as if from *sleep*. We were *married*.",
+   "bg": "dawn",
+   "cast": [
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "namaste"
+    },
+    {
+     "who": "urvashi",
+     "pos": "right",
+     "action": "namaste"
+    }
+   ]
+  },
+  {
+   "text": "पर उसी दिन मैंने कसम खाई: अब जो भी साँप दिखेगा, मैं उसे मार डालूँगा।",
+   "en": "But I swore: every *snake* I see, I will *kill*.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "fight"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "भाग 3 कल शाम 7 बजे",
+ "cta_line": "क्या ये कसम सही थी? भाग 3 कल शाम 7 बजे, फॉलो करें 🙏",
+ "first_comment": "क्या आप किसी के लिए अपनी आधी उम्र दे सकते हैं? 👇",
+ "date": "2026-12-02",
+ "slot": "pm"
+}

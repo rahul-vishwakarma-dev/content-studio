@@ -19,6 +19,9 @@ on:
         default: auto
         options:
           - auto
+          - 90_ruru_1
+          - 91_ruru_2
+          - 92_ruru_3
           - 01_gilahari
           - 02_diwali
           - 03_hanuman_bhookh
