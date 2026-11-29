@@ -1,0 +1,5 @@
+numpy==2.5.3
+scipy>=1.14
+pycairo>=1.26
+pillow==12.3.0
+requests==2.32.5

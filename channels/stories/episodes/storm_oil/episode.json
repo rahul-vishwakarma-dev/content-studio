@@ -1,0 +1,23 @@
+{
+  "id": "storm_oil",
+  "title": "The cook who calmed raging waves with cooking oil",
+  "status": "draft",
+  "voice": {"voice_ids": ["eQ3CIG9xw3bKocVQVkg2", "nPczCjzI2devNBz1zQrb"], "model": "eleven_turbo_v2_5",
+            "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.05}},
+  "script": [
+    "A ship's cook calmed raging waves... with cooking oil.",
+    "The storm was smashing the ship apart.",
+    "The captain panicked.",
+    "The cook? Not even a little.",
+    "He walked to the rail, and poured the oil into the sea.",
+    "Soon, the waves around the ship stopped breaking.",
+    "A thin film of oil stops the wind from gripping the water.",
+    "Sailors called it storm oil.",
+    "Even Benjamin Franklin tested it."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Storm_oil",
+    "https://blog.response.restoration.noaa.gov/some-situations-ships-dump-oil-purpose",
+    "Franklin, 'On the Stilling of Waves by Means of Oil', Phil. Trans. 1774 (pond near London)"
+  ]
+}

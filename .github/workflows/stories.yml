@@ -1,0 +1,41 @@
+name: "Stories · 2.5D Shorts (English)"
+run-name: "Stories · ${{ inputs.episode || 'storm_oil' }} · ${{ github.ref_name }}"
+# Independent of Katha Kosh / Kabhi Socha: own paths, own concurrency group, no posting yet.
+on:
+  push:
+    branches: ["stories/**"]
+    paths: ["channels/stories/**", "studio/**", ".github/workflows/stories.yml"]
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode id", default: "storm_oil" }
+      force_voice: { description: "Re-make the voice (spends credits)", type: boolean, default: false }
+concurrency: { group: "stories-${{ github.ref }}", cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      EP: ${{ inputs.episode || 'storm_oil' }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      KEYS_ELEVENLABS_STORIES: ${{ vars.KEYS_ELEVENLABS_STORIES || 'ELEVENLABS_API_KEY_STORIES,ELEVENLABS_API_KEY' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: channels/stories/requirements.txt }
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config
+          pip install -q -r channels/stories/requirements.txt
+      - name: Voice (ElevenLabs, skipped if already made)
+        run: python channels/stories/make_voice.py "$EP" ${{ inputs.force_voice && '--force' || '' }}
+      - name: Save voice to the branch
+        run: |
+          git config user.name "stories-bot"; git config user.email "actions@users.noreply.github.com"
+          git add channels/stories/episodes/$EP/voice.mp3 channels/stories/episodes/$EP/words.json channels/stories/episodes/$EP/voice_meta.json
+          git diff --cached --quiet || (git commit -qm "Stories: voice for $EP" && git push -q origin HEAD:${{ github.ref_name }})
+      - name: Render
+        run: WORKERS=4 python channels/stories/episodes/$EP/episode.py "out/$EP.mp4" --voice
+      - uses: actions/upload-artifact@v4
+        with: { name: "stories-${{ env.EP }}", path: out/, retention-days: 14 }
