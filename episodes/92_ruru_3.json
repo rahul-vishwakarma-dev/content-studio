@@ -22,8 +22,8 @@
  "summary": "Ruru raised his staff at an old Dundubha snake, which spoke: it was sage Sahasrapat, cursed by his friend Khagama, and taught Ruru that non-violence is the highest dharma (Mahabharata, Adi Parva).\nजिस साँप को रुरु मारने चला, वो एक श्रापित ऋषि निकला।",
  "segments": [
   {
-   "text": "मैंने डंडा मारा ही था... कि वो साँप, इंसान की आवाज़ में बोला।",
-   "en": "I raised my *staff*... and the snake *spoke*.",
+   "text": "वो साँप बोला: मैंने तुम्हारा क्या बिगाड़ा है? मुझमें तो ज़हर भी नहीं।",
+   "en": "What harm did I do? I have *no venom*.",
    "bg": "forest",
    "hook": true,
    "cast": [
@@ -36,17 +36,6 @@
     {
      "who": "saanp",
      "pos": "right",
-     "action": "talk"
-    }
-   ]
-  },
-  {
-   "text": "मैंने तुम्हारा क्या बिगाड़ा है? मुझमें तो ज़हर भी नहीं है।",
-   "en": "What harm did I do? I have *no venom*.",
-   "bg": "forest",
-   "cast": [
-    {
-     "who": "saanp",
      "action": "talk"
     }
    ]

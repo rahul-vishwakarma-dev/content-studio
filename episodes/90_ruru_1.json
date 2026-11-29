@@ -90,8 +90,8 @@
    ]
   },
   {
-   "text": "तभी आसमान से एक देवदूत उतरा। बोला: रुरु, वो लौट सकती है... पर...",
-   "en": "A messenger descended: *she can return*... but...",
+   "text": "तभी एक देवदूत उतरा, और बोला: वो लौट सकती है, पर इसकी कीमत बहुत बड़ी है।",
+   "en": "A messenger came: *she can return*... at a huge *price*.",
    "bg": "sky",
    "cast": [
     {
@@ -102,7 +102,18 @@
     {
      "who": "ruru",
      "pos": "left",
-     "action": "sad"
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "क्या थी वो कीमत? और क्या प्रमद्वरा ज़िंदा हो पाई?",
+   "en": "What was the *price*? Did she *live*?",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "urvashi",
+     "action": "fall"
     }
    ]
   },
@@ -112,8 +123,8 @@
   }
  ],
  "cta_title": "भाग 2 के लिए फॉलो करें",
- "cta_line": "पर क्या? आगे की कहानी भाग 2 में, फॉलो करें 🙏",
- "first_comment": "आपको क्या लगता है, देवदूत ने क्या शर्त रखी होगी? 👇",
+ "cta_line": "जवाब भाग 2 में, फॉलो करें 🙏",
+ "first_comment": "आपको क्या लगता है, वो कीमत क्या थी? 👇",
  "date": "2026-12-01",
  "slot": "pm",
  "part": 1,
