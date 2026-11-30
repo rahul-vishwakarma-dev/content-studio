@@ -19,7 +19,7 @@ Puranas. Audience: Indian Hindus 18-40. What performs best: a SHOCKING little-kn
 "Ravana taught Lakshman", "Hanuman had a son"), not "why/how" questions.
 Rules:
 - 5 spoken lines in Devanagari Hindi, total 45-58 words. Line 1 (hook) max 12 words, states the shocking fact with energy.
-  The twist must be clear by line 2-3. Respectful tone. No greetings, no "दोस्तों".
+  The twist must be clear by line 2-3. Respectful tone. No greetings, no "दोस्तों", no filler opener ("क्या आपको पता है?", "बहुत कम लोग जानते हैं", "सुनकर यकीन नहीं होगा") - line 1 starts with the fact itself.
 - Only facts found in the scriptures or widely known traditional retellings. No invented details, numbers or names.
 - Do NOT repeat any of these existing stories: {used}
 Reply JSON only:

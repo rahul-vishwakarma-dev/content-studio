@@ -15,7 +15,7 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 TIGHT = """You edit narration for a Hindi mythology YouTube Short / Instagram Reel (spoken Hindi, Devanagari).
 Rewrite these {n} lines so the whole thing is 45-58 words, keeping exactly {n} lines in the same order (each line goes with its own scene).
 Rules:
-- Line 1 = hook, max 14 words: the most shocking, little-known claim of the story, said with energy. No "दोस्तों", no greeting.
+- Line 1 = hook, max 14 words: the most shocking, little-known claim of the story, said with energy. No "दोस्तों", no greeting, no filler opener ("क्या आपको पता है?", "बहुत कम लोग जानते हैं", "सुनकर यकीन नहीं होगा"): start with the fact itself.
 - The surprising twist/answer must already be clear by line 2 or 3.
 - Keep the scripture facts exactly; you may only shorten, merge clauses or reorder words. Do NOT add any new fact, name, number or detail.
 - Short spoken sentences, commas for natural pauses, numbers as words.

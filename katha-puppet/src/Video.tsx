@@ -123,13 +123,15 @@ const Caption: React.FC<{segs: Seg[]; t: number; f: number; fps: number}> = ({se
     const end = /[,।!?]$/.test(w.w) || cur.length >= 3 || i === words.length - 1;
     if (end) { groups.push(cur); cur = []; }
   });
-  const g = groups.find((gr, i) => t >= gr[0].t - 0.05 && t < (groups[i + 1] ? groups[i + 1][0].t - 0.05 : gr[gr.length - 1].e + 0.6));
-  if (!g) return null;
-  const k = clamp((t - g[0].t + 0.05) / 0.25);
+  // hook: the whole first line is on screen from frame 0 (no black, no waiting for the voice) so the scroller reads it at once
+  const hook = segs.length > 1 && t < segs[1].start - 0.05;
+  const g = hook ? segs[0].words : groups.find((gr, i) => t >= gr[0].t - 0.05 && t < (groups[i + 1] ? groups[i + 1][0].t - 0.05 : gr[gr.length - 1].e + 0.6));
+  if (!g || !g.length) return null;
+  const k = hook ? 1 : clamp((t - g[0].t + 0.05) / 0.25);
   const text = g.map((w) => w.w).join(" ");
   return (
-    <div style={{position: "absolute", top: 300, width: W, textAlign: "center", opacity: k, transform: `translateY(${(1 - k) * 18}px)`}}>
-      <span style={{fontFamily: "KSerif", fontSize: 92, color: "#fff4dc", letterSpacing: 1,
+    <div style={{position: "absolute", top: hook ? 280 : 300, left: 60, width: W - 120, textAlign: "center", lineHeight: 1.25, opacity: k, transform: `translateY(${(1 - k) * 18}px)`}}>
+      <span style={{fontFamily: "KSerif", fontSize: hook ? 84 : 92, color: "#fff4dc", letterSpacing: 1,
         textShadow: `0 0 18px rgba(0,0,0,.9), 0 0 40px rgba(255,200,110,.35), 0 4px 0 ${INK}`}}>{text}</span>
     </div>
   );
@@ -183,7 +185,7 @@ export const Katha: React.FC<Props> = (p) => {
   const {fps} = useVideoConfig();
   const t = f / fps;
   const segs = p.segments;
-  let i = segs.findIndex((s, k) => t < (segs[k + 1] ? segs[k + 1].start : p.ctaStart));
+  let i = segs.findIndex((s, k) => t < (segs[k + 1] ? segs[k + 1].start : p.ctaStart));   // t before the first word -> segment 0 (never a black frame)
   const CTA = segs.length;
   if (t >= p.ctaStart || i < 0) i = CTA;
   const segStart = i === CTA ? p.ctaStart : segs[Math.max(0, i)].start;
@@ -193,7 +195,7 @@ export const Katha: React.FC<Props> = (p) => {
   const heroSeg: Seg = {start: 0, end: 0, words: [], en: "", bg: "cta", cast: [{who: p.hero || "ganesha", action: "bless"}]};
   const placed = stage(i === CTA ? heroSeg : segs[i], f, tl, dur);
   const flash = Math.max(0, ...placed.map((q) => q.flash));
-  const fadeIn = clamp(tl / 0.35), fadeOut = clamp((segEnd - t) / 0.3);
+  const fadeIn = i === 0 ? 1 : clamp(tl / 0.35), fadeOut = clamp((segEnd - t) / 0.3);
   const vis = Math.min(fadeIn, i === CTA ? 1 : fadeOut);
   // a new framing roughly every 3 s (YouTube Shorts retention: visual change every ~3 s): wide -> close on a character -> medium
   const xsOn = (i === CTA ? [540] : stageXs(segs[i]));

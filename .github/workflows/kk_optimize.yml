@@ -16,7 +16,7 @@ jobs:
         with: { ref: main }
       - run: pip install -q requests && python3 tools/kk_topics.py --min-days 4 --batch 6
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
-      - run: python3 tools/optimize_scripts.py --days 4
+      - run: python3 tools/optimize_scripts.py --days 10
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
       - run: |
           [ -n "$(git status --porcelain episodes)" ] || exit 0
