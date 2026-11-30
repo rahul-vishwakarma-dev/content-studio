@@ -128,5 +128,22 @@
  "date": "2026-12-01",
  "slot": "pm",
  "part": 1,
- "series_name": "रुरु"
+ "series_name": "रुरु",
+ "cover": {
+  "bg": "forest",
+  "cast": [
+   {
+    "who": "ruru",
+    "action": "sad"
+   },
+   {
+    "who": "urvashi",
+    "action": "fall"
+   },
+   {
+    "who": "saanp",
+    "action": "talk"
+   }
+  ]
+ }
 }

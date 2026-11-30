@@ -76,7 +76,20 @@ pub = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 mix = mix if not NOVOICE else mix
 sf.write("/tmp/_mix.wav", mix, SR)
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "/tmp/_mix.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", "48000", os.path.join(pub, "mix.wav")], check=True)
+def cover_scene(ep, segs):
+    """Thumbnail scene: ep["cover"] if given, else the most populated moment (ties -> earliest), so the cover shows the story."""
+    if ep.get("cover"):
+        return ep["cover"]
+    drama = {"fight", "raise_weapon", "lift", "fly", "break_tusk", "write", "bless", "fall", "angry", "shoot"}
+    score = lambda s: (min(len(s.get("cast") or []), 3) * 2 + (2 if any((a.get("action") in drama) for a in s.get("cast") or []) else 0)
+                       + (1 if s.get("hook") else 0), -segs.index(s))
+    best = max(segs, key=score, default=None)
+    if not best or not best.get("cast"):
+        return None
+    return {"bg": best.get("bg"), "cast": best["cast"][:3]}
+
+
 props = {"hero": ep.get("hero"), "heroItem": ep.get("heroItem"), "coverBg": "divine", "id": ep["id"], "title": ep["title"], "subtitle": ep.get("subtitle", ""), "cta": ep.get("cta_title", "जय श्री राम"),
-         "cta_line": ep.get("cta_line", ""), "segments": out, "ctaStart": round(cta_start, 3), "duration": round(t, 3), "part": ep.get("part"), "series_name": ep.get("series_name")}
+         "cta_line": ep.get("cta_line", ""), "segments": out, "ctaStart": round(cta_start, 3), "duration": round(t, 3), "part": ep.get("part"), "series_name": ep.get("series_name"), "cover": cover_scene(ep, out)}
 json.dump(props, open(os.path.join(pub, "props.json"), "w"), ensure_ascii=False, indent=1)
 print("duration", round(t, 1), "s;", [round(s["end"] - s["start"], 1) for s in out])

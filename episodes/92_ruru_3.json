@@ -101,5 +101,23 @@
  "date": "2026-12-03",
  "slot": "pm",
  "part": 3,
- "series_name": "रुरु"
+ "series_name": "रुरु",
+ "cover": {
+  "bg": "forest",
+  "cast": [
+   {
+    "who": "ruru",
+    "action": "raise_weapon",
+    "item": "staff"
+   },
+   {
+    "who": "saanp",
+    "action": "talk"
+   },
+   {
+    "who": "rishi",
+    "action": "bless"
+   }
+  ]
+ }
 }

@@ -129,5 +129,22 @@
  "date": "2026-12-02",
  "slot": "pm",
  "part": 2,
- "series_name": "रुरु"
+ "series_name": "रुरु",
+ "cover": {
+  "bg": "fire",
+  "cast": [
+   {
+    "who": "ruru",
+    "action": "namaste"
+   },
+   {
+    "who": "yama",
+    "action": "bless"
+   },
+   {
+    "who": "urvashi",
+    "action": "namaste"
+   }
+  ]
+ }
 }

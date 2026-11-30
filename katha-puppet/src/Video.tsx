@@ -7,7 +7,7 @@ import {act} from "./actions";
 type Word = {w: string; t: number; e: number};
 type Actor = {who: string; pos?: string; action?: string; item?: Item; scale?: number};
 type Seg = {start: number; end: number; words: Word[]; en: string; bg: string; cast?: Actor[]; prop?: string};
-export type Props = {hero?: string; heroItem?: Item; coverBg?: string; title: string; subtitle: string; cta: string; cta_line: string; segments: Seg[]; ctaStart: number; duration: number; part?: number; series_name?: string};
+export type Props = {hero?: string; heroItem?: Item; coverBg?: string; title: string; subtitle: string; cta: string; cta_line: string; segments: Seg[]; ctaStart: number; duration: number; part?: number; series_name?: string; cover?: {bg?: string; cast?: Actor[]}};
 
 const fontsReady = (() => {
   if (typeof document === "undefined") return null;
@@ -229,13 +229,22 @@ export const Katha: React.FC<Props> = (p) => {
 
 // ---------------------------------------------------------------- cover / thumbnail (first frame look, big readable title)
 export const Cover: React.FC<Props> = (p) => {
-  const o = act("bless", 40, 1, 2, 1, p.heroItem);
-  const hc = castFor(p.hero || "ganesha");
+  // thumbnail = the story's key moment (who + what they do), not a lone waving hero
+  const sc = p.cover && p.cover.cast && p.cover.cast.length ? p.cover : {bg: p.coverBg || "divine", cast: [{who: p.hero || "ganesha", action: "bless", item: p.heroItem}] as Actor[]};
+  // frozen moment: ignore stage positions (keeps everyone in frame) and entrance moves
+  const cast = (sc.cast || []).slice(0, 3).map((a) => ({...a, pos: undefined, action: a.action === "walk_in" ? "talk" : a.action}));
+  const seg: Seg = {start: 0, end: 0, words: [], en: "", bg: sc.bg || "divine", cast};
+  const placed = stage(seg, 40, 1.0, 2.0);
+  const kind = PALETTES[sc.bg || ""] ? (sc.bg as string) : "divine";
+  const glow = PALETTES[kind].glow;
   return (
     <AbsoluteFill>
-      <Backdrop kind={p.coverBg || "divine"} f={40} />
-      <svg width={W} height={H} style={{position: "absolute", filter: "drop-shadow(0 0 26px #f6c75a) drop-shadow(0 0 6px #f6c75a)"}}>
-        <g transform={`translate(540 1250) scale(${hc.kind === "bird" || hc.kind === "serpent" ? 0.9 : 1.02})`}><Puppet c={hc} p={o.pose} /></g>
+      <Backdrop kind={kind} f={40} />
+      <svg width={W} height={H} style={{position: "absolute", filter: `drop-shadow(0 0 26px ${glow}) drop-shadow(0 0 6px ${glow})`}}>
+        <g transform={`translate(540 1330) scale(${cast.length > 1 ? 1.12 : 1.05}) translate(-540 -1250)`}>
+          {placed.map((q) => q.node)}
+          {placed.filter((q) => q.desk).map((q, k) => <g key={"d" + k} transform={`translate(${q.desk!.x} ${q.desk!.y})`}><Desk lines={3} glow={1} /></g>)}
+        </g>
       </svg>
       <div style={{position: "absolute", top: 300, width: W, textAlign: "center"}}>
         <div style={{fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.9}}>॥ कथा कोश ॥</div>
