@@ -59,6 +59,8 @@ export const Held: React.FC<{item: Item}> = ({item}) => {
   }
 };
 
+const UPRIGHT = new Set<string>(["trident", "staff", "mace", "bow", "lotus", "kamandal", "conch"]);
+
 // ------------------------------------------------------------------ arm (seamless elbow)
 const Limb: React.FC<{a1: number; a2: number; skin: string; sleeve?: string; len1?: number; len2?: number; w?: number; item?: Item; band?: boolean}> =
   ({a1, a2, skin, sleeve, len1 = 125, len2 = 115, w = 38, item = "none", band = true}) => (
@@ -72,7 +74,8 @@ const Limb: React.FC<{a1: number; a2: number; skin: string; sleeve?: string; len
       {band ? <rect x={-w / 2 + 3} y={len2 - 24} width={w - 6} height={10} rx={4} fill={GOLD} stroke={INK} strokeWidth={2.5} /> : null}
       <g transform={`translate(0 ${len2 + 6})`}>
         {item === "palm" ? null : <ellipse cx={0} cy={12} rx={w / 2 + 3} ry={w / 2 + 1} fill={skin} stroke={INK} strokeWidth={SW} />}
-        <Held item={item} />
+        {/* long weapons (trident, staff, mace, bow...) stay upright in the hand whatever the arm does, so they never point into a body */}
+        {UPRIGHT.has(item) ? <g transform={`rotate(${-(a1 + a2)})`}><Held item={item} /></g> : <Held item={item} />}
       </g>
     </g>
   </g>
@@ -231,7 +234,7 @@ export const Human: React.FC<{c: Spec; p: Pose}> = ({c, p}) => {
 
 // Ganesha keeps his own build (elephant head, four arms)
 export const GaneshaChar: React.FC<{p: Pose}> = ({p}) => {
-  const gp: GPose = {head: p.head, body: 0, trunk: p.trunk || 0, breath: p.breath, lu1: 150, lu2: 30, ru1: -150, ru2: -30,
+  const gp: GPose = {head: p.head, body: 0, trunk: p.trunk || 0, breath: p.breath, lu1: 115, lu2: 45, ru1: -115, ru2: -45,
     l1: p.armL[0], l2: p.armL[1], r1: p.armR[0], r2: p.armR[1], tusk: p.tusk || "broken",
     rightHand: (p.itemR === "quill" ? "quill" : p.itemR === "tusk" ? "tusk" : p.itemR === "palm" ? "bless" : "none") as GPose["rightHand"], legL: p.legL, legR: p.legR};
   return <Ganesha p={gp} />;

@@ -145,6 +145,8 @@ function stageXs(seg: Seg): number[] {
   return cast.map((a, k) => (a.pos && POS[a.pos] !== undefined ? POS[a.pos] : SLOTS[cast.length][k]));
 }
 
+const WEAPONS = new Set<string>(["mace", "sword", "trident", "bow", "chakra", "staff", "axe", "vajra"]);
+
 function stage(seg: Seg, f: number, tl: number, dur: number): Placed[] {
   const cast = (seg.cast && seg.cast.length ? seg.cast : [{who: "rishi", action: "talk"}]).slice(0, 3);
   const xs = SLOTS[cast.length];
@@ -152,7 +154,11 @@ function stage(seg: Seg, f: number, tl: number, dur: number): Placed[] {
     const c = castFor(a.who);
     const x0 = a.pos && POS[a.pos] !== undefined ? POS[a.pos] : xs[k];
     const side = x0 >= 540 ? 1 : -1;
-    const o = act(a.action || "idle", f + k * 17, tl, dur, side, a.item);
+    // a raised/fighting arm uses the character's own weapon even if it normally sits in the left hand (Hanuman's mace)
+    const armed = a.action === "raise_weapon" || a.action === "fight";
+    const fromLeft = armed && !a.item && !(c.itemR && WEAPONS.has(c.itemR)) && c.itemL && WEAPONS.has(c.itemL) ? c.itemL : undefined;
+    const o = act(a.action || "idle", f + k * 17, tl, dur, side, a.item || fromLeft);
+    if (fromLeft) o.pose = {...o.pose, itemL: "none"};
     let s = (a.scale || 1) * (cast.length === 1 ? 0.86 : cast.length === 2 ? 0.72 : 0.6) * (c.child ? 0.78 : 1);
     if (c.kind === "bird") s *= 0.8;
     const y = 1150 + (1 - s / 0.86) * 260 + o.dy;

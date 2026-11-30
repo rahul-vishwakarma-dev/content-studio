@@ -124,8 +124,8 @@ export const Ganesha: React.FC<{p: GPose}> = ({p}) => {
       {[ -14, -6, 2, 10].map((x) => <line key={x} x1={x + 2} y1={258} x2={x + 2} y2={280} stroke={GOLD} strokeWidth={3} />)}
 
       {/* back arms (behind body) */}
-      <g transform={`translate(-95 ${-235 + p.breath})`}><Arm a1={p.lu1} a2={p.lu2} skin={skin} len1={105} len2={100} w={36} hold={<Lotus s={0.9} />} /></g>
-      <g transform={`translate(95 ${-235 + p.breath})`}><Arm a1={p.ru1} a2={p.ru2} skin={skin} len1={105} len2={100} w={36} hold={<Ankush />} /></g>
+      <g transform={`translate(-95 ${-235 + p.breath})`}><Arm a1={p.lu1} a2={p.lu2} skin={skin} len1={120} len2={100} w={36} hold={<g transform="rotate(180)"><Lotus s={0.9} /></g>} /></g>
+      <g transform={`translate(95 ${-235 + p.breath})`}><Arm a1={p.ru1} a2={p.ru2} skin={skin} len1={120} len2={100} w={36} hold={<g transform="rotate(180)"><Ankush /></g>} /></g>
 
       {/* torso + belly */}
       <g transform={`rotate(${p.body} 0 0) translate(0 ${p.breath})`}>
