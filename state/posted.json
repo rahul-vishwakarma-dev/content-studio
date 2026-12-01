@@ -18,6 +18,9 @@
    "upload-post": 10,
    "zernio": 67,
    "telegram": 49
+  },
+  "2026-12": {
+   "zernio": 1
   }
  },
  "03_hanuman_bhookh": {
@@ -1140,5 +1143,19 @@
    }
   ],
   "posted_at": "2026-11-30T13:36:13.400309+00:00"
+ },
+ "11_bharat": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-01T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-01T03:30:00+00:00"
  }
 }
