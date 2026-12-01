@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 3,
+   "zernio": 4,
    "telegram": 2
   }
  },
@@ -1191,5 +1191,19 @@
    }
   ],
   "posted_at": "2026-12-01T13:36:36.014920+00:00"
+ },
+ "12_sanjeevani": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-02T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-02T03:30:00+00:00"
  }
 }
