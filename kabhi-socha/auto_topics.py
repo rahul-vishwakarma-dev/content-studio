@@ -24,7 +24,7 @@ Psychology that must be in it:
 - Line 2: deepen the mystery or bust a common belief ("ज़्यादातर लोग सोचते हैं... पर").
 - Lines 3-4: the real answer, simple words, one concrete number or name the viewer can repeat to friends.
 - Line 5: one bonus surprise that makes people comment or share ("और असली कमाल ये है...").
-Total spoken words in lines 1-5: 45-65 (the Short must be 25-30 s). Short punchy sentences, spoken Hindi, numbers written as words.
+Total spoken words in lines 1-5: 45-65 (the Short must be 25-30 s). HARD LIMIT: never more than 65 words, count them. Short punchy sentences, spoken Hindi, numbers written as words.
 Every fact must be true and widely verifiable. No myths, no health advice, no politics, no religion, no brands making claims.
 Do NOT repeat or closely resemble any of these existing topics: {used}
 
@@ -66,6 +66,20 @@ def gemini(prompt, *, search=False, temp=0.9):
                 return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
             except Exception as ex:
                 print("   gemini error:", str(ex)[:120]); time.sleep(5)
+    return None
+
+
+SHORTEN = """Shorten the spoken Hindi lines ("say") of scenes 1-5 in this YouTube Short so their TOTAL is 50-62 words.
+Keep every fact exactly as it is (no new facts, numbers or names), keep the hook question in line 1, spoken Hindi, numbers as words.
+Return the SAME JSON with only the "say" values of scenes 1-5 changed. JSON only.
+{ep}"""
+
+
+def shorten(e):
+    x = gemini(SHORTEN.format(ep=json.dumps(e, ensure_ascii=False)), temp=0.3)
+    if x and len(x.get("scenes") or []) == len(e["scenes"]):
+        print("   tightened:", sum(len(s["say"].split()) for s in e["scenes"][:5]), "->", sum(len(s.get("say", "").split()) for s in x["scenes"][:5]), "words")
+        return x
     return None
 
 
@@ -129,7 +143,12 @@ def main():
         tries += 1
         e = gemini(WRITE.format(used="; ".join(used[-80:]), cta=CTA))
         if not e: continue
+        sc = e.get("scenes") or []
+        if len(sc) == 5 and all(x.get("say") and x.get("img") for x in sc):   # CTA scene is overwritten anyway
+            sc.append({"say": CTA, "img": sc[-1]["img"]}); e["scenes"] = sc
         bad = valid(e)
+        if bad and bad.endswith(" words") and int(bad.split()[0]) > 75:
+            e = shorten(e) or e; bad = valid(e)   # newer Gemini models write long: one tightening pass instead of throwing the topic away
         if bad: print("   skip (format):", bad); continue
         e["scenes"][-1]["say"] = CTA
         if e.get("mood") not in ("energetic", "mystery", "curious"): e["mood"] = "curious"
