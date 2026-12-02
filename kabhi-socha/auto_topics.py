@@ -72,7 +72,7 @@ def gemini(prompt, *, search=False, temp=0.9):
         for _ in range(3):
             try:
                 r = requests.post(API.format(m=m, k=key), json=body, timeout=90)
-                if r.status_code in (429, 500, 503): print("   gemini", m, r.status_code, "(busy, next model)" + (" [search]" if search else "")); time.sleep(10); break   # busy: try the next model
+                if r.status_code in (429, 500, 503): print("   gemini", m, r.status_code, "(busy, next model)" + (" [search]" if search else ""), re.sub(r"\s+", " ", r.text)[:260] if r.status_code == 429 else ""); time.sleep(10); break   # busy: try the next model
                 if not r.ok: print("   gemini", m, r.status_code, r.text[:400]); break
                 cand = r.json()["candidates"][0]
                 txt = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
