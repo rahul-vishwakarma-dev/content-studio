@@ -49,6 +49,18 @@ or only true in some cases is NOT ok.
 Reply with JSON only, no other text: {{"ok": true}} if everything is correct, otherwise {{"ok": false, "issue": "<short reason>"}}"""
 
 
+def first_json(txt):
+    """First complete JSON object in the reply (grounded answers often add text or a 2nd object after it)."""
+    txt = re.sub(r"```(?:json)?", "", txt)
+    dec, i = json.JSONDecoder(), txt.find("{")
+    while i != -1:
+        try:
+            return dec.raw_decode(txt, i)[0]
+        except ValueError:
+            i = txt.find("{", i + 1)
+    raise ValueError("no JSON object in reply")
+
+
 def gemini(prompt, *, search=False, temp=0.9):
     key = os.environ["GEMINI_API_KEY"]
     body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": temp}}
@@ -63,7 +75,7 @@ def gemini(prompt, *, search=False, temp=0.9):
                 if r.status_code in (429, 500, 503): time.sleep(10); break   # busy: try the next model
                 if not r.ok: print("   gemini", m, r.status_code, r.text[:400]); break
                 txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-                return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+                return first_json(txt)
             except Exception as ex:
                 print("   gemini error:", str(ex)[:120]); time.sleep(5)
     return None
@@ -144,8 +156,8 @@ def main():
         e = gemini(WRITE.format(used="; ".join(used[-80:]), cta=CTA))
         if not e: continue
         sc = e.get("scenes") or []
-        if len(sc) == 5 and all(x.get("say") and x.get("img") for x in sc):   # CTA scene is overwritten anyway
-            sc.append({"say": CTA, "img": sc[-1]["img"]}); e["scenes"] = sc
+        if len(sc) >= 5 and all(x.get("say") and x.get("img") for x in sc[:5]):   # keep 5 story scenes + CTA (CTA text is overwritten anyway)
+            sc = sc[:5] + [{"say": CTA, "img": sc[4]["img"]}]; e["scenes"] = sc
         bad = valid(e)
         if bad and bad.endswith(" words") and int(bad.split()[0]) > 75:
             e = shorten(e) or e; bad = valid(e)   # newer Gemini models write long: one tightening pass instead of throwing the topic away
