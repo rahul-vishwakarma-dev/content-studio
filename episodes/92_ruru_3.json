@@ -38,7 +38,8 @@
      "pos": "right",
      "action": "talk"
     }
-   ]
+   ],
+   "scene": "dark ancient Indian forest path at dusk, twisted roots, a shaft of orange light, dramatic tension"
   },
   {
    "text": "वो कोई साँप नहीं, ऋषि सहस्रपात थे, एक श्राप में बंधे हुए।",
@@ -49,7 +50,8 @@
      "who": "rishi",
      "action": "bless"
     }
-   ]
+   ],
+   "scene": "close view of a mossy forest floor with fallen leaves in eerie blue twilight, mist"
   },
   {
    "text": "मज़ाक में उन्होंने दोस्त खगम को, घास का साँप दिखाकर डराया था।",
@@ -66,7 +68,8 @@
      "pos": "right",
      "action": "listen"
     }
-   ]
+   ],
+   "scene": "mystical glowing aura bursting through an ancient forest, golden light rays, magical particles"
   },
   {
    "text": "उन्होंने समझाया: किसी को न मारना, यही सबसे बड़ा धर्म है।",
@@ -77,7 +80,8 @@
      "who": "rishi",
      "action": "bless"
     }
-   ]
+   ],
+   "scene": "peaceful ancient ashram courtyard with a grass hut at dawn, two simple seats"
   },
   {
    "text": "उस दिन, मेरा गुस्सा हमेशा के लिए ख़त्म हो गया।",
@@ -88,7 +92,8 @@
      "who": "ruru",
      "action": "meditate"
     }
-   ]
+   ],
+   "scene": "radiant golden sky above a forest with soft divine light, serene"
   },
   {
    "text": "",
@@ -119,5 +124,6 @@
     "action": "bless"
    }
   ]
- }
+ },
+ "art": true
 }

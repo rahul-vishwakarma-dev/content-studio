@@ -1,12 +1,12 @@
 import React from "react";
-import {AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing, continueRender, delayRender} from "remotion";
+import {AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing, continueRender, delayRender} from "remotion";
 import {Desk, INK, GOLD} from "./puppets";
 import {Puppet, castFor, Item} from "./chars";
 import {act} from "./actions";
 
 type Word = {w: string; t: number; e: number};
 type Actor = {who: string; pos?: string; action?: string; item?: Item; scale?: number};
-type Seg = {start: number; end: number; words: Word[]; en: string; bg: string; cast?: Actor[]; prop?: string};
+type Seg = {start: number; end: number; words: Word[]; en: string; bg: string; cast?: Actor[]; prop?: string; img?: string};
 export type Props = {hero?: string; heroItem?: Item; coverBg?: string; title: string; subtitle: string; cta: string; cta_line: string; segments: Seg[]; ctaStart: number; duration: number; part?: number; series_name?: string; cover?: {bg?: string; cast?: Actor[]}};
 
 const fontsReady = (() => {
@@ -175,6 +175,18 @@ function stage(seg: Seg, f: number, tl: number, dur: number): Placed[] {
 }
 
 // ---------------------------------------------------------------- composition
+// painted backdrop (optional): slow cinematic push-in/pan + vignette so the puppets read clearly on top
+const Painted: React.FC<{src: string; tl: number; dur: number; k: number}> = ({src, tl, dur, k}) => {
+  const p = clamp(tl / Math.max(1, dur));
+  const z = 1.06 + 0.10 * p, dx = (k % 2 ? 1 : -1) * 28 * (p - 0.5);
+  return (
+    <AbsoluteFill>
+      <Img src={staticFile(src)} style={{width: W, height: H, objectFit: "cover", transform: `translateX(${dx}px) scale(${z})`}} />
+      <AbsoluteFill style={{background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%), linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,.45))"}} />
+    </AbsoluteFill>
+  );
+};
+
 const PartBadge: React.FC<{n: number; big?: boolean}> = ({n, big}) => (
   <div style={{display: "inline-block", fontFamily: "KSerif", fontSize: big ? 92 : 46, color: "#2a1405", background: "linear-gradient(#ffe7a3,#f2b84b)",
     padding: big ? "6px 46px 2px" : "2px 22px 0", borderRadius: 60, border: `${big ? 6 : 4}px solid ${INK}`, boxShadow: "0 6px 0 rgba(0,0,0,.45), 0 0 30px rgba(255,200,90,.6)"}}>भाग {n}</div>
@@ -213,7 +225,7 @@ export const Katha: React.FC<Props> = (p) => {
   return (
     <AbsoluteFill style={{background: "#000"}}>
       <AbsoluteFill style={{opacity: vis, transformOrigin: `${cam.x}px ${cam.y}px`, transform: `scale(${push})`}}>
-        <Backdrop kind={kind} f={f} />
+        {i !== CTA && segs[i].img ? <Painted src={segs[i].img as string} tl={tl} dur={dur} k={i} /> : <Backdrop kind={kind} f={f} />}
         <svg width={W} height={H} style={{position: "absolute", filter: `drop-shadow(0 0 22px ${glow}) drop-shadow(0 0 6px ${glow})`}}>
           {placed.map((q) => q.node)}
           {placed.filter((q) => q.desk).map((q, k) => <g key={"d" + k} transform={`translate(${q.desk!.x} ${q.desk!.y})`}><Desk lines={1 + tl * 0.5} glow={1} /></g>)}

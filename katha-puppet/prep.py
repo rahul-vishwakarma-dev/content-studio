@@ -37,7 +37,7 @@ if WORK:  # voice already made by kk.tts.synth (ElevenLabs etc.): use its single
     for s, x in zip(segs, tsegs):
         out.append({"start": round(x["start"] + 0.4, 3), "end": round(x["end"] + 0.4, 3),
                     "words": [{"w": w, "t": round(b0 + 0.4, 3), "e": round(b1 + 0.4, 3)} for w, b0, b1 in x["words"]],
-                    "en": s.get("en", ""), "bg": s.get("bg"), "cast": s.get("cast")})
+                    "en": s.get("en", ""), "bg": s.get("bg"), "cast": s.get("cast"), "scene": s.get("scene")})
     t = 0.4 + len(a) / SR + GAP
 for i, s in enumerate([] if WORK else segs):
     if NOVOICE:  # layout preview: fake timings, silence
@@ -51,7 +51,7 @@ for i, s in enumerate([] if WORK else segs):
     lead = max(nz[0] - 480, 0) / SR if len(nz) else 0
     a = a[int(lead * SR): (nz[-1] + 4800) if len(nz) else None]
     words = [{"w": w, "t": round(t + max(b0 - lead, 0), 3), "e": round(t + max(b1 - lead, 0.05), 3)} for w, b0, b1 in bounds]
-    out.append({"start": round(t, 3), "end": round(t + len(a) / SR, 3), "words": words, "en": s.get("en", ""), "bg": s.get("bg"), "cast": s.get("cast")})
+    out.append({"start": round(t, 3), "end": round(t + len(a) / SR, 3), "words": words, "en": s.get("en", ""), "bg": s.get("bg"), "cast": s.get("cast"), "scene": s.get("scene")})
     voice += [a, np.zeros(int(GAP * SR))]
     t += len(a) / SR + GAP
 cta_start = t
@@ -76,6 +76,43 @@ pub = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 mix = mix if not NOVOICE else mix
 sf.write("/tmp/_mix.wav", mix, SR)
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "/tmp/_mix.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", "48000", os.path.join(pub, "mix.wav")], check=True)
+ART_STYLE = ("cinematic Indian mythology digital matte painting, epic scale, dramatic volumetric light, rich saturated colors, "
+             "painterly detail, vertical 9:16 composition, the lower third is open ground for characters, "
+             "no people, no gods, no animals, no text, no letters")
+BG_HINT = {"palace": "golden ancient Indian palace hall with tall carved pillars and oil lamps", "forest": "dense ancient Indian forest with banyan trees and shafts of light",
+           "divine": "heavenly realm above golden clouds with radiant light", "night": "moonlit ancient Indian forest clearing at night, fireflies, blue mist",
+           "sky": "vast dramatic sky with glowing clouds over Himalayan peaks", "mountain": "majestic Himalayan peaks at sunrise", "river": "sacred river ghat at dusk with diyas floating",
+           "sea": "stormy ocean with towering waves under a dark sky", "dawn": "ashram hermitage at dawn with mist and soft golden light", "battle": "Kurukshetra battlefield with dust, flags and fiery sky",
+           "fire": "underworld hall of Yama with fire and dark stone pillars", "cta": "glowing temple sanctum with diyas"}
+
+
+def paint(ep, segs):
+    """Optional painted backdrops (ep['art'] or KK_ART=1): one free Cloudflare FLUX matte painting per scene, no figures in it
+    (characters stay our code puppets, so deities never get distorted). Cached in assets/art/. Any failure -> classic backdrop."""
+    if not (ep.get("art") or os.environ.get("KK_ART") == "1"):
+        return
+    import hashlib, sys as _s
+    _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        from kk import scenes
+    except Exception as e:
+        print("  art: unavailable", e); return
+    pub = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
+    cache = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "art")
+    os.makedirs(cache, exist_ok=True)
+    for i, s in enumerate(segs):
+        prompt = f"{s.get('scene') or BG_HINT.get(s.get('bg'), BG_HINT['divine'])}. {ART_STYLE}"
+        h = hashlib.sha1(prompt.encode()).hexdigest()[:12]
+        f = os.path.join(cache, h + ".jpg")
+        try:
+            if not os.path.exists(f):
+                scenes.draw(prompt, seed=int(h[:6], 16)).convert("RGB").save(f, quality=90)
+            import shutil; shutil.copy(f, os.path.join(pub, f"art_{i}.jpg")); s["img"] = f"art_{i}.jpg"
+            print("  art", i, "ok")
+        except Exception as e:
+            print("  art", i, "failed:", str(e)[:120])
+
+
 def cover_scene(ep, segs):
     """Thumbnail scene: ep["cover"] if given, else the most populated moment (ties -> earliest), so the cover shows the story."""
     if ep.get("cover"):
@@ -89,6 +126,7 @@ def cover_scene(ep, segs):
     return {"bg": best.get("bg"), "cast": best["cast"][:3]}
 
 
+paint(ep, out)
 props = {"hero": ep.get("hero"), "heroItem": ep.get("heroItem"), "coverBg": "divine", "id": ep["id"], "title": ep["title"], "subtitle": ep.get("subtitle", ""), "cta": ep.get("cta_title", "जय श्री राम"),
          "cta_line": ep.get("cta_line", ""), "segments": out, "ctaStart": round(cta_start, 3), "duration": round(t, 3), "part": ep.get("part"), "series_name": ep.get("series_name"), "cover": cover_scene(ep, out)}
 json.dump(props, open(os.path.join(pub, "props.json"), "w"), ensure_ascii=False, indent=1)
