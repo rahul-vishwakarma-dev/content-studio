@@ -147,5 +147,11 @@
   "slot": "2026-12-04T13:00:00+05:30",
   "posted_at": "2026-12-04T05:34:42+00:00",
   "provider": "buffer"
+ },
+ "26_doodh_ubal": {
+  "url": "buffer-scheduled:6b1261848bc82fb2c60ead2a",
+  "slot": "2026-12-04T19:00:00+05:30",
+  "posted_at": "2026-12-04T06:45:24+00:00",
+  "provider": "buffer"
  }
 }
