@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 12,
+   "zernio": 13,
    "telegram": 8
   }
  },
@@ -1332,5 +1332,19 @@
    }
   ],
   "posted_at": "2026-12-04T13:41:11.386223+00:00"
+ },
+ "32_ram_hanuman_milan": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-05T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-05T03:30:00+00:00"
  }
 }
