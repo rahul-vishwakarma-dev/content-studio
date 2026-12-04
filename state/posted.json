@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 9,
+   "zernio": 10,
    "telegram": 6
   }
  },
@@ -1285,5 +1285,19 @@
    }
   ],
   "posted_at": "2026-12-03T13:38:00.599791+00:00"
+ },
+ "14_tairte_patthar": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-04T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-04T03:30:00+00:00"
  }
 }
