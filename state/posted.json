@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 15,
+   "zernio": 16,
    "telegram": 10
   }
  },
@@ -1379,5 +1379,19 @@
    }
   ],
   "posted_at": "2026-12-05T13:36:37.498586+00:00"
+ },
+ "34_karn_daan": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-06T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-06T03:30:00+00:00"
  }
 }
