@@ -1,0 +1,18 @@
+name: "Studio 3D · proof of concept (branch only)"
+# Isolated from the live channels: runs only on studio3d/** branches. Makes the narration (ElevenLabs) and commits it to the branch.
+on:
+  push:
+    branches: ["studio3d/**"]
+    paths: ["studio3d/tools/voice.py", ".github/workflows/studio3d.yml"]
+concurrency: { group: "studio3d-${{ github.ref }}", cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python studio3d/tools/voice.py amarnath
+        env: { ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}" }
+      - run: |
+          git config user.name "studio3d-bot"; git config user.email "actions@users.noreply.github.com"
+          git add studio3d/voice && (git diff --cached --quiet || (git commit -qm "Studio 3D: narration" && git push -q origin HEAD:${{ github.ref_name }}))

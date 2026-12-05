@@ -1,0 +1,87 @@
+{
+ "_about": "Asset catalog for the 3D engine. Every entry is CC0 (Poly Haven). Claude picks assets per shot from here; fetch with tools/fetch_assets.py.",
+ "models": [
+  {
+   "id": "brass_diya_lantern",
+   "tags": [
+    "diya",
+    "lamp",
+    "temple",
+    "brass",
+    "prop"
+   ]
+  },
+  {
+   "id": "brass_pot_01",
+   "tags": [
+    "kalash",
+    "pot",
+    "temple",
+    "brass",
+    "prop"
+   ]
+  },
+  {
+   "id": "rock_face_01",
+   "tags": [
+    "rock",
+    "cliff",
+    "cave wall",
+    "environment"
+   ]
+  },
+  {
+   "id": "rock_face_02",
+   "tags": [
+    "rock",
+    "cliff",
+    "cave wall",
+    "environment"
+   ]
+  },
+  {
+   "id": "coastal_cliff_01",
+   "tags": [
+    "cliff",
+    "mountain",
+    "environment"
+   ]
+  },
+  {
+   "id": "boulder_01",
+   "tags": [
+    "rock",
+    "boulder",
+    "environment"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "id": "snow_02",
+   "maps": [
+    "Diffuse",
+    "nor_gl",
+    "Rough"
+   ]
+  },
+  {
+   "id": "rock_face_03",
+   "maps": [
+    "Diffuse",
+    "nor_gl",
+    "Rough"
+   ]
+  }
+ ],
+ "hdris": [
+  {
+   "id": "qwantani_sunrise_puresky",
+   "res": "2k"
+  },
+  {
+   "id": "qwantani_dawn_puresky",
+   "res": "2k"
+  }
+ ]
+}

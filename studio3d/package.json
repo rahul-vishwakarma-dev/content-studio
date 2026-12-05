@@ -1,0 +1,24 @@
+{
+  "name": "studio3d",
+  "private": true,
+  "description": "Code-driven cinematic 3D engine (Three.js inside Remotion). Proof of concept, isolated from the live 2D pipeline.",
+  "scripts": {
+    "still": "remotion still src/index.ts",
+    "render": "remotion render src/index.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.16.3",
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "@remotion/three": "4.0.545",
+    "postprocessing": "^6.36.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.545",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {"@types/three": "^0.169.0", "@types/react": "^18.3.11", "typescript": "^5.6.3"}
+}
