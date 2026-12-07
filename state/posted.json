@@ -20,8 +20,8 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 19,
-   "telegram": 12
+   "zernio": 21,
+   "telegram": 13
   }
  },
  "03_hanuman_bhookh": {
@@ -1429,7 +1429,8 @@
  },
  "36_abhimanyu": {
   "platforms": [
-   "instagram"
+   "instagram",
+   "telegram"
   ],
   "log": [
    {
@@ -1437,8 +1438,34 @@
     "provider": "zernio",
     "at": "2026-12-07T03:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-07T03:38:16.474557+00:00"
    }
   ],
-  "posted_at": "2026-12-07T03:30:00+00:00"
+  "posted_at": "2026-12-07T03:38:16.474557+00:00"
+ },
+ "31_lakshman_rekha": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-07T13:30:00+00:00",
+    "scheduled": true
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-07T13:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-07T13:30:00+00:00"
  }
 }
