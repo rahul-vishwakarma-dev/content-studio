@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 24,
+   "zernio": 25,
    "telegram": 16
   }
  },
@@ -1520,5 +1520,19 @@
    }
   ],
   "posted_at": "2026-12-08T13:37:24.464652+00:00"
+ },
+ "40_yaksha_prashna": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-09T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-09T03:30:00+00:00"
  }
 }
