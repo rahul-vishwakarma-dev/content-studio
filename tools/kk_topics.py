@@ -1,14 +1,14 @@
 """Keeps the Katha Kosh queue full (2 reels/day) with new, fact-checked "untold story" episodes.
 python tools/kk_topics.py [--min-days 4] [--batch 6]
 Format follows what performed best (insights Nov 2026): one shocking little-known fact as the hook, ~45-58 spoken words,
-twist by line 2-3, closing comment question. A separate Gemini call with Google Search checks every claim against the
-scriptures / well-known retellings; anything not confirmed is dropped."""
+twist by line 2-3, closing comment question. A separate fact-check (Gemini + Google Search while that quota lasts,
+else an evidence check against Wikipedia, see kk/factcheck.py) confirms every claim; anything not confirmed is dropped."""
 import datetime, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import requests
-from kk.gem import models
+from kk.factcheck import llm_json, fact_check
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BGS = ["palace", "forest", "divine", "night", "sky", "mountain", "river", "sea", "dawn", "battle", "fire"]
@@ -20,12 +20,13 @@ Puranas. Audience: Indian Hindus 18-40. What performs best: a SHOCKING little-kn
 Rules:
 - 5 spoken lines in Devanagari Hindi, total 45-58 words. Line 1 (hook) max 12 words, states the shocking fact with energy.
   The twist must be clear by line 2-3. Respectful tone. No greetings, no "दोस्तों", no filler opener ("क्या आपको पता है?", "बहुत कम लोग जानते हैं", "सुनकर यकीन नहीं होगा") - line 1 starts with the fact itself.
-- Only facts found in the scriptures or widely known traditional retellings. No invented details, numbers or names.
+- Only facts found in the scriptures or widely known traditional retellings, and told in the English Wikipedia articles you list
+  in "sources" (they are checked against them). No invented details, numbers or names.
 - Do NOT repeat any of these existing stories: {used}
 Reply JSON only:
 {{"title": "<Hindi 2-4 words>", "title_en": "<English 2-4 words>", "subtitle": "<Hindi 2-4 words>",
  "hook_en": "<ENGLISH CAPS HOOK, 4-8 words, wrap 2 key words in *stars*>", "yt_en": "<English Title Case hook, 3-6 words>",
- "summary_en": "<one English sentence>", "tags": ["#a", "#b", "#c", "#d", "#e"], "jay": "<one of: {jay}>",
+ "summary_en": "<one English sentence>", "sources": ["2-3 exact English Wikipedia article titles that tell this story"], "claims_en": "<every claim of the reel in short plain English>", "tags": ["#a", "#b", "#c", "#d", "#e"], "jay": "<one of: {jay}>",
  "lines": [{{"text": "<Hindi>", "en": "<short English, 2 key words in *stars*>", "bg": "<one of: {bgs}>"}}, ...5 items]}}"""
 
 CHECK = """Fact-check this Hindi mythology reel strictly using Google Search. Every claim must appear in the Ramayana, Mahabharata,
@@ -34,23 +35,8 @@ a Purana or a widely known traditional retelling. Flag anything invented, distor
 Reply JSON only, no other text: {{"ok": true}} or {{"ok": false, "issue": "<short>"}}"""
 
 
-def gemini(prompt, search=False, temp=0.9):
-    key = os.environ["GEMINI_API_KEY"]
-    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": temp}}
-    if search:
-        body["tools"] = [{"google_search": {}}]
-    else:
-        body["generationConfig"]["responseMimeType"] = "application/json"
-    for m in models():
-        try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
-            if not r.ok:
-                continue
-            txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-            return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
-        except Exception as ex:
-            print("   gemini:", str(ex)[:100])
-    return None
+RULES = """It is a Hindi mythology reel. Every claim must match the Ramayana, Mahabharata, a Purana or a widely known
+traditional retelling as described in the evidence. Flag anything invented, distorted or contradicted."""
 
 
 def slot_dt(e):
@@ -60,8 +46,8 @@ def slot_dt(e):
 def main():
     min_days = float(sys.argv[sys.argv.index("--min-days") + 1]) if "--min-days" in sys.argv else 4
     batch = int(sys.argv[sys.argv.index("--batch") + 1]) if "--batch" in sys.argv else 6
-    if not os.environ.get("GEMINI_API_KEY"):
-        print("no GEMINI_API_KEY"); return
+    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("CF_API_TOKEN")):
+        print("no GEMINI_API_KEY / CF_API_TOKEN"); return
     eps = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))]
     now = datetime.datetime.now(IST)
     ahead = [e for e in eps if slot_dt(e) > now]
@@ -75,14 +61,17 @@ def main():
     made = tries = 0
     while made < batch and tries < batch * 3:
         tries += 1
-        x = gemini(WRITE.format(used="; ".join(used[-120:]), jay=", ".join(JAY), bgs=", ".join(BGS)))
+        x = llm_json(WRITE.format(used="; ".join(used[-120:]), jay=", ".join(JAY), bgs=", ".join(BGS)))
         lines = (x or {}).get("lines") or []
         words = sum(len(l.get("text", "").split()) for l in lines)
         if len(lines) != 5 or not 40 <= words <= 62 or not x.get("title"):
             print("   skip (format)", len(lines), words); continue
-        fc = gemini(CHECK.format(ep=json.dumps({"title": x["title"], "lines": [l["text"] for l in lines]}, ensure_ascii=False)), search=True, temp=0)
-        if not fc or not fc.get("ok"):
-            print("   skip (fact-check):", x["title"], (fc or {}).get("issue", "no answer")); continue
+        ep_json = json.dumps({"title": x["title"], "lines": [l["text"] for l in lines]}, ensure_ascii=False)
+        fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
+                        queries=(x.get("sources") or [])[:3] or [x.get("title_en", "")], claims_en=str(x.get("claims_en", "")))
+        if not fc.get("ok"):
+            print(f"   skip (fact-check via {fc['via']}):", x["title"], fc.get("issue", "no answer"))
+            used.append(f"{x['title']} ({x.get('title_en', '')})"); continue
         sl, d = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
         slug = re.sub(r"[^a-z0-9]+", "_", x.get("title_en", "katha").lower()).strip("_")[:24] or "katha"
         segs = [{"text": l["text"].strip(), "en": l.get("en", ""), "bg": l.get("bg") if l.get("bg") in BGS else "divine"} for l in lines]
