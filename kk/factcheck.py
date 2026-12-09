@@ -170,12 +170,12 @@ EVIDENCE:
 Reply JSON only: {{"ok": true}} or {{"ok": false, "issue": "<short reason, name the unsupported claim>"}}"""
 
 
-def fact_check(ep_json, *, search_prompt, rules, queries, claims_en=""):
+def fact_check(ep_json, *, search_prompt, rules, queries, claims_en="", ev=None):
     """ep_json: the script as a JSON string; queries: English Wikipedia titles. Returns {"ok", "issue", "via"}."""
     fc = gemini(search_prompt, search=True, temp=0)
     if fc is not None:
         return {**fc, "via": "google-search"}
-    ev = evidence(queries, claims_en)
+    ev = ev or evidence(queries, claims_en)
     if len(ev) < 400:
         return {"ok": False, "issue": "no Wikipedia evidence found for " + ", ".join(q for q in queries if q)[:120], "via": "wikipedia"}
     fc = llm_json(JUDGE.format(rules=rules, ep=ep_json, ev=ev), temp=0)

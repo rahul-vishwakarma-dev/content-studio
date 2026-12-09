@@ -11,7 +11,7 @@ import argparse, datetime, glob, json, os, re, sys, time
 import requests
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kk.factcheck import llm_json, fact_check
+from kk.factcheck import llm_json, fact_check, evidence
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP_DIR = os.path.join(HERE, "episodes")
@@ -28,17 +28,18 @@ Psychology that must be in it:
 - Lines 3-4: the real answer, simple words, one concrete number or name the viewer can repeat to friends.
 - Line 5: one bonus surprise that makes people comment or share ("और असली कमाल ये है...").
 Total spoken words in lines 1-5: 45-65 (the Short must be 25-30 s). HARD LIMIT: never more than 65 words, count them. Short punchy sentences, spoken Hindi, numbers written as words.
-Every fact must be true and written in the English Wikipedia articles you list in "sources" (they are checked against them);
-use a number only if that article states it. No myths, no health advice, no politics, no religion, no brands making claims.
-Do NOT repeat or closely resemble any of these existing topics: {used}
+Every fact must be true. No myths, no health advice, no politics, no religion, no brands making claims.
+Topic: {topic}
+Use ONLY facts written in the Wikipedia EVIDENCE below (it is fact-checked against it). Copy numbers and names exactly
+from it; if the evidence doesn't say something, leave it out.
+EVIDENCE:
+{ev}
 
 Reply JSON only:
 {{"slug": "lowercase_ascii_two_words",
  "mood": "energetic (tech, vehicles, how-it-works) | mystery (planes, secrets, what-if, danger) | curious (home, food, body, everyday)", "title": "<Hindi question title, max 60 chars, 1 emoji at end>",
  "cover": "<Hindi 2-4 word teaser shown big on the thumbnail, ends with ?>",
  "tags": ["3 English lowercase tags"],
- "sources": ["2-3 exact English Wikipedia article titles that state these facts, e.g. Ethanethiol"],
- "claims_en": "<every factual claim of the Short, in short plain English>",
  "desc": "<2 Hindi sentences: the answer in plain words>",
  "scenes": [
   {{"say": "<line 1>", "img": "<English photo prompt, realistic Indian setting, the exact subject clearly visible>"}},
@@ -47,6 +48,13 @@ Reply JSON only:
   {{"say": "<line 4>", "img": "...", "badge": "<Hindi 2-5 words with the key number>", "color": "coral"}},
   {{"say": "<line 5>", "img": "...", "chips": ["<Hindi 1-3 words>", "<...>", "<...>"]}},
   {{"say": "{cta}", "img": "<soft blurred bokeh background that fits the topic, empty center>"}}]}}"""
+
+IDEA = """Suggest ONE topic for "Kabhi Socha?", a Hindi YouTube Shorts channel for Indians (18-35): an everyday thing people in
+India see daily but never questioned (kitchen, trains, UPI/money, roads, phones, festivals, body, weather, shops). It needs a
+surprising, true answer that English Wikipedia explains clearly. No health advice, politics, religion or brand claims.
+Do NOT repeat or closely resemble any of these existing topics: {used}
+Reply JSON only: {{"topic": "<the question in English>", "answer_en": "<the answer in 2-3 English sentences, with the key fact>",
+ "sources": ["2-3 exact English Wikipedia article titles that explain it, e.g. Ethanethiol"]}}"""
 
 CHECK = """Fact-check this Hindi YouTube Short for an Indian audience. Use Google Search. Check every factual claim in "say",
 "badge", "title", "chips" and "desc" (numbers, names, causes). Be strict: a claim that is a popular myth, exaggerated,
@@ -133,7 +141,13 @@ def main():
         if time.time() - t0 > a.budget_min * 60:
             print(f"time budget reached after {made} new episodes, stopping cleanly"); break
         tries += 1
-        e = llm_json(WRITE.format(used="; ".join(used[-80:]), cta=CTA))
+        idea = llm_json(IDEA.format(used="; ".join(used[-80:])))
+        if not idea or not idea.get("topic"): continue
+        used.append(idea["topic"])   # never offer the same idea twice in a run
+        ev = evidence((idea.get("sources") or [])[:3], idea.get("answer_en", "") + " " + idea["topic"])
+        if len(ev) < 400:
+            print("   skip (no Wikipedia evidence):", idea["topic"]); continue
+        e = llm_json(WRITE.format(topic=idea["topic"], ev=ev, cta=CTA))
         if not e: continue
         sc = e.get("scenes") or []
         if len(sc) >= 5 and all(x.get("say") and x.get("img") for x in sc[:5]):   # keep 5 story scenes + CTA (CTA text is overwritten anyway)
@@ -147,13 +161,12 @@ def main():
         ep_json = json.dumps({"title": e["title"], "desc": e["desc"],
                               "scenes": [{k: v for k, v in x.items() if k != "img"} for x in e["scenes"]]}, ensure_ascii=False)
         fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
-                        queries=(e.get("sources") or [])[:3], claims_en=str(e.get("claims_en", "")))
+                        queries=[], ev=ev)
         if not fc.get("ok"):
             print(f"   skip (fact-check via {fc['via']}):", e["title"], "->", fc.get("issue", "no answer"))
             used.append(e["title"]); continue   # don't let the writer offer the same topic again
         print(f"   fact-check ok via {fc['via']}")
         e["checked_via"] = fc["via"]
-        e.pop("sources", None); e.pop("claims_en", None)
         d, t = slots[made]
         e["id"] = f"{seq:02d}_{e['slug']}"; seq += 1
         e["date"], e["time_ist"] = d, t
