@@ -19,7 +19,15 @@ from kk.gem import models
 API = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={k}"
 CF_MODEL = os.environ.get("KK_FACT_MODEL", "@cf/openai/gpt-oss-120b")   # writes Hindi + reasons far better than llama-3.3
 UA = {"User-Agent": "KathaKoshBot/1.0 (automated fact-check; github actions)"}
-_dead = {"search": False, "gemini": False}
+_dead = {"search": False, "gemini": False, "cf": False}
+# Cloudflare's free 10,000 neurons/day are shared with the scene images, so cap what one run may spend on text.
+CF_MAX_CALLS = int(os.environ.get("KK_FACT_CF_MAX_CALLS", "10"))
+_cf_calls = [0]
+
+
+def llm_available():
+    cf = bool(os.environ.get("CF_API_TOKEN")) and not _dead["cf"] and _cf_calls[0] < CF_MAX_CALLS
+    return cf or (bool(os.environ.get("GEMINI_API_KEY")) and not _dead["gemini"])
 
 
 def first_json(txt):
@@ -82,14 +90,19 @@ def _cf_text(res):
 
 def cloudflare(prompt, *, temp=0.7):
     acc, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
-    if not (acc and tok):
+    if not (acc and tok) or _dead["cf"]:
         return None
+    if _cf_calls[0] >= CF_MAX_CALLS:
+        print(f"   cloudflare: {CF_MAX_CALLS} calls used this run, leaving the rest of the free allowance for images"); return None
+    _cf_calls[0] += 1
     for _ in range(2):
         try:
             r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}",
                               headers={"Authorization": f"Bearer {tok}"}, timeout=180,
                               json={"messages": [{"role": "system", "content": "Reply with one JSON object only, no other text."},
                                                  {"role": "user", "content": prompt}], "max_tokens": 6000, "temperature": temp})
+            if r.status_code == 429 and "daily free allocation" in r.text:
+                _dead["cf"] = True; print("   cloudflare daily free allowance used up -> no Cloudflare text for the rest of this run"); return None
             if not r.ok: print("   cloudflare", r.status_code, r.text[:200]); time.sleep(5); continue
             res = _cf_text(r.json().get("result"))
             return res if isinstance(res, dict) else first_json(res)
@@ -117,7 +130,7 @@ def _wget(base, params):
     return {}
 
 
-def _page(lang, title, keys, chars=7000):
+def _page(lang, title, keys, chars=4500):
     """Article text via the normal /wiki/ page (CDN-cached, not the rate-limited API), best-matching paragraphs first."""
     from urllib.parse import quote
     try:
@@ -139,7 +152,7 @@ def _page(lang, title, keys, chars=7000):
     return "\n".join(paras[i] for i in sorted(keep))
 
 
-def evidence(titles, claims_en="", limit=20000):
+def evidence(titles, claims_en="", limit=12000):
     keys = {w for w in re.findall(r"[a-z]{4,}", (claims_en or "").lower())} - {"that", "with", "this", "from", "they", "their", "which", "have"}
     out, seen = [], set()
     for t in [t for t in titles if t][:3]:
