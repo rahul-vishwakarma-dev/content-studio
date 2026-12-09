@@ -20,7 +20,8 @@ Puranas. Audience: Indian Hindus 18-40. What performs best: a SHOCKING little-kn
 Rules:
 - 5 spoken lines in Devanagari Hindi, total 45-58 words. Line 1 (hook) max 12 words, states the shocking fact with energy.
   The twist must be clear by line 2-3. Respectful tone. No greetings, no "दोस्तों", no filler opener ("क्या आपको पता है?", "बहुत कम लोग जानते हैं", "सुनकर यकीन नहीं होगा") - line 1 starts with the fact itself.
-- Only facts found in the scriptures or widely known traditional retellings. No invented details, numbers or names.
+- Only facts found in the scriptures or widely known traditional retellings, and told in the English Wikipedia articles you list
+  in "sources" (they are checked against them). No invented details, numbers or names.
 - Do NOT repeat any of these existing stories: {used}
 Reply JSON only:
 {{"title": "<Hindi 2-4 words>", "title_en": "<English 2-4 words>", "subtitle": "<Hindi 2-4 words>",
@@ -69,7 +70,8 @@ def main():
         fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
                         queries=[*(x.get("sources") or [])[:3], x.get("title_en", "")])
         if not fc.get("ok"):
-            print(f"   skip (fact-check via {fc['via']}):", x["title"], fc.get("issue", "no answer")); continue
+            print(f"   skip (fact-check via {fc['via']}):", x["title"], fc.get("issue", "no answer"))
+            used.append(f"{x['title']} ({x.get('title_en', '')})"); continue
         sl, d = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
         slug = re.sub(r"[^a-z0-9]+", "_", x.get("title_en", "katha").lower()).strip("_")[:24] or "katha"
         segs = [{"text": l["text"].strip(), "en": l.get("en", ""), "bg": l.get("bg") if l.get("bg") in BGS else "divine"} for l in lines]

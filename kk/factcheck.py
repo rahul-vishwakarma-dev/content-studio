@@ -34,7 +34,7 @@ def first_json(txt):
     raise ValueError("no JSON object in reply")
 
 
-def gemini(prompt, *, search=False, temp=0.9, timeout=90):
+def gemini(prompt, *, search=False, temp=0.9, timeout=60):
     key = os.environ.get("GEMINI_API_KEY")
     if not key or _dead["gemini"] or (search and _dead["search"]):
         return None
@@ -45,7 +45,7 @@ def gemini(prompt, *, search=False, temp=0.9, timeout=90):
         body["generationConfig"]["responseMimeType"] = "application/json"
     quota_hits = 0
     for m in models():
-        for _ in range(2):
+        for _ in range(1):
             try:
                 r = requests.post(API.format(m=m, k=key), json=body, timeout=timeout)
                 if r.status_code == 429:
@@ -64,9 +64,9 @@ def gemini(prompt, *, search=False, temp=0.9, timeout=90):
                 return first_json(txt)
             except Exception as ex:
                 print("   gemini error:", str(ex)[:120]); time.sleep(3)
-    if not search and quota_hits >= len(models()):
-        _dead["gemini"] = True   # every model is out of quota: go straight to Cloudflare from now on
-        print("   gemini text quota used up -> Cloudflare Workers AI for the rest of this run")
+    if not search and (quota_hits or os.environ.get("CF_API_TOKEN")):
+        _dead["gemini"] = True   # every model busy / out of quota: don't keep waiting on it, Cloudflare for the rest of this run
+        print("   gemini unavailable -> Cloudflare Workers AI for the rest of this run")
     return None
 
 
@@ -92,19 +92,27 @@ def llm_json(prompt, *, temp=0.9):
 
 
 # ---------------------------------------------------------------- evidence (Wikipedia)
+def _wget(base, params):
+    for i in range(3):
+        try:
+            r = requests.get(base, headers=UA, timeout=20, params={**params, "format": "json", "maxlag": 5})
+            if r.ok and r.headers.get("content-type", "").startswith("application/json"):
+                return r.json()
+            print("   wikipedia", r.status_code, re.sub(r"\s+", " ", r.text)[:120])
+        except Exception as ex:
+            print("   wikipedia error:", str(ex)[:100])
+        time.sleep(3 * (i + 1))
+    return {}
+
+
 def _wiki(lang, query, n=2, chars=4000):
     base = f"https://{lang}.wikipedia.org/w/api.php"
-    try:
-        s = requests.get(base, headers=UA, timeout=20, params={"action": "query", "list": "search", "srsearch": query,
-                                                               "srlimit": n, "format": "json"}).json()
-        titles = [h["title"] for h in s.get("query", {}).get("search", [])]
-        if not titles: return []
-        p = requests.get(base, headers=UA, timeout=20, params={"action": "query", "prop": "extracts", "explaintext": 1,
-                                                               "titles": "|".join(titles), "format": "json", "redirects": 1}).json()
-        return [(f"{lang}:{pg['title']}", pg.get("extract", "")[:chars]) for pg in p.get("query", {}).get("pages", {}).values()
-                if pg.get("extract")]
-    except Exception as ex:
-        print("   wikipedia error:", str(ex)[:100]); return []
+    s = _wget(base, {"action": "query", "list": "search", "srsearch": query, "srlimit": n})
+    titles = [h["title"] for h in s.get("query", {}).get("search", [])]
+    if not titles: return []
+    p = _wget(base, {"action": "query", "prop": "extracts", "explaintext": 1, "titles": "|".join(titles), "redirects": 1})
+    return [(f"{lang}:{pg['title']}", pg.get("extract", "")[:chars]) for pg in p.get("query", {}).get("pages", {}).values()
+            if pg.get("extract")]
 
 
 def evidence(queries, langs=("en", "hi"), limit=16000):

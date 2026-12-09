@@ -28,7 +28,8 @@ Psychology that must be in it:
 - Lines 3-4: the real answer, simple words, one concrete number or name the viewer can repeat to friends.
 - Line 5: one bonus surprise that makes people comment or share ("और असली कमाल ये है...").
 Total spoken words in lines 1-5: 45-65 (the Short must be 25-30 s). HARD LIMIT: never more than 65 words, count them. Short punchy sentences, spoken Hindi, numbers written as words.
-Every fact must be true and widely verifiable. No myths, no health advice, no politics, no religion, no brands making claims.
+Every fact must be true and written in the English Wikipedia articles you list in "sources" (they are checked against them);
+use a number only if that article states it. No myths, no health advice, no politics, no religion, no brands making claims.
 Do NOT repeat or closely resemble any of these existing topics: {used}
 
 Reply JSON only:
@@ -36,7 +37,7 @@ Reply JSON only:
  "mood": "energetic (tech, vehicles, how-it-works) | mystery (planes, secrets, what-if, danger) | curious (home, food, body, everyday)", "title": "<Hindi question title, max 60 chars, 1 emoji at end>",
  "cover": "<Hindi 2-4 word teaser shown big on the thumbnail, ends with ?>",
  "tags": ["3 English lowercase tags"],
- "sources": ["2-3 exact English Wikipedia article titles that confirm the facts, e.g. Ethanethiol"],
+ "sources": ["2-3 exact English Wikipedia article titles that state these facts, e.g. Ethanethiol"],
  "desc": "<2 Hindi sentences: the answer in plain words>",
  "scenes": [
   {{"say": "<line 1>", "img": "<English photo prompt, realistic Indian setting, the exact subject clearly visible>"}},
@@ -147,7 +148,8 @@ def main():
         fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
                         queries=[*(e.get("sources") or [])[:3], " ".join(e.get("tags") or [])])
         if not fc.get("ok"):
-            print(f"   skip (fact-check via {fc['via']}):", e["title"], "->", fc.get("issue", "no answer")); continue
+            print(f"   skip (fact-check via {fc['via']}):", e["title"], "->", fc.get("issue", "no answer"))
+            used.append(e["title"]); continue   # don't let the writer offer the same topic again
         print(f"   fact-check ok via {fc['via']}")
         e["checked_via"] = fc["via"]
         e.pop("sources", None)
