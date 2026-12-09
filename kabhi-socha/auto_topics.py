@@ -27,6 +27,8 @@ Psychology that must be in it:
 - Line 2: deepen the mystery or bust a common belief ("ज़्यादातर लोग सोचते हैं... पर"), without adding a new fact.
 - Lines 3-4: the real answer, simple words, one concrete number or name the viewer can repeat to friends.
 - Line 5: one bonus surprise FROM THE EVIDENCE that makes people comment or share ("और असली कमाल ये है...").
+Natural, grammatically correct spoken Hindi, the way a popular Indian YouTuber talks (e.g. "क्या आपने कभी सोचा है", not "क्या आप कभी सोचे हैं").
+Name the thing clearly (e.g. "मैनहोल का ढक्कन", not just "गोल कवर").
 Total spoken words in lines 1-5: 45-65 (the Short must be 25-30 s). HARD LIMIT: never more than 65 words, count them. Short punchy sentences, spoken Hindi, numbers written as words.
 Every fact must be true. No myths, no health advice, no politics, no religion, no brands making claims.
 Topic: {topic}
@@ -88,7 +90,8 @@ def valid(e):
     if len(sc) != 6 or not all(s.get("say") and s.get("img") for s in sc): return "need 6 scenes with say+img"
     words = sum(len(s["say"].split()) for s in sc[:5])
     if not 38 <= words <= 75: return f"{words} words"
-    if not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", e.get("slug", "")): return "bad slug"
+    e["slug"] = re.sub(r"[^a-z0-9]+", "_", str(e.get("slug", "")).lower()).strip("_")[:30]
+    if not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", e["slug"]): return "bad slug"
     for s in sc:
         if "color" in s and s["color"] not in COLORS: s["color"] = "coral"
         if re.search(r"[a-zA-Z]{4,}", s["say"]): return "English in voice line"
