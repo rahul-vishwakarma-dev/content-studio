@@ -85,10 +85,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
+        with: { ref: "${{ inputs.dry_run && github.ref_name || 'main' }}" }   # latest main (prevents double posts); a test run uses the branch it was started from
       - name: Write + fact-check new episodes if under 5 days queued
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
           pip install -q requests
           if [ "${{ inputs.dry_run }}" = "true" ]; then python3 -u kabhi-socha/auto_topics.py --dry --batch 2; exit 0; fi

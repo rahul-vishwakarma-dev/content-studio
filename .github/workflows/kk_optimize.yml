@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main }
       - run: pip install -q requests && python3 tools/kk_topics.py --min-days 4 --batch 6
-        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", CF_ACCOUNT_ID: "${{ secrets.CF_ACCOUNT_ID }}", CF_API_TOKEN: "${{ secrets.CF_API_TOKEN }}" }
       - run: python3 tools/optimize_scripts.py --days 4
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
       - run: |
