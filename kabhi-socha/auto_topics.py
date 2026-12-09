@@ -11,7 +11,7 @@ import argparse, datetime, glob, json, os, re, sys, time
 import requests
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kk.factcheck import llm_json, fact_check, evidence, quotes_ok
+from kk.factcheck import llm_json, fact_check, evidence, quotes_ok, llm_available
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP_DIR = os.path.join(HERE, "episodes")
@@ -137,6 +137,8 @@ def main():
     print(f"queue: {len(ahead)} upcoming Shorts")
     if len(ahead) >= a.min_days * len(SLOTS) and not a.dry:
         return
+    import kk.factcheck as F
+    F.CF_MAX_CALLS = min(F.CF_MAX_CALLS, 10 if len(ahead) < 4 else 5)   # queue not urgent: spend less of the shared free allowance
     used = [e["title"].replace(" #shorts", "") for e in eps]
     seq = max(int(e["id"].split("_")[0]) for e in eps) + 1
     slots = next_slots(max(eps, key=slot_dt), a.batch)
@@ -145,6 +147,8 @@ def main():
     while made < a.batch and tries < a.batch * 3:
         if time.time() - t0 > a.budget_min * 60:
             print(f"time budget reached after {made} new episodes, stopping cleanly"); break
+        if not llm_available():
+            print("no AI quota left this run (Gemini + Cloudflare), stopping"); break
         tries += 1
         idea = llm_json(IDEA.format(used="; ".join(used[-80:])))
         if not idea or not idea.get("topic"): continue

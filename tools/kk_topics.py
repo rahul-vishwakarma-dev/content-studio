@@ -8,7 +8,7 @@ import datetime, glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import requests
-from kk.factcheck import llm_json, fact_check
+from kk.factcheck import llm_json, fact_check, llm_available
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BGS = ["palace", "forest", "divine", "night", "sky", "mountain", "river", "sea", "dawn", "battle", "fire"]
@@ -60,6 +60,8 @@ def main():
     used = [f"{e['title']} ({e.get('title_en', '')})" for e in eps]
     made = tries = 0
     while made < batch and tries < batch * 3:
+        if not llm_available():
+            print("no AI quota left this run, stopping"); break
         tries += 1
         x = llm_json(WRITE.format(used="; ".join(used[-120:]), jay=", ".join(JAY), bgs=", ".join(BGS)))
         lines = (x or {}).get("lines") or []
