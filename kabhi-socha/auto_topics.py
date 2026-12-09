@@ -11,7 +11,7 @@ import argparse, datetime, glob, json, os, re, sys, time
 import requests
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kk.factcheck import llm_json, fact_check, evidence
+from kk.factcheck import llm_json, fact_check, evidence, quotes_ok
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP_DIR = os.path.join(HERE, "episodes")
@@ -24,9 +24,9 @@ WRITE = """You write viral Hindi YouTube Shorts for the channel "Kabhi Socha?" (
 Topic = an everyday thing Indians see daily but never questioned (kitchen, trains, UPI/money, roads, phones, festivals, body, weather, shops).
 Psychology that must be in it:
 - Line 1 (hook, 1-2 s): a shocking, relatable question or contradiction. It must create a curiosity gap. No greeting, no "दोस्तों".
-- Line 2: deepen the mystery or bust a common belief ("ज़्यादातर लोग सोचते हैं... पर").
+- Line 2: deepen the mystery or bust a common belief ("ज़्यादातर लोग सोचते हैं... पर"), without adding a new fact.
 - Lines 3-4: the real answer, simple words, one concrete number or name the viewer can repeat to friends.
-- Line 5: one bonus surprise that makes people comment or share ("और असली कमाल ये है...").
+- Line 5: one bonus surprise FROM THE EVIDENCE that makes people comment or share ("और असली कमाल ये है...").
 Total spoken words in lines 1-5: 45-65 (the Short must be 25-30 s). HARD LIMIT: never more than 65 words, count them. Short punchy sentences, spoken Hindi, numbers written as words.
 Every fact must be true. No myths, no health advice, no politics, no religion, no brands making claims.
 Topic: {topic}
@@ -41,6 +41,7 @@ Reply JSON only:
  "cover": "<Hindi 2-4 word teaser shown big on the thumbnail, ends with ?>",
  "tags": ["3 English lowercase tags"],
  "desc": "<2 Hindi sentences: the answer in plain words>",
+ "proof": [{{"claim_en": "<each factual claim used anywhere above, in English>", "quote": "<the sentence from EVIDENCE that states it, copied exactly>"}}],
  "scenes": [
   {{"say": "<line 1>", "img": "<English photo prompt, realistic Indian setting, the exact subject clearly visible>"}},
   {{"say": "<line 2>", "img": "...", "badge": "<Hindi 2-5 words>", "color": "blue|coral|green|yellow"}},
@@ -72,6 +73,7 @@ Return the SAME JSON with only the "say" values of scenes 1-5 changed. JSON only
 def shorten(e):
     x = llm_json(SHORTEN.format(ep=json.dumps(e, ensure_ascii=False)), temp=0.3)
     if x and len(x.get("scenes") or []) == len(e["scenes"]):
+        x["proof"] = e.get("proof")
         print("   tightened:", sum(len(s["say"].split()) for s in e["scenes"][:5]), "->", sum(len(s.get("say", "").split()) for s in x["scenes"][:5]), "words")
         return x
     return None
@@ -158,7 +160,9 @@ def main():
         if bad: print("   skip (format):", bad); continue
         e["scenes"][-1]["say"] = CTA
         if e.get("mood") not in ("energetic", "mystery", "curious"): e["mood"] = "curious"
-        ep_json = json.dumps({"title": e["title"], "desc": e["desc"],
+        bad = quotes_ok(e.get("proof"), ev)
+        if bad: print("   skip (proof):", e["title"], "->", bad); used.append(e["title"]); continue
+        ep_json = json.dumps({"title": e["title"], "desc": e["desc"], "proof": e["proof"],
                               "scenes": [{k: v for k, v in x.items() if k != "img"} for x in e["scenes"]]}, ensure_ascii=False)
         fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
                         queries=[], ev=ev)
@@ -166,6 +170,7 @@ def main():
             print(f"   skip (fact-check via {fc['via']}):", e["title"], "->", fc.get("issue", "no answer"))
             used.append(e["title"]); continue   # don't let the writer offer the same topic again
         print(f"   fact-check ok via {fc['via']}")
+        e.pop("proof", None)
         e["checked_via"] = fc["via"]
         d, t = slots[made]
         e["id"] = f"{seq:02d}_{e['slug']}"; seq += 1

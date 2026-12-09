@@ -117,7 +117,7 @@ def _wget(base, params):
     return {}
 
 
-def _page(lang, title, keys, chars=5000):
+def _page(lang, title, keys, chars=7000):
     """Article text via the normal /wiki/ page (CDN-cached, not the rate-limited API), best-matching paragraphs first."""
     from urllib.parse import quote
     try:
@@ -139,7 +139,7 @@ def _page(lang, title, keys, chars=5000):
     return "\n".join(paras[i] for i in sorted(keep))
 
 
-def evidence(titles, claims_en="", limit=16000):
+def evidence(titles, claims_en="", limit=20000):
     keys = {w for w in re.findall(r"[a-z]{4,}", (claims_en or "").lower())} - {"that", "with", "this", "from", "they", "their", "which", "have"}
     out, seen = [], set()
     for t in [t for t in titles if t][:3]:
@@ -159,7 +159,8 @@ JUDGE = """You are a strict fact-checker. Below is a short Hindi video script an
 {rules}
 Use ONLY the evidence text, not your own memory. A claim is ok only if the evidence states it or directly implies it
 (numbers, names and causes must match). If any factual claim is missing from the evidence, contradicted, exaggerated or a
-popular myth, the script is NOT ok. Hooks, questions and the call-to-action are not claims.
+popular myth, the script is NOT ok. Not claims (ignore them): hook questions, the "most people think..." setup line, opinions
+like "amazing", and the call-to-action. Approximate wording is fine when the meaning matches the evidence.
 
 SCRIPT:
 {ep}
@@ -168,6 +169,20 @@ EVIDENCE:
 {ev}
 
 Reply JSON only: {{"ok": true}} or {{"ok": false, "issue": "<short reason, name the unsupported claim>"}}"""
+
+
+def _norm(t):
+    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+
+
+def quotes_ok(proof, ev):
+    """Every claim must come with a sentence copied from the evidence; returns '' or the first bad quote."""
+    if not proof: return "no proof quotes"
+    n = _norm(ev)
+    for p in proof:
+        q = _norm(p.get("quote") if isinstance(p, dict) else p)
+        if len(q) < 15 or q not in n: return f"quote not in evidence: {str(p)[:100]}"
+    return ""
 
 
 def fact_check(ep_json, *, search_prompt, rules, queries, claims_en="", ev=None):
