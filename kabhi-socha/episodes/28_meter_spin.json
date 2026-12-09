@@ -1,0 +1,54 @@
+{
+ "slug": "meter_spin",
+ "mood": "curious",
+ "title": "बिजली मीटर का डिस्क क्यों घूमता है? ⚡ #shorts",
+ "cover": "डिस्क का रहस्य?",
+ "tags": [
+  "electricity",
+  "physics",
+  "howworks"
+ ],
+ "desc": "इंडक्शन मोटर की फ़ील्ड डिस्क को घुमाती है, और मैग्नेट ब्रेक गति को नियंत्रित करता है। वोल्टेज कोइल केवल दो वाट लेता है, जो बिल में नहीं दिखता।",
+ "scenes": [
+  {
+   "say": "क्या आपने कभी सोचा बिजली मीटर का धातु डिस्क क्यों घूमता है?",
+   "img": "realistic Indian home interior, wall-mounted electricity meter with visible metal disc, daytime lighting"
+  },
+  {
+   "say": "ज़्यादातर लोग मानते हैं ये सिर्फ़ घड़ी जैसा भाग है, पर सच कुछ और है।",
+   "img": "close‑up of meter interior showing coils and disc, blurred background",
+   "badge": "सामान्य मान्यता",
+   "color": "blue"
+  },
+  {
+   "say": "वोल्टेज कोइल 90° देरी से करंट कोइल के साथ मिलकर दो‑फेज़ इंडक्शन मोटर बनाता है।",
+   "img": "illustration of two induction coils inside meter, labeled voltage and current coils",
+   "title": "इंडक्शन मोटर",
+   "sub": "TWO‑PHASE INDUCTION MOTOR"
+  },
+  {
+   "say": "फ़ील्ड एड्डी करंट बनाता, स्थायी मैग्नेट ब्रेक से गति को ऊर्जा के अनुपात में रखता है।",
+   "img": "metal disc with swirling eddy currents visualized, permanent magnet nearby",
+   "badge": "90° देरी",
+   "color": "coral"
+  },
+  {
+   "say": "और कमाल, वोल्टेज कोइल दो वाट लेता!",
+   "img": "tiny wattage meter icon next to voltage coil diagram",
+   "chips": [
+    "दो वाट",
+    "एड्डी करंट",
+    "स्थायी मैग्नेट"
+   ]
+  },
+  {
+   "say": "फॉलो करो, कभी सोचा!",
+   "img": "tiny wattage meter icon next to voltage coil diagram"
+  }
+ ],
+ "checked_via": "wikipedia",
+ "id": "28_meter_spin",
+ "date": "2026-12-10",
+ "time_ist": "13:00",
+ "description": "इंडक्शन मोटर की फ़ील्ड डिस्क को घुमाती है, और मैग्नेट ब्रेक गति को नियंत्रित करता है। वोल्टेज कोइल केवल दो वाट लेता है, जो बिल में नहीं दिखता।\n\nऐसी ही रोज़ की चीज़ों की छुपी वजह जानने के लिए @KabhiSochaOfficial को सब्सक्राइब करें 🔔\n\n#KabhiSocha #facts #hindifacts #didyouknow #electricity #physics #howworks #shorts"
+}
