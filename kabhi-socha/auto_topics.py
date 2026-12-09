@@ -38,6 +38,7 @@ Reply JSON only:
  "cover": "<Hindi 2-4 word teaser shown big on the thumbnail, ends with ?>",
  "tags": ["3 English lowercase tags"],
  "sources": ["2-3 exact English Wikipedia article titles that state these facts, e.g. Ethanethiol"],
+ "claims_en": "<every factual claim of the Short, in short plain English>",
  "desc": "<2 Hindi sentences: the answer in plain words>",
  "scenes": [
   {{"say": "<line 1>", "img": "<English photo prompt, realistic Indian setting, the exact subject clearly visible>"}},
@@ -146,13 +147,13 @@ def main():
         ep_json = json.dumps({"title": e["title"], "desc": e["desc"],
                               "scenes": [{k: v for k, v in x.items() if k != "img"} for x in e["scenes"]]}, ensure_ascii=False)
         fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
-                        queries=[*(e.get("sources") or [])[:3], " ".join(e.get("tags") or [])])
+                        queries=(e.get("sources") or [])[:3], claims_en=str(e.get("claims_en", "")))
         if not fc.get("ok"):
             print(f"   skip (fact-check via {fc['via']}):", e["title"], "->", fc.get("issue", "no answer"))
             used.append(e["title"]); continue   # don't let the writer offer the same topic again
         print(f"   fact-check ok via {fc['via']}")
         e["checked_via"] = fc["via"]
-        e.pop("sources", None)
+        e.pop("sources", None); e.pop("claims_en", None)
         d, t = slots[made]
         e["id"] = f"{seq:02d}_{e['slug']}"; seq += 1
         e["date"], e["time_ist"] = d, t

@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kk.gem import models
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={k}"
-CF_MODEL = os.environ.get("KK_LLM_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
+CF_MODEL = os.environ.get("KK_FACT_MODEL", "@cf/openai/gpt-oss-120b")   # writes Hindi + reasons far better than llama-3.3
 UA = {"User-Agent": "KathaKoshBot/1.0 (automated fact-check; github actions)"}
 _dead = {"search": False, "gemini": False}
 
@@ -70,20 +70,32 @@ def gemini(prompt, *, search=False, temp=0.9, timeout=60):
     return None
 
 
+def _cf_text(res):
+    if isinstance(res, dict) and "response" in res:
+        return res["response"]
+    if isinstance(res, dict) and res.get("choices"):
+        return res["choices"][0]["message"].get("content") or ""
+    if isinstance(res, dict) and res.get("output"):   # Responses API shape
+        return "".join(c.get("text", "") for o in res["output"] if o.get("type") == "message" for c in o.get("content", []))
+    return res if isinstance(res, str) else json.dumps(res)
+
+
 def cloudflare(prompt, *, temp=0.7):
     acc, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
     if not (acc and tok):
         return None
-    try:
-        r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}",
-                          headers={"Authorization": f"Bearer {tok}"}, timeout=120,
-                          json={"messages": [{"role": "system", "content": "Reply with one JSON object only."},
-                                             {"role": "user", "content": prompt}], "max_tokens": 3000, "temperature": temp})
-        if not r.ok: print("   cloudflare", r.status_code, r.text[:200]); return None
-        res = r.json()["result"]["response"]
-        return res if isinstance(res, dict) else first_json(res)
-    except Exception as ex:
-        print("   cloudflare error:", str(ex)[:120]); return None
+    for _ in range(2):
+        try:
+            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}",
+                              headers={"Authorization": f"Bearer {tok}"}, timeout=180,
+                              json={"messages": [{"role": "system", "content": "Reply with one JSON object only, no other text."},
+                                                 {"role": "user", "content": prompt}], "max_tokens": 6000, "temperature": temp})
+            if not r.ok: print("   cloudflare", r.status_code, r.text[:200]); time.sleep(5); continue
+            res = _cf_text(r.json().get("result"))
+            return res if isinstance(res, dict) else first_json(res)
+        except Exception as ex:
+            print("   cloudflare error:", str(ex)[:120]); time.sleep(3)
+    return None
 
 
 def llm_json(prompt, *, temp=0.9):
@@ -105,25 +117,42 @@ def _wget(base, params):
     return {}
 
 
-def _wiki(lang, query, n=2, chars=4000):
-    base = f"https://{lang}.wikipedia.org/w/api.php"
-    s = _wget(base, {"action": "query", "list": "search", "srsearch": query, "srlimit": n})
-    titles = [h["title"] for h in s.get("query", {}).get("search", [])]
-    if not titles: return []
-    p = _wget(base, {"action": "query", "prop": "extracts", "explaintext": 1, "titles": "|".join(titles), "redirects": 1})
-    return [(f"{lang}:{pg['title']}", pg.get("extract", "")[:chars]) for pg in p.get("query", {}).get("pages", {}).values()
-            if pg.get("extract")]
+def _page(lang, title, keys, chars=5000):
+    """Article text via the normal /wiki/ page (CDN-cached, not the rate-limited API), best-matching paragraphs first."""
+    from urllib.parse import quote
+    try:
+        r = requests.get(f"https://{lang}.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}", headers=UA, timeout=25)
+        if r.status_code != 200: print("   wikipedia page", r.status_code, title); return None
+    except Exception as ex:
+        print("   wikipedia page error:", str(ex)[:100]); return None
+    paras = []
+    for m in re.finditer(r"<(p|li)\b[^>]*>(.*?)</\1>", r.text, re.S):
+        t = re.sub(r"\[\d+\]|\[[a-z]\]", "", re.sub(r"<[^>]+>", "", m.group(2)))
+        t = re.sub(r"\s+", " ", t.replace("&#160;", " ").replace("&amp;", "&")).strip()
+        if len(t) > 60: paras.append(t)
+    if not paras: return None
+    score = lambda t: sum(k in t.lower() for k in keys)
+    keep, size = [], 0
+    for i in sorted(range(len(paras)), key=lambda i: (i > 0, -score(paras[i]), i)):   # lead paragraph, then most relevant
+        if size > chars: break
+        keep.append(i); size += len(paras[i])
+    return "\n".join(paras[i] for i in sorted(keep))
 
 
-def evidence(queries, langs=("en", "hi"), limit=16000):
-    seen, out, size = set(), [], 0
-    for q in [q for q in queries if q][:4]:
-        for lang in langs:
-            for title, txt in _wiki(lang, q):
-                if title in seen: continue
-                seen.add(title); out.append(f"### {title}\n{txt}"); size += len(txt)
-                if size > limit: return "\n\n".join(out)
-    return "\n\n".join(out)
+def evidence(titles, claims_en="", limit=16000):
+    keys = {w for w in re.findall(r"[a-z]{4,}", (claims_en or "").lower())} - {"that", "with", "this", "from", "they", "their", "which", "have"}
+    out, seen = [], set()
+    for t in [t for t in titles if t][:3]:
+        txt = _page("en", t, keys)
+        if not txt:   # title not exact: one search call to find it
+            hits = _wget("https://en.wikipedia.org/w/api.php", {"action": "query", "list": "search", "srsearch": t, "srlimit": 1})
+            hit = [h["title"] for h in hits.get("query", {}).get("search", [])]
+            t = hit[0] if hit else t
+            txt = _page("en", t, keys) if hit else None
+        if txt and t not in seen:
+            seen.add(t); out.append(f"### Wikipedia: {t}\n{txt}")
+        time.sleep(1)
+    return "\n\n".join(out)[:limit]
 
 
 JUDGE = """You are a strict fact-checker. Below is a short Hindi video script and EVIDENCE copied from Wikipedia.
@@ -141,12 +170,12 @@ EVIDENCE:
 Reply JSON only: {{"ok": true}} or {{"ok": false, "issue": "<short reason, name the unsupported claim>"}}"""
 
 
-def fact_check(ep_json, *, search_prompt, rules, queries):
-    """ep_json: the script as a JSON string. Returns {"ok": bool, "issue": str, "via": str}."""
+def fact_check(ep_json, *, search_prompt, rules, queries, claims_en=""):
+    """ep_json: the script as a JSON string; queries: English Wikipedia titles. Returns {"ok", "issue", "via"}."""
     fc = gemini(search_prompt, search=True, temp=0)
     if fc is not None:
         return {**fc, "via": "google-search"}
-    ev = evidence(queries)
+    ev = evidence(queries, claims_en)
     if len(ev) < 400:
         return {"ok": False, "issue": "no Wikipedia evidence found for " + ", ".join(q for q in queries if q)[:120], "via": "wikipedia"}
     fc = llm_json(JUDGE.format(rules=rules, ep=ep_json, ev=ev), temp=0)

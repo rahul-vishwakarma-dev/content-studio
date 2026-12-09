@@ -26,7 +26,7 @@ Rules:
 Reply JSON only:
 {{"title": "<Hindi 2-4 words>", "title_en": "<English 2-4 words>", "subtitle": "<Hindi 2-4 words>",
  "hook_en": "<ENGLISH CAPS HOOK, 4-8 words, wrap 2 key words in *stars*>", "yt_en": "<English Title Case hook, 3-6 words>",
- "summary_en": "<one English sentence>", "sources": ["2-3 exact English Wikipedia article titles that tell this story"], "tags": ["#a", "#b", "#c", "#d", "#e"], "jay": "<one of: {jay}>",
+ "summary_en": "<one English sentence>", "sources": ["2-3 exact English Wikipedia article titles that tell this story"], "claims_en": "<every claim of the reel in short plain English>", "tags": ["#a", "#b", "#c", "#d", "#e"], "jay": "<one of: {jay}>",
  "lines": [{{"text": "<Hindi>", "en": "<short English, 2 key words in *stars*>", "bg": "<one of: {bgs}>"}}, ...5 items]}}"""
 
 CHECK = """Fact-check this Hindi mythology reel strictly using Google Search. Every claim must appear in the Ramayana, Mahabharata,
@@ -68,7 +68,7 @@ def main():
             print("   skip (format)", len(lines), words); continue
         ep_json = json.dumps({"title": x["title"], "lines": [l["text"] for l in lines]}, ensure_ascii=False)
         fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
-                        queries=[*(x.get("sources") or [])[:3], x.get("title_en", "")])
+                        queries=(x.get("sources") or [])[:3] or [x.get("title_en", "")], claims_en=str(x.get("claims_en", "")))
         if not fc.get("ok"):
             print(f"   skip (fact-check via {fc['via']}):", x["title"], fc.get("issue", "no answer"))
             used.append(f"{x['title']} ({x.get('title_en', '')})"); continue
