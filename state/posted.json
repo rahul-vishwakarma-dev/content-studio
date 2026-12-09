@@ -20,8 +20,8 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 25,
-   "telegram": 16
+   "zernio": 27,
+   "telegram": 17
   }
  },
  "03_hanuman_bhookh": {
@@ -1523,7 +1523,8 @@
  },
  "40_yaksha_prashna": {
   "platforms": [
-   "instagram"
+   "instagram",
+   "telegram"
   ],
   "log": [
    {
@@ -1531,8 +1532,34 @@
     "provider": "zernio",
     "at": "2026-12-09T03:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-09T03:36:14.298596+00:00"
    }
   ],
-  "posted_at": "2026-12-09T03:30:00+00:00"
+  "posted_at": "2026-12-09T03:36:14.298596+00:00"
+ },
+ "35_bhishma": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-09T13:30:00+00:00",
+    "scheduled": true
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-09T13:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-09T13:30:00+00:00"
  }
 }
