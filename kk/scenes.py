@@ -130,7 +130,7 @@ def _cf_image(prompt, seed, ref=None):
 def _poll_image(prompt, seed):
     import urllib.parse
     url = (f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}"
-           f"?width=1080&height=1920&model=flux&nologo=true&seed={seed}")
+           f"?width=1080&height=1920&model=flux&nologo=true&safe=true&seed={seed}")   # safe=true: Pollinations' NSFW filter
     r = requests.get(url, headers={"Authorization": "Bearer " + os.environ["POLLINATIONS_TOKEN"], "User-Agent": "kathakosh-bot"}, timeout=180)
     r.raise_for_status()
     return r.content
