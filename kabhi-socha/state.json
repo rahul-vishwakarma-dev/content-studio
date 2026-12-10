@@ -155,9 +155,15 @@
   "provider": "buffer"
  },
  "27_plane_safed_lakeer": {
-  "url": "buffer-scheduled:6b13276b8375ebce2d812a94",
+  "url": "https://www.youtube.com/shorts/G8EjCnGy4Qk",
   "slot": "2026-12-05T13:00:00+05:30",
   "posted_at": "2026-12-04T20:49:47+00:00",
+  "provider": "buffer"
+ },
+ "28_meter_spin": {
+  "url": "https://www.youtube.com/shorts/yfMz0ZSKqAQ",
+  "slot": "2026-12-10T13:00:00+05:30",
+  "posted_at": "2026-12-10T07:31:06+00:00",
   "provider": "buffer"
  }
 }
