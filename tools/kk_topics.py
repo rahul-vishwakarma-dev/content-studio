@@ -17,6 +17,11 @@ JAY = ["जय श्री राम", "जय श्री कृष्ण", "
 WRITE = """You write one Hindi Instagram Reel / YouTube Short for "Katha Kosh": little-known stories from Ramayana, Mahabharata,
 Puranas. Audience: Indian Hindus 18-40. What performs best: a SHOCKING little-known fact as the hook (e.g. "Shiva had a daughter",
 "Ravana taught Lakshman", "Hanuman had a son"), not "why/how" questions.
+Channel data (Dec 2026): rare stories most people have never heard got 700-1,400 views ("Ravan wasn't his real name",
+"Krishna married Aravan", "Hanuman wrote his own Ramayan"); famous stories everyone already knows got only 100-200
+(Eklavya's thumb, Lakshman Rekha, Ram Setu, Arjun and the fish eye, Kaliya, Govardhan, Prahlad, Dhruv, Sanjeevani, Bhishma's vow).
+So pick a story the average viewer has NOT heard, or a little-known twist inside a known story.
+One complete story per reel: no "part 1/2", no cliffhanger that needs another reel.
 Rules:
 - 5 spoken lines in Devanagari Hindi, total 45-58 words. Line 1 (hook) max 12 words, states the shocking fact with energy.
   The twist must be clear by line 2-3. Respectful tone. No greetings, no "दोस्तों", no filler opener ("क्या आपको पता है?", "बहुत कम लोग जानते हैं", "सुनकर यकीन नहीं होगा") - line 1 starts with the fact itself.
@@ -46,18 +51,53 @@ def slot_dt(e):
 def main():
     min_days = float(sys.argv[sys.argv.index("--min-days") + 1]) if "--min-days" in sys.argv else 4
     batch = int(sys.argv[sys.argv.index("--batch") + 1]) if "--batch" in sys.argv else 6
-    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("CF_API_TOKEN")):
-        print("no GEMINI_API_KEY / CF_API_TOKEN"); return
     eps = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))]
+    parked = sorted(glob.glob(os.path.join(ROOT, "episodes", "parked", "*.json")))
     now = datetime.datetime.now(IST)
     ahead = [e for e in eps if slot_dt(e) > now]
     print(f"queue: {len(ahead)} upcoming reels")
     if len(ahead) >= min_days * 2:
         return
+    try:
+        if os.environ.get("GEMINI_API_KEY") or os.environ.get("CF_API_TOKEN"):
+            refill(eps, batch, parked)
+        else:
+            print("no GEMINI_API_KEY / CF_API_TOKEN")
+    finally:
+        unpark_if_needed(parked)
+
+
+def unpark_if_needed(parked, hours=36):
+    """Never let a slot go empty: if the AI refill could not write enough new stories, bring back parked
+    (older, well-known-story) episodes for the next slots. Better a famous story than no post."""
+    eps = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))]
+    now = datetime.datetime.now(IST)
+    soon = [e for e in eps if now < slot_dt(e) <= now + datetime.timedelta(hours=hours)]
+    need = max(0, int(hours // 12) - len(soon))
+    left = [p for p in parked if os.path.exists(p)]
+    if not need or not left:
+        return
+    last = max(eps, key=slot_dt)
+    d, sl = datetime.date.fromisoformat(last["date"]), last.get("slot", "pm")
+    if slot_dt(last) < now:   # queue ran dry: restart from the next slot that is still ahead
+        d, sl = now.date() - datetime.timedelta(days=1), "pm"
+    for p in left:
+        if need <= 0: break
+        while True:
+            sl, d = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
+            if slot_dt({"date": d.isoformat(), "slot": sl}) > now + datetime.timedelta(hours=1): break
+        ep = json.load(open(p)); ep["date"], ep["slot"] = d.isoformat(), sl
+        json.dump(ep, open(os.path.join(ROOT, "episodes", os.path.basename(p)), "w"), ensure_ascii=False, indent=1)
+        os.remove(p); need -= 1
+        print(f"   unparked {ep['id']} for {d} {sl} (AI refill was short)")
+
+
+def refill(eps, batch, parked):
+    now = datetime.datetime.now(IST)
     last = max(eps, key=slot_dt)
     d, sl = datetime.date.fromisoformat(last["date"]), last.get("slot", "pm")
     seq = max(int(e["id"].split("_")[0]) for e in eps) + 1
-    used = [f"{e['title']} ({e.get('title_en', '')})" for e in eps]
+    used = [f"{e['title']} ({e.get('title_en', '')})" for e in eps + [json.load(open(p)) for p in parked]]
     made = tries = 0
     while made < batch and tries < batch * 3:
         if not llm_available():
@@ -75,6 +115,8 @@ def main():
             print(f"   skip (fact-check via {fc['via']}):", x["title"], fc.get("issue", "no answer"))
             used.append(f"{x['title']} ({x.get('title_en', '')})"); continue
         sl, d = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
+        while slot_dt({"date": d.isoformat(), "slot": sl}) < now + datetime.timedelta(hours=1):   # queue ran dry: skip slots already gone
+            sl, d = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
         slug = re.sub(r"[^a-z0-9]+", "_", x.get("title_en", "katha").lower()).strip("_")[:24] or "katha"
         segs = [{"text": l["text"].strip(), "en": l.get("en", ""), "bg": l.get("bg") if l.get("bg") in BGS else "divine"} for l in lines]
         segs[0]["hook"] = True

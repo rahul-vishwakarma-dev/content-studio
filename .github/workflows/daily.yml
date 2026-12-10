@@ -30,13 +30,11 @@ on:
           - 06_shabri
           - 07_ravan_seekh
           - 08_kevat
-          - 09_nagpash
           - 10_jatayu
           - 11_bharat
           - 12_sanjeevani
           - 13_vibhishan
           - 14_tairte_patthar
-          - 15_dhanush_bhang
           - 16_sindoor
           - 17_bal_hanuman_surya
           - 18_ram_mudrika
@@ -60,30 +58,9 @@ on:
           - 36_abhimanyu
           - 37_krishna_sudama
           - 38_matsya_netra
-          - 39_geeta_karm
           - 40_yaksha_prashna
           - 41_barbarik
-          - 42_govardhan
           - 43_kaliya
-          - 44_yashoda_brahmand
-          - 45_ganesh_sir
-          - 46_ganesh_parikrama
-          - 47_prahlad
-          - 48_dhruv
-          - 49_neelkanth
-          - 50_ganga_avtaran
-          - 51_savitri
-          - 52_nachiketa
-          - 53_kaikeyi_vardan
-          - 54_sampati
-          - 55_luv_kush
-          - 56_sugriv_mitrata
-          - 57_hanuman_lanka_pravesh
-          - 58_ram_naam_mahima
-          - 59_shabri_guru
-          - 60_draupadi_raksha
-          - 61_shiv_parvati
-          - 62_ram_rajyabhishek
           - 63_vishnu_netra
           - 64_ashwatthama
           - 65_shanta
@@ -153,7 +130,7 @@ jobs:
           KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
           KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
           KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am,pm' }}
-          KK_YT_SLOTS: ${{ vars.KK_YT_SLOTS || 'pm' }}
+          KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
@@ -178,7 +155,7 @@ jobs:
       KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
       KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
       KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am,pm' }}
-      KK_YT_SLOTS: ${{ vars.KK_YT_SLOTS || 'pm' }}
+      KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
       UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
