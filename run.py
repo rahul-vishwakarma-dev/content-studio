@@ -14,8 +14,8 @@ Schedule rules
   is still due for YouTube.
 - An overdue katha is still posted up to KK_MAX_LATE_DAYS (default 3) after its slot;
   older ones are not posted late.
-- YouTube gets the evening (pm) katha only by default (KK_YT_SLOTS), Instagram both
-  (KK_IG_SLOTS), so the free YouTube posts last the month.
+- YouTube and Instagram both get the morning and evening katha (KK_YT_SLOTS / KK_IG_SLOTS).
+  Zernio has no monthly post cap; capped providers (Upload-Post) are still counted by KK_CAPS.
 - Providers that aren't set up (no secret) are skipped.
 - Free-plan budgets are counted per provider per month (KK_CAPS, e.g.
   "upload-post:10"). A provider at its cap is skipped; if every provider
@@ -145,8 +145,18 @@ def platform_has_room(st, plat):
 
 def platform_slots(plat):
     env = {"instagram": "KK_IG_SLOTS", "youtube": "KK_YT_SLOTS", "telegram": "KK_TG_SLOTS", "threads": "KK_TH_SLOTS"}[plat]
-    default = {"instagram": "am,pm", "youtube": "pm", "telegram": "am,pm", "threads": "am,pm"}[plat]
+    default = {"instagram": "am,pm", "youtube": "am,pm", "telegram": "am,pm", "threads": "am,pm"}[plat]
     return [x.strip() for x in os.environ.get(env, default).split(",") if x.strip()]
+
+
+YT_AM_SINCE = os.environ.get("KK_YT_AM_SINCE", "2026-12-11")  # morning reels go to YouTube from this date (older ones are not posted late)
+
+
+def slot_ok(ep, plat):
+    sl = ep.get("slot", "pm")
+    if plat == "youtube" and sl == "am" and ep["date"] < YT_AM_SINCE:
+        return False
+    return sl in platform_slots(plat)
 
 
 def last_post_at(st, plat):
@@ -182,7 +192,7 @@ def due_work(st):
         if slot_dt(ep) > now:
             if slot_dt(ep) - now <= LEAD:
                 have = set(st.get(ep["id"], {}).get("platforms", []))
-                early = [p for p in wanted_platforms() if p not in have and ep.get("slot", "pm") in platform_slots(p)
+                early = [p for p in wanted_platforms() if p not in have and slot_ok(ep, p)
                          and any(configured(pr) and provider_has_room(st, pr) and linked(st, pr, p) for pr in providers_for(p) if pr in SCHEDULERS)]
                 if early:
                     out.append((ep, early))
@@ -194,7 +204,7 @@ def due_work(st):
                     and platform_has_room(st, "youtube") and spaced(st, "youtube"):
                 backlog.append((ep, ["youtube"]))
             continue
-        missing = [p for p in wanted_platforms() if p not in have and ep.get("slot", "pm") in platform_slots(p)
+        missing = [p for p in wanted_platforms() if p not in have and slot_ok(ep, p)
                    and platform_has_room(st, p) and spaced(st, p)]
         if missing:
             out.append((ep, missing))

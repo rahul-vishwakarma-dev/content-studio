@@ -55,6 +55,9 @@ Reply JSON only:
 IDEA = """Suggest ONE topic for "Kabhi Socha?", a Hindi YouTube Shorts channel for Indians (18-35): an everyday thing people in
 India see daily but never questioned (kitchen, trains, UPI/money, roads, phones, festivals, body, weather, shops). It needs a
 surprising, true answer that English Wikipedia explains clearly. No health advice, politics, religion or brand claims.
+What our viewers watch most (channel data, Dec 2026): things in ordinary Indian daily life at home, on trains/roads, with
+phones and money (e.g. "why the phone network drops in a lift" 928 views, "why stones under railway tracks" 546, "why water
+bottles have an expiry date" 488). Topics about planes, pens and keyboards got only 40-140 views. Prefer daily-life India.
 Do NOT repeat or closely resemble any of these existing topics: {used}
 Reply JSON only: {{"topic": "<the question in English>", "answer_en": "<the answer in 2-3 English sentences, with the key fact>",
  "sources": ["2-3 exact English Wikipedia article titles that explain it, e.g. Ethanethiol"]}}"""
@@ -97,6 +100,20 @@ def valid(e):
         if re.search(r"[a-zA-Z]{4,}", s["say"]): return "English in voice line"
     if not all(e.get(k) for k in ("title", "cover", "desc")): return "missing title/cover/desc"
     return ""
+
+
+STOP = set("के की का को में से है हैं क्यों क्या ये यह वो होता होती होते और पर एक भी नहीं कैसे बनती बनता लगती लगता जाता जाती करता करते".split())
+
+
+def key_words(title):
+    """Content words of a Hindi title, for spotting the same topic asked in other words."""
+    return {w for w in re.findall(r"[\u0900-\u097F]+|[A-Za-z0-9]+", title.replace("#shorts", "")) if w not in STOP and len(w) > 1}
+
+
+def near_duplicate(title, used):
+    """Same topic again (e.g. "पेन के ढक्कन में छेद" vs "बालपॉइंट पेन के कैप में छेद"): 2+ shared content words."""
+    k = key_words(title)
+    return next((u for u in used if len(k & key_words(u)) >= 2), None)
 
 
 def episodes():
@@ -165,6 +182,8 @@ def main():
         if bad and bad.endswith(" words") and int(bad.split()[0]) > 75:
             e = shorten(e) or e; bad = valid(e)   # newer Gemini models write long: one tightening pass instead of throwing the topic away
         if bad: print("   skip (format):", bad); continue
+        dup = near_duplicate(e["title"], used)
+        if dup: print("   skip (same topic as):", e["title"], "~", dup); used.append(e["title"]); continue
         e["scenes"][-1]["say"] = CTA
         if e.get("mood") not in ("energetic", "mystery", "curious"): e["mood"] = "curious"
         bad = quotes_ok(e.get("proof"), ev)
