@@ -114,13 +114,16 @@ def voice(e, work):
 
 # ---------------------------------------------------------------- images
 def matches(im, want):
-    """Gemini vision: does this photo clearly show what the scene is about? (ok, issue). Never blocks if unavailable."""
+    """Gemini vision gate for every scene photo: on topic, clean and safe. (ok, issue).
+    BLOCKS when the check can't run: an unchecked image is never posted."""
     import base64, io, requests
     key = os.environ.get("GEMINI_API_KEY")
-    if not key: return True, ""
+    if not key: return False, "image check unavailable (no GEMINI_API_KEY)"
     b = io.BytesIO(); r = im.copy(); r.thumbnail((576, 1024)); r.convert("RGB").save(b, "JPEG", quality=85)
-    q = ("You check stock photos for a Hindi explainer Short. The scene must clearly show: " + want +
-         ". Reject if the main subject is missing or a different object, if there is visible text/logo/watermark, or if it looks broken. "
+    q = ("You check stock photos for a family-friendly Hindi explainer Short. The scene must clearly show: " + want +
+         ". Reject if ANY of these: the main subject is missing or a different object; any visible text, logo or watermark; "
+         "it looks broken; any sexual, suggestive or revealing content, swimwear/lingerie, glamour or model-style posing; "
+         "any person who is not needed for the scene (object scenes must have no people); violence, gore or anything unsafe for kids. "
          'Reply JSON only: {"ok": true} or {"ok": false, "issue": "<short>"}')
     body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
@@ -128,10 +131,11 @@ def matches(im, want):
         try:
             resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
             if resp.ok:
-                d = json.loads(resp.json()["candidates"][0]["content"]["parts"][0]["text"]); return bool(d.get("ok", True)), d.get("issue", "")
+                d = json.loads(resp.json()["candidates"][0]["content"]["parts"][0]["text"]); return d.get("ok") is True, d.get("issue", "")
+            print("   qa", m, resp.status_code)
         except Exception as ex:
             print("   qa error:", str(ex)[:100])
-    return True, ""
+    return False, "image check unavailable (Gemini busy/out of quota)"
 
 
 def images(e, pub):
@@ -139,6 +143,7 @@ def images(e, pub):
     from kk import scenes
     d = os.path.join(pub, "img"); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     base = sum(map(ord, e["id"])) % 997
+    reused = False
     for i, s in enumerate(e["scenes"]):
         best = None
         prompts = [s["img"], re.sub(r"\b(hand|hands|finger|fingers|person|man|woman|people|child|blood|knife|pin|password|card)\b", "", s["img"], flags=re.I)
@@ -152,12 +157,13 @@ def images(e, pub):
                     print(f"  image {i}: prompt refused ({str(ex)[:90]}), trying safer wording")
             if im is None:
                 continue
-            ok, issue = matches(im, s["img"]); best = best or im
+            ok, issue = matches(im, s["img"])   # only an image that PASSED the check is ever used
             print(f"  image {i} try {k + 1}: {'ok' if ok else 'redraw - ' + issue}")
             if ok: best = im; break
-        if best is None and i > 0:   # last resort: reuse the previous scene's photo rather than fail the whole Short
+        if best is None and i > 0 and not reused:   # at most one scene may reuse the previous (approved) photo
+            reused = True
             shutil.copy(os.path.join(d, f"{i - 1:02d}.jpg"), os.path.join(d, f"{i:02d}.jpg")); continue
-        if best is None: raise RuntimeError(f"scene {i} image failed on every service (Cloudflare + Pollinations)")
+        if best is None: raise RuntimeError(f"scene {i}: no image passed the on-topic/safety check, not posting")
         best.convert("RGB").save(os.path.join(d, f"{i:02d}.jpg"), quality=93)
     missing = [i for i in range(len(e["scenes"])) if not os.path.exists(os.path.join(d, f"{i:02d}.jpg"))]
     if missing: raise RuntimeError(f"scene images missing: {missing}")
