@@ -165,5 +165,11 @@
   "slot": "2026-12-10T13:00:00+05:30",
   "posted_at": "2026-12-10T07:31:06+00:00",
   "provider": "buffer"
+ },
+ "29_ceiling_fan": {
+  "url": "https://www.youtube.com/shorts/vudlHT4Ng3U",
+  "slot": "2026-12-10T19:00:00+05:30",
+  "posted_at": "2026-12-10T14:20:14+00:00",
+  "provider": "buffer"
  }
 }
