@@ -136,17 +136,20 @@ def _poll_image(prompt, seed):
     return r.content
 
 
+_CF_OUT = [False]
+
+
 def draw(prompt, seed, ref=None):
     errs = []
     for attempt in range(3):
         if errs and "flagged" in errs[-1]: break
-        if _cf()[0]:
+        if _cf()[0] and not _CF_OUT[0]:
             try:
                 return _fit(_cf_image(prompt, seed, ref))
             except Exception as e:
                 errs.append(str(e))
-                if "4006" in str(e) or "daily" in str(e).lower():  # free allocation used up
-                    break
+                if "4006" in str(e) or "daily" in str(e).lower():  # free allocation used up: Pollinations for the rest of the run
+                    _CF_OUT[0] = True; print("   cloudflare image allowance used up -> Pollinations")
         if os.environ.get("POLLINATIONS_TOKEN"):
             try:
                 return _fit(_poll_image(prompt, seed))

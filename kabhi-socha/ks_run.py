@@ -157,6 +157,7 @@ def images(e, pub):
             if ok: best = im; break
         if best is None and i > 0:   # last resort: reuse the previous scene's photo rather than fail the whole Short
             shutil.copy(os.path.join(d, f"{i - 1:02d}.jpg"), os.path.join(d, f"{i:02d}.jpg")); continue
+        if best is None: raise RuntimeError(f"scene {i} image failed on every service (Cloudflare + Pollinations)")
         best.convert("RGB").save(os.path.join(d, f"{i:02d}.jpg"), quality=93)
     missing = [i for i in range(len(e["scenes"])) if not os.path.exists(os.path.join(d, f"{i:02d}.jpg"))]
     if missing: raise RuntimeError(f"scene images missing: {missing}")
