@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 37,
+   "zernio": 38,
    "telegram": 24,
    "upload-post": 1
   }
@@ -279,7 +279,8 @@
  "23_kumbhkaran": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -291,9 +292,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-13T11:01:10.372767+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-13T05:21:11.739277+00:00"
    }
   ],
-  "posted_at": "2026-11-13T11:01:10.372767+00:00"
+  "posted_at": "2026-12-13T05:21:11.739277+00:00"
  },
  "07_ravan_seekh": {
   "platforms": [
