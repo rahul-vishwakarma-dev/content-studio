@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 38,
+   "zernio": 39,
    "telegram": 24,
    "upload-post": 1
   }
@@ -329,7 +329,8 @@
  "24_angad_pair": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -341,9 +342,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-14T10:26:31.639408+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-13T13:54:41.593609+00:00"
    }
   ],
-  "posted_at": "2026-11-14T10:26:31.639408+00:00"
+  "posted_at": "2026-12-13T13:54:41.593609+00:00"
  },
  "08_kevat": {
   "platforms": [
