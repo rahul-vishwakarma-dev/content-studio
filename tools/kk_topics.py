@@ -3,7 +3,7 @@ python tools/kk_topics.py [--min-days 4] [--batch 6]
 Format follows what performed best (insights Nov 2026): one shocking little-known fact as the hook, ~45-58 spoken words,
 twist by line 2-3, closing comment question. A separate fact-check (Gemini + Google Search while that quota lasts,
 else an evidence check against Wikipedia, see kk/factcheck.py) confirms every claim; anything not confirmed is dropped."""
-import datetime, glob, json, os, re, sys
+import datetime, glob, json, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -99,7 +99,10 @@ def refill(eps, batch, parked):
     seq = max(int(e["id"].split("_")[0]) for e in eps) + 1
     used = [f"{e['title']} ({e.get('title_en', '')})" for e in eps + [json.load(open(p)) for p in parked]]
     made = tries = 0
+    t0 = time.time()
     while made < batch and tries < batch * 3:
+        if time.time() - t0 > 8 * 60:   # the optimiser job has 15 min and still has to tighten scripts after this
+            print(f"time budget reached after {made} new stories, stopping cleanly"); break
         if not llm_available():
             print("no AI quota left this run, stopping"); break
         tries += 1

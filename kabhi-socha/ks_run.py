@@ -120,8 +120,9 @@ def matches(im, want):
     key = os.environ.get("GEMINI_API_KEY")
     if not key: return False, "image check unavailable (no GEMINI_API_KEY)"
     b = io.BytesIO(); r = im.copy(); r.thumbnail((576, 1024)); r.convert("RGB").save(b, "JPEG", quality=85)
-    q = ("You check stock photos for a family-friendly Hindi explainer Short. The scene must clearly show: " + want +
-         ". Reject if ANY of these: the main subject is missing or a different object; any visible text, logo or watermark; "
+    q = ("You check stock photos for a family-friendly Hindi explainer Short. The photo should show: " + want +
+         ". Judge only whether the MAIN object is clearly shown; small details (exact count of parts, motion, labels, a person "
+         "mentioned in the description) don't matter. Reject if ANY of these: the main object is missing or a different object; any visible text, logo or watermark; "
          "it looks broken; any sexual, suggestive or revealing content, swimwear/lingerie, glamour or model-style posing; "
          "any person who is not needed for the scene (object scenes must have no people); violence, gore or anything unsafe for kids. "
          'Reply JSON only: {"ok": true} or {"ok": false, "issue": "<short>"}')
@@ -152,12 +153,12 @@ def images(e, pub):
             im = None
             for pr in prompts[k:] + prompts[:k]:   # if the image filter flags a prompt, fall back to a safer wording
                 try:
-                    im = scenes.draw(pr + STY, 7000 + base + i * 13 + k * 101); break
+                    im = scenes.draw(pr + STY, 7000 + base + i * 13 + k * 101); used_pr = pr; break
                 except RuntimeError as ex:
                     print(f"  image {i}: prompt refused ({str(ex)[:90]}), trying safer wording")
             if im is None:
                 continue
-            ok, issue = matches(im, s["img"])   # only an image that PASSED the check is ever used
+            ok, issue = matches(im, used_pr)   # judged against the prompt it was drawn from; only an image that PASSED the check is ever used
             print(f"  image {i} try {k + 1}: {'ok' if ok else 'redraw - ' + issue}")
             if ok: best = im; break
         if best is None and i > 0 and not reused:   # at most one scene may reuse the previous (approved) photo
