@@ -1,0 +1,58 @@
+{
+ "id": "93_arjuna_was_killed",
+ "title": "अर्जुन का वध",
+ "title_en": "Arjuna Was Killed",
+ "subtitle": "पुत्र बभ्रुवाहन की कथा",
+ "hook_en": "ARJUN WAS *KILLED* BY HIS OWN *SON*",
+ "yt_title": "When Arjun Was Killed 😲 | अर्जुन का वध #shorts",
+ "summary": "Arjuna was slain in battle by his own son Babruvahana, but was revived with a mystical gem by Ulupi to absolve him of a curse.\nअजेय योद्धा अर्जुन को उनके अपने ही बेटे बभ्रुवाहन ने मार गिराया।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#mahabharata",
+  "#arjuna",
+  "#babruvahana",
+  "#hindumythology",
+  "#unknownfacts"
+ ],
+ "segments": [
+  {
+   "text": "अजेय योद्धा अर्जुन को उनके अपने ही बेटे बभ्रुवाहन ने मार गिराया।",
+   "en": "The invincible warrior Arjun was *killed* by his own *son* Babruvahana.",
+   "bg": "battle",
+   "hook": true
+  },
+  {
+   "text": "अश्वमेध यज्ञ में बभ्रुवाहन ने पिता का घोड़ा रोक लिया।",
+   "en": "During the Ashvamedha sacrifice, Babruvahana *captured* his father's *horse*.",
+   "bg": "forest"
+  },
+  {
+   "text": "भीषण युद्ध में बेटे के दिव्य तीर से अर्जुन वीरगति पा गए।",
+   "en": "In fierce combat, the son's divine arrow *slayed* mighty *Arjun*.",
+   "bg": "battle"
+  },
+  {
+   "text": "तब नागकन्या उलूपी ने नागमणि से उन्हें पुनर्जीवित किया।",
+   "en": "Then Naga princess Ulupi *revived* him using a mystical *gem*.",
+   "bg": "divine"
+  },
+  {
+   "text": "यह लीला भीष्म के वध से लगे श्राप को मिटाने हेतु थी।",
+   "en": "This was arranged to *liberate* Arjun from Bhishma's death *curse*.",
+   "bg": "divine"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-16",
+ "slot": "am",
+ "opt": 1,
+ "auto": true
+}
