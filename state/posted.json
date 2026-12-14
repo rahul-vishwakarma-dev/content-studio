@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 39,
+   "zernio": 40,
    "telegram": 24,
    "upload-post": 1
   }
@@ -379,7 +379,8 @@
  "25_valmiki": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -391,9 +392,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-15T10:57:38.189963+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-14T05:56:49.561454+00:00"
    }
   ],
-  "posted_at": "2026-11-15T10:57:38.189963+00:00"
+  "posted_at": "2026-12-14T05:56:49.561454+00:00"
  },
  "63_vishnu_netra": {
   "platforms": [
