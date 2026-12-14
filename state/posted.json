@@ -20,9 +20,9 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 40,
-   "telegram": 24,
-   "upload-post": 1
+   "zernio": 43,
+   "telegram": 25,
+   "upload-post": 2
   }
  },
  "03_hanuman_bhookh": {
@@ -1740,5 +1740,51 @@
    }
   ],
   "posted_at": "2026-12-12T18:27:24.739051+00:00"
+ },
+ "44_yashoda_brahmand": {
+  "platforms": [
+   "instagram",
+   "telegram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "upload-post",
+    "at": "2026-12-14T19:37:41.026355+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-14T19:38:03.304456+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-14T19:38:07.716266+00:00"
+   }
+  ],
+  "posted_at": "2026-12-14T19:38:07.716266+00:00"
+ },
+ "45_ganesh_sir": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-15T03:30:00+00:00",
+    "scheduled": true
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-15T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-15T03:30:00+00:00"
  }
 }
