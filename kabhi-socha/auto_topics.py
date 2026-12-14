@@ -58,7 +58,8 @@ surprising, true answer that English Wikipedia explains clearly. No health advic
 What our viewers watch most (channel data, Dec 2026): things in ordinary Indian daily life at home, on trains/roads, with
 phones and money (e.g. "why the phone network drops in a lift" 928 views, "why stones under railway tracks" 546, "why water
 bottles have an expiry date" 488). Topics about planes, pens and keyboards got only 40-140 views. Prefer daily-life India.
-Do NOT repeat or closely resemble any of these existing topics: {used}
+Do NOT repeat or closely resemble any of these existing topics, and pick a DIFFERENT everyday object than these (e.g. no more
+ceiling fans, gas cylinders or steel utensils if they are listed): {used}
 Reply JSON only: {{"topic": "<the question in English>", "answer_en": "<the answer in 2-3 English sentences, with the key fact>",
  "sources": ["2-3 exact English Wikipedia article titles that explain it, e.g. Ethanethiol"]}}"""
 
@@ -116,6 +117,31 @@ def near_duplicate(title, used):
     return next((u for u in used if len(k & key_words(u)) >= 2), None)
 
 
+def slug_key(slug):
+    """English subject of a slug: 'ceiling_fans' -> {'ceiling', 'fan'}."""
+    return {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in str(slug).lower().split("_") if len(w) > 2}
+
+
+def same_subject(slug, slugs):
+    """'38_ceiling_fans' and '39_ceiling_fans' are the same subject; so is 'gas_stove' vs 'gas_stoves'."""
+    k = slug_key(slug)
+    return next((x for x in slugs if k and (k <= slug_key(x) or slug_key(x) <= k)), None)
+
+
+HINDI = """You are a strict Hindi copy editor for a YouTube channel. Check this Short's Hindi (title, cover, desc and every "say" line).
+Reject if any word is misspelled or garbled (e.g. "ब्राशन" for "बर्तन", "डेखे" for "देखे"), if a sentence is ungrammatical or unnatural
+for a native Hindi speaker, or if the title is vague (e.g. just "क्या आपने कभी सोचा है?") and doesn't name the thing.
+{ep}
+Reply JSON only: {{"ok": true}} or {{"ok": false, "issue": "<short>"}}"""
+
+
+def hindi_ok(e):
+    x = llm_json(HINDI.format(ep=json.dumps({k: e[k] for k in ("title", "cover", "desc")} | {"say": [s["say"] for s in e["scenes"][:5]]},
+                                            ensure_ascii=False)), temp=0)
+    if x is None: return "Hindi check unavailable"
+    return "" if x.get("ok") is True else (x.get("issue") or "Hindi not ok")
+
+
 def episodes():
     return [json.load(open(f)) for f in sorted(glob.glob(os.path.join(EP_DIR, "*.json")))]
 
@@ -156,7 +182,8 @@ def main():
         return
     import kk.factcheck as F
     F.CF_MAX_CALLS = min(F.CF_MAX_CALLS, 10 if len(ahead) < 4 else 5)   # queue not urgent: spend less of the shared free allowance
-    used = [e["title"].replace(" #shorts", "") for e in eps]
+    used = [e["title"].replace(" #shorts", "") for e in eps] + [e["topic_en"] for e in eps if e.get("topic_en")]
+    slugs = [e["id"].split("_", 1)[1] for e in eps[-60:]]   # recent subjects (same subject again = skip)
     seq = max(int(e["id"].split("_")[0]) for e in eps) + 1
     slots = next_slots(max(eps, key=slot_dt), a.batch)
     made, tries = 0, 0
@@ -182,8 +209,12 @@ def main():
         if bad and bad.endswith(" words") and int(bad.split()[0]) > 75:
             e = shorten(e) or e; bad = valid(e)   # newer Gemini models write long: one tightening pass instead of throwing the topic away
         if bad: print("   skip (format):", bad); continue
-        dup = near_duplicate(e["title"], used)
+        dup = near_duplicate(e["title"], used) or same_subject(e["slug"], slugs)
         if dup: print("   skip (same topic as):", e["title"], "~", dup); used.append(e["title"]); continue
+        core = re.sub(r"[^\u0900-\u097F ]", "", e["title"]).strip()
+        if len(core) < 12 or "कभी सोचा" in core: print("   skip (vague title):", e["title"]); continue
+        bad = hindi_ok(e)
+        if bad: print("   skip (Hindi):", e["title"], "->", bad); used.append(e["title"]); continue
         e["scenes"][-1]["say"] = CTA
         if e.get("mood") not in ("energetic", "mystery", "curious"): e["mood"] = "curious"
         bad = quotes_ok(e.get("proof"), ev)
@@ -198,6 +229,7 @@ def main():
         print(f"   fact-check ok via {fc['via']}")
         e.pop("proof", None)
         e["checked_via"] = fc["via"]
+        e["topic_en"] = idea["topic"]
         d, t = slots[made]
         e["id"] = f"{seq:02d}_{e['slug']}"; seq += 1
         e["date"], e["time_ist"] = d, t
@@ -207,7 +239,7 @@ def main():
         e["title"] = e["title"] + " #shorts"
         if a.dry: print(json.dumps(e, ensure_ascii=False, indent=1))
         else: json.dump(e, open(os.path.join(EP_DIR, e["id"] + ".json"), "w"), ensure_ascii=False, indent=1)
-        used.append(e["title"]); made += 1
+        used.append(e["title"]); slugs.append(e["slug"]); made += 1
         print(f"   + {e['id']}  {d} {t}  {e['title']}")
     print(f"added {made} episodes")
     left = len(ahead) + made
