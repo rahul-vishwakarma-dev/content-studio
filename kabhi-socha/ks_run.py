@@ -14,7 +14,7 @@ sys.path.insert(0, REPO)
 STATE = os.path.join(ROOT, "state.json")
 REM = os.path.join(ROOT, "remotion")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-MAX_LATE = datetime.timedelta(days=float(os.environ.get("KS_MAX_LATE_DAYS", "2")))
+MAX_LATE = datetime.timedelta(hours=float(os.environ.get("KS_MAX_LATE_HOURS", "6")))   # older missed slots are moved to the end of the queue by the refill job (Buffer allows only 2 YouTube posts/day)
 # GitHub often runs scheduled jobs hours late, so we make each Short early and let Buffer publish it at the exact slot.
 LEAD = datetime.timedelta(hours=float(os.environ.get("KS_LEAD_HOURS", "12")))
 STY = ", ultra realistic cinematic photograph, 9:16 vertical, shallow depth of field, rich color grade, high detail, no text, no watermark, no logo"
@@ -331,8 +331,10 @@ def main():
             used = prov; blocked.pop(prov, None); break
         except Exception as ex:
             errs.append(f"{prov}: {ex}"); print("  !!", prov, "failed:", str(ex)[:300])
-            if prov != "buffer" and any(h in str(ex).lower() for h in ("monthly", "quota", "limit of", "exceed", "upgrade", "remaining this period")):
+            if prov != "buffer" and any(h in str(ex).lower() for h in ("monthly", "quota", "limit of", "exceed", "upgrade", "remaining this period", "free plan")):
                 blocked[prov] = datetime.datetime.now(datetime.timezone.utc).isoformat(); json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
+    if not url and any("maximum number of posts" in x for x in errs):   # YouTube's 2-a-day cap via Buffer: not a pipeline failure
+        print("::warning::Buffer: today's 2 YouTube posts are already scheduled; this Short waits for the next free slot"); return
     if not url:
         raise RuntimeError("all providers failed: " + " | ".join(errs))
     st[e["id"]] = {"url": url, "slot": slot(e).isoformat(), "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": used}

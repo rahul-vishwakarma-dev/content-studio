@@ -142,6 +142,23 @@ def hindi_ok(e):
     return "" if x.get("ok") is True else (x.get("issue") or "Hindi not ok")
 
 
+def requeue_missed(hours=6):
+    """Unposted Shorts whose slot passed more than `hours` ago move to the end of the queue, so a missed day
+    doesn't push every later Short late (Buffer only takes 2 YouTube posts a day)."""
+    st_path = os.path.join(HERE, "state.json")
+    st = json.load(open(st_path)) if os.path.exists(st_path) else {}
+    now = datetime.datetime.now(IST)
+    eps = episodes()
+    missed = sorted((e for e in eps if e["id"] not in st and slot_dt(e) + datetime.timedelta(hours=hours) < now), key=slot_dt)
+    if not missed: return
+    rest = [e for e in eps if e not in missed]
+    last = max(rest, key=slot_dt) if rest else {"date": now.date().isoformat(), "time_ist": SLOTS[-1]}
+    for e, (d, t) in zip(missed, next_slots(last, len(missed))):
+        print(f"   requeue missed {e['id']}: {e['date']} {e['time_ist']} -> {d} {t}")
+        e["date"], e["time_ist"] = d, t
+        json.dump(e, open(os.path.join(EP_DIR, e["id"] + ".json"), "w"), ensure_ascii=False, indent=1)
+
+
 def episodes():
     return [json.load(open(f)) for f in sorted(glob.glob(os.path.join(EP_DIR, "*.json")))]
 
@@ -174,6 +191,7 @@ def main():
     a = ap.parse_args()
     if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("CF_API_TOKEN")):
         print("no GEMINI_API_KEY / CF_API_TOKEN, skipping refill"); return
+    requeue_missed()
     eps = episodes()
     now = datetime.datetime.now(IST)
     ahead = [e for e in eps if slot_dt(e) > now]
