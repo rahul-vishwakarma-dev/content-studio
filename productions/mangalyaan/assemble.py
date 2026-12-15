@@ -1,5 +1,6 @@
 # Mangalyaan edit: rendered shots + voice -> the finished Short.
 #   python productions/mangalyaan/assemble.py [--preview]      (--preview: allow missing frames, holds the last one)
+#   UPTO=352 python productions/mangalyaan/assemble.py --preview   (only the first 352 edit frames)
 # 1. voice sped to TEMPO (natural Shorts pace), cut points = start of each shot's script line (voice/words.json)
 # 2. each shot trimmed to its cut length from out/toon3d/mangalyaan/frames/<shot>/
 # 3. grade (bloom + vignette), then 2D overlays: word-group captions, month counter (06), end-card text (12)
@@ -34,6 +35,8 @@ end = (words[-1][2] + 0.9) / TEMPO
 bounds = [round(s * FPS) for s in starts] + [round(end * FPS)]
 EDIT = [(CUT_AT[i][0], bounds[i], bounds[i + 1]) for i in range(len(CUT_AT))]
 NTOT = bounds[-1]
+UPTO = int(os.environ.get('UPTO', 0))   # preview of the opening only: keep the first UPTO edit frames
+if UPTO: EDIT = [(s, a, min(b, UPTO)) for s, a, b in EDIT if a < UPTO]
 print('edit:', ', '.join(f'{s} {b - a}f' for s, a, b in EDIT), f'= {NTOT} frames, {NTOT / FPS:.2f} s')
 
 # ---------------------------------------------------------------- 2+3. frames: trim, grade, overlays
@@ -57,6 +60,10 @@ if cur: groups.append(cur)
 G = [(g[0][1] / TEMPO, (groups[i + 1][0][1] / TEMPO) if i + 1 < len(groups) else end, g) for i, g in enumerate(groups)]
 END_CARD_T = starts[-1]
 
+# captions sit below the faces: space shots mid-frame, character shots over the torsos (above the Shorts UI zone ~1540)
+SHOTSET = {'01': 'space', '02': 'pad', '04': 'space', '05': 'space', '06': 'space', '07b': 'space', '12': 'space'}
+CAP_Y = {'space': 1170, 'pad': 1400, None: 1400}
+
 def text_center(d, y, s, f, fill, stroke=10):
     tw = d.textlength(s, font=f); d.text(((W - tw) / 2, y), s, font=f, fill=fill, stroke_width=stroke, stroke_fill=INK)
 
@@ -66,9 +73,10 @@ def overlay(img, n, shot, local):
         for a, b, g in G:
             if a <= t < b:
                 toks = [w[0].upper().rstrip(',') for w in g]; f = CAP
-                while sum(d.textlength(x_ + ' ', font=f) for x_ in toks) > 990: f = FONTS.setdefault(f.size - 6, font(f.size - 6))
-                widths = [d.textlength(x_ + ' ', font=f) for x_ in toks]
-                x = (W - sum(widths) + d.textlength(' ', font=f)) / 2; y = 1170
+                gap = lambda f: 0.28 * f.size + 22          # word gap clears the 11 px ink stroke on both words
+                while sum(d.textlength(x_, font=f) + gap(f) for x_ in toks) - gap(f) > 990: f = FONTS.setdefault(f.size - 6, font(f.size - 6))
+                widths = [d.textlength(x_, font=f) + gap(f) for x_ in toks]
+                x = (W - sum(widths) + gap(f)) / 2; y = CAP_Y.get(SHOTSET.get(shot), 1170)
                 for (w, tok, wd) in zip(g, toks, widths):
                     on = w[1] / TEMPO <= t < (w[2] / TEMPO + 0.08)
                     d.text((x, y), tok, font=f, fill=YELLOW if on else WHITE, stroke_width=11, stroke_fill=INK); x += wd
