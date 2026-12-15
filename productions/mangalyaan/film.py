@@ -9,20 +9,20 @@ import os, sys, math, random
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'studio', 'toon3d')))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# (shot, set, seconds, script line it covers)
-EDL = [('01', 'mars', 5.6, 'India reached Mars... for less than the cost of a Hollywood movie about space.'),
-       ('02', 'pad', 8.0, "In 2013, India's big rocket had failed twice. The smaller one wasn't strong enough to throw a probe to Mars."),
-       ('03', 'room', 2.1, 'So ISRO got clever.'),
-       ('04', 'earth', 7.8, 'The probe circled Earth and fired its engine again and again, each loop wider than the last, like a slingshot.'),
-       ('05', 'earth', 4.0, 'Then one big push, and it was off to Mars.'),
-       ('06', 'deep', 2.5, 'Ten months in the dark.'),
-       ('07', 'room', 4.2, 'September 2014. One last engine burn. If it failed, the probe would fly right past Mars.'),
-       ('07b', 'mars', 2.0, '(the burn)'),
-       ('08', 'room', 3.0, 'It worked.'),
-       ('09', 'room', 6.6, 'India became the first Asian country to orbit Mars, and the first nation ever to do it on its very first try.'),
-       ('10', 'room', 5.4, 'Total cost? About seventy-three million dollars. Less than the movie Gravity.'),
-       ('11', 'room', 4.6, 'It was built for six months. It lasted almost eight years.'),
-       ('12', 'mars', 2.9, 'Follow for more stories like this.')]
+# (shot, set, seconds, script line it covers). Seconds = voice cut points (voice at 1.08x) + 0.3 s handle; see assemble.py
+EDL = [('01', 'mars', 5.0, 'India reached Mars... for less than the cost of a Hollywood movie about space.'),
+       ('02', 'pad', 7.3, "In 2013, India's big rocket had failed twice. The smaller one wasn't strong enough to throw a probe to Mars."),
+       ('03', 'room', 2.2, 'So ISRO got clever.'),
+       ('04', 'earth', 7.7, 'The probe circled Earth and fired its engine again and again, each loop wider than the last, like a slingshot.'),
+       ('05', 'earth', 3.2, 'Then one big push, and it was off to Mars.'),
+       ('06', 'deep', 1.8, 'Ten months in the dark.'),
+       ('07', 'room', 3.9, 'September 2014. One last engine burn. If it failed, the probe would fly right past Mars.'),
+       ('07b', 'mars', 3.7, '(the burn)'),
+       ('08', 'room', 4.4, 'It worked.'),
+       ('09', 'room', 3.8, 'India became the first Asian country to orbit Mars, and the first nation ever to do it on its very first try.'),
+       ('10', 'room', 5.3, 'Total cost? About seventy-three million dollars. Less than the movie Gravity.'),
+       ('11', 'room', 4.0, 'It was built for six months. It lasted almost eight years.'),
+       ('12', 'mars', 3.1, 'Follow for more stories like this.')]
 SHOTS = {s: dict(set=st, dur=d, line=l) for s, st, d, l in EDL}
 FPS = 30
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'list'
@@ -257,7 +257,7 @@ def build_pad():
     W['puffs'] = []
     pm = puff_mat()
     for i in range(10):
-        p = ball(f'puff{i}', 1.0, (0, 0, -50), pm, None, seg=24); hybrid.hull(p, 0.03); W['puffs'].append(p)
+        p = ball(f'puff{i}', 0.42, (0, 0, -50), pm, None, seg=24); hybrid.hull(p, 0.03); W['puffs'].append(p)
     return W
 
 def puffs(W, rk, t, t0, rate=0.12, n=10, life=1.4, grow=1.6):
@@ -336,7 +336,7 @@ def act(C, W, t):
     elif SHOT == '07b':
         flame(W['probe'], seg(t, 0.15, 0.35), t)
     elif SHOT == '04':
-        slot = 7.4 / len(APO); i = min(len(APO) - 1, int(t / slot)); u = min(1.0, (t - i * slot) / slot)
+        slot = (DUR - 0.3) / len(APO); i = min(len(APO) - 1, int(t / slot)); u = min(1.0, (t - i * slot) / slot)
         for k, o in enumerate(W['rings']):
             o.data.bevel_factor_end = 1.0 if k < i else (u if k == i else 0.0); o.hide_render = k > i or (k == i and u < 0.01)
         th = math.pi + math.tau * u; p = ring_pos(i, th); v = ring_pos(i, th + 0.01) - p
@@ -351,18 +351,18 @@ def act(C, W, t):
         W['probe']['root'].rotation_euler = (math.radians(70), math.radians(10 * t), math.radians(40 + 4 * t))
     elif SHOT == '02':
         d = C['dev']; big, small = W['big'], W['small']
-        if t < 4.0:   # big rocket: lights, coughs, dies, tilts; Dev hopeful -> shocked -> facepalm
+        if t < 3.7:   # big rocket: lights, coughs, dies, tilts; Dev hopeful -> shocked -> facepalm
             on = seg(t, 0.35, 0.5) * (1 - seg(t, 1.45, 1.6)) * (0.6 + 0.4 * abs(math.sin(t * 23)))
             big['root'].hide_render = False; small['root'].location.z = 1.1
             big['flame'].hide_render = on < 0.05; big['flame'].scale = (max(on, 0.01),) * 3
             sh = wobble(t, 41, 0.012) * seg(t, 0.8, 0.9) * (1 - seg(t, 1.6, 1.7)); tilt = math.radians(3.5) * seg(t, 1.6, 2.2)
             big['root'].rotation_euler = (sh, tilt + sh, 0)
             puffs(W, big, t, 0.4, rate=0.13, n=10, life=1.6, grow=2.2)
-            if t < 2.6:   put(d, P_LOOKUP, ('fist', 'fist'), expr='smiling', gaze=(0.2, 0.9))
-            elif t < 2.9: put(d, P_LOOKUP, ('open', 'open'), expr='surprised', gaze=(0.0, 0.8))
-            else:         put(d, hybrid.blend(P_LOOKUP, P_FACEPALM, seg(t, 2.9, 3.15)), ('fist', 'open'), expr='confused', blink=1.0 if t > 3.15 else 0.0)
+            if t < 2.3:   put(d, P_LOOKUP, ('fist', 'fist'), expr='smiling', gaze=(0.2, 0.9))
+            elif t < 2.6: put(d, P_LOOKUP, ('open', 'open'), expr='surprised', gaze=(0.0, 0.8))
+            else:         put(d, hybrid.blend(P_LOOKUP, P_FACEPALM, seg(t, 2.6, 2.85)), ('fist', 'open'), expr='confused', blink=1.0 if t > 2.85 else 0.0)
         else:         # small rocket: lights, strains up a little, sinks back; Dev shrugs
-            u = t - 4.0
+            u = t - 3.7
             on = seg(u, 0.2, 0.4) * (1 - seg(u, 3.0, 3.3)) * (0.85 + 0.15 * abs(math.sin(u * 29)))
             small['flame'].hide_render = on < 0.05; small['flame'].scale = (max(on, 0.01),) * 3
             lift = 0.45 * seg(u, 0.6, 1.8) * (1 - seg(u, 2.4, 3.2))
@@ -421,16 +421,16 @@ def act(C, W, t):
         put(a, hybrid.blend(P_IDLE, Pa, seg(t, 0.2, 0.5)), ('fist', 'fist'), expr='confident' if t < 3.0 else 'happy', blink=1.0 if 1.3 < t < 1.38 or 4.6 < t < 4.68 else 0.0)
     elif SHOT == '10':   # cost: Dev double-take at the bars, then laughs; Asha shrugs, wink
         d, a = C['dev'], C['asha']
-        if t < 1.2:   put(d, P_IDLE, ('fist', 'fist'), expr='neutral', gaze=(-0.3, 0.6))
-        elif t < 1.6: put(d, P_IDLE, ('open', 'open'), expr='surprised', mouth='O', gaze=(0.0, 0.3))
+        if t < 3.3:   put(d, P_IDLE, ('fist', 'fist'), expr='smiling', gaze=(-0.3, 0.6) if t < 1.5 else (0.2, 0.2))
+        elif t < 3.7: put(d, P_IDLE, ('open', 'open'), expr='surprised', mouth='O', gaze=(0.0, 0.3))
         else:         put(d, dict(P_IDLE, spine=(-6 * abs(math.sin(t * 5)), 0, 0)), ('fist', 'fist'), expr='happy', mouth=talk(t, 10))
         put(a, hybrid.blend(P_IDLE, P_SHRUG, seg(t, 2.0, 2.4)), ('fist', 'fist') if t < 2.0 else ('open', 'open'),
-            **(dict(expr='confident', wink='R') if 3.2 < t < 3.7 else dict(expr='smiling' if t < 2.0 else 'confident')))
+            **(dict(expr='confident', wink='R') if 3.9 < t < 4.4 else dict(expr='smiling' if t < 2.0 else 'confident')))
     elif SHOT == '11':   # 6 months -> 8 years: Asha proud, Dev wipes a happy tear (hand to face), they grin at each other
         d, a = C['dev'], C['asha']
-        put(a, hybrid.blend(P_IDLE, P_HIPS, seg(t, 0.2, 0.5)), ('fist', 'fist'), expr='smiling' if t < 2.2 else 'happy', gaze=(0.0, 0.0) if t < 2.2 else (0.8, 0.0))
-        Pd = hybrid.blend(P_IDLE, P_FACEPALM, 0.65 * seg(t, 0.6, 0.9) * (1 - seg(t, 1.9, 2.2)))
-        put(d, Pd, ('fist', 'open'), expr='happy', blink=1.0 if 0.9 < t < 1.9 else 0.0, gaze=(0.0, 0.0) if t < 2.2 else (-0.8, 0.0))
+        put(a, hybrid.blend(P_IDLE, P_HIPS, seg(t, 0.2, 0.5)), ('fist', 'fist'), expr='smiling' if t < 1.8 else 'happy', gaze=(0.0, 0.0) if t < 3.3 else (0.8, 0.0))
+        Pd = hybrid.blend(P_IDLE, P_FACEPALM, 0.65 * seg(t, 1.8, 2.1) * (1 - seg(t, 3.0, 3.3)))
+        put(d, Pd, ('fist', 'open'), expr='happy', blink=1.0 if 2.1 < t < 3.0 else 0.0, gaze=(0.0, 0.0) if t < 3.3 else (-0.8, 0.0))
 
 # ===================================================================== CAMERAS (one lens per shot, always moving)
 CAM = None
@@ -444,35 +444,35 @@ def camera(t):
         hybrid.set_ink_scale(ink)
     V = Vector
     if SHOT == '01':
-        if t < 2.8: u = seg(t, 0, 2.8); put_cam(V((-3.6, -7.0, -0.7)).lerp(V((-3.1, -6.1, -0.55)), u), (0.3, 0.0, 0.5), 30, ink=1.2)
-        else:       u = seg(t, 2.8, 5.6); put_cam(V((3.8, -4.6, -0.4)).lerp(V((3.3, -4.0, -0.5)), u), (0.0, 0.2, 0.2), 32, ink=1.1)
+        if t < 2.9: u = seg(t, 0, 2.9); put_cam(V((-3.6, -7.0, -0.7)).lerp(V((-3.1, -6.1, -0.55)), u), (0.3, 0.0, 0.5), 30, ink=1.2)
+        else:       u = seg(t, 2.9, DUR); put_cam(V((5.6, -6.6, -0.3)).lerp(V((5.0, -6.0, -0.4)), u), (0.0, 0.3, -0.2), 32, ink=1.1)
     elif SHOT == '07b':
-        u = seg(t, 0, 2.0); sh = V((wobble(t, 31, 0.03), 0, wobble(t, 37, 0.03))) * seg(t, 0.15, 0.35)
+        u = seg(t, 0, DUR); sh = V((wobble(t, 31, 0.03), 0, wobble(t, 37, 0.03))) * seg(t, 0.15, 0.35)
         put_cam(V((-5.2, -3.2, 0.4)).lerp(V((-4.6, -2.8, 0.35)), u) + sh, (0.4, 0.4, -0.3), 34, ink=1.2)
     elif SHOT == '12':
-        u = seg(t, 0, 2.9); put_cam(V((-9.0, -15.0, 1.2)).lerp(V((-8.2, -13.8, 1.0)), u), (1.5, 6.0, -2.5), 30, ink=1.2)
+        u = seg(t, 0, DUR); put_cam(V((-9.0, -15.0, 1.2)).lerp(V((-8.2, -13.8, 1.0)), u), (1.5, 6.0, -2.5), 30, ink=1.2)
     elif SHOT == '04':
-        u = seg(t, 0, 7.6); put_cam(V((3.4, -12.5, 11.0)).lerp(V((4.6, -17.5, 15.5)), u), V((-0.3, 4.5, -1.0)).lerp(V((-0.3, 7.5, -1.0)), u), 26, ink=1.3)
+        u = seg(t, 0, DUR); put_cam(V((3.4, -12.5, 11.0)).lerp(V((4.6, -17.5, 15.5)), u), V((-0.3, 4.5, -1.0)).lerp(V((-0.3, 7.5, -1.0)), u), 26, ink=1.3)
     elif SHOT == '05':
-        p = W['probe']['root'].location.copy(); put_cam(p + V((5.5, -4.5, 2.2)) + V((0.0, 0.0, 0.3 * t)), p + V((-1.0, 0.6, -0.2)), 30, ink=1.2)
+        p = W['probe']['root'].location.copy(); put_cam(p + V((5.5, -5.5, 2.4)) + V((0.0, 0.0, 0.3 * t)), p + V((-2.5, 1.5, -0.8)), 26, ink=1.2)
     elif SHOT == '06':
         a = math.radians(-40 + 12 * t); put_cam(V((math.sin(a) * 6.5, -math.cos(a) * 6.5, 1.5)), (0, 0, 0), 32, ink=1.1)
     elif SHOT == '02':
-        if t < 2.2:   u = seg(t, 0, 2.2); put_cam(V((-8.5, -9.5, 1.0)).lerp(V((-8.0, -8.8, 1.1)), u), (-4.0, 6.0, 4.6), 24, ink=1.3)
-        elif t < 4.0: u = seg(t, 2.2, 4.0); put_cam(V((-0.6, -4.6, 1.35)).lerp(V((-0.7, -4.2, 1.4)), u), (-2.2, 6.0, 3.0), 30, 4.0, 3.7, ink=1.0)
-        else:         u = seg(t, 4.0, 8.0); put_cam(V((0.6, -5.2, 1.3)).lerp(V((0.9, -4.7, 1.35)), u), (4.0, 6.0, 3.4), 28, 4.0, 4.4, ink=1.0)
+        if t < 1.9:   u = seg(t, 0, 1.9); put_cam(V((-8.5, -9.5, 1.0)).lerp(V((-8.0, -8.8, 1.1)), u), (-4.0, 6.0, 4.6), 24, ink=1.3)
+        elif t < 3.7: u = seg(t, 1.9, 3.7); put_cam(V((-0.6, -4.6, 1.35)).lerp(V((-0.7, -4.2, 1.4)), u), (-2.2, 6.0, 3.0), 30, 4.0, 3.7, ink=1.0)
+        else:         u = seg(t, 3.7, DUR); put_cam(V((0.6, -5.2, 1.3)).lerp(V((0.9, -4.7, 1.35)), u), (4.0, 6.0, 3.4), 28, 4.0, 4.4, ink=1.0)
     elif SHOT == '03':
-        u = seg(t, 0, 2.1); put_cam(V((0.55, -2.7, 1.45)).lerp(V((0.45, -2.4, 1.48)), u), (-0.55, 1.5, 1.55), 32, 4.0, 2.9, ink=0.95)
+        u = seg(t, 0, DUR); put_cam(V((0.55, -2.7, 1.45)).lerp(V((0.45, -2.4, 1.48)), u), (-0.55, 1.5, 1.55), 32, 4.0, 2.9, ink=0.95)
     elif SHOT == '07':
-        u = seg(t, 0, 4.2); put_cam(V((0.28, -3.15, 1.4)).lerp(V((0.16, -2.6, 1.42)), u), (-0.1, 5.8, 2.45), 36, 4.0, 3.0, ink=0.95)
+        u = seg(t, 0, DUR); put_cam(V((0.28, -3.15, 1.4)).lerp(V((0.16, -2.6, 1.42)), u), (-0.1, 5.8, 2.45), 36, 4.0, 3.0, ink=0.95)
     elif SHOT == '08':
         u = seg(t, 0.35, 0.95); put_cam(V((-0.3, -2.8, 1.18)).lerp(V((-0.25, -2.5, 1.12)), u), (0.05, 3.0, 2.05 + 0.15 * u), 30, 4.0, 2.9, ink=1.0)
     elif SHOT == '09':
-        u = seg(t, 0, 6.6); put_cam(V((0.1, -3.6, 1.3)).lerp(V((0.0, -3.0, 1.35)), u), (-0.05, 5.8, 2.7), 32, 4.0, 3.3, ink=1.0)
+        u = seg(t, 0, DUR); put_cam(V((0.1, -3.6, 1.3)).lerp(V((0.0, -3.0, 1.35)), u), (-0.05, 5.8, 2.7), 32, 4.0, 3.3, ink=1.0)
     elif SHOT == '10':
-        u = seg(t, 0, 5.4); put_cam(V((-1.6, -2.9, 1.3)).lerp(V((-1.45, -2.55, 1.32)), u), (0.6, 5.8, 2.6), 34, 4.0, 3.2, ink=0.95)
+        u = seg(t, 0, DUR); put_cam(V((-0.75, -3.0, 1.38)).lerp(V((-0.65, -2.65, 1.4)), u), (0.5, 5.8, 2.6), 34, 4.0, 3.2, ink=0.95)
     elif SHOT == '11':
-        u = seg(t, 0, 4.6); put_cam(V((1.3, -2.9, 1.3)).lerp(V((1.15, -2.55, 1.32)), u), (-0.8, 5.8, 2.6), 34, 4.0, 3.2, ink=0.95)
+        u = seg(t, 0, DUR); put_cam(V((0.7, -3.0, 1.38)).lerp(V((0.6, -2.65, 1.4)), u), (-0.7, 5.8, 2.6), 34, 4.0, 3.2, ink=0.95)
 
 # ===================================================================== BUILD + RENDER
 C = {}
