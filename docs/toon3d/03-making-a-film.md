@@ -14,7 +14,7 @@ SPP=12 PCT=50 ~/bpyenv/bin/python studio/toon3d/examples/lineup.py   # must rend
 ## 1. Script and voice
 - Check every fact against a source. Keep the facts table in the film's README.
 - Shorts run 30–60 s, with the hook in the first 1–2 seconds.
-- Voice: ElevenLabs, with the voice chosen per channel (Bobble History: Adrian). **Ask before spending credits.**
+- Voice: ElevenLabs, with the voice set in `episode.json` (English cartoon channel: Adam premade, generated only with `ELEVENLABS_API_KEY_2` through the "Animation · voice" workflow). **Ask before spending credits.**
 - Keep the word timings (ElevenLabs alignment). They drive cuts and lip-sync; see 05-scaling for the planned auto lip-sync.
 
 ## 2. Shot plan

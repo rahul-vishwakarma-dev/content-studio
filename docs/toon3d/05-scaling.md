@@ -1,6 +1,6 @@
 # 5. Scaling roadmap
 
-Goal: many films and many channels (Tiger vs Tractor, then Bobble History and others) without rebuilding anything. Each item is additive and keeps rule 2: Petya stays pixel-identical.
+Goal: many films and many channels (Tiger vs Tractor first, then more true-story cartoons) without rebuilding anything. Each item is additive and keeps rule 2: Petya stays pixel-identical.
 
 ## Phase A: grow the asset library (now)
 | Step | What | Why |
@@ -25,7 +25,7 @@ Goal: many films and many channels (Tiger vs Tractor, then Bobble History and ot
 |---|---|
 | C1 | **Regression CI.** A GitHub workflow on `studio/toon3d/**` that renders `hybrid_test.py` + `lineup.py` at low res and compares against stored PNGs (PSNR > 40 dB), the same golden-frame rule as ARCHITECTURE.md |
 | C2 | **Per-film workflow** `.github/workflows/<film>.yml` (manual dispatch only, own concurrency group) to render previews on GitHub runners |
-| C3 | **Channel hook-up.** Once a channel (e.g. Bobble History) has a cadence, add `channels/<channel>/` with posting, reusing the shared publishers |
+| C3 | **Channel hook-up.** Once the new English cartoon channel has a cadence, add `channels/<channel>/` with posting, reusing the shared publishers |
 
 ## Conventions that keep it scalable
 - The engine never imports a production. Productions import the engine through the `sys.path` line in the template.
