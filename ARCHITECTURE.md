@@ -18,13 +18,28 @@ studio/                    shared, channel-agnostic library (never imports a cha
                            telegram, media hosts (from kk/)
   data/supabase.py         one client for every channel (channels table keyed)     ⏳ phase 3
   assets/                  shared fonts, music beds, SFX (small files only)
-productions/               one folder per animated film on toon3d (_template = start here)
+productions/               one folder per animated film on toon3d (_template = start here)    ✅
+docs/                      long-lived bibles (docs/toon3d = film engine: use, architecture, scaling)   ✅
 channels/
   stories/                 English 2.5D Shorts (pilot)                             ✅
   katha_kosh/              ← kk/ channel logic + katha-puppet/ + run.py            ⏳ phase 4
   kabhi_socha/             ← kabhi-socha/                                          ⏳ phase 4
 .github/workflows/<channel>.yml   one file per channel; own concurrency group + path filters
 ```
+
+## Animated films (toon3d)
+`studio/toon3d` is the hybrid 2.5D cartoon engine (Blender/Cycles) and `productions/<film>/` holds one folder per film.
+- **The bible is [`docs/toon3d/`](docs/toon3d/README.md).** The art direction and approvals live in the Notion *Production Bible* (Content Studio → Art Style).
+- **Isolation:**
+  - Productions are not channels. They have no schedule and no posting.
+  - Pushes to `main` trigger no workflow.
+  - Renders go to `out/`, which is git-ignored.
+- **Regression gate:** Petya (`productions/tiger_vs_tractor/tests/hybrid_test.py`) must stay pixel-identical after any engine change.
+- **Phases ([`docs/toon3d/05-scaling.md`](docs/toon3d/05-scaling.md)):**
+  - A, asset library: dressing, anim, sets, props modules. ⏳
+  - B, speed: GPU, shot-list files, auto lip-sync, audio/edit. ⏳
+  - C, CI golden frames and per-film workflows. ⏳
+- **A film becomes a channel** when it gets `channels/<name>/` plus its own workflow, under the isolation rules below.
 
 ## Isolation rules
 1. Each channel has its own workflow, concurrency group, state files and requirements.

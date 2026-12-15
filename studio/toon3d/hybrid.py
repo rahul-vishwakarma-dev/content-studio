@@ -96,7 +96,7 @@ def stick(name, length, r, parent, mat=None):
 #   colours: jacket, jacket_d (placket/pockets), scarf (None = no scarf), belt, brass, trouser, boot, glove, skin
 #   hat: 'ushanka' | 'cap' (peaked cap) | 'helmet' | 'none' (hair cap in hair colour); hat_main, hat_band, badge
 #   face: kwargs passed to faceart.face for this character every frame (moustache, brow_col, lashes)
-#   badge: chest badge colour (None = no badge); scale: overall size (1.0 = Petya, ~1.55 m tall)
+#   badge: chest badge colour (None = no badge); scale: overall size (1.0 = Petya, ~1.76 m to the top of the ushanka)
 PETYA = dict(id='petya', mat_suffix='6', jacket='#3f7d8c', jacket_d='#2f5f6b', scarf='#f0b93a', belt='#6b4326', brass='#e0b04e',
              trouser='#2f3448', boot='#4a2f22', glove='#2b2a33', skin='#fdeede', hat='ushanka', hat_main='#6b7a4a',
              hat_band='#8a5f3c', hat_star='#d23a2c', badge='#d23a2c', face=dict(), scale=1.0)

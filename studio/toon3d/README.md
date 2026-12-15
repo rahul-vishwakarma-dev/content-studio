@@ -6,6 +6,8 @@ This is the shared engine behind our "4.5D" films. It mixes **illustrated 2D car
 
 The engine is channel-agnostic, and every film lives in `productions/<film>/` on top of it.
 
+> **Full bible: [`docs/toon3d/`](../../docs/toon3d/README.md)** (how to use, architecture, making a film, characters, scaling, troubleshooting).
+>
 > **Before you touch any animation asset**, read the Notion page *"Tadka Byte — Master Visual Style & Animation Production Bible"* (Content Studio → Art Style).
 > It holds the locked art direction, the approval gates and the QA checklist. Never restart the art direction; refine it.
 
