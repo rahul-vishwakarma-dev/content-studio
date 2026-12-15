@@ -12,3 +12,10 @@
 - `faceart.py`: `skin`, `nose_col`, `nose_hi`, `blush_col`, `glasses` (defaults keep Petya's cached faces).
 - Petya regression after all changes: mean diff 0.014, max 1 (pixel-identical).
 - Measured: room/space stills ~36-48 s per 1080x1920 frame at 20 spp on the 4-core CPU (yard was ~85 s).
+
+## 2026-12-15 — Mangalyaan full film pipeline
+- `productions/mangalyaan/film.py`: one file per film = edit list (EDL timed to the voice) + sets (space, launch pad, night control room) + cast + per-shot acting + cameras; `still` / `shot` / `list` modes; shot renders are resumable.
+- `assemble.py`: voice at 1.08x, cut points from `voice/words.json`, grade, word-group captions (current word yellow), shot overlays, our own numpy music bed ducked under the voice, `finish.py` verification, AAC mux.
+- `render_all.sh`: renders every shot in order. Space shots ~32 s/frame, room ~45 s/frame on the 4-core CPU.
+- Voice workflow can be started by pushing `voice/<film>`; it commits voice + `last_run_log.txt` back.
+- Lesson: an ElevenLabs *key ID* is not a key (400 api_key_id_used_as_api_key); real keys start with `sk_`.
