@@ -1,0 +1,31 @@
+name: "Animation · voice (ElevenLabs key 2)"
+run-name: "Animation voice · ${{ inputs.production }} · ${{ github.ref_name }}"
+# Manual only. Makes productions/<film>/voice/{voice.mp3,words.json} with ELEVENLABS_API_KEY_2 (the animation-only key)
+# and commits them back to the branch. Skips if the voice already exists unless "force" is ticked (spends credits).
+on:
+  workflow_dispatch:
+    inputs:
+      production: { description: "Production folder under productions/", default: "tiger_vs_tractor" }
+      force: { description: "Re-make the voice (spends credits)", type: boolean, default: false }
+concurrency: { group: "animation-voice-${{ inputs.production }}", cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Voice
+        run: python studio/toon3d/tools/make_voice.py "productions/${{ inputs.production }}" ${{ inputs.force && '--force' || '' }}
+      - name: Save voice to the branch
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "productions/${{ inputs.production }}/voice"
+          git diff --cached --quiet || (git commit -qm "Animation: voice for ${{ inputs.production }}" && git push -q origin HEAD:${{ github.ref_name }})
+      - uses: actions/upload-artifact@v4
+        with: { name: "voice-${{ inputs.production }}", path: "productions/${{ inputs.production }}/voice" }

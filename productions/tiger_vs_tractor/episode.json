@@ -1,0 +1,36 @@
+{
+  "id": "tiger_vs_tractor",
+  "channel": "Bobble History",
+  "title": "Why Did Germany's Scariest Tank Lose to Tractors?",
+  "length_target_s": 45,
+  "script": [
+    "Germany's scariest tank of World War Two lost... to tractors.",
+    "The Tiger could kill a T-34 from almost a mile away.",
+    "But Tigers were built like watches. Precise. Slow. Expensive.",
+    "Its wheels overlapped, so changing one inner wheel could mean pulling off nine others.",
+    "And in the Russian winter, mud could freeze between them solid.",
+    "The Soviets? They built T-34s in a tractor factory. Simple. Rough. Fast.",
+    "Germany built about thirteen hundred Tigers. The Soviets built around eighty thousand T-34s.",
+    "A broken T-34 got fixed with parts from the next wreck.",
+    "A broken Tiger waited.",
+    "The Tiger won the duels. The tractors won the war.",
+    "Who won, who lost, and why? Follow Bobble History."
+  ],
+  "voice": {
+    "voice_ids": ["pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"],
+    "voice_names": ["Adam (premade, the classic viral Shorts narrator)", "Brian (premade, fallback)"],
+    "model": "eleven_multilingual_v2",
+    "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {"claim": "88 mm gun could pierce a T-34 from almost a mile", "source": "https://en.wikipedia.org/wiki/Tiger_I", "note": "Soviet trials May 1943: 8.8 cm KwK 36 pierced the T-34/76 front hull at 1,500 m (0.93 mi)"},
+    {"claim": "changing one inner wheel could mean pulling off nine others", "source": "https://en.wikipedia.org/wiki/Tiger_I", "note": "interleaved Schachtellaufwerk: reaching an inner wheel could need up to nine other wheels removed"},
+    {"claim": "mud could freeze between the wheels in winter", "source": "https://en.wikipedia.org/wiki/Tiger_I", "note": "mud/snow could pack and freeze (Wikipedia marks this citation needed); worded as 'could'"},
+    {"claim": "about thirteen hundred Tigers", "source": "https://en.wikipedia.org/wiki/Tiger_I", "note": "1,347 built Aug 1942 - Aug 1944"},
+    {"claim": "around eighty thousand T-34s", "source": "https://en.wikipedia.org/wiki/T-34", "note": "as many as 84,070 thought to have been built, all variants"},
+    {"claim": "T-34s built in a tractor factory", "source": "https://en.wikipedia.org/wiki/T-34", "note": "Stalingrad Tractor Factory built ~40% of T-34s during the 1941-42 evacuation period"},
+    {"claim": "simple, rough, fast", "source": "https://en.wikipedia.org/wiki/T-34", "note": "only production changes allowed were ones making it simpler and cheaper; unit cost halved 1941-44"}
+  ],
+  "dramatization": ["built like watches (metaphor for precision engineering)", "A broken Tiger waited (spare-part shortages, dramatized)", "The tractors won the war (tagline, not a literal claim)"]
+}
