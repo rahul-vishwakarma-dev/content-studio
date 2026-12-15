@@ -486,9 +486,18 @@ if MODE == 'still':
 else:
     f0 = int(sys.argv[3]) if len(sys.argv) > 3 else 0; f1 = int(sys.argv[4]) if len(sys.argv) > 4 else NF
     frames = range(f0, min(f1, NF)); FR = os.environ.get('OUTDIR', out_dir('mangalyaan', 'frames', SHOT))
+import time
+DEADLINE = float(os.environ.get('DEADLINE', 0))      # epoch s: stop cleanly before a frame that would overrun it
+last_dt = 0.0
 for f in frames:
     p = os.path.join(FR, f'{SHOT}_{f:04d}.png' if MODE == 'still' else f'{f:04d}.png')
     if MODE == 'shot' and os.path.exists(p) and not os.environ.get('FORCE'): continue      # resumable
+    if DEADLINE and time.time() + last_dt * 1.2 > DEADLINE:
+        print('DEADLINE', SHOT, f, flush=True); break
+    t0 = time.time()
     t = f / FPS; act(C, W, t); camera(t); sc.frame_set(f)
     if not os.environ.get('DRY'): look.render(p)
+    last_dt = time.time() - t0
     print('FRAME', SHOT, f, 't', round(t, 3), flush=True)
+else:
+    if MODE == 'shot' and len(frames) == NF: open(os.path.join(FR, '.done'), 'w').write('ok')
