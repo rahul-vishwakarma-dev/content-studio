@@ -34,7 +34,8 @@ Next pass, from the V6 self-review:
 - finger hands;
 - an overhead establishing shot.
 
-## Bobble History episode 1 (English, ~45 s): shot plan v1
+## Episode 1 for the new English cartoon channel (~45 s): shot plan v1
+The channel name is still pending (Big Head Tales proposed), so the CTA stays neutral until it is picked.
 Script, sources and voice settings: `episode.json`. Voice: run the **"Animation · voice (ElevenLabs key 2)"** workflow (manual). It writes `voice/voice.mp3` + `voice/words.json`, and the word timings set the cut points.
 
 | # | Line (beat) | Shot | Set / assets | Acting |
@@ -49,7 +50,7 @@ Script, sources and voice settings: `episode.json`. Voice: run the **"Animation 
 | 8 | "fixed with parts from the next wreck" | Petya pulls a road wheel off a wreck and hammers it on | Yard, wreck | Happy, thumbs-up |
 | 9 | "A broken Tiger waited." | Engineer sitting on the stuck Tiger, snow falling, a clock ticking | Winter set | Sad, sigh |
 | 10 | "The Tiger won the duels. The tractors won the war." | Pull back: the Tiger alone vs a horizon of T-34s and tractors | All | Petya salutes |
-| 11 | "Who won, who lost, and why? Follow Bobble History." | Logo end card with Petya | Logo | Wave |
+| 11 | "Who won, who lost, and why? Follow for more." | Channel end card with Petya | Logo (after the name is picked) | Wave |
 
 New assets needed:
 - Tiger I (toon3d, our own model);
