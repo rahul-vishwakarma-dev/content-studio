@@ -5,7 +5,7 @@ run-name: "Animation voice · ${{ inputs.production }} · ${{ github.ref_name }}
 on:
   workflow_dispatch:
     inputs:
-      production: { description: "Production folder under productions/", default: "tiger_vs_tractor" }
+      production: { description: "Production folder under productions/", default: "mangalyaan" }
       force: { description: "Re-make the voice (spends credits)", type: boolean, default: false }
 concurrency: { group: "animation-voice-${{ inputs.production }}", cancel-in-progress: false }
 permissions: { contents: write }

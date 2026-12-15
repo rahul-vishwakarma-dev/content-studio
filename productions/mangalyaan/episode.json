@@ -1,0 +1,85 @@
+{
+  "id": "mangalyaan",
+  "channel": "New English cartoon channel (name pending: Big Head Tales proposed)",
+  "title": "India Went to Mars for Less Than a Hollywood Movie",
+  "length_target_s": 45,
+  "script": [
+    "India reached Mars... for less than the cost of a Hollywood movie about space.",
+    "In 2013, India's big rocket had failed twice. The smaller one wasn't strong enough to throw a probe to Mars.",
+    "So ISRO got clever.",
+    "The probe circled Earth and fired its engine again and again, each loop wider than the last, like a slingshot.",
+    "Then one big push, and it was off to Mars.",
+    "Ten months in the dark.",
+    "September 2014. One last engine burn. If it failed, the probe would fly right past Mars.",
+    "It worked.",
+    "India became the first Asian country to orbit Mars, and the first nation ever to do it on its very first try.",
+    "Total cost? About seventy-three million dollars. Less than the movie Gravity.",
+    "It was built for six months. It lasted almost eight years.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": [
+      "pNInz6obpgDQGcFmaJgB",
+      "nPczCjzI2devNBz1zQrb"
+    ],
+    "voice_names": [
+      "Adam (premade, the classic viral Shorts narrator)",
+      "Brian (premade, fallback)"
+    ],
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.25,
+      "use_speaker_boost": true
+    },
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "launched 2013",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "5 Nov 2013, PSLV-XL C25, Satish Dhawan Space Centre"
+    },
+    {
+      "claim": "big rocket had failed twice; smaller one not strong enough",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "GSLV failed twice in 2010; PSLV 'not powerful enough' for a direct-to-Mars trajectory"
+    },
+    {
+      "claim": "fired its engine again and again, each loop wider (slingshot)",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "six orbit-raising burns in Earth orbit, then trans-Mars injection 30 Nov 2013 (ISRO's 'slingshot' description is common in press)"
+    },
+    {
+      "claim": "ten months in the dark",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "main engine idle from 30 Nov/1 Dec 2013 until test-fire 22 Sep 2014 (~10 months); 'in the dark' = cruise, dramatized"
+    },
+    {
+      "claim": "September 2014 last burn; would fly past Mars if it failed",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "Mars orbit insertion 24 Sep 2014; without the insertion burn the probe would not be captured"
+    },
+    {
+      "claim": "first Asian country to orbit Mars; first nation on its first attempt",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "page + cited Guardian reference"
+    },
+    {
+      "claim": "about 73 million dollars; less than Gravity",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "~Rs 450 crore (US$73 million); PM Modi: 'less than the film Gravity'"
+    },
+    {
+      "claim": "built for six months, lasted almost eight years",
+      "source": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission",
+      "note": "designed for 6 months; contact lost April 2022 (~7.5 years in orbit), mission declared over Oct 2022"
+    }
+  ],
+  "dramatization": [
+    "'got clever' / slingshot wording",
+    "'Ten months in the dark' (cruise phase)"
+  ],
+  "people_rule": "No real people are depicted. Scientists are our own generic characters (no ISRO officials, no PM)."
+}
