@@ -10,12 +10,15 @@ studio/                    shared, channel-agnostic library (never imports a cha
   voice/eleven.py          ElevenLabs TTS + word timings (voice + key fallback)   ✅
   scene25d/                2.5D engine: 3D camera, ocean/sky, sets, billboards,   ✅
                            post, captions, parallel encode
+  toon3d/                  hybrid 2.5D cartoon engine (Blender/Cycles): drawn-face  ✅
+                           characters from specs, cel + ink, vehicles, sets, finish/QA
   voice/edge.py, gemini.py from kk/tts.py                                          ⏳ phase 2
   llm/gemini.py            from kk/gem.py (auto model pick)                        ⏳ phase 2
   publish/                 buffer, bundle, zernio, upload_post, youtube, meta,     ⏳ phase 3
                            telegram, media hosts (from kk/)
   data/supabase.py         one client for every channel (channels table keyed)     ⏳ phase 3
   assets/                  shared fonts, music beds, SFX (small files only)
+productions/               one folder per animated film on toon3d (_template = start here)
 channels/
   stories/                 English 2.5D Shorts (pilot)                             ✅
   katha_kosh/              ← kk/ channel logic + katha-puppet/ + run.py            ⏳ phase 4

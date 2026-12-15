@@ -5,3 +5,4 @@ __pycache__/
 katha-puppet/node_modules/
 katha-puppet/public/mix.wav
 katha-puppet/public/props.json
+/out/
