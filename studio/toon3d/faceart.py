@@ -54,7 +54,7 @@ VISEMES = ['rest', 'M', 'A', 'E', 'O', 'U', 'F', 'L']   # narration / lip-sync m
 # ------------------------------------------------------------------ parts
 EX, EZ, ERX, ERZ = 0.31, 0.1, 0.185, 0.23             # eye centre / radii
 
-def draw_eye(d, sx, lid, lidb, pup, gx, gz):
+def draw_eye(d, sx, lid, lidb, pup, gx, gz, skin=SKIN):
     cx = sx * EX
     if lid >= 0.93:                                       # closed: one confident stroke
         line(d, arc_pts(cx, EZ + 0.02, ERX * 1.05, 0.07, 200, 340), INK, LW * 1.15); return
@@ -64,11 +64,11 @@ def draw_eye(d, sx, lid, lidb, pup, gx, gz):
     ell(ld, px, pz, pr * 0.9, pr * 1.2, fill=PUPIL)
     ell(ld, px + 0.028 * pup, pz + 0.045 * pup, 0.026 * max(pup, 0.7), 0.026 * max(pup, 0.7), fill=WHITE)
     zl = EZ + ERZ - 2 * ERZ * lid
-    if lid > 0.01: poly(ld, [(cx - ERX * 1.3, EZ + ERZ * 1.3), (cx + ERX * 1.3, EZ + ERZ * 1.3), (cx + ERX * 1.3, zl), (cx - ERX * 1.3, zl)], fill=SKIN + (255,))
+    if lid > 0.01: poly(ld, [(cx - ERX * 1.3, EZ + ERZ * 1.3), (cx + ERX * 1.3, EZ + ERZ * 1.3), (cx + ERX * 1.3, zl), (cx - ERX * 1.3, zl)], fill=tuple(skin[:3]) + (255,))
     zb = EZ - ERZ + 2 * ERZ * lidb * 0.6
     if lidb > 0.01:
         pts = bez((cx - ERX * 1.3, zb - 0.05), (cx, zb + 0.04), (cx + ERX * 1.3, zb - 0.05))
-        poly(ld, pts + [(cx + ERX * 1.3, EZ - ERZ * 1.4), (cx - ERX * 1.3, EZ - ERZ * 1.4)], fill=SKIN + (255,))
+        poly(ld, pts + [(cx + ERX * 1.3, EZ - ERZ * 1.4), (cx - ERX * 1.3, EZ - ERZ * 1.4)], fill=tuple(skin[:3]) + (255,))
     mask = Image.new('L', (N, N), 0); ell(ImageDraw.Draw(mask), cx, EZ, ERX, ERZ, fill=255)
     lay.putalpha(Image.composite(lay.getchannel('A'), Image.new('L', (N, N), 0), mask))
     d._image.alpha_composite(lay)
@@ -92,9 +92,17 @@ def draw_brow(d, sx, brow, tilt, asym, col=None):
     up = [(x, z + 0.045 - 0.025 * abs(x - inner) / 0.34) for x, z in pts]; dn = [(x, z - 0.03) for x, z in pts]
     poly(d, up + dn[::-1], fill=col or BROW, outline=INK, lw=LW * 0.55)
 
-def draw_nose(d):
-    ell(d, 0, -0.1, 0.085, 0.07, fill=NOSE, outline=INK, lw=LW * 0.8)
-    ell(d, 0.025, -0.075, 0.022, 0.016, fill=(255, 205, 190, 255))
+def draw_nose(d, col=NOSE, hi=(255, 205, 190, 255)):
+    ell(d, 0, -0.1, 0.085, 0.07, fill=tuple(col), outline=INK, lw=LW * 0.8)
+    ell(d, 0.025, -0.075, 0.022, 0.016, fill=tuple(hi))
+
+def draw_glasses(d, col=INK):
+    """Round-ish frames drawn around both eyes plus a bridge (on top of eyes and brows)."""
+    for sx in (1, -1):
+        cx = sx * EX
+        line(d, arc_pts(cx, EZ - 0.01, ERX * 1.38, ERZ * 1.22, 0, 360, 72), col, LW * 1.1)
+        line(d, [(sx * (EX + ERX * 1.36), EZ + 0.05), (sx * 0.86, EZ + 0.1)], col, LW * 0.9)
+    line(d, bez((-EX + ERX * 1.36, EZ + 0.02), (0, EZ + 0.07), (EX - ERX * 1.36, EZ + 0.02)), col, LW * 1.0)
 
 def draw_moustache(d, open_, style='walrus'):
     if style == 'none': return
@@ -157,28 +165,32 @@ def draw_mouth(d, m):
         poly(d, outline_pts, outline=INK, lw=LW * 1.05)
 
 # ------------------------------------------------------------------ compose
-def face(expr='neutral', mouth=None, gaze=(0.0, 0.0), blink=0.0, wink=None, moustache='walrus', brow_col=None, lashes=False, **over):
+def face(expr='neutral', mouth=None, gaze=(0.0, 0.0), blink=0.0, wink=None, moustache='walrus', brow_col=None, lashes=False,
+         skin=None, nose_col=None, nose_hi=None, blush_col=None, glasses=None, **over):
     """Returns an RGBA face texture (1024^2). blink 0..1 closes both eyes; wink 'L'/'R' closes one.
     Character styling (set once per character via its spec): moustache 'walrus' | 'thin' | 'none',
-    brow_col RGBA tuple, lashes True draws three lash flicks on each open eye."""
+    brow_col RGBA tuple, lashes True draws three lash flicks on each open eye.
+    Skin-tone styling (None = Petya's defaults, so his cached faces are unchanged): skin RGB (eyelids), nose_col / nose_hi
+    RGBA, blush_col RGB; glasses = frame RGBA or None."""
     e = dict(EXPR[expr]); e.update(over)
     if mouth: e['mouth'] = mouth
     img = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     # cheeks / anger flush (soft, under everything)
     soft = Image.new('RGBA', (N, N), (0, 0, 0, 0)); sd = ImageDraw.Draw(soft)
     if e['red'] > 0: ell(sd, 0, -0.05, 0.85, 0.7, fill=(214, 70, 60, int(120 * e['red'])))
-    for sx in (1, -1): ell(sd, sx * 0.5, -0.2, 0.15, 0.1, fill=BLUSH + (int(200 * e['blush']),))
+    for sx in (1, -1): ell(sd, sx * 0.5, -0.2, 0.15, 0.1, fill=tuple(blush_col or BLUSH)[:3] + (int(200 * e['blush']),))
     img.alpha_composite(soft.filter(ImageFilter.GaussianBlur(28)))
     d = ImageDraw.Draw(img)
     for s, sx in (('L', 1), ('R', -1)):
         lid = 1.0 if wink == s else max(e['lid'], blink)
-        draw_eye(d, sx, lid, e['lidb'] if lid < 0.93 else 0, e['pup'], *gaze)
+        draw_eye(d, sx, lid, e['lidb'] if lid < 0.93 else 0, e['pup'], *gaze, skin=skin or SKIN)
         draw_brow(d, sx, e['brow'] - (0.04 if wink == s else 0), e['tilt'], e['asym'], brow_col)
         if lashes and lid < 0.93:
             zt = EZ + ERZ * (1 - 2 * lid) * 0.98
             for k in (0.55, 0.8, 1.0):
                 x0 = sx * (EX + ERX * k * 0.95); line(d, [(x0, zt - 0.04 * k), (x0 + sx * 0.07, zt + 0.03)], INK, LW * 0.8)
-    draw_nose(d)
+    if glasses: draw_glasses(d, tuple(glasses))
+    draw_nose(d, nose_col or NOSE, nose_hi or (255, 205, 190, 255))
     draw_mouth(d, e['mouth'])
     draw_moustache(d, 1.0 if e['mouth'] in ('grin', 'A', 'shout', 'O', 'L', 'E') else 0.0, moustache)
     return img.resize((1024, 1024), Image.LANCZOS)

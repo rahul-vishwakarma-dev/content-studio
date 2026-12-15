@@ -16,12 +16,12 @@ w.nodes['Background'].inputs[0].default_value = rgb('#cfe2ee'); w.nodes['Backgro
 sc.cycles.transparent_max_bounces = 16
 box('floor', (30, 30, 0.1), (0, 0, -0.05), toon.toon('floor', '#e8d7bf', k=0.35), bev=0)
 EXPR = ['happy', 'confident', 'surprised', 'smiling', 'angry', 'confused', 'neutral', 'talking']
-names = list(hybrid.CHARACTERS)
+names = [n for n in os.environ.get('ONLY', ','.join(hybrid.CHARACTERS)).split(',') if n]
 for i, nm in enumerate(names):
     x = (i - (len(names) - 1) / 2) * 0.95
     R = hybrid.character(nm, (x, 0, 0), math.radians(12 * (i - 2)), nm)
     hybrid.pose(R, {'shoulder.R': (-10, 0, -12), 'elbow.R': (-25, 0, 0), 'shoulder.L': (-6, 0, 12), 'elbow.L': (-20, 0, 0)})
     hybrid.set_face(R, expr=EXPR[i % len(EXPR)]); hybrid.hand(R, 'R', 'thumb' if i % 2 else 'fist')
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
-look.camera((0, -5.6, 1.0), (0, 0, 0.9), lens=38)
-p = os.path.join(out_dir('engine_checks'), 'character_lineup.png'); look.render(p); print(p)
+look.camera((0, -max(3.2, 1.2 * len(names)), 1.0), (0, 0, 0.9), lens=38)
+p = os.path.join(out_dir('engine_checks'), os.environ.get('NAME', 'character_lineup') + '.png'); look.render(p); print(p)

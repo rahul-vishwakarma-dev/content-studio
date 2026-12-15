@@ -47,6 +47,7 @@ def cel(name, color, shade=0.72, k=0.3, face=False):
     lit = nt.nodes.new('ShaderNodeMix'); lit.data_type = 'RGBA'; L.new(band.outputs[0], lit.inputs['Factor'])
     L.new(dark.outputs[2], lit.inputs[6]); L.new(col_out, lit.inputs[7])
     em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 0.78; L.new(lit.outputs[2], em.inputs['Color'])
+    em.label = 'CEL_EMIT'; em['base'] = 0.78
     bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); bs.inputs['Roughness'].default_value = 0.9; L.new(col_out, bs.inputs['Base Color'])
     try: bs.inputs['Specular IOR Level'].default_value = 0.1
     except Exception: pass
@@ -80,6 +81,14 @@ def hull(o, t=0.016):
     s = o.modifiers.new('ink', 'SOLIDIFY'); s.thickness = t; s.offset = 1.0; s.use_flip_normals = True
     s.material_offset = len(o.data.materials) - 1; s.use_rim = False; s.use_even_offset = True
     HULLS.append((o, t)); return o
+
+def set_emit(k):
+    """Scale the self-lit part of every cel material (1.0 = daylight look). Night / interior shots use ~0.4-0.6 and let
+    real lights (screens, lamps) add colour through the diffuse part."""
+    for m in bpy.data.materials:
+        if not m.node_tree: continue
+        for n in m.node_tree.nodes:
+            if n.label == 'CEL_EMIT': n.inputs['Strength'].default_value = n['base'] * k
 
 def set_ink_scale(k):
     for o, t in HULLS: o.modifiers['ink'].thickness = t * k
@@ -117,6 +126,17 @@ CHARACTERS = {
     # villager / civilian: no hat (hair cap), red jacket, walrus moustache
     'villager': dict(PETYA, id='villager', mat_suffix='_vil', jacket='#b5473a', jacket_d='#8e3329', scarf='#efe2c0',
                      trouser='#4a3a2e', hat='none', hat_main='#4a3324', hat_band=None, hat_star=None, badge=None, face=dict()),
+    # Mangalyaan film (fictional scientists, no real people): Asha = mission engineer, Dev = flight controller
+    'asha': dict(PETYA, id='asha', mat_suffix='_asha', jacket='#f1ede4', jacket_d='#cfc8b8', scarf='#d4463a', belt='#8a5a3a',
+                 brass='#e3b54a', trouser='#2f3a5a', boot='#3a2a24', skin='#c68b63', hat='bun', hat_main='#231915', hat_band='#d4463a',
+                 hat_star=None, badge='#2e7fb8', outfit='labcoat', inner='#7aa6c8',
+                 face=dict(moustache='none', lashes=True, brow_col=(36, 24, 20, 255), skin=(198, 139, 99),
+                           nose_col=(170, 98, 74, 255), nose_hi=(222, 160, 128, 255), blush_col=(214, 96, 86))),
+    'dev': dict(PETYA, id='dev', mat_suffix='_dev', jacket='#86acd6', jacket_d='#6489b5', scarf=None, belt='#3a2c26',
+                brass='#d9d4c8', trouser='#3a3632', boot='#2a211d', skin='#a8714e', hat='short', hat_main='#1b1513', hat_band=None,
+                hat_star=None, badge=None, outfit='shirt', tie='#b8322a',
+                face=dict(moustache='thin', brow_col=(28, 20, 18, 255), skin=(168, 113, 78), nose_col=(140, 80, 58, 255),
+                          nose_hi=(196, 136, 104, 255), blush_col=(196, 86, 76), glasses=(29, 24, 32, 255))),
 }
 
 def petya(name='petya', loc=(0, 0, 0), rot_z=0.0):
@@ -142,17 +162,21 @@ def character(name, loc=(0, 0, 0), rot_z=0.0, spec=PETYA):
     star = cel('star' + X, S['hat_star'], shade=0.8) if S.get('hat_star') else None
     badge_m = cel('badge' + X, S['badge'], shade=0.8) if S.get('badge') else None; ink = stick_mat()
     # torso: graphic tapered jacket, slightly flattened front-to-back
-    t = lathe('torso', [(0.0, 0.47), (0.1, 0.475), (0.165, 0.43), (0.18, 0.3), (0.185, 0.12), (0.2, 0.0), (0.205, -0.06), (0.0, -0.065)], jk, spine, n=40)
-    t.scale = (1.0, 0.78, 1.0); hull(t)
-    pl = box('placket', (0.03, 0.02, 0.5), (0.0, -0.14, 0.2), jkd, spine, bev=0.008); hull(pl, 0.006)
-    for i, z in enumerate((0.36, 0.25, 0.14)): b = ball(f'button{i}', 0.022, (0.0, -0.155, z), br, spine, scale=(1, 0.5, 1)); hull(b, 0.005)
-    for sx in (1, -1):
-        p = box(f'pocket{sx}', (0.1, 0.025, 0.085), (sx * 0.095, -0.13, 0.3), jkd, spine, bev=0.01); p.rotation_euler = (0.12, 0, 0); hull(p, 0.006)
-        f = box(f'flap{sx}', (0.105, 0.03, 0.03), (sx * 0.095, -0.138, 0.345), jk, spine, bev=0.008); f.rotation_euler = (0.12, 0, 0); hull(f, 0.005)
-    belt = lathe('belt', [(0.192, 0.02), (0.21, 0.025), (0.212, 0.085), (0.19, 0.09)], bl, spine, n=40); belt.scale = (1.0, 0.8, 1.0); hull(belt, 0.01)
-    bk = box('buckle', (0.07, 0.02, 0.06), (0, -0.172, 0.055), br, spine, bev=0.008); hull(bk, 0.006)
-    if badge_m:
-        badge = box('badge', (0.05, 0.01, 0.05), (-0.095, -0.145, 0.405), badge_m, spine, bev=0.006); badge.rotation_euler = (0.12, 0, 0.785); hull(badge, 0.004)
+    outfit = S.get('outfit', 'tunic')
+    if outfit == 'tunic':
+        t = lathe('torso', [(0.0, 0.47), (0.1, 0.475), (0.165, 0.43), (0.18, 0.3), (0.185, 0.12), (0.2, 0.0), (0.205, -0.06), (0.0, -0.065)], jk, spine, n=40)
+        t.scale = (1.0, 0.78, 1.0); hull(t)
+        pl = box('placket', (0.03, 0.02, 0.5), (0.0, -0.14, 0.2), jkd, spine, bev=0.008); hull(pl, 0.006)
+        for i, z in enumerate((0.36, 0.25, 0.14)): b = ball(f'button{i}', 0.022, (0.0, -0.155, z), br, spine, scale=(1, 0.5, 1)); hull(b, 0.005)
+        for sx in (1, -1):
+            p = box(f'pocket{sx}', (0.1, 0.025, 0.085), (sx * 0.095, -0.13, 0.3), jkd, spine, bev=0.01); p.rotation_euler = (0.12, 0, 0); hull(p, 0.006)
+            f = box(f'flap{sx}', (0.105, 0.03, 0.03), (sx * 0.095, -0.138, 0.345), jk, spine, bev=0.008); f.rotation_euler = (0.12, 0, 0); hull(f, 0.005)
+        belt = lathe('belt', [(0.192, 0.02), (0.21, 0.025), (0.212, 0.085), (0.19, 0.09)], bl, spine, n=40); belt.scale = (1.0, 0.8, 1.0); hull(belt, 0.01)
+        bk = box('buckle', (0.07, 0.02, 0.06), (0, -0.172, 0.055), br, spine, bev=0.008); hull(bk, 0.006)
+        if badge_m:
+            badge = box('badge', (0.05, 0.01, 0.05), (-0.095, -0.145, 0.405), badge_m, spine, bev=0.006); badge.rotation_euler = (0.12, 0, 0.785); hull(badge, 0.004)
+    else:
+        _outfit(outfit, S, X, spine, jk, jkd, bl, br, badge_m)
     # trousers: short rounded volume under the jacket, then stick legs into boots
     seat = lathe('seat', [(0.0, 0.03), (0.17, 0.03), (0.172, -0.03), (0.12, -0.075), (0.0, -0.08)], tr, hips, n=32); seat.scale = (1, 0.8, 1); hull(seat)
     for s in ('L', 'R'):
@@ -198,6 +222,62 @@ def character(name, loc=(0, 0, 0), rot_z=0.0, spec=PETYA):
     hand(R, 'L', 'fist'); hand(R, 'R', 'fist'); set_face(R); return R
 
 
+# ------------------------------------------------------------------ civilian outfits (spec['outfit']; 'tunic' = Petya's, built inline)
+def _outfit(kind, S, X, spine, jk, jkd, bl, br, badge_m):
+    """'shirt': tucked office shirt + belt (+ tie if spec['tie']); 'labcoat': long open coat over a shirt (spec['inner'])."""
+    white = cel('button_w' + X, '#f4f1ea', shade=0.8)
+    pen = cel('pen' + X, S.get('pen', '#2f5fb0'), shade=0.75)
+    def pocket(sx, z, w=0.09, h=0.08, y=-0.13, with_pen=False):
+        p = box(f'pocket{sx}_{z}', (w, 0.02, h), (sx * 0.095, y, z), jkd, spine, bev=0.008); p.rotation_euler = (0.12, 0, 0); hull(p, 0.005)
+        if with_pen:
+            q = tube(f'pen{sx}', (sx * 0.075, y - 0.012, z + 0.02), (sx * 0.072, y - 0.015, z + 0.085), 0.008, 0.008, pen, spine, n=10); hull(q, 0.004)
+    if kind == 'shirt':
+        t = lathe('torso', [(0.0, 0.47), (0.1, 0.475), (0.165, 0.43), (0.18, 0.3), (0.182, 0.12), (0.19, 0.0), (0.195, -0.06), (0.0, -0.065)], jk, spine, n=40)
+        t.scale = (1.0, 0.78, 1.0); hull(t)
+        pl = box('placket', (0.018, 0.015, 0.42), (0.0, -0.142, 0.22), jkd, spine, bev=0.005); hull(pl, 0.004)
+        for i, z in enumerate((0.34, 0.24, 0.14)): b = ball(f'button{i}', 0.013, (0.0, -0.152, z), white, spine, scale=(1, 0.5, 1))
+        pocket(1, 0.3, with_pen=True)
+        if S.get('tie'):
+            tie = cel('tie' + X, S['tie'], shade=0.75); bm = bmesh.new()
+            pts = [bm.verts.new(c) for c in ((0, 0, 0.0), (0.03, 0, -0.03), (0.04, 0, -0.26), (0, 0, -0.31), (-0.04, 0, -0.26), (-0.03, 0, -0.03))]
+            bm.faces.new(pts); ex = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:])
+            for v in [e for e in ex['geom'] if isinstance(e, bmesh.types.BMVert)]: v.co.y -= 0.014
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            o = obj_from_bm('tie', bm, tie, spine, (0, -0.158, 0.455)); o.rotation_euler = (0.1, 0, 0); hull(o, 0.005)
+            k = ball('tie_knot', 0.028, (0, -0.15, 0.455), tie, spine, scale=(1.1, 0.7, 0.9)); hull(k, 0.005)
+        belt = lathe('belt', [(0.18, 0.0), (0.198, 0.004), (0.2, 0.045), (0.18, 0.05)], bl, spine, n=40); belt.scale = (1.0, 0.8, 1.0); hull(belt, 0.008)
+        bk = box('buckle', (0.045, 0.016, 0.035), (0, -0.162, 0.025), br, spine, bev=0.006); hull(bk, 0.005)
+    elif kind == 'labcoat':
+        inner = cel('inner' + X, S.get('inner', '#8fb0d0'))
+        sh = lathe('shirt_in', [(0.0, 0.47), (0.1, 0.472), (0.16, 0.43), (0.17, 0.3), (0.172, 0.05), (0.0, 0.0)], inner, spine, n=40)
+        sh.scale = (1.0, 0.76, 1.0)
+        # open coat: torso shell with the front wedge removed (|angle from -Y| < gap, narrowing towards the neck), longer hem
+        prof = [(0.105, 0.475), (0.17, 0.43), (0.185, 0.3), (0.192, 0.12), (0.205, -0.02), (0.222, -0.16), (0.232, -0.25)]
+        bm = bmesh.new(); n = 48; rings = []
+        for r, z in prof:
+            gap = 0.12 + 0.3 * max(0.0, min(1.0, (z - 0.05) / 0.4))
+            ring = []
+            for i in range(n + 1):
+                a = -math.pi / 2 + gap + (2 * math.pi - 2 * gap) * i / n
+                ring.append(bm.verts.new((r * math.cos(a), 0.8 * r * math.sin(a), z)))
+            rings.append(ring)
+        for a, b in zip(rings, rings[1:]):
+            for i in range(n): bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        coat = obj_from_bm('coat', bm, jk, spine, smooth=True)
+        th = coat.modifiers.new('thick', 'SOLIDIFY'); th.thickness = 0.014; th.offset = 1.0; hull(coat, 0.012)
+        for sx in (1, -1):   # lapels: flat folded strips along the opening
+            bm = bmesh.new(); pts = [bm.verts.new(c) for c in ((0.0, 0, 0.0), (sx * 0.065, 0, 0.03), (sx * 0.075, 0, -0.06), (sx * 0.012, 0, -0.26))]
+            bm.faces.new(pts if sx > 0 else pts[::-1]); ex = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:])
+            for v in [e for e in ex['geom'] if isinstance(e, bmesh.types.BMVert)]: v.co.y -= 0.012
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            o = obj_from_bm(f'lapel{sx}', bm, jkd, spine, (sx * 0.05, -0.135, 0.44)); o.rotation_euler = (0.08, 0, 0); hull(o, 0.005)
+            pocket(sx, -0.12, w=0.1, h=0.09, y=-0.175)
+        pocket(1, 0.3, w=0.075, h=0.07, y=-0.15, with_pen=True)
+        if badge_m:
+            card = box('id_card', (0.06, 0.008, 0.08), (-0.11, -0.152, 0.3), white, spine, bev=0.006); card.rotation_euler = (0.12, 0, 0); hull(card, 0.004)
+            strip = box('id_strip', (0.062, 0.01, 0.022), (-0.11, -0.156, 0.325), badge_m, spine, bev=0.003); strip.rotation_euler = (0.12, 0, 0)
+
 # ------------------------------------------------------------------ hats (one function per style, all in head space)
 def hat(style, head, main, band, star):
     if style == 'ushanka':      # olive crown, fur band, tied flaps, star
@@ -223,6 +303,26 @@ def hat(style, head, main, band, star):
         h = lathe('hair', [(0.0, 0.575), (0.14, 0.565), (0.23, 0.52), (0.28, 0.43), (0.285, 0.35), (0.27, 0.33)], main, head, n=48)
         h.scale = (1.02, 1.04, 1.0); h.location = (0, 0.035, 0); hull(h, 0.014)
         q = ball('quiff', 0.09, (0.07, -0.21, 0.5), main, head, scale=(1.4, 0.6, 0.55)); q.rotation_euler = (0.3, 0, -0.25); hull(q, 0.01)
+    elif style in ('bun', 'short'):   # real hairline: shell over the skull, high at the forehead, low at the nape
+        _hair_shell(head, main, front=0.21 if style == 'bun' else 0.19, back=-0.02 if style == 'bun' else 0.02)
+        if style == 'bun':      # centre parting sweeps + round bun at the back (band = hair tie colour)
+            for sx in (1, -1):
+                w = ball(f'hair_sweep{sx}', 0.1, (sx * 0.1, -0.2, 0.49), main, head, scale=(1.25, 0.38, 0.4)); w.rotation_euler = (0.55, 0, sx * 0.4); hull(w, 0.01)
+            b = ball('hair_bun', 0.11, (0, 0.27, 0.5), main, head, scale=(1.0, 0.9, 0.95)); hull(b, 0.012)
+            t = lathe('hair_tie', [(0.07, -0.012), (0.08, 0.0), (0.07, 0.012)], band, head, n=32)
+            t.location = (0, 0.2, 0.49); t.rotation_euler = (math.radians(-75), 0, 0); hull(t, 0.006)
+        else:                   # short side-parted hair with a soft front wave
+            q = ball('quiff', 0.085, (0.05, -0.2, 0.5), main, head, scale=(1.4, 0.42, 0.42)); q.rotation_euler = (0.55, 0, -0.2); hull(q, 0.01)
+
+def _hair_shell(head, mat, front=0.18, back=-0.1, r=0.29):
+    """Hair = skull shell cut by one tilted plane (clean, smooth hairline): high at the forehead, low at the nape."""
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=48, radius=r)
+    m, k = (front + back) / 2, (front - back) / 2          # keep z > m - k * y / r
+    no = Vector((0, k / r, 1)).normalized(); co = Vector((0, 0, m))
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_inner=True)
+    h = obj_from_bm('hair', bm, mat, head, (0, 0.005, 0.29), smooth=True)
+    th = h.modifiers.new('thick', 'SOLIDIFY'); th.thickness = 0.02; th.offset = -1.0
+    hull(h, 0.012); return h
 
 def _visor_mat():
     return cel('visor', '#1f1d24', shade=0.7, k=0.15)
