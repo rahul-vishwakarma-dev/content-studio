@@ -70,3 +70,62 @@ def console(kind=0, w=640, h=400, tint=CYAN):
         d.ellipse([w / 2 - 220, h / 2 - 140, w / 2 + 220, h / 2 + 140], outline=tint, width=4)
         d.ellipse([w / 2 + 200, h / 2 - 20, w / 2 + 236, h / 2 + 16], fill=AMBER)
     img.save(p); return p
+
+def message(lines, col=GREEN, sub=None, w=1600, h=900, tick=False):
+    """Big centred headline lines (e.g. FIRST ASIAN NATION AT MARS / FIRST TRY), optional small sub line, optional tick."""
+    p = _cache('msg', lines=tuple(lines), col=col, sub=sub, w=w, h=h, tick=tick)
+    if os.path.exists(p): return p
+    img = Image.new('RGB', (w, h), BG); d = ImageDraw.Draw(img); _grid(d, w, h)
+    y = 120
+    for i, ln in enumerate(lines):
+        f = _f(FONT, 120 if i == 0 else 150)
+        while d.textlength(ln, font=f) > w - 120: f = _f(FONT, f.size - 6)
+        tw = d.textlength(ln, font=f); d.text(((w - tw) / 2, y), ln, font=f, fill=col if i else CYAN); y += f.size + 60
+    if tick:
+        cx, cy = w // 2, y + 110; d.line([(cx - 90, cy), (cx - 20, cy + 70), (cx + 110, cy - 80)], fill=GREEN, width=34, joint='curve')
+    if sub:
+        f = _f(FONT, 44); tw = d.textlength(sub, font=f); d.text(((w - tw) / 2, h - 90), sub, font=f, fill=CYAN)
+    img.save(p); return p
+
+def bars(title, rows, w=1600, h=900):
+    """Comparison bars: rows = [(label, value 0..1, colour, value_text)]."""
+    p = _cache('bars', title=title, rows=tuple(rows), w=w, h=h)
+    if os.path.exists(p): return p
+    img = Image.new('RGB', (w, h), BG); d = ImageDraw.Draw(img); _grid(d, w, h)
+    f = _f(FONT, 76); tw = d.textlength(title, font=f); d.text(((w - tw) / 2, 50), title, font=f, fill=CYAN)
+    for i, (lab, v, c, txt) in enumerate(rows):
+        y = 250 + i * 300
+        d.text((90, y), lab, font=_f(FONT, 58), fill=(230, 240, 255))
+        d.rectangle([90, y + 90, 90 + int((w - 520) * v), y + 210], fill=c)
+        d.text((110 + int((w - 520) * v), y + 105), txt, font=_f(FONT, 80), fill=c)
+    img.save(p); return p
+
+def plan(w=1600, h=900):
+    """The idea: loops around Earth, each wider, then the arrow to Mars."""
+    p = _cache('plan', w=w, h=h)
+    if os.path.exists(p): return p
+    img = Image.new('RGB', (w, h), BG); d = ImageDraw.Draw(img); _grid(d, w, h)
+    ex, ey = 330, 470
+    for i, (a, b) in enumerate(((130, 100), (190, 130), (260, 165), (340, 200), (430, 240))):
+        d.ellipse([ex - 70, ey - b, ex - 70 + 2 * a, ey + b], outline=AMBER if i < 4 else GREEN, width=6)
+    d.ellipse([ex - 55, ey - 55, ex + 55, ey + 55], fill=(60, 130, 220), outline=CYAN, width=4)
+    d.line([(ex + 790, ey), (1380, 250)], fill=GREEN, width=10); d.polygon([(1380, 250), (1330, 255), (1365, 295)], fill=GREEN)
+    d.ellipse([1360, 150, 1500, 290], fill=(214, 100, 52))
+    f = _f(FONT, 64); d.text((90, 50), 'PLAN: GO ROUND AND ROUND, THEN GO', font=f, fill=CYAN)
+    d.text((ex - 60, ey + 90), 'EARTH', font=_f(FONT, 34), fill=CYAN); d.text((1365, 300), 'MARS', font=_f(FONT, 34), fill=CYAN)
+    img.save(p); return p
+
+def whiteboard(w=1200, h=800):
+    """Hand-drawn marker sketch on white: Earth, growing loops, an arrow to Mars, a happy little probe."""
+    p = _cache('wb', w=w, h=h)
+    if os.path.exists(p): return p
+    img = Image.new('RGB', (w, h), (246, 246, 240)); d = ImageDraw.Draw(img); BLUE = (40, 70, 160); RED_ = (200, 50, 40)
+    ex, ey = 300, 430
+    for a, b in ((100, 80), (150, 110), (210, 140), (280, 175)):
+        d.ellipse([ex - 60, ey - b, ex - 60 + 2 * a, ey + b], outline=BLUE, width=7)
+    d.ellipse([ex - 45, ey - 45, ex + 45, ey + 45], outline=BLUE, width=8)
+    d.line([(ex + 500, ey - 20), (1000, 200)], fill=RED_, width=9); d.polygon([(1000, 200), (950, 205), (985, 245)], fill=RED_)
+    d.ellipse([990, 110, 1120, 240], outline=RED_, width=8)
+    f = _f(FONT, 54); d.text((60, 40), 'LOOP... LOOP... LOOP... GO!', font=f, fill=BLUE)
+    d.text((1000, 260), 'MARS', font=_f(FONT, 40), fill=RED_)
+    img.save(p); return p

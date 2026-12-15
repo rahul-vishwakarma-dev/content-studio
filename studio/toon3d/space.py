@@ -123,12 +123,13 @@ def planet(name, r, kind='mars', loc=(0, 0, 0), ink=True, rim=True, clouds=None,
     return root
 
 # ------------------------------------------------------------------ orbit trail
-def orbit_ring(name, a, b, color='#ffd27a', thick=0.02, loc=(0, 0, 0), rot=(0, 0, 0), strength=4.0):
-    """Glowing ellipse (semi-axes a, b). Animate with obj.data.bevel_factor_end (0..1) to 'draw' it."""
+def orbit_ring(name, a, b, color='#ffd27a', thick=0.02, loc=(0, 0, 0), rot=(0, 0, 0), strength=4.0, start=0.0):
+    """Glowing ellipse (semi-axes a, b), points from angle `start` (pi = the -X end). Animate obj.data.bevel_factor_end
+    (0..1) to 'draw' it. ellipse_point(a, b, theta) gives the matching local position."""
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); n = 160
     sp.points.add(n)
     for i in range(n + 1):
-        t = math.tau * i / n; sp.points[i].co = (a * math.cos(t), b * math.sin(t), 0, 1)
+        t = start + math.tau * i / n; sp.points[i].co = (a * math.cos(t), b * math.sin(t), 0, 1)
     cu.bevel_depth = thick; cu.bevel_resolution = 3; cu.use_fill_caps = True
     cu.bevel_factor_mapping_end = 'SPLINE'
     key = ('glow', color)
