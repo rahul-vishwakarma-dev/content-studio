@@ -33,3 +33,29 @@ Next pass, from the V6 self-review:
 - outline taper;
 - finger hands;
 - an overhead establishing shot.
+
+## Bobble History episode 1 (English, ~45 s): shot plan v1
+Script, sources and voice settings: `episode.json`. Voice: run the **"Animation · voice (ElevenLabs key 2)"** workflow (manual). It writes `voice/voice.mp3` + `voice/words.json`, and the word timings set the cut points.
+
+| # | Line (beat) | Shot | Set / assets | Acting |
+|---|---|---|---|---|
+| 1 | "Germany's scariest tank… lost… to tractors." (hook, 0–3 s) | Low hero angle on the Tiger looming, then a whip-pan to a tiny tractor puttering past | Tiger I (new asset), tractor | Tank commander smug, then a double-take |
+| 2 | "kill a T-34 from almost a mile away" | Wide: the 88 fires, tracer across a field, far T-34 hit | Field set, FX | Commander grin |
+| 3 | "built like watches. Precise. Slow. Expensive." | German workshop: engineer polishing one bolt with a loupe; pocket-watch insert | Workshop (new), tools | Fussy, proud |
+| 4 | "wheels overlapped… pulling off nine others" | Side close-up: wheels pop off one by one with counter 1–9 | Tiger wheels | Engineer exhausted, sweating |
+| 5 | "mud could freeze between them solid" | Winter: Tiger stuck, ice crust over the wheels | Snow pass on the field set | Shivering, angry |
+| 6 | "built T-34s in a tractor factory. Simple. Rough. Fast." | **Our V6 ChTZ yard**: Petya whacks a nut home (V6 hit beat), T-34s rolling out | Existing yard6 + Petya | Confident, wink |
+| 7 | "about thirteen hundred… around eighty thousand" | Split screen: a short row of Tigers vs an endless line of T-34s; counters | Instanced tanks | — |
+| 8 | "fixed with parts from the next wreck" | Petya pulls a road wheel off a wreck and hammers it on | Yard, wreck | Happy, thumbs-up |
+| 9 | "A broken Tiger waited." | Engineer sitting on the stuck Tiger, snow falling, a clock ticking | Winter set | Sad, sigh |
+| 10 | "The Tiger won the duels. The tractors won the war." | Pull back: the Tiger alone vs a horizon of T-34s and tractors | All | Petya salutes |
+| 11 | "Who won, who lost, and why? Follow Bobble History." | Logo end card with Petya | Logo | Wave |
+
+New assets needed:
+- Tiger I (toon3d, our own model);
+- a German engineer/commander character spec (our own design: grey uniform, cap; **no Nazi symbols**);
+- workshop set;
+- winter pass;
+- wreck variant of the T-34.
+
+Approval gates: stills of shots 1, 4, 6 and 10 first, then a 4.5 s sample.
