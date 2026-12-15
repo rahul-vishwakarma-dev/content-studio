@@ -1,0 +1,58 @@
+{
+ "id": "94_fish_vishnu",
+ "title": "मछली विष्णु",
+ "title_en": "Fish Vishnu",
+ "subtitle": "वेद रक्षा",
+ "hook_en": "VISHNU SAVED THE *VEDAS* AS A *FISH*",
+ "yt_title": "Vishnu Saves Vedas 😲 | मछली विष्णु #shorts",
+ "summary": "Lord Vishnu, taking the form of a fish, rescued the stolen Vedas from the demon Hayagriva, restoring cosmic order.\nविष्णु ने मछली बनकर वेदों को बचाया!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#mythology",
+  "#Vedas",
+  "#Matsya",
+  "#Vishnu",
+  "#AncientStory"
+ ],
+ "segments": [
+  {
+   "text": "विष्णु ने मछली बनकर वेदों को बचाया!",
+   "en": "Vishnu *fish* saved *Vedas*",
+   "bg": "sea",
+   "hook": true
+  },
+  {
+   "text": "जब दैत्य हयग्रिव ने सब वेदों को चुराया, विष्णु ने जल में रूप धरा।",
+   "en": "Demon *Hayagriva* stole *Vedas*, Vishnu became water",
+   "bg": "sea"
+  },
+  {
+   "text": "मछली के रूप में वह समुद्र में गहरा उतर कर वेदों को वापस लाया।",
+   "en": "In *fish* form, retrieved *Vedas*",
+   "bg": "sea"
+  },
+  {
+   "text": "इससे ब्रह्मा ने विश्व को पुनः सृष्टि का मार्ग दिया।",
+   "en": "Brahma restored *creation*",
+   "bg": "divine"
+  },
+  {
+   "text": "विष्णु का यह रूप हमें दिखाता है कि भाग्य बदलना शक्ति से संभव है।",
+   "en": "*Vishnu* shows *destiny* can change",
+   "bg": "divine"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-16",
+ "slot": "pm",
+ "opt": 1,
+ "auto": true
+}
