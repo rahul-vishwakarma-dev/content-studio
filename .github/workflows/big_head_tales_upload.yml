@@ -1,0 +1,43 @@
+name: "Big Head Tales · YouTube upload"
+run-name: "Big Head Tales upload · ${{ inputs.film || github.ref_name }}"
+# Uploads productions/<film>/ (publish.json + the mp4 it names) to the Big Head Tales YouTube channel via Buffer.
+# Start it by pushing a branch named publish/big-head-tales/<film>, or by hand (Actions tab).
+# Never posts twice: productions/<film>/publish_result.json is committed back and checked first.
+on:
+  workflow_dispatch:
+    inputs:
+      film: { description: "Production folder under productions/", default: "mangalyaan" }
+  push:
+    branches: ["publish/big-head-tales/**"]
+concurrency: { group: "big-head-tales-upload", cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
+      BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
+      KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Film
+        run: |
+          F="${{ inputs.film }}"; [ -n "$F" ] || F="${GITHUB_REF_NAME##*/}"
+          echo "FILM=$F" >> "$GITHUB_ENV"; echo "film: $F"
+      - name: Upload via Buffer
+        run: |
+          set -o pipefail
+          python channels/big_head_tales/publish.py "$FILM" 2>&1 | tee upload_log.txt
+      - name: Save result (and the log) to the branch
+        if: always()
+        run: |
+          cp upload_log.txt "productions/$FILM/last_upload_log.txt" || true
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "productions/$FILM/last_upload_log.txt" || true
+          [ -f "productions/$FILM/publish_result.json" ] && git add "productions/$FILM/publish_result.json"
+          git diff --cached --quiet || (git commit -qm "Big Head Tales: upload result for $FILM" && git push -q origin HEAD:${{ github.ref_name }})
