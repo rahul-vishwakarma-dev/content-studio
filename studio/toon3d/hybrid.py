@@ -140,11 +140,11 @@ CHARACTERS = {
     # 1500s Europe (Big Head Tales "dancing_plague": generic fictional townsfolk, no real people)
     'eu_woman': dict(PETYA, id='eu_woman', mat_suffix='_euw', jacket='#c0452f', jacket_d='#9a3424', scarf=None, belt='#5a3a26',
                      brass='#e0b04e', trouser='#c0452f', boot='#5a3a26', glove='#e8b48c', skin='#e8b48c', hat='coif', hat_main='#f6f1e4',
-                     hat_band='#d9cfb8', hat_star=None, badge=None, outfit='gown', apron='#f3ecdc',
+                     hat_band='#d9cfb8', hat_star=None, badge=None, outfit='gown',
                      face=dict(moustache='none', lashes=True, brow_col=(80, 50, 30, 255))),
     'eu_woman2': dict(PETYA, id='eu_woman2', mat_suffix='_euw2', jacket='#3f6f9a', jacket_d='#2f5578', scarf=None, belt='#5a3a26',
                       brass='#e0b04e', trouser='#3f6f9a', boot='#4a3224', glove='#f0c49c', skin='#f0c49c', hat='coif', hat_main='#efe6cf',
-                      hat_band='#d0c4a8', hat_star=None, badge=None, outfit='gown', apron='#e9dfc6',
+                      hat_band='#d0c4a8', hat_star=None, badge=None, outfit='gown',
                       face=dict(moustache='none', lashes=True, brow_col=(60, 40, 26, 255))),
     'eu_man': dict(PETYA, id='eu_man', mat_suffix='_eum', jacket='#8a5a36', jacket_d='#6e4528', scarf=None, belt='#3a2a20',
                    brass='#d9b45a', trouser='#4a5a3a', boot='#3a2a20', glove='#e6b08a', skin='#e6b08a', hat='beret', hat_main='#2e2a30',
@@ -287,13 +287,14 @@ def _outfit(kind, S, X, spine, jk, jkd, bl, br, badge_m):
         belt = lathe('belt', [(0.18, 0.0), (0.198, 0.004), (0.2, 0.045), (0.18, 0.05)], bl, spine, n=40); belt.scale = (1.0, 0.8, 1.0); hull(belt, 0.008)
         bk = box('buckle', (0.045, 0.016, 0.035), (0, -0.162, 0.025), br, spine, bev=0.006); hull(bk, 0.005)
     elif kind == 'gown':
-        # 1500s Europe: fitted bodice (jacket colour) with front lacing, full skirt to the ankles, apron (spec['apron'])
+        # 1500s Europe: fitted bodice (jacket colour) with front lacing, full skirt to the ankles, optional apron (spec['apron'])
         t = lathe('torso', [(0.0, 0.47), (0.1, 0.472), (0.155, 0.43), (0.16, 0.3), (0.15, 0.12), (0.16, 0.02), (0.0, 0.0)], jk, spine, n=40)
         t.scale = (1.0, 0.8, 1.0); hull(t)
         sk = lathe('skirt', [(0.0, 0.06), (0.165, 0.06), (0.2, -0.05), (0.25, -0.3), (0.28, -0.56), (0.0, -0.57)], jk, spine, n=40)
         sk.scale = (1.0, 0.86, 1.0); hull(sk, 0.012)
-        ap = cel('apron' + X, S.get('apron', '#f3ecdc'), shade=0.8)
-        a = box('apron', (0.24, 0.02, 0.5), (0.0, -0.215, -0.27), ap, spine, rot=(-0.17, 0, 0), bev=0.012); hull(a, 0.007)
+        if S.get('apron'):
+            ap = cel('apron' + X, S['apron'], shade=0.8)
+            a = box('apron', (0.2, 0.02, 0.36), (0.0, -0.205, -0.2), ap, spine, rot=(-0.17, 0, 0), bev=0.012); hull(a, 0.006)
         for i, z in enumerate((0.4, 0.31, 0.22, 0.13)):
             l = box(f'lace{i}', (0.07, 0.01, 0.012), (0.0, -0.13, z), bl, spine, rot=(0, 0.5 if i % 2 else -0.5, 0), bev=0.003)
         w = lathe('waist', [(0.158, 0.03), (0.17, 0.035), (0.17, 0.075), (0.158, 0.08)], bl, spine, n=40); w.scale = (1.0, 0.8, 1.0); hull(w, 0.008)

@@ -274,8 +274,8 @@ def build_town():
         for sx in (-1, 1):
             pg = box(f'book_page{sx}', (0.36, 0.48, 0.04), (sx * 0.185, 0, 0.03), PAGE, top, rot=(0, sx * -0.05, 0), bev=0.012); hybrid.hull(pg, 0.004)
         dm = ink_decal_mat('page_ink', chronicle_art(0))
-        d = decal('page_decal', 0.33, 0.43, (0.185, 0.0, 0.052), (0, 0.05, 0), dm, top); top['decal'] = d.name
-        dl = ink_decal_mat('page_ink_l', chronicle_art(60)); decal('page_decal_l', 0.33, 0.43, (-0.185, 0.0, 0.052), (0, -0.05, 0), dl, top)
+        d = decal('page_decal', 0.33, 0.43, (0.185, 0.0, 0.058), (0, -0.05, 0), dm, top); top['decal'] = d.name
+        dl = ink_decal_mat('page_ink_l', chronicle_art(60)); decal('page_decal_l', 0.33, 0.43, (-0.185, 0.0, 0.058), (0, 0.05, 0), dl, top)
         W['book'] = top
     return W
 
@@ -315,7 +315,7 @@ def build_shrine():
 P_IDLE = {'shoulder.L': (-6, 0, 12), 'shoulder.R': (-6, 0, -12), 'elbow.L': (-20, 0, 0), 'elbow.R': (-20, 0, 0)}
 P_SHRUG = {'shoulder.L': (-30, 0, 42), 'elbow.L': (-80, 0, 0), 'shoulder.R': (-30, 0, -42), 'elbow.R': (-80, 0, 0), 'neck': (0, 0, 8)}
 P_POINT = dict(P_IDLE, **{'shoulder.R': (-80, 0, -10), 'elbow.R': (-10, 0, 0)})
-P_WAVE = dict(P_IDLE, **{'shoulder.R': (-160, 0, -22), 'elbow.R': (-25, 0, 0)})
+P_WAVE = dict(P_IDLE, **{'shoulder.R': (-150, 0, -60), 'elbow.R': (-25, 0, 0)})
 P_HIPS = {'shoulder.L': (12, 0, 40), 'elbow.L': (-95, 0, 0), 'shoulder.R': (12, 0, -40), 'elbow.R': (-95, 0, 0), 'spine': (3, 0, 0)}
 P_WRITE = {'spine': (-14, 0, 0), 'neck': (-12, 0, 0), 'shoulder.L': (-55, 0, -12), 'elbow.L': (-30, 0, 0), 'shoulder.R': (-70, 0, 14), 'elbow.R': (-25, 0, 0)}
 P_PRAY = {'spine': (-6, 0, 0), 'neck': (-10, 0, 0), 'shoulder.L': (-45, 0, -30), 'elbow.L': (-105, 0, 0), 'shoulder.R': (-45, 0, 30), 'elbow.R': (-105, 0, 0),
@@ -340,12 +340,12 @@ def dance(R, t, ph=0.0, k=1.0, tired=0.0, speed=2.6, style=0):
          'hip.R': (-45 * max(0, -s) * kk, 0, -4), 'knee.R': (70 * max(0, -s) * kk, 0, 0),
          'spine': (-6 * tired + 6 * c * kk, 0, 10 * s * kk), 'neck': (-14 * tired, 0, -8 * s * kk)}
     if style == 0:     # both arms up, waving
-        P.update({'shoulder.L': (-150 + 25 * s * kk, 0, 35 + 15 * c), 'elbow.L': (-30, 0, 0),
-                  'shoulder.R': (-150 - 25 * s * kk, 0, -35 - 15 * c), 'elbow.R': (-30, 0, 0)})
+        P.update({'shoulder.L': (-140 + 25 * s * kk, 0, 62 + 15 * c), 'elbow.L': (-30, 0, 0),
+                  'shoulder.R': (-140 - 25 * s * kk, 0, -62 - 15 * c), 'elbow.R': (-30, 0, 0)})
     elif style == 1:   # hands on hips, stomping
         P.update({'shoulder.L': (12, 0, 40), 'elbow.L': (-95, 0, 0), 'shoulder.R': (12, 0, -40), 'elbow.R': (-95, 0, 0)})
     else:              # one arm up, one out (twirl)
-        P.update({'shoulder.L': (-165, 0, 20 + 10 * s), 'elbow.L': (-20, 0, 0), 'shoulder.R': (-20, 0, -80 - 10 * c), 'elbow.R': (-15, 0, 0)})
+        P.update({'shoulder.L': (-150, 0, 62 + 10 * s), 'elbow.L': (-20, 0, 0), 'shoulder.R': (-20, 0, -80 - 10 * c), 'elbow.R': (-15, 0, 0)})
     if tired > 0:      # droopy arms
         for j in ('shoulder.L', 'shoulder.R'):
             v = P[j]; P[j] = (v[0] * (1 - 0.6 * tired), v[1], v[2] * (1 - 0.4 * tired))
@@ -357,8 +357,8 @@ def dance(R, t, ph=0.0, k=1.0, tired=0.0, speed=2.6, style=0):
 def fall(R, t, t0, dur=0.5, side=1):
     """Collapse backwards onto the stage floor (root tips back about its feet, lifted so the body rests on the floor)."""
     u = ease((t - t0) / dur); x, y, rz = BASE[R['root'].name]
-    R['root'].rotation_euler = (math.radians(-84 * u), math.radians(side * 6 * u), math.radians(rz))
-    R['root'].location = (x, y, R['base_z'] + 0.26 * math.sin(u * math.pi / 2)); return u
+    R['root'].rotation_euler = (0, math.radians(side * 84 * u), math.radians(rz * (1 - u)))
+    R['root'].location = (x, y, R['base_z'] + 0.27 * math.sin(u * math.pi / 2)); return u
 
 def drum_prop(R):
     root = R['root']; d = lathe(root.name + '_drum', [(0.0, -0.13), (0.17, -0.13), (0.18, 0.0), (0.17, 0.13), (0.0, 0.13)], DRUM, R['J']['spine'],
@@ -429,17 +429,18 @@ def act(C, W, t):
                 blink=blink_at(t, 1.2 + i * 0.3))
     elif SHOT == '02':   # Frau alone in front of her house: taps a foot, then dances; neighbours stare. Later (a week on): exhausted, still dancing
         f, hb, nb = C['frau'], C['husb'], C['nb']
-        if t < 1.2:
-            P = dict(P_IDLE); P['hip.R'] = (-20 * max(0, math.sin(t * 14)), 0, -4); P['knee.R'] = (25 * max(0, math.sin(t * 14)), 0, 0)
-            put(f, P, ('open', 'open'), expr='confused', gaze=(0.0, -0.4), blink=blink_at(t, 0.5))
-        elif t < 3.6:
-            put(f, dance(f, t, k=seg(t, 1.2, 1.7), style=2), ('open', 'open'), expr='surprised' if t < 2.3 else 'happy', gaze=(-0.2, 0.2))
+        if t < 3.4:     # a sunny morning; then her foot starts tapping by itself
+            tap = seg(t, 2.2, 2.6); P = dict(P_IDLE); P['hip.R'] = (-20 * max(0, math.sin(t * 14)) * tap, 0, -4)
+            P['knee.R'] = (25 * max(0, math.sin(t * 14)) * tap, 0, 0)
+            put(f, P, ('open', 'open'), expr='smiling' if t < 2.2 else 'confused', gaze=(0.0, -0.4) if t > 2.2 else (0.3, 0.0), blink=blink_at(t, 0.9, 2.9))
+        elif t < 5.2:
+            put(f, dance(f, t, k=seg(t, 3.4, 3.9), style=2), ('open', 'open'), expr='surprised' if t < 4.3 else 'happy', gaze=(-0.2, 0.2))
         else:
             put(f, dance(f, t, k=0.75, tired=0.9, style=0, speed=2.0), ('open', 'open'), expr='confused', lid=0.55, mouth='wavy', gaze=(0.0, -0.3))
-        put(hb, P_SHRUG if t > 4.2 else hybrid.blend(P_IDLE, P_HIPS, seg(t, 1.4, 1.8)), ('open', 'open'),
-            expr='surprised' if t < 3.6 else 'confused', gaze=(-0.5, 0.0), blink=blink_at(t, 2.8, 5.5))
-        put(nb, hybrid.blend(P_IDLE, P_POINT if t < 3.6 else P_IDLE, seg(t, 1.6, 2.0)), ('open', 'open'),
-            expr='surprised' if t < 3.6 else 'confused', gaze=(0.5, 0.0), mouth=talk(t, 7) if 2.0 < t < 3.0 else None)
+        put(hb, P_SHRUG if t > 5.6 else hybrid.blend(P_IDLE, P_HIPS, seg(t, 3.6, 4.0)), ('open', 'open'),
+            expr=('neutral' if t < 3.4 else 'surprised') if t < 5.2 else 'confused', gaze=(-0.5, 0.0), blink=blink_at(t, 1.8, 6.5))
+        put(nb, hybrid.blend(P_IDLE, P_POINT if t < 5.2 else P_IDLE, seg(t, 3.7, 4.1)), ('open', 'open'),
+            expr=('smiling' if t < 3.4 else 'surprised') if t < 5.2 else 'confused', gaze=(0.5, 0.0), mouth=talk(t, 7) if 4.1 < t < 5.0 else None)
     elif SHOT == '03':   # more and more join: back-row dancers start still, then catch the dance one by one
         for i, (nm, sp, x, y, rz) in enumerate(DANCERS):
             start = 0.0 if i == 0 else 0.15 + 0.3 * i
@@ -455,7 +456,7 @@ def act(C, W, t):
             put(C[nm], dance(C[nm], t, ph=i, k=0.9, style=i % 3), ('open', 'open'), expr='happy' if i % 2 else 'confused')
     elif SHOT in ('05', '06'):
         dr, pp = C['drum'], C['piper']
-        play = 1.0 if SHOT == '05' else 1.0 - seg(t, 2.0, 2.4)
+        play = 1.0 if SHOT == '05' else 1.0 - seg(t, 2.2, 2.6)
         Pd = dict(P_DRUM); hit = abs(math.sin(t * 9)) * play
         Pd['shoulder.L'] = (-50 - 25 * hit, 0, -20); Pd['shoulder.R'] = (-50 - 25 * abs(math.sin(t * 9 + 1.5)) * play, 0, 20)
         put(dr, Pd, ('fist', 'fist'), expr='happy' if play > 0.5 else 'surprised', gaze=(0.3, 0.0))
@@ -467,12 +468,12 @@ def act(C, W, t):
                 put(C[nm], dance(C[nm], t, ph=i * 1.7, k=1.0, style=(i + 1) % 3), ('open', 'open'), expr='happy' if i != 1 else 'surprised')
                 C[nm]['root'].location.z = C[nm]['base_z']
             co = C['council']
-            if t < 2.2:   put(co, hybrid.blend(P_IDLE, P_POINT, seg(t, 0.4, 0.8)), ('open', 'open'), expr='confident', mouth=talk(t, 7) if t > 0.6 else None, gaze=(0.4, 0.2))
+            if t < 2.6:   put(co, hybrid.blend(P_IDLE, P_POINT, seg(t, 0.4, 0.8)), ('open', 'open'), expr='confident', mouth=talk(t, 7) if t > 0.6 else None, gaze=(0.4, 0.2))
             else:         put(co, P_HIPS, ('open', 'open'), expr='smiling', gaze=(0.4, 0.3), blink=blink_at(t, 3.4))
             for i, nm in enumerate(('d5', 'd6')):
                 put(C[nm], dance(C[nm], t, ph=i * 2, k=0.9, style=i), ('open', 'open'), expr='happy')
         else:   # collapse one by one: d1, frau, d2
-            for i, (nm, t0) in enumerate((('d1', 0.5), ('frau', 1.1), ('d2', 1.7))):
+            for i, (nm, t0) in enumerate((('d1', 1.2), ('frau', 1.6), ('d2', 2.0))):
                 if t < t0:
                     put(C[nm], dance(C[nm], t, ph=i * 1.7, k=0.6, tired=1.0, speed=2.0, style=0), ('open', 'open'), expr='confused', lid=0.6, mouth='wavy')
                     C[nm]['root'].location.z = C[nm]['base_z']
@@ -480,7 +481,7 @@ def act(C, W, t):
                     u = fall(C[nm], t, t0, 0.45, side=(-1) ** i)
                     put(C[nm], hybrid.blend(P_IDLE, P_SHRUG, u), ('open', 'open'), expr='confused', blink=1.0 if u > 0.98 and int(t * 2) % 3 == 0 else 0.0,
                         lid=0.7, mouth='wavy', gaze=(0.0, 0.0))
-                    if W['dust']: puff_at(W['dust'], (C['frau']['root'].location.x, STAGE_Y - 0.1, 0.6), t, 1.4)
+                    if W['dust']: puff_at(W['dust'], (C['frau']['root'].location.x, STAGE_Y - 0.1, 0.6), t, 1.9)
     elif SHOT == '07':   # kneeling in prayer before the chapel, still; a slow calm
         for i, nm in enumerate(('frau', 'd1', 'd2', 'd3', 'd4')):
             R = C[nm]; R['J']['hips'].location.z = 0.36
@@ -507,19 +508,19 @@ def camera(t):
         hybrid.set_ink_scale(ink)
     V = Vector
     if SHOT == '01':
-        u = seg(t, 0, DUR); put_cam(V((0.4, -5.6, 1.1)).lerp(V((0.2, -4.4, 1.2)), u), (0.0, 1.5, 1.7), 26, 5.6, 5.0, ink=1.25)
+        u = seg(t, 0, DUR); put_cam(V((0.5, -4.0, 1.05)).lerp(V((0.25, -3.2, 1.15)), u), (0.0, 1.2, 1.45), 26, 5.6, 3.6, ink=1.15)
     elif SHOT == '02':
-        if t < 3.6: u = seg(t, 0, 3.6); put_cam(V((0.9, -1.6, 1.35)).lerp(V((0.7, -0.9, 1.35)), u), (0.4, 4.2, 1.9), 26, ink=1.2)
-        else:       u = seg(t, 3.6, DUR); put_cam(V((-0.3, 1.4, 1.2)).lerp(V((-0.15, 1.75, 1.22)), u), (0.4, 3.4, 1.0), 32, 4.0, 2.0, ink=0.85)
+        if t < 5.2: u = seg(t, 0, 5.2); put_cam(V((1.0, -0.4, 1.3)).lerp(V((0.8, 0.4, 1.3)), u), (0.4, 4.0, 1.6), 26, ink=1.1)
+        else:       u = seg(t, 5.2, DUR); put_cam(V((-0.3, 1.4, 1.2)).lerp(V((-0.15, 1.75, 1.22)), u), (0.4, 3.4, 1.0), 32, 4.0, 2.0, ink=0.85)
     elif SHOT == '03':
         u = seg(t, 0, DUR); put_cam(V((0.0, -3.0, 1.25)).lerp(V((0.3, -4.9, 1.5)), u), (0.0, 1.4, 1.25), 26, 5.6, 4.5, ink=1.2)
     elif SHOT == '04':
-        u = seg(t, 0, DUR); put_cam(V((-0.05, -1.95, 1.45)).lerp(V((0.15, -1.75, 1.5)), u), (0.55, -0.62, 1.0), 30, 4.0, 1.3, ink=0.85)
+        u = seg(t, 0, DUR); put_cam(V((0.3, -2.35, 1.55)).lerp(V((0.4, -2.1, 1.55)), u), (0.33, -0.58, 1.22), 25, 4.0, 1.6, ink=0.95)
     elif SHOT == '05':
-        if t < 2.2: u = seg(t, 0, 2.2); put_cam(V((-2.6, -2.5, 1.2)).lerp(V((-2.4, -2.2, 1.2)), u), (-1.9, -0.6, 1.35), 32, 4.0, 1.7, ink=0.9)
-        else:       u = seg(t, 2.2, DUR); put_cam(V((0.0, -3.4, 1.4)).lerp(V((0.3, -2.9, 1.5)), u), (0.25, STAGE_Y, 1.4), 26, 5.6, 3.2, ink=1.1)
+        if t < 2.6: u = seg(t, 0, 2.6); put_cam(V((-2.25, -2.6, 1.25)).lerp(V((-2.1, -2.3, 1.25)), u), (-1.75, -0.6, 1.3), 30, 4.0, 1.8, ink=0.9)
+        else:       u = seg(t, 2.6, DUR); put_cam(V((0.0, -3.4, 1.4)).lerp(V((0.3, -2.9, 1.5)), u), (0.25, STAGE_Y, 1.4), 26, 5.6, 3.2, ink=1.1)
     elif SHOT == '06':
-        u = seg(t, 0, DUR); put_cam(V((0.9, -1.4, 1.5)).lerp(V((0.6, -1.0, 1.55)), u), (0.2, STAGE_Y, 0.9), 26, 4.0, 3.0, ink=1.05)
+        u = seg(t, 0, DUR); put_cam(V((0.7, -2.5, 1.6)).lerp(V((0.5, -2.1, 1.6)), u), (0.25, STAGE_Y, 1.0), 26, 5.6, 4.0, ink=1.1)
     elif SHOT == '07':
         u = seg(t, 0, DUR); put_cam(V((1.6, -1.4, 0.9)).lerp(V((0.9, -2.2, 1.3)), u), (0.0, 6.0, 2.2), 24, 5.6, 4.0, ink=1.15)
     elif SHOT == '08':
