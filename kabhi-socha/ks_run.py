@@ -6,7 +6,7 @@
 Steps: voice (ElevenLabs Viraj, per scene, cached in assets/voice/ks_<id>) -> scene photos (Cloudflare FLUX)
 -> mix (bed + whoosh/impact) -> Remotion render (video + cover thumbnail) -> bundle.social -> state.
 """
-import argparse, datetime, glob, json, os, re, shutil, subprocess, sys
+import argparse, datetime, glob, json, os, re, shutil, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
@@ -17,6 +17,8 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 MAX_LATE = datetime.timedelta(hours=float(os.environ.get("KS_MAX_LATE_HOURS", "6")))   # older missed slots are moved to the end of the queue by the refill job (Buffer allows only 2 YouTube posts/day)
 # GitHub often runs scheduled jobs hours late, so we make each Short early and let Buffer publish it at the exact slot.
 LEAD = datetime.timedelta(hours=float(os.environ.get("KS_LEAD_HOURS", "12")))
+QA_WAIT_BUDGET = int(os.environ.get("KS_QA_WAIT_BUDGET", "480"))   # seconds the image check may spend waiting out Gemini limits per run
+_QA_WAITED = 0
 STY = ", ultra realistic cinematic photograph, 9:16 vertical, shallow depth of field, rich color grade, high detail, no text, no watermark, no logo"
 
 
@@ -128,14 +130,19 @@ def matches(im, want):
          'Reply JSON only: {"ok": true} or {"ok": false, "issue": "<short>"}')
     body = {"contents": [{"parts": [{"text": q}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    for m in _gem_models():
-        try:
-            resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
-            if resp.ok:
-                d = json.loads(resp.json()["candidates"][0]["content"]["parts"][0]["text"]); return d.get("ok") is True, d.get("issue", "")
-            print("   qa", m, resp.status_code)
-        except Exception as ex:
-            print("   qa error:", str(ex)[:100])
+    global _QA_WAITED
+    for rnd in range(3):   # free Gemini keys mostly hit a per-MINUTE limit: wait it out instead of failing the Short
+        for m in _gem_models():
+            try:
+                resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}", json=body, timeout=60)
+                if resp.ok:
+                    d = json.loads(resp.json()["candidates"][0]["content"]["parts"][0]["text"]); return d.get("ok") is True, d.get("issue", "")
+                print("   qa", m, resp.status_code)
+            except Exception as ex:
+                print("   qa error:", str(ex)[:100])
+        wait = (30, 65)[rnd] if rnd < 2 else 0
+        if not wait or _QA_WAITED + wait > QA_WAIT_BUDGET: break
+        print(f"   qa: every model busy, waiting {wait}s"); time.sleep(wait); _QA_WAITED += wait
     return False, "image check unavailable (Gemini busy/out of quota)"
 
 
@@ -318,8 +325,14 @@ def main():
             if prov == "buffer" and os.environ.get("BUFFER_API_KEY"):
                 from kk import buffer
                 link = public_link(e, mp4)
-                url = buffer.publish_youtube(link, e["title"], e["description"], channel=os.environ.get("KS_CHANNEL", "Kabhi"),
-                                             due_at=slot(e) if ahead else None)
+                pub_args = dict(channel=os.environ.get("KS_CHANNEL", "Kabhi"), due_at=slot(e) if ahead else None)
+                try:
+                    url = buffer.publish_youtube(link, e["title"], e["description"], **pub_args)
+                except Exception as ex:
+                    if not buffer.transient(ex): raise
+                    from kk import temp_host   # Buffer times out fetching the video: hand it a copy on another host
+                    print("  buffer kept timing out, trying again with the video on another host:", str(ex)[:120])
+                    url = buffer.publish_youtube(temp_host.public_url(mp4), e["title"], e["description"], **pub_args)
                 if ahead: print(f"  scheduled on Buffer for {slot(e):%d %b %H:%M} IST")
             elif ahead:
                 continue   # other providers can't schedule; Buffer will be retried on the next run
@@ -335,11 +348,23 @@ def main():
                 blocked[prov] = datetime.datetime.now(datetime.timezone.utc).isoformat(); json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
     if not url and any("maximum number of posts" in x for x in errs):   # YouTube's 2-a-day cap via Buffer: not a pipeline failure
         print("::warning::Buffer: today's 2 YouTube posts are already scheduled; this Short waits for the next free slot"); return
+    if not url and errs and not a.episode and slot(e) - datetime.datetime.now(IST) > RETRY_AHEAD and all(_transient(x) for x in errs):
+        # Only network/timeouts, and hours to go: the next run (every 4 h at most) posts it in time. Not a failure yet.
+        print(f"::warning::{e['id']}: publishing hit a temporary error, the next run will retry before {slot(e):%d %b %H:%M} IST: " + " | ".join(errs)[:300])
+        return
     if not url:
         raise RuntimeError("all providers failed: " + " | ".join(errs))
     st[e["id"]] = {"url": url, "slot": slot(e).isoformat(), "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "provider": used}
     json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
     print("  POSTED", url)
+
+
+RETRY_AHEAD = datetime.timedelta(hours=float(os.environ.get("KS_RETRY_AHEAD_HOURS", "5")))
+
+
+def _transient(err):
+    from kk.buffer import transient
+    return transient(err) and not any(h in str(err).lower() for h in ("maximum number of posts", "quota", "free plan", "monthly"))
 
 
 def _gem_models():

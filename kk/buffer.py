@@ -3,20 +3,36 @@ Buffer has no upload endpoint: the video must be at a public, stable URL (we use
 import json, os, time, urllib.request, urllib.error
 
 API = "https://api.buffer.com"
+TRANSIENT = ("timeout", "timed out", "aborted", "temporarily", "try again", "connection", "reset by peer", "remote end closed",
+             "http 429", "http 500", "http 502", "http 503", "http 504", "internal server error", "bad gateway", "service unavailable")
 
 
-def gql(query, variables=None):
-    r = urllib.request.Request(API, data=json.dumps({"query": query, "variables": variables or {}}).encode(), method="POST",
-                               headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json",
-                                        "User-Agent": "kabhi-socha-bot/1.0"})
-    try:
-        with urllib.request.urlopen(r, timeout=120) as resp:
-            d = json.loads(resp.read().decode())
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"buffer HTTP {e.code}: {e.read().decode(errors='replace')[:400]}") from None
-    if d.get("errors"):
-        raise RuntimeError(f"buffer: {json.dumps(d['errors'])[:400]}")
-    return d["data"]
+def transient(ex):
+    """Network blips and Buffer-side timeouts: worth retrying. Quota/validation errors are not."""
+    m = str(ex).lower()
+    return isinstance(ex, (TimeoutError, OSError)) or any(t in m for t in TRANSIENT)
+
+
+def gql(query, variables=None, retries=3):
+    """retries>1 only for read-only queries; createPost is retried by publish_youtube after checking it wasn't created."""
+    for attempt in range(1, retries + 1):
+        r = urllib.request.Request(API, data=json.dumps({"query": query, "variables": variables or {}}).encode(), method="POST",
+                                   headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json",
+                                            "User-Agent": "kabhi-socha-bot/1.0"})
+        try:
+            try:
+                with urllib.request.urlopen(r, timeout=120) as resp:
+                    d = json.loads(resp.read().decode())
+            except urllib.error.HTTPError as e:
+                raise RuntimeError(f"buffer HTTP {e.code}: {e.read().decode(errors='replace')[:400]}") from None
+            if d.get("errors"):
+                raise RuntimeError(f"buffer: {json.dumps(d['errors'])[:400]}")
+            return d["data"]
+        except Exception as ex:
+            if attempt >= retries or not transient(ex):
+                raise
+            print(f"   buffer busy ({str(ex)[:100]}), retry {attempt}/{retries - 1} in {20 * attempt}s")
+            time.sleep(20 * attempt)
 
 
 def channels():
@@ -27,16 +43,32 @@ def channels():
     return out
 
 
-def channel_for(service="youtube", name=None):
+def channel_info(service="youtube", name=None):
     for c in channels():
         if c["service"] == service and (not name or name.lower() in f"{c.get('name')} {c.get('displayName')}".lower()):
-            return c["id"]
+            return c
     raise RuntimeError(f"no {service} channel '{name or ''}' connected on Buffer")
+
+
+def channel_for(service="youtube", name=None):
+    return channel_info(service, name)["id"]
+
+
+def find_post(ch, text):
+    """A post on this channel with exactly this text that hasn't failed, or None. Used before every createPost, because
+    Buffer can create the post and still answer with a timeout; posting again would put the Short on YouTube twice."""
+    q = """query($o: OrganizationId!, $c: [ChannelId!]) { posts(first: 50, input: {organizationId: $o, filter: {channelIds: $c}}) {
+      edges { node { id status dueAt externalLink text } } } }"""
+    for e in gql(q, {"o": ch["org"], "c": [ch["id"]]})["posts"]["edges"]:
+        n = e["node"]
+        if (n.get("text") or "").strip() == text.strip() and n.get("status") != "error":
+            return n
+    return None
 
 
 def publish_youtube(video_url, title, description, channel=None, wait=900, privacy="public", due_at=None):
     """due_at (aware datetime) -> Buffer publishes it at that exact time; returns "buffer-scheduled:<post id>" right away."""
-    cid = channel_for("youtube", channel)
+    ch = channel_info("youtube", channel); cid = ch["id"]
     q = """mutation($in: CreatePostInput!) { createPost(input: $in) {
       ... on PostActionSuccess { post { id status } }
       ... on MutationError { message } } }"""
@@ -46,10 +78,29 @@ def publish_youtube(video_url, title, description, channel=None, wait=900, priva
                                     "isAiGenerated": True, "notifySubscribers": True}}}
     if due_at:
         inp["mode"] = "customScheduled"; inp["dueAt"] = due_at.astimezone(__import__("datetime").timezone.utc).isoformat().replace("+00:00", "Z")
-    res = gql(q, {"in": inp})["createPost"]
-    if "post" not in res:
-        raise RuntimeError(f"buffer createPost: {res.get('message')}")
-    pid = res["post"]["id"]; t0 = time.time(); st = res["post"]["status"]
+    def existing():
+        try:
+            return find_post(ch, inp["text"])
+        except Exception as ex:   # can't tell: don't risk a duplicate
+            raise RuntimeError(f"buffer: couldn't check for an earlier copy of this post ({str(ex)[:160]})") from None
+
+    pid = st = None
+    for attempt in range(1, 4):
+        old = existing()
+        if old:
+            print(f"   buffer: this Short is already on Buffer ({old['id']}, {old.get('status')}), not posting it again")
+            pid, st = old["id"], old.get("status"); break
+        try:
+            res = gql(q, {"in": inp}, retries=1)["createPost"]
+        except Exception as ex:
+            if attempt >= 3 or not transient(ex):
+                raise
+            print(f"   buffer createPost: {str(ex)[:120]} -> checking and retrying in {60 * attempt}s")
+            time.sleep(60 * attempt); continue
+        if "post" not in res:
+            raise RuntimeError(f"buffer createPost: {res.get('message')}")
+        pid, st = res["post"]["id"], res["post"]["status"]; break
+    t0 = time.time()
     if due_at:
         return f"buffer-scheduled:{pid}"
     while time.time() - t0 < wait:
