@@ -18,6 +18,7 @@ jobs:
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
+      BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
     steps:
       - uses: actions/checkout@v4

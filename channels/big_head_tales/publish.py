@@ -31,7 +31,16 @@ def main(film):
     if os.environ.get("MEDIA_REPO_TOKEN"):  # same stable host as Kabhi Socha (GitHub release in the public media repo)
         url = media_host.public_url({"id": "bht-" + film, "title": spec["title"]}, spec["video"])
     else:
-        url = temp_host.public_url(spec["video"])
+        url = None
+        if os.environ.get("BUNDLE_SOCIAL_API_KEY"):  # upload-only on bundle.social (no post, no quota), as Kabhi Socha does
+            try:
+                from kk import bundle
+                up = bundle.upload(spec["video"], bundle.team_for("YOUTUBE", "Kabhi"))
+                url = up.get("url") or up.get("publicUrl")
+                if url and not temp_host._ok(url): url = None
+            except Exception as ex:
+                print("bundle host failed:", str(ex)[:200])
+        url = url or temp_host.public_url(spec["video"])
     print("public copy:", url)
     due = spec.get("due_at")
     now = datetime.datetime.now(datetime.timezone.utc)
