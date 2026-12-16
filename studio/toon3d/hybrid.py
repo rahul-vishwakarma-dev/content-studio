@@ -303,6 +303,16 @@ def hat(style, head, main, band, star):
         h = lathe('hair', [(0.0, 0.575), (0.14, 0.565), (0.23, 0.52), (0.28, 0.43), (0.285, 0.35), (0.27, 0.33)], main, head, n=48)
         h.scale = (1.02, 1.04, 1.0); h.location = (0, 0.035, 0); hull(h, 0.014)
         q = ball('quiff', 0.09, (0.07, -0.21, 0.5), main, head, scale=(1.4, 0.6, 0.55)); q.rotation_euler = (0.3, 0, -0.25); hull(q, 0.01)
+    elif style == 'straw':      # wide shallow straw hat (farmer): hair shell underneath, cone brim, band
+        _hair_shell(head, cel('hair_straw', '#1b1513'), front=0.19, back=0.02)
+        c = lathe('straw_hat', [(0.0, 0.74), (0.12, 0.66), (0.3, 0.56), (0.46, 0.48), (0.48, 0.468), (0.465, 0.455), (0.3, 0.53), (0.0, 0.6)], main, head, n=48)
+        c.location = (0, 0.01, 0)
+        e = lathe('straw_edge', [(0.462, 0.478), (0.488, 0.467), (0.462, 0.456)], stick_mat(), head, n=48); e.location = (0, 0.01, 0)
+        b = lathe('straw_band', [(0.255, 0.56), (0.275, 0.56), (0.262, 0.605), (0.24, 0.605)], band, head, n=48); hull(b, 0.006)
+    elif style == 'topknot':    # Qin soldier: hair shell + knot on top, set to the right, with a tie
+        _hair_shell(head, main, front=0.2, back=-0.04)
+        k = ball('topknot', 0.085, (-0.09, 0.03, 0.6), main, head, scale=(1.0, 0.9, 0.85)); hull(k, 0.01)
+        t = lathe('topknot_tie', [(0.06, -0.01), (0.07, 0.0), (0.06, 0.01)], band, head, n=24); t.location = (-0.075, 0.03, 0.545); hull(t, 0.005)
     elif style in ('bun', 'short'):   # real hairline: shell over the skull, high at the forehead, low at the nape
         _hair_shell(head, main, front=0.21 if style == 'bun' else 0.19, back=-0.02 if style == 'bun' else 0.02)
         if style == 'bun':      # centre parting sweeps + round bun at the back (band = hair tie colour)
