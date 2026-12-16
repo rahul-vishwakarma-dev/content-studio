@@ -19,3 +19,8 @@
 - `render_all.sh`: renders every shot in order. Space shots ~32 s/frame, room ~45 s/frame on the 4-core CPU.
 - Voice workflow can be started by pushing `voice/<film>`; it commits voice + `last_run_log.txt` back.
 - Lesson: an ElevenLabs *key ID* is not a key (400 api_key_id_used_as_api_key); real keys start with `sk_`.
+
+## 2026-12-16 — 1500s Europe costumes (dancing_plague)
+- `hybrid.py` (additive only, Petya untouched): outfit `gown` (bodice with lacing, full skirt, optional `apron`), hats `coif` (linen cloth + band + back drape) and `beret` (flat cap over hair), presets `eu_woman`, `eu_woman2`, `eu_man`, `eu_man2`, `eu_musician`, `eu_council`. Includes the Egypt `kilt`/`dress` parts from tomb_builder_sick_notes.
+- Set pieces in `productions/dancing_plague/film.py` worth moving to `studio/toon3d/sets/` later: `house()` (half-timbered), `spire()`, `bunting()`, `well()`, `barrel()`, `tree()`, wooden stage, hilltop chapel.
+- Lesson: a raised arm at shoulder Z ±20° hides behind the big head from the front; use Z ±55-65° for waves and dancing arms.
