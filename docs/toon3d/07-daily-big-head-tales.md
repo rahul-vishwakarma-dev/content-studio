@@ -1,7 +1,8 @@
 # 07 · Daily Big Head Tales run (one Short per scheduled session)
 
-A scheduled Claude session fires once a day in a fresh cloud container and makes ONE finished Short for the
-next free morning slot. This file is the whole runbook: follow it top to bottom. Read `README.md`,
+A scheduled Claude session fires every 3 hours in a fresh cloud container. It makes ONE finished Short for the
+next free morning slot, unless another run is still working or the buffer is full (step 0). So films are made back to
+back, one after another, and a stock of ready, pre-scheduled Shorts builds up. This file is the whole runbook: follow it top to bottom. Read `README.md`,
 `01-art-direction.md` and `03-making-a-film.md` first, and the Notion Production Bible if you can reach it.
 
 ## Facts
@@ -15,6 +16,15 @@ next free morning slot. This file is the whole runbook: follow it top to bottom.
   Wording for unproven parts: "legend says", "ancient writers say".
 
 ## Steps
+0. **Gate (exit quietly if either is true).**
+   - Busy: another run is working = some `film/<id>` branch has no `publish/big-head-tales/<id>` branch, is not marked
+     `HOLD` in its last commit message, and its last commit is under 2 h old
+     (`git for-each-ref --format='%(committerdate:unix) %(refname) %(subject)' refs/remotes/origin/film`). A run that
+     stopped without publishing must make its last commit message start with `HOLD:` and give the reason.
+   - Full: 7 or more Shorts already scheduled in the future (count `due_at` later than now on the publish branches).
+     Buffer free plan holds max 10 queued posts.
+   While working, push the film branch at least every 60 min (a heartbeat commit, e.g. render progress in
+   `productions/<id>/progress.txt`) so the next run sees you are busy.
 1. **Pick + claim.** `git ls-remote origin 'refs/heads/film/*' 'refs/heads/publish/big-head-tales/*'`. Take the first
    `planned` topic with no `film/<id>` and no `publish/big-head-tales/<id>` branch. Claim it at once:
    `git checkout -b film/<id> && git push -u origin film/<id>`. If the push fails because it exists, take the next.
