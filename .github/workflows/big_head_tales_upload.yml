@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 40
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
+      KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,11 +29,14 @@ jobs:
           F="${{ inputs.film }}"; [ -n "$F" ] || F="${GITHUB_REF_NAME##*/}"
           echo "FILM=$F" >> "$GITHUB_ENV"; echo "film: $F"
       - name: Upload via Buffer
-        run: python channels/big_head_tales/publish.py "$FILM" 2>&1 | tee upload_log.txt
+        run: |
+          set -o pipefail
+          python channels/big_head_tales/publish.py "$FILM" 2>&1 | tee upload_log.txt
       - name: Save result (and the log) to the branch
         if: always()
         run: |
           cp upload_log.txt "productions/$FILM/last_upload_log.txt" || true
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
-          git add "productions/$FILM/publish_result.json" "productions/$FILM/last_upload_log.txt" 2>/dev/null || true
+          git add "productions/$FILM/last_upload_log.txt" || true
+          [ -f "productions/$FILM/publish_result.json" ] && git add "productions/$FILM/publish_result.json"
           git diff --cached --quiet || (git commit -qm "Big Head Tales: upload result for $FILM" && git push -q origin HEAD:${{ github.ref_name }})

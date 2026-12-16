@@ -10,7 +10,7 @@ it does nothing, so a re-run or a re-push never posts the same film twice.
 import datetime, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from kk import buffer, temp_host  # noqa: E402
+from kk import buffer, media_host, temp_host  # noqa: E402
 
 CHANNEL = "Big Head Tales"
 
@@ -28,7 +28,10 @@ def main(film):
             except Exception as e: print("status check failed:", e)
             return
     buffer.channel_for("youtube", CHANNEL)  # fail early if the channel is not connected
-    url = temp_host.public_url(spec["video"])
+    if os.environ.get("MEDIA_REPO_TOKEN"):  # same stable host as Kabhi Socha (GitHub release in the public media repo)
+        url = media_host.public_url({"id": "bht-" + film, "title": spec["title"]}, spec["video"])
+    else:
+        url = temp_host.public_url(spec["video"])
     print("public copy:", url)
     due = spec.get("due_at")
     now = datetime.datetime.now(datetime.timezone.utc)
