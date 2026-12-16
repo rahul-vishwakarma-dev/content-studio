@@ -54,11 +54,11 @@
   },
   {
    "id": "sticky_rice_wall",
-   "title": "The Great Wall Is Held Together by Rice",
+   "title": "Parts of the Great Wall Are Held Together With Rice",
    "story": "Ming builders mixed sticky rice soup into lime mortar, making it stronger and water-resistant.",
    "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
    "set": "china_wall",
-   "status": "planned"
+   "status": "done"
   },
   {
    "id": "mammoths_pyramids",
