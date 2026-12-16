@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 49,
+   "zernio": 51,
    "telegram": 29,
    "upload-post": 2
   }
@@ -1873,5 +1873,26 @@
    }
   ],
   "posted_at": "2026-12-16T14:36:58.376819+00:00"
+ },
+ "47_prahlad": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-17T03:30:00+00:00",
+    "scheduled": true
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-17T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-17T03:30:00+00:00"
  }
 }
