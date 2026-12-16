@@ -10,15 +10,15 @@ import os, sys, math, random
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'studio', 'toon3d')))
 FILM = 'sticky_rice_wall'
 
-EDL = [('01', 'wall', 5.15, 'Parts of the Great Wall of China are held together... with rice.'),
-       ('02', 'wall', 3.55, 'Ming dynasty builders cooked sticky rice into a soup,'),
-       ('03', 'wall', 3.45, 'and mixed it with slaked lime to make mortar.'),
-       ('04', 'wall', 2.5, 'Sounds silly? It worked.'),
-       ('05', 'wall', 5.7, 'A starch in the rice, amylopectin, made it stronger and more water-resistant.'),
-       ('06', 'wall', 3.0, 'These walls have survived major earthquakes.'),
-       ('07', 'tomb', 4.55, 'One Ming tomb was so solid, a bulldozer could do nothing about it.'),
-       ('08', 'wall', 3.9, 'Today, sticky rice is even used to repair old buildings.'),
-       ('09', 'wall', 3.2, 'Follow for more stories like this.')]
+EDL = [('01', 'wall', 4.97, 'Parts of the Great Wall of China are held together... with rice.'),
+       ('02', 'wall', 3.34, 'Ming dynasty builders cooked sticky rice into a soup,'),
+       ('03', 'wall', 3.27, 'and mixed it with slaked lime to make mortar.'),
+       ('04', 'wall', 2.27, 'Sounds silly? It worked.'),
+       ('05', 'wall', 5.5, 'A starch in the rice, amylopectin, made it stronger and more water-resistant.'),
+       ('06', 'wall', 2.77, 'These walls have survived major earthquakes.'),
+       ('07', 'tomb', 4.37, 'One Ming tomb was so solid, a bulldozer could do nothing about it.'),
+       ('08', 'wall', 3.7, 'Today, sticky rice is even used to repair old buildings.'),
+       ('09', 'wall', 2.97, 'Follow for more stories like this.')]
 SHOTS = {s: dict(set=st, dur=d, line=l) for s, st, d, l in EDL}
 FPS = 30
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'list'
@@ -79,10 +79,10 @@ YEL = cel('dozer', '#f2b62a', shade=0.74); DARKM = cel('dozer_dark', '#2c2a2e', 
 LEAF = cel('leaf', '#6f9e48', shade=0.7); LEAF2 = cel('leaf2', '#87b257', shade=0.72); TRUNK = cel('trunk', '#6b4a32', shade=0.72)
 STEAM = cel('steam', '#ffffff', shade=0.9, k=0.2); DUSTM = cel('dust', '#e8dcc4', shade=0.84, k=0.25)
 
-def bricks(name, x0, x1, z0, z1, y, depth=0.45, bw=0.42, bh=0.2, gap=0.035, seed=1, skip=None):
+def bricks(name, x0, x1, z0, z1, y, depth=0.45, bw=0.42, bh=0.2, gap=0.035, seed=1, skip=None, front=-1):
     """Front face of real bricks (running bond) on a mortar backing: one joined mesh per colour + one mortar slab."""
     rnd = random.Random(seed); groups = {i: [] for i in range(4)}; row = 0; z = z0
-    box(name + '_mortar', (x1 - x0, depth, z1 - z0), ((x0 + x1) / 2, y + depth / 2 + 0.02, (z0 + z1) / 2), MORTAR, bev=0)
+    box(name + '_mortar', (x1 - x0, depth, z1 - z0), ((x0 + x1) / 2, y + depth / 2 - 0.02 * front, (z0 + z1) / 2), MORTAR, bev=0)
     while z + bh <= z1 + 1e-6:
         x = x0 - (bw / 2 if row % 2 else 0)
         while x < x1 - 0.05:
@@ -207,7 +207,7 @@ def build():
     for i in range(9):    # wall climbs the ridge, zig-zagging back
         x1 = x + 5.0; z1 = z + 0.9 + 0.25 * i; ang = 0.0
         s_ = wall_segment(f'seg{i}', x, x1, z, WY + i * 1.6, 3.0, mat=BRICK[i % 4]); s_.rotation_euler = (0, -math.atan2(z1 - z, 5.0), 0)
-        box(f'ridge{i}', (5.6, 8.0, 3.0 + z), ((x + x1) / 2, WY + i * 1.6 + 1.0, (z - 1.6) / 2 - 0.1), GRASS, bev=0.4)
+        ball(f'ridge{i}', 4.2, ((x + x1) / 2, WY + i * 1.6 + 1.0, z - 3.6), GRASS, None, scale=(1.0, 1.5, 1.0), seg=24)
         x, z = x1, z1
         if i in (2, 6): tower(f'tower{i}', x + 0.5, WY + i * 1.6 - 0.8, z - 0.4, 0.9)
     for i in range(8):    # wall going left beyond the tower, down into the valley and over the next hill
@@ -223,7 +223,7 @@ def build():
         cx, cy, cz = rnd.uniform(-45, 45), rnd.uniform(70, 110), rnd.uniform(18, 34)
         for k in range(4):
             ball(f'cloud{i}_{k}', rnd.uniform(2.5, 4.5), (cx + k * 3.2 - 5, cy, cz + rnd.uniform(-0.8, 0.8)), cloud, None, scale=(1.4, 1, 0.75), seg=20)
-    for i, (x_, y_, s_) in enumerate(((-9.5, -1.0, 1.1), (7.5, -2.5, 1.0), (-12, 6, 1.3), (10.5, -6, 1.2), (-6, -7, 1.1), (5, 12, 1.2))):
+    for i, (x_, y_, s_) in enumerate(((-13.0, 4.0, 1.1), (7.5, -2.5, 1.0), (-12, 6, 1.3), (10.5, -6, 1.2), (-6, -7, 1.1), (5, 12, 1.2))):
         tree(f'tree{i}', (x_, y_, 0), s_, seed=i)
     for i in range(14):   # foreground rocks + grass tufts for depth
         a = rnd.uniform(-7, 7); b = rnd.uniform(-5.5, -2.0)
@@ -247,7 +247,7 @@ def build():
         a = k * 2.4; r_ = 0.45 * math.sqrt((k + 1) / 14)
         g = ball(f'pg{k}', 0.035, (px + math.cos(a) * r_, py + math.sin(a) * r_, 0.91), RICE, None, scale=(1.7, 1, 0.8), seg=8); g.rotation_euler = (0, 0, a)
         W['grains'].append((g, a, r_))
-    W['steam'] = puffs('steam', STEAM, 8, 0.12)
+    W['steam'] = puffs('steam', STEAM, 8, 0.07)
     tx, ty = 1.9, -0.4
     tr = box('trough', (1.8, 0.8, 0.4), (tx, ty, 0.2), WOOD, bev=0.04); hull(tr, 0.012)
     W['trough_fill'] = box('trough_fill', (1.6, 0.6, 0.05), (tx, ty, 0.37), LIME, bev=0.0)
@@ -257,7 +257,7 @@ def build():
         bg = box(f'limebag{k}', (0.45, 0.32, 0.22), (3.9 + 0.1 * k, -0.3 + 0.36 * k, 0.11 + 0.0), cel('sack', '#d8c39a', shade=0.78), bev=0.08); hull(bg, 0.008)
     for r_ in range(4):   # brick stack
         for c in range(3):
-            o = box(f'stack{r_}{c}', (0.4, 0.2, 0.17), (-0.4 + c * 0.42, 0.85 + (0.2 if r_ % 2 else 0), 0.09 + r_ * 0.18), BRICK[(r_ + c) % 4], bev=0.012); hull(o, 0.005)
+            o = box(f'stack{r_}{c}', (0.4, 0.2, 0.17), (-3.9 + c * 0.42, 1.0 + (0.2 if r_ % 2 else 0), 0.09 + r_ * 0.18), BRICK[(r_ + c) % 4], bev=0.012); hull(o, 0.005)
     W['bucket'] = bucket('pail', (0.0, 0.0, -50), fill=SOUP)
     W['wpail'] = bucket('wpail', (0.0, 0.0, -50), fill=WATER)
     W['water'] = puffs('water', WATER, 14, 0.07)
@@ -266,19 +266,30 @@ def build():
     # the brick Bao lays + the mortar blob in the gap
     W['brick'] = box('lay_brick', (0.4, 0.42, 0.17), (0, 0, -50), BRICK[3], bev=0.012); hull(W['brick'], 0.006)
     W['blob'] = ball('blob', 0.12, (0.22, WY - 0.02, 1.2), WET, None, scale=(1.6, 0.6, 0.5), seg=16); hull(W['blob'], 0.006)
-    W['patch'] = box('fresh_patch', (1.3, 0.03, 0.7), (-1.6, WY - 0.005, 1.55), WET, bev=0.0); W['patch'].hide_render = True
+    W['patch'] = []
+    for k in range(6):
+        o = ball(f'dab{k}', 0.09, (-2.1 + k * 0.21, WY - 0.01, 1.42 + 0.2 * (k % 2)), WET, None, scale=(1.4, 0.4, 0.35), seg=12); hull(o, 0.004)
+        o.hide_render = True; W['patch'].append(o)
     W['bowl'] = bowl('ricebowl', (0, 0, -50), s=1.4)
     W['paddle'] = None
     # --- the tomb (x = 30): an arched brick front set into an earth mound; the bulldozer pushes it and gets nowhere
-    TX, TY = 30.0, 2.0
-    bricks('tombface', TX - 3.2, TX + 3.2, 0.0, 2.8, TY, seed=9, skip=lambda a, b, z: abs((a + b) / 2 - TX) < 0.7 and z < 1.6)
-    box('tomb_door', (1.3, 0.1, 1.6), (TX, TY + 0.1, 0.8), DARKM, bev=0)
-    cyl('tomb_arch', 0.65, 0.1, (TX, TY + 0.1, 1.6), DARKM, rot=(math.radians(90), 0, 0), n=20, bev=0)
-    mound = ball('tomb_mound', 5.5, (TX, TY + 5.0, -2.2), cel('mound', '#7d9c58', shade=0.76), None, scale=(1.2, 1.0, 0.85), seg=32); hull(mound, 0.03)
-    cap = box('tomb_cap', (6.8, 0.6, 0.3), (TX, TY + 0.3, 2.95), STONE[1], bev=0.05); hull(cap, 0.012)
+    TX, TY = 30.0, -20.0     # tomb front faces +y; the bulldozer comes from the north, the camera looks south
+    bricks('tombface', TX - 3.2, TX + 3.2, 0.0, 2.8, TY - 0.45, front=1, seed=9, skip=lambda a, b, z: abs((a + b) / 2 - TX) < 0.7 and z < 1.6)
+    box('tomb_door', (1.3, 0.1, 1.6), (TX, TY - 0.02, 0.8), DARKM, bev=0)
+    cyl('tomb_arch', 0.65, 0.1, (TX, TY - 0.02, 1.6), DARKM, rot=(math.radians(90), 0, 0), n=20, bev=0)
+    mound = ball('tomb_mound', 5.5, (TX, TY - 5.0, -2.2), cel('mound', '#7d9c58', shade=0.76), None, scale=(1.2, 1.0, 0.85), seg=32); hull(mound, 0.03)
+    cap = box('tomb_cap', (6.8, 0.6, 0.3), (TX, TY - 0.3, 2.95), STONE[1], bev=0.05); hull(cap, 0.012)
+    for sx in (-1, 1):
+        pl = box(f'tomb_pillar{sx}', (0.5, 0.6, 3.1), (TX + sx * 3.35, TY - 0.3, 1.55), STONE[2], bev=0.05); hull(pl, 0.012)
     for i in range(10):
-        o = ball(f'trk{i}', rnd.uniform(0.15, 0.4), (TX + rnd.uniform(-7, 7), TY + rnd.uniform(-8, -2), 0.0), STONE[i % 3], None, scale=(1.3, 1, 0.6), seg=14); hull(o, 0.01)
-    for i, (x_, y_) in enumerate(((TX - 6, 4), (TX + 6.5, 5), (TX - 9, -3), (TX + 9, -5))): tree(f'ttree{i}', (x_, y_, 0), 1.2, seed=30 + i)
+        o = ball(f'trk{i}', rnd.uniform(0.15, 0.4), (TX + rnd.uniform(-7, 7), TY + rnd.uniform(2, 8), 0.0), STONE[i % 3], None, scale=(1.3, 1, 0.6), seg=14); hull(o, 0.01)
+    for i, (x_, y_) in enumerate(((TX - 6, TY - 4), (TX + 6.5, TY - 5), (TX - 9, TY + 3), (TX + 9.5, TY - 1))): tree(f'ttree{i}', (x_, y_, 0), 1.2, seed=30 + i)
+    for i in range(10):   # southern hills behind the tomb
+        ball(f'hillS{i}', rnd.uniform(12, 20), (TX - 80 + i * 17, TY - 45 + rnd.uniform(-6, 6), -6), hm if i % 2 else hm2, None, scale=(1.5, 0.9, 0.75), seg=24)
+    for i in range(5):
+        cx, cy, cz = TX + rnd.uniform(-35, 35), TY - rnd.uniform(50, 80), rnd.uniform(14, 26)
+        for k in range(4):
+            ball(f'cloudS{i}_{k}', rnd.uniform(2.5, 4.0), (cx + k * 3.2 - 5, cy, cz), cloud, None, scale=(1.4, 1, 0.75), seg=20)
     W['dozer'] = dozer('dozer') if SHOT == '07' else None
     W['TX'], W['TY'], W['WY'] = TX, TY, WY
     return W
@@ -286,7 +297,7 @@ def build():
 # ===================================================================== CAST + POSES
 P_IDLE = {'shoulder.L': (-6, 0, 12), 'shoulder.R': (-6, 0, -12), 'elbow.L': (-20, 0, 0), 'elbow.R': (-20, 0, 0)}
 P_STIR = {'spine': (-12, 0, 0), 'shoulder.L': (-75, 0, -10), 'elbow.L': (-40, 0, 0), 'shoulder.R': (-60, 0, 10), 'elbow.R': (-50, 0, 0)}
-P_POUR = {'spine': (-20, 0, 0), 'neck': (-10, 0, 0), 'shoulder.L': (-95, 0, -25), 'elbow.L': (-30, 0, 0), 'shoulder.R': (-80, 0, 25), 'elbow.R': (-40, 0, 0)}
+P_POUR = {'shoulder.L': (-62, 0, -18), 'elbow.L': (-22, 0, 0), 'shoulder.R': (-62, 0, 18), 'elbow.R': (-22, 0, 0)}
 P_CARRY = {'shoulder.L': (-55, 0, -20), 'elbow.L': (-60, 0, 0), 'shoulder.R': (-55, 0, 20), 'elbow.R': (-60, 0, 0)}
 P_LAY = {'spine': (-10, 0, 0), 'shoulder.L': (-85, 0, -8), 'elbow.L': (-25, 0, 0), 'shoulder.R': (-85, 0, 8), 'elbow.R': (-25, 0, 0)}
 P_BOWL = dict(P_IDLE, **{'shoulder.L': (-55, 0, -25), 'elbow.L': (-70, 0, 0)})
@@ -323,9 +334,9 @@ def build_cast(W):
     if SHOT == '02':
         C['bao']['root'].location = (-1.55, -0.35, 0); C['bao']['root'].rotation_euler.z = math.radians(-100); C['paddle'] = paddle(C['bao'])
     if SHOT == '03':
-        C['wu']['root'].location = (0.95, -0.55, 0)
+        C['wu']['root'].location = (0.95, -0.55, 0); C['wu']['root'].rotation_euler.z = math.radians(90)
     if SHOT == '08':
-        C['dev'] = hybrid.character('dev', (-1.55, 1.15, 0), math.radians(180), DEV); C['trowel'] = trowel(C['dev'])
+        C['dev'] = hybrid.character('dev', (-0.75, 1.5, 0), math.radians(275), DEV); C['trowel'] = trowel(C['dev'])
     return C
 
 def attach_to_hand(obj, R, side='L', off=(0, -0.05, -0.1)):
@@ -351,7 +362,7 @@ def act(C, W, t):
             u = seg(t, 2.45, 2.85); b['root'].rotation_euler.z = math.radians(180 - 160 * u)
             put(b, hybrid.blend(P_IDLE, P_SHOW, seg(t, 2.6, 3.1)), ('open', 'open'), expr='happy' if t > 3.0 else 'smiling',
                 mouth='smile' if t < 3.5 else talk(t, 6), gaze=(0.0, 0.0), wink='L' if 4.2 < t < 4.5 else None)
-            attach_to_hand(W['bowl'], b, 'L', (0, -0.12, -0.08))
+            W['bowl'].location = (0.32, 0.72, 1.0 + 0.04 * math.sin(t * 3))
     elif SHOT == '02':   # Bao stirs the big pot of sticky rice soup over the fire; steam; he tastes, smiles
         b = C['bao']; ph = t * 2.2
         Pz = dict(P_STIR); Pz['shoulder.R'] = (-60 + 14 * math.sin(ph * math.pi), 0, 10 + 18 * math.cos(ph * math.pi))
@@ -361,8 +372,8 @@ def act(C, W, t):
         C['paddle'].scale = (1, 1, 1)
     elif SHOT == '03':   # Wu pours a pail of soup into the lime trough (splash), then the white mix turns creamy
         w = C['wu']; k = seg(t, 0.4, 1.3)
-        put(w, hybrid.blend(P_CARRY, P_POUR, k), ('open', 'open'), expr='confident', gaze=(0.3, -0.7), mouth='O' if 1.0 < t < 1.8 else None)
-        attach_to_hand(W['bucket'], w, 'L', (0.12, -0.1, -0.15)); W['bucket'].rotation_euler = (math.radians(-110 * k), 0, 0)
+        put(w, hybrid.blend(P_CARRY, P_POUR, k), ('open', 'open'), expr='confident' if t < 1.8 else 'happy', gaze=(0.4, 0.0), mouth='O' if 1.0 < t < 1.8 else ('smile' if t > 1.8 else None))
+        W['bucket'].location = (1.45 + 0.1 * k, -0.55, 0.7 + 0.08 * k); W['bucket'].rotation_euler = (0, math.radians(100 * k), 0)
         if t > 1.1: puff_at(W['dust'], (1.9, -0.45, 0.42), t, 1.1, rate=0.04, life=0.6, spread=0.35, rise=0.25, grow=0.8)
         W['trough_fill'].active_material = SOUP if t > 1.6 else LIME
     elif SHOT == '04':   # Wu shrugs ("sounds silly?"), Bao presses the brick into the mortar: squish; Wu: thumbs up
@@ -385,7 +396,7 @@ def act(C, W, t):
         if t < T - 0.4: put(w, hybrid.blend(P_CARRY, P_THROW_B, seg(t, 1.4, T - 0.4)), ('open', 'open'), expr='confident', gaze=(0.0, 0.2))
         else:           put(w, hybrid.blend(P_THROW_B, P_THROW_F, seg(t, T - 0.4, T)), ('open', 'open'), expr='happy' if t > T + 0.8 else 'confident',
                             mouth='shout' if t < T + 0.6 else 'smile', gaze=(0.0, 0.2))
-        attach_to_hand(W['wpail'], w, 'L', (0.12, -0.1, -0.15)); W['wpail'].rotation_euler = (math.radians(-100 * seg(t, T - 0.3, T)), 0, 0)
+        kk = seg(t, T - 0.4, T); W['wpail'].location = (0.6, -0.1 + 0.15 * kk, 0.62 + 0.45 * kk); W['wpail'].rotation_euler = (math.radians(-110 * kk), 0, 0)
         for i, d in enumerate(W['water']):      # water blobs fly to the wall, splat and drop
             born = T - 0.1 + i * 0.012; u = (t - born) / 0.35
             if u < 0: d.location = (0, 0, -50); continue
@@ -411,29 +422,30 @@ def act(C, W, t):
             p.location = (-3.2 + k * 1.2, WY - 0.1, max(0.04, 3.3 - 4.9 * u * u)) if u > 0 else (0, 0, -50)
     elif SHOT == '07':   # the bulldozer rolls at the tomb front, hits it, stalls with a jolt and a puff of smoke, then backs off
         D = W['dozer']; TX, TY = W['TX'], W['TY']; T = 1.7
-        if t < T: y = TY - 6.5 + 4.25 * seg(t, 0.0, T) ** 0.8
-        else:     y = TY - 2.25 - 0.35 * math.sin(math.pi * seg(t, T, T + 0.35)) - 0.6 * seg(t, T + 1.6, DUR)
-        D['root'].location = (TX, y, 0.0); D['root'].rotation_euler = (math.radians(-4 * math.sin(math.pi * seg(t, T, T + 0.4))), 0, 0)
+        if t < T: y = TY + 6.5 - 4.25 * min(1.0, t / T) ** 1.2
+        else:     y = TY + 2.25 + 0.35 * math.sin(math.pi * seg(t, T, T + 0.35)) + 0.6 * seg(t, T + 1.6, DUR)
+        D['root'].location = (TX, y, 0.0); D['root'].rotation_euler = (math.radians(4 * math.sin(math.pi * seg(t, T, T + 0.4))), 0, 0)
         spin = (t if t < T else T) * 9 - max(0, t - (T + 1.6)) * 6
         for k in range(4):
             for sx in (1, -1): D[f'wh{sx}{k}'].rotation_euler = (spin, math.radians(90), 0)
-        ex = D['root'].matrix_world @ D['exh_top'] if False else Vector((TX + 0.5, y - 0.5, 2.3))
-        puff_at(W['dust'], (TX, TY - 0.1, 0.4), t, T, rate=0.03, life=0.6, spread=0.8, rise=0.3, grow=1.0)
+        ex = Vector((TX + 0.5, y - 0.5, 2.3))
+        puff_at(W['dust'], (TX, TY + 0.15, 0.4), t, T, rate=0.03, life=0.6, spread=0.8, rise=0.3, grow=1.0)
         steam(W['steam'], (ex.x, ex.y, ex.z), t, period=0.9)
     elif SHOT == '08':   # present day: a restorer smooths fresh sticky-rice mortar into a worn patch of the old wall
-        d = C['dev']; W['patch'].hide_render = False; W['patch'].scale = (seg(t, 0.2, 2.6) * 0.95 + 0.05, 1, 1)
+        d = C['dev']
+        for k, o in enumerate(W['patch']): o.hide_render = t < 0.25 + k * 0.4
         Pz = dict(P_TROWEL); Pz['shoulder.R'] = (-95 + 8 * math.sin(t * 6), 0, 10 + 22 * math.sin(t * 3.2))
-        if t > 2.7: Pz = hybrid.blend(Pz, P_IDLE, seg(t, 2.7, 3.0)); d['root'].rotation_euler.z = math.radians(180 - 150 * seg(t, 2.7, 3.1))
+        if t > 2.7: Pz = hybrid.blend(Pz, P_IDLE, seg(t, 2.7, 3.0)); d['root'].rotation_euler.z = math.radians(275 - 245 * seg(t, 2.7, 3.1))
         put(d, Pz, ('open', 'fist'), expr='confident' if t < 2.7 else 'happy', gaze=(0.0, 0.3) if t < 2.7 else (0.0, 0.0),
             mouth=None if t < 2.7 else 'smile')
-        W['bowl'].location = (-0.75, WY - 0.3, 0.0)
+        W['bowl'].location = (-2.6, WY - 0.35, 0.0)
     elif SHOT == '09':   # end card: Bao + Wu wave in front of the wall
         b, w = C['bao'], C['wu']; b['root'].location = (-0.55, 0.3, 0); b['root'].rotation_euler.z = math.radians(-8)
         w['root'].location = (0.6, 0.25, 0); w['root'].rotation_euler.z = math.radians(10)
         put(b, hybrid.blend(P_IDLE, P_WAVE, seg(t, 0.1, 0.35)) | {'elbow.R': (-25 + 25 * math.sin(t * 9), 0, 0)}, ('fist', 'open'), expr='happy', gaze=(0.0, 0.0))
         put(w, hybrid.blend(P_IDLE, P_WAVE, seg(t, 0.3, 0.55)) | {'elbow.R': (-25 + 25 * math.sin(t * 9 + 1), 0, 0)}, ('fist', 'open'), expr='happy',
             gaze=(0.0, 0.0), wink='L' if 1.6 < t < 2.0 else None)
-        W['bowl'].location = (0.95, 0.75, 0.0)
+        W['bowl'].location = (1.9, -0.4, 0.41)
 
 # ===================================================================== CAMERAS (eye-level 3/4, always moving)
 CAM = None
@@ -450,24 +462,26 @@ def camera(t):
         hybrid.set_ink_scale(ink)
     V = Vector
     if SHOT == '01':
-        if t < 2.45: u = seg(t, 0, 2.45); put_cam(V((3.2, -7.2, 1.6)).lerp(V((2.5, -6.2, 1.65)), u), (0.0, 1.8, 2.3), 26, ink=1.3)
+        if t < 2.45:
+            if os.environ.get('CAMTEST'): c = [float(x) for x in os.environ['CAMTEST'].split(',')]; put_cam(c[0:3], c[3:6], c[6], ink=1.4); return
+            u = seg(t, 0, 2.45); put_cam(V((-14.0, -4.0, 7.0)).lerp(V((-5.5, -5.0, 3.0)), u), V((14.0, 12.0, 5.0)).lerp(V((0.5, 1.5, 1.4)), u), 24, ink=1.4)
         else:        u = seg(t, 2.45, DUR); put_cam(V((0.55, -1.55, 1.35)).lerp(V((0.5, -1.35, 1.35)), u), (0.25, 1.1, 1.25), 30, 4.0, 2.4, ink=0.85)
     elif SHOT == '02':
         u = seg(t, 0, DUR); put_cam(V((-1.1, -3.1, 1.6)).lerp(V((-1.3, -2.8, 1.55)), u), (-2.0, -0.2, 0.95), 30, 4.0, 3.0, ink=0.95)
     elif SHOT == '03':
-        u = seg(t, 0, DUR); put_cam(V((2.7, -2.9, 1.45)).lerp(V((2.5, -2.6, 1.4)), u), (1.6, -0.4, 0.7), 30, 4.0, 2.6, ink=0.95)
+        u = seg(t, 0, DUR); put_cam(V((2.9, -3.3, 1.5)).lerp(V((2.75, -3.0, 1.45)), u), (1.35, -0.4, 0.85), 30, 4.0, 3.1, ink=0.95)
     elif SHOT == '04':
-        u = seg(t, 0, DUR); put_cam(V((1.5, -1.6, 1.35)).lerp(V((1.35, -1.4, 1.35)), u), (0.4, 1.2, 1.2), 28, 4.0, 2.5, ink=0.9)
+        u = seg(t, 0, DUR); put_cam(V((1.6, -2.4, 1.4)).lerp(V((1.45, -2.2, 1.4)), u), (0.55, 1.0, 1.2), 28, 4.0, 3.0, ink=0.95)
     elif SHOT == '05':
         u = seg(t, 0, DUR); put_cam(V((2.6, -2.7, 1.45)).lerp(V((2.3, -2.4, 1.45)), u), (-0.1, 1.2, 1.25), 26, 5.6, 3.6, ink=1.0)
     elif SHOT == '06':
         u = seg(t, 0, DUR); q = seg(t, 0.15, 0.35) * (1 - seg(t, 2.1, 2.5))
         put_cam(V((1.8, -6.0, 1.5)).lerp(V((1.6, -5.6, 1.5)), u), (-0.8, 1.6, 2.1), 24, ink=1.25, shake=0.05 * q)
     elif SHOT == '07':
-        u = seg(t, 0, DUR); put_cam(V((24.6, -4.8, 1.5)).lerp(V((25.0, -4.4, 1.5)), u), (30.0, -0.6, 1.4), 26, ink=1.2,
+        u = seg(t, 0, DUR); put_cam(V((35.6, -12.6, 1.6)).lerp(V((35.2, -13.0, 1.6)), u), (30.0, -18.0, 1.3), 26, ink=1.2,
                                     shake=0.05 * (1 - seg(t, 1.7, 2.1)) * (t > 1.7))
     elif SHOT == '08':
-        u = seg(t, 0, DUR); put_cam(V((-0.4, -1.4, 1.45)).lerp(V((-0.55, -1.25, 1.45)), u), (-1.55, 1.4, 1.35), 28, 4.0, 2.7, ink=0.85)
+        u = seg(t, 0, DUR); put_cam(V((-1.2, -1.2, 1.45)).lerp(V((-1.1, -1.0, 1.45)), u), (-1.2, 1.7, 1.35), 26, 4.0, 2.9, ink=0.85)
     elif SHOT == '09':
         u = seg(t, 0, DUR); put_cam(V((0.0, -3.4, 1.35)).lerp(V((0.0, -3.1, 1.38)), u), (0.0, 0.6, 1.25), 30, 4.0, 3.5, ink=1.0)
 
