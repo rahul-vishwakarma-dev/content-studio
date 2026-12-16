@@ -46,8 +46,8 @@ scheduled Shorts (max 2 renders at once, each in its own container, max 7 Shorts
 
 ## Render run
 Call `python channels/big_head_tales/render_next.py` repeatedly (each call ≤ ~9 min) until its last line is
-`STATUS: IDLE`, `DONE` or `ERROR`. It claims a READY film (branch `render/<id>`), renders at SPP 8 (same look as 20,
-mean pixel diff 0.5/255, ~2x faster: ~4-4.5 h for a 30 s Short), assembles, adds the thumbnail as the first 0.5 s,
+`STATUS: IDLE`, `DONE` or `ERROR`. It claims a READY film (branch `render/<id>`), renders at SPP 4 (16 Dec tests: same look as 8/20, mean pixel
+diff ~0.5/255, no extra flicker; ~10.5 s/frame vs ~20 s at SPP 8, so a 30 s Short is ~2.5-3 h), assembles, adds the thumbnail as the first 0.5 s,
 picks the next free 6:00 AM IST slot and pushes `publish/big-head-tales/<id>`; the upload workflow schedules it in
 Buffer. Never use background jobs (killed at 2 h) or GitHub Actions for frames.
 bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.

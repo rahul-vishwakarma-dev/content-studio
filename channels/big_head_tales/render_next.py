@@ -169,7 +169,7 @@ def main():
         print("installing bpy venv (one time, ~3-5 min)")
         sh("python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -q -r studio/toon3d/requirements.txt", timeout=560)
         heartbeat(st, "progress: bpy installed"); done("RENDERING", "bpy installed, call again")
-    r = subprocess.run(f"SPP=${{SPP:-8}} BUDGET=480 PY={PY} bash productions/{fid}/render_all.sh", shell=True,
+    r = subprocess.run(f"SPP=${{SPP:-4}} BUDGET=480 PY={PY} bash productions/{fid}/render_all.sh", shell=True,
                        cwd=REPO, text=True, capture_output=True, timeout=590)
     out = (r.stdout + r.stderr)[-600:]
     print(out)
