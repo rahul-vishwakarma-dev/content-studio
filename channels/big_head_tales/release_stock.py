@@ -18,7 +18,13 @@ def main():
         film = ref.rsplit("/", 1)[1]; d = f"productions/{film}"
         if subprocess.run(["git", "cat-file", "-e", f"{ref}:{d}/publish_result.json"]).returncode == 0:
             try:
-                if json.loads(git("show", f"{ref}:{d}/publish_result.json")).get("result"): continue
+                res = json.loads(git("show", f"{ref}:{d}/publish_result.json"))
+                if res.get("result"):
+                    # posted 3+ days ago: free the R2 copy (YouTube has it now)
+                    due = dt.datetime.fromisoformat(res["due_at"].replace("Z", "+00:00"))
+                    if due < now - dt.timedelta(days=3):
+                        subprocess.run([sys.executable, "channels/big_head_tales/r2.py", "delete", film])
+                    continue
             except Exception: pass
         try: due = json.loads(git("show", f"{ref}:{d}/publish.json")).get("due_at")
         except Exception: continue

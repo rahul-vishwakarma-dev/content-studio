@@ -23,11 +23,15 @@ jobs:
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
       BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests
+      - run: pip install -q requests boto3
       - name: Release stocked Shorts (daily)
         if: github.event_name == 'schedule'
         run: |
@@ -38,6 +42,11 @@ jobs:
         run: |
           F="${{ inputs.film }}"; [ -n "$F" ] || F="${GITHUB_REF_NAME##*/}"
           echo "FILM=$F" >> "$GITHUB_ENV"; echo "film: $F"
+      - name: Move the video to Cloudflare R2 (keeps the repo small)
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          python channels/big_head_tales/r2.py stash "$FILM"
       - name: Upload via Buffer
         if: github.event_name != 'schedule'
         run: |

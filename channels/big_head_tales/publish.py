@@ -35,7 +35,9 @@ def main(film):
         print(f"STOCKED: due {due} is more than {STOCK_DAYS} days away, kept on this branch for now")
         return
     buffer.channel_for("youtube", CHANNEL)  # fail early if the channel is not connected
-    if os.environ.get("MEDIA_REPO_TOKEN"):  # same stable host as Kabhi Socha (GitHub release in the public media repo)
+    if spec.get("video_url") and temp_host._ok(spec["video_url"]):  # stored on Cloudflare R2 (r2.py)
+        url = spec["video_url"]
+    elif os.environ.get("MEDIA_REPO_TOKEN"):  # same stable host as Kabhi Socha (GitHub release in the public media repo)
         url = media_host.public_url({"id": "bht-" + film, "title": spec["title"]}, spec["video"])
     else:
         url = None
