@@ -501,7 +501,9 @@ def camera(t):
     elif SHOT == '04':
         put_cam(V((-9.5, -11.0, 6.8)).lerp(V((-6.5, -9.5, 9.0)), u), V((0.5, 15.0, -0.5)), 22, ink=1.5)
     elif SHOT == '05':
-        put_cam(V((2.4, -5.2, 1.5)).lerp(V((2.1, -4.4, 1.6)), u), V((1.0, 60.0, 7.0)), 24, ink=1.2)
+        cp = V((2.4, -5.2, 1.5)).lerp(V((2.1, -4.4, 1.6)), u); y81 = -5.2 + 0.8 * seg(82 / FPS, 0, DUR)
+        cp.y = max(cp.y, y81)       # hold until the camera is inside the pit's front wall (frames 0-81 were inside it)
+        put_cam(cp, V((1.0, 60.0, 7.0)), 24, ink=1.2)
     elif SHOT == '06':
         x = -1.85 + 3.7 * seg(t, 0.0, DUR)
         put_cam(V((x + 0.3, -3.75, 1.5)), V((x - 0.05, -2.2, 1.42)), 36, 2.8, 1.45, ink=0.8)

@@ -90,7 +90,6 @@ def overlay(img, n, shot, local):
     if shot == '05':
         lt = local / FPS
         if lt > 0.4: text_center(d, 250, '210 BC', BIG, YELLOW, 12)
-        if lt > 2.2: text_center(d, 395, "FIRST EMPEROR'S TOMB", SMALL, WHITE, 7); text_center(d, 455, 'V', SMALL, WHITE, 7)
     if shot == '07' and local / FPS > 3.2:
         text_center(d, 280, 'GONE IN MINUTES', MID, YELLOW, 8)
     if shot == '08':
@@ -105,7 +104,9 @@ if os.environ.get('ASSEMBLE_TEST'):   # e.g. ASSEMBLE_TEST=30,700,1500: overlays
         shot, a, b = next(e for e in EDIT if e[1] <= n < e[2])
         overlay(Image.new('RGB', (W, H), (70, 90, 120)), n, shot, n - a).save(f'/tmp/assemble_test_{n}.png')
     sys.exit(0)
-EDIT_DIR = os.path.join(OUT, 'edit'); shutil.rmtree(EDIT_DIR, ignore_errors=True); os.makedirs(EDIT_DIR)
+EDIT_DIR = os.path.join(OUT, 'edit')
+if not os.environ.get('RESUME'): shutil.rmtree(EDIT_DIR, ignore_errors=True)
+os.makedirs(EDIT_DIR, exist_ok=True)
 missing = 0; n = 0; last = None
 for shot, a, b in EDIT:
     for k in range(b - a):
@@ -114,6 +115,8 @@ for shot, a, b in EDIT:
             missing += 1
             if not PREVIEW: raise SystemExit(f'missing frame {src}')
             src = last
+        dst = os.path.join(EDIT_DIR, f'{n:04d}.png')
+        if os.environ.get('RESUME') and os.path.exists(dst) and os.path.getsize(dst) > 100000: n += 1; last = src; continue
         if src is None:
             img = Image.new('RGB', (W, H), (8, 8, 16))
         else:
