@@ -18,7 +18,7 @@ EDL = [('01', 'field', 1.7, 'Farmers digging a well in China'),
        ('05', 'pit', 5.4, "They were buried over two thousand years ago to protect China's first emperor in the afterlife."),
        ('06', 'pit', 2.4, 'Every face looks different.'),
        ('07', 'hole', 5.35, 'They were painted too. But once dug up, much of the paint flaked off in minutes.'),
-       ('08', 'pit', 3.0, 'Follow for more stories like this.')]
+       ('08', 'pit', 3.5, 'Follow for more stories like this.')]
 SHOTS = {s: dict(set=st, dur=d, line=l) for s, st, d, l in EDL}
 FPS = 30
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'list'
@@ -44,6 +44,11 @@ reset()
 sun = look.setup(samples=int(os.environ.get('SPP', 20)), sun_elev=36, sun_azim=-30, strength=5.0, exposure=0.5)
 sc = bpy.context.scene; sc.render.resolution_percentage = int(os.environ.get('PCT', 100))
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; sc.render.fps = FPS
+if os.environ.get('LITE', '1') == '1':      # cel look is mostly self-lit: 1 diffuse bounce, no gloss (same look, much faster here)
+    sc.cycles.diffuse_bounces = int(os.environ.get('DIFB', 1)); sc.cycles.glossy_bounces = 0; sc.cycles.max_bounces = 3
+    sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
+    sc.cycles.denoising_quality = 'BALANCED'   # OIDN balanced: -9 s/frame, mean diff 0.56/255 vs HIGH
+    sc.cycles.use_light_tree = False      # one sun + sky: the light tree only adds overhead (~45% faster, same image)
 if os.environ.get('THREADS'): sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ['THREADS'])
 hybrid.set_sun(sun)
 cel = hybrid.cel; hull = hybrid.hull
@@ -505,6 +510,8 @@ def camera(t):
 
 # ===================================================================== BUILD + RENDER
 W = {'field': build_field, 'hole': build_hole, 'pit': build_pit}[SET](); C = build_cast(W); hybrid.set_emit(1.0)
+if os.environ.get('PROBE'):
+    act(C, W, 1.0); camera(1.0); exec(open(os.environ['PROBE']).read()); sys.exit(0)
 if MODE == 'still':
     T = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0; frames = [round(T * FPS)]
     FR = os.environ.get('OUTDIR', out_dir(FILM, 'stills'))
