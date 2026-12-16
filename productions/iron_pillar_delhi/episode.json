@@ -1,0 +1,72 @@
+{
+  "id": "iron_pillar_delhi",
+  "channel": "Big Head Tales",
+  "title": "The 1,600-Year-Old Iron Pillar That Barely Rusts",
+  "length_target_s": 30,
+  "script": [
+    "This iron pillar is sixteen hundred years old... and it has barely rusted.",
+    "Around 400 AD, in the age of the Gupta king Chandragupta the Second, Indian smiths made it.",
+    "Over twenty-three feet tall. More than six tonnes of iron.",
+    "Later it was moved to Delhi, where it still stands.",
+    "Once, a cannonball hit it at close range. A dent... but the pillar held.",
+    "So why no rust? Phosphorus in the iron.",
+    "It helps a thin protective film form, shielding the metal underneath.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": ["pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"],
+    "voice_names": ["Adam (premade, the classic viral Shorts narrator)", "Brian (premade, fallback)"],
+    "model": "eleven_multilingual_v2",
+    "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "about 1,600 years old; largely free of rust since about AD 400",
+      "source": "https://old.iupac.org/publications/ci/2005/2706/3_veazey.html",
+      "proof": "Originally fabricated and erected 1 600 years ago at Udayagiri near the present-day city of Bhopal in central India / has remained largely free of rust since it was fabricated in approximately A.D. 400"
+    },
+    {
+      "claim": "made in the age of Chandragupta II (Gupta), 5th century",
+      "source": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+      "proof": "The king is now generally identified with the Gupta King Chandragupta II. / infobox: Built: 5th century CE"
+    },
+    {
+      "claim": "over 23 feet tall, more than six tonnes",
+      "source": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+      "proof": "The height of the pillar, from the top to the bottom of its base, is 7.21 m (23 ft 8 in) / It is estimated to weigh more than six tonnes (13,000 lb)."
+    },
+    {
+      "claim": "later moved to Delhi, where it still stands",
+      "source": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+      "proof": "is thought to have been erected elsewhere, possibly outside the Udayagiri Caves / and now stands in the Qutb complex at Mehrauli."
+    },
+    {
+      "claim": "a cannonball hit it at close range; a dent, but the pillar held",
+      "source": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+      "proof": "has been shown to be the result of a cannonball fired at close range / the column itself remained intact"
+    },
+    {
+      "claim": "phosphorus in the iron is the key",
+      "source": "https://old.iupac.org/publications/ci/2005/2706/3_veazey.html",
+      "proof": "The presence of phosphorus is crucial to the corrosion resistance"
+    },
+    {
+      "claim": "a thin protective film shields the metal",
+      "source": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+      "proof": "a passive protective film of misawite (d-FeOOH), an amorphous iron oxyhydroxide / (IUPAC) delta-FeOOH forms a barrier between the rust and the metal."
+    }
+  ],
+  "dropped": [
+    "'98% pure iron': not on the Wikipedia page",
+    "who moved it to Delhi (Anangpal Tomar vs Iltutmish): sources disagree, so just 'later'",
+    "Nadir Shah fired the cannon: Wikipedia only says historians think he 'is likely to have ordered' it",
+    "luck tradition of hugging the pillar / the fence: not on the source page"
+  ],
+  "dramatization": [
+    "'barely rusted' = 'largely free of rust' (IUPAC); the pillar is dark brown, not shiny",
+    "the smiths and the courtier are our own generic cartoon characters; no portrait of Chandragupta II",
+    "the cannon shot is shown as a generic old cannon puff + a dent, no army or named commander"
+  ],
+  "people_rule": "Generic cartoon smiths/visitor only. The inscription on the pillar is our own decorative band, not a copy of the Sanskrit text."
+}
