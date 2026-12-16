@@ -19,3 +19,4 @@
 - `render_all.sh`: renders every shot in order. Space shots ~32 s/frame, room ~45 s/frame on the 4-core CPU.
 - Voice workflow can be started by pushing `voice/<film>`; it commits voice + `last_run_log.txt` back.
 - Lesson: an ElevenLabs *key ID* is not a key (400 api_key_id_used_as_api_key); real keys start with `sk_`.
+- 2026-12-16: hybrid.py: ancient-Egypt outfits 'kilt' and 'dress' (bead collar, linen kilt / sheath) + presets eg_worker, eg_scribe, eg_wife (Big Head Tales tomb_builder_sick_notes). Petya regression mean diff 0.004.
