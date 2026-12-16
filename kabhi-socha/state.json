@@ -51,7 +51,9 @@
   "posted_at": "2026-11-24T09:42:55+00:00",
   "provider": "buffer"
  },
- "_blocked": {},
+ "_blocked": {
+  "bundle": "2026-12-16T15:24:53.177120+00:00"
+ },
  "10_lift_network": {
   "url": "https://www.youtube.com/shorts/U9wrc93c8Yk",
   "slot": "2026-11-25T13:00:00+05:30",
@@ -191,7 +193,7 @@
   "provider": "buffer"
  },
  "35_steel_plate_patterns": {
-  "url": "buffer-scheduled:6b21fea85737ad864460572d",
+  "url": "https://www.youtube.com/shorts/gRGL4f7zev8",
   "slot": "2026-12-16T13:00:00+05:30",
   "posted_at": "2026-12-16T02:59:52+00:00",
   "provider": "buffer"
