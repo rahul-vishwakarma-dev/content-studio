@@ -4,11 +4,14 @@ The work is split so Claude's thinking (tokens) is spent once, up front, and the
 
 | Run | Scheduled task | Does | Token cost |
 | --- | --- | --- | --- |
-| **Prep** | "Big Head Tales prep" (twice a day) | topic → facts → script → voice → film code → checked stills → thumbnail → `READY` | high (once per film) |
+| **Prep** | "Big Head Tales prep" (every 4 h) | topic → facts → script → voice → film code → checked stills → thumbnail → `READY` | high (once per film) |
 | **Render** | "Big Head Tales render" (every 3 h) | `python channels/big_head_tales/render_next.py` again and again | low (one short call per ~9 min) |
 
-Both start in a fresh cloud container. Prep runs keep up to 3 films READY; render runs turn READY films into
-scheduled Shorts (max 2 renders at once, each in its own container, max 7 Shorts scheduled ahead).
+Both start in a fresh cloud container. Prep runs keep up to 5 films READY; render runs turn READY films into
+finished Shorts (max 5 renders at once, each in its own container). Every finished Short gets the next free 6:00 AM
+IST slot and waits on its `publish/big-head-tales/<id>` branch (the stock). Shorts due within 6 days go into Buffer
+at once; the rest are released by the upload workflow's daily schedule (Buffer free plan: max 10 queued posts).
+So if Claude runs stop for a while (limits, outages), the stock keeps posting on its own.
 
 ## Facts
 - Channel: Big Head Tales (@BigHeadTalesTV), **English only** (titles, captions, descriptions), US/UK audience.
@@ -21,7 +24,7 @@ scheduled Shorts (max 2 renders at once, each in its own container, max 7 Shorts
 
 ## Prep run (one film per run; a second only if the first finished in under 2 h)
 0. **Gate.** `git ls-remote origin 'refs/heads/film/*' 'refs/heads/publish/big-head-tales/*'`. Count films whose
-   `film/<id>` last commit starts with `READY` and that have no publish branch. 3 or more → exit with one line.
+   `film/<id>` last commit starts with `READY` and that have no publish branch. 5 or more → exit with one line.
 1. **Pick + claim.** First `planned` topic with no `film/<id>` branch. `git checkout -b film/<id> && git push -u origin
    film/<id>` at once (if it exists, take the next). Push again at least every 60 min while working.
 2. **Facts + script.** Read the source page (`/wiki/<Title>`, not the API) and 1 more reliable source if a claim needs

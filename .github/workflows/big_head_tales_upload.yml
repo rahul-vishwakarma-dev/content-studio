@@ -2,6 +2,7 @@ name: "Big Head Tales · YouTube upload"
 run-name: "Big Head Tales upload · ${{ inputs.film || github.ref_name }}"
 # Uploads productions/<film>/ (publish.json + the mp4 it names) to the Big Head Tales YouTube channel via Buffer.
 # Start it by pushing a branch named publish/big-head-tales/<film>, or by hand (Actions tab).
+# Films due more than 6 days ahead stay stocked on their branch; the daily schedule run releases them to Buffer.
 # Never posts twice: productions/<film>/publish_result.json is committed back and checked first.
 on:
   workflow_dispatch:
@@ -9,6 +10,8 @@ on:
       film: { description: "Production folder under productions/", default: "mangalyaan" }
   push:
     branches: ["publish/big-head-tales/**"]
+  schedule:
+    - cron: "17 18 * * *"   # 11:47 PM IST daily: send stocked Shorts due within 6 days to Buffer
 concurrency: { group: "big-head-tales-upload", cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -25,16 +28,23 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests
+      - name: Release stocked Shorts (daily)
+        if: github.event_name == 'schedule'
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          python channels/big_head_tales/release_stock.py
       - name: Film
+        if: github.event_name != 'schedule'
         run: |
           F="${{ inputs.film }}"; [ -n "$F" ] || F="${GITHUB_REF_NAME##*/}"
           echo "FILM=$F" >> "$GITHUB_ENV"; echo "film: $F"
       - name: Upload via Buffer
+        if: github.event_name != 'schedule'
         run: |
           set -o pipefail
           python channels/big_head_tales/publish.py "$FILM" 2>&1 | tee upload_log.txt
       - name: Save result (and the log) to the branch
-        if: always()
+        if: always() && github.event_name != 'schedule'
         run: |
           cp upload_log.txt "productions/$FILM/last_upload_log.txt" || true
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"

@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from kk import buffer, media_host, temp_host  # noqa: E402
 
 CHANNEL = "Big Head Tales"
+STOCK_DAYS = 6  # only Shorts due within this many days go into Buffer (free plan: max 10 queued posts)
 
 
 def main(film):
@@ -27,6 +28,12 @@ def main(film):
             try: print("buffer status now:", buffer.post_status(pid))
             except Exception as e: print("status check failed:", e)
             return
+    due = spec.get("due_at")
+    now = dt_now = datetime.datetime.now(datetime.timezone.utc)
+    if due and datetime.datetime.fromisoformat(due.replace("Z", "+00:00")) > now + datetime.timedelta(days=STOCK_DAYS):
+        # stock: too far ahead for Buffer's 10-post queue; the daily "release stock" run schedules it later
+        print(f"STOCKED: due {due} is more than {STOCK_DAYS} days away, kept on this branch for now")
+        return
     buffer.channel_for("youtube", CHANNEL)  # fail early if the channel is not connected
     if os.environ.get("MEDIA_REPO_TOKEN"):  # same stable host as Kabhi Socha (GitHub release in the public media repo)
         url = media_host.public_url({"id": "bht-" + film, "title": spec["title"]}, spec["video"])

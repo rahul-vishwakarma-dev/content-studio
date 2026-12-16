@@ -7,7 +7,7 @@ commit whose subject starts with "READY:". This script does the rest with no dec
     python channels/big_head_tales/render_next.py      # call again and again until the last line is DONE/IDLE/ERROR
 
 Each call works for at most ~9 minutes (fits one shell call) and prints a last line "STATUS: <state> ...":
-  IDLE       nothing to render (no READY film, enough Shorts scheduled, or 2 renders already running)
+  IDLE       nothing to render (no READY film, 60 days of stock, or 5 renders already running)
   RENDERING  frames still to do: call again
   DONE       film assembled, thumbnail added, publish branch pushed with the next free 6:00 AM IST slot
   ERROR      something needs a human/Claude look (message says what); the claim is released with HOLD
@@ -19,7 +19,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 STATE = os.path.expanduser("~/.bht_render_state.json")
 PY = os.path.expanduser("~/bpyenv/bin/python")
 SLOT_H, SLOT_M = 0, 30          # 00:30 UTC = 6:00 AM IST
-MAX_AHEAD, MAX_RENDERS, STALE_S = 7, 2, 2 * 3600
+MAX_AHEAD, MAX_RENDERS, STALE_S = 60, 5, 2 * 3600  # stock up to 60 days; 5 renders at once
 UTC = dt.timezone.utc
 
 
