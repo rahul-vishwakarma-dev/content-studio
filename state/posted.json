@@ -21,7 +21,7 @@
   },
   "2026-12": {
    "zernio": 49,
-   "telegram": 28,
+   "telegram": 29,
    "upload-post": 2
   }
  },
@@ -1850,6 +1850,7 @@
  "94_fish_vishnu": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -1864,8 +1865,13 @@
     "provider": "zernio",
     "at": "2026-12-16T13:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-16T14:36:58.376819+00:00"
    }
   ],
-  "posted_at": "2026-12-16T13:30:00+00:00"
+  "posted_at": "2026-12-16T14:36:58.376819+00:00"
  }
 }
