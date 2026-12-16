@@ -31,10 +31,10 @@
   {
    "id": "napoleon_rabbits",
    "title": "Napoleon Was Attacked by Rabbits",
-   "story": "1807: a rabbit hunt for Napoleon went wrong when tame rabbits charged him instead of running away (memoir of Thiébault).",
+   "story": "A general's memoir: Berthier set up a rabbit hunt for Napoleon, but the rabbits were tame hutch rabbits and rushed at him instead of running away.",
    "source": "https://en.wikipedia.org/wiki/Napoleon",
    "set": "palace_garden",
-   "status": "planned"
+   "status": "done"
   },
   {
    "id": "iron_pillar_delhi",
