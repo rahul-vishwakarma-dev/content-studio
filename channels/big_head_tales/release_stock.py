@@ -58,7 +58,7 @@ def main():
         r = subprocess.run([sys.executable, "channels/big_head_tales/publish.py", film], text=True, capture_output=True)
         print(r.stdout[-1500:], r.stderr[-1500:])
         open(f"{d}/last_upload_log.txt", "w").write(r.stdout + r.stderr)
-        git("add", f"{d}/last_upload_log.txt")
+        git("add", f"{d}/last_upload_log.txt", f"{d}/publish.json")  # due_at may be moved by publish.py's 24 h guard
         if os.path.exists(f"{d}/publish_result.json"): git("add", f"{d}/publish_result.json")
         if git("diff", "--cached", "--name-only"):
             git("commit", "-qm", f"Big Head Tales: upload result for {film}")

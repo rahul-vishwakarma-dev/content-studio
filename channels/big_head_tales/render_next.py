@@ -71,8 +71,9 @@ def next_slot(dues):
     now = dt.datetime.now(UTC)
     s = now.replace(hour=SLOT_H, minute=SLOT_M, second=0, microsecond=0)
     if s < now + dt.timedelta(hours=1): s += dt.timedelta(days=1)
-    taken = {d.date() for d in dues}
-    while s.date() in taken: s += dt.timedelta(days=1)
+    # Buffer allows 1 YouTube post a day and its day is not UTC: keep 24 h from every other post
+    gap = dt.timedelta(hours=24) - dt.timedelta(minutes=1)
+    while any(abs(s - d) < gap for d in dues): s += dt.timedelta(days=1)
     return s
 
 
