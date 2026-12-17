@@ -1,0 +1,65 @@
+{
+  "id": "cleopatra_iphone",
+  "channel": "Big Head Tales",
+  "title": "Cleopatra Lived Closer to the iPhone Than to the Great Pyramid",
+  "length_target_s": 30,
+  "script": [
+    "Cleopatra lived closer to the iPhone... than to the Great Pyramid.",
+    "Sounds crazy? Let's do the math.",
+    "Pharaoh Khufu's Great Pyramid was built around 2600 BC.",
+    "Cleopatra was born in 69 BC... about two thousand five hundred years later.",
+    "To her, the pyramid was already ancient.",
+    "Now count forward. The first iPhone came out in 2007...",
+    "about two thousand and seventy-five years after she was born.",
+    "So Cleopatra sits closer to your phone than to the pyramid builders.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": ["pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"],
+    "voice_names": ["Adam (premade, the classic viral Shorts narrator)", "Brian (premade, fallback)"],
+    "model": "eleven_multilingual_v2",
+    "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "the Great Pyramid was built for pharaoh Khufu around 2600 BC",
+      "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "proof": "The Great Pyramid of Giza was the tomb of pharaoh Khufu. / It was built c. 2600 BC"
+    },
+    {
+      "claim": "Cleopatra was born in 69 BC",
+      "source": "https://en.wikipedia.org/wiki/Cleopatra",
+      "proof": "Cleopatra VII was born in early 69 BC to the ruling (infobox: Early 69 BC or late 70 BC)"
+    },
+    {
+      "claim": "about 2,500 years between the pyramid and her birth",
+      "source": "arithmetic from the two facts above",
+      "proof": "2600 BC - 69 BC = ~2,531 years (2,490 even if the pyramid date were 2560 BC)"
+    },
+    {
+      "claim": "the first iPhone came out in 2007",
+      "source": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+      "proof": "it was officially announced on January 9, 2007, and was released in the United States on June 29, 2007."
+    },
+    {
+      "claim": "about 2,075 years from her birth to the iPhone",
+      "source": "arithmetic (no year 0)",
+      "proof": "69 + 2007 - 1 = 2,075 years; even from her death (30 BC) it is 2,036 years, still less than ~2,500"
+    },
+    {
+      "claim": "she was queen of Egypt (context for the cartoon crown and palace)",
+      "source": "https://en.wikipedia.org/wiki/Cleopatra",
+      "proof": "was Queen of the Ptolemaic Kingdom of Egypt from 51 to 30 BC, and the last active Hellenistic pharaoh."
+    }
+  ],
+  "dropped": [
+    "any claim that Cleopatra visited or wrote about the pyramids: no source line found",
+    "'older than Rome' framing: not checked, left out"
+  ],
+  "dramatization": [
+    "'To her, the pyramid was already ancient' = interpretation of the ~2,500-year gap, no quote attributed to her",
+    "Cleopatra holding a phone is a playful visual joke for the timeline, clearly not literal"
+  ],
+  "people_rule": "Cleopatra and Khufu shown as our own cartoon characters (long dead, no likeness of any portrait or actor). The phone is a generic slab with no Apple logo or real UI; the word iPhone appears only in voice/captions."
+}
