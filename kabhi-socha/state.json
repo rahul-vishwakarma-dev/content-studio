@@ -198,10 +198,10 @@
   "posted_at": "2026-12-16T02:59:52+00:00",
   "provider": "buffer"
  },
- "37_indian_coin_marks": {
-  "url": "buffer-scheduled:6b2307b6702ba5b8c18a0516",
-  "slot": "2026-12-17T13:00:00+05:30",
-  "posted_at": "2026-12-16T21:50:46+00:00",
+ "38_ceiling_fans": {
+  "url": "buffer-scheduled:6b2447ead7349bdc429052dd",
+  "slot": "2026-12-18T13:00:00+05:30",
+  "posted_at": "2026-12-17T20:36:58+00:00",
   "provider": "buffer"
  }
 }
