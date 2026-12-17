@@ -1,0 +1,107 @@
+{
+ "id": "98_jarasandh",
+ "title": "आधा-आधा जन्मा राजा",
+ "title_en": "The King Born in Two Halves",
+ "subtitle": "जरासंध का जन्म",
+ "hook_en": "A KING BORN IN *TWO* HALVES",
+ "yt_title": "A King Born In Two Halves 😲 | आधा-आधा जन्मा राजा #shorts",
+ "summary": "A king born in two halves, from two mothers.\nएक राजा, जो दो माँओं से आधा-आधा पैदा हुआ!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#jarasandh",
+  "#bhima",
+  "#mahabharata",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "bhima",
+ "segments": [
+  {
+   "text": "एक राजा, जो दो माँओं से आधा-आधा पैदा हुआ!",
+   "en": "A king born in *two halves*, from two mothers.",
+   "bg": "palace",
+   "cast": [
+    {
+     "who": "king",
+     "action": "think"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "मगध के राजा को, ऋषि ने एक फल दिया, जो उसने दोनों रानियों में बाँट दिया।",
+   "en": "A sage gave one *fruit*. The king split it between two queens.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "bless"
+    },
+    {
+     "who": "king",
+     "pos": "right",
+     "action": "namaste"
+    }
+   ]
+  },
+  {
+   "text": "दोनों से, शरीर का आधा-आधा हिस्सा पैदा हुआ, जिसे वन में छोड़ दिया गया।",
+   "en": "Each queen bore *half* a body. The halves were left in the forest.",
+   "bg": "palace",
+   "cast": [
+    {
+     "who": "woman",
+     "action": "sad"
+    }
+   ]
+  },
+  {
+   "text": "जरा राक्षसी ने दोनों हिस्से जोड़े, तो बालक जीवित हो उठा।",
+   "en": "The rakshasi *Jara* joined them. The baby came *alive*.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "asura",
+     "pos": "left",
+     "action": "carry"
+    },
+    {
+     "who": "child",
+     "pos": "right",
+     "action": "idle"
+    }
+   ]
+  },
+  {
+   "text": "नाम पड़ा जरासंध। भीम ने उसे, दो हिस्सों में चीरकर ही मारा।",
+   "en": "He was *Jarasandha*. Bhima killed him by tearing him in *two*.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "bhima",
+     "pos": "left",
+     "action": "fight"
+    },
+    {
+     "who": "king",
+     "pos": "right",
+     "action": "fall"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-19",
+ "slot": "am",
+ "opt": 1,
+ "hand_checked": "2026-12-17"
+}

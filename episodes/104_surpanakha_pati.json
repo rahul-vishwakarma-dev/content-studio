@@ -1,0 +1,101 @@
+{
+ "id": "104_surpanakha_pati",
+ "title": "शूर्पणखा का पति",
+ "title_en": "Ravan Killed His Sister's Husband",
+ "subtitle": "विद्युज्जिह्व",
+ "hook_en": "RAVAN KILLED HIS *SISTER'S* HUSBAND",
+ "yt_title": "Ravan Killed His Sister's Husband 😲 | शूर्पणखा का पति #shorts",
+ "summary": "Ravan killed his own sister's husband.\nरावण ने, अपनी ही बहन शूर्पणखा के पति को मार डाला था!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#ravan",
+  "#surpanakha",
+  "#ramayan",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "ravana",
+ "segments": [
+  {
+   "text": "रावण ने, अपनी ही बहन शूर्पणखा के पति को मार डाला था!",
+   "en": "Ravan *killed* his own sister's *husband*.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "ravana",
+     "action": "raise_weapon"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "शूर्पणखा ने, चुपके से, दानव राजकुमार विद्युज्जिह्व से विवाह कर लिया।",
+   "en": "Surpanakha secretly married a *Danava* prince.",
+   "bg": "palace",
+   "cast": [
+    {
+     "who": "woman",
+     "action": "namaste"
+    }
+   ]
+  },
+  {
+   "text": "दानव, राक्षसों के कट्टर शत्रु थे। ये जानकर रावण क्रोध से भर गया।",
+   "en": "Danavas were the Rakshasas' sworn *enemies*.",
+   "bg": "palace",
+   "cast": [
+    {
+     "who": "ravana",
+     "action": "angry"
+    }
+   ]
+  },
+  {
+   "text": "उसने युद्ध छेड़ा, और युद्ध में विद्युज्जिह्व को मार डाला।",
+   "en": "Ravan waged *war* and killed him in battle.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "ravana",
+     "pos": "left",
+     "action": "fight"
+    },
+    {
+     "who": "asura",
+     "pos": "right",
+     "action": "fall"
+    }
+   ]
+  },
+  {
+   "text": "फिर वो वन में खर-दूषण के पास रहने लगी, जहाँ पंचवटी में उसे श्री राम मिले।",
+   "en": "She lived in the forest, where she met *Ram* at *Panchavati*.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "woman",
+     "pos": "left",
+     "action": "walk_in"
+    },
+    {
+     "who": "ram",
+     "pos": "right",
+     "action": "idle"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-22",
+ "slot": "am",
+ "opt": 1,
+ "hand_checked": "2026-12-17"
+}

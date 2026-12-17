@@ -1,0 +1,95 @@
+{
+ "id": "105_abhimanyu_chandra",
+ "title": "चंद्रपुत्र अभिमन्यु",
+ "title_en": "Abhimanyu Was the Moon's Son",
+ "subtitle": "सोलह वर्ष की शर्त",
+ "hook_en": "ABHIMANYU WAS THE *MOON'S* SON",
+ "yt_title": "Abhimanyu Was The Moon's Son 😲 | चंद्रपुत्र अभिमन्यु #shorts",
+ "summary": "Abhimanyu was the Moon god's son on earth.\nअभिमन्यु, असल में चंद्रदेव के पुत्र का अवतार थे!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#abhimanyu",
+  "#chakravyuh",
+  "#mahabharata",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "chandra",
+ "segments": [
+  {
+   "text": "अभिमन्यु, असल में चंद्रदेव के पुत्र का अवतार थे!",
+   "en": "Abhimanyu was the *Moon god's* son on earth.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "chandra",
+     "action": "bless"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "देवताओं ने तय किया, चंद्रदेव का पुत्र वर्चस, धरती पर अभिमन्यु बनकर जन्म लेगा।",
+   "en": "The gods chose *Varchas*, son of the Moon, to be born.",
+   "bg": "sky",
+   "cast": [
+    {
+     "who": "chandra",
+     "pos": "left",
+     "action": "listen"
+    },
+    {
+     "who": "indra",
+     "pos": "right",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "पर चंद्रदेव, अपने बेटे से दूर नहीं रहना चाहते थे।",
+   "en": "But the Moon god would not *part* with his son.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "chandra",
+     "action": "sad"
+    }
+   ]
+  },
+  {
+   "text": "उन्होंने शर्त रखी, सोलह वर्ष का होते ही, मेरा पुत्र मेरे पास लौट आएगा।",
+   "en": "His condition: at *sixteen*, my son returns to me.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "chandra",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "इसीलिए, सोलह वर्ष की आयु में, अभिमन्यु चक्रव्यूह में वीरगति को प्राप्त हुए।",
+   "en": "At sixteen, Abhimanyu fell in the *Chakravyuh*.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "child",
+     "action": "fight"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-22",
+ "slot": "pm",
+ "opt": 1,
+ "hand_checked": "2026-12-17"
+}

@@ -1,0 +1,101 @@
+{
+ "id": "101_yudhishthir_shrap",
+ "title": "युधिष्ठिर का श्राप",
+ "title_en": "Yudhishthir's Curse",
+ "subtitle": "कर्ण का रहस्य",
+ "hook_en": "HE *CURSED* EVERY WOMAN",
+ "yt_title": "He Cursed Every Woman 😲 | युधिष्ठिर का श्राप #shorts",
+ "summary": "Yudhishthir once cursed all women.\nयुधिष्ठिर ने, पूरी स्त्री जाति को श्राप दे दिया था!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#yudhishthir",
+  "#karna",
+  "#mahabharata",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "yudhishthir",
+ "segments": [
+  {
+   "text": "युधिष्ठिर ने, पूरी स्त्री जाति को श्राप दे दिया था!",
+   "en": "Yudhishthir once *cursed* all *women*.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "yudhishthir",
+     "action": "angry"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "युद्ध के बाद, माता कुंती ने बताया, कर्ण तुम्हारा बड़ा भाई था।",
+   "en": "After the war, Kunti revealed: *Karna* was your elder brother.",
+   "bg": "river",
+   "cast": [
+    {
+     "who": "kunti",
+     "pos": "left",
+     "action": "sad"
+    },
+    {
+     "who": "yudhishthir",
+     "pos": "right",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "युधिष्ठिर टूट गए। अपने ही बड़े भाई की मृत्यु का दुख, उनसे सहा नहीं गया।",
+   "en": "He was shattered. They had killed their own *brother*.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "yudhishthir",
+     "action": "sad"
+    }
+   ]
+  },
+  {
+   "text": "माँ ने ये रहस्य छिपाया था, इसलिए दुख में उन्होंने श्राप दिया।",
+   "en": "His mother had hidden this *secret*.",
+   "bg": "river",
+   "cast": [
+    {
+     "who": "yudhishthir",
+     "pos": "left",
+     "action": "angry"
+    },
+    {
+     "who": "kunti",
+     "pos": "right",
+     "action": "sad"
+    }
+   ]
+  },
+  {
+   "text": "आज से, कोई भी स्त्री, कोई रहस्य छिपा नहीं पाएगी।",
+   "en": "From today, no woman can keep a *secret*.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "yudhishthir",
+     "action": "angry"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-20",
+ "slot": "pm",
+ "opt": 1,
+ "hand_checked": "2026-12-17"
+}
