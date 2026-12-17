@@ -17,8 +17,26 @@ So if Claude runs stop for a while (limits, outages), the stock keeps posting on
 - Channel: Big Head Tales (@BigHeadTalesTV), **English only** (titles, captions, descriptions), US/UK audience.
   Style: toon3d V6 hybrid (cream round heads, drawn faces, ink outline, warm 3D world). Never photoreal. Long-dead
   historical people may be cartoon characters; no living people, no real logos.
-- Format: true story from ancient times or the recent past. Hook in the first 1-2 s, story beats, the twist, 25-35 s,
-  one voice take (Adam via the voice workflow), soft music, end card "Follow for more stories like this."
+- Format: true story from ancient times or the recent past. Hook in the first 1-2 s, story beats, the twist, a
+  satisfying ending. **No fixed length**: each story gets the length it needs to be complete (see "Story rules").
+  Hard limit: under 3 min (YouTube Shorts), so script ≤ ~380 words. One voice take (Adam via the voice workflow),
+  soft music, end card "Follow for more stories like this."
+
+## Story rules (Rahul, 17 Dec: "har ek context clear ho, user hooked rahe, hard 30 sec limit mat do")
+A complete story beats a short one. The Terracotta Short (30 s) felt incomplete: it never named the emperor, never
+said why he wanted an army, and stopped on a paint fact instead of an ending (e.g. his tomb is still unopened).
+1. **Hook (first line, ≤2 s):** the most surprising true thing, as a picture or a question. No "Did you know".
+2. **Context, nothing assumed:** who, where, when and why it matters, in plain words for a US/UK viewer who has never
+   heard of it. Name every key person; explain every unusual word or place in a few words (e.g. "Qin Shi Huang,
+   China's first emperor").
+3. **Keep them hooked:** every beat opens a small question that the next beat answers; no filler, no lists of facts.
+4. **Satisfying ending:** pay off the hook, answer every question you opened, end on the twist / consequence / "and
+   that's why…" line. Never stop mid-story or on a side fact.
+5. **Length check before voice:** read the script as a viewer with zero background. Write down each question it raises;
+   if any is left unanswered, add the line. Then cut every line that doesn't serve hook, context, tension or ending.
+   Typical result 35-90 s (≈ 80-200 words; Adam reads ~2.3 words/s). Longer is fine if the story truly needs it.
+6. **Cost:** voice credits scale with length (≈1k ElevenLabs credits per 30 s; key 2 has little left) and render time
+   too (~5-6 h per minute at SPP 4). So: as long as needed, never padded.
 - Slot: **00:30 UTC daily (6:00 AM IST = 7:30 PM US Eastern)**. Buffer free plan: 1 YouTube post/day, ≤10 queued.
 - Queue: `channels/big_head_tales/topics.json` in order, a source page per topic.
 
@@ -28,14 +46,16 @@ So if Claude runs stop for a while (limits, outages), the stock keeps posting on
 1. **Pick + claim.** First `planned` topic with no `film/<id>` branch. `git checkout -b film/<id> && git push -u origin
    film/<id>` at once (if it exists, take the next). Push again at least every 60 min while working.
 2. **Facts + script.** Read the source page (`/wiki/<Title>`, not the API) and 1 more reliable source if a claim needs
-   it. Write `productions/<id>/episode.json` like `productions/mangalyaan/episode.json`: 70-90 words, each claim in
+   it. Write `productions/<id>/episode.json` like `productions/mangalyaan/episode.json`, following "Story rules" (length = what
+   the story needs, set `length_target_s` to match), each claim in
    `facts` with the quoted proof line + URL. Drop anything you can't prove; "legend says" / "ancient writers say" for
    the rest. English only.
 3. **Voice.** Commit, push branch `voice/<id>`; the "Animation · voice (ElevenLabs key 2)" workflow commits
    `productions/<id>/voice/{voice.mp3,words.json}` back. Poll `git fetch origin voice/<id>` every 60 s (max 15 min).
    Credit error → stop, commit `HOLD: voice credits`, report. Then merge that voice commit into `film/<id>`.
 4. **Film code.** Start from `productions/mangalyaan/{film.py,render_all.sh,assemble.py}`. Build the topic's `set` from
-   studio/toon3d parts; reuse sets other films made (move reusable ones into `studio/toon3d/sets/`). 6-9 shots,
+   studio/toon3d parts; reuse sets other films made (move reusable ones into `studio/toon3d/sets/`). One shot per story
+   beat (~6-9 for 30 s, more for longer stories; a new picture at least every ~4-5 s),
    eye-level 3/4 cameras, constant expression changes. `assemble.py` must write
    `out/toon3d/<id>/<id>_1080x1920_30fps.mp4` and run finish.py. `render_all.sh` must print `== all done` at the end.
 5. **Check stills** (`SPP=8 PCT=25 ~/bpyenv/bin/python productions/<id>/film.py still <shot> <t>`) for every shot and
@@ -50,7 +70,7 @@ So if Claude runs stop for a while (limits, outages), the stock keeps posting on
 ## Render run
 Call `python channels/big_head_tales/render_next.py` repeatedly (each call ≤ ~9 min) until its last line is
 `STATUS: IDLE`, `DONE` or `ERROR`. It claims a READY film (branch `render/<id>`), renders at SPP 4 (16 Dec tests: same look as 8/20, mean pixel
-diff ~0.5/255, no extra flicker; ~10.5 s/frame vs ~20 s at SPP 8, so a 30 s Short is ~2.5-3 h), assembles, adds the thumbnail as the first 0.5 s,
+diff ~0.5/255, no extra flicker; ~10.5 s/frame vs ~20 s at SPP 8, so a 30 s Short is ~2.5-3 h, a 60 s one ~5-6 h; render_next resumes across calls/sessions), assembles, adds the thumbnail as the first 0.5 s,
 picks the next free 6:00 AM IST slot and pushes `publish/big-head-tales/<id>`; the upload workflow schedules it in
 Buffer. Never use background jobs (killed at 2 h) or GitHub Actions for frames.
 bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.

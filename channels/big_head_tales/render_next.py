@@ -134,7 +134,7 @@ def finish(st):
     else:
         sh(f"cp {mp4s[-1]} {up}")
     dur = float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {up}"))
-    if not 20 <= dur <= 60:
+    if not 10 <= dur < 180:  # no fixed story length; only the YouTube Shorts limit (under 3 min)
         heartbeat(st, f"HOLD: final length {dur:.1f}s out of range"); done("ERROR", f"length {dur:.1f}s")
     spec = json.load(open(f"{REPO}/{d}/publish.json"))
     slot = next_slot(scheduled_dues())
