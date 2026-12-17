@@ -7,7 +7,7 @@ import {act} from "./actions";
 type Word = {w: string; t: number; e: number};
 type Actor = {who: string; pos?: string; action?: string; item?: Item; scale?: number};
 type Seg = {start: number; end: number; words: Word[]; en: string; bg: string; cast?: Actor[]; prop?: string; img?: string};
-export type Props = {hero?: string; heroItem?: Item; coverBg?: string; title: string; subtitle: string; cta: string; cta_line: string; segments: Seg[]; ctaStart: number; duration: number; part?: number; series_name?: string; cover?: {bg?: string; cast?: Actor[]}};
+export type Props = {hero?: string; heroItem?: Item; coverBg?: string; title: string; subtitle: string; cta: string; cta_line: string; segments: Seg[]; ctaStart: number; duration: number; part?: number; series_name?: string; theme?: string; cover?: {bg?: string; cast?: Actor[]}};
 
 const fontsReady = (() => {
   if (typeof document === "undefined") return null;
@@ -233,7 +233,7 @@ export const Katha: React.FC<Props> = (p) => {
         {flash ? <AbsoluteFill style={{background: `radial-gradient(circle at 55% 52%, rgba(255,240,200,${flash}), rgba(255,200,120,${flash * 0.3}) 40%, transparent 70%)`}} /> : null}
       </AbsoluteFill>
       {/* brand + title strip */}
-      <div style={{position: "absolute", top: 120, width: W, textAlign: "center", fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.85, textShadow: "0 2px 8px #000"}}>॥ कथा कोश ॥</div>
+      <div style={{position: "absolute", top: 120, width: W, textAlign: "center", fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.85, textShadow: "0 2px 8px #000"}}>{p.theme && i !== CTA ? `॥ कथा कोश · ${p.theme} ॥` : "॥ कथा कोश ॥"}</div>
       {p.part && i !== CTA ? <div style={{position: "absolute", top: 180, width: W, textAlign: "center"}}><PartBadge n={p.part} /></div> : null}
       {i !== CTA && <Caption segs={segs} t={t} f={f} fps={fps} />}
       {i === CTA && (
@@ -267,7 +267,7 @@ export const Cover: React.FC<Props> = (p) => {
         </g>
       </svg>
       <div style={{position: "absolute", top: 300, width: W, textAlign: "center"}}>
-        <div style={{fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.9}}>॥ कथा कोश ॥</div>
+        <div style={{fontFamily: "KSerif", fontSize: 40, color: GOLD, opacity: 0.9}}>{p.theme ? `॥ कथा कोश · ${p.theme} ॥` : "॥ कथा कोश ॥"}</div>
         {p.part ? <div style={{margin: "26px 0 6px"}}><PartBadge n={p.part} big /></div> : null}
         <div style={{fontFamily: "KSerif", fontSize: 132, lineHeight: 1.15, color: "#ffe19a", padding: "0 50px",
           textShadow: `0 0 28px rgba(255,190,80,.6), 0 7px 0 ${INK}, 0 0 4px ${INK}`}}>{p.part && p.series_name ? p.series_name : p.title}</div>

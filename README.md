@@ -44,3 +44,10 @@ Providers are tried in order until one works (repo variables `KK_YT_PROVIDERS`, 
   Google locks uploads from unaudited API projects to **private**, so first submit the free YouTube API compliance audit for your Google Cloud project; until it's approved don't put `api` first, or test with `KK_YT_PRIVACY=private`. After approval set `KK_YT_PROVIDERS` = `api,zernio,upload-post`.
 
 Turn YouTube on by setting `KK_PLATFORMS` = `instagram,youtube`. To post an old episode to YouTube only, run the workflow manually: pick the episode, platforms = `youtube`.
+
+## Instagram format (17 Dec 2026, from per-reel data)
+- **One reel a day on Instagram, the 9 AM one** (`KK_IG_SLOTS`, default `am`). Nov 22–28 the 9 AM reels averaged ~1,040 views and the 7 PM ones ~390; the 7 PM reel still goes to YouTube Shorts. Set the variable to `am,pm` to go back.
+- **Only rare stories on Instagram.** Famous stories (Eklavya, Govardhan, Ram Setu…) got 100–250 views and dragged the account's reach down from ~1,100 to ~130 per reel. Fill-ins that `tools/kk_topics.py` brings back from `episodes/parked/` are marked `"famous": true` and go to YouTube/Telegram only (`KK_IG_FAMOUS=1` to allow).
+- **Recurring series (`theme`)**: छुपे रिश्ते, एक श्राप, भगवान ने भी चुकाया, असली पहचान — one complete story per reel, rotating by day. Shown in the top strip of the video and cover, and in the caption.
+- **Hook rules** in the generator: line 1 = a famous name + the shocking fact, a statement (no question), max 12 words; the AI rates how many of 10 viewers already know the story and anything above 3 is dropped.
+- **Instagram caption** opens with the Hindi hook line and the English hook (no "कथा #N ·"), and teases the next reel Instagram will really get.
