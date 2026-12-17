@@ -20,6 +20,29 @@ def main():
             try:
                 res = json.loads(git("show", f"{ref}:{d}/publish_result.json"))
                 if res.get("result"):
+                    due = dt.datetime.fromisoformat(res["due_at"].replace("Z", "+00:00"))
+                    # failed in Buffer (e.g. channel daily limit)? give it the next free slot so it still goes out
+                    if now - dt.timedelta(days=2) < due < now and "buffer-scheduled:" in res["result"]:
+                        sys.path.insert(0, "."); from kk import buffer
+                        st = buffer.post_status(res["result"].split("buffer-scheduled:")[-1])
+                        print(f"{film}: buffer status {st.get('status')} {st.get('externalLink') or ''}")
+                        if st.get("status") == "error":
+                            print(f"!! {film} failed in Buffer: {(st.get('error') or {}).get('message')}; rescheduling")
+                            git("checkout", "-q", "-B", f"rel-{film}", ref)
+                            os.remove(f"{d}/publish_result.json")
+                            taken = set()
+                            for r2 in refs:
+                                f2 = r2.rsplit("/", 1)[1]
+                                try: taken.add(json.loads(git("show", f"{r2}:productions/{f2}/publish.json"))["due_at"][:10])
+                                except Exception: pass
+                            slot = now.replace(hour=0, minute=30, second=0, microsecond=0) + dt.timedelta(days=1)
+                            while slot.strftime("%Y-%m-%d") in taken: slot += dt.timedelta(days=1)
+                            spec = json.load(open(f"{d}/publish.json")); spec["due_at"] = slot.strftime("%Y-%m-%dT%H:%M:%SZ")
+                            json.dump(spec, open(f"{d}/publish.json", "w"), indent=1, ensure_ascii=False)
+                            git("add", "-A", d); git("commit", "-qm", f"Big Head Tales: {film} failed in Buffer, moved to {spec['due_at']}")
+                            git("push", "-q", "origin", f"HEAD:refs/heads/publish/big-head-tales/{film}")
+                            failed += 1  # makes the run red so the failure is visible in Actions
+                        continue
                     # posted 3+ days ago: free the R2 copy (YouTube has it now)
                     due = dt.datetime.fromisoformat(res["due_at"].replace("Z", "+00:00"))
                     if due < now - dt.timedelta(days=3):
