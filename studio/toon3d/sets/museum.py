@@ -25,12 +25,13 @@ def gallery(case_h=1.05, ropes=True):
         f = box(f'frame{i}', (w + 0.14, 0.06, h + 0.14), (x, 2.47, 2.3), M('frame'), bev=0.02); hybrid.hull(f, 0.008)
         box(f'pic{i}', (w, 0.04, h), (x, 2.44, 2.3), M(m), bev=0)
     p = box('plinth', (0.9, 0.9, case_h), (0, 0, case_h / 2), M('plinth'), bev=0.02); hybrid.hull(p, 0.012)
-    g = box('case_glass', (0.8, 0.8, 0.7), (0, 0, case_h + 0.35), M('glass'), bev=0.01); hybrid.hull(g, 0.006)
-    g.visible_shadow = False
-    try:
-        g.active_material.blend_method = 'BLEND'
-    except Exception:
-        pass
+    # glass case = its brass edges only (the panes are left out so the exhibit reads clearly)
+    for sx in (-1, 1):
+        for sy in (-1, 1): cyl(f'case_edge{sx}{sy}', 0.012, 0.7, (sx * 0.4, sy * 0.4, case_h + 0.35), M('brass'), n=8)
+    for k, (sz, loc) in enumerate((((0.82, 0.02, 0.02), (0, -0.4, case_h + 0.7)), ((0.82, 0.02, 0.02), (0, 0.4, case_h + 0.7)),
+                                    ((0.02, 0.82, 0.02), (-0.4, 0, case_h + 0.7)), ((0.02, 0.82, 0.02), (0.4, 0, case_h + 0.7)))):
+        box(f'case_top{k}', sz, loc, M('brass'), bev=0.003)
+    g = None
     lb = box('case_label', (0.3, 0.02, 0.14), (0.25, -0.46, case_h - 0.2), M('label'), rot=(math.radians(-20), 0, 0), bev=0.004)
     if ropes:
         for x in (-1.1, 1.1):

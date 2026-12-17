@@ -45,9 +45,9 @@ def robe(R, col, trim='#e0b04e', fringe=True):
 
 def beard(R, col=None):
     hd = R['J']['head']; m = hybrid.cel('beard_' + R['root'].name, col, shade=0.8) if col else M('beard')
-    b = ball('beard', 0.12, (0, -0.2, -0.06), m, hd, scale=(1.35, 0.7, 1.25)); hybrid.hull(b, 0.008)
-    for k in range(4):
-        tube(f'beard_curl{k}', (-0.09 + k * 0.06, -0.27, -0.02), (-0.09 + k * 0.06, -0.27, -0.16), 0.006, 0.006, hybrid.cel('beard_curl', '#3a2a22', shade=0.9), hd, n=5)
+    b = ball('beard', 0.085, (0, -0.215, 0.0), m, hd, scale=(1.3, 0.55, 1.35)); hybrid.hull(b, 0.006)
+    for k in range(3):
+        tube(f'beard_curl{k}', (-0.05 + k * 0.05, -0.262, 0.04), (-0.05 + k * 0.05, -0.262, -0.07), 0.005, 0.005, hybrid.cel('beard_curl', '#5a4232', shade=0.9), hd, n=5)
     return b
 
 def ingot(name, loc, bad=False, rot_z=0.0, parent=None):

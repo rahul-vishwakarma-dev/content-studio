@@ -275,6 +275,14 @@
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "ea_nasir_complaint",
+   "title": "The Oldest Customer Complaint Is 3,750 Years Old",
+   "story": "c. 1750 BC, Ur: Nanni's angry clay tablet to the copper merchant Ea-nasir; more complaints found in his house.",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "set": "mesopotamia",
+   "status": "done"
   }
  ]
 }
