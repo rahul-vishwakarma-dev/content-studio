@@ -1,0 +1,1 @@
+voice ok: pNInz6obpgDQGcFmaJgB via ELEVENLABS_API_KEY_2, 1157 chars, 83.8s, 199 words
