@@ -20,8 +20,8 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 51,
-   "telegram": 29,
+   "zernio": 54,
+   "telegram": 30,
    "upload-post": 2
   }
  },
@@ -404,7 +404,8 @@
  "63_vishnu_netra": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -416,9 +417,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-15T19:27:31.436314+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-17T09:12:37.176232+00:00"
    }
   ],
-  "posted_at": "2026-11-15T19:27:31.436314+00:00"
+  "posted_at": "2026-12-17T09:12:37.176232+00:00"
  },
  "64_ashwatthama": {
   "platforms": [
@@ -1877,6 +1883,7 @@
  "47_prahlad": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -1891,8 +1898,34 @@
     "provider": "zernio",
     "at": "2026-12-17T03:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-17T08:56:40.894550+00:00"
    }
   ],
-  "posted_at": "2026-12-17T03:30:00+00:00"
+  "posted_at": "2026-12-17T08:56:40.894550+00:00"
+ },
+ "95_the_strange_vehicle": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-17T13:30:00+00:00",
+    "scheduled": true
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-17T13:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-17T13:30:00+00:00"
  }
 }
