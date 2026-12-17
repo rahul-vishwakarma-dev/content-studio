@@ -1,8 +1,8 @@
-# Terracotta Army edit: rendered shots + voice -> the finished Short.
+# Terracotta Army (complete-story remake) edit: rendered shots + voice -> the finished Short.
 #   python productions/terracotta_tomb/assemble.py [--preview]      (--preview: allow missing frames, holds the last one)
 #   UPTO=352 python productions/terracotta_tomb/assemble.py --preview   (only the first 352 edit frames)
 # 1. voice sped to TEMPO (natural Shorts pace), cut points = start of each shot's script line (voice/words.json)
-# 2. each shot trimmed to its cut length from out/toon3d/mangalyaan/frames/<shot>/
+# 2. each shot trimmed to its cut length from out/toon3d/terracotta_tomb/frames/<shot>/
 # 3. grade (bloom + vignette), then 2D overlays: word-group captions, month counter (06), end-card text (12)
 # 4. our own synthesized music bed (no third-party audio), ducked under the voice
 # 5. studio/toon3d/tools/finish.py verifies H.264 1080x1920 30 fps + frame QA, then the audio is muxed in
@@ -18,8 +18,9 @@ from post_grade import grade
 TEMPO = 1.08; FPS = 30; W, H = 1080, 1920; SR = 44100
 PREVIEW = '--preview' in sys.argv
 OUT = out_dir('terracotta_tomb'); FR = os.path.join(OUT, 'frames')
-CUT_AT = [('01', None), ('01b', 'found...'), ('02', 'It was'), ('02b', 'Life-size.'), ('03', 'Then more.'), ('04', 'More than'),
-          ('05', 'They were buried'), ('06', 'Every face'), ('07', 'They were painted'), ('08', 'Follow for')]
+CUT_AT = [('01', None), ('02', 'Instead of'), ('02b', 'Life-size.'), ('03', 'Then another.'), ('04', 'Today we'), ('E1', 'But who'),
+          ('E1b', 'Over two'), ('E2', 'As he'), ('05', 'And he had'), ('06', 'Every soldier'), ('M1', 'But the army'), ('M1b', 'About a mile'),
+          ('T1', 'An ancient'), ('T1b', 'and crossbows'), ('S1', 'Scientists tested'), ('11', 'And to this'), ('08', 'Follow for')]
 words = json.load(open(os.path.join(HERE, 'voice', 'words.json')))
 norm = lambda s: s.strip('.,?!').lower()
 def start_of(phrase):
@@ -61,7 +62,8 @@ END_CARD_T = starts[-1]
 
 # captions sit below the faces: space shots mid-frame, character shots over the torsos (above the Shorts UI zone ~1540)
 # captions sit below the faces (characters' heads are in the upper-middle of every frame)
-CAP_Y = {'01': 1400, '01b': 1400, '02': 1450, '02b': 1450, '03': 1450, '04': 1400, '05': 1450, '06': 1450, '07': 1450}
+CAP_Y = {'01': 1400, '02': 1450, '02b': 1450, '03': 1450, '04': 1400, 'E1': 1450, 'E1b': 1450, 'E2': 1480, '05': 1450, '06': 1450,
+         'M1': 1400, 'M1b': 1400, 'T1': 1400, 'T1b': 1400, 'S1': 1480, '11': 1450}
 
 def text_center(d, y, s, f, fill, stroke=10):
     tw = d.textlength(s, font=f); d.text(((W - tw) / 2, y), s, font=f, fill=fill, stroke_width=stroke, stroke_fill=INK)
@@ -82,16 +84,21 @@ def overlay(img, n, shot, local):
                 break
     sh = dict((e[0], e) for e in EDIT)
     def since(name): return (n - sh[name][1]) / FPS if name in sh else -1
-    if shot == '02' and 0.1 < local / FPS < 2.0:
-        k = min(1.0, (local / FPS - 0.1) / 0.25); text_center(d, 300 - int(40 * (1 - k)), '1974', HUGE, YELLOW, 14)
+    lt = local / FPS
+    if shot == '01' and 0.3 < lt:
+        k = min(1.0, (lt - 0.3) / 0.25); text_center(d, 300 - int(40 * (1 - k)), '1974', HUGE, YELLOW, 14)
     if shot == '04':
-        u = min(1.0, local / FPS / 1.6); v = int(round(8000 * (u * u * (3 - 2 * u)) / 100.0) * 100)
+        u = min(1.0, lt / 1.6); v = int(round(8000 * (u * u * (3 - 2 * u)) / 100.0) * 100)
         text_center(d, 250, f'{v:,}' + ('+' if u >= 1 else ''), HUGE, YELLOW, 14); text_center(d, 450, 'SOLDIERS', MID, WHITE, 8)
-    if shot == '05':
-        lt = local / FPS
-        if lt > 0.4: text_center(d, 250, '210 BC', BIG, YELLOW, 12)
-    if shot == '07' and local / FPS > 3.2:
-        text_center(d, 280, 'GONE IN MINUTES', MID, YELLOW, 8)
+    if shot == 'E1' and lt > 1.4:
+        text_center(d, 230, 'QIN SHI HUANG', BIG, YELLOW, 12); text_center(d, 380, 'FIRST EMPEROR OF CHINA', SMALL, WHITE, 7)
+    if shot == 'E1b' and lt > 3.6: text_center(d, 250, '221 BC', BIG, YELLOW, 12)
+    if shot == 'E2' and lt > 0.5: text_center(d, 230, 'ELIXIR OF LIFE?', MID, YELLOW, 8)
+    if shot == '05' and lt > 0.4: text_center(d, 250, '210 BC', BIG, YELLOW, 12)
+    if shot == 'M1b' and lt > 1.0: text_center(d, 250, '1.5 KM AWAY', BIG, YELLOW, 12)
+    if shot == 'T1' and lt > 0.3: text_center(d, 230, "HISTORIAN'S ACCOUNT", SMALL, WHITE, 7)
+    if shot == 'S1' and lt > 3.0: text_center(d, 230, 'MERCURY: HIGH', BIG, YELLOW, 12)
+    if shot == '11' and lt > 1.0: text_center(d, 230, 'STILL SEALED', BIG, YELLOW, 12)
     if shot == '08':
         k = min(1.0, (t - END_CARD_T) / 0.35)
         if k > 0:
@@ -156,8 +163,9 @@ for i in range(int((T_END + 0.5) / (beat / 2))):
 for k in range(int(T_END / (8 * beat)) + 1):
     t0 = k * 8 * beat; root = (50, 47, 45, 47)[k % 4]
     mus += tone(NOTE(root), 0.05, t0, t0 + 8 * beat + 0.4, (1, 0.4, 0.2), 0.6) + tone(NOTE(root + 7), 0.03, t0, t0 + 8 * beat + 0.4, (1, 0.3), 0.6)
-mus += drum(S['01b'] + 0.62, 0.5) + drum(S['04'], 0.35, 60) + drum(S['08'], 0.3, 80)
-mus += clink(S['02'] + 3.05, 0.35)
+mus += drum(S['04'], 0.45, 60) + drum(S['E1'] + 1.2, 0.4, 55) + drum(S['M1'], 0.35, 60) + drum(S['11'], 0.4, 55) + drum(S['08'], 0.3, 80)
+mus += clink(S['02'] + 1.45, 0.35) + clink(S['T1b'] + 2.55, 0.3)
+for k in range(6): mus += drum(S['E1b'] + 1.0 + k * 0.45, 0.18, 90)
 for k in range(5): mus += pluck(NOTE(86), S['03'] + 0.15 + k * 0.2, 0.06, 18)
 for k in range(8): mus += pluck(NOTE(88), S['03'] + 1.2 + k * 0.11, 0.05, 20)
 mus *= env(0, NTOT / FPS + 0.2, 0.05)

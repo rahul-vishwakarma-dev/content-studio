@@ -2,23 +2,31 @@
 #   python productions/terracotta_tomb/film.py still <shot> [t]      one frame (fast check: SPP=8 PCT=25)
 #   python productions/terracotta_tomb/film.py shot <shot> [f0 f1]   render frames -> out/toon3d/terracotta_tomb/frames/<shot>/
 #   python productions/terracotta_tomb/film.py list                  edit list
-# Sets: field (the well in the wheat field, 1974), hole (inside the dug shaft), pit (the excavated army pit).
+# Sets: field (the well, 1974), hole (inside the shaft), pit (the army pit), palace (Qin Shi Huang's hall),
+#       hill (the tomb mound outside), tomb (imagined interior from Sima Qian's account: mercury rivers, crossbows).
 # Cast: farmers Wang + Li (our own generic characters), clay soldiers (generic stylised figures, instanced protos).
-# No real people, no portraits of the emperor. Shot lengths = voice cut points + ~0.25 s handle (assemble.py trims).
+# Qin Shi Huang (d. 210 BC) = generic cartoon emperor, no portrait likeness. Shot lengths = voice cut points + ~0.25 s handle (assemble.py trims).
 import os, sys, math, random
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'studio', 'toon3d')))
 
 FILM = 'terracotta_tomb'
-EDL = [('01', 'field', 1.7, 'Farmers digging a well in China'),
-       ('01b', 'pit', 1.95, 'found... an army.'),
-       ('02', 'hole', 4.7, 'It was 1974. Instead of water, they hit clay soldiers.'),
-       ('02b', 'hole', 1.4, 'Life-size.'),
-       ('03', 'pit', 2.4, 'Then more. And more.'),
-       ('04', 'pit', 3.85, 'More than eight thousand soldiers, with chariots and horses.'),
-       ('05', 'pit', 5.4, "They were buried over two thousand years ago to protect China's first emperor in the afterlife."),
-       ('06', 'pit', 2.4, 'Every face looks different.'),
-       ('07', 'hole', 5.35, 'They were painted too. But once dug up, much of the paint flaked off in minutes.'),
-       ('08', 'pit', 3.5, 'Follow for more stories like this.')]
+EDL = [('01', 'field', 3.63, 'In 1974, farmers in China were digging a well.'),
+       ('02', 'hole', 3.14, 'Instead of water, they found a clay soldier.'),
+       ('02b', 'hole', 1.64, 'Life-size.'),
+       ('03', 'pit', 2.59, 'Then another. And another.'),
+       ('04', 'pit', 5.98, 'Today we know there are more than eight thousand, with chariots and horses, lined up for battle.'),
+       ('E1', 'palace', 3.71, 'But who buries an army? Qin Shi Huang.'),
+       ('E1b', 'palace', 5.6, 'Over two thousand years ago, he united China and became its very first emperor.'),
+       ('E2', 'palace', 4.97, 'As he grew old, he desperately searched for a potion to live forever.'),
+       ('05', 'pit', 3.49, 'And he had this army made to protect him after death.'),
+       ('06', 'pit', 4.74, 'Every soldier has a different face. Most carried real bronze weapons.'),
+       ('M1', 'pit', 2.32, 'But the army is only the guard.'),
+       ('M1b', 'hill', 5.26, "About a mile away, under a huge hill, lies the emperor's own tomb."),
+       ('T1', 'tomb', 5.04, 'An ancient historian wrote that inside, rivers of mercury were made to flow,'),
+       ('T1b', 'tomb', 3.73, 'and crossbows were set to shoot anyone who breaks in.'),
+       ('S1', 'hill', 5.78, 'Scientists tested the soil on that hill. The mercury levels are unusually high.'),
+       ('11', 'pit', 5.49, 'And to this day, nobody has opened it. Two thousand years later, his army is still on guard.'),
+       ('08', 'pit', 3.75, 'Follow for more stories like this.')]
 SHOTS = {s: dict(set=st, dur=d, line=l) for s, st, d, l in EDL}
 FPS = 30
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'list'
@@ -314,6 +322,172 @@ def build_pit():
     sky_dressing(rnd, 120, 170)
     return W
 
+# ===================================================================== NEW SETS (complete-story remake)
+EMP = dict(P, id='emp', mat_suffix='_emp', jacket='#1f1b26', jacket_d='#c9a227', scarf='#a8322a', belt='#c9a227', brass='#e3c04a',
+           trouser='#1f1b26', boot='#2a1f1a', glove='#e2b48c', skin='#e2b48c', hat='topknot', hat_main='#1b1513', hat_band='#c9a227',
+           hat_star=None, badge=None, scale=1.08,
+           face=dict(moustache='thin', brow_col=(30, 22, 18, 255), skin=(226, 180, 140), nose_col=(190, 130, 95, 255),
+                     nose_hi=(240, 200, 165, 255), blush_col=(222, 116, 96)))
+SCI = dict(hybrid.CHARACTERS['asha'], id='sci', mat_suffix='_sci', hat='short', hat_main='#1b1513', hat_band=None, badge=None,
+           face=dict(hybrid.CHARACTERS['asha']['face'], glasses=(29, 24, 32, 255)))
+
+def emperor(name, loc, rot_z):
+    """Generic cartoon emperor: black robe to the floor, gold trim, mianguan crown (flat board + bead strings), pointed beard."""
+    R = hybrid.character(name, loc, rot_z, EMP); hd = R['J']['head']; hp = R['J']['hips']
+    robe = cel('robe_emp', EMP['jacket']); gold = cel('gold_emp', '#d9b13a', shade=0.8); bead = cel('bead_emp', '#b8322a', shade=0.8)
+    sk = lathe('robe_skirt', [(0.0, 0.06), (0.2, 0.06), (0.24, -0.15), (0.29, -0.42), (0.31, -0.55), (0.0, -0.56)], robe, hp, n=40)
+    sk.scale = (1.0, 0.85, 1.0); hull(sk, 0.014)
+    hm = lathe('robe_hem', [(0.305, -0.53), (0.322, -0.53), (0.322, -0.49), (0.3, -0.49)], gold, hp, n=40); hm.scale = (1.0, 0.85, 1.0)
+    bd = box('crown_board', (0.52, 0.34, 0.03), (0, 0.02, 0.72), robe, hd, bev=0.008); bd.rotation_euler = (math.radians(-6), 0, 0); hull(bd, 0.008)
+    bt = box('crown_trim', (0.54, 0.36, 0.012), (0, 0.02, 0.7), gold, hd, bev=0.004); bt.rotation_euler = (math.radians(-6), 0, 0)
+    cyl('crown_post', 0.05, 0.14, (0, 0.02, 0.64), gold, hd, n=12)
+    for yy, zz in ((-0.17, 0.71), (0.21, 0.73)):
+        for i in range(7):
+            x = -0.24 + i * 0.08
+            for k in range(3): ball(f'bead{yy}{i}{k}', 0.016, (x, yy, zz - 0.05 - 0.045 * k), bead, hd, seg=8)
+    br = cel('beard_emp', '#1b1513', shade=0.8)
+    b = tube('beard', (0, -0.235, 0.07), (0, -0.25, -0.1), 0.05, 0.008, br, hd, n=12); hull(b, 0.006)
+    return R
+
+def elixir(parent):
+    g = cel('elixir', '#7fe0b8', shade=0.9, k=0.15); cork = cel('cork', '#8a5a3a', shade=0.75); r = empty('elixir', (0, -0.02, -0.11), (0, 0, 0), parent)
+    a = ball('gourd_lo', 0.065, (0, 0, -0.03), g, r); hull(a, 0.006); b = ball('gourd_hi', 0.045, (0, 0, 0.06), g, r); hull(b, 0.006)
+    c = cyl('gourd_cork', 0.02, 0.04, (0, 0, 0.115), cork, r, n=10)
+    gl = [ball(f'glint{i}', 0.012, (0, 0, -9), cel('glint', '#ffffff', shade=1.0, k=0.05), None, seg=8) for i in range(6)]
+    return r, gl
+
+def spear(loc, h=2.3):
+    wd = cel('spear_wood', '#6b4a32', shade=0.72); bz = cel('bronze', '#c08a3e', shade=0.8)
+    x, y, z = loc; s_ = tube('spear', (x, y, 0.05), (x, y, h), 0.016, 0.016, wd, None, n=8); hull(s_, 0.005)
+    t = tube('spear_tip', (x, y, h), (x, y, h + 0.26), 0.04, 0.0, bz, None, n=10); hull(t, 0.005)
+
+def build_palace():
+    """Qin Shi Huang's hall: dark stone, red lacquer columns, a stepped dais + throne, black-and-gold banners, a map table."""
+    W = {}
+    stone = cel('stone', '#4a3f3a', shade=0.78); red = cel('lacquer', '#a8322a', shade=0.74); gold = cel('gold', '#d9b13a', shade=0.8)
+    blk = cel('black', '#1f1b26', shade=0.8); wall = cel('hall_wall', '#6e2a22', shade=0.78); carpet = cel('carpet', '#8e2420', shade=0.78)
+    box('hall_floor', (40, 40, 0.2), (0, 0, -0.1), stone, bev=0)
+    box('carpet', (2.4, 14, 0.02), (0, -4, 0.01), carpet, bev=0)
+    for i in range(3):
+        st_ = box(f'step{i}', (7 - i * 1.2, 1.2 - 0.0, 0.25), (0, 2.6 + i * 0.5, 0.125 + 0.25 * i), stone if i % 2 == 0 else blk, bev=0.02); hull(st_, 0.012)
+    dz = 0.75
+    box('dais', (5.0, 2.5, dz), (0, 4.6, dz / 2), blk, bev=0.02)
+    seat = box('throne_seat', (1.5, 0.9, 0.5), (0, 4.6, dz + 0.25), gold, bev=0.04); hull(seat, 0.012)
+    bk = box('throne_back', (1.9, 0.25, 1.8), (0, 5.05, dz + 0.9), blk, bev=0.04); hull(bk, 0.012)
+    bt = box('throne_trim', (2.05, 0.2, 0.18), (0, 5.05, dz + 1.82), gold, bev=0.03); hull(bt, 0.01)
+    box('back_wall', (24, 0.5, 9), (0, 7.2, 4.5), wall, bev=0)
+    for sx in (1, -1):
+        box(f'side_wall{sx}', (0.5, 30, 9), (sx * 11, -6, 4.5), wall, bev=0)
+        for j, y in enumerate((-12, -8, -4, 0, 3.8)):
+            c = cyl(f'col{sx}{j}', 0.42, 8.5, (sx * 4.2, y, 4.25), red, n=24); hull(c, 0.02)
+            cyl(f'colbase{sx}{j}', 0.6, 0.35, (sx * 4.2, y, 0.17), stone, n=24)
+        bn = box(f'banner{sx}', (1.4, 0.08, 4.0), (sx * 2.6, 6.85, 4.2), blk, bev=0.01); hull(bn, 0.01)
+        box(f'banner_trim{sx}', (1.2, 0.1, 0.12), (sx * 2.6, 6.8, 5.6), gold, bev=0.01)
+        box(f'banner_trim2{sx}', (1.2, 0.1, 0.12), (sx * 2.6, 6.8, 2.8), gold, bev=0.01)
+        for k in range(2):   # bronze lamp stands
+            y = -1.0 - 5 * k; cyl(f'lamp{sx}{k}', 0.06, 1.3, (sx * 2.3, y, 0.65), gold, n=10)
+            cyl(f'lampbowl{sx}{k}', 0.22, 0.12, (sx * 2.3, y, 1.32), gold, n=16, r2=0.12)
+            ball(f'flame{sx}{k}', 0.1, (sx * 2.3, y, 1.46), cel('flame', '#ffb43a', shade=1.0, k=0.05), None, scale=(1, 1, 1.5), seg=12)
+    for i in range(6): box(f'beam{i}', (24, 0.5, 0.6), (0, -14 + i * 4.2, 8.6), red, bev=0.02)
+    # map table (E1b): 7 warring states as coloured tiles that all turn Qin black
+    tb = box('map_table', (3.4, 2.2, 0.12), (0, -2.2, 0.82), cel('table', '#5a3a26', shade=0.75), bev=0.02); hull(tb, 0.01)
+    for sx in (1, -1):
+        for sy in (1, -1): cyl(f'tleg{sx}{sy}', 0.07, 0.8, (sx * 1.5, -2.2 + sy * 0.9, 0.4), cel('table', '#5a3a26'), n=10)
+    cols = ['#2f6fb0', '#3a9a5a', '#d08a2a', '#8a4fb0', '#c8b23a', '#2fa8a8', '#1f1b26']
+    tiles = [(-1.05, 0.45, 1.0, 0.9), (0.05, 0.55, 1.1, 0.7), (1.05, 0.4, 0.9, 1.0), (-1.1, -0.45, 0.9, 0.85),
+             (0.0, -0.3, 1.0, 0.8), (1.0, -0.5, 1.0, 0.8), (-0.1, 0.0, 0.0, 0.0)]
+    W['tiles'] = []
+    for i, (x, y, sx_, sy_) in enumerate(tiles[:6]):
+        m = cel(f'state{i}', cols[i], shade=0.82)
+        t = box(f'state{i}', (sx_ - 0.04, sy_ - 0.04, 0.06), (x, -2.2 + y, 0.91), m, bev=0.01); hull(t, 0.006)
+        W['tiles'].append((t, m))
+    return W
+
+def mound_obj(name, loc, s=1.0, mat=None):
+    mat = mat or cel('mound', '#7fa05a', shade=0.78, k=0.2)
+    m = lathe(name, [(0.0, 34 * s), (22 * s, 33 * s), (40 * s, 26 * s), (62 * s, 8 * s), (72 * s, 0), (0.0, 0.0)], mat, None, loc=loc, n=4)
+    m.rotation_euler = (0, 0, math.radians(45)); hull(m, 0.1 * s); return m
+
+def build_hill():
+    """Outside the tomb: wheat field, a path, and the huge flat-topped mound (Mount Li ridge behind)."""
+    W = {}; rnd = random.Random(21)
+    soil = cel('loess', '#c29a66', shade=0.8); grass = cel('grass', '#8fae5a', shade=0.78); path = cel('path', '#d1b07c', shade=0.8)
+    box('ground', (400, 400, 1.0), (0, 0, -0.5), grass, bev=0)
+    box('path', (2.2, 120, 0.02), (0.6, 50, 0.01), path, bev=0)
+    box('dig_patch', (2.4, 2.0, 0.02), (0, 0.2, 0.012), soil, bev=0)
+    mound_obj('tomb_hill', (0, 95, -1.0), 0.9)
+    for i in range(30):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(4, 34)
+        ball(f'hilltree{i}', rnd.uniform(1.8, 2.8), (math.cos(a) * r * 0.7, 95 + math.sin(a) * r * 0.7, 28 - r * 0.5),
+             cel('leaf', '#6f9e48'), None, scale=(1, 1, 0.9), seg=16)
+    def clump():
+        g = cel('wheat', '#86b04c', shade=0.74); g2 = cel('wheat2', '#a2c25a', shade=0.76); r = empty('clump')
+        for k, (x, y, h) in enumerate(((0, 0, 0.42), (0.09, 0.05, 0.34), (-0.08, 0.06, 0.37))):
+            cyl(f'blade{k}', 0.05, h, (x, y, h / 2), g if k % 2 else g2, r, n=6, r2=0.0)
+    cw = make_proto('wheat_proto', clump)
+    for y in [-6 + 0.9 * i for i in range(36)]:
+        for x in [-22 + 0.6 * j for j in range(74)]:
+            if abs(x - 0.6) < 2.2 or (abs(x) < 2.4 and abs(y) < 2.0) or rnd.random() < 0.15: continue
+            inst(cw, 'w', (x + rnd.uniform(-0.1, 0.1), y + rnd.uniform(-0.1, 0.1), 0), rnd.uniform(0, 6.28), rnd.uniform(0.8, 1.2))
+    for i, (x, y, s_) in enumerate(((-6, 8, 1.1), (7, 12, 1.2), (-12, 22, 1.3), (14, 26, 1.2), (-4, 40, 1.4), (18, 45, 1.3))):
+        tree(f'tree{i}', (x, y, 0), s_, seed=70 + i)
+    sky_dressing(rnd, 140, 190)
+    return W
+
+def build_tomb():
+    """Imagined tomb interior after Sima Qian: dark hall, model hills, rivers of mercury flowing to a 'sea', the coffin on a platform,
+    crossbows on the side walls aimed at the door. Open above (cel look is self-lit), cameras keep the sky out of frame."""
+    W = {}; rnd = random.Random(31)
+    floor = cel('tomb_floor', '#3c3646', shade=0.85, k=0.15); wall = cel('tomb_wall', '#54485a', shade=0.85, k=0.15)
+    merc = cel('mercury', '#e4ebf3', shade=0.92, k=0.12); merc2 = cel('mercury2', '#b9c4d1', shade=0.9, k=0.12)
+    bz = cel('bronze', '#c08a3e', shade=0.8); hillm = cel('model_hill', '#5c5a3c', shade=0.8); hillm2 = cel('model_hill2', '#6e6a46', shade=0.8)
+    box('tomb_floor', (30, 50, 0.2), (0, 10, -0.1), floor, bev=0)
+    for sx in (1, -1): box(f'twall{sx}', (0.6, 50, 4.2), (sx * 7.5, 10, 2.1), wall, bev=0)
+    box('twall_back', (16, 0.6, 4.2), (0, 26, 2.1), wall, bev=0)
+    box('twall_front', (5.0, 0.6, 4.2), (-5.0, -6, 2.1), wall, bev=0); box('twall_front2', (5.0, 0.6, 4.2), (5.0, -6, 2.1), wall, bev=0)
+    box('door_lintel', (5.0, 0.6, 1.2), (0, -6, 3.6), wall, bev=0)
+    box('ceiling', (16, 34, 0.3), (0, 10, 4.35), cel('tomb_ceiling', '#1c1830', shade=0.9, k=0.1), bev=0)
+    for i in range(40): ball(f'star{i}', 0.05, (rnd.uniform(-7, 7), rnd.uniform(-5, 25), 4.18), cel('pearl', '#f4f0e0', shade=1.0, k=0.05), None, seg=8)
+    # rivers: winding ribbons (polylines) that flow to a 'sea' pool at the front
+    W['rivers'] = []
+    for k, x0 in enumerate((-4.5, -1.6, 1.8, 4.6)):
+        pts = [Vector((x0 + 0.7 * math.sin(i * 0.55 + k), 22 - i * 1.6, 0.012)) for i in range(12)]
+        pts[-1] = Vector((x0 * 0.45, 3.0, 0.012))
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]; d = b - a; c = (a + b) / 2
+            r_ = box(f'river{k}_{i}', (0.42, d.length + 0.18, 0.02), c, merc if i % 2 else merc2, bev=0)
+            r_.rotation_euler = (0, 0, math.atan2(-d.x, d.y))
+        W['rivers'].append(pts)
+    sea = ball('sea', 3.2, (0, 1.4, 0.0), merc, None, scale=(1.4, 0.7, 0.012), seg=32)
+    for i in range(14):   # model hills between the rivers
+        x = rnd.choice((-3.1, -0.1, 3.2)) + rnd.uniform(-0.5, 0.5); y = rnd.uniform(6, 21)
+        h = cyl(f'mhill{i}', rnd.uniform(0.45, 0.8), rnd.uniform(0.5, 1.1), (x, y, 0.3), hillm if i % 2 else hillm2, n=10, r2=0.05); hull(h, 0.01)
+    W['sparks'] = [ball(f'spark{i}', 0.05, (0, 0, -9), cel('spark', '#ffffff', shade=1.0, k=0.05), None, seg=8) for i in range(28)]
+    # platform + coffin
+    pl = box('platform', (5.0, 4.0, 0.7), (0, 16, 0.35), cel('plat', '#3e3540', shade=0.85), bev=0.03); hull(pl, 0.015)
+    cf = box('coffin', (1.3, 2.6, 0.9), (0, 16, 1.15), cel('coffin', '#7a1f1c', shade=0.8), bev=0.06); hull(cf, 0.012)
+    lid = box('coffin_lid', (1.45, 2.75, 0.14), (0, 16, 1.65), cel('coffin_lid', '#1f1b26', shade=0.8), bev=0.04); hull(lid, 0.01)
+    for sy in (-1, 1): box(f'coffin_trim{sy}', (1.5, 0.1, 0.1), (0, 16 + sy * 1.2, 1.72), bz, bev=0.01)
+    for sx in (1, -1):   # lamps
+        for y in (4, 12, 20):
+            cyl(f'tlamp{sx}{y}', 0.05, 1.1, (sx * 6.3, y, 0.55), bz, n=8)
+            ball(f'tflame{sx}{y}', 0.12, (sx * 6.3, y, 1.25), cel('flame', '#ffb43a', shade=1.0, k=0.05), None, scale=(1, 1, 1.5), seg=12)
+    # crossbows on stands along both side walls, aimed at the door (-Y)
+    wd = cel('xbow_wood', '#9a6a40', shade=0.8); strg = cel('xbow_string', '#e8dcc0', shade=0.9)
+    W['xbows'] = []
+    for sx in (1, -1):
+        for j, y in enumerate((-3.6, -1.6, 0.4, 2.4)):
+            x = sx * 6.6; root = empty(f'xbow{sx}{j}', (x, y, 1.35), (0, 0, math.radians(-sx * 12)))
+            cyl(f'xpost{sx}{j}', 0.05, 1.3, (x, y, 0.65), wd, n=8)
+            st_ = box('stock', (0.11, 0.9, 0.1), (0, 0.1, 0), wd, root, bev=0.01); hull(st_, 0.005)
+            for s2 in (1, -1):
+                arm = tube('arm', (0, -0.3, 0), (s2 * 0.46, -0.1, 0), 0.035, 0.02, bz, root, n=8); hull(arm, 0.004)
+                tube('string', (s2 * 0.46, -0.1, 0), (0, 0.06, 0.02), 0.006, 0.006, strg, root, n=6)
+            ar = empty('arrow', (0, -0.1, 0.05), (0, 0, 0), root)
+            tube('arrow_shaft', (0, 0.15, 0), (0, -0.5, 0), 0.02, 0.02, wd, ar, n=6); tube('arrow_tip', (0, -0.5, 0), (0, -0.66, 0), 0.045, 0.0, bz, ar, n=8)
+            W['xbows'].append((root, ar))
+    return W
+
 # ===================================================================== CAST PER SET
 def build_cast(W):
     C = {}
@@ -361,7 +535,30 @@ def build_cast(W):
                   dict(moustache='walrus', lid=0.15, tilt=-0.3, mouth='smile'), dict(moustache='thin', lid=0.5, brow=-0.03)]
             for i, fv in enumerate(FV):
                 fc = dict(CLAY['face'], **fv); spec = dict(CLAY, id=f'face{i}', mat_suffix='_clay', face=fc, scale=(0.97, 1.03, 0.99, 1.05, 1.0)[i])
-                C['faces'].append(soldier(f'face{i}', (-1.8 + i * 0.9, -2.2, 0.0), math.radians(rnd.uniform(-5, 5)), spec, (P_IDLE, P_HOLD, P_REST)[i % 3]))
+                pz = (P_HOLD, P_IDLE, P_HOLD, P_REST, P_HOLD)[i]
+                C['faces'].append(soldier(f'face{i}', (-1.8 + i * 0.9, -2.2, 0.0), math.radians(rnd.uniform(-5, 5)), spec, pz))
+                if pz is P_HOLD:
+                    bpy.context.view_layer.update(); wp = C['faces'][-1]['J']['wrist.R'].matrix_world.translation
+                    spear((wp.x, wp.y - 0.02, 0))
+    elif SET == 'palace':
+        if SHOT == 'E1b':
+            C['emp'] = emperor('emp', (0.0, -0.75, 0.0), math.radians(180 + 180))
+        else:
+            C['emp'] = emperor('emp', (0.0, 3.6, 0.75), 0.0)
+            if SHOT == 'E2': C['gourd'], C['glints'] = elixir(C['emp']['J']['wrist.R'])
+    elif SET == 'hill' and SHOT == 'S1':
+        C['sci'] = hybrid.character('sci', (0.0, 0.0, 0.0), math.radians(-25), SCI)
+        mt = cel('probe', '#9aa3ad', shade=0.75); C['probe'] = tube('probe', (-0.55, -0.35, 0.75), (-0.55, -0.35, -0.3), 0.022, 0.022, mt, None, n=10)
+        box('probe_head', (0.12, 0.12, 0.1), (-0.55, -0.35, 0.78), cel('meter', '#f2c230', shade=0.8), None, bev=0.01)
+        dev = cel('meter', '#f2c230', shade=0.8); scr = cel('screen', '#203028', shade=0.95, k=0.1)
+        bpy.context.view_layer.update()
+        m = empty('meter', (0, -0.03, -0.1), (0, 0, 0), C['sci']['J']['wrist.L'])
+        b = box('meter_body', (0.16, 0.05, 0.24), (0, 0, 0), dev, m, bev=0.015); hull(b, 0.006)
+        box('meter_screen', (0.12, 0.012, 0.11), (0, -0.026, 0.04), scr, m, bev=0.004)
+        C['bars'] = []
+        for i in range(4):
+            bm_ = cel(f'bar{i}', ('#4cd964', '#c8d94c', '#f2a03a', '#e8402f')[i], shade=1.0, k=0.05)
+            o = box(f'meter_bar{i}', (0.02, 0.006, 0.08), (-0.042 + i * 0.028, -0.034, 0.0), bm_, m, bev=0); C['bars'].append(o)
     return C
 
 # ===================================================================== ACTING (t = seconds into the shot)
@@ -395,7 +592,7 @@ def act(C, W, t):
             w['root'].location.z = PIT_TOP + 0.12 * math.sin(math.pi * seg(t, 0.45, 0.8))
     elif SHOT == '02':
         w, l, s = C['wang'], C['li'], C['sol']
-        HIT = 3.05
+        HIT = 1.45
         if t < HIT - 0.2:
             Pd, u = dig_cycle(w, t, 0.7); put(w, Pd, ('fist', 'fist'), expr='neutral' if t < 1.6 else 'talking', mouth=None if t < 1.6 else talk(t, 6),
                                               blink=1.0 if 1.1 < t < 1.17 else 0.0, gaze=(-0.3, -0.5))
@@ -466,6 +663,53 @@ def act(C, W, t):
             put(w, hybrid.blend(P_SHOCK, P_CHEEKS, seg(t, 1.15, 1.35)), ('open', 'open'), expr='surprised', mouth='shout', gaze=(-0.4, 0.4))
             w['root'].location.z = 0.2 * abs(math.sin(math.pi * seg(t, 1.15, 1.55)))
         w['root'].rotation_euler.z = math.radians(-30 + 40 * seg(t, 1.1, 1.6))
+    elif SHOT == 'E1':      # the emperor rises from the throne and strikes a proud pose
+        e = C['emp']
+        P_PROUD = {'spine': (6, 0, 0), 'shoulder.L': (-20, 0, 35), 'elbow.L': (-100, 0, 0), 'shoulder.R': (-20, 0, -35), 'elbow.R': (-100, 0, 0)}
+        k = seg(t, 1.2, 1.7)
+        put(e, hybrid.blend(P_IDLE, P_PROUD, k), ('fist', 'fist'), expr='neutral' if t < 1.2 else 'smiling', gaze=(0, 0) if t < 1.2 else (0.1, 0.1),
+            blink=1.0 if 0.6 < t < 0.67 else 0.0, mouth=None if t < 2.2 else 'smile')
+        e['root'].location.z = 0.75 + 0.04 * math.sin(math.pi * seg(t, 1.2, 1.6))
+    elif SHOT == 'E1b':     # warring states on the map turn Qin black one by one; the emperor slams a fist
+        e = C['emp']; blk = Vector(rgb('#1f1b26')[:3])
+        for i, (tile, m) in enumerate(W['tiles']):
+            node = next(n for n in m.node_tree.nodes if n.type == 'RGB')
+            if 'c0' not in tile: tile['c0'] = list(node.outputs[0].default_value[:3])
+            k = seg(t, 1.0 + i * 0.45, 1.25 + i * 0.45); c0 = Vector(tile['c0'])
+            node.outputs[0].default_value = tuple(c0.lerp(blk, k)) + (1.0,)
+            tile.location.z = 0.91 + 0.08 * math.sin(math.pi * k)
+        if t < 3.9:
+            put(e, hybrid.blend(P_IDLE, P_POINT, seg(t, 0.4, 0.8)), ('fist', 'open'), expr='smiling', gaze=(0.0, -0.8), mouth=None if t < 1.0 else 'smile')
+        else:
+            P_SLAM = {'spine': (-15, 0, 0), 'shoulder.R': (-60, 0, -10), 'elbow.R': (-30, 0, 0), 'shoulder.L': (-6, 0, 12), 'elbow.L': (-20, 0, 0)}
+            put(e, hybrid.blend(P_POINT, P_SLAM, seg(t, 3.9, 4.1)), ('fist', 'fist'), expr='happy', mouth='grin', gaze=(0.0, 0.3))
+    elif SHOT == 'E2':      # holds up the glowing gourd, studies it, sips, hopeful
+        e = C['emp']
+        P_LOOK = {'shoulder.R': (-95, 0, -20), 'elbow.R': (-70, 0, 0), 'shoulder.L': (-6, 0, 12), 'elbow.L': (-20, 0, 0), 'neck': (8, 0, 0)}
+        P_SIP = {'shoulder.R': (-105, 0, 25), 'elbow.R': (-135, 0, 0), 'shoulder.L': (-6, 0, 12), 'elbow.L': (-20, 0, 0), 'neck': (14, 0, 0)}
+        if t < 2.6: put(e, hybrid.blend(P_IDLE, P_LOOK, seg(t, 0.2, 0.7)), ('open', 'fist'), expr='confused' if t < 1.4 else 'neutral', gaze=(-0.4, 0.5),
+                        blink=1.0 if 1.5 < t < 1.57 else 0.0)
+        elif t < 3.9: put(e, hybrid.blend(P_LOOK, P_SIP, seg(t, 2.6, 3.0)), ('open', 'fist'), expr='neutral', blink=1.0, mouth='O')
+        else: put(e, hybrid.blend(P_SIP, P_LOOK, seg(t, 3.9, 4.3)), ('open', 'fist'), expr='happy', mouth='grin', gaze=(0.0, 0.3))
+        bpy.context.view_layer.update(); gp = C['gourd'].matrix_world.translation
+        for i, g in enumerate(C['glints']):
+            ph = (t * 0.8 + i / 6) % 1.0; a = i * 1.05 + t
+            g.location = gp + Vector((0.12 * math.cos(a), 0.12 * math.sin(a) - 0.05, 0.05 + 0.35 * ph)); g.scale = (1 - ph,) * 3
+    elif SHOT in ('T1', 'T1b'):
+        for i, sp_ in enumerate(W['sparks']):   # glints flowing down the mercury rivers
+            pts = W['rivers'][i % 4]; u = ((t * 0.18 + i * 0.137) % 1.0) * (len(pts) - 1); j = int(u); f_ = u - j
+            sp_.location = pts[j].lerp(pts[min(j + 1, len(pts) - 1)], f_) + Vector((0.1 * math.sin(i * 2.1), 0, 0.03))
+        if SHOT == 'T1b':   # one crossbow fires at the end
+            root, ar = W['xbows'][1]
+            k = max(0.0, t - 2.55); ar.location = (0, -0.1 - 9.0 * k, 0.05)
+    elif SHOT == 'S1':
+        c = C['sci']
+        P_READ = {'shoulder.L': (-50, 0, 5), 'elbow.L': (-85, 0, 0), 'shoulder.R': (-6, 0, -12), 'elbow.R': (-20, 0, 0)}
+        P_WOW = dict(P_READ, **{'shoulder.R': (-80, 0, -30), 'elbow.R': (-20, 0, 0), 'spine': (5, 0, 0)})
+        put(c, hybrid.blend(P_READ, P_WOW, seg(t, 3.0, 3.4)), ('fist', 'open'), expr='neutral' if t < 2.8 else 'surprised',
+            mouth=None if t < 2.8 else 'O', gaze=(0.4, 0.1), blink=1.0 if 1.0 < t < 1.07 else 0.0)
+        lvl = seg(t, 1.4, 3.0) * 4
+        for i, b in enumerate(C['bars']): b.scale.z = 0.05 if lvl < i + 0.2 else 1.0
     elif SHOT == '08':
         w, l = C['wang'], C['li']; sw = 25 * math.sin(t * 9)
         put(w, dict(P_WAVE, **{'shoulder.R': (-160, 0, -25 + sw)}), ('fist', 'open'), expr='happy', mouth='grin' if t < 1.2 else 'smile', blink=1.0 if 1.8 < t < 1.87 else 0.0)
@@ -507,11 +751,30 @@ def camera(t):
     elif SHOT == '06':
         x = -1.85 + 3.7 * seg(t, 0.0, DUR)
         put_cam(V((x + 0.3, -3.75, 1.5)), V((x - 0.05, -2.2, 1.42)), 36, 2.8, 1.45, ink=0.8)
+    elif SHOT == 'E1':
+        put_cam(V((0.0, -2.6, 2.1)).lerp(V((0.0, -0.2, 2.2)), u), V((0.0, 3.6, 2.0)), 32 + 6 * u, ink=1.0)
+    elif SHOT == 'E1b':
+        put_cam(V((0.9, -4.6, 2.45)).lerp(V((0.75, -4.3, 2.35)), u), V((0.0, -1.3, 1.3)), 26, ink=1.0)
+    elif SHOT == 'E2':
+        put_cam(V((0.5, 0.9, 2.15)).lerp(V((0.35, 1.35, 2.15)), u), V((0.0, 3.6, 2.0)), 34, 3.2, 2.5, ink=0.95)
+    elif SHOT == 'M1':      # over the army, the camera turns towards the far mound
+        k = seg(t, 0.2, DUR)
+        put_cam(V((-3.0, -9.0, 6.0)).lerp(V((-2.0, -8.0, 7.5)), k), V((0.0, 14.0, -1.0)).lerp(V((10.0, 190.0, 18.0)), k), 24, ink=1.4)
+    elif SHOT == 'M1b':
+        put_cam(V((0.6, -10.0, 1.7)).lerp(V((0.6, -5.0, 2.0)), u), V((0.0, 95.0, 16.0)), 32, ink=1.2)
+    elif SHOT == 'T1':
+        put_cam(V((0.0, -4.0, 3.4)).lerp(V((0.0, 5.0, 2.6)), u), V((0.0, 16.0, 0.4)), 24, ink=1.0)
+    elif SHOT == 'T1b':
+        put_cam(V((4.9, -5.0, 1.6)).lerp(V((5.0, -4.8, 1.6)), u), V((6.6, 0.4, 1.35)), 30, ink=0.95)
+    elif SHOT == 'S1':
+        put_cam(V((0.6, -2.9, 1.35)).lerp(V((0.5, -2.6, 1.35)), u), V((-0.2, 0.0, 1.15)), 26, 4.0, 2.8, ink=0.95)
+    elif SHOT == '11':      # low along the front rank, slow push, the emperor's mound far behind
+        put_cam(V((-3.0, -4.3, 1.25)).lerp(V((-2.5, -3.8, 1.35)), u), V((2.0, 40.0, 2.8)), 24, ink=1.1)
     elif SHOT == '08':
         put_cam(V((0.45, -8.9, 3.95)).lerp(V((0.4, -8.4, 3.9)), u), V((0.0, 2.0, 2.6)), 30, 4.0, 2.9, ink=1.0)
 
 # ===================================================================== BUILD + RENDER
-W = {'field': build_field, 'hole': build_hole, 'pit': build_pit}[SET](); C = build_cast(W); hybrid.set_emit(1.0)
+W = {'field': build_field, 'hole': build_hole, 'pit': build_pit, 'palace': build_palace, 'hill': build_hill, 'tomb': build_tomb}[SET](); C = build_cast(W); hybrid.set_emit(1.0)
 if os.environ.get('PROBE'):
     act(C, W, 1.0); camera(1.0); exec(open(os.environ['PROBE']).read()); sys.exit(0)
 if MODE == 'still':
