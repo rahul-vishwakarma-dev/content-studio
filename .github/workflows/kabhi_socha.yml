@@ -139,7 +139,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python kabhi-socha/ks_run.py $ARGS
       - name: Keep video + thumbnail as a download
-        if: steps.run.outputs.video != ''
+        if: always() && steps.run.outputs.video != ''   # also when publishing failed, so the render isn't lost
         uses: actions/upload-artifact@v4
         with:
           name: kabhi-socha-${{ steps.run.outputs.episode }}
