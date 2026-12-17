@@ -58,5 +58,6 @@ jobs:
           cp upload_log.txt "productions/$FILM/last_upload_log.txt" || true
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           git add "productions/$FILM/last_upload_log.txt" || true
+          git add "productions/$FILM/publish.json" || true  # due_at may be moved by the 24 h limit guard
           [ -f "productions/$FILM/publish_result.json" ] && git add "productions/$FILM/publish_result.json"
           git diff --cached --quiet || (git commit -qm "Big Head Tales: upload result for $FILM" && git push -q origin HEAD:${{ github.ref_name }})
