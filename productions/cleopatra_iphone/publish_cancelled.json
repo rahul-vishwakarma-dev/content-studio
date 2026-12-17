@@ -1,6 +1,13 @@
 {
+ "reason": "moved to 7 PM IST slot (Rahul, 17 Dec)",
+ "at": "2026-12-17T10:03:47+00:00",
+ "was": {
   "result": "buffer-scheduled:6b234b007f34d5a51fcda832",
   "due_at": "2026-12-20T00:30:00+00:00",
   "at": "2026-12-17T02:37:52+00:00",
   "title": "Cleopatra Lived Closer to the iPhone Than to the Pyramids #shorts"
+ },
+ "status_before": "scheduled",
+ "deleted": "6b234b007f34d5a51fcda832",
+ "due_at_was": "2026-12-20T00:30:00Z"
 }
