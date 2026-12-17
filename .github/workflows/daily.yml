@@ -88,6 +88,18 @@ on:
           - 87_shani_hanuman
           - 88_ganesh_kuber
           - 89_trishanku
+          - 96_draupadi_varadan
+          - 97_vidura_yama
+          - 98_jarasandh
+          - 99_nandi_shrap
+          - 100_lakshman_ant
+          - 101_yudhishthir_shrap
+          - 102_samba_musal
+          - 103_parikshit_takshak
+          - 104_surpanakha_pati
+          - 105_abhimanyu_chandra
+          - 106_jaya_vijaya
+          - 107_ashtavakra
       platforms:
         description: "Where to post (default = repo variable KK_PLATFORMS)"
         type: choice

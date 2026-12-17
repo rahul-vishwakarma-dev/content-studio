@@ -1,0 +1,101 @@
+{
+ "id": "97_vidura_yama",
+ "title": "यमराज बने विदुर",
+ "title_en": "Yama Became Vidura",
+ "subtitle": "माण्डव्य ऋषि का श्राप",
+ "hook_en": "EVEN *YAMA* WAS CURSED",
+ "yt_title": "Even Yama Was Cursed 😲 | यमराज बने विदुर #shorts",
+ "summary": "Even Yama, the god of death, was cursed.\nयमराज को भी, एक ऋषि ने श्राप दे दिया था!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#vidura",
+  "#yamraj",
+  "#mahabharata",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "yama",
+ "segments": [
+  {
+   "text": "यमराज को भी, एक ऋषि ने श्राप दे दिया था!",
+   "en": "Even *Yama*, the god of death, was *cursed*.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "yama",
+     "action": "sad"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "चोरों के साथ, निर्दोष ऋषि माण्डव्य को भी, सूली पर चढ़ा दिया गया।",
+   "en": "Innocent sage *Mandavya* was impaled along with thieves.",
+   "bg": "fire",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "sad"
+    }
+   ]
+  },
+  {
+   "text": "ऋषि ने यमराज से पूछा, मेरा पाप क्या था? जवाब मिला, बचपन में कीड़ों को सताया था।",
+   "en": "His sin? As a boy he had tortured *insects*.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "angry"
+    },
+    {
+     "who": "yama",
+     "pos": "right",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "ऋषि बोले, बचपन की भूल का इतना दंड? जाओ, मनुष्य बनकर जन्म लो।",
+   "en": "For a child's mistake? Go, be born as a *man*.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "rishi",
+     "pos": "left",
+     "action": "angry"
+    },
+    {
+     "who": "yama",
+     "pos": "right",
+     "action": "sad"
+    }
+   ]
+  },
+  {
+   "text": "वही यमराज, महाभारत में ज्ञानी विदुर बनकर जन्मे।",
+   "en": "Yama was born as wise *Vidura* of the Mahabharata.",
+   "bg": "palace",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "bless"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-18",
+ "slot": "pm",
+ "opt": 1,
+ "hand_checked": "2026-12-17"
+}

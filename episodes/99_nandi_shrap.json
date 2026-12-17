@@ -1,0 +1,101 @@
+{
+ "id": "99_nandi_shrap",
+ "title": "नंदी का श्राप",
+ "title_en": "Nandi's Curse on Ravan",
+ "subtitle": "वानरों से विनाश",
+ "hook_en": "LANKA'S END WAS *CURSED* EARLY",
+ "yt_title": "Nandi Cursed Ravan 😲 | नंदी का श्राप #shorts",
+ "summary": "Lanka's fall was cursed long before Ram came.\nलंका का विनाश, एक श्राप में, बहुत पहले लिखा जा चुका था!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "tags": [
+  "#nandi",
+  "#ravan",
+  "#ramayan",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "shiva",
+ "segments": [
+  {
+   "text": "लंका का विनाश, एक श्राप में, बहुत पहले लिखा जा चुका था!",
+   "en": "Lanka's fall was *cursed* long before Ram came.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "ravana",
+     "action": "angry"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "रावण का विमान, कैलाश पर्वत के पास आकर रुक गया। वहाँ नंदी ने उसे रोका।",
+   "en": "Ravan's chariot stopped at *Kailash*. Nandi blocked his way.",
+   "bg": "mountain",
+   "cast": [
+    {
+     "who": "ravana",
+     "action": "angry"
+    }
+   ]
+  },
+  {
+   "text": "घमंड में चूर रावण ने, नंदी के रूप का मज़ाक उड़ाया।",
+   "en": "In his pride, Ravan *mocked* Nandi's looks.",
+   "bg": "mountain",
+   "cast": [
+    {
+     "who": "ravana",
+     "action": "point"
+    }
+   ]
+  },
+  {
+   "text": "क्रोधित नंदी ने श्राप दिया, तुम्हारा विनाश, वानर करेंगे।",
+   "en": "Nandi cursed him: *monkeys* will destroy you.",
+   "bg": "mountain",
+   "cast": [
+    {
+     "who": "shiva",
+     "pos": "left",
+     "action": "meditate"
+    },
+    {
+     "who": "ravana",
+     "pos": "right",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "और सच में, श्री राम की वानर सेना ने, लंका जीत ली।",
+   "en": "And Ram's *monkey* army did conquer Lanka.",
+   "bg": "battle",
+   "cast": [
+    {
+     "who": "hanuman",
+     "pos": "left",
+     "action": "fight"
+    },
+    {
+     "who": "ravana",
+     "pos": "right",
+     "action": "fall"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-19",
+ "slot": "pm",
+ "opt": 1,
+ "hand_checked": "2026-12-17"
+}
