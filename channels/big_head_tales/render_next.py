@@ -9,7 +9,7 @@ commit whose subject starts with "READY:". This script does the rest with no dec
 Each call works for at most ~9 minutes (fits one shell call) and prints a last line "STATUS: <state> ...":
   IDLE       nothing to render (no READY film, 60 days of stock, or 5 renders already running)
   RENDERING  frames still to do: call again
-  DONE       film assembled, thumbnail added, publish branch pushed with the next free 6:00 AM IST slot
+  DONE       film assembled, thumbnail added, publish branch pushed with the next free 7:00 PM IST slot
   ERROR      something needs a human/Claude look (message says what); the claim is released with HOLD
 Claims: branch render/<id> (heartbeat commit each call). A claim with no heartbeat for 2 h is free again.
 """
@@ -19,7 +19,7 @@ REPO = os.environ.get("BHT_REPO") or os.path.dirname(os.path.dirname(os.path.dir
 DEPTH = f" --depth={os.environ['BHT_FETCH_DEPTH']}" if os.environ.get("BHT_FETCH_DEPTH") else ""  # shallow CI clones
 STATE = os.path.expanduser("~/.bht_render_state.json")
 PY = os.path.expanduser("~/bpyenv/bin/python")
-SLOT_H, SLOT_M = 0, 30          # 00:30 UTC = 6:00 AM IST
+SLOT_H, SLOT_M = 13, 30         # 13:30 UTC = 7:00 PM IST (Rahul, 17 Dec)
 MAX_AHEAD, MAX_RENDERS, STALE_S = 60, 5, 2 * 3600  # stock up to 60 days; 5 renders at once
 UTC = dt.timezone.utc
 
@@ -163,7 +163,7 @@ def finish(st):
     heartbeat(st, f"PUBLISHED: due {spec['due_at']}")
     if os.path.exists(STATE): os.remove(STATE)
     mins = (time.time() - st["started"]) / 60
-    done("DONE", f"{fid} '{spec['title']}' scheduled {spec['due_at']} (6:00 AM IST), {dur:.1f}s, render {mins:.0f} min. "
+    done("DONE", f"{fid} '{spec['title']}' scheduled {spec['due_at']} (7:00 PM IST), {dur:.1f}s, render {mins:.0f} min. "
                  "The upload workflow schedules it in Buffer: check publish_result.json on that branch in ~5 min.")
 
 

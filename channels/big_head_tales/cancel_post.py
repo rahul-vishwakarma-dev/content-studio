@@ -4,7 +4,7 @@
 
 Run on the film's publish/big-head-tales/<film> branch. Deletes its scheduled Buffer post (if any), moves
 publish_result.json to publish_cancelled.json, marks publish.json "manual" and drops its due_at, so publish.py,
-release_stock.py and the 24 h slot guard all leave it alone and its 00:30 UTC slot is free again.
+release_stock.py and the 24 h slot guard all leave it alone and its 7 PM IST slot is free again.
 """
 import datetime, json, os, sys
 

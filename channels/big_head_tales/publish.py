@@ -2,7 +2,7 @@
 
 Reads productions/<film>/publish.json:
   {"video": "productions/<film>/upload.mp4", "title": "...", "description": "...",
-   "privacy": "public", "due_at": "2026-12-16T13:30:00Z" (optional; omit = next free 00:30 UTC slot)}
+   "privacy": "public", "due_at": "2026-12-16T13:30:00Z" (optional; omit = next free 13:30 UTC slot)}
 Re-running after a post only prints its Buffer status (handy to get the YouTube link).
 Writes productions/<film>/publish_result.json. If that file already says it was posted or scheduled,
 it does nothing, so a re-run or a re-push never posts the same film twice.
@@ -18,7 +18,7 @@ STOCK_DAYS = 6  # only Shorts due within this many days go into Buffer (free pla
 # "daily posting limit" 14.5 h after the one before). Posts at least 24 h apart always fall on different days in
 # every time zone, so every post keeps that gap from every other Big Head Tales post, sent or scheduled.
 MIN_GAP = datetime.timedelta(hours=24) - datetime.timedelta(minutes=1)
-SLOT_H, SLOT_M = 0, 30  # 00:30 UTC = 6:00 AM IST
+SLOT_H, SLOT_M = 13, 30  # 13:30 UTC = 7:00 PM IST (Rahul, 17 Dec: one Short a day at 7 PM)
 
 
 def other_dues(film):
@@ -37,7 +37,7 @@ def other_dues(film):
 
 
 def safe_due(film, due_at, now):
-    """The time to post: due_at if it is ahead and 24 h clear of every other post, else the next 00:30 UTC slot that is."""
+    """The time to post: due_at if it is ahead and 24 h clear of every other post, else the next 13:30 UTC (7 PM IST) slot that is."""
     others = other_dues(film)
     clear = lambda t: t >= now + datetime.timedelta(minutes=5) and all(abs(t - o) >= MIN_GAP for o in others)
     if due_at and clear(due_at): return due_at

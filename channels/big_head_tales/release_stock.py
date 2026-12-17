@@ -1,6 +1,6 @@
 """Big Head Tales: move stocked Shorts into Buffer when their slot is near (runs daily on GitHub Actions).
 
-Finished films wait on branches publish/big-head-tales/<id> with publish.json due_at set to their 6:00 AM IST
+Finished films wait on branches publish/big-head-tales/<id> with publish.json due_at set to their 7:00 PM IST
 slot. publish.py only sends a film to Buffer when its slot is within STOCK_DAYS (Buffer free plan holds max 10
 queued posts), so films further out stay "stocked". This script checks every such branch once a day and runs
 publish.py for the ones that are now due, committing publish_result.json back to each branch.
@@ -35,7 +35,7 @@ def main():
                                 f2 = r2.rsplit("/", 1)[1]
                                 try: taken.add(json.loads(git("show", f"{r2}:productions/{f2}/publish.json"))["due_at"][:10])
                                 except Exception: pass
-                            slot = now.replace(hour=0, minute=30, second=0, microsecond=0) + dt.timedelta(days=1)
+                            slot = now.replace(hour=13, minute=30, second=0, microsecond=0) + dt.timedelta(days=1)  # 7 PM IST
                             while slot.strftime("%Y-%m-%d") in taken: slot += dt.timedelta(days=1)
                             spec = json.load(open(f"{d}/publish.json")); spec["due_at"] = slot.strftime("%Y-%m-%dT%H:%M:%SZ")
                             json.dump(spec, open(f"{d}/publish.json", "w"), indent=1, ensure_ascii=False)
