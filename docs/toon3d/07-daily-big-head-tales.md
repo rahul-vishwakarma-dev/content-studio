@@ -8,7 +8,7 @@ The work is split so Claude's thinking (tokens) is spent once, up front, and the
 | **Render** | GitHub workflow "Big Head Tales · render on GitHub" (every 2 h; see below). The old Claude render task / `render_next.py` still works | none on GitHub |
 
 Both start in a fresh cloud container. Prep runs keep up to 5 films READY; render runs turn READY films into
-finished Shorts (max 5 renders at once, each in its own container). Every finished Short gets the next free 6:00 AM
+finished Shorts (max 5 renders at once, each in its own container). Every finished Short gets the next free 7:00 PM
 IST slot and waits on its `publish/big-head-tales/<id>` branch (the stock). Shorts due within 6 days go into Buffer
 at once; the rest are released by the upload workflow's daily schedule (Buffer free plan: max 10 queued posts).
 So if Claude runs stop for a while (limits, outages), the stock keeps posting on its own.
@@ -37,7 +37,7 @@ said why he wanted an army, and stopped on a paint fact instead of an ending (e.
    Typical result 35-90 s (≈ 80-200 words; Adam reads ~2.3 words/s). Longer is fine if the story truly needs it.
 6. **Cost:** voice credits scale with length (≈1k ElevenLabs credits per 30 s; key 2 has little left) and render time
    too (~5-6 h per minute at SPP 4). So: as long as needed, never padded.
-- Slot: **00:30 UTC daily (6:00 AM IST = 7:30 PM US Eastern)**. Buffer free plan: 1 YouTube post/day, ≤10 queued.
+- Slot: **13:30 UTC daily (7:00 PM IST = 8:30 AM US Eastern)**, since 17 Dec (Rahul: "daily shaam 7 baje, 24 ghante ki window kabhi break na ho"). Buffer free plan: 1 YouTube post/day (its day is not UTC, so every post stays 24 h from every other), ≤10 queued.
 - Queue: `channels/big_head_tales/topics.json` in order, a source page per topic.
 
 ## Prep run (one film per run; a second only if the first finished in under 2 h)
@@ -71,7 +71,7 @@ said why he wanted an army, and stopped on a paint fact instead of an ending (e.
 Call `python channels/big_head_tales/render_next.py` repeatedly (each call ≤ ~9 min) until its last line is
 `STATUS: IDLE`, `DONE` or `ERROR`. It claims a READY film (branch `render/<id>`), renders at SPP 4 (16 Dec tests: same look as 8/20, mean pixel
 diff ~0.5/255, no extra flicker; ~10.5 s/frame vs ~20 s at SPP 8, so a 30 s Short is ~2.5-3 h, a 60 s one ~5-6 h; render_next resumes across calls/sessions), assembles, adds the thumbnail as the first 0.5 s,
-picks the next free 6:00 AM IST slot and pushes `publish/big-head-tales/<id>`; the upload workflow schedules it in
+picks the next free 7:00 PM IST slot and pushes `publish/big-head-tales/<id>`; the upload workflow schedules it in
 Buffer. Never use background jobs (killed at 2 h).
 
 ## Render on GitHub (default since 17 Dec 2026)
@@ -85,8 +85,9 @@ limit, 4 vCPU, 6 h per job). Workflow `.github/workflows/big_head_tales_render.y
 - **render** jobs run `film.py shot <shot> <f0> <f1>` at SPP 4 (~8-10 s a frame), retry a crash twice, heartbeat the
   claim every 40 min and hand their PNGs on as artifacts.
 - **finish** checks that every frame exists (else nothing is published), then `render_next.finish()`: assemble,
-  thumbnail, next free 6:00 AM IST slot 24 h from every other post, `publish/big-head-tales/<id>`, and starts the
+  thumbnail, next free 7:00 PM IST slot 24 h from every other post, `publish/big-head-tales/<id>`, and starts the
   upload workflow. A 60-70 s film takes about 1-1.5 h from start to publish branch.
-- A failed job leaves the claim to go stale; the film is rendered again from scratch 2 h later. An assemble or
-  length problem commits `HOLD:` on `render/<id>` and needs a look.
+- A failed job leaves the claim to go stale; the film is rendered again from scratch 2 h later. After 2 failed tries
+  the film gets `HOLD:` and the queue moves on. An assemble or length problem also commits `HOLD:` on `render/<id>`.
+- Prep (topic, script, film code, stills) still needs a Claude prep run: GitHub only renders and uploads what is READY.
 bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.

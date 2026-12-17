@@ -3,9 +3,10 @@ run-name: "Big Head Tales render · ${{ inputs.film || github.event_name }}"
 # Renders READY films (branch film/<id>, last commit "READY: ...") on free GitHub runners, no Claude session needed:
 #   plan     picks the oldest READY film nobody is rendering, claims render/<id>, cuts it into frame ranges
 #   render   up to 16 parallel jobs (4 vCPU each, ~8-10 s a frame at SPP 4), frames passed on as artifacts
-#   finish   checks every frame, assembles, adds the thumbnail, takes the next free 6:00 AM IST slot (24 h apart,
+#   finish   checks every frame, assembles, adds the thumbnail, takes the next free 7:00 PM IST slot (24 h apart,
 #            Buffer's 1 YouTube post a day), pushes publish/big-head-tales/<id> and starts the upload workflow.
-# A film that fails anywhere is picked up again after its claim goes stale (2 h). Only finished films are published.
+# A film that fails anywhere is tried again once its claim goes stale (2 h); after 2 failed tries it is put on HOLD
+# and the queue moves on to the next film. Only films with every frame are published.
 # Start by hand: Actions tab -> Run workflow (film empty = next READY film; force = render even if claimed).
 on:
   schedule:
@@ -34,6 +35,7 @@ jobs:
     outputs:
       film: ${{ steps.plan.outputs.film }}
       sha: ${{ steps.plan.outputs.sha }}
+      attempt: ${{ steps.plan.outputs.attempt }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
@@ -82,7 +84,7 @@ jobs:
         run: |
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           if [ "$TEST_FRAMES" = "0" ]; then
-            ( while sleep 2400; do python ctl/channels/big_head_tales/gh_render.py heartbeat "rendering job ${{ matrix.idx }}"; done ) >/dev/null 2>&1 &
+            ( while sleep 2400; do python ctl/channels/big_head_tales/gh_render.py heartbeat "rendering job ${{ matrix.idx }} attempt ${{ needs.plan.outputs.attempt }}"; done ) >/dev/null 2>&1 &
           fi
           python ctl/channels/big_head_tales/gh_render.py render
       - uses: actions/upload-artifact@v4
@@ -136,7 +138,7 @@ jobs:
             python ctl/channels/big_head_tales/gh_render.py finish | tee finish_log.txt
             grep -q "^STATUS: DONE" finish_log.txt
           fi
-      - name: Start the upload (Buffer, next free 6:00 AM IST slot)
+      - name: Start the upload (Buffer, next free 7:00 PM IST slot)
         if: env.BHT_NO_PUBLISH == ''
         run: gh workflow run big_head_tales_upload.yml --repo "$GITHUB_REPOSITORY" --ref "publish/big-head-tales/$FILM" -f film="$FILM"
       - uses: actions/upload-artifact@v4

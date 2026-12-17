@@ -9,7 +9,7 @@ Used by .github/workflows/big_head_tales_render.yml (no Claude session, no lapto
     python channels/big_head_tales/gh_render.py heartbeat MSG   # keep the render/<id> claim fresh
 
 The film itself is the same as with render_next.py: frames go to out/toon3d/<id>/frames/<shot>/NNNN.png, and
-finishing (assemble, thumbnail, next free 6:00 AM IST slot, publish branch) is render_next.finish().
+finishing (assemble, thumbnail, next free 7:00 PM IST slot, publish branch) is render_next.finish().
 A job has at most 6 h on a free runner, so the plan cuts the film into chunks that each take well under that.
 """
 import json, math, os, re, subprocess, sys, time
@@ -22,6 +22,7 @@ PY = os.environ.get("PY", sys.executable)
 MAX_JOBS = int(os.environ.get("MAX_JOBS", 16))          # free plan: 20 jobs at once for the whole account
 MIN_FRAMES = int(os.environ.get("MIN_FRAMES", 60))      # don't make jobs smaller than this (setup ~3 min each)
 GH_FILMS = int(os.environ.get("GH_FILMS", 1))           # films rendering on GitHub at the same time
+MAX_TRIES = int(os.environ.get("MAX_TRIES", 2))         # GitHub renders of one film before it is put on HOLD
 
 
 def out(**kv):
@@ -64,6 +65,15 @@ def gh_live():
     return live
 
 
+def last_try(f, renders):
+    """Attempt number of a stale GitHub claim on render/<f> (a run that died or failed), else 0."""
+    if f not in renders: return 0
+    subj = rn.commit_info(f"origin/render/{f}")[1]
+    if not subj.startswith("gh:"): return 0
+    m = re.search(r"attempt (\d+)", subj)
+    return int(m.group(1)) if m else 1
+
+
 def plan():
     fid = os.environ.get("FILM", "").strip()
     force = os.environ.get("FORCE") == "true"
@@ -92,10 +102,16 @@ def plan():
             t, subj = rn.commit_info(f"origin/film/{f}")
             if not subj.startswith("READY") or f in published or busy(f): continue
             if f in renders and rn.commit_info(f"origin/render/{f}")[1].startswith("HOLD"): continue
+            if last_try(f, renders) >= MAX_TRIES:   # keep the queue moving: park it, the next film goes
+                if not os.environ.get("DRY"):
+                    rn.heartbeat({"id": f, "sha": rn.sh(f"git rev-parse origin/film/{f}")},
+                                 f"HOLD: {MAX_TRIES} GitHub renders failed, see the Actions runs")
+                print(f"{f}: {MAX_TRIES} GitHub renders failed, put on HOLD"); continue
             ready.append((t, f))
         if not ready: return out(film="", reason="no_READY_film")
         fid = sorted(ready)[0][1]
 
+    attempt = last_try(fid, renders) + 1
     sha = rn.sh(f"git rev-parse origin/film/{fid}")
     rn.sh(f"git checkout -q -B film/{fid} {sha}")
     sh = shots(fid)
@@ -105,9 +121,9 @@ def plan():
     n = max(1, min(MAX_JOBS, total // MIN_FRAMES))
     jobs = chunks(sh, n)
     if not os.environ.get("DRY") and not test:   # test runs leave the claim alone
-        rn.heartbeat({"id": fid, "sha": sha}, f"gh: claimed by run {os.environ.get('GITHUB_RUN_ID', '?')} ({len(jobs)} jobs)")
+        rn.heartbeat({"id": fid, "sha": sha}, f"gh: claimed by run {os.environ.get('GITHUB_RUN_ID', '?')} ({len(jobs)} jobs) attempt {attempt}")
     print(f"{fid}: {len(sh)} shots, {total} frames, {len(jobs)} jobs of ~{math.ceil(total / len(jobs))} frames")
-    out(film=fid, sha=sha, frames=total, matrix=json.dumps({"include": [{"idx": i, "ranges": r} for i, r in enumerate(jobs)]}))
+    out(film=fid, sha=sha, frames=total, attempt=attempt, matrix=json.dumps({"include": [{"idx": i, "ranges": r} for i, r in enumerate(jobs)]}))
 
 
 def render():
