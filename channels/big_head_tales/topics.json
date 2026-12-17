@@ -275,6 +275,14 @@
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "dancing_plague_full",
+   "title": "The Town That Couldn't Stop Dancing (full story, with the why)",
+   "story": "Dancing plague of 1518 with the ending: why it happened (mass hysteria theory, hunger and disease).",
+   "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+   "set": "medieval_town",
+   "status": "done"
   }
  ]
 }
