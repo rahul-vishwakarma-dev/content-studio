@@ -50,6 +50,8 @@ def safe_due(film, due_at, now):
 def main(film):
     d = os.path.join("productions", film)
     spec = json.load(open(os.path.join(d, "publish.json")))
+    if spec.get("manual"):
+        print("manual: this film is posted another way (see publish_cancelled.json), not sending it to Buffer"); return
     res_path = os.path.join(d, "publish_result.json")
     if os.path.exists(res_path):
         old = json.load(open(res_path))

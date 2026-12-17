@@ -64,6 +64,16 @@ def publish_youtube(video_url, title, description, channel=None, wait=900, priva
     raise RuntimeError(f"buffer post {pid} still {st} after {wait}s")
 
 
+def delete_post(pid):
+    """Delete a queued post (e.g. a film that was remade or posted another way). Returns the deleted id."""
+    q = """mutation($id: PostId!) { deletePost(input: {id: $id}) {
+      __typename ... on DeletePostSuccess { id } ... on MutationError { message } } }"""
+    res = gql(q, {"id": pid})["deletePost"]
+    if res.get("__typename") != "DeletePostSuccess":
+        raise RuntimeError(f"buffer deletePost: {res.get('message') or res}")
+    return res["id"]
+
+
 def post_status(pid):
     p = gql("query($id: PostId!) { post(input: {id: $id}) { status dueAt externalLink error { message } } }", {"id": pid})["post"]
     link = p.get("externalLink")
