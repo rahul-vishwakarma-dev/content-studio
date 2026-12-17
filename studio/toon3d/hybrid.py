@@ -137,6 +137,39 @@ CHARACTERS = {
                 hat_star=None, badge=None, outfit='shirt', tie='#b8322a',
                 face=dict(moustache='thin', brow_col=(28, 20, 18, 255), skin=(168, 113, 78), nose_col=(140, 80, 58, 255),
                           nose_hi=(196, 136, 104, 255), blush_col=(196, 86, 76), glasses=(29, 24, 32, 255))),
+    # Ancient Egypt (Big Head Tales, generic fictional villagers, no real people): tomb worker, scribe, worker's wife
+    'eg_worker': dict(PETYA, id='eg_worker', mat_suffix='_egw', jacket='#b5794f', jacket_d='#9a6440', scarf=None, belt='#c0452f',
+                      brass='#e0b04e', trouser='#f3ecdc', boot='#a8774a', glove='#8f5d3c', skin='#b5794f', hat='short', hat_main='#1b1513',
+                      hat_band=None, hat_star=None, badge=None, outfit='kilt', collar='#2f8f8a', collar_b='#e0b04e',
+                      face=dict(moustache='none', brow_col=(30, 20, 16, 255), skin=(181, 121, 79), nose_col=(150, 92, 60, 255),
+                                nose_hi=(206, 150, 112, 255), blush_col=(200, 90, 72))),
+    'eg_scribe': dict(PETYA, id='eg_scribe', mat_suffix='_egs', jacket='#a86d47', jacket_d='#8d5a3a', scarf=None, belt='#2f6fb0',
+                      brass='#e0b04e', trouser='#f6f1e4', boot='#a8774a', glove='#82543a', skin='#a86d47', hat='none', hat_main='#1b1513',
+                      hat_band=None, hat_star=None, badge=None, outfit='kilt', collar='#2f6fb0', collar_b='#e8c04a',
+                      face=dict(moustache='thin', brow_col=(26, 18, 14, 255), skin=(168, 109, 71), nose_col=(138, 82, 54, 255),
+                                nose_hi=(196, 140, 104, 255), blush_col=(190, 84, 70))),
+    'eg_wife': dict(PETYA, id='eg_wife', mat_suffix='_egf', jacket='#f3ecdc', jacket_d='#ddd3bd', scarf=None, belt='#c0452f',
+                    brass='#e0b04e', trouser='#f3ecdc', boot='#a8774a', glove='#946040', skin='#bf8458', hat='bun', hat_main='#16110f',
+                    hat_band='#c0452f', hat_star=None, badge=None, outfit='dress', collar='#c0452f', collar_b='#2f8f8a',
+                    face=dict(moustache='none', lashes=True, brow_col=(26, 18, 14, 255), skin=(191, 132, 88), nose_col=(158, 98, 66, 255),
+                              nose_hi=(214, 158, 120, 255), blush_col=(206, 92, 80))),
+    # Gupta-era India (Big Head Tales iron_pillar_delhi, generic fictional smiths): white dhoti (the 'kilt' outfit), bare chest, cloth collar
+    'in_smith': dict(PETYA, id='in_smith', mat_suffix='_ins', jacket='#9c6440', jacket_d='#82532f', scarf=None, belt='#d0662e',
+                     brass='#d8a640', trouser='#f3ecdc', boot='#8a5a38', glove='#7a4b2e', skin='#9c6440', hat='short', hat_main='#15100e',
+                     hat_band=None, hat_star=None, badge=None, outfit='kilt', linen='#f1ead8', collar='#d0662e', collar_b='#d8a640',
+                     face=dict(moustache='thin', brow_col=(24, 16, 12, 255), skin=(156, 100, 64), nose_col=(128, 76, 48, 255),
+                               nose_hi=(186, 128, 92, 255), blush_col=(186, 80, 62))),
+    'in_smith2': dict(PETYA, id='in_smith2', mat_suffix='_ins2', jacket='#a8704a', jacket_d='#8d5c3a', scarf=None, belt='#2f7f86',
+                      brass='#d8a640', trouser='#efe6cf', boot='#8a5a38', glove='#82533a', skin='#a8704a', hat='bun', hat_main='#15100e',
+                      hat_band='#2f7f86', hat_star=None, badge=None, outfit='kilt', linen='#ede3cb', collar='#2f7f86', collar_b='#d8a640',
+                      face=dict(moustache='none', brow_col=(24, 16, 12, 255), skin=(168, 112, 74), nose_col=(140, 84, 56, 255),
+                                nose_hi=(196, 140, 104, 255), blush_col=(190, 84, 66))),
+    # present-day visitor (generic, fictional): orange shirt, short hair
+    'visitor': dict(PETYA, id='visitor', mat_suffix='_vis', jacket='#ee8a3a', jacket_d='#cf6f24', scarf=None, belt='#3a2c26',
+                    brass='#d9d4c8', trouser='#33415e', boot='#2a211d', skin='#b07a52', hat='short', hat_main='#1b1513', hat_band=None,
+                    hat_star=None, badge=None, outfit='shirt', tie=None,
+                    face=dict(moustache='none', brow_col=(28, 20, 18, 255), skin=(176, 122, 82), nose_col=(146, 88, 60, 255),
+                              nose_hi=(204, 146, 108, 255), blush_col=(198, 88, 76))),
 }
 
 def petya(name='petya', loc=(0, 0, 0), rot_z=0.0):
@@ -178,6 +211,7 @@ def character(name, loc=(0, 0, 0), rot_z=0.0, spec=PETYA):
     else:
         _outfit(outfit, S, X, spine, jk, jkd, bl, br, badge_m)
     # trousers: short rounded volume under the jacket, then stick legs into boots
+    egypt = S.get('outfit') in ('kilt', 'dress')
     seat = lathe('seat', [(0.0, 0.03), (0.17, 0.03), (0.172, -0.03), (0.12, -0.075), (0.0, -0.08)], tr, hips, n=32); seat.scale = (1, 0.8, 1); hull(seat)
     for s in ('L', 'R'):
         lg = lathe('pantleg.' + s, [(0.0, 0.02), (0.07, 0.02), (0.072, -0.08), (0.06, -0.13), (0.0, -0.132)], tr, J['hip.' + s], n=24); hull(lg, 0.009)
@@ -195,7 +229,7 @@ def character(name, loc=(0, 0, 0), rot_z=0.0, spec=PETYA):
     # arms: puffy sleeve cap, then ink sticks, mitt hands
     hands = {}
     for s, sx in (('L', 1), ('R', -1)):
-        sl = ball('sleeve.' + s, 0.075, (0, 0, -0.03), jk, J['shoulder.' + s], scale=(1, 1, 1.25)); hull(sl, 0.013)
+        sl = ball('sleeve.' + s, 0.075 if not egypt else 0.062, (0, 0, -0.03), jk, J['shoulder.' + s], scale=(1, 1, 1.25)); hull(sl, 0.013)
         stick('upper.' + s, 0.24, 0.02, J['shoulder.' + s]); stick('fore.' + s, 0.22, 0.02, J['elbow.' + s])
         W = J['wrist.' + s]; hs = {}
         g = cel('glove' + X, S['glove'], shade=0.7, k=0.2)
@@ -247,6 +281,28 @@ def _outfit(kind, S, X, spine, jk, jkd, bl, br, badge_m):
             k = ball('tie_knot', 0.028, (0, -0.15, 0.455), tie, spine, scale=(1.1, 0.7, 0.9)); hull(k, 0.005)
         belt = lathe('belt', [(0.18, 0.0), (0.198, 0.004), (0.2, 0.045), (0.18, 0.05)], bl, spine, n=40); belt.scale = (1.0, 0.8, 1.0); hull(belt, 0.008)
         bk = box('buckle', (0.045, 0.016, 0.035), (0, -0.162, 0.025), br, spine, bev=0.006); hull(bk, 0.005)
+    elif kind in ('kilt', 'dress'):
+        # ancient Egypt: 'kilt' = bare chest (jacket colour = skin) + white linen kilt + broad bead collar;
+        # 'dress' = long linen sheath (jacket colour = linen) to the ankles + bead collar. spec['collar'], spec['linen']
+        linen = cel('linen' + X, S.get('linen', '#f3ecdc'), shade=0.8)
+        col_a = cel('collar_a' + X, S.get('collar', '#2f8f8a'), shade=0.78); col_b = cel('collar_b' + X, S.get('collar_b', '#e0b04e'), shade=0.8)
+        t = lathe('torso', [(0.0, 0.47), (0.1, 0.475), (0.16, 0.43), (0.17, 0.3), (0.165, 0.12), (0.17, 0.0), (0.175, -0.06), (0.0, -0.065)], jk, spine, n=40)
+        t.scale = (1.0, 0.78, 1.0); hull(t)
+        # broad bead collar: a shallow cone over the shoulders, then two bead rows at its rim
+        c = lathe('collar0', [(0.085, 0.49), (0.15, 0.468), (0.2, 0.425), (0.205, 0.41), (0.16, 0.44), (0.085, 0.47)], col_a, spine, n=48)
+        c.scale = (1.0, 0.85, 1.0); hull(c, 0.008)
+        for i, (r0, z0) in enumerate(((0.168, 0.455), (0.207, 0.418))):
+            b = lathe(f'collar{i + 1}', [(r0 - 0.012, z0 + 0.012), (r0 + 0.006, z0 + 0.004), (r0 + 0.008, z0 - 0.008), (r0 - 0.012, z0 - 0.002)], col_b, spine, n=48)
+            b.scale = (1.0, 0.85, 1.0)
+        if kind == 'kilt':
+            k = lathe('kilt', [(0.0, 0.03), (0.178, 0.035), (0.19, -0.02), (0.235, -0.2), (0.225, -0.215), (0.0, -0.22)], linen, spine, n=40)
+            k.scale = (1.0, 0.82, 1.0); hull(k, 0.012)
+            f = box('kilt_fold', (0.09, 0.02, 0.2), (0.04, -0.17, -0.09), linen, spine, rot=(0.2, 0, 0.18), bev=0.01); hull(f, 0.006)
+        else:
+            k = lathe('dress', [(0.0, 0.45), (0.15, 0.45), (0.172, 0.3), (0.168, 0.1), (0.19, -0.1), (0.205, -0.35), (0.215, -0.56), (0.0, -0.57)], linen, spine, n=40)
+            k.scale = (1.0, 0.82, 1.0); hull(k, 0.012)
+        sash = lathe('sash', [(0.172, 0.0), (0.19, 0.004), (0.192, 0.05), (0.172, 0.055)], bl, spine, n=40); sash.scale = (1.0, 0.82, 1.0); hull(sash, 0.008)
+        k = box('sash_knot', (0.05, 0.02, 0.07), (0.05, -0.16, 0.0), bl, spine, rot=(0.1, 0, 0.3), bev=0.008); hull(k, 0.005)
     elif kind == 'labcoat':
         inner = cel('inner' + X, S.get('inner', '#8fb0d0'))
         sh = lathe('shirt_in', [(0.0, 0.47), (0.1, 0.472), (0.16, 0.43), (0.17, 0.3), (0.172, 0.05), (0.0, 0.0)], inner, spine, n=40)
