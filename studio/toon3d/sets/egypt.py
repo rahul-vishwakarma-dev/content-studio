@@ -15,7 +15,7 @@ def M(k):
         _M['dark'] = hybrid.cel('doorway', '#2a1c14', shade=0.9, k=0.1); _M['wood'] = hybrid.cel('palmwood', '#8a6440', shade=0.72)
         _M['leaf'] = hybrid.cel('palmleaf', '#5e9a3e', shade=0.7); _M['lime'] = hybrid.cel('limestone', '#dcc79f', shade=0.78)
         _M['clay'] = hybrid.cel('jarclay', '#b8643a', shade=0.74); _M['reed'] = hybrid.cel('reed', '#cfa865', shade=0.75)
-        _M['copper'] = hybrid.cel('copper', '#c77a3c', shade=0.75); _M['linen'] = hybrid.cel('linen_bag', '#efe4c8', shade=0.78)
+        _M['copper'] = hybrid.cel('copper', '#c77a3c', shade=0.75); _M['linen'] = hybrid.cel('linen_bag', '#cdb48a', shade=0.76)
         _M['papyrus'] = hybrid.cel('papyrus', '#e9d29a', shade=0.8)
     return _M[k]
 
@@ -80,12 +80,19 @@ def village(seed=3, props=True):
         for i, (x, y, r) in enumerate(((-2.8, -2.6, 0.35), (2.9, -2.2, 0.3), (-3.6, 0.0, 0.5), (3.8, 0.4, 0.4), (-1.0, 2.4, 0.25), (1.2, 2.9, 0.3))):
             rock(f'rk{i}', (x, y, 0.0), r, i)
 
-def grain_bag(name, loc, s=1.0, mat=None, rot_z=0.0, parent=None):
-    """A small tied linen sack of grain (open top showing the grain)."""
-    b = lathe(name, [(0.0, 0.0), (0.12 * s, 0.0), (0.16 * s, 0.08 * s), (0.15 * s, 0.2 * s), (0.1 * s, 0.27 * s), (0.11 * s, 0.3 * s), (0.0, 0.29 * s)],
+def grain_bag(name, loc, s=1.0, mat=None, rot_z=0.0, parent=None, grain='#e8c86a'):
+    """A small open linen sack of grain: round belly, pinched neck, rolled-down rim, grain showing on top."""
+    b = lathe(name, [(0.0, 0.0), (0.1 * s, 0.0), (0.15 * s, 0.05 * s), (0.165 * s, 0.13 * s), (0.14 * s, 0.21 * s), (0.105 * s, 0.25 * s),
+                     (0.125 * s, 0.275 * s), (0.13 * s, 0.29 * s), (0.11 * s, 0.295 * s), (0.0, 0.27 * s)],
               mat or M('linen'), parent, loc=loc, n=28)
-    b.rotation_euler = (0, 0, rot_z); hybrid.hull(b, 0.008)
+    b.rotation_euler = (0, 0, rot_z); b.scale = (1.0, 0.92, 1.0); hybrid.hull(b, 0.008)
+    g = ball(name + '_grain', 0.105 * s, (0, 0, 0.275 * s), hybrid.cel(name + '_g', grain, shade=0.8), b, scale=(1, 1, 0.3)); hybrid.hull(g, 0.004)
     return b
+
+def hide(o, on=True):
+    """Hide an object and everything parented under it (hide_render on a parent does not hide children)."""
+    o.hide_render = on
+    for c in o.children_recursive: c.hide_render = on
 
 def scroll(name, loc, w=0.5, h=0.32, parent=None, rot=(0, 0, 0)):
     """Open papyrus sheet with rolled ends."""

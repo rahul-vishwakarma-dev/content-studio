@@ -192,6 +192,15 @@ CHARACTERS = {
                     hat_star=None, badge=None, outfit='shirt', tie=None,
                     face=dict(moustache='none', brow_col=(28, 20, 18, 255), skin=(176, 122, 82), nose_col=(146, 88, 60, 255),
                               nose_hi=(204, 146, 108, 255), blush_col=(198, 88, 76))),
+    # 20th-century scientists (Big Head Tales, generic fictional): white lab coat, glasses
+    'scientist': dict(PETYA, id='scientist', mat_suffix='_sci', jacket='#f4f1ea', jacket_d='#d3cdc0', scarf=None, belt='#3a2c26',
+                      brass='#d9d4c8', trouser='#3e4a5e', boot='#2a211d', skin='#e2b48c', hat='short', hat_main='#4a3324', hat_band=None,
+                      hat_star=None, badge=None, outfit='labcoat', inner='#8fb0d0',
+                      face=dict(moustache='thin', brow_col=(60, 40, 28, 255), skin=(226, 180, 140), glasses=(29, 24, 32, 255))),
+    'scientist2': dict(PETYA, id='scientist2', mat_suffix='_sci2', jacket='#f4f1ea', jacket_d='#d3cdc0', scarf=None, belt='#3a2c26',
+                       brass='#d9d4c8', trouser='#5a3a4a', boot='#2a211d', skin='#f0c49c', hat='bun', hat_main='#6a3a22', hat_band='#c0452f',
+                       hat_star=None, badge=None, outfit='labcoat', inner='#d98a7a',
+                       face=dict(moustache='none', lashes=True, brow_col=(80, 46, 30, 255), skin=(240, 196, 156))),
 }
 
 def petya(name='petya', loc=(0, 0, 0), rot_z=0.0):

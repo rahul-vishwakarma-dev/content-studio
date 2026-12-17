@@ -40,6 +40,21 @@ said why he wanted an army, and stopped on a paint fact instead of an ending (e.
 - Slot: **13:30 UTC daily (7:00 PM IST = 8:30 AM US Eastern)**, since 17 Dec (Rahul: "daily shaam 7 baje, 24 ghante ki window kabhi break na ho"). Buffer free plan: 1 YouTube post/day (its day is not UTC, so every post stays 24 h from every other), ≤10 queued.
 - Queue: `channels/big_head_tales/topics.json` in order, a source page per topic.
 
+## Film kit + voice later on GitHub (since 17 Dec: "60 days ready")
+Rahul (17 Dec): keep 60 days of Shorts stocked so posting goes on even if Claude is not available.
+- **Kit:** `studio/toon3d/bht.py` (Story timing, scene setup, render loop, poses, Cam), `studio/toon3d/bht_assemble.py`
+  (captions, titles, end card, music, finish), `studio/toon3d/sets/` (egypt village, lab, ...), `tools/bht_thumb.py`.
+  A film is `episode.json` with `"beats": [[shot, set, line], ...]` (the script word for word) + a short `film.py`
+  (sets, cast, acting, cameras) + a 15-line `assemble.py`. Template: `productions/egypt_pregnancy_test/`.
+- **Timing:** shot lengths come from `voice/words.json` by word count (no phrase matching). With no voice yet, bht
+  estimates the timing (Adam ~2.42 words/s), so film code and stills can be finished before the voice exists. Time
+  actions as fractions of `DUR` or with `S.word_at(shot, word)`, not fixed seconds near a shot's end.
+- **Voice credits:** check free with a push of branch `voice/_credits` (prints credits left; also printed after every voice).
+  If the credits don't cover a film's script (multilingual v2: 1 credit per character), finish everything else and commit
+  `VOICE-PENDING: <id> (...)` instead of READY. Workflow "Big Head Tales · voice for VOICE-PENDING films" (daily
+  01:41 UTC) voices them oldest first as soon as the key has credits (free plan resets monthly), commits `READY:`,
+  and the render workflow takes over. Prep runs may therefore keep up to 60 films READY or VOICE-PENDING.
+
 ## Prep run (one film per run; a second only if the first finished in under 2 h)
 0. **Gate.** `git ls-remote origin 'refs/heads/film/*' 'refs/heads/publish/big-head-tales/*'`. Count films whose
    `film/<id>` last commit starts with `READY` and that have no publish branch. 5 or more → exit with one line.
