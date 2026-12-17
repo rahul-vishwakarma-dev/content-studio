@@ -67,6 +67,9 @@ def enrich(ep):
     nxt = eps[i + 1] if i + 1 < len(eps) else None
     ep["next_title"] = nxt["title"] if nxt else None
     ep["next_title_en"] = nxt.get("title_en") if nxt else None
+    # Instagram only gets some slots (KK_IG_SLOTS) and no famous re-runs, so its caption teases the next reel it will really get
+    nxt_ig = next((e for e in eps[i + 1:] if slot_ok(e, "instagram")), None)
+    ep["next_title_ig"] = nxt_ig["title"] if nxt_ig else None
     jay = ep.get("cta_title", "जय श्री राम")
     jay_en = ep.get("cta_en") or JAY_EN.get(jay, "Jai Shri Ram")
     for s in ep["segments"]:
@@ -154,6 +157,10 @@ YT_AM_SINCE = os.environ.get("KK_YT_AM_SINCE", "2026-12-11")  # morning reels go
 
 def slot_ok(ep, plat):
     sl = ep.get("slot", "pm")
+    # Instagram data (Nov-Dec 2026): famous, already-known stories got 100-250 views vs 700-1,600 for rare ones, and a run
+    # of them pulled the whole account's reach down. Famous fill-ins (unparked when the AI refill is short) stay off Instagram.
+    if plat == "instagram" and ep.get("famous") and os.environ.get("KK_IG_FAMOUS") != "1":
+        return False
     if plat == "youtube" and sl == "am" and ep["date"] < YT_AM_SINCE:
         return False
     return sl in platform_slots(plat)
@@ -347,7 +354,7 @@ def do_episode(ep, platforms, st, a):
     if early:
         print(f"Slot {slot_dt(ep):%d %b %H:%M} IST is ahead: scheduling on the provider for the exact time")
     for plat in platforms:
-        cap = build_caption(ep, yt_h if plat == "youtube" else ig_h) + {"instagram": " #reels", "youtube": " #shorts"}.get(plat, "")
+        cap = build_caption(ep, yt_h if plat == "youtube" else ig_h, plat=plat) + {"instagram": " #reels", "youtube": " #shorts"}.get(plat, "")
         ok = False; quota_only = True
         for prov in providers_for(plat):
             if not configured(prov):

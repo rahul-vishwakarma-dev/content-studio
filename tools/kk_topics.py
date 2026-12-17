@@ -14,23 +14,44 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BGS = ["palace", "forest", "divine", "night", "sky", "mountain", "river", "sea", "dawn", "battle", "fire"]
 JAY = ["जय श्री राम", "जय श्री कृष्ण", "हर हर महादेव", "जय बजरंगबली", "जय गणेश", "जय माता दी", "ॐ नमः शिवाय", "जय श्री हरि"]
 
+# Recurring series (one complete story per reel, the theme is the series). Picked from what reached 1,100-1,650 views on
+# Instagram in Nov 2026: hidden family ties, a curse/one word that changed everything, gods who paid for karma, real names.
+THEMES = [
+    ("छुपे रिश्ते", "Hidden family: a little-known son, daughter, sister, wife or earlier birth of a famous figure "
+                    "(top reels: 'Shiva had a daughter' 1,646 views, 'Hanuman had a son' 1,235, 'Ram had an elder sister')"),
+    ("एक श्राप", "One curse, boon or single word that changed everything "
+                 "(top reels: 'One wrong word' Kumbhkaran 1,203, 'One curse separated Ram and Sita' 1,152)"),
+    ("भगवान ने भी चुकाया", "Even a god or great hero had to pay for karma, lost, or was humbled "
+                         "(top reels: 'Even God paid for karma' 1,307, 'The god of wealth couldn't feed a child' 1,180)"),
+    ("असली पहचान", "Who someone really was / how they got their name / a famous figure in an unexpected role "
+                   "(top reels: 'Shiva gave Ravan that name' 1,436, 'Arjun lived a year as a woman' 1,259, 'Hanuman wrote his own Ramayan' 1,298)"),
+]
+
+
+def theme_for(d):
+    return THEMES[d.toordinal() % len(THEMES)]
+
+
 WRITE = """You write one Hindi Instagram Reel / YouTube Short for "Katha Kosh": little-known stories from Ramayana, Mahabharata,
-Puranas. Audience: Indian Hindus 18-40. What performs best: a SHOCKING little-known fact as the hook (e.g. "Shiva had a daughter",
-"Ravana taught Lakshman", "Hanuman had a son"), not "why/how" questions.
-Channel data (Dec 2026): rare stories most people have never heard got 700-1,400 views ("Ravan wasn't his real name",
-"Krishna married Aravan", "Hanuman wrote his own Ramayan"); famous stories everyone already knows got only 100-200
-(Eklavya's thumb, Lakshman Rekha, Ram Setu, Arjun and the fish eye, Kaliya, Govardhan, Prahlad, Dhruv, Sanjeevani, Bhishma's vow).
-So pick a story the average viewer has NOT heard, or a little-known twist inside a known story.
+Puranas. Audience: Indian Hindus 18-40, scrolling fast. Series for this reel: "{theme}" - {theme_hint}.
+Channel data (Instagram, Nov-Dec 2026): rare stories most people have never heard got 700-1,650 views; anything the
+average viewer already knows got 100-250 and 5-7 s average watch time (Eklavya, Lakshman Rekha, Ram Setu, fish eye, Kaliya,
+Govardhan, Prahlad, Dhruv, Sanjeevani, Bhishma's vow, Matsya avatar, Markandeya, Ganesha and the moon, Trishanku, Bhim and the
+old monkey). So pick a story the average viewer has NOT heard, or a little-known twist about a famous figure.
 One complete story per reel: no "part 1/2", no cliffhanger that needs another reel.
 Rules:
-- 5 spoken lines in Devanagari Hindi, total 45-58 words. Line 1 (hook) max 12 words, states the shocking fact with energy.
-  The twist must be clear by line 2-3. Respectful tone. No greetings, no "दोस्तों", no filler opener ("क्या आपको पता है?", "बहुत कम लोग जानते हैं", "सुनकर यकीन नहीं होगा") - line 1 starts with the fact itself.
+- 5 spoken lines in Devanagari Hindi, total 45-58 words. Line 1 (hook) max 12 words: a famous NAME + the shocking fact,
+  said as a plain statement (pattern: "<famous name> की एक बेटी भी थीं।", "<famous name> को उनके अपने बेटे ने मारा था।").
+  No question as line 1. The twist/explanation lands in line 2-3; line 5 is the payoff that makes people want to share it.
+  Respectful tone. No greetings, no "दोस्तों", no filler opener ("क्या आपको पता है?", "बहुत कम लोग जानते हैं", "सुनकर यकीन नहीं होगा").
 - Only facts found in the scriptures or widely known traditional retellings, and told in the English Wikipedia articles you list
   in "sources" (they are checked against them). No invented details, numbers or names.
+- "known": honestly, how many of 10 ordinary Hindi-speaking viewers already know this exact story (0-10). Aim for 0-2.
 - Do NOT repeat any of these existing stories: {used}
 Reply JSON only:
 {{"title": "<Hindi 2-4 words>", "title_en": "<English 2-4 words>", "subtitle": "<Hindi 2-4 words>",
- "hook_en": "<ENGLISH CAPS HOOK, 4-8 words, wrap 2 key words in *stars*>", "yt_en": "<English Title Case hook, 3-6 words>",
+ "hook_en": "<ENGLISH CAPS HOOK, 4-8 words, a famous name + the shocking fact, wrap 2 key words in *stars*>",
+ "yt_en": "<English Title Case hook, 3-7 words, a famous name + the shocking fact, e.g. 'Shiva Had A Daughter'>", "known": <0-10>,
  "summary_en": "<one English sentence>", "sources": ["2-3 exact English Wikipedia article titles that tell this story"], "claims_en": "<every claim of the reel in short plain English>", "tags": ["#a", "#b", "#c", "#d", "#e"], "jay": "<one of: {jay}>",
  "lines": [{{"text": "<Hindi>", "en": "<short English, 2 key words in *stars*>", "bg": "<one of: {bgs}>"}}, ...5 items]}}"""
 
@@ -87,6 +108,7 @@ def unpark_if_needed(parked, hours=36):
             sl, d = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
             if slot_dt({"date": d.isoformat(), "slot": sl}) > now + datetime.timedelta(hours=1): break
         ep = json.load(open(p)); ep["date"], ep["slot"] = d.isoformat(), sl
+        ep["famous"] = True   # well-known story: YouTube/Telegram only, kept off Instagram (see run.py slot_ok)
         json.dump(ep, open(os.path.join(ROOT, "episodes", os.path.basename(p)), "w"), ensure_ascii=False, indent=1)
         os.remove(p); need -= 1
         print(f"   unparked {ep['id']} for {d} {sl} (AI refill was short)")
@@ -106,11 +128,20 @@ def refill(eps, batch, parked):
         if not llm_available():
             print("no AI quota left this run, stopping"); break
         tries += 1
-        x = llm_json(WRITE.format(used="; ".join(used[-120:]), jay=", ".join(JAY), bgs=", ".join(BGS)))
+        nsl, nd = ("pm", d) if sl == "am" else ("am", d + datetime.timedelta(days=1))
+        theme, hint = theme_for(nd)
+        x = llm_json(WRITE.format(used="; ".join(used[-120:]), jay=", ".join(JAY), bgs=", ".join(BGS), theme=theme, theme_hint=hint))
         lines = (x or {}).get("lines") or []
         words = sum(len(l.get("text", "").split()) for l in lines)
         if len(lines) != 5 or not 40 <= words <= 62 or not x.get("title"):
             print("   skip (format)", len(lines), words); continue
+        try:
+            known = float(x.get("known", 0))
+        except (TypeError, ValueError):
+            known = 0
+        if known > 3 or len(lines[0].get("text", "").split()) > 13 or lines[0].get("text", "").strip().endswith("?"):
+            print(f"   skip (hook: known={known}, line 1 too long or a question):", x.get("title"))
+            used.append(f"{x['title']} ({x.get('title_en', '')})"); continue
         ep_json = json.dumps({"title": x["title"], "lines": [l["text"] for l in lines]}, ensure_ascii=False)
         fc = fact_check(ep_json, search_prompt=CHECK.format(ep=ep_json), rules=RULES,
                         queries=(x.get("sources") or [])[:3] or [x.get("title_en", "")], claims_en=str(x.get("claims_en", "")))
@@ -131,7 +162,7 @@ def refill(eps, batch, parked):
               "cta_title": x.get("jay") if x.get("jay") in JAY else "जय श्री हरि",
               "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
               "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
-              "series": "untold", "date": d.isoformat(), "slot": sl, "opt": 1, "auto": True}
+              "series": "untold", "theme": theme, "date": d.isoformat(), "slot": sl, "opt": 1, "auto": True}
         json.dump(ep, open(os.path.join(ROOT, "episodes", ep["id"] + ".json"), "w"), ensure_ascii=False, indent=1)
         used.append(f"{ep['title']} ({ep['title_en']})"); seq += 1; made += 1
         print(f"   + {ep['id']} {d} {sl} {ep['title']} ({words} words)")

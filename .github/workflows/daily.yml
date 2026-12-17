@@ -141,7 +141,7 @@ jobs:
           KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'meta,upload-post,zernio' }}
           KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
           KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
-          KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am,pm' }}
+          KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am' }}   # 1 reel/day on Instagram: 9 AM reels got ~3x the reach of 7 PM ones (Nov 22-28); PM reel goes to YouTube only
           KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
@@ -166,7 +166,7 @@ jobs:
       KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'meta,upload-post,zernio' }}
       KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
       KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
-      KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am,pm' }}
+      KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am' }}   # 1 reel/day on Instagram: 9 AM reels got ~3x the reach of 7 PM ones (Nov 22-28); PM reel goes to YouTube only
       KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
       UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
