@@ -2,6 +2,7 @@ name: "Big Head Tales · YouTube upload"
 run-name: "Big Head Tales upload · ${{ inputs.film || github.ref_name }}"
 # Uploads productions/<film>/ (publish.json + the mp4 it names) to the Big Head Tales YouTube channel via Buffer.
 # Start it by pushing a branch named publish/big-head-tales/<film>, or by hand (Actions tab).
+# Films due more than 6 days ahead stay stocked on their branch; the daily schedule run releases them to Buffer.
 # Never posts twice: productions/<film>/publish_result.json is committed back and checked first.
 on:
   workflow_dispatch:
@@ -9,6 +10,8 @@ on:
       film: { description: "Production folder under productions/", default: "mangalyaan" }
   push:
     branches: ["publish/big-head-tales/**"]
+  schedule:
+    - cron: "17 18 * * *"   # 11:47 PM IST daily: send stocked Shorts due within 6 days to Buffer
 concurrency: { group: "big-head-tales-upload", cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -20,24 +23,41 @@ jobs:
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
       BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests
+      - run: pip install -q requests boto3
+      - name: Release stocked Shorts (daily)
+        if: github.event_name == 'schedule'
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          python channels/big_head_tales/release_stock.py
       - name: Film
+        if: github.event_name != 'schedule'
         run: |
           F="${{ inputs.film }}"; [ -n "$F" ] || F="${GITHUB_REF_NAME##*/}"
           echo "FILM=$F" >> "$GITHUB_ENV"; echo "film: $F"
+      - name: Move the video to Cloudflare R2 (keeps the repo small)
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          python channels/big_head_tales/r2.py stash "$FILM"
       - name: Upload via Buffer
+        if: github.event_name != 'schedule'
         run: |
           set -o pipefail
           python channels/big_head_tales/publish.py "$FILM" 2>&1 | tee upload_log.txt
       - name: Save result (and the log) to the branch
-        if: always()
+        if: always() && github.event_name != 'schedule'
         run: |
           cp upload_log.txt "productions/$FILM/last_upload_log.txt" || true
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           git add "productions/$FILM/last_upload_log.txt" || true
+          git add "productions/$FILM/publish.json" || true  # due_at may be moved by the 24 h limit guard
           [ -f "productions/$FILM/publish_result.json" ] && git add "productions/$FILM/publish_result.json"
           git diff --cached --quiet || (git commit -qm "Big Head Tales: upload result for $FILM" && git push -q origin HEAD:${{ github.ref_name }})
