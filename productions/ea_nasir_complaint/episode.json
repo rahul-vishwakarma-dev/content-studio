@@ -1,0 +1,179 @@
+{
+ "id": "ea_nasir_complaint",
+ "channel": "Big Head Tales",
+ "title": "The Oldest Customer Complaint Is 3,750 Years Old",
+ "length_target_s": 62,
+ "tempo": 1.08,
+ "beats": [
+  [
+   "01",
+   "city",
+   "Nearly four thousand years ago, an angry customer wrote the oldest known complaint letter."
+  ],
+  [
+   "02",
+   "city",
+   "It happened in Ur, a great city in what is now Iraq."
+  ],
+  [
+   "03",
+   "stall",
+   "A man named Nanni had paid a merchant called Ea-nasir for copper."
+  ],
+  [
+   "04",
+   "stall",
+   "Ea-nasir promised it was fine quality."
+  ],
+  [
+   "05",
+   "stall",
+   "But when Nanni's servant went to collect it, the copper was bad,"
+  ],
+  [
+   "06",
+   "stall",
+   "and Ea-nasir turned him away, rudely."
+  ],
+  [
+   "07",
+   "tablet",
+   "So Nanni wrote his anger into a clay tablet: who am I, he asked, that you treat me like this?"
+  ],
+  [
+   "08",
+   "tablet",
+   "And he demanded his money back."
+  ],
+  [
+   "09",
+   "dig",
+   "Here's the twist. Archaeologists later dug up what is believed to be Ea-nasir's house,"
+  ],
+  [
+   "10",
+   "dig",
+   "and Nanni's tablet wasn't the only complaint there."
+  ],
+  [
+   "11",
+   "dig",
+   "Another customer still hadn't received his copper. Another was tired of getting bad copper."
+  ],
+  [
+   "12",
+   "museum",
+   "Today Nanni's tablet belongs to the British Museum, and Guinness World Records calls it the oldest written customer complaint."
+  ],
+  [
+   "13",
+   "museum",
+   "Nearly four thousand years later, Ea-nasir is still famous for one thing: bad copper."
+  ],
+  [
+   "14",
+   "museum",
+   "Follow for more stories like this."
+  ]
+ ],
+ "script": [
+  "Nearly four thousand years ago, an angry customer wrote the oldest known complaint letter.",
+  "It happened in Ur, a great city in what is now Iraq.",
+  "A man named Nanni had paid a merchant called Ea-nasir for copper.",
+  "Ea-nasir promised it was fine quality.",
+  "But when Nanni's servant went to collect it, the copper was bad,",
+  "and Ea-nasir turned him away, rudely.",
+  "So Nanni wrote his anger into a clay tablet: who am I, he asked, that you treat me like this?",
+  "And he demanded his money back.",
+  "Here's the twist. Archaeologists later dug up what is believed to be Ea-nasir's house,",
+  "and Nanni's tablet wasn't the only complaint there.",
+  "Another customer still hadn't received his copper. Another was tired of getting bad copper.",
+  "Today Nanni's tablet belongs to the British Museum, and Guinness World Records calls it the oldest written customer complaint.",
+  "Nearly four thousand years later, Ea-nasir is still famous for one thing: bad copper.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "written c. 1750 BC (nearly 4,000 years ago), clay tablet",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "a clay tablet written c. 1750 BC in Akkadian cuneiform"
+  },
+  {
+   "claim": "Ur",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "the Sumerian city of Ur"
+  },
+  {
+   "claim": "Ur is in today's Iraq",
+   "source": "https://en.wikipedia.org/wiki/Ur",
+   "proof": "Ur ... was an important Sumerian city-state in ancient Mesopotamia, located at the site of modern Tell el-Muqayyar ... in Dhi Qar Governorate, Iraq (summary)"
+  },
+  {
+   "claim": "Nanni complained to Ea-nasir",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "The inscription relays a complaint from Nanni to Ea-nāṣir."
+  },
+  {
+   "claim": "promised fine quality copper",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "and promised they were of fine quality"
+  },
+  {
+   "claim": "servant got bad copper, turned away rudely",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "turned them away and treated them rudely"
+  },
+  {
+   "claim": "'who am I ... that you treat me like this'",
+   "source": "https://www.wikiwand.com/en/articles/Ea-nasir",
+   "proof": "Who am I that you are treating in this manner and offend me (Oppenheim's translation)"
+  },
+  {
+   "claim": "demanded money back",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "demanded the return of his money"
+  },
+  {
+   "claim": "found in ruins believed to be Ea-nasir's house; other complaints",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "Other tablets have been found in the ruins believed to be Ea-nāṣir's dwelling"
+  },
+  {
+   "claim": "another hadn't received copper; another tired of bad copper",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "a letter from Arbituram complained he had not received his copper yet; another said he was tired of receiving bad copper"
+  },
+  {
+   "claim": "British Museum",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "is held by the British Museum (currently on loan to the Zayed National Museum, Abu Dhabi)"
+  },
+  {
+   "claim": "Guinness: oldest written customer complaint",
+   "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-nasir",
+   "proof": "oldest written customer complaint"
+  }
+ ],
+ "dropped": [
+  "Popular 'enemy territory' / 'contempt' quote lines (not on the pages read)",
+  "Exact count of complaint tablets (not given)"
+ ]
+}
