@@ -1,0 +1,57 @@
+{
+  "id": "tomb_builder_sick_notes_ending",
+  "channel": "Big Head Tales",
+  "note": "Ending added 17 Dec to tomb_builder_sick_notes (Rahul: no cut-off stories). Spliced in before the end card; the rest of the film is reused as it was.",
+  "script": [
+    "But these same workers made history in another way.",
+    "Around 1170 BC, their grain rations were eighteen days late.",
+    "So they threw down their tools and refused to work.",
+    "Their protest: \"We are hungry.\"",
+    "It may be the first strike in recorded history."
+  ],
+  "voice": {
+    "voice_ids": [
+      "pNInz6obpgDQGcFmaJgB",
+      "nPczCjzI2devNBz1zQrb"
+    ],
+    "voice_names": [
+      "Adam (premade, the classic viral Shorts narrator)",
+      "Brian (premade, fallback)"
+    ],
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.25,
+      "use_speaker_boost": true
+    },
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "strike under Ramesses III, c. 1170 BC",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "proof": "In about the 29th year of the reign of Ramesses III (c. 1170 BC) ... the tomb laborers"
+    },
+    {
+      "claim": "rations eighteen days late",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "proof": "\"eighteen days have passed this month\" (without their rations)"
+    },
+    {
+      "claim": "threw down their tools",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "proof": "the tomb laborers \"threw down their tools\""
+    },
+    {
+      "claim": "'We are hungry'",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "proof": "\"We are hungry\""
+    },
+    {
+      "claim": "may be the first strike in recorded history",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "proof": "may have been the first sit-down strike action in recorded history"
+    }
+  ]
+}

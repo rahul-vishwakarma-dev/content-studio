@@ -275,6 +275,14 @@
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "sick_days_strike",
+   "title": "Ancient Egyptian Tomb Builders Had Sick Days, Then Went on Strike",
+   "story": "Complete version of tomb_builder_sick_notes: sick-day records + the first recorded strike (c. 1170 BC).",
+   "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+   "set": "egypt_village",
+   "status": "done"
   }
  ]
 }
