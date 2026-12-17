@@ -1,2 +1,2 @@
-already done, not posting again: buffer-scheduled:6b22f1e9ffc0cf8cfc147193
-buffer status now: {'status': 'error', 'dueAt': '2026-12-17T00:30:00.000Z', 'externalLink': None, 'error': {'message': 'The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.'}}
+public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/8dc77d3b-09d4-4e2c-aa23-fde9cabc3c12.mp4
+result: buffer-scheduled:6b2354004de1011d29f2c3d1
