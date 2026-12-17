@@ -1,0 +1,31 @@
+name: "Big Head Tales · voice for VOICE-PENDING films"
+run-name: "Big Head Tales voice · ${{ github.event_name }}"
+# Films whose prep finished but whose voice waited for ElevenLabs credits (film/<id>, last commit "VOICE-PENDING: ...")
+# get their voice here with ELEVENLABS_API_KEY_2 as soon as the key has enough credits (free plan: monthly reset),
+# then a "READY:" commit; the render workflow (every 2 h) renders and schedules them. No Claude session needed.
+on:
+  schedule:
+    - cron: "41 1 * * *"            # daily 7:11 AM IST (credits reset ~23:37 UTC on the 29th/30th)
+  workflow_dispatch:
+    inputs:
+      max_films: { description: "Most films to voice in this run", default: "40" }
+concurrency: { group: "bht-voice-pending", cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      MAX_FILMS: ${{ inputs.max_films || '40' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Voice pending films
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          cp channels/big_head_tales/voice_pending.py channels/big_head_tales/render_next.py /tmp/
+          BHT_REPO="$PWD" python /tmp/voice_pending.py
