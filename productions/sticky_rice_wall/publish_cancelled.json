@@ -1,0 +1,13 @@
+{
+ "reason": "moved to 7 PM IST slot (Rahul, 17 Dec)",
+ "at": "2026-12-17T10:02:34+00:00",
+ "was": {
+  "result": "buffer-scheduled:6b23866a9e2b71323a1f5abe",
+  "due_at": "2026-12-21T00:30:00+00:00",
+  "at": "2026-12-17T06:51:22+00:00",
+  "title": "Parts of the Great Wall Are Held Together With Rice #shorts"
+ },
+ "status_before": "scheduled",
+ "deleted": "6b23866a9e2b71323a1f5abe",
+ "due_at_was": "2026-12-21T00:30:00Z"
+}
