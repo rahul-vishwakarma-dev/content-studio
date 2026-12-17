@@ -29,6 +29,7 @@ Every asset is our own code. No downloaded models, textures or non-commercial co
 | 4 | [Characters & faces reference](04-characters-and-faces.md) | You add or change a character, an expression, a hat or a hand |
 | 5 | [Scaling roadmap](05-scaling.md) | You want to make more films, faster, or grow the library |
 | 6 | [Troubleshooting & hard-won lessons](06-troubleshooting.md) | Something crashes, is slow, or looks wrong |
+| 7 | [Daily Big Head Tales run](07-daily-big-head-tales.md) | A scheduled session making the day's Short |
 | – | [CHANGELOG](CHANGELOG.md) | Every significant engine change, dated |
 
 ## Quick start

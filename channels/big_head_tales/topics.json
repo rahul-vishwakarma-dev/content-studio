@@ -1,0 +1,280 @@
+{
+ "channel": "Big Head Tales",
+ "slot_utc": "00:30",
+ "slot_ist": "06:00",
+ "note": "Order = queue order. status: planned|claimed|done|skipped. A run claims a topic by pushing branch film/<id> (skip ids whose branch exists). Every fact must be checked against the source page before scripting; use 'legend says' / 'ancient writers say' for unproven parts.",
+ "topics": [
+  {
+   "id": "terracotta_army",
+   "title": "The Farmers Who Dug a Well and Found 8,000 Soldiers",
+   "story": "1974, Xi'an: farmers digging a well hit a clay head. Under them: thousands of life-size soldiers guarding China's first emperor.",
+   "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+   "set": "china_field",
+   "status": "planned"
+  },
+  {
+   "id": "tomb_builder_sick_notes",
+   "title": "Ancient Egyptian Workers Had Sick Notes",
+   "story": "Deir el-Medina attendance records list why tomb-builders missed work: illness, a scorpion sting, even brewing beer.",
+   "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+   "set": "egypt_village",
+   "status": "planned"
+  },
+  {
+   "id": "cleopatra_iphone",
+   "title": "Cleopatra Lived Closer to the iPhone Than to the Pyramids",
+   "story": "The Great Pyramid was already ~2,500 years old when Cleopatra was born.",
+   "source": "https://en.wikipedia.org/wiki/Cleopatra",
+   "set": "egypt_pyramids",
+   "status": "planned"
+  },
+  {
+   "id": "napoleon_rabbits",
+   "title": "Napoleon Was Attacked by Rabbits",
+   "story": "1807: a rabbit hunt for Napoleon went wrong when tame rabbits charged him instead of running away (memoir of Thiébault).",
+   "source": "https://en.wikipedia.org/wiki/Napoleon",
+   "set": "palace_garden",
+   "status": "planned"
+  },
+  {
+   "id": "iron_pillar_delhi",
+   "title": "The 1,600-Year-Old Iron Pillar That Won't Rust",
+   "story": "Delhi's Iron Pillar has stood since about 400 AD with almost no rust, thanks to phosphorus-rich iron.",
+   "source": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+   "set": "india_temple",
+   "status": "planned"
+  },
+  {
+   "id": "dancing_plague",
+   "title": "The Town That Couldn't Stop Dancing",
+   "story": "1518, Strasbourg: a woman began dancing in the street, and within weeks dozens joined her for days.",
+   "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+   "set": "medieval_town",
+   "status": "planned"
+  },
+  {
+   "id": "sticky_rice_wall",
+   "title": "The Great Wall Is Held Together by Rice",
+   "story": "Ming builders mixed sticky rice soup into lime mortar, making it stronger and water-resistant.",
+   "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+   "set": "china_wall",
+   "status": "planned"
+  },
+  {
+   "id": "mammoths_pyramids",
+   "title": "Mammoths Were Alive When the Pyramids Were Built",
+   "story": "The last mammoths lived on Wrangel Island until about 4,000 years ago.",
+   "source": "https://en.wikipedia.org/wiki/Wrangel_Island",
+   "set": "ice_island",
+   "status": "planned"
+  },
+  {
+   "id": "antikythera",
+   "title": "Sponge Divers Found a 2,000-Year-Old Computer",
+   "story": "1901: divers off Antikythera pulled up a corroded lump of bronze. Inside: gears that predicted eclipses.",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "set": "sea_greek",
+   "status": "planned"
+  },
+  {
+   "id": "vespasian_urine_tax",
+   "title": "Rome Taxed Pee",
+   "story": "Romans collected urine to wash clothes, so Emperor Vespasian taxed it: \"Money doesn't stink.\"",
+   "source": "https://en.wikipedia.org/wiki/Urine_tax",
+   "set": "rome_street",
+   "status": "planned"
+  },
+  {
+   "id": "first_strike",
+   "title": "The First Strike in History Was 3,000 Years Ago",
+   "story": "1157 BC: tomb-builders of Ramesses III weren't paid their grain, so they put down their tools and sat down.",
+   "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+   "set": "egypt_village",
+   "status": "planned"
+  },
+  {
+   "id": "egypt_pregnancy_test",
+   "title": "Ancient Egypt's Wheat Pregnancy Test Actually Worked",
+   "story": "Women watered wheat and barley with urine; a 1963 lab test found it detected pregnancy about 70% of the time.",
+   "source": "https://en.wikipedia.org/wiki/Pregnancy_test",
+   "set": "egypt_village",
+   "status": "planned"
+  },
+  {
+   "id": "diogenes_alexander",
+   "title": "The Man Who Told Alexander the Great to Move",
+   "story": "Alexander offered Diogenes anything he wanted. Diogenes asked him to stop blocking the sun.",
+   "source": "https://en.wikipedia.org/wiki/Diogenes",
+   "set": "greek_street",
+   "status": "planned"
+  },
+  {
+   "id": "oxford_aztecs",
+   "title": "Oxford University Is Older Than the Aztec Empire",
+   "story": "Teaching at Oxford began by 1096; Tenochtitlan was founded in 1325.",
+   "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
+   "set": "medieval_town",
+   "status": "planned"
+  },
+  {
+   "id": "genghis_tomb",
+   "title": "Nobody Knows Where Genghis Khan Is Buried",
+   "story": "Legend says his funeral escort hid the grave so well that it has never been found.",
+   "source": "https://en.wikipedia.org/wiki/Genghis_Khan",
+   "set": "steppe",
+   "status": "planned"
+  },
+  {
+   "id": "ice_to_india",
+   "title": "The Man Who Shipped Ice to India",
+   "story": "1833: Frederic Tudor's ship carried ice from Boston to Calcutta, four months at sea, and much of it survived.",
+   "source": "https://en.wikipedia.org/wiki/Frederic_Tudor",
+   "set": "sea_ship",
+   "status": "planned"
+  },
+  {
+   "id": "pompeii_fast_food",
+   "title": "Pompeii Had Fast Food Shops",
+   "story": "2020: archaeologists uncovered a painted Pompeii street counter that served hot food 2,000 years ago.",
+   "source": "https://en.wikipedia.org/wiki/Thermopolium",
+   "set": "rome_street",
+   "status": "planned"
+  },
+  {
+   "id": "chess_india",
+   "title": "Chess Was Born in India",
+   "story": "Chaturanga, played in India around the 6th century, is the ancestor of chess: infantry, cavalry, elephants and chariots.",
+   "source": "https://en.wikipedia.org/wiki/Chaturanga",
+   "set": "india_palace",
+   "status": "planned"
+  },
+  {
+   "id": "mithridates",
+   "title": "The King Who Made Himself Poison-Proof",
+   "story": "Mithridates VI took small doses of poison to build immunity. Legend says it later stopped his own escape by poison.",
+   "source": "https://en.wikipedia.org/wiki/Mithridates_VI_of_Pontus",
+   "set": "palace_garden",
+   "status": "planned"
+  },
+  {
+   "id": "archimedes_eureka",
+   "title": "Why Archimedes Ran Out Shouting Eureka",
+   "story": "A king's crown might be fake gold. Archimedes found the test in his bath, says the ancient writer Vitruvius.",
+   "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
+   "set": "greek_street",
+   "status": "planned"
+  },
+  {
+   "id": "taj_scaffolding",
+   "title": "How India Hid the Taj Mahal in WWII",
+   "story": "1942: the Taj Mahal was covered in bamboo scaffolding to fool enemy bombers.",
+   "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
+   "set": "india_palace",
+   "status": "planned"
+  },
+  {
+   "id": "ashurbanipal_library",
+   "title": "The Fire That Saved a Library",
+   "story": "When Nineveh burned in 612 BC, the fire baked Ashurbanipal's clay tablets hard, preserving them.",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "set": "mesopotamia",
+   "status": "planned"
+  },
+  {
+   "id": "spartan_stealing",
+   "title": "Spartan Boys Were Told to Steal Food",
+   "story": "Spartan trainees were underfed on purpose and expected to steal; getting caught was what got punished.",
+   "source": "https://en.wikipedia.org/wiki/Agoge",
+   "set": "greek_street",
+   "status": "planned"
+  },
+  {
+   "id": "indus_drains",
+   "title": "5,000-Year-Old Cities With Covered Drains",
+   "story": "Mohenjo-daro had brick-lined covered drains along its streets around 2500 BC.",
+   "source": "https://en.wikipedia.org/wiki/Mohenjo-daro",
+   "set": "indus_city",
+   "status": "planned"
+  },
+  {
+   "id": "hannibal_elephants",
+   "title": "Hannibal Marched Elephants Over the Alps",
+   "story": "218 BC: Hannibal led an army with 37 war elephants across snowy mountains to attack Rome.",
+   "source": "https://en.wikipedia.org/wiki/Hannibal's_crossing_of_the_Alps",
+   "set": "mountains",
+   "status": "planned"
+  },
+  {
+   "id": "lustig_eiffel",
+   "title": "The Man Who Sold the Eiffel Tower",
+   "story": "1925: con man Victor Lustig convinced a scrap dealer the Eiffel Tower was for sale.",
+   "source": "https://en.wikipedia.org/wiki/Victor_Lustig",
+   "set": "paris_1920s",
+   "status": "planned"
+  },
+  {
+   "id": "augustus_bachelors",
+   "title": "Ancient Rome Punished Bachelors",
+   "story": "Emperor Augustus passed laws penalising unmarried people and rewarding parents of three or more children.",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "set": "rome_street",
+   "status": "planned"
+  },
+  {
+   "id": "emu_war",
+   "title": "Australia Lost a War to Emus",
+   "story": "1932: soldiers with machine guns were sent to fight emus eating farmers' wheat. The emus mostly won.",
+   "source": "https://en.wikipedia.org/wiki/Emu_War",
+   "set": "outback",
+   "status": "planned"
+  },
+  {
+   "id": "sushruta_nose",
+   "title": "Ancient India Rebuilt Noses 2,000 Years Ago",
+   "story": "The Sushruta Samhita describes rebuilding a nose using a flap of skin from the cheek.",
+   "source": "https://en.wikipedia.org/wiki/Sushruta_Samhita",
+   "set": "india_temple",
+   "status": "planned"
+  },
+  {
+   "id": "ching_shih",
+   "title": "The Pirate Queen Who Beat Three Navies",
+   "story": "Ching Shih led a fleet of tens of thousands of pirates, then negotiated her own retirement.",
+   "source": "https://en.wikipedia.org/wiki/Ching_Shih",
+   "set": "sea_ship",
+   "status": "planned"
+  },
+  {
+   "id": "zero_india",
+   "title": "The Number Zero Came From India",
+   "story": "",
+   "source": "https://en.wikipedia.org/wiki/Brahmagupta",
+   "set": "india_temple",
+   "status": "backup"
+  },
+  {
+   "id": "colosseum_sea",
+   "title": "Romans Flooded Arenas for Sea Battles",
+   "story": "",
+   "source": "https://en.wikipedia.org/wiki/Naumachia",
+   "set": "rome_street",
+   "status": "backup"
+  },
+  {
+   "id": "marathon_1904",
+   "title": "The Strangest Olympic Marathon Ever",
+   "story": "",
+   "source": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_–_Men's_marathon",
+   "set": "stadium",
+   "status": "backup"
+  },
+  {
+   "id": "tug_of_war",
+   "title": "Tug of War Was an Olympic Sport",
+   "story": "",
+   "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+   "set": "stadium",
+   "status": "backup"
+  }
+ ]
+}

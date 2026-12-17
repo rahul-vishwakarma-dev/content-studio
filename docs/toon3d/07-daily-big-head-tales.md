@@ -1,0 +1,56 @@
+# 07 · Big Head Tales: automatic daily Shorts (prep runs + render runs)
+
+The work is split so Claude's thinking (tokens) is spent once, up front, and the long render needs no decisions:
+
+| Run | Scheduled task | Does | Token cost |
+| --- | --- | --- | --- |
+| **Prep** | "Big Head Tales prep" (every 4 h) | topic → facts → script → voice → film code → checked stills → thumbnail → `READY` | high (once per film) |
+| **Render** | "Big Head Tales render" (every 3 h) | `python channels/big_head_tales/render_next.py` again and again | low (one short call per ~9 min) |
+
+Both start in a fresh cloud container. Prep runs keep up to 5 films READY; render runs turn READY films into
+finished Shorts (max 5 renders at once, each in its own container). Every finished Short gets the next free 6:00 AM
+IST slot and waits on its `publish/big-head-tales/<id>` branch (the stock). Shorts due within 6 days go into Buffer
+at once; the rest are released by the upload workflow's daily schedule (Buffer free plan: max 10 queued posts).
+So if Claude runs stop for a while (limits, outages), the stock keeps posting on its own.
+
+## Facts
+- Channel: Big Head Tales (@BigHeadTalesTV), **English only** (titles, captions, descriptions), US/UK audience.
+  Style: toon3d V6 hybrid (cream round heads, drawn faces, ink outline, warm 3D world). Never photoreal. Long-dead
+  historical people may be cartoon characters; no living people, no real logos.
+- Format: true story from ancient times or the recent past. Hook in the first 1-2 s, story beats, the twist, 25-35 s,
+  one voice take (Adam via the voice workflow), soft music, end card "Follow for more stories like this."
+- Slot: **00:30 UTC daily (6:00 AM IST = 7:30 PM US Eastern)**. Buffer free plan: 1 YouTube post/day, ≤10 queued.
+- Queue: `channels/big_head_tales/topics.json` in order, a source page per topic.
+
+## Prep run (one film per run; a second only if the first finished in under 2 h)
+0. **Gate.** `git ls-remote origin 'refs/heads/film/*' 'refs/heads/publish/big-head-tales/*'`. Count films whose
+   `film/<id>` last commit starts with `READY` and that have no publish branch. 5 or more → exit with one line.
+1. **Pick + claim.** First `planned` topic with no `film/<id>` branch. `git checkout -b film/<id> && git push -u origin
+   film/<id>` at once (if it exists, take the next). Push again at least every 60 min while working.
+2. **Facts + script.** Read the source page (`/wiki/<Title>`, not the API) and 1 more reliable source if a claim needs
+   it. Write `productions/<id>/episode.json` like `productions/mangalyaan/episode.json`: 70-90 words, each claim in
+   `facts` with the quoted proof line + URL. Drop anything you can't prove; "legend says" / "ancient writers say" for
+   the rest. English only.
+3. **Voice.** Commit, push branch `voice/<id>`; the "Animation · voice (ElevenLabs key 2)" workflow commits
+   `productions/<id>/voice/{voice.mp3,words.json}` back. Poll `git fetch origin voice/<id>` every 60 s (max 15 min).
+   Credit error → stop, commit `HOLD: voice credits`, report. Then merge that voice commit into `film/<id>`.
+4. **Film code.** Start from `productions/mangalyaan/{film.py,render_all.sh,assemble.py}`. Build the topic's `set` from
+   studio/toon3d parts; reuse sets other films made (move reusable ones into `studio/toon3d/sets/`). 6-9 shots,
+   eye-level 3/4 cameras, constant expression changes. `assemble.py` must write
+   `out/toon3d/<id>/<id>_1080x1920_30fps.mp4` and run finish.py. `render_all.sh` must print `== all done` at the end.
+5. **Check stills** (`SPP=8 PCT=25 ~/bpyenv/bin/python productions/<id>/film.py still <shot> <t>`) for every shot and
+   look at them: topic clear from the picture, captions below faces, nothing cut at the edge. Fix, re-check.
+6. **Thumbnail + publish.json.** Render one full-size still (SPP 8) of the best moment, design
+   `productions/<id>/thumbnail.jpg` 1080x1920 like `/mnt/project-files/mangalyaan/thumbnail_1080x1920.jpg` (2-line
+   English headline, one number/badge). `productions/<id>/publish.json`: {"title" ≤70 chars ending "#shorts",
+   "description" (story, source URL, 3-5 hashtags), "privacy": "public"} with no due_at.
+7. **Ready.** Set the topic `done` in topics.json, commit with a message starting `READY: <id>` and push `film/<id>`.
+   Anything uncertain → commit `HOLD: <reason>` instead and report.
+
+## Render run
+Call `python channels/big_head_tales/render_next.py` repeatedly (each call ≤ ~9 min) until its last line is
+`STATUS: IDLE`, `DONE` or `ERROR`. It claims a READY film (branch `render/<id>`), renders at SPP 4 (16 Dec tests: same look as 8/20, mean pixel
+diff ~0.5/255, no extra flicker; ~10.5 s/frame vs ~20 s at SPP 8, so a 30 s Short is ~2.5-3 h), assembles, adds the thumbnail as the first 0.5 s,
+picks the next free 6:00 AM IST slot and pushes `publish/big-head-tales/<id>`; the upload workflow schedules it in
+Buffer. Never use background jobs (killed at 2 h) or GitHub Actions for frames.
+bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.

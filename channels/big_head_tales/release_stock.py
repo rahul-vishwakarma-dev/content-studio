@@ -1,0 +1,47 @@
+"""Big Head Tales: move stocked Shorts into Buffer when their slot is near (runs daily on GitHub Actions).
+
+Finished films wait on branches publish/big-head-tales/<id> with publish.json due_at set to their 6:00 AM IST
+slot. publish.py only sends a film to Buffer when its slot is within STOCK_DAYS (Buffer free plan holds max 10
+queued posts), so films further out stay "stocked". This script checks every such branch once a day and runs
+publish.py for the ones that are now due, committing publish_result.json back to each branch.
+"""
+import json, os, subprocess, sys, datetime as dt
+
+def git(*a, check=True):
+    return subprocess.run(["git", *a], text=True, capture_output=True, check=check).stdout.strip()
+
+def main():
+    git("fetch", "-q", "origin", "+refs/heads/publish/big-head-tales/*:refs/remotes/origin/publish/big-head-tales/*")
+    refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/publish/big-head-tales").split()
+    now = dt.datetime.now(dt.timezone.utc); limit = now + dt.timedelta(days=6); failed = 0
+    for ref in sorted(refs):
+        film = ref.rsplit("/", 1)[1]; d = f"productions/{film}"
+        if subprocess.run(["git", "cat-file", "-e", f"{ref}:{d}/publish_result.json"]).returncode == 0:
+            try:
+                res = json.loads(git("show", f"{ref}:{d}/publish_result.json"))
+                if res.get("result"):
+                    # posted 3+ days ago: free the R2 copy (YouTube has it now)
+                    due = dt.datetime.fromisoformat(res["due_at"].replace("Z", "+00:00"))
+                    if due < now - dt.timedelta(days=3):
+                        subprocess.run([sys.executable, "channels/big_head_tales/r2.py", "delete", film])
+                    continue
+            except Exception: pass
+        try: due = json.loads(git("show", f"{ref}:{d}/publish.json")).get("due_at")
+        except Exception: continue
+        if not due or dt.datetime.fromisoformat(due.replace("Z", "+00:00")) > limit:
+            print(f"{film}: stocked (due {due})"); continue
+        print(f"== {film}: due {due}, sending to Buffer")
+        git("checkout", "-q", "-B", f"rel-{film}", ref)
+        r = subprocess.run([sys.executable, "channels/big_head_tales/publish.py", film], text=True, capture_output=True)
+        print(r.stdout[-1500:], r.stderr[-1500:])
+        open(f"{d}/last_upload_log.txt", "w").write(r.stdout + r.stderr)
+        git("add", f"{d}/last_upload_log.txt")
+        if os.path.exists(f"{d}/publish_result.json"): git("add", f"{d}/publish_result.json")
+        if git("diff", "--cached", "--name-only"):
+            git("commit", "-qm", f"Big Head Tales: upload result for {film}")
+            git("push", "-q", "origin", f"HEAD:refs/heads/publish/big-head-tales/{film}")
+        failed += r.returncode != 0
+    sys.exit(1 if failed else 0)
+
+if __name__ == "__main__":
+    main()
