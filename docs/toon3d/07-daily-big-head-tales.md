@@ -5,7 +5,7 @@ The work is split so Claude's thinking (tokens) is spent once, up front, and the
 | Run | Scheduled task | Does | Token cost |
 | --- | --- | --- | --- |
 | **Prep** | "Big Head Tales prep" (every 4 h) | topic → facts → script → voice → film code → checked stills → thumbnail → `READY` | high (once per film) |
-| **Render** | "Big Head Tales render" (every 3 h) | `python channels/big_head_tales/render_next.py` again and again | low (one short call per ~9 min) |
+| **Render** | GitHub workflow "Big Head Tales · render on GitHub" (every 2 h; see below). The old Claude render task / `render_next.py` still works | none on GitHub |
 
 Both start in a fresh cloud container. Prep runs keep up to 5 films READY; render runs turn READY films into
 finished Shorts (max 5 renders at once, each in its own container). Every finished Short gets the next free 6:00 AM
@@ -72,5 +72,21 @@ Call `python channels/big_head_tales/render_next.py` repeatedly (each call ≤ ~
 `STATUS: IDLE`, `DONE` or `ERROR`. It claims a READY film (branch `render/<id>`), renders at SPP 4 (16 Dec tests: same look as 8/20, mean pixel
 diff ~0.5/255, no extra flicker; ~10.5 s/frame vs ~20 s at SPP 8, so a 30 s Short is ~2.5-3 h, a 60 s one ~5-6 h; render_next resumes across calls/sessions), assembles, adds the thumbnail as the first 0.5 s,
 picks the next free 6:00 AM IST slot and pushes `publish/big-head-tales/<id>`; the upload workflow schedules it in
-Buffer. Never use background jobs (killed at 2 h) or GitHub Actions for frames.
+Buffer. Never use background jobs (killed at 2 h).
+
+## Render on GitHub (default since 17 Dec 2026)
+Rahul (17 Dec): renders move off Claude sessions and his laptop onto free GitHub runners (public repo: no minute
+limit, 4 vCPU, 6 h per job). Workflow `.github/workflows/big_head_tales_render.yml`, script
+`channels/big_head_tales/gh_render.py`:
+- **When:** every 2 h, on a push of a `READY` commit to `film/*`, or by hand (Actions tab; `film`, `force`,
+  `publish` off for a test, `test_frames` for a quick check).
+- **plan** takes the oldest READY film nobody rendered in the last 2 h (same `render/<id>` claims as render_next.py,
+  commits start `gh:`), one film on GitHub at a time, and cuts all its frames into up to 16 equal ranges.
+- **render** jobs run `film.py shot <shot> <f0> <f1>` at SPP 4 (~8-10 s a frame), retry a crash twice, heartbeat the
+  claim every 40 min and hand their PNGs on as artifacts.
+- **finish** checks that every frame exists (else nothing is published), then `render_next.finish()`: assemble,
+  thumbnail, next free 6:00 AM IST slot 24 h from every other post, `publish/big-head-tales/<id>`, and starts the
+  upload workflow. A 60-70 s film takes about 1-1.5 h from start to publish branch.
+- A failed job leaves the claim to go stale; the film is rendered again from scratch 2 h later. An assemble or
+  length problem commits `HOLD:` on `render/<id>` and needs a look.
 bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.
