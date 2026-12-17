@@ -169,8 +169,12 @@ def spaced(st, plat):
     gap = float(os.environ.get("KK_MIN_GAP_HOURS", "3"))
     if plat in ("telegram",) or gap <= 0:
         return True
-    last = last_post_at(st, plat)
-    return not last or (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() >= gap * 3600
+    # Compare with every post on this platform, past AND already scheduled for later: a reel scheduled for 7 PM used to
+    # count as "the last post", so nothing else could ever go out earlier that day and old backlog items starved.
+    now = datetime.datetime.now(datetime.timezone.utc)
+    ts = [datetime.datetime.fromisoformat(l["at"]) for k, v in st.items() if not k.startswith("_")
+          for l in v.get("log", []) if l.get("platform") == plat]
+    return all(abs((now - t).total_seconds()) >= gap * 3600 for t in ts)
 
 
 LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "10")))
