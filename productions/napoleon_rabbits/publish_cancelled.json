@@ -1,0 +1,13 @@
+{
+ "reason": "moved to 7 PM IST slot (Rahul, 17 Dec)",
+ "at": "2026-12-17T10:01:09+00:00",
+ "was": {
+  "result": "buffer-scheduled:6b237ae74de1011d29fecc19",
+  "due_at": "2026-12-22T00:30:00+00:00",
+  "at": "2026-12-17T06:02:15+00:00",
+  "title": "Napoleon Was Chased by Rabbits #shorts"
+ },
+ "status_before": "scheduled",
+ "deleted": "6b237ae74de1011d29fecc19",
+ "due_at_was": "2026-12-22T00:30:00Z"
+}
