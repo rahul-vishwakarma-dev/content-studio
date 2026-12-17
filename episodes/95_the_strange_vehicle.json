@@ -1,0 +1,58 @@
+{
+ "id": "95_the_strange_vehicle",
+ "title": "विचित्र वाहन",
+ "title_en": "The Strange Vehicle",
+ "subtitle": "कुबेर का विमान",
+ "hook_en": "*Kubera's* chariot moved by *thought*.",
+ "yt_title": "Kubera's Flying Chariot 😲 | विचित्र वाहन #shorts",
+ "summary": "Kubera possessed the Pushpaka Vimana, a divine chariot that could travel anywhere at the mere command of the rider's mind before Ravana took it.\nकुबेर के पास एक ऐसा विमान था जो विचार मात्र से चलता था।",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#KathaKosh",
+  "#Kubera",
+  "#RamayanaFacts",
+  "#HinduMythology",
+  "#AncientIndia"
+ ],
+ "segments": [
+  {
+   "text": "कुबेर के पास एक ऐसा विमान था जो विचार मात्र से चलता था।",
+   "en": "*Kubera* had a chariot moved by *thought*.",
+   "bg": "divine",
+   "hook": true
+  },
+  {
+   "text": "इस पुष्पिका विमान में इच्छा के अनुसार कहीं भी जाने की शक्ति थी।",
+   "en": "This Pushpaka vimana had the power to go *anywhere* instantly.",
+   "bg": "sky"
+  },
+  {
+   "text": "इसमें जितने लोग बैठे हों, स्थान कम नहीं पड़ता था।",
+   "en": "It always had space for *more* passengers.",
+   "bg": "palace"
+  },
+  {
+   "text": "बाद में रावण ने बलपूर्वक इस अद्भुत विमान को छीन लिया था।",
+   "en": "Ravana later seized this *miraculous* chariot by force.",
+   "bg": "battle"
+  },
+  {
+   "text": "लंका विजय के बाद भगवान राम ने इसे पुनः कुबेर को सौंप दिया।",
+   "en": "Lord Rama *returned* it to Kubera after defeating Ravana.",
+   "bg": "divine"
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2026-12-17",
+ "slot": "pm",
+ "opt": 1,
+ "auto": true
+}
