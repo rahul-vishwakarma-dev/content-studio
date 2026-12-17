@@ -14,7 +14,9 @@ def transient(ex):
 
 
 def gql(query, variables=None, retries=3):
-    """retries>1 only for read-only queries; createPost is retried by publish_youtube after checking it wasn't created."""
+    """Read-only queries retry on network blips; mutations never do here (createPost is retried by publish_youtube
+    after checking that Buffer didn't create it anyway)."""
+    if query.lstrip().startswith("mutation"): retries = 1
     for attempt in range(1, retries + 1):
         r = urllib.request.Request(API, data=json.dumps({"query": query, "variables": variables or {}}).encode(), method="POST",
                                    headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json",
