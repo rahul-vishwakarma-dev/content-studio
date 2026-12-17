@@ -10,6 +10,15 @@
    "story": "1974, Xi'an: farmers digging a well hit a clay head. Under them: thousands of life-size soldiers guarding China's first emperor.",
    "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
    "set": "china_field",
+   "status": "done",
+   "note": "30 s version felt incomplete; remade as terracotta_tomb"
+  },
+  {
+   "id": "terracotta_tomb",
+   "title": "China's First Emperor Built an Army for His Afterlife",
+   "story": "Farmers digging a well found clay soldiers: 8,000 guards for Qin Shi Huang, who chased immortality. His own tomb, said to hold rivers of mercury, is still sealed.",
+   "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang",
+   "set": "china_field",
    "status": "planned"
   },
   {

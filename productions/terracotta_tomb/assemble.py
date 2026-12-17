@@ -1,6 +1,6 @@
 # Terracotta Army edit: rendered shots + voice -> the finished Short.
-#   python productions/terracotta_army/assemble.py [--preview]      (--preview: allow missing frames, holds the last one)
-#   UPTO=352 python productions/terracotta_army/assemble.py --preview   (only the first 352 edit frames)
+#   python productions/terracotta_tomb/assemble.py [--preview]      (--preview: allow missing frames, holds the last one)
+#   UPTO=352 python productions/terracotta_tomb/assemble.py --preview   (only the first 352 edit frames)
 # 1. voice sped to TEMPO (natural Shorts pace), cut points = start of each shot's script line (voice/words.json)
 # 2. each shot trimmed to its cut length from out/toon3d/mangalyaan/frames/<shot>/
 # 3. grade (bloom + vignette), then 2D overlays: word-group captions, month counter (06), end-card text (12)
@@ -17,7 +17,7 @@ from post_grade import grade
 
 TEMPO = 1.08; FPS = 30; W, H = 1080, 1920; SR = 44100
 PREVIEW = '--preview' in sys.argv
-OUT = out_dir('terracotta_army'); FR = os.path.join(OUT, 'frames')
+OUT = out_dir('terracotta_tomb'); FR = os.path.join(OUT, 'frames')
 CUT_AT = [('01', None), ('01b', 'found...'), ('02', 'It was'), ('02b', 'Life-size.'), ('03', 'Then more.'), ('04', 'More than'),
           ('05', 'They were buried'), ('06', 'Every face'), ('07', 'They were painted'), ('08', 'Follow for')]
 words = json.load(open(os.path.join(HERE, 'voice', 'words.json')))
@@ -171,10 +171,10 @@ with wave.open(mix_p, 'wb') as wf:
     wf.writeframes((np.clip(mix[:int(NTOT / FPS * SR)], -1, 1) * 32767).astype('<i2').tobytes())
 
 # ---------------------------------------------------------------- 5. encode + verify, then mux
-silent = os.path.join(OUT, 'terracotta_army_video_only.mp4')
+silent = os.path.join(OUT, 'terracotta_tomb_video_only.mp4')
 cuts = ','.join(str(a) for _, a, _ in EDIT[1:])
 subprocess.run([sys.executable, os.path.join(REPO, 'studio', 'toon3d', 'tools', 'finish.py'), EDIT_DIR, silent, '--no-grade', '--cuts', cuts], check=True)
-final = os.path.join(OUT, 'terracotta_army_1080x1920_30fps' + ('_PREVIEW' if PREVIEW and missing else '') + '.mp4')
+final = os.path.join(OUT, 'terracotta_tomb_1080x1920_30fps' + ('_PREVIEW' if PREVIEW and missing else '') + '.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-i', mix_p, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                 '-movflags', '+faststart', final], check=True)
 print('FINAL', final)

@@ -1,0 +1,118 @@
+{
+  "id": "terracotta_tomb",
+  "channel": "Big Head Tales",
+  "title": "China's First Emperor Built an Army for His Afterlife",
+  "length_target_s": 70,
+  "script": [
+    "In 1974, farmers in China were digging a well.",
+    "Instead of water, they found a clay soldier. Life-size.",
+    "Then another. And another.",
+    "Today we know there are more than eight thousand, with chariots and horses, lined up for battle.",
+    "But who buries an army? Qin Shi Huang. Over two thousand years ago, he united China and became its very first emperor.",
+    "As he grew old, he desperately searched for a potion to live forever.",
+    "And he had this army made to protect him after death.",
+    "Every soldier has a different face. Most carried real bronze weapons.",
+    "But the army is only the guard. About a mile away, under a huge hill, lies the emperor's own tomb.",
+    "An ancient historian wrote that inside, rivers of mercury were made to flow, and crossbows were set to shoot anyone who breaks in.",
+    "Scientists tested the soil on that hill. The mercury levels are unusually high.",
+    "And to this day, nobody has opened it. Two thousand years later, his army is still on guard.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": [
+      "pNInz6obpgDQGcFmaJgB",
+      "nPczCjzI2devNBz1zQrb"
+    ],
+    "voice_names": [
+      "Adam (premade, the classic viral Shorts narrator)",
+      "Brian (premade, fallback)"
+    ],
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.25,
+      "use_speaker_boost": true
+    },
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "farmers digging a well, 1974, China",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "proof": "discovered on 29 March 1974 by a group of farmers ... who were digging a well"
+    },
+    {
+      "claim": "life-size",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "proof": "The figures are life-sized"
+    },
+    {
+      "claim": "more than 8,000 soldiers with chariots and horses",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "proof": "the three pits containing the Terracotta Army hold more than 8,000 soldiers, 130 chariots with 520 horses"
+    },
+    {
+      "claim": "lined up for battle",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "proof": "placed in the pits in precise military formation according to rank and duty"
+    },
+    {
+      "claim": "Qin Shi Huang, first emperor, united China over 2,000 years ago",
+      "source": "https://en.wikipedia.org/wiki/Qin_Shi_Huang",
+      "proof": "By 221 BC, all Chinese lands had been unified under the Qin."
+    },
+    {
+      "claim": "searched for a potion to live forever as he grew old",
+      "source": "https://en.wikipedia.org/wiki/Qin_Shi_Huang",
+      "proof": "As he grew old, Qin Shi Huang desperately sought the fabled elixir of life which supposedly confers immortality."
+    },
+    {
+      "claim": "army made to protect him after death",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "proof": "buried with the emperor in 210–209 BCE ... with the purpose of protecting him in his afterlife"
+    },
+    {
+      "claim": "every face different",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "proof": "Their faces appear to be different for each individual figure."
+    },
+    {
+      "claim": "most carried real bronze weapons",
+      "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "proof": "Most of the figures originally held real weapons ... over 40,000 bronze weapon items have been recovered"
+    },
+    {
+      "claim": "about a mile from the tomb mound",
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang",
+      "proof": "The Terracotta Army is about 1.5 km east of the tomb mound."
+    },
+    {
+      "claim": "ancient historian: rivers of mercury made to flow",
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang",
+      "proof": "[Mercury] was used to simulate the hundred rivers, the [Yangtze], [Yellow River], and the great sea, and set to flow mechanically."
+    },
+    {
+      "claim": "crossbows set to shoot intruders",
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang",
+      "proof": "Craftsmen were ordered to make crossbows and arrows primed to shoot at anyone entering the tomb."
+    },
+    {
+      "claim": "soil mercury unusually high",
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang",
+      "proof": "Anomalously high levels of mercury in the area of the tomb mound have been detected"
+    },
+    {
+      "claim": "tomb never opened",
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang",
+      "proof": "The tomb itself has not yet been excavated."
+    }
+  ],
+  "dramatization": [
+    "'they found a clay soldier' (page does not say what they touched first; shown as a clay soldier's head in the well shaft)",
+    "'Then another. And another.' (excavation over the following years)",
+    "the historian (Sima Qian) is not shown; the tomb interior is an imagined illustration of his account",
+    "Qin Shi Huang (died 210 BC) is a cartoon character, no portrait likeness"
+  ],
+  "people_rule": "Farmers and scientist are our own generic characters. Qin Shi Huang is a long-dead historical figure shown as a generic cartoon emperor."
+}

@@ -1,14 +1,14 @@
 # Terracotta Army: "The Farmers Who Dug a Well and Found 8,000 Soldiers" (Big Head Tales, toon3d V6 hybrid look).
-#   python productions/terracotta_army/film.py still <shot> [t]      one frame (fast check: SPP=8 PCT=25)
-#   python productions/terracotta_army/film.py shot <shot> [f0 f1]   render frames -> out/toon3d/terracotta_army/frames/<shot>/
-#   python productions/terracotta_army/film.py list                  edit list
+#   python productions/terracotta_tomb/film.py still <shot> [t]      one frame (fast check: SPP=8 PCT=25)
+#   python productions/terracotta_tomb/film.py shot <shot> [f0 f1]   render frames -> out/toon3d/terracotta_tomb/frames/<shot>/
+#   python productions/terracotta_tomb/film.py list                  edit list
 # Sets: field (the well in the wheat field, 1974), hole (inside the dug shaft), pit (the excavated army pit).
 # Cast: farmers Wang + Li (our own generic characters), clay soldiers (generic stylised figures, instanced protos).
 # No real people, no portraits of the emperor. Shot lengths = voice cut points + ~0.25 s handle (assemble.py trims).
 import os, sys, math, random
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'studio', 'toon3d')))
 
-FILM = 'terracotta_army'
+FILM = 'terracotta_tomb'
 EDL = [('01', 'field', 1.7, 'Farmers digging a well in China'),
        ('01b', 'pit', 1.95, 'found... an army.'),
        ('02', 'hole', 4.7, 'It was 1974. Instead of water, they hit clay soldiers.'),
