@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EP_DIR = os.path.join(HERE, "episodes")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 CTA = "फॉलो करो, कभी सोचा!"
-SLOTS = ("13:00", "19:00")
+SLOTS = tuple(os.environ.get("KS_SLOTS", "13:00").split(","))   # Buffer lets this YouTube channel post once a day (was 2 until mid-Dec 2026)
 COLORS = {"coral", "green", "blue", "yellow"}
 
 WRITE = """You write viral Hindi YouTube Shorts for the channel "Kabhi Socha?" (Indian audience, 18-35, Hindi in Devanagari).
@@ -144,7 +144,7 @@ def hindi_ok(e):
 
 def requeue_missed(hours=6):
     """Unposted Shorts whose slot passed more than `hours` ago move to the end of the queue, so a missed day
-    doesn't push every later Short late (Buffer only takes 2 YouTube posts a day)."""
+    doesn't push every later Short late (Buffer only takes 1 YouTube post a day for this channel)."""
     st_path = os.path.join(HERE, "state.json")
     st = json.load(open(st_path)) if os.path.exists(st_path) else {}
     now = datetime.datetime.now(IST)
@@ -174,7 +174,8 @@ def next_slots(last, n):
     if d < today: d, t = today - datetime.timedelta(days=1), SLOTS[-1]
     out, now = [], datetime.datetime.now(IST)
     while len(out) < n:
-        if t == SLOTS[0]: t = SLOTS[1]
+        i = SLOTS.index(t) if t in SLOTS else len(SLOTS) - 1   # a time no longer in SLOTS counts as the day's last slot
+        if i + 1 < len(SLOTS): t = SLOTS[i + 1]
         else: d, t = d + datetime.timedelta(days=1), SLOTS[0]
         h, m = map(int, t.split(":"))
         if datetime.datetime.combine(d, datetime.time(h, m), IST) > now:   # never fill a slot that has already gone by
