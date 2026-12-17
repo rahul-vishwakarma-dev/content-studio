@@ -43,7 +43,7 @@ jobs:
           F="${{ inputs.film }}"; [ -n "$F" ] || F="${GITHUB_REF_NAME##*/}"
           echo "FILM=$F" >> "$GITHUB_ENV"; echo "film: $F"
       - name: Move the video to Cloudflare R2 (keeps the repo small)
-        if: github.event_name == 'push'
+        if: github.event_name != 'schedule'   # push, or started by the render workflow (does nothing if already moved)
         run: |
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           python channels/big_head_tales/r2.py stash "$FILM"

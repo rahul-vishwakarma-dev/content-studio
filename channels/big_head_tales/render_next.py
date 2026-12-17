@@ -15,7 +15,8 @@ Claims: branch render/<id> (heartbeat commit each call). A claim with no heartbe
 """
 import datetime as dt, glob, json, os, re, subprocess, sys, time
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO = os.environ.get("BHT_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEPTH = f" --depth={os.environ['BHT_FETCH_DEPTH']}" if os.environ.get("BHT_FETCH_DEPTH") else ""  # shallow CI clones
 STATE = os.path.expanduser("~/.bht_render_state.json")
 PY = os.path.expanduser("~/bpyenv/bin/python")
 SLOT_H, SLOT_M = 0, 30          # 00:30 UTC = 6:00 AM IST
@@ -41,7 +42,7 @@ def branches(prefix):
 
 
 def fetch(prefix):
-    sh(f"git fetch -q origin '+refs/heads/{prefix}*:refs/remotes/origin/{prefix}*'", check=False)
+    sh(f"git fetch -q{DEPTH} origin '+refs/heads/{prefix}*:refs/remotes/origin/{prefix}*'", check=False)
 
 
 def commit_info(ref):
@@ -137,13 +138,16 @@ def finish(st):
     dur = float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {up}"))
     if not 10 <= dur < 180:  # no fixed story length; only the YouTube Shorts limit (under 3 min)
         heartbeat(st, f"HOLD: final length {dur:.1f}s out of range"); done("ERROR", f"length {dur:.1f}s")
+    if os.environ.get("BHT_NO_PUBLISH"):   # test runs (GitHub workflow): stop before anything is scheduled
+        done("DONE", f"{fid}: {up} ready, {dur:.1f}s (test run, not published)")
     spec = json.load(open(f"{REPO}/{d}/publish.json"))
     slot = next_slot(scheduled_dues())
     spec.update(video=f"{d}/upload.mp4", due_at=slot.strftime("%Y-%m-%dT%H:%M:%SZ"))
     # publish branch: base = the branch that has the upload workflow, plus this film's publish files only
+    sh(f"git fetch -q{DEPTH} origin '+refs/heads/main:refs/remotes/origin/main' "
+       "'+refs/heads/claude/project-thread-q5zqm3:refs/remotes/origin/claude/project-thread-q5zqm3'", check=False)
     base = "origin/main" if sh("git cat-file -e origin/main:channels/big_head_tales/publish.py && echo y", check=False) == "y" \
         else "origin/claude/project-thread-q5zqm3"
-    sh("git fetch -q origin main claude/project-thread-q5zqm3", check=False)
     tmp = f"/tmp/bht_pub_{fid}"
     sh(f"rm -rf {tmp} && git worktree add -q -f {tmp} {base} --detach")
     os.makedirs(f"{tmp}/{d}", exist_ok=True)
@@ -157,7 +161,7 @@ def finish(st):
     if os.path.isdir(f"/mnt/project-files/big-head-tales/{fid}"):
         sh(f"cp {up} /mnt/project-files/big-head-tales/{fid}/", check=False)
     heartbeat(st, f"PUBLISHED: due {spec['due_at']}")
-    os.remove(STATE)
+    if os.path.exists(STATE): os.remove(STATE)
     mins = (time.time() - st["started"]) / 60
     done("DONE", f"{fid} '{spec['title']}' scheduled {spec['due_at']} (6:00 AM IST), {dur:.1f}s, render {mins:.0f} min. "
                  "The upload workflow schedules it in Buffer: check publish_result.json on that branch in ~5 min.")

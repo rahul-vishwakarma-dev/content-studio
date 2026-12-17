@@ -1,0 +1,148 @@
+name: "Big Head Tales · render on GitHub"
+run-name: "Big Head Tales render · ${{ inputs.film || github.event_name }}"
+# Renders READY films (branch film/<id>, last commit "READY: ...") on free GitHub runners, no Claude session needed:
+#   plan     picks the oldest READY film nobody is rendering, claims render/<id>, cuts it into frame ranges
+#   render   up to 16 parallel jobs (4 vCPU each, ~8-10 s a frame at SPP 4), frames passed on as artifacts
+#   finish   checks every frame, assembles, adds the thumbnail, takes the next free 6:00 AM IST slot (24 h apart,
+#            Buffer's 1 YouTube post a day), pushes publish/big-head-tales/<id> and starts the upload workflow.
+# A film that fails anywhere is picked up again after its claim goes stale (2 h). Only finished films are published.
+# Start by hand: Actions tab -> Run workflow (film empty = next READY film; force = render even if claimed).
+on:
+  schedule:
+    - cron: "23 */2 * * *"          # every 2 h: next READY film (one film on GitHub at a time)
+  push:
+    branches: ["film/**"]            # a new READY commit starts a render without waiting for the schedule
+  workflow_dispatch:
+    inputs:
+      film: { description: "Film id (empty = next READY film)", default: "" }
+      force: { description: "Render even if claimed or already published", type: boolean, default: false }
+      publish: { description: "Schedule the finished Short (off = test, keeps the mp4 as an artifact)", type: boolean, default: true }
+      test_frames: { description: "Test: only the first N frames of each shot (0 = whole film)", default: "0" }
+permissions: { contents: write, actions: write }
+env:
+  SPP: "4"
+  BHT_FETCH_DEPTH: "1"
+  TEST_FRAMES: ${{ inputs.test_frames || '0' }}
+  # the scripts come from the run's own commit, or from the default branch when a film/* push started it
+  CTL_REF: ${{ startsWith(github.ref, 'refs/heads/film/') && github.event.repository.default_branch || github.sha }}
+jobs:
+  plan:
+    if: github.event_name != 'push' || startsWith(github.event.head_commit.message, 'READY')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency: { group: "bht-render-plan", cancel-in-progress: false }
+    outputs:
+      film: ${{ steps.plan.outputs.film }}
+      sha: ${{ steps.plan.outputs.sha }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.CTL_REF }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - id: plan
+        env:
+          BHT_REPO: ${{ github.workspace }}
+          FILM: ${{ inputs.film }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          # the scripts run from RUNNER_TEMP because plan checks the film branch out in the workspace
+          cp channels/big_head_tales/gh_render.py channels/big_head_tales/render_next.py "$RUNNER_TEMP/"
+          python "$RUNNER_TEMP/gh_render.py" plan
+      - if: steps.plan.outputs.film == ''
+        run: echo "Nothing to render now."
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.film != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340             # free runners stop a job at 6 h; the plan keeps jobs far below that
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      FILM: ${{ needs.plan.outputs.film }}
+      SHA: ${{ needs.plan.outputs.sha }}
+      RANGES: ${{ matrix.ranges }}
+      BHT_REPO: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.plan.outputs.sha }}" }
+      - uses: actions/checkout@v4
+        with: { path: ctl, ref: "${{ env.CTL_REF }}", sparse-checkout: channels/big_head_tales }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: studio/toon3d/requirements.txt }
+      - name: Install Blender (bpy) and libraries
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+          pip install -q -r studio/toon3d/requirements.txt
+      - name: Render frames ${{ matrix.ranges }}
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          if [ "$TEST_FRAMES" = "0" ]; then
+            ( while sleep 2400; do python ctl/channels/big_head_tales/gh_render.py heartbeat "rendering job ${{ matrix.idx }}"; done ) >/dev/null 2>&1 &
+          fi
+          python ctl/channels/big_head_tales/gh_render.py render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.idx }}
+          path: out/toon3d/${{ needs.plan.outputs.film }}/frames
+          compression-level: 0
+          retention-days: 2
+
+  finish:
+    needs: [plan, render]
+    if: needs.plan.outputs.film != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      FILM: ${{ needs.plan.outputs.film }}
+      SHA: ${{ needs.plan.outputs.sha }}
+      BHT_REPO: ${{ github.workspace }}
+      BHT_NO_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && (!inputs.publish || inputs.test_frames != '0') && '1' || '' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.plan.outputs.sha }}" }
+      - uses: actions/checkout@v4
+        with: { path: ctl, ref: "${{ env.CTL_REF }}", sparse-checkout: channels/big_head_tales }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Free disk space (frames + edit frames of a 70 s film are ~9 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / | tail -1
+      - name: Install (ffmpeg, numpy, pillow)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy==2.5.5 pillow==13.0.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: out/toon3d/${{ needs.plan.outputs.film }}/frames
+      - name: Check every frame is there
+        run: python ctl/channels/big_head_tales/gh_render.py check
+      - name: Assemble, schedule and publish
+        id: finish
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          if [ "$TEST_FRAMES" != "0" ]; then
+            python "productions/$FILM/assemble.py" --preview 2>&1 | tail -20
+            cp out/toon3d/$FILM/${FILM}_1080x1920_30fps*.mp4 "productions/$FILM/upload.mp4"   # *_PREVIEW.mp4 in tests
+          else
+            python ctl/channels/big_head_tales/gh_render.py finish | tee finish_log.txt
+            grep -q "^STATUS: DONE" finish_log.txt
+          fi
+      - name: Start the upload (Buffer, next free 6:00 AM IST slot)
+        if: env.BHT_NO_PUBLISH == ''
+        run: gh workflow run big_head_tales_upload.yml --repo "$GITHUB_REPOSITORY" --ref "publish/big-head-tales/$FILM" -f film="$FILM"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ needs.plan.outputs.film }}-upload
+          path: productions/${{ needs.plan.outputs.film }}/upload.mp4
+          retention-days: 7
+          if-no-files-found: ignore
