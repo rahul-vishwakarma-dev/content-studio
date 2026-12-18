@@ -1,0 +1,158 @@
+{
+ "id": "egypt_pregnancy_test",
+ "channel": "Big Head Tales",
+ "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "beats": [
+  [
+   "01",
+   "village",
+   "In ancient Egypt, a pregnancy test was two bags of grain."
+  ],
+  [
+   "02",
+   "village",
+   "A woman who hoped she was pregnant would water a bag of wheat and a bag of barley with her own urine."
+  ],
+  [
+   "03",
+   "bags",
+   "Then she waited to see what would grow."
+  ],
+  [
+   "04",
+   "bags",
+   "If the grain sprouted, she was pregnant."
+  ],
+  [
+   "05",
+   "bags",
+   "If nothing grew, she was not."
+  ],
+  [
+   "06",
+   "scribe",
+   "Egyptian doctors wrote this test down on papyrus about three and a half thousand years ago."
+  ],
+  [
+   "07",
+   "scribe",
+   "They even claimed it could tell a boy from a girl: barley for a boy, wheat for a girl."
+  ],
+  [
+   "08",
+   "lab",
+   "It sounds like a myth. So in 1963, scientists actually tested it."
+  ],
+  [
+   "09",
+   "lab",
+   "Urine from pregnant women made the seeds sprout about seventy percent of the time."
+  ],
+  [
+   "10",
+   "lab",
+   "Scientists think pregnancy hormones in the urine may help the seeds grow."
+  ],
+  [
+   "11",
+   "lab",
+   "And the boy-or-girl part? That failed."
+  ],
+  [
+   "12",
+   "village",
+   "So the world's oldest known pregnancy test? Seven times out of ten, it actually worked."
+  ],
+  [
+   "13",
+   "village",
+   "Follow for more stories like this."
+  ]
+ ],
+ "script": [
+  "In ancient Egypt, a pregnancy test was two bags of grain.",
+  "A woman who hoped she was pregnant would water a bag of wheat and a bag of barley with her own urine.",
+  "Then she waited to see what would grow.",
+  "If the grain sprouted, she was pregnant.",
+  "If nothing grew, she was not.",
+  "Egyptian doctors wrote this test down on papyrus about three and a half thousand years ago.",
+  "They even claimed it could tell a boy from a girl: barley for a boy, wheat for a girl.",
+  "It sounds like a myth. So in 1963, scientists actually tested it.",
+  "Urine from pregnant women made the seeds sprout about seventy percent of the time.",
+  "Scientists think pregnancy hormones in the urine may help the seeds grow.",
+  "And the boy-or-girl part? That failed.",
+  "So the world's oldest known pregnancy test? Seven times out of ten, it actually worked.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam (premade, the classic viral Shorts narrator)",
+   "Brian (premade, fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "Egyptians watered bags of wheat and barley with the urine of a possibly pregnant woman",
+   "source": "https://en.wikipedia.org/wiki/Pregnancy_test",
+   "proof": "The ancient Egyptians watered bags of wheat and barley with the urine of a possibly pregnant woman."
+  },
+  {
+   "claim": "sprouting meant pregnant",
+   "source": "https://en.wikipedia.org/wiki/Pregnancy_test",
+   "proof": "Germination indicated pregnancy."
+  },
+  {
+   "claim": "nothing grew = not pregnant; waited for sprouting",
+   "source": "https://www.smithsonianmag.com/smart-news/egyptian-papyrus-reveals-old-wives-tale-very-very-old-indeed-180970066/",
+   "proof": "Whichever sprouts first indicates pregnancy. If neither sprouts, she isn't pregnant (paraphrase of the article's test description)"
+  },
+  {
+   "claim": "the grain was said to show the sex",
+   "source": "https://en.wikipedia.org/wiki/Pregnancy_test",
+   "proof": "The type of grain that sprouted was taken as an indicator of the fetus's sex."
+  },
+  {
+   "claim": "barley for a boy, wheat for a girl",
+   "source": "https://www.smithsonianmag.com/smart-news/egyptian-papyrus-reveals-old-wives-tale-very-very-old-indeed-180970066/",
+   "proof": "barley for boys, wheat for girls"
+  },
+  {
+   "claim": "written on a papyrus about 3,500 years ago",
+   "source": "https://www.smithsonianmag.com/smart-news/egyptian-papyrus-reveals-old-wives-tale-very-very-old-indeed-180970066/",
+   "proof": "newly deciphered 3,500-year-old Egyptian papyrus"
+  },
+  {
+   "claim": "1963 test; about 70% sprouting with pregnant women's urine",
+   "source": "https://www.smithsonianmag.com/smart-news/egyptian-papyrus-reveals-old-wives-tale-very-very-old-indeed-180970066/",
+   "proof": "in 1963 researchers decided to try out the method ... about 70 percent of the cases"
+  },
+  {
+   "claim": "hormones may explain it",
+   "source": "https://science.howstuffworks.com/life/biology-fields/ancient-egyptian-pregnancy-test-survived-millenia-because-it-worked.htm",
+   "proof": "elevated levels of estrogen in a woman's urine might have promoted seed growth"
+  },
+  {
+   "claim": "sex prediction failed",
+   "source": "https://www.smithsonianmag.com/smart-news/egyptian-papyrus-reveals-old-wives-tale-very-very-old-indeed-180970066/",
+   "proof": "The test, however, did not accurately predict the sex of the children."
+  }
+ ],
+ "dropped": [
+  "Non-pregnant women's / men's urine results in 1963 (no source read)",
+  "Exact papyrus name/date varies between sources (Carlsberg vs Berlin); script says 'about three and a half thousand years ago'"
+ ]
+}
