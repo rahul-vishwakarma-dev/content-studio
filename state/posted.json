@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 57,
+   "zernio": 58,
    "telegram": 32,
    "upload-post": 2
   }
@@ -429,7 +429,8 @@
  "64_ashwatthama": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -441,9 +442,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-16T11:18:28.977824+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-18T09:54:19.199110+00:00"
    }
   ],
-  "posted_at": "2026-11-16T11:18:28.977824+00:00"
+  "posted_at": "2026-12-18T09:54:19.199110+00:00"
  },
  "65_shanta": {
   "platforms": [
