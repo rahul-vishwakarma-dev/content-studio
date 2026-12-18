@@ -20,8 +20,8 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 58,
-   "telegram": 32,
+   "zernio": 60,
+   "telegram": 33,
    "upload-post": 2
   }
  },
@@ -1969,6 +1969,7 @@
  },
  "97_vidura_yama": {
   "platforms": [
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -1977,8 +1978,34 @@
     "provider": "zernio",
     "at": "2026-12-18T13:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-18T18:10:56.270929+00:00"
    }
   ],
-  "posted_at": "2026-12-18T13:30:00+00:00"
+  "posted_at": "2026-12-18T18:10:56.270929+00:00"
+ },
+ "98_jarasandh": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-19T03:30:00+00:00",
+    "scheduled": true
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-19T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-19T03:30:00+00:00"
  }
 }
