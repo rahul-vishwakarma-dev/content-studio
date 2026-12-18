@@ -1,1 +1,2 @@
-STOCKED: due 2026-12-24T13:30:00Z is more than 6 days away, kept on this branch for now
+public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/60d49b9c-1f29-4a54-848a-f3b2eb3ad959.mp4
+result: buffer-scheduled:6b25ac1f56327681b0c6893c
