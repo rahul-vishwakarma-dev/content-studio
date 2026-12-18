@@ -199,9 +199,15 @@
   "provider": "buffer"
  },
  "38_ceiling_fans": {
-  "url": "buffer-scheduled:6b2447ead7349bdc429052dd",
+  "url": "https://www.youtube.com/shorts/G0rP8kFepeg",
   "slot": "2026-12-18T13:00:00+05:30",
   "posted_at": "2026-12-17T20:36:58+00:00",
+  "provider": "buffer"
+ },
+ "30_gas_cylinder": {
+  "url": "buffer-scheduled:6b25994554df89886e5fabf1",
+  "slot": "2026-12-19T13:00:00+05:30",
+  "posted_at": "2026-12-18T20:36:21+00:00",
   "provider": "buffer"
  }
 }
