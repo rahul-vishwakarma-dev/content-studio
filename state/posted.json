@@ -20,8 +20,8 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 56,
-   "telegram": 31,
+   "zernio": 57,
+   "telegram": 32,
    "upload-post": 2
   }
  },
@@ -1937,6 +1937,7 @@
  "96_draupadi_varadan": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -1951,8 +1952,27 @@
     "provider": "zernio",
     "at": "2026-12-18T03:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-18T05:51:07.529261+00:00"
    }
   ],
-  "posted_at": "2026-12-18T03:30:00+00:00"
+  "posted_at": "2026-12-18T05:51:07.529261+00:00"
+ },
+ "97_vidura_yama": {
+  "platforms": [
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-18T13:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-18T13:30:00+00:00"
  }
 }
