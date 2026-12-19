@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 62,
+   "zernio": 64,
    "telegram": 35,
    "upload-post": 2
   }
@@ -2039,5 +2039,26 @@
    }
   ],
   "posted_at": "2026-12-19T15:11:16.285194+00:00"
+ },
+ "100_lakshman_ant": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "zernio",
+    "at": "2026-12-20T03:30:00+00:00",
+    "scheduled": true
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-20T03:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-20T03:30:00+00:00"
  }
 }
