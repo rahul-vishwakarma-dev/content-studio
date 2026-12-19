@@ -20,8 +20,8 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 60,
-   "telegram": 33,
+   "zernio": 62,
+   "telegram": 34,
    "upload-post": 2
   }
  },
@@ -454,7 +454,8 @@
  "65_shanta": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -466,9 +467,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-16T22:58:43.851806+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-19T09:23:57.193868+00:00"
    }
   ],
-  "posted_at": "2026-11-16T22:58:43.851806+00:00"
+  "posted_at": "2026-12-19T09:23:57.193868+00:00"
  },
  "66_ganga_putra": {
   "platforms": [
@@ -1990,6 +1996,7 @@
  "98_jarasandh": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2004,8 +2011,27 @@
     "provider": "zernio",
     "at": "2026-12-19T03:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-19T09:20:46.263100+00:00"
    }
   ],
-  "posted_at": "2026-12-19T03:30:00+00:00"
+  "posted_at": "2026-12-19T09:20:46.263100+00:00"
+ },
+ "99_nandi_shrap": {
+  "platforms": [
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-19T13:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-19T13:30:00+00:00"
  }
 }
