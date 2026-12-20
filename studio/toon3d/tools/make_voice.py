@@ -2,8 +2,8 @@
     python studio/toon3d/tools/make_voice.py productions/<film> [--force]
     python studio/toon3d/tools/make_voice.py productions/_credits   (only prints the key's credits left, spends nothing)
 Reads <film>/episode.json: script (list of lines), voice {voice_ids, model, settings, key_env}.
-Uses ONLY the key named in voice.key_env (animation shorts have their own ElevenLabs key: ELEVENLABS_API_KEY_2),
-so this never spends another channel's credits. Writes into <film>/voice/.
+Tries the key named in voice.key_env first, then every other ElevenLabs key in the shared pool (studio/keys.py),
+so a film still gets its voice when that key runs out. Writes into <film>/voice/.
 """
 import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
@@ -13,20 +13,14 @@ if os.path.basename(prod) == '_credits':
     ep, v = {}, {}
 else:
     ep = json.load(open(os.path.join(prod, 'episode.json'))); v = ep['voice']
-os.environ['KEYS_ELEVENLABS_ANIM'] = v.get('key_env', 'ELEVENLABS_API_KEY_2')       # explicit pool = that key only
+os.environ.setdefault('KEYS_ELEVENLABS_ANIM', v.get('key_env', 'ELEVENLABS_API_KEY_2') + ',*')   # its own key first, then the pool
 from studio.voice import eleven
 
 
 def credits():
-    """Prints the ElevenLabs credits left on the animation key (free call, no credits spent)."""
-    import requests
-    k = os.environ.get(v.get('key_env', 'ELEVENLABS_API_KEY_2'), '')
-    try:
-        j = requests.get('https://api.elevenlabs.io/v1/user/subscription', headers={'xi-api-key': k}, timeout=30).json()
-        used, lim = j['character_count'], j['character_limit']
-        print(f"credits: {lim - used} left of {lim} (used {used}), tier {j.get('tier')}, resets {j.get('next_character_count_reset_unix')}")
-    except Exception as e:
-        print(f'credits: unknown ({e})')
+    """Prints the ElevenLabs credits left on every key of the pool (free call, no credits spent)."""
+    for c in eleven.credits('ANIM'):
+        print(f"credits: {c['key']}: {c['left']} left of {c['limit']}, tier {c['tier']}, status {c['status']}")
 
 
 out = os.path.join(prod, 'voice'); os.makedirs(out, exist_ok=True)

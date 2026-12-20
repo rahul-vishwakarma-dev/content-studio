@@ -1,0 +1,38 @@
+name: "ElevenLabs · key report"
+run-name: "ElevenLabs key report · ${{ github.event_name }}"
+# Plan, status and credits of every ElevenLabs key, which channel voices each can use, and a test of the shared pool.
+# Spends a few credits (a 3-character test line per voice per key). Posts nothing. Saves the report (no keys in it)
+# to the branch eleven-key-report. Run by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/eleven-key-pool"]
+    paths: ["tools/eleven_keys_report.py", ".github/workflows/eleven_keys.yml"]
+concurrency: { group: "eleven-key-report", cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Report
+        run: python tools/eleven_keys_report.py /tmp/report 2>&1 | tee /tmp/report_log.txt
+      - name: Save the report to branch eleven-key-report
+        if: always()
+        run: |
+          cp /tmp/report_log.txt /tmp/report/ 2>/dev/null || true
+          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git checkout -q --orphan eleven-key-report && git rm -rqf . && cp /tmp/report/* . && git add -A
+          git commit -qm "ElevenLabs key report $(date -u +%F' '%H:%M)" && git push -qf origin HEAD:eleven-key-report

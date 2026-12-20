@@ -21,10 +21,15 @@ MAX_FILMS = int(os.environ.get("MAX_FILMS", 40))
 
 
 def credits():
-    import requests
-    k = os.environ.get("ELEVENLABS_API_KEY_2", "")
-    j = requests.get("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": k}, timeout=30).json()
-    return j["character_limit"] - j["character_count"], j
+    """Most credits on any one usable key of the shared ElevenLabs pool (a film's voice is one take on one key)."""
+    sys.path.insert(0, os.environ.get("BHT_VOICE_TOOLS") or REPO)
+    os.environ.setdefault("KEYS_ELEVENLABS_ANIM", "ELEVENLABS_API_KEY_2,*")
+    from studio.voice import eleven
+    cs = [c for c in eleven.credits("ANIM") if c["status"] not in ("error", "past_due", "unpaid", "incomplete_expired", "canceled")]
+    for c in eleven.credits("ANIM"): print(f"  {c['key']}: {c['left']} left ({c['tier']}, {c['status']})")
+    if not cs: raise RuntimeError("no usable ElevenLabs key")
+    best = max(cs, key=lambda c: c["left"])
+    return best["left"], {"next_character_count_reset_unix": best.get("resets"), "key": best["key"]}
 
 
 def cost(ep):
@@ -55,7 +60,9 @@ def main():
         need = cost(ep)
         if left < need + RESERVE:
             print(f"{f}: needs {need:.0f} credits, {left} left: wait for the reset"); break
-        r = subprocess.run([sys.executable, "studio/toon3d/tools/make_voice.py", d], cwd=REPO, text=True, capture_output=True)
+        # BHT_VOICE_TOOLS: a copy of main's voice code (film branches can be older than the shared key pool)
+        mv = os.path.join(os.environ.get("BHT_VOICE_TOOLS") or REPO, "studio/toon3d/tools/make_voice.py")
+        r = subprocess.run([sys.executable, mv, d], cwd=REPO, text=True, capture_output=True)
         log = (r.stdout + r.stderr).strip(); print(log[-600:])
         os.makedirs(os.path.join(REPO, d, "voice"), exist_ok=True)
         open(os.path.join(REPO, d, "voice", "last_run_log.txt"), "w").write(log + "\n")
