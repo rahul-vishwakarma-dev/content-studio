@@ -479,6 +479,11 @@ def stock_run(max_new, budget_min):
             continue
         todo.append(enrich(e))
     ready = [e["id"] for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
+    # reels stocked with a stand-in voice are made again (one a run) once a paid ElevenLabs key is back
+    standin = [i for i in ready if have[i].get("voice", "eleven") != "eleven"]
+    if standin and stock.paid_voice_ready("KK"):
+        print(f"ElevenLabs is usable again: remaking {standin[0]} with the real voice")
+        ready.remove(standin[0])
     print(f"Katha Kosh stock: {len(ready)}/{len(todo)} upcoming reels ready (window {STOCK_DAYS:g} days)")
     made = 0
     for e in todo:
@@ -497,6 +502,9 @@ def stock_run(max_new, budget_min):
         allowed = [x.strip() for x in os.environ.get("KK_STOCK_VOICES", "eleven,gemini,edge,kokoro").split(",") if x.strip()]
         if engine not in allowed:
             print(f"::warning::{e['id']}: voice came from {engine}, not stocking it; stopping this run"); break
+        prev = have.get(e["id"])
+        if prev and prev.get("voice") == "eleven" and engine != "eleven":
+            print(f"   {e['id']}: keeping the stocked ElevenLabs version"); continue
         stock.put(STOCK_CH, e["id"], stock_key(e), stock_files(work, out), slot=slot_dt(e).isoformat(), title=e["title"], voice=engine)
         made += 1
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:

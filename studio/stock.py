@@ -140,6 +140,16 @@ def listing(channel=None):
     return out
 
 
+def paid_voice_ready(task):
+    """True when some ElevenLabs key in the pool is on a paid plan with credits (free plans can't use library voices).
+    Stocked videos made with a stand-in voice are then made again with the real one. Free call, spends nothing."""
+    try:
+        from studio.voice import eleven
+        return any(k.get("tier") not in (None, "free") and k.get("left", 0) > 1000 for k in eleven.credits(task))
+    except Exception as ex:
+        print("   stock: ElevenLabs plan check failed:", str(ex)[:120]); return False
+
+
 def delete(channel, ep_id):
     c = _client(); p = prefix(channel, ep_id)
     objs = [{"Key": o["Key"]} for o in c.list_objects_v2(Bucket=BUCKET, Prefix=p).get("Contents", [])]

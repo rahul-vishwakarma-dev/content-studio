@@ -341,6 +341,11 @@ def stock_run(max_new, budget_min):
     todo = [e for e in sorted(eps.values(), key=slot) if e["id"] not in st
             and now + LEAD + datetime.timedelta(hours=1) < slot(e) <= now + datetime.timedelta(days=STOCK_DAYS)]
     ready = [e for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
+    # Shorts stocked with the free stand-in voice are made again (one a run) once a paid ElevenLabs key is back
+    standin = [e for e in ready if have[e["id"]].get("voice", "eleven") != "eleven"]
+    if standin and stock.paid_voice_ready("KS"):
+        print(f"ElevenLabs is usable again: remaking {standin[0]['id']} with the real voice")
+        ready.remove(standin[0])
     print(f"Kabhi Socha stock: {len(ready)}/{len(todo)} upcoming Shorts ready (window {STOCK_DAYS:g} days)")
     made = 0
     for e in todo:
@@ -349,13 +354,22 @@ def stock_run(max_new, budget_min):
         print(f"== stocking {e['id']}  ({e['date']} {e.get('time_ist')})  {e['title']}")
         work = os.path.join(REPO, "build", "ks_" + e["id"]); os.makedirs(work, exist_ok=True)
         mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")
+        global VOICE_USED
+        VOICE_USED = "eleven"
         try:
             make(e, work, mp4, cover)
         except Exception as ex:
             print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
-        if VOICE_USED != "eleven":   # don't lock in the stand-in voice two weeks early; the post run tries ElevenLabs again
-            print(f"::warning::{e['id']}: ElevenLabs unavailable, not stocking a free-voice Short; stopping this run"); break
-        stock.put(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover}, slot=slot(e).isoformat(), title=e["title"])
+        # Voices a stocked Short may carry (KS_STOCK_VOICES). Default: also the free voice, because every ElevenLabs key is
+        # on a free plan (Dec 2026) and can't use Viraj, so a Short made at the slot would get the same voice. It is
+        # remade with Viraj by the pass above as soon as a paid key is back.
+        allowed = [x.strip() for x in os.environ.get("KS_STOCK_VOICES", "eleven,edge").split(",") if x.strip()]
+        if VOICE_USED not in allowed:
+            print(f"::warning::{e['id']}: voice came from {VOICE_USED}, not stocking it; stopping this run"); break
+        prev = have.get(e["id"])
+        if prev and prev.get("voice", "eleven") == "eleven" and VOICE_USED != "eleven":
+            print(f"   {e['id']}: keeping the stocked Viraj version"); continue
+        stock.put(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover}, slot=slot(e).isoformat(), title=e["title"], voice=VOICE_USED)
         made += 1
     gh_out(made=made, ready=len(ready) + made, upcoming=len(todo))
 
