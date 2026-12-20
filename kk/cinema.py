@@ -28,13 +28,13 @@ STYLE = ("Cinematic still from a high-end Indian 3D animated mythology feature f
 
 SYSTEM = """You are the director of a hugely popular Hindi mythology Shorts channel with a cinematic 3D animated-film look.
 You get a narration split into numbered lines, and how many shots each line needs. Return STRICT JSON:
-{"characters": "<one paragraph: fixed look of every character (age, skin, hair, costume colours, jewellery, divine attributes)>",
- "hook": "<3 to 5 Hindi words for the first frame: the shocking fact of the story, no question mark>",
+{"characters": {"<Name as written in the shot prompts>": "<fixed look: age, skin, hair, costume colours, jewellery, divine attributes>", ...},
+ "hook": "<4 to 6 Hindi words for the first frame: WHO + the shocking fact, like 'नंदी ने दिया रावण को श्राप'. No question mark, no generic words like विनाश or रहस्य alone>",
  "shots": [["<shot prompt>", ...], ...]}
 Rules:
 - shots has one list per line, with exactly the asked number of shot prompts.
 - Line 1, shot 1 is the opening frame: the single most dramatic image of the WHOLE story (its climax or twist), an extreme close-up full of emotion.
-- Each shot prompt 25-45 English words: who (name + short look), what they do, setting, framing (extreme close-up / close-up / medium / wide / low angle / over the shoulder), light and mood.
+- Each shot prompt 25-45 English words: who (by name, exactly as in characters; ONLY characters really present at that moment), what they do, setting, framing (extreme close-up / close-up / medium / wide / low angle / over the shoulder), light and mood.
 - Vary framing every shot; use close-ups of eyes, hands, weapons, faces; make it feel like a film trailer.
 - Hanuman and vanaras have monkey faces. Ravan has ten heads. Deities are dignified and serene with traditional iconography
   (Shiva: blue-grey skin, matted hair, crescent moon, trishul; Krishna: blue skin, peacock feather; Ram: blue-green skin, bow;
@@ -82,7 +82,7 @@ def art(ep, timing, work):
         for j, sp in enumerate(line):
             p = os.path.join(d, f"shot_{i:02d}_{j}.jpg")
             if not os.path.exists(p):
-                prompt = f"{sp}\nCharacters: {meta['characters']}\n{STYLE}"
+                prompt = f"{sp}\n{_cast(meta, sp)}{STYLE}"
                 try:
                     im = scenes.draw_checked(prompt, seed + k)
                 except RuntimeError as e:
@@ -94,6 +94,15 @@ def art(ep, timing, work):
             row.append(p); k += 1
         paths.append(row)
     return meta, paths
+
+
+def _cast(meta, shot):
+    """Only the looks of characters named in this shot, so absent heroes are not drawn into it."""
+    ch = meta.get("characters")
+    if isinstance(ch, dict):
+        looks = [f"{n}: {d}" for n, d in ch.items() if n.split()[0].lower() in shot.lower()]
+        return ("Characters in this shot (draw only these): " + "; ".join(looks) + "\n") if looks else "No named characters in this shot.\n"
+    return f"Character looks for reference (draw only those named in the shot): {ch}\n"
 
 
 # ---------------------------------------------------------------- text
@@ -238,7 +247,7 @@ def render(ep, work, out_path, stills=None, meta=None, paths=None):
     for s in segs:
         for g in _groups(s["words"]): groups.append((g[0][1], g[-1][2], g))
     theme = ep.get("theme") or ""
-    brand = "कथा कोश" + (f" · {theme}" if theme else "")
+    brand = "कथा कोश" + (f" | {theme}" if theme else "")
     twist_seg = max(1, len(segs) - 2)
     twist = segs[twist_seg]["start"] if len(segs) > 2 else None
     cuts = [s["start"] for s in segs[1:]]
@@ -277,7 +286,7 @@ def render(ep, work, out_path, stills=None, meta=None, paths=None):
             spec = [(330 + k2 * 125, [(w, GOLD if k2 == len(hook_lines) - 1 else WHITE) for w in ln.split()], f2, 9) for k2, ln in enumerate(hook_lines)]
             fr = Image.alpha_composite(fr, _text_layer(spec))
         g = next((g for g in groups if g[0] - 0.05 <= t <= g[1] + 0.25), None)
-        if g and t < segs[-1]["end"] + 0.3:
+        if g and 2.4 <= t < segs[-1]["end"] + 0.3:
             spec = [(1390, [(w, GOLD if b0 <= t <= b1 + 0.08 else WHITE) for w, b0, b1 in g[2]], cap_font, 8)]
             fr = Image.alpha_composite(fr, _text_layer(spec))
         if t > dur - end_card:
