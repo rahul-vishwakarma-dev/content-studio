@@ -7,6 +7,9 @@ publish.py for the ones that are now due, committing publish_result.json back to
 """
 import json, os, subprocess, sys, datetime as dt
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from channels.big_head_tales import slots  # noqa: E402  (imported now: later checkouts of old branches lack it)
+
 def git(*a, check=True):
     return subprocess.run(["git", *a], text=True, capture_output=True, check=check).stdout.strip()
 
@@ -30,13 +33,17 @@ def main():
                             print(f"!! {film} failed in Buffer: {(st.get('error') or {}).get('message')}; rescheduling")
                             git("checkout", "-q", "-B", f"rel-{film}", ref)
                             os.remove(f"{d}/publish_result.json")
-                            taken = set()
+                            dues = []
                             for r2 in refs:
                                 f2 = r2.rsplit("/", 1)[1]
-                                try: taken.add(json.loads(git("show", f"{r2}:productions/{f2}/publish.json"))["due_at"][:10])
-                                except Exception: pass
-                            slot = now.replace(hour=13, minute=30, second=0, microsecond=0) + dt.timedelta(days=1)  # 7 PM IST
-                            while slot.strftime("%Y-%m-%d") in taken: slot += dt.timedelta(days=1)
+                                if f2 == film: continue
+                                for fn in ("publish_result.json", "publish.json"):
+                                    try:
+                                        dd = json.loads(git("show", f"{r2}:productions/{f2}/{fn}")).get("due_at")
+                                    except Exception: dd = None
+                                    if dd:
+                                        dues.append(dt.datetime.fromisoformat(dd.replace("Z", "+00:00"))); break
+                            slot = slots.next_slot(dues, now + dt.timedelta(hours=1))
                             spec = json.load(open(f"{d}/publish.json")); spec["due_at"] = slot.strftime("%Y-%m-%dT%H:%M:%SZ")
                             json.dump(spec, open(f"{d}/publish.json", "w"), indent=1, ensure_ascii=False)
                             git("add", "-A", d); git("commit", "-qm", f"Big Head Tales: {film} failed in Buffer, moved to {spec['due_at']}")

@@ -19,7 +19,6 @@ REPO = os.environ.get("BHT_REPO") or os.path.dirname(os.path.dirname(os.path.dir
 DEPTH = f" --depth={os.environ['BHT_FETCH_DEPTH']}" if os.environ.get("BHT_FETCH_DEPTH") else ""  # shallow CI clones
 STATE = os.path.expanduser("~/.bht_render_state.json")
 PY = os.path.expanduser("~/bpyenv/bin/python")
-SLOT_H, SLOT_M = 13, 30         # 13:30 UTC = 7:00 PM IST (Rahul, 17 Dec)
 MAX_AHEAD, MAX_RENDERS, STALE_S = 60, 5, 2 * 3600  # stock up to 60 days; 5 renders at once
 UTC = dt.timezone.utc
 
@@ -69,13 +68,10 @@ def scheduled_dues():
 
 
 def next_slot(dues):
-    now = dt.datetime.now(UTC)
-    s = now.replace(hour=SLOT_H, minute=SLOT_M, second=0, microsecond=0)
-    if s < now + dt.timedelta(hours=1): s += dt.timedelta(days=1)
-    # Buffer allows 1 YouTube post a day and its day is not UTC: keep 24 h from every other post
-    gap = dt.timedelta(hours=24) - dt.timedelta(minutes=1)
-    while any(abs(s - d) < gap for d in dues): s += dt.timedelta(days=1)
-    return s
+    # Buffer allows 1 YouTube post per rolling 24 h: slots.py keeps every post 24 h 10 min apart
+    sys.path.insert(0, REPO)
+    from channels.big_head_tales import slots
+    return slots.next_slot(dues, dt.datetime.now(UTC) + dt.timedelta(hours=1))
 
 
 def pick():
