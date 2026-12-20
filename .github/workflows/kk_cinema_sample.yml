@@ -1,7 +1,10 @@
 name: "Katha Kosh · cinematic look sample (no posting)"
-# Renders one episode in the proposed cinematic look (kk/cinema.py) and pushes the result to the kk-samples branch.
-# Touches nothing that posts. Manual only.
+# Renders one episode in the proposed cinematic look (kk/cinema.py) and commits the result under samples/ on the
+# branch it ran from. Touches nothing that posts.
 on:
+  push:
+    branches: ["claude/**"]
+    paths: ["kk/cinema.py", "tools/cinema_sample.py", ".github/workflows/kk_cinema_sample.yml", "samples/request.txt"]
   workflow_dispatch:
     inputs:
       episode:
@@ -14,6 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
+      EP: ${{ github.event.inputs.episode || '99_nandi_shrap' }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -31,13 +35,9 @@ jobs:
           for f in kokoro-v1.0.onnx voices-v1.0.bin; do
             [ -s "models/$f" ] || curl -sSL -o "models/$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"
           done
-      - run: python tools/cinema_sample.py --episode "${{ github.event.inputs.episode }}"
-      - name: Push to kk-samples branch
+      - run: python tools/cinema_sample.py --episode "$EP"
+      - name: Commit the sample back to this branch
+        if: github.ref != 'refs/heads/main'
         run: |
-          id="${{ github.event.inputs.episode }}"
-          mkdir -p /tmp/s && cp -r samples/"$id" /tmp/s/
           git config user.name "kathakosh-bot"; git config user.email "actions@users.noreply.github.com"
-          git fetch origin kk-samples || true
-          if git rev-parse --verify -q origin/kk-samples; then git checkout -B kk-samples origin/kk-samples; else git checkout --orphan kk-samples && git rm -rqf .; fi
-          rm -rf "$id" && cp -r /tmp/s/"$id" .
-          git add "$id" && git commit -qm "cinematic sample: $id" && git push -q origin kk-samples
+          git add -f "samples/$EP" && git commit -qm "cinematic sample: $EP" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
