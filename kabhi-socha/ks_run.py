@@ -82,6 +82,26 @@ FALLBACK_VOICE = "3AMU7jXQuQa3oRvRqUmb"   # Viraj - Expressive & Natural Storyte
 KS_MODEL = os.environ.get("KS_ELEVEN_MODEL", "eleven_turbo_v2_5")  # half the credits of multilingual v2
 
 
+def edge_voice(text, work):
+    """Free Microsoft neural Hindi voice, so a Short still goes out when ElevenLabs is unavailable."""
+    import asyncio
+    from kk import tts
+    voice_name = os.environ.get("KS_EDGE_VOICE", "hi-IN-MadhurNeural")
+    print("   voice: edge-tts", voice_name)
+    tts.EDGE_VOICE, tts.EDGE_RATE, tts.EDGE_PITCH = voice_name, os.environ.get("KS_EDGE_RATE", "+8%"), "+0Hz"
+    mp3 = os.path.join(work, "edge.mp3")
+    for attempt in range(3):
+        try:
+            bounds = asyncio.run(tts._edge_one(text, mp3)); break
+        except Exception as ex:
+            print("   edge-tts attempt", attempt + 1, "failed:", str(ex)[:120])
+            if attempt == 2: raise
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    al = tts._align(text.split(), bounds, float(out))
+    return mp3, [(w, t0, t1) for w, t0, t1 in al]
+
+
 def voice(e, work):
     """Whole script in ONE take, so tone and pitch stay the same from hook to CTA. Scene timings come from the word alignment."""
     import numpy as np, soundfile as sf
@@ -92,12 +112,24 @@ def voice(e, work):
     tts.EL_MODEL = KS_MODEL
     tts.EL_VOICE = VOICES.get(e.get("mood"), VOICES["curious"])
     print("   voice:", e.get("mood", "curious"), tts.EL_VOICE, KS_MODEL)
+    text = " ".join(says)
     try:
-        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, " ".join(says), None, None, work, hook=False)
-    except RuntimeError as ex:
-        print("   voice failed, using fallback Viraj:", str(ex)[:160])
-        tts.EL_VOICE = FALLBACK_VOICE
-        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, " ".join(says), None, None, work, hook=False)
+        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False)
+    except Exception as ex:
+        msg = str(ex)
+        print("   voice failed:", msg[:160])
+        mp3 = None
+        # An account problem (unpaid invoice, bad key, no credits) fails for every voice: don't retry ElevenLabs.
+        account = any(k in msg for k in (" 401", " 402", "payment", "quota_exceeded", "invalid_api_key"))
+        if not account:
+            try:
+                print("   retrying with fallback Viraj")
+                tts.EL_VOICE = FALLBACK_VOICE
+                mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False)
+            except Exception as ex2:
+                print("   fallback Viraj failed:", str(ex2)[:160])
+        if mp3 is None:
+            mp3, b = edge_voice(text, work)
     wav = os.path.join(work, "v.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
     a, _ = sf.read(wav)
