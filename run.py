@@ -492,9 +492,12 @@ def stock_run(max_new, budget_min):
         except Exception as ex:
             print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
         engine = json.load(open(os.path.join(work, "timing.json"))).get("engine")
-        if engine != "eleven":   # don't lock in a stand-in voice days early; the post run tries ElevenLabs again
+        # Voices a stocked reel may carry (KK_STOCK_VOICES). Default: any, because the free ElevenLabs keys can't use the
+        # Katha Kosh library voice (Dec 2026), so a post made at the slot would get the same stand-in voice anyway.
+        allowed = [x.strip() for x in os.environ.get("KK_STOCK_VOICES", "eleven,gemini,edge,kokoro").split(",") if x.strip()]
+        if engine not in allowed:
             print(f"::warning::{e['id']}: voice came from {engine}, not stocking it; stopping this run"); break
-        stock.put(STOCK_CH, e["id"], stock_key(e), stock_files(work, out), slot=slot_dt(e).isoformat(), title=e["title"])
+        stock.put(STOCK_CH, e["id"], stock_key(e), stock_files(work, out), slot=slot_dt(e).isoformat(), title=e["title"], voice=engine)
         made += 1
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
         gh.write(f"made={made}\nready={len(ready) + made}\nupcoming={len(todo)}\n")
