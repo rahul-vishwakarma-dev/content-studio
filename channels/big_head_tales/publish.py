@@ -14,11 +14,8 @@ from kk import buffer, media_host, temp_host  # noqa: E402
 
 CHANNEL = "Big Head Tales"
 STOCK_DAYS = 6  # only Shorts due within this many days go into Buffer (free plan: max 10 queued posts)
-# Buffer free plan: 1 YouTube post per channel per day, and its "day" is not UTC (17 Dec 2026 a post failed with
-# "daily posting limit" 14.5 h after the one before). Posts at least 24 h apart always fall on different days in
-# every time zone, so every post keeps that gap from every other Big Head Tales post, sent or scheduled.
-MIN_GAP = datetime.timedelta(hours=24) - datetime.timedelta(minutes=1)
-SLOT_H, SLOT_M = 13, 30  # 13:30 UTC = 7:00 PM IST (Rahul, 17 Dec: one Short a day at 7 PM)
+# Buffer free plan: 1 YouTube post per channel per rolling 24 h. Slot spacing lives in slots.py (shared with
+# render_next.py and release_stock.py).
 
 
 def other_dues(film):
@@ -37,14 +34,12 @@ def other_dues(film):
 
 
 def safe_due(film, due_at, now):
-    """The time to post: due_at if it is ahead and 24 h clear of every other post, else the next 13:30 UTC (7 PM IST) slot that is."""
-    others = other_dues(film)
-    clear = lambda t: t >= now + datetime.timedelta(minutes=5) and all(abs(t - o) >= MIN_GAP for o in others)
-    if due_at and clear(due_at): return due_at
-    s = now.replace(hour=SLOT_H, minute=SLOT_M, second=0, microsecond=0)
-    while not clear(s): s += datetime.timedelta(days=1)
-    print(f"LIMIT GUARD: {due_at and due_at.isoformat()} is too close to another post or past, using {s.isoformat()}")
-    return s
+    """The time to post: due_at if it is ahead and GAP clear of every other post, else the next free evening slot."""
+    from channels.big_head_tales import slots
+    t = slots.accept(due_at, other_dues(film), now)
+    if t != due_at:
+        print(f"LIMIT GUARD: {due_at and due_at.isoformat()} is too close to another post or past, using {t.isoformat()}")
+    return t
 
 
 def main(film):
