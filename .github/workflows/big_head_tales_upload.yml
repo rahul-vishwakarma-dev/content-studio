@@ -29,6 +29,7 @@ jobs:
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }   # r2.py stash rewrites the film commit, so it needs the parent
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests boto3
@@ -43,7 +44,7 @@ jobs:
           F="${{ inputs.film }}"; [ -n "$F" ] || F="${GITHUB_REF_NAME##*/}"
           echo "FILM=$F" >> "$GITHUB_ENV"; echo "film: $F"
       - name: Move the video to Cloudflare R2 (keeps the repo small)
-        if: github.event_name == 'push'
+        if: github.event_name != 'schedule'   # push, or started by the render workflow (does nothing if already moved)
         run: |
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           python channels/big_head_tales/r2.py stash "$FILM"
@@ -58,5 +59,6 @@ jobs:
           cp upload_log.txt "productions/$FILM/last_upload_log.txt" || true
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           git add "productions/$FILM/last_upload_log.txt" || true
+          git add "productions/$FILM/publish.json" || true  # due_at may be moved by the 24 h limit guard
           [ -f "productions/$FILM/publish_result.json" ] && git add "productions/$FILM/publish_result.json"
           git diff --cached --quiet || (git commit -qm "Big Head Tales: upload result for $FILM" && git push -q origin HEAD:${{ github.ref_name }})

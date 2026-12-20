@@ -36,15 +36,34 @@ def stash(film):
     spec = json.load(open(f"{d}/publish.json"))
     spec["video_url"] = os.environ["R2_PUBLIC_BASE"].rstrip("/") + f"/bht/{film}/upload.mp4"
     json.dump(spec, open(f"{d}/publish.json", "w"), indent=1, ensure_ascii=False)
-    # rewrite the branch's single film commit without the mp4, so the video never stays in git history
-    git = lambda *a: subprocess.run(["git", *a], check=True, text=True, capture_output=True).stdout
-    msg = git("log", "-1", "--format=%s")
-    os.remove(mp4)
-    git("reset", "-q", "--soft", "HEAD~1"); git("rm", "-q", "--cached", "--ignore-unmatch", mp4)
-    git("add", f"{d}/publish.json"); git("commit", "-qm", msg.strip() + " (video in R2)")
-    branch = os.environ["GITHUB_REF_NAME"]
-    git("push", "-q", "-f", "origin", f"HEAD:refs/heads/{branch}")
     print("video_url:", spec["video_url"])
+    os.remove(mp4)
+    save_branch(film, mp4)
+
+
+def save_branch(film, mp4):
+    """Commit the R2 link and drop the mp4 from the branch. Never stops the run: the Buffer step comes next and
+    already reads video_url from the working tree; a failed commit only means the next push uploads to R2 again."""
+    d = f"productions/{film}"
+    git = lambda *a: subprocess.run(["git", *a], check=True, text=True, capture_output=True).stdout.strip()
+    branch = os.environ.get("GITHUB_REF_NAME") or git("rev-parse", "--abbrev-ref", "HEAD")
+    try:
+        # the branch's own film commit added the mp4 (fresh render): rewrite it so the video never stays in history.
+        # Needs the parent commit, so the workflow checks out with fetch-depth 2.
+        added = subprocess.run(["git", "rev-parse", "-q", "--verify", "HEAD~1"], capture_output=True).returncode == 0 \
+            and mp4 in git("diff-tree", "--no-commit-id", "--name-only", "--diff-filter=A", "-r", "HEAD").split()
+        if added:
+            msg = git("log", "-1", "--format=%s")
+            git("reset", "-q", "--soft", "HEAD~1"); git("rm", "-q", "--cached", "--ignore-unmatch", mp4)
+            git("add", f"{d}/publish.json"); git("commit", "-qm", msg + " (video in R2)")
+            git("push", "-q", "-f", "origin", f"HEAD:refs/heads/{branch}")
+        else:  # older or hand-edited branch: a plain commit on top
+            git("rm", "-q", "--cached", "--ignore-unmatch", mp4); git("add", f"{d}/publish.json")
+            git("commit", "-qm", f"Big Head Tales: {film} video moved to R2")
+            git("push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+        print("branch updated:", "film commit rewritten" if added else "new commit")
+    except subprocess.CalledProcessError as e:
+        print("!! could not update the branch (the post still goes out with the R2 link):", (e.stderr or "")[-400:])
 
 
 def delete(film):

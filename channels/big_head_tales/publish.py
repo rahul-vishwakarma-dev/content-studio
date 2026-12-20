@@ -2,7 +2,7 @@
 
 Reads productions/<film>/publish.json:
   {"video": "productions/<film>/upload.mp4", "title": "...", "description": "...",
-   "privacy": "public", "due_at": "2026-12-16T13:30:00Z" (optional; omit = in 10 minutes)}
+   "privacy": "public", "due_at": "2026-12-16T13:30:00Z" (optional; omit = next free 13:30 UTC slot)}
 Re-running after a post only prints its Buffer status (handy to get the YouTube link).
 Writes productions/<film>/publish_result.json. If that file already says it was posted or scheduled,
 it does nothing, so a re-run or a re-push never posts the same film twice.
@@ -14,11 +14,39 @@ from kk import buffer, media_host, temp_host  # noqa: E402
 
 CHANNEL = "Big Head Tales"
 STOCK_DAYS = 6  # only Shorts due within this many days go into Buffer (free plan: max 10 queued posts)
+# Buffer free plan: 1 YouTube post per channel per rolling 24 h. Slot spacing lives in slots.py (shared with
+# render_next.py and release_stock.py).
+
+
+def other_dues(film):
+    """due_at of every other Big Head Tales post (publish branches), from publish_result.json or publish.json."""
+    from channels.big_head_tales import render_next as rn
+    rn.fetch("publish/big-head-tales/")
+    out = []
+    for b in rn.branches("publish/big-head-tales/"):
+        if b == film: continue
+        for f in ("publish_result.json", "publish.json"):
+            try: d = json.loads(rn.sh(f"git show origin/publish/big-head-tales/{b}:productions/{b}/{f}", check=False)).get("due_at")
+            except Exception: d = None
+            if d:
+                out.append(datetime.datetime.fromisoformat(d.replace("Z", "+00:00"))); break
+    return out
+
+
+def safe_due(film, due_at, now):
+    """The time to post: due_at if it is ahead and GAP clear of every other post, else the next free evening slot."""
+    from channels.big_head_tales import slots
+    t = slots.accept(due_at, other_dues(film), now)
+    if t != due_at:
+        print(f"LIMIT GUARD: {due_at and due_at.isoformat()} is too close to another post or past, using {t.isoformat()}")
+    return t
 
 
 def main(film):
     d = os.path.join("productions", film)
     spec = json.load(open(os.path.join(d, "publish.json")))
+    if spec.get("manual"):
+        print("manual: this film is posted another way (see publish_cancelled.json), not sending it to Buffer"); return
     res_path = os.path.join(d, "publish_result.json")
     if os.path.exists(res_path):
         old = json.load(open(res_path))
@@ -54,9 +82,12 @@ def main(film):
     due = spec.get("due_at")
     now = datetime.datetime.now(datetime.timezone.utc)
     due_at = datetime.datetime.fromisoformat(due.replace("Z", "+00:00")) if due else None
-    if not due_at or due_at < now + datetime.timedelta(minutes=5):
-        # always schedule (not "share now"), so the Buffer post id is saved at once and can never be posted twice
-        due_at = now + datetime.timedelta(minutes=10)
+    # always schedule (not "share now"), so the Buffer post id is saved at once and can never be posted twice
+    due_at = safe_due(film, due_at, now)
+    if due_at > now + datetime.timedelta(days=STOCK_DAYS):
+        print(f"STOCKED: next free slot {due_at.isoformat()} is more than {STOCK_DAYS} days away")
+        spec["due_at"] = due_at.strftime("%Y-%m-%dT%H:%M:%SZ"); json.dump(spec, open(os.path.join(d, "publish.json"), "w"), indent=2)
+        return
     result = buffer.publish_youtube(url, spec["title"], spec["description"], channel=CHANNEL,
                                     privacy=spec.get("privacy", "public"), due_at=due_at, wait=1500)
     print("result:", result)
