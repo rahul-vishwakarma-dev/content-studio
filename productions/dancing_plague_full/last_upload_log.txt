@@ -1,2 +1,2 @@
-public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/0ebafabd-d7be-477c-b1e1-2f120497717e.mp4
-result: buffer-scheduled:6b23ec73cd1a9ed4d8b8d060
+public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/bht/dancing_plague_full/upload.mp4
+result: buffer-scheduled:6b2794e3ba690c34a13081a8
