@@ -1,2 +1,2 @@
-public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/698fc31c-6214-4ade-9e49-c51f085d1599.mp4
-result: buffer-scheduled:6b23b360048c522fefc3905e
+public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/bht/sticky_rice_wall/upload.mp4
+result: buffer-scheduled:6b278ca08853afb10b1892bd
