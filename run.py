@@ -238,7 +238,12 @@ def main():
     ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--stills", nargs="*", type=float)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--stock", action="store_true", help="render upcoming reels ahead into R2")
+    ap.add_argument("--stock-max", type=int, default=int(os.environ.get("KK_STOCK_PER_RUN", "3")))
+    ap.add_argument("--stock-budget", type=float, default=float(os.environ.get("KK_STOCK_BUDGET_MIN", "60")))
     a = ap.parse_args()
+    if a.stock:
+        return stock_run(a.stock_max, a.stock_budget)
     st = load_state()
 
     if a.episode and a.check:  # a manual run of a named episode is always due
@@ -302,18 +307,10 @@ def do_episode(ep, platforms, st, a):
     puppet = os.environ.get("KK_LOOK", "puppet") == "puppet" and not ep.get("prebuilt")
     if ep.get("prebuilt") and not a.stills:
         out = os.path.join(ROOT, ep["prebuilt"])
+    elif puppet and not a.dry_run and a.stills is None and stock_fetch(ep, work, out):
+        print("Look: 2D puppet (rendered ahead, from R2)")
     elif puppet:
-        # approved look (21 Nov 2026): flat 2D cut-out puppets drawn in code (katha-puppet/), voice from kk.tts
-        tts.synth(ep, work, os.environ.get("KK_MODELS", os.path.join(ROOT, "models")))
-        pdir = os.path.join(ROOT, "katha-puppet")
-        subprocess.run([sys.executable, os.path.join(pdir, "prep.py"), ep["id"], "--work", work], check=True)
-        r = ["npx", "remotion"]
-        subprocess.run(r + ["render", "src/index.ts", "Katha", out, "--concurrency=100%", "--crf=20", "--log=error"], cwd=pdir, check=True)
-        vc = os.path.join(work, "cover_vertical.jpg")
-        subprocess.run(r + ["still", "src/index.ts", "Cover", vc, "--image-format=jpeg", "--jpeg-quality=92", "--log=error"], cwd=pdir, check=True)
-        from PIL import Image
-        im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, 600, 1280, 1320))
-        hp = os.path.join(work, "cover_landscape.jpg"); bg.save(hp, quality=90)
+        render_puppet(ep, work, out)
         print("Look: 2D puppet")
     else:
         models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
@@ -416,6 +413,91 @@ def do_episode(ep, platforms, st, a):
     if errors:
         print("\n".join(["Problems:"] + errors))
     return done, hard
+
+
+# ---------------------------------------------------------------- 2D puppet render + render-ahead stock (R2)
+def render_puppet(ep, work, out):
+    """Approved look (21 Nov 2026): flat 2D cut-out puppets drawn in code (katha-puppet/), voice from kk.tts.
+    Writes the reel to `out` and cover_vertical.jpg / cover_landscape.jpg to `work`."""
+    from kk import tts
+    tts.synth(ep, work, os.environ.get("KK_MODELS", os.path.join(ROOT, "models")))
+    pdir = os.path.join(ROOT, "katha-puppet")
+    subprocess.run([sys.executable, os.path.join(pdir, "prep.py"), ep["id"], "--work", work], check=True)
+    r = ["npx", "remotion"]
+    subprocess.run(r + ["render", "src/index.ts", "Katha", out, "--concurrency=100%", "--crf=20", "--log=error"], cwd=pdir, check=True)
+    vc = os.path.join(work, "cover_vertical.jpg")
+    subprocess.run(r + ["still", "src/index.ts", "Cover", vc, "--image-format=jpeg", "--jpeg-quality=92", "--log=error"], cwd=pdir, check=True)
+    from PIL import Image
+    im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, 600, 1280, 1320))
+    bg.save(os.path.join(work, "cover_landscape.jpg"), quality=90)
+
+
+STOCK_CH = "kk"
+STOCK_DAYS = float(os.environ.get("KK_STOCK_DAYS", "5"))
+STOCK_VERSION = "1"   # bump when kk/tts.py or the voice settings change the sound, so stocked reels are made again
+
+
+def stock_key(ep):
+    """Everything that shows up in the reel (what prep.py reads, with the enriched CTA line) + the puppet code."""
+    from studio import stock
+    look = {k: ep.get(k) for k in ("segments", "title", "subtitle", "hero", "heroItem", "cta_title", "cta_line", "part",
+                                   "series_name", "theme", "art", "cover", "palette")}
+    return stock.key_of(look, STOCK_VERSION, os.environ.get("KK_TTS", ""),
+                        stock.tree_key(os.path.join(ROOT, "katha-puppet"), ["src", "prep.py", "director.py", "bed.py"]))
+
+
+def stock_files(work, out):
+    return {"video.mp4": out, "cover_vertical.jpg": os.path.join(work, "cover_vertical.jpg"),
+            "cover_landscape.jpg": os.path.join(work, "cover_landscape.jpg")}
+
+
+def stock_fetch(ep, work, out):
+    from studio import stock
+    return stock.fetch(STOCK_CH, ep["id"], stock_key(ep), stock_files(work, out))
+
+
+def stock_run(max_new, budget_min):
+    """Render upcoming reels ahead (soonest first) into R2, so the posting runs only upload. Drops posted ones."""
+    import time
+    from studio import stock
+    if not stock.can_write():
+        print("R2 not configured: nothing to stock"); return
+    if os.environ.get("KK_LOOK", "puppet") != "puppet":
+        print("Stock only covers the 2D puppet look"); return
+    st, now, t0 = load_state(), now_ist(), time.time()
+    have = {ep: m for (_, ep), m in stock.listing(STOCK_CH).items()}
+    eps = episodes(); order = sorted(eps.values(), key=slot_dt)
+    for ep_id in have:   # slot passed 2+ days ago (kept as a fallback copy until then) or episode removed
+        e = eps.get(ep_id)
+        if not e or now - slot_dt(e) > datetime.timedelta(days=2):
+            stock.delete(STOCK_CH, ep_id)
+    todo = []
+    for e in order:
+        if e.get("prebuilt") or e["id"] in st or not (now + LEAD + datetime.timedelta(hours=1) < slot_dt(e) <= now + datetime.timedelta(days=STOCK_DAYS)):
+            continue
+        if not e.get("opt") and slot_dt(e) - now > datetime.timedelta(hours=36):   # the nightly optimiser may still tighten the script
+            continue
+        todo.append(enrich(e))
+    ready = [e["id"] for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
+    print(f"Katha Kosh stock: {len(ready)}/{len(todo)} upcoming reels ready (window {STOCK_DAYS:g} days)")
+    made = 0
+    for e in todo:
+        if e["id"] in ready: continue
+        if made >= max_new or (time.time() - t0) / 60 > budget_min: break
+        print(f"\n== stocking {e['id']} ({e['date']} {e.get('slot', 'pm')}) {e['title']}")
+        work = os.path.join(ROOT, "build", e["id"]); os.makedirs(work, exist_ok=True)
+        out = os.path.join(ROOT, "build", f"katha_kosh_{e['id']}.mp4")
+        try:
+            render_puppet(e, work, out)
+        except Exception as ex:
+            print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
+        engine = json.load(open(os.path.join(work, "timing.json"))).get("engine")
+        if engine != "eleven":   # don't lock in a stand-in voice days early; the post run tries ElevenLabs again
+            print(f"::warning::{e['id']}: voice came from {engine}, not stocking it; stopping this run"); break
+        stock.put(STOCK_CH, e["id"], stock_key(e), stock_files(work, out), slot=slot_dt(e).isoformat(), title=e["title"])
+        made += 1
+    with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:
+        gh.write(f"made={made}\nready={len(ready) + made}\nupcoming={len(todo)}\n")
 
 
 if __name__ == "__main__":

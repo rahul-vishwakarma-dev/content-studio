@@ -86,7 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ inputs.dry_run && github.ref_name || 'main' }}" }   # latest main (prevents double posts); a test run uses the branch it was started from
-      - name: Write + fact-check new episodes if under 5 days queued
+      - name: Write + fact-check new episodes if under 15 days queued
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -94,7 +94,7 @@ jobs:
         run: |
           pip install -q requests
           if [ "${{ inputs.dry_run }}" = "true" ]; then python3 -u kabhi-socha/auto_topics.py --dry --batch 2; exit 0; fi
-          python3 -u kabhi-socha/auto_topics.py --min-days 5 --batch 4   # small batches every 4 h: spreads free AI quota over the day
+          python3 -u kabhi-socha/auto_topics.py --min-days 15 --batch 4   # 15 days queued so stock.yml can keep ~2 weeks rendered; small batches every 4 h: spreads free AI quota over the day
       - name: Save new episodes
         run: |
           [ -n "$(git status --porcelain kabhi-socha/episodes)" ] || exit 0
@@ -110,6 +110,12 @@ jobs:
     timeout-minutes: 40
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
@@ -118,8 +124,8 @@ jobs:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
-      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
       KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'buffer,bundle' }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # Shorts rendered ahead by stock.yml are posted from here
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ inputs.dry_run && github.ref_name || 'main' }}" }   # latest main (prevents double posts); a test render uses its own branch

@@ -1,0 +1,153 @@
+name: "Render ahead · stock ready videos in R2"
+run-name: "Render ahead · ${{ inputs.channel || 'scheduled' }}"
+# Renders upcoming episodes ahead of their slot on free GitHub runners (the repo is public) and keeps them in the R2 bucket
+# (stock/<channel>/<episode>/). The posting workflows (daily.yml, kabhi_socha.yml) use a stocked video when its key still
+# matches the episode, so a post only uploads; if nothing is stocked they render as before. See studio/stock.py.
+#   Kabhi Socha  KS_STOCK_DAYS (default 14) days ahead, 2 Shorts a run at most
+#   Katha Kosh   KK_STOCK_DAYS (default 5) days ahead, 3 reels a run at most (only scripts the nightly optimiser finished)
+# Voice is cached in assets/voice and committed, so a re-render never pays ElevenLabs twice. Keys: the shared pool (studio/keys.py).
+# Big Head Tales already renders ahead in big_head_tales_render.yml (READY films -> stocked publish branches).
+on:
+  schedule:
+    - cron: "41 */2 * * *"   # every 2 h: top up both channels
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel to stock"
+        type: choice
+        default: both
+        options: [both, kabhi-socha, katha-kosh, list]
+      max:
+        description: "Most videos to render this run (0 = default)"
+        default: "0"
+permissions: { contents: write }
+
+jobs:
+  list:
+    name: What is stocked
+    if: inputs.channel == 'list'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q boto3 && python -m studio.stock list | tee -a "$GITHUB_STEP_SUMMARY"
+
+  kabhi-socha:
+    name: Kabhi Socha stock
+    if: github.event_name == 'schedule' || inputs.channel == 'both' || inputs.channel == 'kabhi-socha'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    concurrency: { group: stock-kabhi-socha, cancel-in-progress: false }
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+      KS_STOCK_DAYS: ${{ vars.KS_STOCK_DAYS || '14' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm, cache-dependency-path: kabhi-socha/remotion/package-lock.json }
+      - name: Install (ffmpeg, Python, Remotion)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q -r requirements.txt boto3
+          cd kabhi-socha/remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Render upcoming Shorts into R2
+        id: run
+        run: |
+          M="${{ inputs.max }}"; ARGS=""; [ -n "$M" ] && [ "$M" != "0" ] && ARGS="--stock-max $M"
+          python -u kabhi-socha/ks_run.py --stock $ARGS
+      - name: Summary
+        if: always()
+        run: |
+          echo "Kabhi Socha stock: ${{ steps.run.outputs.ready || '?' }} of ${{ steps.run.outputs.upcoming || '?' }} upcoming Shorts ready (${{ steps.run.outputs.made || 0 }} new)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save voice cache
+        if: always()
+        run: |
+          [ -n "$(git status --porcelain assets/voice)" ] || exit 0
+          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git add assets/voice; git commit -qm "Kabhi Socha: voice cache for stocked Shorts"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
+
+  katha-kosh:
+    name: Katha Kosh stock
+    if: github.event_name == 'schedule' || inputs.channel == 'both' || inputs.channel == 'katha-kosh'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    concurrency: { group: stock-katha-kosh, cancel-in-progress: false }
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+      KK_STOCK_DAYS: ${{ vars.KK_STOCK_DAYS || '5' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: System packages (ffmpeg, Devanagari fonts, text shaping)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core libfribidi0 libharfbuzz0b
+      - name: Python packages
+        run: pip install -r requirements.txt boto3
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm, cache-dependency-path: katha-puppet/package-lock.json }
+      - name: Puppet renderer (Remotion)
+        run: cd katha-puppet && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Cache voice models
+        uses: actions/cache@v4
+        with: { path: models, key: kokoro-v1.0 }
+      - name: Download voice models
+        run: |
+          mkdir -p models
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            [ -s "models/$f" ] || curl -sSL -o "models/$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"
+          done
+      - name: Render upcoming reels into R2
+        id: run
+        run: |
+          M="${{ inputs.max }}"; ARGS=""; [ -n "$M" ] && [ "$M" != "0" ] && ARGS="--stock-max $M"
+          python -u run.py --stock $ARGS
+      - name: Summary
+        if: always()
+        run: |
+          echo "Katha Kosh stock: ${{ steps.run.outputs.ready || '?' }} of ${{ steps.run.outputs.upcoming || '?' }} upcoming reels ready (${{ steps.run.outputs.made || 0 }} new)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save voice cache
+        if: always()
+        run: |
+          [ -n "$(git status --porcelain assets/voice)" ] || exit 0
+          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git add assets/voice; git commit -qm "Katha Kosh: voice cache for stocked reels"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
