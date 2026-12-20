@@ -121,7 +121,7 @@ jobs:
       KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'buffer,bundle' }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
+        with: { ref: "${{ inputs.dry_run && github.ref_name || 'main' }}" }   # latest main (prevents double posts); a test render uses its own branch
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - uses: actions/setup-node@v4
