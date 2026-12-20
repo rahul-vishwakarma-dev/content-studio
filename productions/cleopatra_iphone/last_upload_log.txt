@@ -1,2 +1,2 @@
-public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/f1861e57-2309-4e23-8baf-c3d8ac5db32b.mp4
-result: buffer-scheduled:6b23b3b8bb8cf39572ff7a20
+public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/bht/cleopatra_iphone/upload.mp4
+result: buffer-scheduled:6b278ab58853afb10b17b5cc
