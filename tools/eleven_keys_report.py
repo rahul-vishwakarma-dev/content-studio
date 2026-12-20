@@ -32,7 +32,7 @@ def sub(key):
     reset = j.get("next_character_count_reset_unix")
     return {"tier": j.get("tier"), "status": j.get("status"), "used": j.get("character_count"), "limit": j.get("character_limit"),
             "left": (j.get("character_limit") or 0) - (j.get("character_count") or 0),
-            "resets": datetime.datetime.utcfromtimestamp(reset).strftime("%Y-%m-%d") if reset else None,
+            "resets": datetime.datetime.fromtimestamp(reset, datetime.timezone.utc).strftime("%Y-%m-%d") if reset else None,
             "can_extend": j.get("can_extend_character_limit")}
 
 
@@ -51,7 +51,7 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(out, exist_ok=True)
     names = sorted(n for n in os.environ if n.startswith("ELEVENLABS_API_KEY") and os.environ[n].strip())
-    report = {"at": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z", "keys": {}, "pool": {}}
+    report = {"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "keys": {}, "pool": {}}
     for n in names:
         k = os.environ[n].strip(); s = sub(k); s["voices"] = {}
         if "error" not in s and (s.get("left") or 0) >= 50:

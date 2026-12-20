@@ -5,9 +5,6 @@ run-name: "ElevenLabs key report · ${{ github.event_name }}"
 # to the branch eleven-key-report. Run by hand from the Actions tab.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/eleven-key-pool"]
-    paths: ["tools/eleven_keys_report.py", ".github/workflows/eleven_keys.yml"]
 concurrency: { group: "eleven-key-report", cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
