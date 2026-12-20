@@ -5,7 +5,7 @@ run-name: "Render ahead · ${{ inputs.channel || 'scheduled' }}"
 # matches the episode, so a post only uploads; if nothing is stocked they render as before. See studio/stock.py.
 #   Kabhi Socha  KS_STOCK_DAYS (default 14) days ahead, 2 Shorts a run at most
 #   Katha Kosh   KK_STOCK_DAYS (default 5) days ahead, 3 reels a run at most (only scripts the nightly optimiser finished)
-# Voice is cached in assets/voice and committed, so a re-render never pays ElevenLabs twice.
+# Voice is cached in assets/voice and committed, so a re-render never pays ElevenLabs twice. Keys: the shared pool (studio/keys.py).
 # Big Head Tales already renders ahead in big_head_tales_render.yml (READY films -> stocked publish branches).
 on:
   schedule:
@@ -46,6 +46,11 @@ jobs:
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
@@ -92,6 +97,12 @@ jobs:
     concurrency: { group: stock-katha-kosh, cancel-in-progress: false }
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
