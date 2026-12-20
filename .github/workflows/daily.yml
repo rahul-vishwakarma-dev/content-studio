@@ -190,6 +190,7 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # reels rendered ahead by stock.yml are fetched from here
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)

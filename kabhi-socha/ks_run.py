@@ -122,6 +122,8 @@ def voice(e, work):
         except Exception as ex:
             print(f"   ElevenLabs voice {vid} failed on every key:", str(ex)[:200])
     if mp3 is None:
+        global VOICE_USED
+        VOICE_USED = "edge"
         mp3, b = edge_voice(text, work)
     wav = os.path.join(work, "v.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
@@ -267,6 +269,12 @@ def props(e, words, bounds, dur):
 
 
 def public_link(e, mp4):
+    try:
+        from studio import stock   # a stocked Short is already on a public URL Buffer can fetch
+        if stock.ready(STOCK_CH, e.get("id", ""), stock_key(e)) if e.get("scenes") else None:
+            return stock.url(STOCK_CH, e["id"], "video.mp4")
+    except Exception as ex:
+        print("  stock link unavailable:", str(ex)[:120])
     if os.environ.get("MEDIA_REPO_TOKEN"):
         from kk import media_host
         return media_host.public_url({"id": "ks-" + e["id"], "title": e["title"]}, mp4)
@@ -292,10 +300,75 @@ def render(pub, prop_path, out_mp4, out_cover):
     subprocess.run(base + ["still", "src/index.ts", "Cover", out_cover, f"--props={prop_path}", "--image-format=jpeg", "--jpeg-quality=92", "--log=error"] + extra, cwd=REM, check=True, env=env)
 
 
+def make(e, work, mp4, cover):
+    """Voice -> photos -> mix -> Remotion: the finished Short and its cover."""
+    pub = os.path.join(REM, "public")
+    words, bounds, dur = voice(e, work); print(f"  voice {dur:.1f}s, {len(words)} words")
+    images(e, pub)
+    p, cuts, punches = props(e, words, bounds, dur)
+    mix(work, pub, dur, cuts, punches)
+    pp = os.path.join(work, "props.json"); json.dump(p, open(pp, "w"), ensure_ascii=False)
+    render(pub, pp, mp4, cover); print("  rendered", mp4)
+    shutil.copytree(os.path.join(pub, "img"), os.path.join(work, "scenes"), dirs_exist_ok=True)
+
+
+# ---------------------------------------------------------------- render ahead (stock in R2)
+VOICE_USED = "eleven"   # set to "edge" when the free voice had to stand in
+STOCK_CH = "ks"
+STOCK_DAYS = float(os.environ.get("KS_STOCK_DAYS", "12"))
+STOCK_VERSION = "1"   # bump when ks_run's voice/image/mix code changes the picture or sound, so stocked Shorts are made again
+
+
+def stock_key(e):
+    from studio import stock
+    look = {k: e.get(k) for k in ("scenes", "cover", "cover_scene", "mood", "title")}
+    return stock.key_of(look, STOCK_VERSION, KS_MODEL, stock.tree_key(REM, ["src"]))
+
+
+def stock_run(max_new, budget_min):
+    """Render upcoming Shorts that aren't stocked yet (soonest first) and keep them in R2; drop posted ones."""
+    from studio import stock
+    if not stock.can_write():
+        print("R2 not configured: nothing to stock"); return
+    st, now, t0 = state(), datetime.datetime.now(IST), time.time()
+    have = {ep: m for (_, ep), m in stock.listing(STOCK_CH).items()}
+    eps = episodes()
+    for ep_id, m in have.items():   # posted (kept 2 days as a fallback copy) or retired: free the space
+        posted = st.get(ep_id, {}).get("posted_at")
+        old = posted and datetime.datetime.fromisoformat(posted) < datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)
+        if ep_id not in eps or old:
+            stock.delete(STOCK_CH, ep_id)
+    todo = [e for e in sorted(eps.values(), key=slot) if e["id"] not in st
+            and now + LEAD + datetime.timedelta(hours=1) < slot(e) <= now + datetime.timedelta(days=STOCK_DAYS)]
+    ready = [e for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
+    print(f"Kabhi Socha stock: {len(ready)}/{len(todo)} upcoming Shorts ready (window {STOCK_DAYS:g} days)")
+    made = 0
+    for e in todo:
+        if e in ready: continue
+        if made >= max_new or (time.time() - t0) / 60 > budget_min: break
+        print(f"== stocking {e['id']}  ({e['date']} {e.get('time_ist')})  {e['title']}")
+        work = os.path.join(REPO, "build", "ks_" + e["id"]); os.makedirs(work, exist_ok=True)
+        mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")
+        try:
+            make(e, work, mp4, cover)
+        except Exception as ex:
+            print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
+        if VOICE_USED != "eleven":   # don't lock in the stand-in voice two weeks early; the post run tries ElevenLabs again
+            print(f"::warning::{e['id']}: ElevenLabs unavailable, not stocking a free-voice Short; stopping this run"); break
+        stock.put(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover}, slot=slot(e).isoformat(), title=e["title"])
+        made += 1
+    gh_out(made=made, ready=len(ready) + made, upcoming=len(todo))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true"); ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--stock", action="store_true", help="render upcoming Shorts ahead into R2")
+    ap.add_argument("--stock-max", type=int, default=int(os.environ.get("KS_STOCK_PER_RUN", "2")))
+    ap.add_argument("--stock-budget", type=float, default=float(os.environ.get("KS_STOCK_BUDGET_MIN", "70")))
     a = ap.parse_args()
+    if a.stock:
+        return stock_run(a.stock_max, a.stock_budget)
     st = state()
     if a.episode == "buffer-check":
         from kk import buffer
@@ -327,16 +400,15 @@ def main():
         print("due:", e["id"] if e else "nothing"); return
     if not e: print("nothing due"); return
     print(f"== {e['id']}  ({e['date']} {e.get('time_ist')})  {e['title']}")
-    work = os.path.join(REPO, "build", "ks_" + e["id"]); pub = os.path.join(REM, "public")
+    work = os.path.join(REPO, "build", "ks_" + e["id"])
     os.makedirs(work, exist_ok=True)
-    words, bounds, dur = voice(e, work); print(f"  voice {dur:.1f}s, {len(words)} words")
-    images(e, pub)
-    p, cuts, punches = props(e, words, bounds, dur)
-    mix(work, pub, dur, cuts, punches)
-    pp = os.path.join(work, "props.json"); json.dump(p, open(pp, "w"), ensure_ascii=False)
     mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")
-    render(pub, pp, mp4, cover); print("  rendered", mp4)
-    shutil.copytree(os.path.join(pub, "img"), os.path.join(work, "scenes"), dirs_exist_ok=True)
+    stocked = False
+    if not a.dry_run:
+        from studio import stock   # rendered ahead by the stock workflow: just upload it
+        stocked = stock.fetch(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover})
+    if not stocked:
+        make(e, work, mp4, cover)
     gh_out(video=mp4, cover=cover, episode=e["id"], scenes=os.path.join(work, "scenes"))
     if a.dry_run: print("  dry run: not posting"); return
     url, used, errs = None, None, []
