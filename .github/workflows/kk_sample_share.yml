@@ -1,0 +1,30 @@
+name: "Katha Kosh · share a look sample to R2 (no posting)"
+# Uploads samples/<episode>/video.mp4 from the branch it runs on to R2 (kk-samples/<episode>-<sha>.mp4) and prints the
+# public link, so a sample can be watched before deciding. Posts nothing anywhere.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["samples/share.txt", ".github/workflows/kk_sample_share.yml"]
+jobs:
+  share:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q boto3
+      - run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "channels/big_head_tales")
+          import r2
+          if not r2.enabled(): sys.exit("R2 secrets/variable missing")
+          ep = open("samples/share.txt").read().split()[0]
+          key = f"kk-samples/{ep}-{os.environ['GITHUB_SHA'][:7]}.mp4"
+          r2.client().upload_file(f"samples/{ep}/video.mp4", r2.BUCKET, key, ExtraArgs={"ContentType": "video/mp4"})
+          print("SAMPLE_URL=" + os.environ["R2_PUBLIC_BASE"].rstrip("/") + "/" + key)
+          PY
