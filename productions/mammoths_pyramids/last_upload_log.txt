@@ -1,2 +1,2 @@
-public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/957961ee-0661-44c8-812f-f74a1662edb3.mp4
-result: buffer-scheduled:6b26f3dc425e7504c45e3533
+public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/bht/mammoths_pyramids/upload.mp4
+result: buffer-scheduled:6b27bf55425e7504c49fe8d8
