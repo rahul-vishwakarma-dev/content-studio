@@ -1,7 +1,7 @@
 name: "Big Head Tales · voice for VOICE-PENDING films"
 run-name: "Big Head Tales voice · ${{ github.event_name }}"
 # Films whose prep finished but whose voice waited for ElevenLabs credits (film/<id>, last commit "VOICE-PENDING: ...")
-# get their voice here with ELEVENLABS_API_KEY_2 as soon as the key has enough credits (free plan: monthly reset),
+# get their voice here from the shared ElevenLabs key pool (key 2 first, then every other key) once one has the credits,
 # then a "READY:" commit; the render workflow (every 2 h) renders and schedules them. No Claude session needed.
 on:
   schedule:
@@ -16,7 +16,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
       MAX_FILMS: ${{ inputs.max_films || '40' }}
     steps:
       - uses: actions/checkout@v4
@@ -28,4 +34,7 @@ jobs:
         run: |
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           cp channels/big_head_tales/voice_pending.py channels/big_head_tales/render_next.py /tmp/
-          BHT_REPO="$PWD" python /tmp/voice_pending.py
+          # main's voice code (shared ElevenLabs key pool), since film branches can be older
+          mkdir -p /tmp/bhtvoice/studio/toon3d/tools && cp -r studio/__init__.py studio/keys.py studio/voice /tmp/bhtvoice/studio/
+          cp studio/toon3d/tools/make_voice.py /tmp/bhtvoice/studio/toon3d/tools/
+          BHT_REPO="$PWD" BHT_VOICE_TOOLS=/tmp/bhtvoice python /tmp/voice_pending.py

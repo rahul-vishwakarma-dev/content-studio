@@ -129,6 +129,7 @@ def synth_edge(ep, workdir):
 # ------------------------------------------------------------------ ElevenLabs (studio-quality Hindi storyteller)
 EL_VOICE = os.environ.get("KK_ELEVEN_VOICE", "uuyFQegRan8rpIQCGu9K")  # "Viraj - Calm Devotional Narrator" (Katha Kosh is devotional)
 EL_MODEL = os.environ.get("KK_ELEVEN_MODEL", "eleven_multilingual_v2")
+EL_TASK = "KK"   # key-pool task name (studio/keys.py); Kabhi Socha sets "KS"
 
 
 # Hook = excited, curious, fast; story = lively storyteller (not a slow, flat katha)
@@ -137,15 +138,14 @@ EL_STORY = {"stability": 0.35, "similarity_boost": 0.8, "style": 0.5, "use_speak
 
 
 def _eleven_one(text, mp3, prev=None, nxt=None, hook=False, seed=None, voice=None):
-    import base64, requests
+    import base64
     body = {"text": text, "model_id": EL_MODEL, "voice_settings": EL_HOOK if hook else EL_STORY}
     if seed is not None: body["seed"] = seed
     if prev: body["previous_text"] = prev
     if nxt: body["next_text"] = nxt
-    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice or EL_VOICE}/with-timestamps?output_format=mp3_44100_128",
-                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, json=body, timeout=120)
-    if not r.ok: raise RuntimeError(f"elevenlabs {r.status_code}: {r.text[:300]}")
-    d = r.json()
+    from studio.voice import eleven   # shared key pool: every ELEVENLABS_API_KEY* secret, next key when one runs out
+    d, key_name = eleven.request(EL_TASK, voice or EL_VOICE, body)
+    print(f"   voice via {key_name}")
     open(mp3, "wb").write(base64.b64decode(d["audio_base64"]))
     al = d.get("alignment") or d.get("normalized_alignment") or {}
     chars, st, en = al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])
@@ -186,7 +186,8 @@ def _eleven_cached(ep, i, text, prev, nxt, workdir, hook=False):
 
 
 def synth_eleven(ep, workdir):
-    if not os.environ.get("ELEVENLABS_API_KEY"): raise RuntimeError("no ELEVENLABS_API_KEY")
+    from studio.voice import eleven
+    if not eleven.available(EL_TASK): raise RuntimeError("no ELEVENLABS_API_KEY* in env")
     segs = [dict(s) for s in ep["segments"]]
     out, t = [np.zeros(int(0.15 * SR), dtype=np.float32)], 0.15
     for i, s in enumerate(segs):
@@ -345,7 +346,8 @@ def synth(ep, workdir, models_dir):
     """Most natural first: Gemini storyteller -> Microsoft neural (edge) -> Kokoro (offline)."""
     order = os.environ.get("KK_TTS", "eleven,gemini,edge,kokoro").split(",")
     if not os.environ.get("GEMINI_API_KEY") and "gemini" in order: order.remove("gemini")
-    if not os.environ.get("ELEVENLABS_API_KEY") and "eleven" in order: order.remove("eleven")
+    from studio.voice import eleven
+    if not eleven.available(EL_TASK) and "eleven" in order: order.remove("eleven")
     fns = {"eleven": lambda: synth_eleven(ep, workdir), "gemini": lambda: synth_gemini(ep, workdir), "edge": lambda: synth_edge(ep, workdir),
            "kokoro": lambda: synth_kokoro(ep, models_dir)}
     for engine in order:

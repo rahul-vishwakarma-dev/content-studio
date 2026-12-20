@@ -17,9 +17,14 @@ jobs:
     timeout-minutes: 45
     env:
       EP: ${{ inputs.episode || 'storm_oil' }}
-      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      KEYS_ELEVENLABS_STORIES: ${{ vars.KEYS_ELEVENLABS_STORIES || 'ELEVENLABS_API_KEY_STORIES,ELEVENLABS_API_KEY' }}
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
+      KEYS_ELEVENLABS_STORIES: ${{ vars.KEYS_ELEVENLABS_STORIES || 'ELEVENLABS_API_KEY_STORIES,*' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
