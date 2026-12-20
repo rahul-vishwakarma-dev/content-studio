@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 65,
+   "zernio": 66,
    "telegram": 36,
    "upload-post": 2
   }
@@ -549,7 +549,8 @@
  "68_bhim_hanuman": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -566,9 +567,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-19T06:39:38.716413+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-20T09:31:33.737402+00:00"
    }
   ],
-  "posted_at": "2026-11-19T06:39:38.716413+00:00"
+  "posted_at": "2026-12-20T09:31:33.737402+00:00"
  },
  "69_brahma_mandir": {
   "platforms": [
