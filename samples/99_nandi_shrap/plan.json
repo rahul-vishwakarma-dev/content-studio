@@ -1,27 +1,32 @@
 {
- "characters": "Nandi is a majestic white bull with divine attributes, Ravan has ten heads with dark skin and golden armour, Ram has blue-green skin with a bow and serene face, vanaras have monkey faces with brown fur and traditional clothing, Shiva has blue-grey skin with matted hair and a crescent moon on his forehead.",
- "hook": "लंका का विनाश",
+ "characters": {
+  "नंदी": "majestic white bull, serene face, divine gatekeeper attire",
+  "रावण": "ten heads, dark skin, golden armour, proud demeanor",
+  "श्री राम": "blue-green skin, bow, serene face, traditional attire",
+  "वानर सेना": "monkey faces, various sizes, agile bodies, brown fur"
+ },
+ "hook": "नंदी ने दिया रावण को श्राप",
  "shots": [
   [
-   "Extreme close-up of Ravan's angry face, ten heads twisted in rage, dark lighting, ominous mood",
-   "Wide shot of Lanka burning, Ravan's kingdom in ruins, flames engulfing the city, chaotic mood"
+   "रावण's ten heads, extreme close-up, shocked and fearful eyes, dark lighting, ominous mood",
+   "नंदी's majestic bull face, close-up, stern and angry expression, golden lighting, intense mood"
   ],
   [
-   "Low angle shot of Ravan's viman landing near Kailash Parvat, majestic mountains in the background, sunny lighting, adventurous mood",
-   "Over the shoulder shot of Nandi standing in front of Ravan, stern expression, white bull body, divine aura, soft lighting, calm mood",
-   "Close-up of Ravan's hand, golden armour, reaching out to Nandi, curious framing, bright lighting, inquiring mood"
+   "रावण's viman, wide shot, hovering near Kailash Parvat, misty atmosphere, mystical mood",
+   "नंदी standing in front of viman, medium shot, strong and authoritative pose, soft focus background",
+   "रावण stepping out of viman, over the shoulder shot, confident and proud stride, contrasting light and dark"
   ],
   [
-   "Close-up of Ravan's face, mocking smile, dark skin, ten heads laughing, low angle shot, shadowy lighting, arrogant mood",
-   "Medium shot of Nandi, majestic white bull body, patient expression, soft lighting, serene mood"
+   "रावण's face, close-up, mocking and laughing expression, bright lighting, arrogant mood",
+   "नंदी's face, close-up, hurt and offended expression, dim lighting, sad mood"
   ],
   [
-   "Extreme close-up of Nandi's eyes, angry glare, white bull face, intense lighting, fierce mood",
-   "Wide shot of Nandi, divine attributes, cursing Ravan, dark clouds gathering, stormy lighting, ominous mood"
+   "नंदी's eyes, extreme close-up, blazing with anger and divine power, fiery lighting, intense mood",
+   "रावण's face, close-up, shocked and fearful expression, dark lighting, ominous mood"
   ],
   [
-   "Low angle shot of vanaras, monkey faces, brown fur, marching towards Lanka, sunny lighting, hopeful mood",
-   "Over the shoulder shot of Ram, blue-green skin, bow in hand, looking at Lanka, determined expression, soft lighting, courageous mood"
+   "वानर सेना, wide shot, marching towards Lanka, sunny atmosphere, energetic mood",
+   "श्री राम, medium shot, standing on a hill, bow in hand, looking at Lanka, serene expression, golden lighting, hopeful mood"
   ]
  ]
 }
