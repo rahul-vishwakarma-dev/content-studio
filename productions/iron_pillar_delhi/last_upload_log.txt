@@ -1,2 +1,1 @@
-public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/b3eda5e5-e95e-44b7-a6ee-d43fe82e6eed.mp4
-result: buffer-scheduled:6b23b40bf798c9f87dee5711
+manual: this film is posted another way (see publish_cancelled.json), not sending it to Buffer
