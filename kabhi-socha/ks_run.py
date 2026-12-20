@@ -82,6 +82,33 @@ FALLBACK_VOICE = "3AMU7jXQuQa3oRvRqUmb"   # Viraj - Expressive & Natural Storyte
 KS_MODEL = os.environ.get("KS_ELEVEN_MODEL", "eleven_turbo_v2_5")  # half the credits of multilingual v2
 
 
+def second_key_voice(e, text, work):
+    """Same Viraj voice on the second ElevenLabs key (shared with Big Head Tales), when it has credits to spare.
+    Returns (None, None) when it can't, so the free voice takes over."""
+    import requests
+    from kk import tts
+    k2, k1 = os.environ.get("ELEVENLABS_API_KEY_2", ""), os.environ.get("ELEVENLABS_API_KEY", "")
+    if not k2: return None, None
+    try:
+        j = requests.get("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": k2}, timeout=30).json()
+        left = j["character_limit"] - j["character_count"]
+        need = len(text) * (0.5 if ("turbo" in KS_MODEL or "flash" in KS_MODEL) else 1.0)
+        reserve = int(os.environ.get("KS_KEY2_RESERVE", 100))
+        print(f"   second ElevenLabs key: {left} credits left, this Short needs ~{need:.0f}")
+        if left - need < reserve:
+            print("   not enough credits on second key"); return None, None
+    except Exception as ex:
+        print("   second key credit check failed:", str(ex)[:120]); return None, None
+    os.environ["ELEVENLABS_API_KEY"] = k2
+    try:
+        tts.EL_VOICE = VOICES.get(e.get("mood"), VOICES["curious"])
+        return tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False)
+    except Exception as ex:
+        print("   second key failed:", str(ex)[:160]); return None, None
+    finally:
+        os.environ["ELEVENLABS_API_KEY"] = k1
+
+
 def edge_voice(text, work):
     """Free Microsoft neural Hindi voice, so a Short still goes out when ElevenLabs is unavailable."""
     import asyncio
@@ -128,6 +155,8 @@ def voice(e, work):
                 mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False)
             except Exception as ex2:
                 print("   fallback Viraj failed:", str(ex2)[:160])
+        if mp3 is None and account:
+            mp3, b = second_key_voice(e, text, work)
         if mp3 is None:
             mp3, b = edge_voice(text, work)
     wav = os.path.join(work, "v.wav")
