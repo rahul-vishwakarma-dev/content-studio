@@ -1,0 +1,124 @@
+{
+ "id": "ks_bottle_cap",
+ "channel": "Kabhi Socha (sample in the Big Head Tales format)",
+ "title": "बोतल के ढक्कन में हमेशा 21 दांत क्यों? 🍾 #shorts",
+ "language": "hi",
+ "tempo": 1.08,
+ "script": [
+  "बोतल के इस ढक्कन के दांत गिनो।",
+  "पूरे इक्कीस। और आम तौर पर हर ढक्कन में इक्कीस ही होते हैं।",
+  "कभी सोचा है, बीस या पच्चीस क्यों नहीं? हमेशा इक्कीस ही क्यों?",
+  "कहानी शुरू होती है 1892 में, अमेरिका के बाल्टीमोर शहर से।",
+  "विलियम पेंटर नाम के एक आविष्कारक ने ये ढक्कन बनाया, और नाम रखा क्राउन कॉर्क, यानी ताज।",
+  "उनके ढक्कन में चौबीस दांत थे।",
+  "दांत ज़्यादा, तो पकड़ कसी। पर पतली धातु पर हर मोड़ उसे कमज़ोर करता है।",
+  "दांत कम, तो पकड़ ढीली, और सोडा की गैस बाहर।",
+  "इसलिए इंजीनियरों ने बीच का रास्ता चुना: इक्कीस दांत।",
+  "पकड़ भी पक्की, और धातु भी सलामत।",
+  "और एक ट्विस्ट! पेंटर की कंपनी में किंग जिलेट नाम का एक सेल्समैन था।",
+  "एक बार इस्तेमाल करके फेंके जाने वाले ढक्कन से उसे आइडिया मिला, और उसने बना दिया यूज़ एंड थ्रो रेज़र ब्लेड।",
+  "तो अगली बार ढक्कन खोलो, तो इक्कीस गिनना मत भूलना।",
+  "फॉलो करो, कभी सोचा!"
+ ],
+ "beats": [
+  [
+   "01",
+   "macro",
+   "बोतल के इस ढक्कन के दांत गिनो।"
+  ],
+  [
+   "02",
+   "macro",
+   "पूरे इक्कीस। और आम तौर पर हर ढक्कन में इक्कीस ही होते हैं।"
+  ],
+  [
+   "03",
+   "shop",
+   "कभी सोचा है, बीस या पच्चीस क्यों नहीं? हमेशा इक्कीस ही क्यों?"
+  ],
+  [
+   "04",
+   "workshop",
+   "कहानी शुरू होती है 1892 में, अमेरिका के बाल्टीमोर शहर से।"
+  ],
+  [
+   "05",
+   "workshop",
+   "विलियम पेंटर नाम के एक आविष्कारक ने ये ढक्कन बनाया, और नाम रखा क्राउन कॉर्क, यानी ताज।"
+  ],
+  [
+   "06",
+   "macro",
+   "उनके ढक्कन में चौबीस दांत थे।"
+  ],
+  [
+   "07",
+   "macro",
+   "दांत ज़्यादा, तो पकड़ कसी। पर पतली धातु पर हर मोड़ उसे कमज़ोर करता है।"
+  ],
+  [
+   "08",
+   "macro",
+   "दांत कम, तो पकड़ ढीली, और सोडा की गैस बाहर।"
+  ],
+  [
+   "09",
+   "macro",
+   "इसलिए इंजीनियरों ने बीच का रास्ता चुना: इक्कीस दांत।"
+  ],
+  [
+   "10",
+   "shop",
+   "पकड़ भी पक्की, और धातु भी सलामत।"
+  ],
+  [
+   "11",
+   "mirror",
+   "और एक ट्विस्ट! पेंटर की कंपनी में किंग जिलेट नाम का एक सेल्समैन था।"
+  ],
+  [
+   "12",
+   "mirror",
+   "एक बार इस्तेमाल करके फेंके जाने वाले ढक्कन से उसे आइडिया मिला, और उसने बना दिया यूज़ एंड थ्रो रेज़र ब्लेड।"
+  ],
+  [
+   "13",
+   "shop",
+   "तो अगली बार ढक्कन खोलो, तो इक्कीस गिनना मत भूलना।"
+  ],
+  [
+   "14",
+   "shop",
+   "फॉलो करो, कभी सोचा!"
+  ]
+ ],
+ "voice": {
+  "note": "added after his OK; ElevenLabs pool keys are free plan, so a premade voice (not the Viraj library voice)"
+ },
+ "facts": [
+  {
+   "claim": "crown cork invented by William Painter in 1892 in Baltimore",
+   "source": "https://www.wikiwand.com/en/articles/Crown_cap",
+   "proof": "invented by William Painter in 1892 in Baltimore"
+  },
+  {
+   "claim": "original cap had 24 teeth, modern ones 21",
+   "source": "https://byo.com/articles/crowing-glory-a-brief-history-of-crown-caps/",
+   "proof": "The original cap sported 24 serrations ... the move from 24 serrations to just 21 on more modern examples."
+  },
+  {
+   "claim": "21 is a trade-off between tight grip and the metal's integrity",
+   "source": "https://engines.egr.uh.edu/episode/3366",
+   "proof": "Painter's machine originally imposed twenty-four flutes. But engineers saw a trade-off here. Tightness of grip versus the integrity of the metal. Today we use twenty-one flutes."
+  },
+  {
+   "claim": "King Gillette, a Crown Cork and Seal salesman, was inspired to make the first disposable razor blade",
+   "source": "https://byo.com/articles/crowing-glory-a-brief-history-of-crown-caps/",
+   "proof": "a former Crown Cork and Seal Company salesman ... so inspired by the single-use success story that he developed the world's first disposable razorblade"
+  }
+ ],
+ "dropped": [
+  "'machines jammed with 24 teeth' (common online, no reliable source read)",
+  "why it is called a crown (only stated as the name, no causal claim)"
+ ]
+}
