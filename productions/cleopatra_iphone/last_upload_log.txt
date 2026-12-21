@@ -1,2 +1,2 @@
 already done, not posting again: buffer-scheduled:6b278ab58853afb10b17b5cc
-status check failed: buffer HTTP 401: {"errors":[{"message":"Access token is not valid","extensions":{"code":"UNAUTHENTICATED"}}]}
+buffer status now: {'status': 'sent', 'dueAt': '2026-12-20T13:30:00.000Z', 'externalLink': 'https://www.youtube.com/shorts/KQapDFoYDMM', 'error': None}
