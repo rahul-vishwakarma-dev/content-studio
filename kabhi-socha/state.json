@@ -215,5 +215,11 @@
   "slot": "2026-12-20T13:00:00+05:30",
   "posted_at": "2026-12-20T08:07:49+00:00",
   "provider": "buffer"
+ },
+ "36_steel_tiffin_vacuum": {
+  "url": "buffer-scheduled:6b28cc8cf2c012c1b7ae8a0b",
+  "slot": "2026-12-21T13:00:00+05:30",
+  "posted_at": "2026-12-21T06:51:56+00:00",
+  "provider": "buffer"
  }
 }
