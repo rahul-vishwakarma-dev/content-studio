@@ -251,11 +251,11 @@ def razor(name, parent):
 def build_cast(W):
     C = {}
     if SET == 'shop':
-        C['kid'] = bean.character('kid', (-0.75, 0.15, 0.0), math.radians(-18), KID)
+        C['kid'] = bean.character('kid', (-0.42, 0.1, 0.0), math.radians(-14), KID)
         C['dk'] = bean.character('dukaan', (0.45, 1.55, 0.0), math.radians(12), DUKAAN)
         C['kcap'], _ = crown('kid_cap', 21, 0.06, 0.02, CAP_RED, (0.0, -0.06, -0.06), C['kid']['J']['wrist.R'])
         C['kcap'].rotation_euler = (math.radians(80), 0, 0)
-        C['opener'] = box('opener', (0.03, 0.12, 0.012), (0.0, -0.04, -0.1), IRON, C['dk']['J']['wrist.R'], bev=0.004)
+        C['opener'] = box('opener', (0.03, 0.12, 0.012), (0.0, -0.04, -0.1), IRON, C['dk']['J']['wrist.L'], bev=0.004)
         C['opener'].hide_render = SHOT not in ('10',)
     elif SET == 'workshop':
         C['p'] = bean.character('painter', (0.75, 0.55, 0.0), math.radians(-8), PAINTER)
@@ -312,8 +312,8 @@ def act(t):
                 expr='neutral' if t < DUR * 0.6 else 'confused', gaze=(-0.5, -0.2), blink=blink(t, (1.2, 3.4)))
         elif SHOT == '10':    # shopkeeper pops a cap with the opener, fizz, the boy cheers
             k = seg(t, 0.4, 1.0)
-            Pd = dict(P.P_IDLE, **{'shoulder.R': (-60 - 25 * k, 0, 25), 'elbow.R': (-70, 0, 0), 'spine': (-6, 0, 0)})
-            put(dk, Pd, ('fist', 'fist'), expr='confident' if t < 1.0 else 'happy', gaze=(-0.2, -0.6), blink=blink(t))
+            Pd = dict(P.P_IDLE, **{'shoulder.L': (-45 - 20 * k, 0, 28), 'elbow.L': (-25 - 15 * k, 0, 0), 'spine': (-6, 0, -8)})
+            put(dk, Pd, ('hold', 'relaxed'), expr='confident' if t < 1.0 else 'happy', gaze=(0.5, -0.5), blink=blink(t))
             pop = seg(t, 0.95, 1.5)
             W['top_cap'].location = (1.0 + 0.25 * pop, 0.8 - 0.1 * pop, 1.339 + 0.5 * math.sin(math.pi * min(1, pop)) - 0.3 * pop * pop)
             W['top_cap'].rotation_euler = (5 * pop, 3 * pop, 0)
@@ -385,15 +385,15 @@ def camera(t):
         elif SHOT == '08': cam(lerp3((0.6, -2.0, 2.0), (0.45, -2.2, 2.1), u), (0, 0, TOP + 0.1), 45, 4.0, ink=0.85)
         elif SHOT == '09': cam(lerp3((0.0, -2.2, 2.2), (0.0, -1.8, 2.15), u), (0, 0, TOP + 0.05), 50, 4.0, ink=0.85)
     elif SET == 'shop':
-        if SHOT == '03':   cam(lerp3((-0.45, -1.6, 1.3), (-0.4, -1.35, 1.28), u), (-0.2, 0.8, 1.2), 32, 3.2, ink=1.0)
+        if SHOT == '03':   cam(lerp3((-0.25, -1.75, 1.3), (-0.22, -1.5, 1.28), u), (0.0, 0.8, 1.15), 32, 3.2, ink=1.0)
         elif SHOT == '10': cam(lerp3((0.75, -0.75, 1.5), (0.7, -0.55, 1.48), u), (0.65, 1.2, 1.38), 35, 3.2, ink=0.95)
-        elif SHOT == '13': cam(lerp3((-0.6, -0.85, 1.0), (-0.65, -0.7, 0.98), u), (-0.75, 0.15, 0.95), 35, 2.8, ink=1.0)
+        elif SHOT == '13': cam(lerp3((-0.3, -0.9, 1.0), (-0.33, -0.75, 0.98), u), (-0.42, 0.1, 0.95), 35, 2.8, ink=1.0)
         elif SHOT == '14': cam(lerp3((-0.1, -2.2, 1.3), (-0.1, -1.95, 1.28), u), (-0.1, 0.8, 1.1), 32, 4.0, ink=1.0)
     elif SET == 'workshop':
         if SHOT == '04':   cam(lerp3((0.15, -1.2, 1.55), (0.25, -1.0, 1.52), u), (0.9, 0.75, 1.3), 32, 3.2, ink=0.95)
         elif SHOT == '05': cam(lerp3((0.75, -0.85, 1.48), (0.75, -0.7, 1.48), u), (0.75, 0.55, 1.5), 35, 2.8, ink=1.0)
     elif SET == 'mirror':
-        if SHOT == '11':   cam(lerp3((-0.45, -0.05, 1.58), (-0.35, 0.1, 1.56), u), (0.05, 1.2, 1.5), 35, 2.8, ink=1.0)
+        if SHOT == '11':   cam(lerp3((-0.15, -0.3, 1.55), (-0.1, -0.15, 1.53), u), (0.1, 1.2, 1.42), 32, 2.8, ink=1.0)
         elif SHOT == '12': cam(lerp3((-0.2, 0.2, 1.62), (-0.1, 0.35, 1.6), u), (0.05, 1.2, 1.55), 40, 2.8, ink=1.0)
 
 
