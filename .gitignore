@@ -7,3 +7,6 @@ katha-puppet/public/mix.wav
 katha-puppet/public/props.json
 /out/
 .env
+samples/ks45d/*.mp4
+samples/ks45d/*.wav
+samples/ks45d/check/
