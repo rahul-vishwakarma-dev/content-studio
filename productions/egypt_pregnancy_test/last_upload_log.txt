@@ -1,18 +1,2 @@
-Traceback (most recent call last):
-  File "/home/runner/work/katha-kosh-bot/katha-kosh-bot/channels/big_head_tales/publish.py", line 99, in <module>
-    main(sys.argv[1])
-  File "/home/runner/work/katha-kosh-bot/katha-kosh-bot/channels/big_head_tales/publish.py", line 65, in main
-    buffer.channel_for("youtube", CHANNEL)  # fail early if the channel is not connected
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/katha-kosh-bot/katha-kosh-bot/kk/buffer.py", line 56, in channel_for
-    return channel_info(service, name)["id"]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/katha-kosh-bot/katha-kosh-bot/kk/buffer.py", line 49, in channel_info
-    for c in channels():
-             ^^^^^^^^^^
-  File "/home/runner/work/katha-kosh-bot/katha-kosh-bot/kk/buffer.py", line 42, in channels
-    for org in gql("query { account { organizations { id name } } }")["account"]["organizations"]:
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/katha-kosh-bot/katha-kosh-bot/kk/buffer.py", line 29, in gql
-    raise RuntimeError(f"buffer HTTP {e.code}: {e.read().decode(errors='replace')[:400]}") from None
-RuntimeError: buffer HTTP 401: {"errors":[{"message":"Access token is not valid","extensions":{"code":"UNAUTHENTICATED"}}]}
+public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/bht/egypt_pregnancy_test/upload.mp4
+result: buffer-scheduled:6b28cd2ae5e3a1422b567b53
