@@ -1,0 +1,14 @@
+{
+ "topic": "Why do bottle caps always have 21 teeth? (crown cork)",
+ "style": "Ultra realistic cinematic macro photograph, shallow depth of field, strong rim light, rich contrast, clear foreground subject separated from a softly blurred background, vertical 9:16 full-bleed composition. No text, no letters, no logos, no watermark, no borders.",
+ "shots": [
+  {"id": "01", "prompt": "Extreme macro of one shiny red metal crown bottle cap standing on its edge on a wet dark wooden shop counter, every crimped tooth of its rim catching a bright rim light, chilled glass soda bottles glowing softly far behind, water droplets in front"},
+  {"id": "02", "prompt": "A golden metal crown bottle cap lying teeth-up on dark red velvet so it looks exactly like a tiny royal crown, warm spotlight from above, a cold glass soda bottle with condensation blurred in the background"},
+  {"id": "03", "prompt": "Vintage 1890s inventor's wooden workbench lit by an oil lamp, an old brass hand press stamping tin bottle caps, a small pile of fresh caps in front, old glass bottles and tools blurred behind, warm sepia light"},
+  {"id": "04", "prompt": "Extreme macro side view of a metal bottle cap's crimped teeth gripping the glass lip of a bottle neck, thin tin metal folded tight, tiny stress lines in the paint, cold blue light, dark background"},
+  {"id": "05", "prompt": "A glass soda bottle with a loose, tilted metal cap, fizzy bubbles and a spray of carbonated mist escaping from under the cap, backlit droplets frozen in the air, dark moody background"},
+  {"id": "06", "prompt": "Modern bottling factory, close view of a capping machine pressing metal crown caps onto rows of green glass bottles on a conveyor, a perfect new cap sharp in the foreground, industrial lights and motion blurred behind"},
+  {"id": "07", "prompt": "A vintage safety razor with a thin replaceable blade resting on a white marble sink beside an old shaving brush and a few metal bottle caps, soft morning window light, old mirror blurred behind"},
+  {"id": "08", "prompt": "Indian street shop counter at dusk with chilled glass soda bottles, a hand flipping a metal crown cap off a bottle with an opener, the cap flying up sharp in the air, fizz rising, warm string lights blurred behind"}
+ ]
+}
