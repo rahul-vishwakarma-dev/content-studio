@@ -20,8 +20,8 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 68,
-   "telegram": 37,
+   "zernio": 69,
+   "telegram": 38,
    "upload-post": 2
   }
  },
@@ -2096,6 +2096,7 @@
  "102_samba_musal": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2110,8 +2111,27 @@
     "provider": "zernio",
     "at": "2026-12-21T03:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-21T10:44:14.501705+00:00"
    }
   ],
-  "posted_at": "2026-12-21T03:30:00+00:00"
+  "posted_at": "2026-12-21T10:44:14.501705+00:00"
+ },
+ "103_parikshit_takshak": {
+  "platforms": [
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-21T13:30:00+00:00",
+    "scheduled": true
+   }
+  ],
+  "posted_at": "2026-12-21T13:30:00+00:00"
  }
 }
