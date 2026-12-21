@@ -116,14 +116,14 @@ def character(name, loc, rot_z, S):
     if st == 'tuft':
         for i, (x, a) in enumerate(((-0.06, -0.5), (0.0, 0.0), (0.07, 0.5))):
             tube(f'tuft{i}', (x, -0.02, 0.38), (x + 0.12 * math.sin(a), -0.08, 0.5), 0.045, 0.012, hair, neck, n=10)
-        partial_ball('hairshell', 0.335, (0, 0.01, 0.02), lambda v: v.z > 0.2 - 0.12 * max(0, v.y) * 3, hair, neck, seg=40, scale=(1.0, 1.0, 1.15))
+        partial_ball('hairshell', 0.35, (0, 0.015, 0.07), lambda v: v.z > 0.17 - 0.3 * max(0, v.y), hair, neck, seg=48, scale=(1.0, 1.0, 1.0))
     elif st == 'side':
-        partial_ball('hairshell', 0.335, (0, 0.01, 0.03), lambda v: v.z > 0.18 + 0.05 * v.x * 3 - 0.2 * max(0, v.y), hair, neck, seg=40, scale=(1.0, 1.0, 1.12))
+        partial_ball('hairshell', 0.35, (0, 0.015, 0.07), lambda v: v.z > 0.15 + 0.15 * v.x - 0.3 * max(0, v.y), hair, neck, seg=48, scale=(1.0, 1.0, 1.0))
     elif st == 'ring':   # bald top, hair around the back and sides
-        partial_ball('hairring', 0.33, (0, 0.02, 0.0), lambda v: 0.0 < v.z < 0.2 and v.y > -0.12, hair, neck, seg=40, scale=(1.0, 1.0, 1.1))
+        partial_ball('hairring', 0.345, (0, 0.02, 0.07), lambda v: -0.05 < v.z < 0.16 and v.y > -0.1, hair, neck, seg=48, scale=(1.0, 1.0, 1.0))
     elif st == 'cap':
         cm = clay(f'capc_{name}', S.get('cap', '#d6402e'), rough=0.5, coat=0.3)
-        partial_ball('cap_dome', 0.335, (0, 0.01, 0.04), lambda v: v.z > 0.2, cm, neck, seg=40, scale=(1.0, 1.0, 1.1))
+        partial_ball('cap_dome', 0.355, (0, 0.01, 0.07), lambda v: v.z > 0.16, cm, neck, seg=48, scale=(1.0, 1.0, 1.0))
         vis = ball('cap_visor', 0.2, (0, -0.3, 0.27), cm, neck, scale=(1.1, 1.0, 0.12)); vis.rotation_euler = (math.radians(-12), 0, 0)
     if S.get('moust'):
         mm = clay(f'moust_{name}', S.get('moust_col', S.get('hair', '#2a1e18')), rough=0.6)
