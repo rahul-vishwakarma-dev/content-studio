@@ -33,20 +33,28 @@ def font(size, deva):
 is_deva = lambda s: any('\u0900' <= c <= '\u097f' for c in s)
 
 
-def text_center(d, y, s, size, fill):
+def text_center(d, y, s, size, fill, badge=True):
+    """Kabhi Socha sticker title: text on a rounded badge (yellow badge + dark text, or dark badge + coloured text)."""
     dv = is_deva(s); f = font(size, dv)
-    while d.textlength(s, font=f) > 1000 and size > 40: size -= 6; f = font(size, dv)
-    tw = d.textlength(s, font=f); d.text(((W - tw) / 2, y), s, font=f, fill=fill, stroke_width=max(6, size // 10), stroke_fill=INK)
+    while d.textlength(s, font=f) > 900 and size > 40: size -= 6; f = font(size, dv)
+    tw = d.textlength(s, font=f); x = (W - tw) / 2
+    if not badge:
+        d.text((x, y), s, font=f, fill=fill, stroke_width=max(6, size // 10), stroke_fill=INK); return
+    l, t, r, b = d.textbbox((x, y), s, font=f); px, py = 0.35 * size, 0.18 * size
+    yellow = fill == YELLOW
+    d.rounded_rectangle((l - px + 8, t - py + 10, r + px + 8, b + py + 10), radius=int(0.4 * size), fill=INK)          # sticker shadow
+    d.rounded_rectangle((l - px, t - py, r + px, b + py), radius=int(0.4 * size), fill=YELLOW if yellow else (24, 22, 34), outline=WHITE, width=6)
+    d.text((x, y), s, font=f, fill=INK if yellow else fill)
 
 
 # (shot, from seconds or a word of the line, text, px, colour, y)
-TITLES = [('02', 0.0, '21', 300, YELLOW, 170),
-          ('04', 0.3, '1892', 230, YELLOW, 200), ('04', 'अमेरिका', 'बाल्टीमोर, अमेरिका', 78, WHITE, 470),
-          ('05', 'क्राउन', 'CROWN CORK', 118, YELLOW, 220), ('05', 'ताज।', '= ताज', 90, WHITE, 370),
-          ('06', 0.0, '24', 300, WHITE, 170),
-          ('07', 0.4, 'ज़्यादा दांत = कसी पकड़', 76, GREEN, 230), ('07', 'पर', 'पर धातु कमज़ोर', 76, RED, 350),
+TITLES = [('02', 0.0, '21', 240, YELLOW, 230),
+          ('04', 0.3, '1892', 200, YELLOW, 230), ('04', 'अमेरिका', 'बाल्टीमोर, अमेरिका', 70, WHITE, 520),
+          ('05', 'क्राउन', 'CROWN CORK', 118, YELLOW, 220), ('05', 'ताज।', '= ताज', 80, WHITE, 420),
+          ('06', 0.0, '24', 240, WHITE, 230),
+          ('07', 0.4, 'ज़्यादा दांत = कसी पकड़', 76, GREEN, 230), ('07', 'पर', 'पर धातु कमज़ोर', 76, RED, 380),
           ('08', 0.4, 'कम दांत = गैस बाहर', 76, RED, 230),
-          ('09', 'इक्कीस', '21', 300, YELLOW, 170), ('09', 'इक्कीस', 'बीच का रास्ता', 76, WHITE, 500),
+          ('09', 'इक्कीस', '21', 240, YELLOW, 230), ('09', 'इक्कीस', 'बीच का रास्ता', 70, WHITE, 560),
           ('10', 0.3, 'पकड़ पक्की + धातु सलामत', 70, GREEN, 230),
           ('11', 'किंग', 'KING GILLETTE', 110, YELLOW, 230),
           ('12', 'यूज़', 'यूज़ एंड थ्रो ब्लेड', 90, YELLOW, 230)]
@@ -80,9 +88,18 @@ def main():
                     while sum(d.textlength(x_, font=f) + gap(f) for x_ in toks) - gap(f) > 990: size -= 6; f = font(size, True)
                     widths = [d.textlength(x_, font=f) + gap(f) for x_ in toks]
                     x = (W - sum(widths) + gap(f)) / 2; y = CAP_Y.get(shot, 1480)
+                    tot = sum(widths) - gap(f); asc = f.getbbox('कभी')
+                    ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)      # translucent caption pill
+                    od.rounded_rectangle((x - 34, y + asc[1] - 26, x + tot + 34, y + asc[3] + 30), radius=46, fill=(16, 14, 24, 170))
+                    for w, tok, wd in zip(g, toks, widths):    # spoken word: yellow chip with dark text
+                        if w[1] / TEMPO <= t < (w[2] / TEMPO + 0.08):
+                            bb = od.textbbox((x, y), tok, font=f); od.rounded_rectangle((bb[0] - 14, y + asc[1] - 14, bb[2] + 14, y + asc[3] + 18), radius=30, fill=YELLOW + (255,))
+                        x += wd
+                    img.paste(Image.alpha_composite(img.convert('RGBA'), ov).convert('RGB')); d = ImageDraw.Draw(img)
+                    x = (W - sum(widths) + gap(f)) / 2
                     for w, tok, wd in zip(g, toks, widths):
                         on = w[1] / TEMPO <= t < (w[2] / TEMPO + 0.08)
-                        d.text((x, y), tok, font=f, fill=YELLOW if on else WHITE, stroke_width=11, stroke_fill=INK); x += wd
+                        d.text((x, y), tok, font=f, fill=INK if on else WHITE); x += wd
                     break
         for sh, t0, txt, px, col, y in TITLES:
             if sh != shot: continue
@@ -91,14 +108,17 @@ def main():
             k = min(1.0, (lt - t0) / 0.2); text_center(d, y - int(30 * (1 - k)), txt, px, col)
         if shot == '01':      # tooth counter, in step with the teeth lighting up in the film
             k = int(21 * max(0.0, min(1.0, (lt - 0.2) / max(0.1, S.dur('01') - 0.45))) + 0.001)
-            if k: text_center(d, 170, str(k), 300, YELLOW)
+            if k: text_center(d, 230, str(k), 240, YELLOW)
         if shot == '06':
             pass
+        # brand: "कभी सोचा?" pill top-left + yellow progress bar (Kabhi Socha house style)
+        d.rounded_rectangle((36, 92, 352, 176), radius=42, fill=(16, 14, 24)); d.text((64, 100), 'कभी सोचा?', font=font(54, True), fill=YELLOW)
+        d.rectangle((0, 40, int(W * min(1.0, t / (NTOT / FPS))), 52), fill=YELLOW)
         if shot == last:
             k = min(1.0, max(0.0, (t - END_T) / 0.35))
             if k > 0:
                 img.paste(icon, (W // 2 - 150, 330), icon)
-                d = ImageDraw.Draw(img); text_center(d, 1150, 'फॉलो करो,', 118, WHITE); text_center(d, 1310, 'कभी सोचा!', 130, YELLOW)
+                d = ImageDraw.Draw(img); text_center(d, 1120, 'फॉलो करो,', 110, WHITE, badge=False); text_center(d, 1290, 'कभी सोचा!', 120, YELLOW)
         return img
 
     if os.environ.get('ASSEMBLE_TEST'):

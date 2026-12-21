@@ -17,40 +17,30 @@ from mathutils import Vector
 import hybrid
 from core import box, cyl, empty, emissive, obj_from_bm
 from toon import lathe, ball, tube
-WORLD = {'macro': (0.05, 0.07, 0.1), 'workshop': (0.55, 0.45, 0.35), 'mirror': (0.55, 0.45, 0.35)}.get(SET)
+sys.path.insert(0, HERE)
+WORLD = {'macro': (0.9, 0.75, 0.4), 'workshop': (0.55, 0.45, 0.35), 'mirror': (0.55, 0.45, 0.35)}.get(SET)
 sc, sun = bht.scene(sun_elev={'macro': 55, 'shop': 22}.get(SET, 40), sun_azim={'shop': -50}.get(SET, -30),
                     strength={'macro': 3.6, 'shop': 4.2}.get(SET, 4.6), exposure={'macro': 0.2}.get(SET, 0.45), world=WORLD)
-cel = hybrid.cel; hull = hybrid.hull
-put = lambda R, P, hands=('fist', 'fist'), **f: (hybrid.pose(R, P), hybrid.hand(R, 'L', hands[0]), hybrid.hand(R, 'R', hands[1]), hybrid.set_face(R, **f))
+import bean
+cel = bean.clay; hull = bean.no_hull   # Kabhi Socha look: soft vinyl/clay materials, no ink outlines
+put = bean.put
 P = bht
 
-# ----------------------------------------------------------------------------- cast specs (data only, from the PETYA base)
-B = hybrid.PETYA
-KID = dict(B, id='ks_kid', mat_suffix='_kskid', jacket='#f2c230', jacket_d='#d9a51c', scarf=None, belt='#3a2c26', brass='#d9d4c8',
-           trouser='#2f4f7a', boot='#c0452f', glove='#a8714e', skin='#a8714e', hat='short', hat_main='#1b1513', hat_band=None,
-           hat_star=None, badge=None, outfit='shirt', tie=None, scale=0.82,
-           face=dict(moustache='none', brow_col=(28, 20, 18, 255), skin=(168, 113, 78), nose_col=(140, 80, 58, 255),
-                     nose_hi=(196, 136, 104, 255), blush_col=(196, 86, 76)))
-DUKAAN = dict(B, id='ks_dukaan', mat_suffix='_ksdk', jacket='#f1ede4', jacket_d='#d6cfbf', scarf='#2f8f8a', belt='#5a3a26', brass='#d9d4c8',
-              trouser='#5a4a3a', boot='#3a2a20', glove='#9c6440', skin='#9c6440', hat='none', hat_main='#2a1e18', hat_band=None,
-              hat_star=None, badge=None, outfit='shirt', tie=None, scale=1.02,
-              face=dict(moustache='walrus', brow_col=(30, 22, 18, 255), skin=(156, 100, 64), nose_col=(128, 76, 48, 255),
-                        nose_hi=(186, 128, 92, 255), blush_col=(186, 80, 62)))
-PAINTER = dict(B, id='ks_painter', mat_suffix='_kspt', jacket='#6e4a30', jacket_d='#55381f', scarf=None, belt='#2a201a', brass='#d9b45a',
-               trouser='#3b3530', boot='#2a1f1a', glove='#ecc4a0', skin='#ecc4a0', hat='none', hat_main='#8a8478', hat_band=None,
-               hat_star=None, badge=None, outfit='shirt', tie='#7a2a2a',
-               face=dict(moustache='walrus', brow_col=(120, 112, 100, 255), skin=(236, 196, 160)))
-GILLETTE = dict(B, id='ks_gillette', mat_suffix='_ksgl', jacket='#e9e4d6', jacket_d='#cfc8b6', scarf=None, belt='#2a201a', brass='#d9b45a',
-                trouser='#2e3442', boot='#1f1a18', glove='#efc8a4', skin='#efc8a4', hat='short', hat_main='#3a2a20', hat_band=None,
-                hat_star=None, badge=None, outfit='shirt', tie='#2f4f7a',
-                face=dict(moustache='thin', brow_col=(58, 40, 28, 255), skin=(239, 200, 164)))
+# ----------------------------------------------------------------------------- cast specs (Kabhi Socha "bean" vinyl-toy cast, bean.py)
+KID = dict(top='#ffd84a', bottom='#2f6fb3', skin='#b97a52', shoe='#ff6b4a', hair='#1b1513', hair_style='tuft', height=0.86, pattern='#2f6fb3')
+DUKAAN = dict(top='#f4efe4', bottom='#4a3a2e', skin='#9c6440', shoe='#3a2a20', hair='#231915', hair_style='side', height=1.22, moust=True,
+              collar='#2f8f8a', pattern='#2f8f8a')
+PAINTER = dict(top='#7a4a2c', bottom='#3b3530', skin='#f0c8a4', shoe='#2a1f1a', hair='#b9b2a6', hair_style='ring', height=1.2, moust=True,
+               moust_col='#d8d2c6', collar='#f4efe4', pattern='#d9b45a', glasses='#3a2a20')
+GILLETTE = dict(top='#eae5d8', bottom='#2e3442', skin='#efc8a4', shoe='#1f1a18', hair='#3a2a20', hair_style='side', height=1.18, moust=True,
+                collar='#2f4f7a', pattern='#2f4f7a')
 
 # ----------------------------------------------------------------------------- materials
-CAP_RED = cel('cap_red', '#d0352b', shade=0.7, k=0.35)
-CAP_SIL = cel('cap_silver', '#c9cdd4', shade=0.72, k=0.4)
-CAP_GOLD = cel('cap_gold', '#e2b13c', shade=0.72, k=0.4)
-GLASS = cel('bottle_green', '#2f8a5a', shade=0.78, k=0.2)
-GLASS_B = cel('bottle_brown', '#7a4a22', shade=0.78, k=0.2)
+CAP_RED = bean.clay('cap_red', '#e0342a', rough=0.25, coat=0.8)
+CAP_SIL = bean.clay('cap_silver', '#cfd4dc', rough=0.22, coat=0.8)
+CAP_GOLD = bean.clay('cap_gold', '#d9a62c', rough=0.22, coat=0.8)
+GLASS = bean.clay('bottle_green', '#1f9a7a', rough=0.12, coat=0.9)
+GLASS_B = bean.clay('bottle_coral', '#ff6b5a', rough=0.15, coat=0.9)
 DOT = emissive('tooth_dot', '#ffd84a', 7)
 DOT_RED = emissive('tooth_red', '#ff3a2a', 7)
 FIZZ = cel('fizz', '#eef7fb', shade=0.9, k=0.15)
@@ -119,8 +109,8 @@ def puff_at(Pf, base, t, t0, rate=0.06, life=0.9, spread=0.5, rise=0.6):
 # ----------------------------------------------------------------------------- sets
 def build_macro():
     W = {}
-    fl = box('studio_floor', (30, 30, 0.02), (0, 0, -0.01), cel('studio_floor', '#24323d', shade=0.8), bev=0)
-    bk = box('studio_back', (30, 0.2, 14), (0, 6.0, 7), cel('studio_back', '#1b2833', shade=0.85), bev=0)
+    fl = box('studio_floor', (30, 30, 0.02), (0, 0, -0.01), cel('studio_floor', '#f0b93a', shade=0.8), bev=0)
+    bk = box('studio_back', (30, 0.2, 14), (0, 6.0, 7), cel('studio_back', '#ffd25a', shade=0.85), bev=0)
     W['bottle'] = bottle('hero_bottle', (0, 0, 0), 1.0)
     rnd = random.Random(5)
     for i in range(7):    # soft bottles behind (depth of field)
@@ -259,18 +249,18 @@ def razor(name, parent):
 def build_cast(W):
     C = {}
     if SET == 'shop':
-        C['kid'] = hybrid.character('kid', (-0.75, 0.15, 0.0), math.radians(-18), KID)
-        C['dk'] = hybrid.character('dukaan', (0.45, 1.55, 0.0), math.radians(12), DUKAAN)
+        C['kid'] = bean.character('kid', (-0.75, 0.15, 0.0), math.radians(-18), KID)
+        C['dk'] = bean.character('dukaan', (0.45, 1.55, 0.0), math.radians(12), DUKAAN)
         C['kcap'], _ = crown('kid_cap', 21, 0.06, 0.02, CAP_RED, (0.0, -0.06, -0.06), C['kid']['J']['wrist.R'])
         C['kcap'].rotation_euler = (math.radians(80), 0, 0)
         C['opener'] = box('opener', (0.03, 0.12, 0.012), (0.0, -0.04, -0.1), IRON, C['dk']['J']['wrist.R'], bev=0.004)
         C['opener'].hide_render = SHOT not in ('10',)
     elif SET == 'workshop':
-        C['p'] = hybrid.character('painter', (0.75, 0.55, 0.0), math.radians(-8), PAINTER)
+        C['p'] = bean.character('painter', (0.75, 0.55, 0.0), math.radians(-8), PAINTER)
         C['pcap'], _ = crown('held_cap', 24, 0.07, 0.024, CAP_SIL, (0.0, -0.05, -0.07), C['p']['J']['wrist.R'])
         C['pcap'].rotation_euler = (math.radians(80), 0, 0); C['pcap'].hide_render = SHOT == '04'
     elif SET == 'mirror':
-        C['g'] = hybrid.character('gillette', (0.0, 1.2, 0.0), math.radians(-12), GILLETTE)
+        C['g'] = bean.character('gillette', (0.0, 1.2, 0.0), math.radians(-12), GILLETTE)
         C['razor'] = razor('razor', C['g']['J']['wrist.R']); C['razor'].hide_render = SHOT == '11'
         C['gcap'], _ = crown('g_cap', 21, 0.06, 0.02, CAP_RED, (0.0, -0.05, -0.06), C['g']['J']['wrist.L'])
         C['gcap'].rotation_euler = (math.radians(80), 0, 0)
@@ -353,8 +343,8 @@ def act(t):
                 gaze=(0.2, 0.5) if t < DUR * 0.7 else (0.0, 0.0), blink=blink(t))
             if crown_on > 0.99:
                 bpy.context.view_layer.update()
-                hp = p['head'].matrix_world.translation
-                C['pcap'].parent = None; C['pcap'].location = (hp.x, hp.y, hp.z + 0.27); C['pcap'].rotation_euler = (0, 0, t)
+                hp = p['J']['neck'].matrix_world.translation
+                C['pcap'].parent = None; C['pcap'].location = (hp.x, hp.y, hp.z + 0.5); C['pcap'].rotation_euler = (0, 0, t)
                 C['pcap'].scale = (2.6, 2.6, 2.6)
     elif SET == 'mirror':
         g = C['g']
@@ -406,5 +396,6 @@ def camera(t):
 
 
 W = {'macro': build_macro, 'shop': build_shop, 'workshop': build_workshop, 'mirror': build_mirror}[SET]()
+if SET != 'macro': bean.lights(target={'shop': (0, 0.8, 1.0), 'workshop': (0.8, 0.8, 1.0), 'mirror': (0.2, 1.3, 1.1)}[SET])
 C = build_cast(W); hybrid.set_emit(1.0)
 bht.run(S, MODE, SHOT, act, camera)
