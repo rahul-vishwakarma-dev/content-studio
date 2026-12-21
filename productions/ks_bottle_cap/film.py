@@ -177,8 +177,8 @@ def build_shop():
     for i in range(6):
         b = bottle(f'cb{i}', (1.15 + (i % 3) * 0.25, 0.9 + (i // 3) * 0.2, 1.05), 0.2, (GLASS, GLASS_B)[i % 2])
         cp, _ = crown(f'cbcap{i}', 21, 0.3 * 0.2, 0.1 * 0.2, CAP_RED, (1.15 + (i % 3) * 0.25, 0.9 + (i // 3) * 0.2, 1.05 + 1.5 * 0.2 + 0.008))
-    W['open_bottle'] = bottle('open_bottle', (0.45, 0.85, 1.0), 0.22, GLASS)
-    W['top_cap'], _ = crown('top_cap', 21, 0.3 * 0.22, 0.1 * 0.22, CAP_RED, (0.45, 0.85, 1.0 + 1.5 * 0.22 + 0.009))
+    W['open_bottle'] = bottle('open_bottle', (1.0, 0.8, 1.0), 0.22, GLASS)
+    W['top_cap'], _ = crown('top_cap', 21, 0.3 * 0.22, 0.1 * 0.22, CAP_RED, (1.0, 0.8, 1.0 + 1.5 * 0.22 + 0.009))
     W['fizz'] = puffs('shopfizz', 10, 0.025)
     return W
 
@@ -260,13 +260,13 @@ def build_cast(W):
     C = {}
     if SET == 'shop':
         C['kid'] = hybrid.character('kid', (-0.75, 0.15, 0.0), math.radians(-18), KID)
-        C['dk'] = hybrid.character('dukaan', (0.55, 1.55, 0.0), math.radians(12), DUKAAN)
+        C['dk'] = hybrid.character('dukaan', (0.45, 1.55, 0.0), math.radians(12), DUKAAN)
         C['kcap'], _ = crown('kid_cap', 21, 0.06, 0.02, CAP_RED, (0.0, -0.06, -0.06), C['kid']['J']['wrist.R'])
         C['kcap'].rotation_euler = (math.radians(80), 0, 0)
         C['opener'] = box('opener', (0.03, 0.12, 0.012), (0.0, -0.04, -0.1), IRON, C['dk']['J']['wrist.R'], bev=0.004)
         C['opener'].hide_render = SHOT not in ('10',)
     elif SET == 'workshop':
-        C['p'] = hybrid.character('painter', (-0.45, 0.55, 0.0), math.radians(-28), PAINTER)
+        C['p'] = hybrid.character('painter', (0.75, 0.55, 0.0), math.radians(-8), PAINTER)
         C['pcap'], _ = crown('held_cap', 24, 0.07, 0.024, CAP_SIL, (0.0, -0.05, -0.07), C['p']['J']['wrist.R'])
         C['pcap'].rotation_euler = (math.radians(80), 0, 0); C['pcap'].hide_render = SHOT == '04'
     elif SET == 'mirror':
@@ -323,9 +323,9 @@ def act(t):
             Pd = dict(P.P_IDLE, **{'shoulder.R': (-60 - 25 * k, 0, 25), 'elbow.R': (-70, 0, 0), 'spine': (-6, 0, 0)})
             put(dk, Pd, ('fist', 'fist'), expr='confident' if t < 1.0 else 'happy', gaze=(-0.2, -0.6), blink=blink(t))
             pop = seg(t, 0.95, 1.5)
-            W['top_cap'].location = (0.45 + 0.25 * pop, 0.85 - 0.1 * pop, 1.339 + 0.5 * math.sin(math.pi * min(1, pop)) - 0.3 * pop * pop)
+            W['top_cap'].location = (1.0 + 0.25 * pop, 0.8 - 0.1 * pop, 1.339 + 0.5 * math.sin(math.pi * min(1, pop)) - 0.3 * pop * pop)
             W['top_cap'].rotation_euler = (5 * pop, 3 * pop, 0)
-            puff_at(W['fizz'], (0.45, 0.85, 1.34), t, 1.0, rate=0.05, life=0.8, spread=0.12, rise=0.35)
+            puff_at(W['fizz'], (1.0, 0.8, 1.34), t, 1.0, rate=0.05, life=0.8, spread=0.12, rise=0.35)
             put(kid, hybrid.blend(P.P_IDLE, P.P_CHEER, seg(t, 1.1, 1.5)), ('fist', 'open'), expr='happy' if t > 1.1 else 'surprised',
                 mouth='grin' if t > 1.1 else 'O', gaze=(0.6, 0.2), blink=blink(t))
             kid['root'].location.z = 0.08 * math.sin(math.pi * seg(t, 1.2, 1.6))
@@ -386,20 +386,20 @@ def camera(t):
     u = seg(t, 0, DUR)
     if SET == 'macro':
         TOP = 1.5
-        if SHOT == '01':   cam(lerp3((0.0, -1.25, 2.05), (0.0, -0.95, 1.95), u), (0, 0, TOP), 50, 2.8, ink=0.8)
-        elif SHOT == '02': cam(lerp3((0.6, -1.0, 1.75), (0.45, -1.15, 1.85), u), (0, 0, TOP + 0.02), 45, 2.8, ink=0.8)
-        elif SHOT == '06': cam(lerp3((-0.4, -1.0, 1.95), (-0.25, -0.9, 2.0), u), (0, 0, TOP), 50, 2.8, ink=0.8)
-        elif SHOT == '07': cam(lerp3((0.0, -0.75, 1.6), (0.1, -0.62, 1.58), u), (0, 0, TOP - 0.02), 50, 2.8, ink=0.75)
-        elif SHOT == '08': cam(lerp3((0.5, -1.4, 1.7), (0.35, -1.6, 1.8), u), (0, 0, TOP + 0.1), 40, 3.5, ink=0.8)
-        elif SHOT == '09': cam(lerp3((0.0, -1.5, 1.85), (0.0, -1.1, 1.8), u), (0, 0, TOP + 0.05), 45, 3.0, ink=0.8)
+        if SHOT == '01':   cam(lerp3((0.0, -1.95, 2.45), (0.0, -1.6, 2.25), u), (0, 0, TOP - 0.05), 50, 4.0, ink=0.85)
+        elif SHOT == '02': cam(lerp3((0.7, -1.7, 2.2), (0.55, -1.85, 2.3), u), (0, 0, TOP - 0.05), 50, 4.0, ink=0.85)
+        elif SHOT == '06': cam(lerp3((-0.6, -1.8, 2.35), (-0.45, -1.6, 2.3), u), (0, 0, TOP - 0.05), 50, 4.0, ink=0.85)
+        elif SHOT == '07': cam(lerp3((0.0, -1.5, 1.85), (0.15, -1.3, 1.8), u), (0, 0, TOP - 0.05), 50, 4.0, ink=0.85)
+        elif SHOT == '08': cam(lerp3((0.6, -2.0, 2.0), (0.45, -2.2, 2.1), u), (0, 0, TOP + 0.1), 45, 4.0, ink=0.85)
+        elif SHOT == '09': cam(lerp3((0.0, -2.2, 2.2), (0.0, -1.8, 2.15), u), (0, 0, TOP + 0.05), 50, 4.0, ink=0.85)
     elif SET == 'shop':
-        if SHOT == '03':   cam(lerp3((-0.2, -2.6, 1.25), (-0.35, -2.2, 1.2), u), (-0.3, 0.6, 1.0), 30, 4.0, ink=1.0)
-        elif SHOT == '10': cam(lerp3((0.9, -1.4, 1.45), (0.7, -1.2, 1.4), u), (0.3, 0.9, 1.15), 30, 4.0, ink=0.95)
+        if SHOT == '03':   cam(lerp3((-0.6, -2.7, 1.25), (-0.65, -2.3, 1.2), u), (-0.2, 0.7, 1.0), 30, 4.0, ink=1.0)
+        elif SHOT == '10': cam(lerp3((0.3, -1.7, 1.45), (0.25, -1.45, 1.4), u), (0.6, 1.0, 1.2), 30, 4.0, ink=0.95)
         elif SHOT == '13': cam(lerp3((-0.5, -1.7, 1.05), (-0.6, -1.4, 1.0), u), (-0.7, 0.2, 1.0), 30, 4.0, ink=1.0)
         elif SHOT == '14': cam(lerp3((0.0, -3.2, 1.35), (0.0, -2.9, 1.3), u), (-0.1, 0.8, 1.1), 30, 4.0, ink=1.0)
     elif SET == 'workshop':
-        if SHOT == '04':   cam(lerp3((1.9, -1.6, 1.6), (1.6, -1.3, 1.55), u), (0.6, 1.1, 1.05), 28, 4.0, ink=0.95)
-        elif SHOT == '05': cam(lerp3((0.2, -2.2, 1.35), (0.0, -1.85, 1.35), u), (-0.4, 0.55, 1.3), 30, 4.0, ink=1.0)
+        if SHOT == '04':   cam(lerp3((-0.4, -1.9, 1.6), (-0.2, -1.6, 1.55), u), (0.95, 0.85, 1.15), 28, 4.0, ink=0.95)
+        elif SHOT == '05': cam(lerp3((0.75, -2.3, 1.35), (0.75, -1.95, 1.35), u), (0.75, 0.6, 1.3), 30, 4.0, ink=1.0)
     elif SET == 'mirror':
         if SHOT == '11':   cam(lerp3((-1.0, -1.6, 1.35), (-0.8, -1.4, 1.35), u), (0.1, 1.3, 1.25), 30, 4.0, ink=1.0)
         elif SHOT == '12': cam(lerp3((-0.4, -1.4, 1.4), (-0.2, -1.1, 1.4), u), (0.2, 1.4, 1.3), 30, 4.0, ink=1.0)
