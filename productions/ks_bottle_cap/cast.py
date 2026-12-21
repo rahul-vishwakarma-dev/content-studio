@@ -127,10 +127,10 @@ def character(name, loc, rot_z, S):
     """S keys: skin, hair, hair_style ('side'|'spiky'|'balding'), eye (iris colour), height (m), head_k (head size factor),
     build (girth factor), outfit ('tshirt'|'kurta'|'apron'|'vest'), top, top2, bottom, shoe, moust (None|'walrus'|'thin'),
     moust_col, glasses (frame colour), print (t-shirt print colour), tie."""
-    h = S.get('height', 1.65); k = h / 1.65; hk = S.get('head_k', 1.0); gb = S.get('build', 1.0)
+    h = S.get('height', 1.65); k = h / 1.65; hk = S.get('head_k', 1.12); gb = S.get('build', 1.12); lk = S.get('leg_k', 1.0)
     root = empty(name, loc, (0, 0, rot_z)); root.scale = (k, k, k); J = {}
     def joint(n, p, parent): J[n] = empty(f'{name}.{n}', p, (0, 0, 0), parent); return J[n]
-    hips = joint('hips', (0, 0, 0.82), root); spine = joint('spine', (0, 0, 0.06), hips)
+    hips = joint('hips', (0, 0, 0.11 + 0.71 * lk), root); spine = joint('spine', (0, 0, 0.06), hips)
     neck = joint('neck', (0, 0, 0.48), spine); head = joint('head', (0, 0, 0.06), neck)
     skin = mat(f'skin_{name}', S['skin'], rough=0.48, sss=0.25)
     top = mat(f'top_{name}', S['top'], rough=0.78, sheen=0.4); top2 = mat(f'top2_{name}', S.get('top2', S['top']), rough=0.72, sheen=0.4)
@@ -141,17 +141,17 @@ def character(name, loc, rot_z, S):
     # ---- legs, trousers, shoes
     lathe('pelvis', [(0.0, -0.13), (0.11, -0.13), (0.155 * gb, -0.08), (0.162 * gb, 0.0), (0.155 * gb, 0.06), (0.0, 0.06)], bot, hips, n=32, sy=0.72)
     for s, sx in (('L', 1), ('R', -1)):
-        hp = joint('hip.' + s, (sx * 0.085 * gb, 0, -0.05), hips); kn = joint('knee.' + s, (0, 0, -0.36), hp); an = joint('ankle.' + s, (0, 0, -0.37), kn)
-        tube('thigh.' + s, (0, 0, 0.02), (0, 0, -0.36), 0.075 * gb, 0.058, bot, hp, n=18)
-        tube('shin.' + s, (0, 0, 0), (0, 0, -0.33), 0.056, 0.047, bot, kn, n=18)
-        lathe('cuff.' + s, [(0.049, -0.31), (0.056, -0.315), (0.056, -0.345), (0.049, -0.35)], bot, kn, n=18)
+        hp = joint('hip.' + s, (sx * 0.085 * gb, 0, -0.05), hips); kn = joint('knee.' + s, (0, 0, -0.36 * lk), hp); an = joint('ankle.' + s, (0, 0, -0.35 * lk), kn)
+        tube('thigh.' + s, (0, 0, 0.02), (0, 0, -0.36 * lk), 0.075 * gb, 0.06 * gb, bot, hp, n=18)
+        tube('shin.' + s, (0, 0, 0), (0, 0, -0.33 * lk), 0.058 * gb, 0.05 * gb, bot, kn, n=18)
+        lathe('cuff.' + s, [(0.05 * gb, -0.31 * lk), (0.058 * gb, -0.315 * lk), (0.058 * gb, -0.345 * lk), (0.05 * gb, -0.35 * lk)], bot, kn, n=18)
         box('sole.' + s, (0.088, 0.2, 0.022), (0, -0.045, -0.058), sole, an, bev=0.01)
         ball('shoe.' + s, 0.05, (0, -0.05, -0.03), shoe, an, scale=(0.85, 1.85, 0.62))
         ball('toe.' + s, 0.038, (0, -0.115, -0.035), shoe, an, scale=(1.05, 1.0, 0.72))
     # ---- torso + costume
-    tor = [(0.0, -0.1), (0.155 * gb, -0.1), (0.15 * gb, 0.04), (0.155 * gb, 0.2), (0.175 * gb, 0.3), (0.18, 0.37), (0.14, 0.43), (0.07, 0.47), (0.0, 0.47)]
+    tor = [(0.0, -0.1), (0.155 * gb, -0.1), (0.15 * gb, 0.04), (0.155 * gb, 0.2), (0.175 * gb, 0.3), (0.18 * gb, 0.37), (0.14, 0.43), (0.07, 0.47), (0.0, 0.47)]
     lathe('torso', tor, top, spine, n=40, sy=0.66)
-    for s, sx in (('L', 1), ('R', -1)): ball('delt.' + s, 0.062, (sx * 0.175, 0, 0.39), top, spine, scale=(1.0, 0.85, 0.9))
+    for s, sx in (('L', 1), ('R', -1)): ball('delt.' + s, 0.064 * gb, (sx * 0.178 * gb, 0, 0.39), top, spine, scale=(1.0, 0.85, 0.9))
     lathe('collar', [(0.055, 0.44), (0.072, 0.445), (0.074, 0.49), (0.06, 0.5), (0.055, 0.47)], top2 if out in ('kurta',) else top, spine, n=28, sy=0.85)
     if out in ('tshirt',):
         pm = mat(f'print_{name}', S.get('print', '#ffd84a'), rough=0.6)
@@ -185,16 +185,16 @@ def character(name, loc, rot_z, S):
     # ---- arms + hands
     hands = {}
     for s, sx in (('L', 1), ('R', -1)):
-        sh = joint('shoulder.' + s, (sx * 0.19, 0, 0.39), spine); el = joint('elbow.' + s, (0, 0, -0.27), sh); wr = joint('wrist.' + s, (0, 0, -0.24), el)
+        sh = joint('shoulder.' + s, (sx * 0.19 * gb, 0, 0.39), spine); el = joint('elbow.' + s, (0, 0, -0.27), sh); wr = joint('wrist.' + s, (0, 0, -0.24), el)
         short = out == 'tshirt' or S.get('rolled')
-        tube('upper.' + s, (0, 0, 0.01), (0, 0, -0.27), 0.056 * gb, 0.047, top if out != 'kurta' else top, sh, n=16)
+        tube('upper.' + s, (0, 0, 0.01), (0, 0, -0.27), 0.058 * gb, 0.05 * gb, top, sh, n=16)
         if short:
             lathe('sleeve_end.' + s, [(0.05, -0.12 if out == 'tshirt' else -0.22), (0.06, -0.125 if out == 'tshirt' else -0.225), (0.06, -0.15 if out == 'tshirt' else -0.26),
                                        (0.05, -0.155 if out == 'tshirt' else -0.265)], top2 if out == 'tshirt' else top, sh, n=16)
             if out == 'tshirt': tube('arm_skin.' + s, (0, 0, -0.14), (0, 0, -0.27), 0.04, 0.038, skin, sh, n=14)
-            tube('fore.' + s, (0, 0, 0), (0, 0, -0.24), 0.04, 0.032, skin, el, n=14)
+            tube('fore.' + s, (0, 0, 0), (0, 0, -0.24), 0.044 * gb, 0.035 * gb, skin, el, n=14)
         else:
-            tube('fore.' + s, (0, 0, 0), (0, 0, -0.23), 0.048, 0.042, top, el, n=16)
+            tube('fore.' + s, (0, 0, 0), (0, 0, -0.23), 0.05 * gb, 0.044 * gb, top, el, n=16)
             lathe('cuff_a.' + s, [(0.04, -0.2), (0.047, -0.205), (0.047, -0.235), (0.04, -0.24)], top2 if out == 'kurta' else top, el, n=16)
         ball('wrist_j.' + s, 0.031, (0, 0, 0), skin, wr)
         hands[s] = hand(f'{name}_hand.{s}', sx, skin, wr)

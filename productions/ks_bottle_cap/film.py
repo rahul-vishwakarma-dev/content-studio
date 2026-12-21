@@ -27,14 +27,14 @@ put = bean.put
 P = bht
 
 # ----------------------------------------------------------------------------- cast specs (Kabhi Socha cast v2, cast.py: detailed people)
-KID = dict(skin='#b97a52', hair='#1b1513', hair_style='spiky', eye='#3a2418', height=1.12, head_k=1.32, outfit='tshirt',
+KID = dict(skin='#b97a52', hair='#1b1513', hair_style='spiky', eye='#3a2418', height=1.08, head_k=1.5, build=1.25, leg_k=0.78, outfit='tshirt',
            top='#ffd84a', top2='#e8b81f', bottom='#2f6fb3', shoe='#ff6b4a', print='#1f9a7a')
-DUKAAN = dict(skin='#9c6440', hair='#231915', hair_style='side', eye='#2a1a12', height=1.68, build=1.12, outfit='kurta',
+DUKAAN = dict(skin='#9c6440', hair='#231915', hair_style='side', eye='#2a1a12', height=1.68, build=1.3, head_k=1.15, outfit='kurta',
               top='#f4efe4', top2='#2f8f8a', bottom='#e9e2d0', shoe='#6e4528', moust='walrus')
-PAINTER = dict(skin='#f0c8a4', hair='#cfc8bc', hair_style='balding', eye='#4a6a8a', height=1.66, outfit='apron', rolled=True,
+PAINTER = dict(skin='#f0c8a4', hair='#cfc8bc', hair_style='balding', eye='#4a6a8a', height=1.66, build=1.18, head_k=1.15, outfit='apron', rolled=True,
                top='#f4f1ea', top2='#5a3a2a', tie='#7a2a2a', bottom='#3b3530', shoe='#2a1f1a', moust='walrus', moust_col='#e0dad0',
                glasses='#8a6a3a')
-GILLETTE = dict(skin='#efc8a4', hair='#3a2a20', hair_style='side', eye='#3a4a2a', height=1.7, outfit='vest', top='#f4f1ea',
+GILLETTE = dict(skin='#efc8a4', hair='#3a2a20', hair_style='side', eye='#3a4a2a', height=1.7, build=1.12, head_k=1.12, outfit='vest', top='#f4f1ea',
                 top2='#3a4a6a', tie='#8a2a2a', bottom='#2e3442', shoe='#1f1a18', moust='thin')
 
 # ----------------------------------------------------------------------------- materials
@@ -385,16 +385,16 @@ def camera(t):
         elif SHOT == '08': cam(lerp3((0.6, -2.0, 2.0), (0.45, -2.2, 2.1), u), (0, 0, TOP + 0.1), 45, 4.0, ink=0.85)
         elif SHOT == '09': cam(lerp3((0.0, -2.2, 2.2), (0.0, -1.8, 2.15), u), (0, 0, TOP + 0.05), 50, 4.0, ink=0.85)
     elif SET == 'shop':
-        if SHOT == '03':   cam(lerp3((-0.6, -2.7, 1.25), (-0.65, -2.3, 1.2), u), (-0.2, 0.7, 1.0), 30, 4.0, ink=1.0)
-        elif SHOT == '10': cam(lerp3((0.3, -1.7, 1.45), (0.25, -1.45, 1.4), u), (0.6, 1.0, 1.2), 30, 4.0, ink=0.95)
-        elif SHOT == '13': cam(lerp3((-0.5, -1.7, 1.05), (-0.6, -1.4, 1.0), u), (-0.7, 0.2, 1.0), 30, 4.0, ink=1.0)
-        elif SHOT == '14': cam(lerp3((0.0, -3.2, 1.35), (0.0, -2.9, 1.3), u), (-0.1, 0.8, 1.1), 30, 4.0, ink=1.0)
+        if SHOT == '03':   cam(lerp3((-0.45, -1.6, 1.3), (-0.4, -1.35, 1.28), u), (-0.2, 0.8, 1.2), 32, 3.2, ink=1.0)
+        elif SHOT == '10': cam(lerp3((0.75, -0.75, 1.5), (0.7, -0.55, 1.48), u), (0.65, 1.2, 1.38), 35, 3.2, ink=0.95)
+        elif SHOT == '13': cam(lerp3((-0.6, -0.85, 1.0), (-0.65, -0.7, 0.98), u), (-0.75, 0.15, 0.95), 35, 2.8, ink=1.0)
+        elif SHOT == '14': cam(lerp3((-0.1, -2.2, 1.3), (-0.1, -1.95, 1.28), u), (-0.1, 0.8, 1.1), 32, 4.0, ink=1.0)
     elif SET == 'workshop':
-        if SHOT == '04':   cam(lerp3((-0.4, -1.9, 1.6), (-0.2, -1.6, 1.55), u), (0.95, 0.85, 1.15), 28, 4.0, ink=0.95)
-        elif SHOT == '05': cam(lerp3((0.75, -2.3, 1.35), (0.75, -1.95, 1.35), u), (0.75, 0.6, 1.3), 30, 4.0, ink=1.0)
+        if SHOT == '04':   cam(lerp3((0.15, -1.2, 1.55), (0.25, -1.0, 1.52), u), (0.9, 0.75, 1.3), 32, 3.2, ink=0.95)
+        elif SHOT == '05': cam(lerp3((0.75, -0.85, 1.48), (0.75, -0.7, 1.48), u), (0.75, 0.55, 1.5), 35, 2.8, ink=1.0)
     elif SET == 'mirror':
-        if SHOT == '11':   cam(lerp3((-1.0, -1.6, 1.35), (-0.8, -1.4, 1.35), u), (0.1, 1.3, 1.25), 30, 4.0, ink=1.0)
-        elif SHOT == '12': cam(lerp3((-0.4, -1.4, 1.4), (-0.2, -1.1, 1.4), u), (0.2, 1.4, 1.3), 30, 4.0, ink=1.0)
+        if SHOT == '11':   cam(lerp3((-0.45, -0.05, 1.58), (-0.35, 0.1, 1.56), u), (0.05, 1.2, 1.5), 35, 2.8, ink=1.0)
+        elif SHOT == '12': cam(lerp3((-0.2, 0.2, 1.62), (-0.1, 0.35, 1.6), u), (0.05, 1.2, 1.55), 40, 2.8, ink=1.0)
 
 
 W = {'macro': build_macro, 'shop': build_shop, 'workshop': build_workshop, 'mirror': build_mirror}[SET]()
