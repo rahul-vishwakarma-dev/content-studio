@@ -3,7 +3,7 @@ run-name: "Render ahead · ${{ inputs.channel || 'scheduled' }}"
 # Renders upcoming episodes ahead of their slot on free GitHub runners (the repo is public) and keeps them in the R2 bucket
 # (stock/<channel>/<episode>/). The posting workflows (daily.yml, kabhi_socha.yml) use a stocked video when its key still
 # matches the episode, so a post only uploads; if nothing is stocked they render as before. See studio/stock.py.
-#   Kabhi Socha  KS_STOCK_DAYS (default 14) days ahead, 2 Shorts a run at most
+#   Kabhi Socha  KS_STOCK_DAYS (default 14) days ahead, 1 Short a run (spreads the free Cloudflare/Gemini image quota over the day)
 #   Katha Kosh   KK_STOCK_DAYS (default 5) days ahead, 3 reels a run at most (only scripts the nightly optimiser finished)
 # Voice is cached in assets/voice and committed, so a re-render never pays ElevenLabs twice. Keys: the shared pool (studio/keys.py).
 # Big Head Tales already renders ahead in big_head_tales_render.yml (READY films -> stocked publish branches).

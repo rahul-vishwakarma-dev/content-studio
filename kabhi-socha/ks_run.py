@@ -356,10 +356,14 @@ def stock_run(max_new, budget_min):
         mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")
         global VOICE_USED
         VOICE_USED = "eleven"
+        from kk import scenes
+        if scenes._CF_OUT[0]:   # today's free Cloudflare image allowance is used up: wait for tomorrow's, don't burn the fallbacks
+            print("Cloudflare image allowance used up for today: stopping, the next runs continue"); break
         try:
             make(e, work, mp4, cover)
         except Exception as ex:
-            print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
+            # usually the free image/check quotas (Cloudflare, Gemini): stop here so the next runs (every 2 h) retry
+            print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); break
         # Voices a stocked Short may carry (KS_STOCK_VOICES). Default: also the free voice, because every ElevenLabs key is
         # on a free plan (Dec 2026) and can't use Viraj, so a Short made at the slot would get the same voice. It is
         # remade with Viraj by the pass above as soon as a paid key is back.
@@ -378,7 +382,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true"); ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--stock", action="store_true", help="render upcoming Shorts ahead into R2")
-    ap.add_argument("--stock-max", type=int, default=int(os.environ.get("KS_STOCK_PER_RUN", "2")))
+    ap.add_argument("--stock-max", type=int, default=int(os.environ.get("KS_STOCK_PER_RUN", "1")))
     ap.add_argument("--stock-budget", type=float, default=float(os.environ.get("KS_STOCK_BUDGET_MIN", "70")))
     a = ap.parse_args()
     if a.stock:
