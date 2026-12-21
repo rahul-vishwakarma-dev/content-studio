@@ -4,7 +4,7 @@ name: "Kabhi Socha · sample in the Big Head Tales format (no posting)"
 on:
   push:
     branches: ["claude/**"]
-    paths: ["productions/ks_bottle_cap/RUN"]
+    paths: ["productions/ks_bottle_cap/RUN", ".github/workflows/ks_bht_sample.yml"]
 permissions: { contents: write }
 concurrency: { group: "ks-bht-sample", cancel-in-progress: true }
 env: { FILM: ks_bottle_cap }
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          mode=$(head -1 productions/$FILM/RUN | tr -d '[:space:]'); echo "mode=$mode" >> $GITHUB_OUTPUT
+          mode=$(head -1 productions/$FILM/RUN | awk '{print $1}'); echo "mode=$mode" >> $GITHUB_OUTPUT
           echo "matrix=$(python3 tools/ks_bht_plan.py productions/$FILM ${{ vars.KS_BHT_JOBS || 16 }})" >> $GITHUB_OUTPUT
   stills:
     needs: plan
