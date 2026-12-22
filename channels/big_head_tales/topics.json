@@ -275,6 +275,14 @@
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "pompeii_fast_food",
+   "title": "Ancient Rome Had Fast Food",
+   "story": "Pompeii's thermopolia: street counters with jars of ready food; Regio V bar dug up from 2019, frescoes, duck/fish/pork/snail traces; one of ~80.",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "set": "rome",
+   "status": "in_prep"
   }
  ]
 }

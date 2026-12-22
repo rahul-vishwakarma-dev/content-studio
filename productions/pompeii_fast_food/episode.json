@@ -1,0 +1,161 @@
+{
+ "id": "pompeii_fast_food",
+ "channel": "Big Head Tales",
+ "title": "Ancient Rome Had Fast Food",
+ "length_target_s": 50,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "street",
+   "Two thousand years ago, the Romans already had fast food."
+  ],
+  [
+   "02",
+   "street",
+   "In Pompeii, you could grab a hot meal at a street counter called a thermopolium."
+  ],
+  [
+   "03",
+   "counter",
+   "Big clay jars were set into the counter, full of ready-made dishes."
+  ],
+  [
+   "04",
+   "counter",
+   "These snack bars were mostly for people who had no kitchen at home."
+  ],
+  [
+   "05",
+   "erupt",
+   "Then, in 79 AD, Mount Vesuvius erupted and buried the whole city."
+  ],
+  [
+   "06",
+   "dig",
+   "In 2019, archaeologists started digging up one of these snack bars, and its paint was still bright."
+  ],
+  [
+   "07",
+   "counter",
+   "On the counter: a sea nymph riding a seahorse, ducks, a rooster, and a dog."
+  ],
+  [
+   "08",
+   "counter",
+   "And inside the jars, traces of the menu: duck, fish, pork, and even snails."
+  ],
+  [
+   "09",
+   "counter",
+   "One jar seems to have held wine."
+  ],
+  [
+   "10",
+   "street",
+   "It wasn't the only one. It's one of about eighty snack bars found in Pompeii."
+  ],
+  [
+   "11",
+   "street",
+   "So next time you grab street food, remember: the Romans got there first."
+  ],
+  [
+   "12",
+   "street",
+   "Follow for more stories like this."
+  ]
+ ],
+ "script": [
+  "Two thousand years ago, the Romans already had fast food.",
+  "In Pompeii, you could grab a hot meal at a street counter called a thermopolium.",
+  "Big clay jars were set into the counter, full of ready-made dishes.",
+  "These snack bars were mostly for people who had no kitchen at home.",
+  "Then, in 79 AD, Mount Vesuvius erupted and buried the whole city.",
+  "In 2019, archaeologists started digging up one of these snack bars, and its paint was still bright.",
+  "On the counter: a sea nymph riding a seahorse, ducks, a rooster, and a dog.",
+  "And inside the jars, traces of the menu: duck, fish, pork, and even snails.",
+  "One jar seems to have held wine.",
+  "It wasn't the only one. It's one of about eighty snack bars found in Pompeii.",
+  "So next time you grab street food, remember: the Romans got there first.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "thermopolium = place to buy ready-to-eat (hot) food",
+   "source": "https://en.wikipedia.org/wiki/Thermopolium",
+   "proof": "a commercial establishment where it was possible to purchase ready-to-eat food."
+  },
+  {
+   "claim": "jars (dolia) set into the counter",
+   "source": "https://en.wikipedia.org/wiki/Thermopolium",
+   "proof": "Embedded in this counter were dolia, earthenware jars"
+  },
+  {
+   "claim": "ready-made dishes",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "proof": "could choose from a selection of ready-made dishes"
+  },
+  {
+   "claim": "mostly used by people without kitchens",
+   "source": "https://en.wikipedia.org/wiki/Thermopolium",
+   "proof": "They were mainly used by those who did not have their own kitchens, often inhabitants of insulae."
+  },
+  {
+   "claim": "79 AD eruption buried Pompeii",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "proof": "a catastrophic volcanic eruption ... 79 A.D. (Vesuvius: common knowledge, https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD)"
+  },
+  {
+   "claim": "2019 excavation start (fully excavated later)",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "proof": "partially excavated in 2019"
+  },
+  {
+   "claim": "frescoes: Nereid on a seahorse, ducks, rooster, dog",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "proof": "a Nereid, or sea nymph, riding a seahorse ... mallard ducks and a rooster ... a larger dog"
+  },
+  {
+   "claim": "duck, fish, pork, snails",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "proof": "snails, fish and sheep ... a fish and pork dish ... A duck bone fragment"
+  },
+  {
+   "claim": "a jar held wine ('seems to')",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "proof": "held an alcoholic beverage ... ground beans, which were used to bleach wine"
+  },
+  {
+   "claim": "one of about 80 in Pompeii",
+   "source": "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+   "proof": "one of 80 thermopolia discovered at Pompeii"
+  }
+ ],
+ "dropped": [
+  "skeletons found at the site: left out (grim, not needed)",
+  "the rude slur on the dog fresco: wording not given by the source"
+ ],
+ "cast_note": "Generic Roman cook and customers, an archaeologist; no real people."
+}
