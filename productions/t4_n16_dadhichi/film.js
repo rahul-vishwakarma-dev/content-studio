@@ -30,7 +30,7 @@ const bolt = (c, a, b, f, seed) => { const r = rng(seed), z = [a]; for (let i = 
 const spear = (c, broken) => { stroke(c, [[0, 90], [0, broken ? -40 : -120]], 6.5); stroke(c, [[0, 90], [0, broken ? -40 : -120]], 4, '#8a6238'); if (broken) shape(c, curve([[-3, -38, 1], [-5, -52, 1], [0, -44, 1], [3, -56, 1], [4, -38, 1]]), { fill: '#8a6238', lw: 1.6, shade: 0 }); };
 
 run('/productions/t4_n16_dadhichi/', ({ CUT, word, END }) => {
-  const SAGE = word(0, 3) - 0.1, NAME = word(2, 4) - 0.1, SMILE = word(3, 5) - 0.15, LEAVE = word(4, 4), MORN = word(5, 5) - 0.1;
+  const SAGE = word(0, 3) - 0.1, NAME = word(2, 4) - 0.1, SMILE = word(3, 5) - 0.15, LEAVE = word(4, 4) - 0.45, MORN = word(5, 5) - 0.1;
 
   // 1: the weapon, and the face inside its light
   function shot1(c, t, u, L) {
