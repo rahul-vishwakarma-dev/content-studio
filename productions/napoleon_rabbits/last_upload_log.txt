@@ -1,2 +1,2 @@
-public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/bht/napoleon_rabbits/upload.mp4
-result: buffer-scheduled:6b279319c7a6e541bd200129
+already done, not posting again: buffer-scheduled:6b279319c7a6e541bd200129
+buffer status now: {'status': 'scheduled', 'dueAt': '2026-12-22T13:50:00.000Z', 'externalLink': None, 'error': None}
