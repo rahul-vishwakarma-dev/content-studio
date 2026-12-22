@@ -1,7 +1,10 @@
 """Stills check for a film in prep, run on a GitHub runner (never in Claude's cloud).
     python channels/big_head_tales/stills.py <film> [shot ...]
 Renders each shot at 35% and 85% of its length (SPP 8, 25% size), then writes a contact sheet to
-productions/<film>/review/stills_sheet.jpg (shot + time on every tile). The workflow commits the sheet back to the branch."""
+productions/<film>/review/stills_sheet.jpg (shot + time on every tile). The workflow commits the sheet back to the branch.
+If productions/<film>/thumb.json exists ({"shot": "05", "t": 2.1, "lines": ["LINE ONE", "LINE TWO"], "badge": "TRUE STORY"}),
+it also renders that frame at full size and writes productions/<film>/thumbnail.jpg with tools/bht_thumb.py."""
+import json
 import glob, os, subprocess, sys
 from PIL import Image, ImageDraw
 
@@ -34,3 +37,11 @@ rv = os.path.join(REPO, "productions", film, "review"); os.makedirs(rv, exist_ok
 sheet.save(os.path.join(rv, "stills_sheet.jpg"), quality=82)
 open(os.path.join(rv, "stills_log.txt"), "w").write(lst + ("\nFAILED: " + " ".join(fails) if fails else "\nall shots ok") + "\n")
 print("sheet", len(ims), "tiles;", "failed:", fails or "none")
+tj = os.path.join(REPO, "productions", film, "thumb.json")
+if os.path.exists(tj) and (not want or "thumb" in want or json.load(open(tj))["shot"] in want):
+    th = json.load(open(tj)); before = set(glob.glob(os.path.join(out, "*.png")))
+    subprocess.run([sys.executable, fp, "still", th["shot"], str(th["t"])], env=dict(os.environ, SPP="16", PCT="100"), check=True)
+    new = sorted(set(glob.glob(os.path.join(out, "*.png"))) - before, key=os.path.getmtime) or sorted(before, key=os.path.getmtime)
+    subprocess.run([sys.executable, os.path.join(REPO, "studio", "toon3d", "tools", "bht_thumb.py"), film, new[-1], *th["lines"][:2]]
+                   + ([th["badge"]] if th.get("badge") else []), check=True)
+    print("thumbnail written")
