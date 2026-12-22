@@ -5,7 +5,7 @@
 | Video ID | `t4_50_ganga_jahnu` |
 | Target slot | Tue 05 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `50_ganga_avtaran` |
 | Core topic and summary | Sage Jahnu drinks the whole Ganga and releases her from his ear, so she is called Jahnavi |
 | Opening hook | एक ऋषि पूरी गंगा नदी पी गए थे! |

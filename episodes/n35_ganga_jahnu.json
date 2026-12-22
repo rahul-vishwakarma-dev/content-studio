@@ -1,0 +1,73 @@
+{
+ "id": "n35_ganga_jahnu",
+ "storybook": "productions/t4_50_ganga_jahnu",
+ "title": "एक ऋषि पूरी गंगा पी गए",
+ "title_en": "The Sage Who Drank the Ganga",
+ "yt_title": "He Drank the Whole Ganga! 🌊 | जह्नु ऋषि की कथा #shorts",
+ "summary": "A sage once drank the whole river Ganga!\nएक ऋषि पूरी गंगा नदी पी गए थे!",
+ "tags": [
+  "#ganga",
+  "#bhagirath",
+  "#ramayana",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक ऋषि पूरी गंगा नदी पी गए थे!",
+   "en": "A sage once *drank* the whole river Ganga!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "भगीरथ की तपस्या से, गंगा धरती पर उतरी थीं।",
+   "en": "Bhagiratha's penance had brought her *down to earth*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "रास्ते में उन्होंने जह्नु ऋषि का यज्ञ बहा दिया।",
+   "en": "On the way she washed away sage Jahnu's *fire ritual*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "क्रोध में ऋषि ने सारा जल पी लिया, और नदी गायब हो गई।",
+   "en": "Angry, he drank all the water, and the river *vanished*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "भगीरथ और देवताओं ने हाथ जोड़कर विनती की।",
+   "en": "Bhagiratha and the gods *begged* him with folded hands.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "ऋषि ने अपने कान से गंगा को फिर बहा दिया।",
+   "en": "The sage let Ganga flow again *from his ear*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "तभी से गंगा उनकी बेटी मानी गईं, और जाह्नवी कहलाईं।",
+   "en": "So she is called his daughter: *Jahnavi*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "हर हर गंगे",
+ "date": "2027-01-05",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Jahnu",
+ "cover_at": 1.0
+}

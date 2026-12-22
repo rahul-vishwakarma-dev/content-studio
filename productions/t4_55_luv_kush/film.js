@@ -1,8 +1,8 @@
 // "राम ने अपनी कहानी अपने ही बेटों से सुनी": the twins sing in Ram's court (Valmiki Ramayana, Uttara Kanda 94-95).
 import { A, BLUE, KNEEL, LOOKS, NAM, SIT, WARM, at, blink, br, court, drum, ell, figure, film, frac, glow, lerp, petals, plate, rad, rays, scene, shape, spark, ss, talk, thing, veena, viewer, woods } from '/studio/storybook2d/play.js';
 
-const lav = (x, y, s, t, o = {}, l = {}) => ['lava', x, y, s, { hand: [48, -58 + 3 * Math.sin(t * 9)], ha: rad(30), hand2: [16, -40], hold2: q => at(q, 22, -6, 0, veena), smile: 0.7, headA: rad(-3 + 3 * Math.sin(t * 2.4)), ...o }, { ...WARM, ...l }];
-const kush = (x, y, s, t, o = {}, l = {}) => ['kusha', x, y, s, { hand: [40, -34 + 5 * Math.abs(Math.sin(t * 7))], ha: rad(60), hand2: [-10, -28], hold2: q => at(q, 26, 4, 0, drum), smile: 0.7, headA: rad(2 * Math.sin(t * 2.4 + 1)), ...o }, { ...WARM, ...l }];
+const lav = (x, y, s, t, o = {}, l = {}) => ['lava', x, y, s, { hand: [48, -58 + 3 * Math.sin(t * 9)], ha: rad(30), hand2: [16, -40], hold: q => at(q, -14, 24, 0, veena, 1.35), smile: 0.7, headA: rad(-3 + 3 * Math.sin(t * 2.4)), ...o }, { ...WARM, ...l }];
+const kush = (x, y, s, t, o = {}, l = {}) => ['kusha', x, y, s, { hand: [40, -34 + 5 * Math.abs(Math.sin(t * 7))], ha: rad(60), hand2: [-10, -28], hold: q => at(q, -2, 26, 0, drum, 1.35), smile: 0.7, headA: rad(2 * Math.sin(t * 2.4 + 1)), ...o }, { ...WARM, ...l }];
 const notes = (c, x, y, t, n = 12) => { for (let i = 0; i < n; i++) { const q = frac(t * 0.3 + i / n), X = x + 190 * q * Math.sin(i * 2.3) + 10 * Math.sin(t * 2 + i), Y = y - 290 * q; spark(c, X, Y, 7 * Math.sin(q * Math.PI)); } };
 const seat = (c, x = 372) => A.throne(c, x, 806, 270);
 film('t4_55_luv_kush', w => [

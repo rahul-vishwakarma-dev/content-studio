@@ -1,5 +1,5 @@
 // "रावण कभी विष्णु का द्वारपाल था": Jaya and Vijaya choose three births as enemies (popular Puranic telling; Bhagavata Purana 3.15-16, 7.1).
-import { BLUE, HIP, KNEEL, LOOKS, NAM, RED, V, VISHNU, WARM, at, br, court, curve, figure, film, glow, heaven, lerp, mace, petals, rad, rays, scene, shape, ss, talk, thing } from '/studio/storybook2d/play.js';
+import { BLUE, HIP, KNEEL, LOOKS, NAM, RED, V, VISHNU, WARM, at, blink, br, court, curve, figure, film, glow, heaven, lerp, mace, petals, rad, rays, scene, shape, ss, talk, thing } from '/studio/storybook2d/play.js';
 
 const club = (o = {}) => ({ hand: [66, -30], ha: rad(90), grip: true, hold: q => mace(q, Math.PI, 1.0), ...o });
 const gate = (c, v, t, k = 1) => { heaven(c, v, t, 'day', 820); v(1); at(c, 256, 800, 0, q => { shape(q, curve([[-170, 0, 1], [-170, -330], [-110, -440], [0, -500, 1], [110, -440], [170, -330], [170, 0, 1]]), { fill: '#d9a93a', lw: 3, edge: 20 }); shape(q, curve([[-128, 0, 1], [-128, -310], [-82, -396], [0, -442, 1], [82, -396], [128, -310], [128, 0, 1]]), { fill: '#fbeec4', lw: 2.6, shade: 0 }); }); glow(c, 256, 560, 230, '255,240,190', 0.9 * k); };

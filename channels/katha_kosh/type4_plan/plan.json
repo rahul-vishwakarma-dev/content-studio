@@ -482,7 +482,7 @@
                "id": "t4_106_jaya_vijaya",
                "date": "2027-01-08",
                "slot": "am",
-               "kind": "scheduled",
+               "kind": "new",
                "existing_episode": "106_jaya_vijaya",
                "title": "रावण कभी विष्णु का द्वारपाल था",
                "topic": "Jaya and Vijaya, doorkeepers of Vishnu, choose three births as enemies over seven as devotees",
@@ -546,15 +546,16 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Jaya-Vijaya"
                ],
-               "care": "Vishnu's four attributes in the correct hands. Kumaras are sages: calm, not childish."
+               "care": "Vishnu's four attributes in the correct hands. Kumaras are sages: calm, not childish.",
+               "film": "finished"
           },
           {
                "id": "t4_107_ashtavakra",
                "date": "2027-01-07",
                "slot": "pm",
-               "kind": "scheduled",
+               "kind": "new",
                "existing_episode": "107_ashtavakra",
-               "title": "गर्भ में ही मिला श्राप: अष्टावक्र",
+               "title": "गर्भ में ही मिला श्राप",
                "topic": "A child corrects his father's recitation from the womb, is born bent in eight places, and later frees that father by defeating Vandin",
                "structure": "Impossible opening, wound, laughter reversed, rescue of the one who cursed",
                "what_changed": "The old script ends on the cure. The stronger turn is that the cursed son saves the father who cursed him, so that is now the pay-off.",
@@ -617,7 +618,8 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Ashtavakra"
                ],
-               "care": "Disability is drawn with dignity. No laughing at him in the sound or acting."
+               "care": "Disability is drawn with dignity. No laughing at him in the sound or acting.",
+               "film": "finished"
           },
           {
                "id": "t4_n01_pippalada_shani",
@@ -1602,7 +1604,8 @@
                     "https://sanskritdocuments.org/sites/valmikiramayan/ayodhya/sarga9/ayodhya_9_prose.htm",
                     "https://en.wikipedia.org/wiki/Kaikeyi"
                ],
-               "care": "Neither excuse nor abuse her. No mangled hand."
+               "care": "Neither excuse nor abuse her. No mangled hand.",
+               "film": "finished"
           },
           {
                "id": "t4_n14_aruna",
@@ -1672,7 +1675,8 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Aruna_(Hinduism)"
                ],
-               "care": "Disability with dignity: he opens and closes the film as the strongest figure. The curse is kept as a hint ('मुक्त करेगा') and completed in the next day's film without calling it a part two."
+               "care": "Disability with dignity: he opens and closes the film as the strongest figure. The curse is kept as a hint ('मुक्त करेगा') and completed in the next day's film without calling it a part two.",
+               "film": "finished"
           },
           {
                "id": "t4_49_neelkanth",
@@ -1743,7 +1747,8 @@
                "sources": [
                     "https://vedabase.io/en/library/sb/8/7/46/"
                ],
-               "care": "Shiva is never shown in pain. The first line is a story claim, so the cover adds 'पुराण कथा'."
+               "care": "Shiva is never shown in pain. The first line is a story claim, so the cover adds 'पुराण कथा'.",
+               "film": "finished"
           },
           {
                "id": "t4_n07_kartavirya",
@@ -1815,7 +1820,8 @@
                     "https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424798.html",
                     "https://en.wikipedia.org/wiki/Kartavirya_Arjuna"
                ],
-               "care": "Say 'कार्तवीर्य', not 'अर्जुन', to avoid confusion with the Pandava."
+               "care": "Say 'कार्तवीर्य', not 'अर्जुन', to avoid confusion with the Pandava.",
+               "film": "finished"
           },
           {
                "id": "t4_58_ram_naam",
@@ -1885,7 +1891,8 @@
                     "https://en.wikipedia.org/wiki/Sri_Ramanjaneya_Yuddham",
                     "https://hindubooks.org/templesofindia/hindu_ethos_vol_ii/concepts/namamahima_vs_banabala/page2.htm"
                ],
-               "care": "Never show Hanuman attacking Ram. Folded hands throughout."
+               "care": "Never show Hanuman attacking Ram. Folded hands throughout.",
+               "film": "finished"
           },
           {
                "id": "t4_48_dhruva",
@@ -1955,7 +1962,8 @@
                "sources": [
                     "https://vedabase.net/sb/4/9/index.htm"
                ],
-               "care": "The stepmother is shown by a hand and a shadow only."
+               "care": "The stepmother is shown by a hand and a shadow only.",
+               "film": "finished"
           },
           {
                "id": "t4_54_sampati",
@@ -2024,7 +2032,8 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Sampati"
                ],
-               "care": "Burning is shown as light at the feather edge, no suffering close-up."
+               "care": "Burning is shown as light at the feather edge, no suffering close-up.",
+               "film": "finished"
           },
           {
                "id": "t4_n15_garuda_nagas",
@@ -2095,7 +2104,8 @@
                     "https://www.sacred-texts.com/hin/m01/m01035.htm",
                     "https://en.wikipedia.org/wiki/Garuda"
                ],
-               "care": "'पुराण कथा' on the cover. No blood on the tongues."
+               "care": "'पुराण कथा' on the cover. No blood on the tongues.",
+               "film": "finished"
           },
           {
                "id": "t4_51_savitri",
@@ -2165,7 +2175,8 @@
                "sources": [
                     "https://sacred-texts.com/hin/m03/m03295.htm"
                ],
-               "care": "The boon list is shortened: her father's hundred sons are left out, nothing is invented. Yama 'हार गए' is affectionate; he blesses her in the picture."
+               "care": "The boon list is shortened: her father's hundred sons are left out, nothing is invented. Yama 'हार गए' is affectionate; he blesses her in the picture.",
+               "film": "finished"
           },
           {
                "id": "t4_n11_muchukunda",
@@ -2234,7 +2245,8 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Muchukunda"
                ],
-               "care": "The shawl is from popular tellings, so its line starts with 'कहते हैं'. Ash as drifting motes, no burning body."
+               "care": "The shawl is from popular tellings, so its line starts with 'कहते हैं'. Ash as drifting motes, no burning body.",
+               "film": "finished"
           },
           {
                "id": "t4_59_shabari",
@@ -2305,7 +2317,8 @@
                "sources": [
                     "https://sanskritdocuments.org/sites/valmikiramayan/aranya/sarga73/aranya_73_prose.htm"
                ],
-               "care": "Shabari's community is not used as a label or a joke."
+               "care": "Shabari's community is not used as a label or a joke.",
+               "film": "finished"
           },
           {
                "id": "t4_56_sugriva",
@@ -2376,7 +2389,8 @@
                     "https://www.valmikiramayan.net/utf8/kish/sarga12/kishkindharoman12.htm",
                     "https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424185.html"
                ],
-               "care": "'साल' is the tree and also means year: the caption must read 'साल के पेड़'. The skeleton looks like stone, not gore."
+               "care": "'साल' is the tree and also means year: the caption must read 'साल के पेड़'. The skeleton looks like stone, not gore.",
+               "film": "finished"
           },
           {
                "id": "t4_60_vikarna",
@@ -2447,7 +2461,8 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Vikarna"
                ],
-               "care": "No pulling at cloth in close-up and no leering. Dushasana appears only as a shadow."
+               "care": "No pulling at cloth in close-up and no leering. Dushasana appears only as a shadow.",
+               "film": "finished"
           },
           {
                "id": "t4_n13_arjuna_rath",
@@ -2517,7 +2532,8 @@
                "sources": [
                     "https://www.mahabharataonline.com/translation/mahabharata_09062.php"
                ],
-               "care": "The horses are unharnessed off-screen before the fire so no animal is shown burning."
+               "care": "The horses are unharnessed off-screen before the fire so no animal is shown burning.",
+               "film": "finished"
           },
           {
                "id": "t4_50_ganga_jahnu",
@@ -2586,7 +2602,8 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Jahnu"
                ],
-               "care": "Water from the ear is drawn as light, not as a joke."
+               "care": "Water from the ear is drawn as light, not as a joke.",
+               "film": "finished"
           },
           {
                "id": "t4_55_luv_kush",
@@ -2594,7 +2611,7 @@
                "slot": "pm",
                "kind": "parked",
                "existing_episode": "55_luv_kush",
-               "title": "राम ने अपनी ही कहानी सुनी, अपने ही बेटों से",
+               "title": "राम ने अपनी कहानी अपने ही बेटों से सुनी",
                "topic": "Two unknown boys sing the Ramayana in Ram's court; the listener is their father",
                "structure": "Dramatic irony, song, resemblance, refusal of gold, recognition",
                "what_changed": "The battle over the horse is not in Valmiki and was the weakest-sourced part. The brief keeps the singing, which is in Valmiki and more emotional.",
@@ -2657,7 +2674,8 @@
                "sources": [
                     "https://en.wikipedia.org/wiki/Lava_(Ramayana)"
                ],
-               "care": "Uttara-kanda is debated. Do not add judgement on Ram or Sita."
+               "care": "Uttara-kanda is debated. Do not add judgement on Ram or Sita.",
+               "film": "finished"
           },
           {
                "id": "t4_62_rajyabhishek",
@@ -2728,12 +2746,13 @@
                "sources": [
                     "https://sanskritdocuments.org/sites/valmikiramayan/yuddha/sarga128/yuddha_128_prose.htm"
                ],
-               "care": "Ram and Sita are shown together, front-facing, equal light."
+               "care": "Ram and Sita are shown together, front-facing, equal light.",
+               "film": "finished"
           },
           {
                "id": "t4_n08_sahasrakavacha",
-               "date": "2027-01-06",
-               "slot": "pm",
+               "date": "2027-01-11",
+               "slot": "am",
                "kind": "new",
                "existing_episode": null,
                "title": "कर्ण के कवच का पिछला जन्म",
@@ -2942,17 +2961,528 @@
                     "https://en.wikipedia.org/wiki/Babruvahana"
                ],
                "care": "No wound or blood. Say 'दोष' for the fall of Bhishma, not an insult to Arjuna."
-          }
-     ],
-     "swaps": [
+          },
           {
+               "id": "t4_n21_vatapi",
+               "film": "finished",
+               "date": "2027-01-06",
+               "slot": "pm",
+               "kind": "new",
+               "existing_episode": null,
+               "title": "जो अपने भाई को पकाकर खिलाता था",
+               "topic": "Agastya digests the demon Vatapi",
+               "structure": "Hook, set-up, turn, pay-off, clear ending",
+               "what_changed": null,
+               "cast": [
+                    "sage"
+               ],
+               "props": [
+                    "see film.js"
+               ],
+               "shots": [
+                    {
+                         "set": "forest",
+                         "line_hi": "एक असुर मेहमानों को अपना ही भाई पकाकर खिलाता था!",
+                         "picture": "Drawn in `productions/t4_n21_vatapi/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "भाई"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "वातापि मेढ़ा बन जाता, और इल्वल उसे परोस देता।",
+                         "picture": "Drawn in `productions/t4_n21_vatapi/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "वातापि, इल्वल"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "फिर वह पुकारता, और वातापि पेट चीरकर बाहर आ जाता।",
+                         "picture": "Drawn in `productions/t4_n21_vatapi/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "पेट"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "एक दिन अगस्त्य ऋषि आए, और सारा भोजन खा गए।",
+                         "picture": "Drawn in `productions/t4_n21_vatapi/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "अगस्त्य"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "इल्वल चिल्लाया, वातापि, बाहर आओ!",
+                         "picture": "Drawn in `productions/t4_n21_vatapi/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "बाहर"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "ऋषि ने पेट पर हाथ फेरा और बोले, वह तो पच गया।",
+                         "picture": "Drawn in `productions/t4_n21_vatapi/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "पच"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "इल्वल ने हाथ जोड़े, और वह छल हमेशा के लिए खत्म हुआ।",
+                         "picture": "Drawn in `productions/t4_n21_vatapi/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "खत्म"
+                    }
+               ],
+               "facts": "Mahabharata, Vana Parva 96-99",
+               "sources": [
+                    "https://www.sacred-texts.com/hin/m03/m03099.htm"
+               ],
+               "care": "Keep every figure respectful."
+          },
+          {
+               "id": "t4_n22_kacha",
+               "film": "finished",
+               "date": "2027-01-07",
+               "slot": "am",
+               "kind": "new",
+               "existing_episode": null,
+               "title": "शुक्राचार्य अपने ही शिष्य को पी गए",
+               "topic": "Kacha learns the art of reviving the dead from inside his guru",
+               "structure": "Hook, set-up, turn, pay-off, clear ending",
+               "what_changed": null,
+               "cast": [
+                    "sage"
+               ],
+               "props": [
+                    "see film.js"
+               ],
+               "shots": [
+                    {
+                         "set": "forest",
+                         "line_hi": "शुक्राचार्य अनजाने में अपने ही शिष्य को पी गए!",
+                         "picture": "Drawn in `productions/t4_n22_kacha/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "शिष्य"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "कच उनसे मृत को जिलाने वाली विद्या सीखने आया था।",
+                         "picture": "Drawn in `productions/t4_n22_kacha/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "कच, विद्या"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "असुरों ने उसकी राख, गुरु की मदिरा में मिला दी।",
+                         "picture": "Drawn in `productions/t4_n22_kacha/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "राख, राख,"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "पेट से आवाज़ आई, गुरुजी, मैं यहाँ हूँ!",
+                         "picture": "Drawn in `productions/t4_n22_kacha/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "आवाज़"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "गुरु ने पेट में ही, कच को वह विद्या सिखा दी।",
+                         "picture": "Drawn in `productions/t4_n22_kacha/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "पेट"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "कच बाहर आया, और उसी विद्या से गुरु को जिला दिया।",
+                         "picture": "Drawn in `productions/t4_n22_kacha/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "जिला"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "उसी दिन शुक्राचार्य ने, ब्राह्मणों के लिए मदिरा वर्जित कर दी।",
+                         "picture": "Drawn in `productions/t4_n22_kacha/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "वर्जित"
+                    }
+               ],
+               "facts": "Mahabharata, Adi Parva 76",
+               "sources": [
+                    "https://en.wikipedia.org/wiki/Kacha_(sage)"
+               ],
+               "care": "Keep every figure respectful."
+          },
+          {
+               "id": "t4_n23_nevla",
+               "film": "finished",
+               "date": "2027-01-08",
+               "slot": "pm",
+               "kind": "new",
+               "existing_episode": null,
+               "title": "आधे सोने का नेवला",
+               "topic": "The half-golden mongoose at Yudhishthira’s sacrifice",
+               "structure": "Hook, set-up, turn, pay-off, clear ending",
+               "what_changed": null,
+               "cast": [
+                    "king"
+               ],
+               "props": [
+                    "see film.js"
+               ],
+               "shots": [
+                    {
+                         "set": "court",
+                         "line_hi": "इस नेवले का आधा शरीर सोने का था!",
+                         "picture": "Drawn in `productions/t4_n23_nevla/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "सोने"
+                    },
+                    {
+                         "set": "court",
+                         "line_hi": "युधिष्ठिर के यज्ञ में वह बोला, यह यज्ञ मुट्ठी भर सत्तू के बराबर भी नहीं।",
+                         "picture": "Drawn in `productions/t4_n23_nevla/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "सत्तू"
+                    },
+                    {
+                         "set": "court",
+                         "line_hi": "अकाल में एक गरीब परिवार को, थोड़ा सत्तू मिला था।",
+                         "picture": "Drawn in `productions/t4_n23_nevla/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "गरीब"
+                    },
+                    {
+                         "set": "court",
+                         "line_hi": "तभी भूखा अतिथि आया, और चारों ने अपना हिस्सा उसे दे दिया।",
+                         "picture": "Drawn in `productions/t4_n23_nevla/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "अतिथि"
+                    },
+                    {
+                         "set": "court",
+                         "line_hi": "वह अतिथि स्वयं धर्म थे, और पूरा परिवार स्वर्ग गया।",
+                         "picture": "Drawn in `productions/t4_n23_nevla/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "धर्म"
+                    },
+                    {
+                         "set": "court",
+                         "line_hi": "उसी सत्तू में लोटकर, नेवला आधा सोने का हो गया।",
+                         "picture": "Drawn in `productions/t4_n23_nevla/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "आधा"
+                    },
+                    {
+                         "set": "court",
+                         "line_hi": "बाकी आधा नहीं हुआ, क्योंकि वैसा दान फिर नहीं मिला।",
+                         "picture": "Drawn in `productions/t4_n23_nevla/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "दान"
+                    }
+               ],
+               "facts": "Mahabharata, Ashvamedhika Parva 90",
+               "sources": [
+                    "https://www.sacred-texts.com/hin/m14/m14090.htm"
+               ],
+               "care": "Keep every figure respectful."
+          },
+          {
+               "id": "t4_n24_sukanya",
+               "film": "finished",
                "date": "2027-01-09",
                "slot": "am",
-               "episode": "50_ganga_avtaran",
-               "replaces": "108_arjuna_s_second_son",
-               "reason": "108 tells the same story as 93_arjuna_was_killed, posted on 16 Dec; moved from 24 Dec because it has no Viraj voice yet",
-               "decided": "2026-12-22"
+               "kind": "new",
+               "existing_episode": null,
+               "title": "मिट्टी के ढेर में दो आँखें",
+               "topic": "Sukanya, Chyavana and the Ashvins",
+               "structure": "Hook, set-up, turn, pay-off, clear ending",
+               "what_changed": null,
+               "cast": [
+                    "sage"
+               ],
+               "props": [
+                    "see film.js"
+               ],
+               "shots": [
+                    {
+                         "set": "forest",
+                         "line_hi": "मिट्टी के ढेर में दो आँखें चमकीं, राजकुमारी ने काँटा चुभा दिया!",
+                         "picture": "Drawn in `productions/t4_n24_sukanya/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "आँखें"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "वह ढेर नहीं, तप में बैठे बूढ़े च्यवन ऋषि थे।",
+                         "picture": "Drawn in `productions/t4_n24_sukanya/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "च्यवन"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "भूल का मान रखकर, सुकन्या ने उन्हीं से विवाह किया।",
+                         "picture": "Drawn in `productions/t4_n24_sukanya/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "सुकन्या"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "अश्विनी कुमार बोले, इन्हें जवान कर देंगे, पर पति को पहचानना होगा।",
+                         "picture": "Drawn in `productions/t4_n24_sukanya/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "जवान"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "तीनों सरोवर में उतरे, और एक जैसे होकर निकले।",
+                         "picture": "Drawn in `productions/t4_n24_sukanya/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "तीनों"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "सुकन्या ने ध्यान से देखा, और सही पति को चुन लिया।",
+                         "picture": "Drawn in `productions/t4_n24_sukanya/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "सही"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "च्यवन को जवानी मिली, और दोनों सुख से रहे।",
+                         "picture": "Drawn in `productions/t4_n24_sukanya/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "सुख"
+                    }
+               ],
+               "facts": "Mahabharata, Vana Parva 122-123",
+               "sources": [
+                    "https://en.wikipedia.org/wiki/Sukanya"
+               ],
+               "care": "Keep every figure respectful."
+          },
+          {
+               "id": "t4_n25_mudgala",
+               "film": "finished",
+               "date": "2027-01-09",
+               "slot": "pm",
+               "kind": "new",
+               "existing_episode": null,
+               "title": "जिन्होंने स्वर्ग जाने से मना किया",
+               "topic": "Mudgala refuses heaven",
+               "structure": "Hook, set-up, turn, pay-off, clear ending",
+               "what_changed": null,
+               "cast": [
+                    "sage"
+               ],
+               "props": [
+                    "see film.js"
+               ],
+               "shots": [
+                    {
+                         "set": "forest",
+                         "line_hi": "स्वर्ग का विमान लेने आया, और ऋषि मुद्गल ने मना कर दिया!",
+                         "picture": "Drawn in `productions/t4_n25_mudgala/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "मना"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "वे खेत में गिरे दाने चुनकर जीते, और पहले अतिथि को खिलाते।",
+                         "picture": "Drawn in `productions/t4_n25_mudgala/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "दाने"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "दुर्वासा बार बार सब खा गए, पर मुद्गल को क्रोध नहीं आया।",
+                         "picture": "Drawn in `productions/t4_n25_mudgala/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "दुर्वासा, क्रोध"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "तब देवदूत बोला, चलिए, स्वर्ग आपका है।",
+                         "picture": "Drawn in `productions/t4_n25_mudgala/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "स्वर्ग"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "मुद्गल ने पूछा, वहाँ कोई दोष भी है?",
+                         "picture": "Drawn in `productions/t4_n25_mudgala/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "दोष"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "दूत बोला, पुण्य खत्म होते ही, वहाँ से गिरना पड़ता है।",
+                         "picture": "Drawn in `productions/t4_n25_mudgala/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "पुण्य"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "मुद्गल ने विमान लौटाया, और ध्यान से मोक्ष पा लिया।",
+                         "picture": "Drawn in `productions/t4_n25_mudgala/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "मोक्ष"
+                    }
+               ],
+               "facts": "Mahabharata, Vana Parva 260-261",
+               "sources": [
+                    "https://mahabharata-online.github.io/3/258.html"
+               ],
+               "care": "Keep every figure respectful."
+          },
+          {
+               "id": "t4_n26_uttanka",
+               "film": "finished",
+               "date": "2027-01-10",
+               "slot": "am",
+               "kind": "new",
+               "existing_episode": null,
+               "title": "जिस पानी को ठुकराया, वह अमृत था",
+               "topic": "Uttanka refuses nectar offered as water",
+               "structure": "Hook, set-up, turn, pay-off, clear ending",
+               "what_changed": null,
+               "cast": [
+                    "sage",
+                    "krishna"
+               ],
+               "props": [
+                    "see film.js"
+               ],
+               "shots": [
+                    {
+                         "set": "forest",
+                         "line_hi": "प्यासे ऋषि ने पानी ठुकरा दिया, और वह अमृत निकला!",
+                         "picture": "Drawn in `productions/t4_n26_uttanka/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "अमृत"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "कृष्ण ने उत्तंक से कहा था, मुझे याद करोगे, तो जल मिलेगा।",
+                         "picture": "Drawn in `productions/t4_n26_uttanka/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "उत्तंक, जल"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "प्यास लगी, तो एक मैला शिकारी पानी लेकर आया।",
+                         "picture": "Drawn in `productions/t4_n26_uttanka/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "शिकारी"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "उत्तंक ने उसे नीचा समझा, और पानी नहीं लिया।",
+                         "picture": "Drawn in `productions/t4_n26_uttanka/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "नीचा"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "कृष्ण बोले, वह इंद्र थे, और वह पानी अमृत था।",
+                         "picture": "Drawn in `productions/t4_n26_uttanka/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "इंद्र"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "फिर कृष्ण ने कहा, अब बादल तुम्हारी प्यास बुझाएँगे।",
+                         "picture": "Drawn in `productions/t4_n26_uttanka/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "बादल"
+                    },
+                    {
+                         "set": "forest",
+                         "line_hi": "आज भी रेगिस्तान के बादल, उत्तंक मेघ कहलाते हैं।",
+                         "picture": "Drawn in `productions/t4_n26_uttanka/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "मेघ"
+                    }
+               ],
+               "facts": "Mahabharata, Ashvamedhika Parva 55",
+               "sources": [
+                    "https://en.wikipedia.org/wiki/Uttanka"
+               ],
+               "care": "Keep every figure respectful."
+          },
+          {
+               "id": "t4_n27_yavakrita",
+               "film": "finished",
+               "date": "2027-01-10",
+               "slot": "pm",
+               "kind": "new",
+               "existing_episode": null,
+               "title": "रेत से गंगा पर बाँध",
+               "topic": "Indra dams the Ganga with sand to teach Yavakrita",
+               "structure": "Hook, set-up, turn, pay-off, clear ending",
+               "what_changed": null,
+               "cast": [
+                    "sage",
+                    "indra"
+               ],
+               "props": [
+                    "see film.js"
+               ],
+               "shots": [
+                    {
+                         "set": "river",
+                         "line_hi": "एक बूढ़ा मुट्ठी भर रेत से, गंगा पर बाँध बना रहा था!",
+                         "picture": "Drawn in `productions/t4_n27_yavakrita/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "रेत"
+                    },
+                    {
+                         "set": "river",
+                         "line_hi": "पास ही यवक्रीत, बिना पढ़े वेद पाने को तप कर रहा था।",
+                         "picture": "Drawn in `productions/t4_n27_yavakrita/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "बिना, पढ़े"
+                    },
+                    {
+                         "set": "river",
+                         "line_hi": "वह हँसा, बाबा, रेत से गंगा कभी नहीं बँधेगी।",
+                         "picture": "Drawn in `productions/t4_n27_yavakrita/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "हँसा, हँसा,"
+                    },
+                    {
+                         "set": "river",
+                         "line_hi": "बूढ़ा बोला, तो बिना मेहनत, विद्या कैसे मिलेगी?",
+                         "picture": "Drawn in `productions/t4_n27_yavakrita/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "विद्या"
+                    },
+                    {
+                         "set": "river",
+                         "line_hi": "वह बूढ़ा देवराज इंद्र थे।",
+                         "picture": "Drawn in `productions/t4_n27_yavakrita/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "इंद्र"
+                    },
+                    {
+                         "set": "river",
+                         "line_hi": "ज़िद से उसे वरदान तो मिला, पर घमंड ने उसे डुबो दिया।",
+                         "picture": "Drawn in `productions/t4_n27_yavakrita/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "घमंड"
+                    },
+                    {
+                         "set": "river",
+                         "line_hi": "देवताओं ने समझाया, मेहनत से सीखी विद्या ही बड़ी है।",
+                         "picture": "Drawn in `productions/t4_n27_yavakrita/film.js`",
+                         "camera": "slow push or pan",
+                         "key_words_hi": "मेहनत"
+                    }
+               ],
+               "facts": "Mahabharata, Vana Parva 135-138",
+               "sources": [
+                    "https://sacred-texts.com/hin/m03/m03135.htm"
+               ],
+               "care": "Keep every figure respectful."
           }
      ],
+     "swaps": [],
      "fallbacks": []
 }

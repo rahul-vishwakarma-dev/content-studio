@@ -5,7 +5,7 @@
 | Video ID | `t4_62_rajyabhishek` |
 | Target slot | Wed 06 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `62_ram_rajyabhishek` |
 | Core topic and summary | Vanaras fetch water from four seas and five hundred rivers for Ram's coronation |
 | Opening hook | राम के राज्याभिषेक के लिए, वानर चारों समुद्रों का जल लाए थे! |

@@ -1,0 +1,73 @@
+{
+ "id": "n33_vikarna",
+ "storybook": "productions/t4_60_vikarna",
+ "title": "एक कौरव द्रौपदी के लिए बोला था",
+ "title_en": "The One Kaurava Who Spoke Up",
+ "yt_title": "One Kaurava Stood for Draupadi 😲 | विकर्ण की कथा #shorts",
+ "summary": "The whole court was silent, but one Kaurava stood up for Draupadi!\nपूरी सभा चुप थी, पर एक कौरव द्रौपदी के लिए खड़ा हुआ!",
+ "tags": [
+  "#mahabharata",
+  "#draupadi",
+  "#vikarna",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "पूरी सभा चुप थी, पर एक कौरव द्रौपदी के लिए खड़ा हुआ!",
+   "en": "The whole court was silent, but *one Kaurava* stood up for Draupadi!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "जुए में सब हारकर, पांडव सिर झुकाए बैठे थे।",
+   "en": "Having lost all at dice, the Pandavas sat with *heads down*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "विकर्ण बोला, यह अधर्म है, द्रौपदी दासी नहीं हैं।",
+   "en": "Vikarna said: this is *wrong*. Draupadi is no slave.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "कोई नहीं माना, तब द्रौपदी ने कृष्ण को पुकारा।",
+   "en": "No one listened, so Draupadi called out to *Krishna*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "साड़ी का अंत ही नहीं आया, और अन्याय थककर गिर पड़ा।",
+   "en": "Her sari *never ended*, and injustice fell down tired.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "युद्ध में विकर्ण मारा गया, तो भीम भी दुखी हुए।",
+   "en": "When Vikarna died in the war, even *Bhima* grieved.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "क्योंकि उस दिन सच बोलने वाला, वही एक कौरव था।",
+   "en": "For that day, he was the *one Kaurava* who spoke the truth.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "date": "2027-01-04",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "royal",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Vikarna",
+ "cover_at": 1.0
+}

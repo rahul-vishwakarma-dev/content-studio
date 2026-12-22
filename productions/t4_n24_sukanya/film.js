@@ -1,5 +1,5 @@
 // "मिट्टी के ढेर में दो आँखें": Sukanya, Chyavana and the Ashvins (Mahabharata, Vana Parva 122-123).
-import { A, HIP, LOOKS, M, NAM, OPEN, SHOCK, SIT, WARM, anthill, at, bowlOf, curve, dust, ell, film, frac, glow, lerp, petals, rad, rays, river, scene, shape, shore, ss, stroke, talk, thing, viewer, woods } from '/studio/storybook2d/play.js';
+import { A, HIP, LOOKS, M, NAM, OPEN, SHOCK, SIT, WARM, anthill, at, blink, bowlOf, curve, dust, ell, film, frac, glow, lerp, petals, rad, rays, river, scene, shape, shore, ss, stroke, talk, thing, viewer, woods } from '/studio/storybook2d/play.js';
 
 const trio = [130, 256, 382];
 LOOKS.chyavanaYoung = LOOKS.ashvin;

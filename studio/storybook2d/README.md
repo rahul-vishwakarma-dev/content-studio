@@ -10,6 +10,7 @@ Hand-inked 2D cut-out storybook engine (Canvas 2D in headless Chromium). Separat
 | `puppets.js` | `shani`, `devotee`, `boy`: drawn from a pose object |
 | `voice.py` / `mix.py` | `script.json` to a free stand-in voice with word times (runs in the "Storybook · voice" workflow; by hand with voice = viraj it uses the paid ElevenLabs plan) / voice, light bed and soft effects to `voice/track.json` and `mix.m4a` |
 | `filmkit.js` | `run(here, make)`: shots, cuts and captions from `voice/track.json`; start new films here |
+| `play.js` | The short way to write a film: `film(id, w => [scene…])`, one `scene()` per spoken line, plus poses, places, props and 60 extra looks. Captions come from the script. Example: `productions/t4_n21_vatapi/film.js` |
 | `cast.js` | `figure()` adult rig with looks (sage, king, Indra, Agni, Varuna, Dadhichi, Hanuman, villager), asura, newborn, vajra, mace |
 | `sea.js`, `ashram.js` | Waves, sea bed, moon path, fish; hut, fire, water jar, royal hall, throne |
 | `beasts.js`, `lanka.js`, `kuan.js` | Python, giant chameleon, cow; night Lanka and its gate, spear; old brick well from outside and in section |

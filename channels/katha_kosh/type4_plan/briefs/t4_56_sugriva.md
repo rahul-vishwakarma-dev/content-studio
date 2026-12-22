@@ -5,7 +5,7 @@
 | Video ID | `t4_56_sugriva` |
 | Target slot | Sun 03 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `56_sugriv_mitrata` |
 | Core topic and summary | Sugriva doubts Ram's strength and tests him with Dundubhi's skeleton and the sal trees |
 | Opening hook | सुग्रीव को श्री राम की ताकत पर शक था! |

@@ -1,0 +1,73 @@
+{
+ "id": "n22_aruna",
+ "storybook": "productions/t4_n14_aruna",
+ "title": "सूर्य के सारथी के पैर क्यों नहीं हैं?",
+ "title_en": "Why the Sun's Charioteer Has No Legs",
+ "yt_title": "Why Has the Sun's Charioteer No Legs? ☀️ | अरुण की कथा #shorts",
+ "summary": "The one who drives the Sun's chariot has no legs!\nसूर्यदेव का रथ चलाने वाले के, पैर ही नहीं हैं!",
+ "tags": [
+  "#suryadev",
+  "#garuda",
+  "#aruna",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "सूर्यदेव का रथ चलाने वाले के, पैर ही नहीं हैं!",
+   "en": "The one who drives the Sun's chariot has *no legs*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "माँ विनता के दो अंडे, पाँच सौ साल तक नहीं फूटे।",
+   "en": "Mother Vinata's two eggs did not hatch for *500 years*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "अधीर होकर, उन्होंने एक अंडा खुद तोड़ दिया।",
+   "en": "Impatient, she *broke* one egg herself.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "अंदर अरुण थे, जिनका शरीर अभी आधा ही बना था।",
+   "en": "Inside was Aruna, his body only *half formed*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "अरुण बोले, माँ, दूसरे अंडे को समय देना, वह तुम्हारा दुख मिटाएगा।",
+   "en": "He said: give the other egg *time*. It will end your sorrow.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसी अंडे से, महाबली गरुड़ जन्मे।",
+   "en": "From that egg came mighty *Garuda*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "और अरुण सूर्य के सारथी बने, हर सुबह की पहली लाली।",
+   "en": "And Aruna became the Sun's charioteer, the *first glow* of every morning.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "सूर्यदेव की जय",
+ "date": "2026-12-29",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Aruna_(Hinduism)",
+ "cover_at": 1.0
+}

@@ -1,19 +1,17 @@
-# गर्भ में ही मिला श्राप: अष्टावक्र
+# गर्भ में ही मिला श्राप
 
 | | |
 |---|---|
 | Video ID | `t4_107_ashtavakra` |
 | Target slot | Thu 07 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Scheduled, not published (old look). Type 4 remake brief ready |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `107_ashtavakra` |
 | Core topic and summary | A child corrects his father's recitation from the womb, is born bent in eight places, and later frees that father by defeating Vandin |
 | Opening hook | एक पिता ने बच्चे को जन्म से पहले ही श्राप दे दिया! |
 | Narrative structure | Impossible opening, wound, laughter reversed, rescue of the one who cursed |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
 | Expected length | about 28 s, 66 words, 6 shots (estimate, voice sets the final timing) |
-
-> The queued old-look episode keeps this slot. Use this brief for a remake, or if Rahul asks to hold the old version. A remake gets its own new date.
 
 ## What changed from the old brief
 
@@ -64,7 +62,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- Not drawn today: ashtavakra, attendants; sets river. Some will exist by the time a remake is made.
+- New rigs to draw for this film: none
+- New costumes or faces on an existing rig: ashtavakra
+- New sets: none
 - Props: palm-leaf manuscript, river Samanga reeds
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 

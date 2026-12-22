@@ -1,5 +1,5 @@
 // "गर्भ में ही मिला श्राप": Ashtavakra, Kahoda and Vandin (Mahabharata, Vana Parva 132-134). His disability is drawn with dignity.
-import { A, KNEEL, M, NAM, POINT, RED, SAD, SIT, WARM, at, court, dots, ell, film, frac, glow, lerp, petals, poly, rad, rays, river, scene, shape, shore, ss, staff, stroke, talk, woods } from '/studio/storybook2d/play.js';
+import { A, KNEEL, M, NAM, POINT, RED, SAD, SHOCK, SIT, WARM, at, court, dots, ell, film, frac, glow, lerp, petals, poly, rad, rays, river, scene, shape, shore, ss, staff, stroke, talk, woods } from '/studio/storybook2d/play.js';
 
 const pothi = c => { for (let i = 0; i < 4; i++) shape(c, poly([[-46, -6 - i * 5], [46, -10 - i * 5], [46, -4 - i * 5], [-46, 0 - i * 5]]), { fill: i % 2 ? '#e0cf9c' : '#cdb880', lw: 1.7, edge: 3 }); stroke(c, [[0, 0], [0, -24]], 3, '#a8442f'); };
 const ASHTA = (t, o = {}) => ({ lean: rad(13), headA: rad(-9), hand: [70, -30], ha: rad(80), grip: true, hold: staff(142), hand2: [-44, -46], ha2: rad(60), hipY: 14, feet: { near: { x: 34, y: 0, a: 0 }, far: { x: -18, y: 0, a: rad(-10) } }, ...o });

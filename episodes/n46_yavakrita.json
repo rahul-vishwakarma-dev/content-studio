@@ -1,0 +1,73 @@
+{
+ "id": "n46_yavakrita",
+ "storybook": "productions/t4_n27_yavakrita",
+ "title": "रेत से गंगा पर बाँध",
+ "title_en": "A Dam of Sand on the Ganga",
+ "yt_title": "A Dam Made of Sand? 😲 | इंद्र और यवक्रीत #shorts",
+ "summary": "An old man was damming the Ganga with handfuls of sand!\nएक बूढ़ा मुट्ठी भर रेत से, गंगा पर बाँध बना रहा था!",
+ "tags": [
+  "#mahabharata",
+  "#indra",
+  "#wisdom",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक बूढ़ा मुट्ठी भर रेत से, गंगा पर बाँध बना रहा था!",
+   "en": "An old man was damming the Ganga with *handfuls of sand*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "पास ही यवक्रीत, बिना पढ़े वेद पाने को तप कर रहा था।",
+   "en": "Nearby, Yavakrita did penance to get the Vedas *without study*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वह हँसा, बाबा, रेत से गंगा कभी नहीं बँधेगी।",
+   "en": "He laughed: sand will *never* hold the Ganga.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "बूढ़ा बोला, तो बिना मेहनत, विद्या कैसे मिलेगी?",
+   "en": "The old man said: then how will you learn *without effort*?",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वह बूढ़ा देवराज इंद्र थे।",
+   "en": "That old man was *Indra*, king of the gods.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "ज़िद से उसे वरदान तो मिला, पर घमंड ने उसे डुबो दिया।",
+   "en": "He got his boon by stubbornness, but *pride* sank him.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "देवताओं ने समझाया, मेहनत से सीखी विद्या ही बड़ी है।",
+   "en": "The gods explained: learning *earned by work* is greater.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "विद्या की जय",
+ "date": "2027-01-10",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://sacred-texts.com/hin/m03/m03135.htm",
+ "cover_at": 1.0
+}

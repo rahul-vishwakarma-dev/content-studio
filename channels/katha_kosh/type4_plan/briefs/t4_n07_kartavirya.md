@@ -5,7 +5,7 @@
 | Video ID | `t4_n07_kartavirya` |
 | Target slot | Wed 30 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Kartavirya Arjuna, king of a thousand arms, ties up Ravana and frees him only at his grandfather's request |
 | Opening hook | राम से पहले, एक राजा ने रावण को बाँधकर कैद कर लिया था! |

@@ -5,7 +5,7 @@
 | Video ID | `t4_49_neelkanth` |
 | Target slot | Wed 30 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `49_neelkanth` |
 | Core topic and summary | Drops of Halahala that slipped from Shiva's palm were taken by snakes, scorpions and poisonous plants |
 | Opening hook | साँप और बिच्छू में ज़हर, शिव जी की हथेली से गिरा था! |

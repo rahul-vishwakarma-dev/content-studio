@@ -1,5 +1,5 @@
 // "जिन्होंने स्वर्ग जाने से मना किया": Mudgala and the messenger of heaven (Mahabharata, Vana Parva 258-259).
-import { LOOKS, N, NAM, OPEN, RED, SAD, SIT, V, WARM, at, bowlOf, br, dots, figure, film, frac, glow, heaven, lerp, petals, rad, rays, rng, scene, sky, spark, ss, stroke, talk, thing, viewer, vimana, woods } from '/studio/storybook2d/play.js';
+import { LOOKS, N, NAM, OPEN, RED, SAD, SHOCK, SIT, V, WARM, at, blink, bowlOf, br, dots, figure, film, frac, glow, heaven, lerp, petals, rad, rays, rng, scene, sky, spark, ss, stroke, talk, thing, viewer, vimana, woods } from '/studio/storybook2d/play.js';
 
 const wheat = (c, v, t, kind = 'day') => { sky(c, v, kind, t); v(0.3); glow(c, 340, 430, 320, '255,226,150', 0.5); v(0.5); N.hills(c, 660, '#8a8a58', '#b09a5c', 8, 24); v(1); V.ground(c, 700, '#c9a85c', '#4a3a22'); for (let j = 0; j < 3; j++) for (let i = 0; i < 22; i++) { const x = -20 + i * 26 + j * 9, y = 712 + j * 16, s = 3 * Math.sin(t * 1.4 + i + j); stroke(c, [[x, y], [x + s, y - 40]], 2.4, '#b8903c'); dots(c, [[x + s, y - 42], [x + s + 2, y - 48], [x + s - 2, y - 36]], 3, '#e0bc5c'); } };
 const car = (x, y, s) => (c, k) => thing(c, k.cam, x, y + 6 * Math.sin(k.t * 1.6), s, q => vimana(q, k.t), { shadow: 0.2, ...WARM });

@@ -1,5 +1,5 @@
 // "जिस पानी को ठुकराया, वह अमृत था": Uttanka, Indra as a hunter and the clouds (Mahabharata, Ashvamedhika Parva 54-55).
-import { BLESS, F, KNEEL, N, NAM, POINT, SAD, WARM, at, curve, desert, film, frac, glow, lerp, petals, rad, rays, rng, scene, screen, shape, ss, step, stroke, talk, viewer, woods } from '/studio/storybook2d/play.js';
+import { BLESS, F, KNEEL, N, NAM, POINT, SAD, WARM, at, blink, curve, desert, film, frac, glow, lerp, petals, rad, rays, rng, scene, screen, shape, ss, step, stroke, talk, viewer, woods } from '/studio/storybook2d/play.js';
 
 const skin = q => at(q, 8, 6, 0, z => { shape(z, curve([[-12, -20, 1], [12, -20, 1], [30, 14], [24, 46], [-24, 46], [-30, 14]]), { fill: '#8a5a34', lw: 2.4, edge: 8 }); stroke(z, [[-12, -20], [12, -20]], 5, '#d9b060'); });
 const rain = (c, t, n = 60) => { screen(c); for (let i = 0; i < n; i++) { const r = rng(i), x = r() * 560 - 20, y = frac(r() + t * 1.1) * 700 + 260; stroke(c, [[x, y], [x - 5, y + 22]], 2, 'rgba(206,232,240,.75)'); } };

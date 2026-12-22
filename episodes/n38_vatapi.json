@@ -1,0 +1,73 @@
+{
+ "id": "n38_vatapi",
+ "storybook": "productions/t4_n21_vatapi",
+ "title": "जो अपने भाई को पकाकर खिलाता था",
+ "title_en": "The Demon Who Cooked His Brother",
+ "yt_title": "He Served His Own Brother as Food 😱 | अगस्त्य और वातापि #shorts",
+ "summary": "A demon used to cook and serve his own brother to guests!\nएक असुर मेहमानों को अपना ही भाई पकाकर खिलाता था!",
+ "tags": [
+  "#agastya",
+  "#mahabharata",
+  "#demons",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक असुर मेहमानों को अपना ही भाई पकाकर खिलाता था!",
+   "en": "A demon used to cook and serve his *own brother* to guests!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "वातापि मेढ़ा बन जाता, और इल्वल उसे परोस देता।",
+   "en": "Vatapi became a ram, and Ilvala *served* him.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर वह पुकारता, और वातापि पेट चीरकर बाहर आ जाता।",
+   "en": "Then he called, and Vatapi *burst out* of the guest's belly.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "एक दिन अगस्त्य ऋषि आए, और सारा भोजन खा गए।",
+   "en": "One day sage Agastya came and ate *all of it*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "इल्वल चिल्लाया, वातापि, बाहर आओ!",
+   "en": "Ilvala shouted: Vatapi, *come out*!",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "ऋषि ने पेट पर हाथ फेरा और बोले, वह तो पच गया।",
+   "en": "The sage rubbed his belly and said: he is already *digested*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "इल्वल ने हाथ जोड़े, और वह छल हमेशा के लिए खत्म हुआ।",
+   "en": "Ilvala folded his hands, and the trick *ended forever*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "अगस्त्य ऋषि की जय",
+ "date": "2027-01-06",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://www.sacred-texts.com/hin/m03/m03099.htm",
+ "cover_at": 1.0
+}

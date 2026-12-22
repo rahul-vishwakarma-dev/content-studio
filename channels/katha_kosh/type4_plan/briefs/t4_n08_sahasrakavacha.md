@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n08_sahasrakavacha` |
-| Target slot | Wed 06 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Mon 11 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |

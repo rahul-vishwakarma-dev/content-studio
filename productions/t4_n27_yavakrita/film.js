@@ -1,5 +1,5 @@
 // "रेत से गंगा पर बाँध": Yavakrita and Indra's lesson (Mahabharata, Vana Parva 135-138).
-import { A, BLESS, HIP, KNEEL, M, NAM, POINT, SAD, SIT, WARM, at, curve, dots, film, frac, glow, lerp, petals, poly, rad, rays, river, scene, shape, shore, ss, talk, viewer, woods } from '/studio/storybook2d/play.js';
+import { A, BLESS, HIP, KNEEL, M, NAM, POINT, SAD, SIT, WARM, at, blink, curve, dots, film, frac, glow, lerp, petals, poly, rad, rays, river, scene, shape, shore, ss, talk, viewer, woods } from '/studio/storybook2d/play.js';
 
 const heap = (c, x, y, s) => { shape(c, curve([[x - 70 * s, y, 1], [x - 30 * s, y - 26 * s], [x, y - 40 * s], [x + 34 * s, y - 24 * s], [x + 74 * s, y, 1]]), { fill: '#d9b878', lw: 2.4, edge: 9 }); };
 const grains = (c, x, y, t) => dots(c, Array.from({ length: 22 }, (_, i) => { const q = frac(t * 1.1 + i / 22); return [x + 8 * Math.sin(i * 3) + 10 * q, y + 130 * q * q]; }), 2.8, '#ecd09a');

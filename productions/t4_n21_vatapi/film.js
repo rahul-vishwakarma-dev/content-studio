@@ -1,5 +1,5 @@
 // "जो अपने भाई को पकाकर खिलाता था": Ilvala, Vatapi and Agastya (Mahabharata, Vana Parva 96-99).
-import { BLESS, HIP, KNEEL, NAM, POINT, RED, SHOCK, SIT, WARM, at, bowlOf, court, dots, film, glow, lerp, mendha, petals, poly, rad, rays, scene, shape, ss, talk, thing, viewer, woods } from '/studio/storybook2d/play.js';
+import { BLESS, HIP, KNEEL, NAM, POINT, RED, SHOCK, SIT, WARM, at, blink, bowlOf, court, dots, film, glow, lerp, mendha, petals, poly, rad, rays, scene, shape, ss, talk, thing, viewer, woods } from '/studio/storybook2d/play.js';
 
 const meal = (c, x, y, s = 1, full = 1) => { at(c, x, y, 0, q => { shape(q, poly([[-120, 0], [120, 0], [104, -26], [-104, -26]]), { fill: '#8a5a34', lw: 2.8, edge: 10 }); for (const [X, S, f] of [[-62, 0.9, '#d9a24a'], [0, 1.15, '#a8642f'], [64, 0.9, '#e6d8b4']]) at(q, X, -30, 0, z => bowlOf(full > 0.5 ? f : '#6d4a2c')(z), S); }, s); };
 const shadowRam = (c, k, x, y, s, a) => { viewer(c, k.cam)(1); c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(s, s); c.filter = 'brightness(0)'; mendha(c, 0, {}); c.restore(); };

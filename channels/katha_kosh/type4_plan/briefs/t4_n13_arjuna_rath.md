@@ -5,7 +5,7 @@
 | Video ID | `t4_n13_arjuna_rath` |
 | Target slot | Mon 04 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Krishna asks Arjuna to step down first; the moment Krishna leaves, the chariot turns to ash |
 | Opening hook | महाभारत जीतते ही, अर्जुन का रथ अपने आप जलकर राख हो गया! |

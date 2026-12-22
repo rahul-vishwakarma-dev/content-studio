@@ -1,0 +1,67 @@
+{
+ "id": "n21_kaikeyi",
+ "storybook": "productions/t4_53_kaikeyi",
+ "title": "कैकेयी ने पहले दशरथ की जान बचाई थी",
+ "title_en": "Kaikeyi Once Saved Dasharatha",
+ "yt_title": "Kaikeyi Once Saved This King 😲 | कैकेयी और दशरथ #shorts",
+ "summary": "The queen everyone blames once saved the king's life!\nजिस कैकेयी को सब कोसते हैं, उसी ने दशरथ की जान बचाई थी!",
+ "tags": [
+  "#ramayana",
+  "#kaikeyi",
+  "#dasharatha",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "जिस कैकेयी को सब कोसते हैं, उसी ने दशरथ की जान बचाई थी!",
+   "en": "The queen everyone blames once *saved* the king's life!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "देवताओं के लिए लड़ते हुए, राजा दशरथ बुरी तरह घायल हो गए।",
+   "en": "Fighting for the gods, King Dasharatha was *badly wounded*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "कहते हैं, रथ का पहिया निकला, तो कैकेयी ने अपना हाथ लगा दिया।",
+   "en": "They say a chariot wheel slipped, and she held it with *her own hand*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वह राजा को, युद्ध से सुरक्षित निकाल लाईं।",
+   "en": "She brought the king *safely* out of the battle.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "राजा ने दो वरदान दिए, वह बोलीं, समय आने पर माँगूँगी।",
+   "en": "He gave her *two boons*. She said: I will ask when the time comes.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "बरसों बाद, उन्हीं दो वरदानों ने राम को वनवास भेज दिया।",
+   "en": "Years later, those same boons sent Rama to the *forest*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "date": "2026-12-29",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "gold",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://sanskritdocuments.org/sites/valmikiramayan/ayodhya/sarga9/ayodhya_9_prose.htm",
+ "cover_at": 1.0
+}
