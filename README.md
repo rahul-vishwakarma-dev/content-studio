@@ -1,5 +1,7 @@
 # Katha Kosh bot (कथा कोश)
 
+> Making a video for any channel? Start with [`docs/video-types/`](docs/video-types/README.md): the four video formats and the AI agent guide.
+
 Makes one Hindi Ramayan Short/Reel a day and posts it automatically.
 
 Twice a day, at **9:00 AM** and **7:00 PM IST**, GitHub Actions:
