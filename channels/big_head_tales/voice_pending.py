@@ -21,9 +21,9 @@ MAX_FILMS = int(os.environ.get("MAX_FILMS", 40))
 
 
 def credits():
-    """Most credits on any one usable key of the shared ElevenLabs pool (a film's voice is one take on one key)."""
+    """Credits left on ElevenLabs key 2 (the only key Big Head Tales uses)."""
     sys.path.insert(0, os.environ.get("BHT_VOICE_TOOLS") or REPO)
-    os.environ.setdefault("KEYS_ELEVENLABS_ANIM", "ELEVENLABS_API_KEY_2,*")
+    os.environ.setdefault("KEYS_ELEVENLABS_ANIM", "ELEVENLABS_API_KEY_2")
     from studio.voice import eleven
     cs = [c for c in eleven.credits("ANIM") if c["status"] not in ("error", "past_due", "unpaid", "incomplete_expired", "canceled")]
     for c in eleven.credits("ANIM"): print(f"  {c['key']}: {c['left']} left ({c['tier']}, {c['status']})")
