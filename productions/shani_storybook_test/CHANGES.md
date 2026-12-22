@@ -1,8 +1,13 @@
-# Iteration 03: what changed
+# Iteration 04: what changed
 
-1. **Shani Dev, design:** closer to the reference puppet. Slimmer arms and legs, a plain torso with no belly or navel lines, greyer skin and cloth. Removed: red sash, red trailing scarf, pendant, red armlet and belt jewels, dhoti flowers and folds, extra crown gems. Kept: gold crown, plain blue dhoti, gold borders. The thin strap is muted grey-brown, as in the reference. The bow stays because the reference shows it in his back hand; it is now plain wood.
-2. **Shani Dev, size:** crown to toe is 40 to 42% of the frame height in both shots (`SC` in `film.js`). Stride and speed were scaled with him, so his feet still do not slide.
-3. **Peepal:** lower limbs spread sideways and leave the trunk at different heights. Trunk about 30% slimmer. Leaves keep a minimum distance from each other so each heart shape reads. Brighter muted greens, dark backing removed, small fig clusters kept. Trunk and limbs now join without a visible collar.
-4. **Boy:** 22.6% smaller, closer to the trunk, with seat, lamps and halo scaled to match.
-5. **Resolution:** one explicit setting in `studio/storybook2d/render_config.js` (1080 × 1920, 100%). The renderer reads the pixel size of every frame and stops if it differs. Film grain is now generated at full size; it was 540 × 960 before.
-6. **Unchanged:** palette, lamp light, vignette, lettering, wording, three shots, clean cuts at 3.40 s and 7.80 s.
+Shani Dev's size is untouched: same `SC` and same camera zooms as Iteration 03 (approved).
+
+1. **Scene timing:** shot 2 opens on the woman alone, circling a lit diya before the tree. Shani enters from the left at about 3.9 s, the camera eases left to receive him, and he stops behind her at about 6.3 s. Before, he was already in frame at the cut.
+2. **Acting:** she draws the lamp to her chest, closes her eyes and bows. He stops, looks down at her, half raises a hand, then lowers it.
+3. **His shadow:** a great shadow of Shani rises behind the tree while his hand is up and withdraws when he lowers it. It replaces the separate shadow hand. The lamps also throw his shadow forward on the ground as he walks.
+4. **Shani, costume and face:** bluer skin and cloth, deeper gold bow with a bound grip, thicker gold hem, fuller dotted plume, slim curled moustache, longer nose, calm heavy eyelid, neck pin, fuller feet. One drawing is used in every shot, so he cannot drift.
+5. **Background depth:** far temple spires, palms, tree line and lamplit huts, each layer paler and slower than the one in front.
+6. **Boy:** seated closer to the trunk, against the roots, with halo and lamps moved to match. Same size.
+7. **Text:** stronger soft shade behind the captions over leaves, and words start at 90% strength instead of 78%.
+8. **Peepal:** tree shapes and leaves kept from Iteration 03; it gains depth from the layers behind and the shadow passing over it.
+9. **Unchanged:** wording, lettering, clean cuts at 3.40 s and 7.80 s, vignette, no audio.
