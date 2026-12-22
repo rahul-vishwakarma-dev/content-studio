@@ -2203,19 +2203,13 @@
  "n47_abhimanyu": {
   "platforms": [
    "instagram",
-   "telegram",
-   "youtube"
+   "telegram"
   ],
   "log": [
    {
     "platform": "instagram",
     "provider": "buffer",
     "at": "2026-12-22T18:13:33.577032+00:00"
-   },
-   {
-    "platform": "youtube",
-    "provider": "zernio",
-    "at": "2026-12-22T18:13:54.099525+00:00"
    },
    {
     "platform": "telegram",
