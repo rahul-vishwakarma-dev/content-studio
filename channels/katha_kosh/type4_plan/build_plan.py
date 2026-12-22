@@ -21,7 +21,7 @@ KIND = {
     "parked": "Draft (parked episode). Brief revised for Type 4",
     "new": "Planned (new story). Brief ready for Type 4",
 }
-WORDS_PER_SECOND = 2.6  # Brian, measured with the pauses between lines
+WORDS_PER_SECOND = 2.6  # measured with the pauses between lines
 END_HOLD = 3.0  # the last picture stays, so the ending lands
 
 
@@ -46,7 +46,7 @@ def order(film):
 
 
 def status(film):
-    return "Film finished. Waits for Rahul's voice choice, then it is queued" if film.get("film") == "finished" else KIND[film["kind"]]
+    return "Film finished and queued in `episodes/`" if film.get("film") == "finished" else KIND[film["kind"]]
 
 
 def on_air(plan):
@@ -188,11 +188,11 @@ def brief(plan, film, assets):
             "The build script mixes the sound when the film folder has a `voice/` folder.", "",
             "## Dependencies and approvals", "",
             "- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec",
-            "- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)",
+            "- [ ] Viraj version chosen for the mood",
             "- [ ] New rigs and sets above drawn and approved as stills",
             "- [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile",
             "- [ ] Chapter references rechecked at script lock",
-            "- [ ] Voice settled by Rahul. Only then is it added to `episodes/`", "",
+            "- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`", "",
             "## Quality check", "",
             "- [ ] Reads as an illustrated storybook, not 3D, anime, slides or the old puppet look",
             "- [ ] Hook subject large and clear in the first frame, hook text readable at once",
@@ -223,7 +223,7 @@ def readme(plan, assets):
                 rows.append(f"| {when} | `{posted[key]}` | old look | Already published, untouched |")
             elif key in films and films[key]["kind"] in ("new", "parked"):
                 f = films[key]
-                note = "**Film finished**, waits for the Viraj voice" if f.get("film") == "finished" else "To make" if f["kind"] == "new" else "To make, brief revised"
+                note = "**Film finished**, queued" if f.get("film") == "finished" else "To make" if f["kind"] == "new" else "To make, brief revised"
                 if key in fallback:
                     note += f". Without a yes by {fallback[key]['decide_by']} the queued `{fallback[key]['episode']}` goes out"
                 rows.append(f"| {when} | [{f['title']}](briefs/{f['id']}.md) | **Type 4** | {note} |")
@@ -249,15 +249,15 @@ def readme(plan, assets):
         "# Katha Kosh: 30-day plan in Video Type 4", "",
         f"{nice(plan['window'][0])} to {nice(plan['window'][1])}, all times Asia/Kolkata (IST). Status as of {nice(plan['as_of'])}.", "",
         "**This folder is planning only.** `run.py` reads `episodes/`, not this folder, so nothing here can be posted. "
-        "A finished film moves to `episodes/` only after Rahul has settled the voice.", "",
+        "A finished and checked film moves to `episodes/`, which posts it at its slot.", "",
         f"Format rules: `{FORMAT_DOC}` and [Notion]({FORMAT_NOTION}). "
         "Edit `plan.json`, then run `python3 channels/katha_kosh/type4_plan/build_plan.py`; the README and briefs are generated.", "",
         "## In short", "",
         f"- {len(plan['films'])} full briefs: {count['scheduled']} scheduled episodes, {count['held']} held episode, {count['parked']} parked drafts, {count['new']} new stories.",
-        "- **Changed on 22 Dec:** Rahul asked for the new look from now on, not from 28 Dec. Every slot from 23 Dec, 7 PM is planned in Type 4.",
+        "- **Changed on 22 Dec:** Rahul asked for the new look from now on, not from 28 Dec. Every slot from 23 Dec, 9 AM is planned in Type 4.",
         f"- {len(air)} films are planned; {sum(f.get('film') == 'finished' for f in air)} are finished: {', '.join(f['title'] for f in air if f.get('film') == 'finished')}.",
-        "- **Voice rule (Rahul, 22 Dec):** every post has the Viraj voice. A reel without it is not posted, so a slot stays empty until the ElevenLabs plan is paid. Dates of films still to make are targets, not promises.",
-        "- **Nothing in the new look is posted yet.** The finished films wait for Viraj: Rahul chose the paid ElevenLabs Starter plan, and all keys were still on the free plan on 22 Dec, 08:11 UTC.",
+        "- **Voice rule (Rahul, 22 Dec):** always Viraj, in the version that fits the story (`narrator` in script.json: devotional, suspense, expressive or energetic), on the paid key `ELEVENLABS_API_KEY_2`. No other voice stands in: a film without it is not posted. Dates of films still to make are targets, not promises.",
+        "- **Film rules (Rahul, 22 Dec):** the story reaches a clear ending, the music is light and chosen for the story (`sound.music`, nothing plucked), and every film has its own thumbnail (`thumb`).",
         f"- {old_look} later slots have no film yet and stay with the pipeline until new stories are written.", "",
         "## Calendar", "", "| Date | IST | Working title | Look | Status |", "|---|---|---|---|---|", *rows, "",
         "## Open points", "",
@@ -265,10 +265,10 @@ def readme(plan, assets):
         "| Base look, iteration 04 | Taken as accepted from Rahul's message of 22 Dec, open to correction | Done |",
         "| Hindi lettering: Noto Serif Devanagari Bold | Rahul chose it on 22 Dec | Done |",
         "| Voice, music and captions in a full film | Claude | Done in three films |",
-        "| Voice for posting: Viraj on the paid Starter plan | Rahul | Chosen, payment open. All five saved ElevenLabs keys are on the free plan, which refuses Viraj (checked 22 Dec) |", "",
+        "| Voice for posting: Viraj on the paid Starter plan | Rahul bought the plan on 22 Dec | Done |", "",
         "## How a finished film is queued", "",
         "1. The film is in `productions/<id>/` with its voice. Its episode file waits in `episodes/held/`, which nothing reads.",
-        "2. After the yes: move that file to `episodes/` and move the old-look episode of the same slot to a later free date. "
+        "2. After the checks: move that file to `episodes/` and move the old-look episode of the same slot to a later free date. "
         "The `storybook` key makes `run.py` render the film on the runner, ahead of time, and post it like any other reel.",
         "3. The posting run takes an episode 20 hours before its slot, so the move must be merged before that.", "",
         "## Work on each film", "",
@@ -284,7 +284,7 @@ def readme(plan, assets):
         "| Held | 108 | Repeats 93; replaced by 50 (now on 9 Jan, 09:00), file kept in `episodes/held/` |",
         "| Draft (parked) | 48 to 62 | Briefs revised, new dates proposed |",
         "| In production | The 10 s storybook sample | Separate thread, silent, never for publishing |",
-        "| Awaiting approval | Payment of the ElevenLabs plan, for Viraj in the finished films | Rahul |", "",
+        "",
         "## Changes to the queue", "", "| Slot | Now | Was | Reason |", "|---|---|---|---|",
         *[f"| {nice(s['date'])}, {SLOT_TIME[s['slot']]} | `{s['episode']}` | `{s['replaces']}` | {s['reason']} (decided {nice(s['decided'])}) |" for s in plan["swaps"]], "",
         "## Known risks", "",

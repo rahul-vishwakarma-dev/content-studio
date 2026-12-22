@@ -52,8 +52,8 @@
   }
  ],
  "cta_title": "हर हर महादेव",
- "date": "2026-12-25",
- "slot": "am",
+ "date": "2026-12-24",
+ "slot": "pm",
  "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
  "palette": "dusk",
  "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
@@ -63,6 +63,5 @@
  "opt": 1,
  "hand_checked": "2026-12-22",
  "cover_at": 1.0,
- "source": "https://sacred-texts.com/hin/m03/m03100.htm",
- "held_reason": "New look. Waits for the Viraj voice (Rahul chose the paid ElevenLabs Starter plan, 22 Dec 2026). To post it: voice it, review it, delete this line, check date and slot, and move the file to episodes/."
+ "source": "https://sacred-texts.com/hin/m03/m03100.htm"
 }

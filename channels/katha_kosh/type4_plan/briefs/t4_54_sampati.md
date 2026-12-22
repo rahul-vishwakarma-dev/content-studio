@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_54_sampati` |
-| Target slot | Fri 01 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Fri 01 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `54_sampati` |
@@ -87,11 +87,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

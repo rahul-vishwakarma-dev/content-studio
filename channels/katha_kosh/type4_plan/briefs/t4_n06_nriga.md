@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Video ID | `t4_n06_nriga` |
-| Target slot | Mon 28 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sun 27 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | King Nriga becomes a lizard in a well over one wrongly given cow, until Krishna lifts him out |
 | Opening hook | लाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया! |
@@ -87,11 +87,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

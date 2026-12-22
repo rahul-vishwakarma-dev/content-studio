@@ -59,7 +59,7 @@
  ],
  "cta_title": "जय श्री हरि",
  "date": "2026-12-24",
- "slot": "pm",
+ "slot": "am",
  "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
  "palette": "dusk",
  "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
@@ -69,6 +69,5 @@
  "opt": 1,
  "hand_checked": "2026-12-22",
  "cover_at": 1.0,
- "source": "https://sacred-texts.com/hin/m03/m03126.htm",
- "held_reason": "New look, voice of Brian (Rahul, 22 Dec 2026). Waits for Rahul's answer about the ElevenLabs plan, because free-plan audio has no commercial licence. To post it: delete this line, check date and slot, and move the file to episodes/."
+ "source": "https://sacred-texts.com/hin/m03/m03126.htm"
 }

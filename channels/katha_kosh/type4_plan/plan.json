@@ -622,7 +622,7 @@
           {
                "id": "t4_n01_pippalada_shani",
                "date": "2026-12-23",
-               "slot": "pm",
+               "slot": "am",
                "kind": "new",
                "existing_episode": null,
                "title": "एक बच्चे ने शनिदेव को गिरा दिया",
@@ -701,8 +701,8 @@
           },
           {
                "id": "t4_n09_agastya",
-               "date": "2026-12-24",
-               "slot": "am",
+               "date": "2026-12-23",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "जब ऋषि पूरा समुद्र पी गए",
@@ -780,7 +780,7 @@
           {
                "id": "t4_n03_mandhata",
                "date": "2026-12-24",
-               "slot": "pm",
+               "slot": "am",
                "kind": "new",
                "existing_episode": null,
                "title": "जब एक राजा ने बच्चे को जन्म दिया",
@@ -857,8 +857,8 @@
           },
           {
                "id": "t4_n16_dadhichi",
-               "date": "2026-12-25",
-               "slot": "am",
+               "date": "2026-12-24",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "इंद्र का वज्र हड्डियों से बना था",
@@ -930,7 +930,7 @@
           {
                "id": "t4_n05_mainaka",
                "date": "2026-12-25",
-               "slot": "pm",
+               "slot": "am",
                "kind": "new",
                "existing_episode": null,
                "title": "जब पहाड़ उड़ा करते थे",
@@ -1005,8 +1005,8 @@
           },
           {
                "id": "t4_52_nachiketa",
-               "date": "2026-12-26",
-               "slot": "am",
+               "date": "2026-12-25",
+               "slot": "pm",
                "kind": "parked",
                "existing_episode": "52_nachiketa",
                "title": "यमराज ने एक बच्चे के सामने हाथ जोड़े",
@@ -1084,7 +1084,7 @@
           {
                "id": "t4_n02_kakudmi",
                "date": "2026-12-26",
-               "slot": "pm",
+               "slot": "am",
                "kind": "new",
                "existing_episode": null,
                "title": "कुछ पल रुके, धरती पर युग बीत गए",
@@ -1155,8 +1155,8 @@
           },
           {
                "id": "t4_n10_nahusha",
-               "date": "2026-12-27",
-               "slot": "am",
+               "date": "2026-12-26",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "स्वर्ग का राजा अजगर कैसे बना?",
@@ -1229,7 +1229,7 @@
           {
                "id": "t4_57_lankini",
                "date": "2026-12-27",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "57_hanuman_lanka_pravesh",
                "title": "एक मुक्का, और लंका का अंत तय हो गया",
@@ -1305,8 +1305,8 @@
           },
           {
                "id": "t4_n06_nriga",
-               "date": "2026-12-28",
-               "slot": "am",
+               "date": "2026-12-27",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "लाखों गाय दान कीं, फिर भी गिरगिट बना",
@@ -1386,7 +1386,7 @@
           {
                "id": "t4_61_parvati",
                "date": "2026-12-28",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "61_shiv_parvati",
                "title": "शिव जी ने अपनी ही बुराई की",
@@ -1462,8 +1462,8 @@
           },
           {
                "id": "t4_n04_moon_somnath",
-               "date": "2026-12-29",
-               "slot": "am",
+               "date": "2026-12-28",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "चाँद घटता-बढ़ता क्यों है?",
@@ -1535,7 +1535,7 @@
           {
                "id": "t4_53_kaikeyi",
                "date": "2026-12-29",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "53_kaikeyi_vardan",
                "title": "कैकेयी ने पहले दशरथ की जान बचाई थी",
@@ -1604,8 +1604,8 @@
           },
           {
                "id": "t4_n14_aruna",
-               "date": "2026-12-30",
-               "slot": "am",
+               "date": "2026-12-29",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "सूर्य के सारथी के पैर क्यों नहीं हैं?",
@@ -1675,7 +1675,7 @@
           {
                "id": "t4_49_neelkanth",
                "date": "2026-12-30",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "49_neelkanth",
                "title": "साँप-बिच्छू में ज़हर कहाँ से आया?",
@@ -1745,8 +1745,8 @@
           },
           {
                "id": "t4_n07_kartavirya",
-               "date": "2026-12-31",
-               "slot": "am",
+               "date": "2026-12-30",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "रावण को किसने कैद किया था?",
@@ -1818,7 +1818,7 @@
           {
                "id": "t4_58_ram_naam",
                "date": "2026-12-31",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "58_ram_naam_mahima",
                "title": "जब हनुमान श्री राम के सामने खड़े हो गए",
@@ -1887,8 +1887,8 @@
           },
           {
                "id": "t4_48_dhruva",
-               "date": "2027-01-01",
-               "slot": "am",
+               "date": "2026-12-31",
+               "slot": "pm",
                "kind": "parked",
                "existing_episode": "48_dhruv",
                "title": "भगवान मिले, फिर भी ध्रुव पछताए",
@@ -1958,7 +1958,7 @@
           {
                "id": "t4_54_sampati",
                "date": "2027-01-01",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "54_sampati",
                "title": "भाई के लिए जला दिए अपने पंख",
@@ -2026,8 +2026,8 @@
           },
           {
                "id": "t4_n15_garuda_nagas",
-               "date": "2027-01-02",
-               "slot": "am",
+               "date": "2027-01-01",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "साँप की जीभ दो हिस्सों में क्यों है?",
@@ -2098,7 +2098,7 @@
           {
                "id": "t4_51_savitri",
                "date": "2027-01-02",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "51_savitri",
                "title": "सावित्री को मौत की तारीख पता थी",
@@ -2167,8 +2167,8 @@
           },
           {
                "id": "t4_n11_muchukunda",
-               "date": "2027-01-03",
-               "slot": "am",
+               "date": "2027-01-02",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "जिसे जगाया, वही भस्म",
@@ -2237,7 +2237,7 @@
           {
                "id": "t4_59_shabari",
                "date": "2027-01-03",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "59_shabri_guru",
                "title": "वे फूल जो कभी नहीं मुरझाए",
@@ -2307,8 +2307,8 @@
           },
           {
                "id": "t4_56_sugriva",
-               "date": "2027-01-04",
-               "slot": "am",
+               "date": "2027-01-03",
+               "slot": "pm",
                "kind": "parked",
                "existing_episode": "56_sugriv_mitrata",
                "title": "सुग्रीव ने श्री राम की परीक्षा ली थी",
@@ -2379,7 +2379,7 @@
           {
                "id": "t4_60_vikarna",
                "date": "2027-01-04",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "60_draupadi_raksha",
                "title": "एक कौरव द्रौपदी के लिए बोला था",
@@ -2449,8 +2449,8 @@
           },
           {
                "id": "t4_n13_arjuna_rath",
-               "date": "2027-01-05",
-               "slot": "am",
+               "date": "2027-01-04",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "युद्ध जीतते ही अर्जुन का रथ जल गया",
@@ -2520,7 +2520,7 @@
           {
                "id": "t4_50_ganga_jahnu",
                "date": "2027-01-05",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "50_ganga_avtaran",
                "title": "एक ऋषि पूरी गंगा पी गए",
@@ -2588,8 +2588,8 @@
           },
           {
                "id": "t4_55_luv_kush",
-               "date": "2027-01-06",
-               "slot": "am",
+               "date": "2027-01-05",
+               "slot": "pm",
                "kind": "parked",
                "existing_episode": "55_luv_kush",
                "title": "राम ने अपनी ही कहानी सुनी, अपने ही बेटों से",
@@ -2660,7 +2660,7 @@
           {
                "id": "t4_62_rajyabhishek",
                "date": "2027-01-06",
-               "slot": "pm",
+               "slot": "am",
                "kind": "parked",
                "existing_episode": "62_ram_rajyabhishek",
                "title": "राम के अभिषेक का जल कहाँ से आया?",
@@ -2730,8 +2730,8 @@
           },
           {
                "id": "t4_n08_sahasrakavacha",
-               "date": "2027-01-07",
-               "slot": "am",
+               "date": "2027-01-06",
+               "slot": "pm",
                "kind": "new",
                "existing_episode": null,
                "title": "कर्ण के कवच का पिछला जन्म",

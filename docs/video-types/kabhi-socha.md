@@ -80,7 +80,7 @@ Needs `GEMINI_API_KEY` and the Cloudflare keys from GitHub Secrets, so a full re
 
 ## 16. Audio workflow
 - One continuous voice take for the whole script; scene cuts come from the word timings.
-- ElevenLabs Turbo v2.5, speed 1.05, voice by mood: energetic `FmBhnvP58BK0vz65OOj7`, mystery `K24eC7JpUgk8zMtQYrpV`, curious `pHG3exaXQt8bmTWbaVOs`; backup `3AMU7jXQuQa3oRvRqUmb`, then the free Edge voice `hi-IN-MadhurNeural`.
+- ElevenLabs Turbo v2.5, speed 1.05, voice by mood: energetic `FmBhnvP58BK0vz65OOj7`, mystery `K24eC7JpUgk8zMtQYrpV`, curious `pHG3exaXQt8bmTWbaVOs`. No other voice stands in since 22 Dec 2026: the Short waits. Only `ELEVENLABS_API_KEY_2` (Starter) is used.
 - Light marimba-like pluck at 96 bpm with a soft pad and a quiet air swish on cuts. No kick drum, no heavy bass. −14 LUFS, true peak −1.5 dB.
 
 ## 17. Reusable production prompts

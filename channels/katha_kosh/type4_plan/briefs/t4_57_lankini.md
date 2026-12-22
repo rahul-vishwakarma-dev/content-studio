@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Video ID | `t4_57_lankini` |
-| Target slot | Sun 27 Dec 2026, 19:00 IST (YouTube, Telegram) |
+| Target slot | Sun 27 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `57_hanuman_lanka_pravesh` |
 | Core topic and summary | Lankini, guardian of Lanka, falls to one blow and realises an old prophecy has begun |
 | Opening hook | हनुमान जी के एक मुक्के से, लंका का अंत तय हो गया! |
@@ -88,11 +88,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 
