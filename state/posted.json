@@ -21,7 +21,7 @@
   },
   "2026-12": {
    "zernio": 76,
-   "telegram": 41,
+   "telegram": 42,
    "upload-post": 2,
    "buffer": 4
   }
@@ -2245,6 +2245,7 @@
  "n47_abhimanyu": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2257,8 +2258,13 @@
     "platform": "youtube",
     "provider": "zernio",
     "at": "2026-12-22T18:13:54.099525+00:00"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-22T18:21:45.432000+00:00"
    }
   ],
-  "posted_at": "2026-12-22T18:13:54.099525+00:00"
+  "posted_at": "2026-12-22T18:21:45.432000+00:00"
  }
 }
