@@ -1,0 +1,14 @@
+01   egypt_village 3.17s   95f  In ancient Egypt, cats weren't just pets.
+02   egypt_village 4.10s  123f  Families kept them at home and loved them like family.
+03   egypt_village 5.03s  151f  And the house cat was seen as a living form of the goddess Bastet.
+04   egypt_village 3.43s  103f  So hurting a cat was a very serious crime.
+05   egypt_village 4.23s  127f  In the first century BC, a Roman visitor killed a cat.
+06   egypt_village 5.50s  165f  An angry crowd killed him for it, even though the king tried to step in.
+07   egypt_village 5.27s  158f  Bastet's temple, in the city of Bubastis, drew bigger and bigger crowds.
+08   museum   7.23s  217f  Cats were also mummified. One cemetery held more than two hundred thousand animal mummies, mostly cats.
+09   dig      6.77s  203f  In eighteen ninety, thousands of them were shipped to England, and many were sold as fertiliser.
+10   egypt_village 4.23s  127f  Cats got respect in ancient Egypt that many humans didn't.
+11   egypt_village 3.37s  101f  Follow for more stories like this.
+total 49.0s 1471 frames  (ESTIMATED: no voice yet)
+
+FAILED: 09
