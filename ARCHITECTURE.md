@@ -12,6 +12,8 @@ studio/                    shared, channel-agnostic library (never imports a cha
                            post, captions, parallel encode
   toon3d/                  hybrid 2.5D cartoon engine (Blender/Cycles): drawn-face  ✅
                            characters from specs, cel + ink, vehicles, sets, finish/QA
+  storybook2d/             2D cut-out storybook look (Canvas): puppets, village, tree,  🧪
+                           grade, captions; style test, not used by any channel yet
   voice/edge.py, gemini.py from kk/tts.py                                          ⏳ phase 2
   llm/gemini.py            from kk/gem.py (auto model pick)                        ⏳ phase 2
   publish/                 buffer, bundle, zernio, upload_post, youtube, meta,     ⏳ phase 3

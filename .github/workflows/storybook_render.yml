@@ -1,0 +1,31 @@
+name: Storybook · render sample (silent)
+# Renders a studio/storybook2d film on a GitHub runner. Never posts anything and uses no secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      production: { description: "Folder in productions/", default: shani_storybook_test }
+      name: { description: "Output file name", default: reference_style_10s_silent }
+      frames: { description: "Frame count (30 fps)", default: "300" }
+  push:
+    branches: ["claude/**"]
+    paths: ["studio/storybook2d/**", "productions/shani_storybook_test/**", ".github/workflows/storybook_render.yml"]
+permissions: { contents: read }
+concurrency: { group: "storybook-render-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PRODUCTION: ${{ inputs.production || 'shani_storybook_test' }}
+      NAME: ${{ inputs.name || 'reference_style_10s_silent' }}
+      FRAMES: ${{ inputs.frames || '300' }}
+      CHROME_PATH: /usr/bin/google-chrome
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "studio/storybook2d\nproductions\nfonts" }
+      - run: npm install --no-save --no-package-lock --prefix . playwright@1.56.1
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - run: bash studio/storybook2d/build.sh "productions/$PRODUCTION" out "$NAME" "$FRAMES"
+      - uses: actions/upload-artifact@v4
+        with: { name: storybook-sample, path: out/, retention-days: 14 }
