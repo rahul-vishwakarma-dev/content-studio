@@ -1,0 +1,15 @@
+01   street   4.27s  128f  Two thousand years ago, the Romans already had fast food.
+02   street   5.87s  176f  In Pompeii, you could grab a hot meal at a street counter called a thermopolium.
+03   counter  5.00s  150f  Big clay jars were set into the counter, full of ready-made dishes.
+04   counter  5.00s  150f  These snack bars were mostly for people who had no kitchen at home.
+05   erupt    5.00s  150f  Then, in 79 AD, Mount Vesuvius erupted and buried the whole city.
+06   dig      7.03s  211f  In 2019, archaeologists started digging up one of these snack bars, and its paint was still bright.
+07   counter  5.93s  178f  On the counter: a sea nymph riding a seahorse, ducks, a rooster, and a dog.
+08   counter  5.87s  176f  And inside the jars, traces of the menu: duck, fish, pork, and even snails.
+09   counter  2.80s   84f  One jar seems to have held wine.
+10   street   5.90s  177f  It wasn't the only one. It's one of about eighty snack bars found in Pompeii.
+11   street   5.40s  162f  So next time you grab street food, remember: the Romans got there first.
+12   street   3.37s  101f  Follow for more stories like this.
+total 57.8s 1735 frames  (ESTIMATED: no voice yet)
+
+all shots ok
