@@ -1,0 +1,14 @@
+01   greek_street 7.40s  222f  This man lived in a giant clay jar, and he once told Alexander the Great to get out of his way.
+02   greek_street 6.60s  198f  He was Diogenes, a Greek philosopher who thought people needed almost nothing to be happy.
+03   greek_street 4.80s  144f  So he owned almost nothing, and slept in a big storage jar.
+04   greek_street 6.90s  207f  He even walked around in daylight with a lit lamp, saying he was looking for a real human.
+05   greek_street 6.60s  198f  Then, the story goes, the most powerful man in the world came to see him in Corinth.
+06   greek_street 5.73s  172f  Alexander the Great stood over him and said: ask me for anything you want.
+07   greek_street 4.97s  149f  Diogenes looked up and said: stand a little out of my sunlight.
+08   greek_street 3.53s  106f  Then Alexander gave an answer nobody expected.
+09   greek_street 5.13s  154f  He said: if I were not Alexander, I would want to be Diogenes.
+10   greek_street 5.27s  158f  The king who had everything, impressed by the man who wanted nothing.
+11   greek_street 3.43s  103f  Follow for more stories like this.
+total 57.1s 1712 frames  (ESTIMATED: no voice yet)
+
+all shots ok
