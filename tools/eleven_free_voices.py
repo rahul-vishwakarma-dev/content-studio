@@ -1,60 +1,59 @@
-"""Test which ElevenLabs voices the main key can use in Hindi, and let Gemini listen to each take and score it.
-Writes productions/_voice_test/{report.json, samples/*.mp3}. No key is ever printed or saved."""
-import base64, json, os, sys, time
+"""Voice one storybook film with ElevenLabs voices the free plan allows, and have Gemini compare them. Private test: posts nothing.
+Writes productions/_voice_test/<voice>_<model>/voice/{voice.mp3,timing.json} and compare.json. No key is printed or saved."""
+import base64, json, os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import requests
+sys.path.insert(0, os.getcwd()); os.environ.update(KK_TTS="eleven", KK_VOICE_QA="0")
+from kk import tts
+from studio.voice import eleven
 
-API, H = "https://api.elevenlabs.io", {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
-OUT = "productions/_voice_test"; os.makedirs(f"{OUT}/samples", exist_ok=True)
+OUT, FILM = "productions/_voice_test", "productions/t4_n09_agastya"
+script = json.load(open(f"{FILM}/script.json", encoding="utf-8")); text = " ".join(s["text"] for s in script["segments"])
+H = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
+ids = {v["name"].split(" ")[0].lower(): v["voice_id"] for v in requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json()["voices"] if v["category"] == "premade"}
+req = eleven.request
+
+
+def v3_request(task, voice, body, *a):
+    if body["model_id"] == "eleven_v3": body = {"text": body["text"], "model_id": "eleven_v3", "voice_settings": {"stability": 0.5}}
+    return req(task, voice, body, *a)
+
+
+eleven.request = v3_request
+tts.VOICE_CACHE = tempfile.mkdtemp()
+for model in ("eleven_multilingual_v2", "eleven_v3"):
+    tts.EL_MODEL = model
+    for name in ("george", "brian"):
+        d = f"{OUT}/{name}_{model[7:]}/voice"
+        if os.path.exists(f"{d}/timing.json"): continue
+        try:
+            with tempfile.TemporaryDirectory() as w:
+                tts.synth({**script, "voice": ids[name]}, w, "models"); os.makedirs(d, exist_ok=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{w}/voice.wav", "-c:a", "libmp3lame", "-b:a", "192k", f"{d}/voice.mp3"], check=True)
+                shutil.copy(f"{w}/timing.json", d); print("made", name, model)
+        except Exception as e: print("FAILED", name, model, str(e)[:200])
+print({k: v for k, v in eleven.credits("KK")[0].items() if k in ("tier", "left")})
+
+
+def ask(clips, line):
+    parts = [{"text": "You are a native Hindi speaker choosing a narrator for calm devotional Hindi mythology stories. Each clip is the same line: " + line +
+              "\nListen to every clip. Reply as a JSON list, best first: {\"clip\": label, \"native_accent\": 0-10 (10 = native Hindi speaker, 0 = strong foreign accent), \"calm_devotional\": 0-10, \"wrong_words\": [words said wrongly, in Devanagari], \"note\": one short English sentence}"}]
+    for n, p in clips: parts += [{"text": f"Clip {n}:"}, {"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(open(p, "rb").read()).decode()}}]
+    err = ""
+    for m in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-3-flash-preview"):
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+                              json={"contents": [{"parts": parts}], "generationConfig": {"response_mime_type": "application/json", "temperature": 0}}, timeout=80)
+            if r.ok: return {"model": m, "result": json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])}
+            err += f" {m}: {r.status_code} {r.text[:120]}"
+        except Exception as e: err += f" {m}: {str(e)[:100]}"
+    return {"error": err}
+
+
+full = [(f"{n}_{m}", f"{OUT}/{n}_{m}/voice/voice.mp3") for n in ("george", "brian") for m in ("multilingual_v2", "v3") if os.path.exists(f"{OUT}/{n}_{m}/voice/voice.mp3")]
+full.append(("edge_free_microsoft", f"{FILM}/voice/voice.mp3"))
+men = ("george", "brian", "bill", "daniel", "eric", "chris", "adam", "roger")
+S = [[(f"{n}_{m}", f"{OUT}/samples/{n}_eleven_{m}.mp3") for n in men] for m in ("multilingual_v2", "v3")]
 LINE = "अगस्त्य ने समुद्र को हथेली में भरा, और पी गए।"
-SET = {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True}
-
-
-def plan():
-    j = requests.get(f"{API}/v1/user/subscription", headers=H, timeout=30).json()
-    return {k: j.get(k) for k in ("tier", "status", "character_count", "character_limit")}
-
-
-def say(v, model):
-    st = {"stability": 0.5} if model == "eleven_v3" else SET
-    for a in range(4):
-        r = requests.post(f"{API}/v1/text-to-speech/{v['voice_id']}?output_format=mp3_44100_128", headers=H, timeout=120,
-                          json={"text": LINE, "model_id": model, "voice_settings": st})
-        if r.status_code != 429: break
-        time.sleep(4 * (a + 1))
-    name = v["name"].split(" ")[0].strip("-–,").lower()
-    row = {"voice": v["name"], "id": v["voice_id"], "category": v.get("category"), "labels": v.get("labels"), "model": model,
-           "status": r.status_code}
-    if r.ok:
-        row["file"] = f"samples/{name}_{model}.mp3"; open(f"{OUT}/{row['file']}", "wb").write(r.content)
-    else: row["error"] = r.text[:220]
-    print(row["voice"], model, r.status_code, row.get("error", "")); return row
-
-
-def listen(row):
-    ask = ("Listen to this Hindi narration. The intended line is: " + LINE + "\nIt is for a calm, devotional Hindi mythology story. "
-           "Judge strictly as a native Hindi listener. Reply as JSON: {\"heard\": what you actually hear in Devanagari, "
-           "\"native_accent\": 0-10 (10 = native Hindi speaker, 0 = strong foreign accent), \"wrong_words\": [mispronounced words], "
-           "\"calm_devotional\": 0-10, \"gender\": \"\", \"note\": one short English sentence}")
-    body = {"contents": [{"parts": [{"text": ask}, {"inline_data": {"mime_type": "audio/mp3",
-            "data": base64.b64encode(open(f"{OUT}/{row['file']}", "rb").read()).decode()}}]}],
-            "generationConfig": {"response_mime_type": "application/json", "temperature": 0}}
-    for m in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite"):
-        for a in range(2):
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                              headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=90)
-            if r.ok:
-                try: row["listen"] = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"]); row["listener"] = m; return
-                except Exception: pass
-            time.sleep(6)
-    row["listen_error"] = f"{r.status_code} {r.text[:150]}"
-
-
-before = plan(); print("plan before", before)
-r = requests.get(f"{API}/v1/voices", headers=H, timeout=30); r.raise_for_status()
-vs = r.json()["voices"]; print(len(vs), "voices on the account")
-jobs = [(v, "eleven_multilingual_v2") for v in vs] + [(v, "eleven_v3") for v in vs if (v.get("labels") or {}).get("gender") == "male"]
-with ThreadPoolExecutor(3) as ex: rows = list(ex.map(lambda j: say(*j), jobs))
-with ThreadPoolExecutor(3) as ex: list(ex.map(listen, [x for x in rows if x.get("file")]))
-rep = {"line": LINE, "plan_before": before, "plan_after": plan(), "rows": rows}
-json.dump(rep, open(f"{OUT}/report.json", "w"), ensure_ascii=False, indent=1); print("plan after", rep["plan_after"])
+with ThreadPoolExecutor(3) as ex: res = list(ex.map(lambda a: ask(*a), [(full, text), (S[0], LINE), (S[1], LINE)]))
+json.dump(dict(zip(("full_film", "short_v2", "short_v3"), res)), open(f"{OUT}/compare.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(res, ensure_ascii=False)[:6000])
