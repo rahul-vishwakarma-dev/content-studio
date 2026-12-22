@@ -1,0 +1,14 @@
+01   lab      5.70s  171f  One of the biggest discoveries in medicine happened because a scientist left a mess.
+02   lab      6.13s  184f  In nineteen twenty-eight, Alexander Fleming went on summer holiday from his lab in London.
+03   lab      3.13s   94f  He left a dish of bacteria sitting out.
+04   lab      3.60s  108f  When he came back, a mould had grown on it.
+05   lab      4.33s  130f  And all around the mould, the bacteria had stopped growing.
+06   lab      4.77s  143f  The spores had probably drifted up from another lab a floor below.
+07   lab      3.23s   97f  Fleming called the bacteria killer penicillin.
+08   lab      6.73s  202f  But making it in large amounts was hard. A team in Oxford cracked it about ten years later.
+09   lab      6.10s  183f  During World War Two, it was made in huge amounts, and it saved thousands of lives.
+10   lab      6.03s  181f  In nineteen forty-five, Fleming and two of the Oxford scientists shared the Nobel Prize.
+11   lab      3.33s  100f  Follow for more stories like this.
+total 49.8s 1494 frames  (ESTIMATED: no voice yet)
+
+all shots ok
