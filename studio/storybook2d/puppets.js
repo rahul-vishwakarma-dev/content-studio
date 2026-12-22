@@ -15,7 +15,7 @@ function hand(c, x, y, a, s, col, grip) {
   }, s);
 }
 
-export const SHANI = { skin: '#687079', skinFar: '#5d646d', cloth: '#53659c', thigh: 98, shin: 100, groundY: 225 };
+export const SHANI = { skin: '#646b7c', skinFar: '#5a6070', cloth: '#4d5f9e', thigh: 98, shin: 100, groundY: 225 };
 /** pose: hipY, lean, headA, feet:{near,far:{x,y,a}}, armN:[shoulder,elbow], armF:[…], blink, brow */
 export function shani(c, p) {
   const { skin, skinFar, cloth, thigh, shin } = SHANI, b = p.lean, HY = p.hipY || 0;
@@ -24,12 +24,12 @@ export function shani(c, p) {
     const h = rot([hx, 24]), foot = [f.x, f.y], an = [foot[0] - 4 + Math.sin(f.a) * 13, foot[1] - 15], [k, e] = ik(h, an, thigh, shin, 1);
     const dx = e[0] - an[0], dy = e[1] - an[1];
     shape(c, limb(h, k, 19, 15), { fill: col, lw: 2.7 }); shape(c, limb(k, e, 15.5, 11), { fill: col, lw: 2.7 }); pin(c, k[0], k[1]);
-    at(c, foot[0] + dx, foot[1] + dy, f.a, q => { shape(q, curve([[-15, 0, 1], [-17, -13], [-8, -21], [6, -19], [22, -11], [33, -5], [31, 0, 1]]), { fill: col, lw: 2.7, edge: 8 }); stroke(q, [[25, -7], [23, -2]], 1.1); stroke(q, [[19, -9], [18, -4]], 1); });
+    at(c, foot[0] + dx, foot[1] + dy, f.a, q => { shape(q, curve([[-16, 0, 1], [-18, -13], [-9, -23], [7, -21], [24, -14], [37, -6], [35, 0, 1]]), { fill: col, lw: 2.7, edge: 8 }); stroke(q, [[25, -7], [23, -2]], 1.1); stroke(q, [[19, -9], [18, -4]], 1); });
     cuff(c, k, e, 12.5, 0.83, 5);
   };
   const arm = (sx, sy, [a1, a2], col, near) => {
     const s = [sx, sy], e = [s[0] + Math.sin(a1) * 62, s[1] + Math.cos(a1) * 62], w = [e[0] + Math.sin(a2) * 62, e[1] + Math.cos(a2) * 62], hd = [w[0] + Math.sin(a2) * 10, w[1] + Math.cos(a2) * 10];
-    if (!near) bow(c, hd[0] - 1, hd[1] - 2, p.bow || 0);
+    if (!near && !p.plain) bow(c, hd[0] - 1, hd[1] - 2, p.bow || 0);
     shape(c, limb(s, e, 15.5, 12), { fill: col, lw: 2.7 }); cuff(c, s, e, 14.5, 0.55, 4.5);
     hand(c, hd[0], hd[1], Math.PI / 2 - a2, 1.08, col, true);
     shape(c, limb(e, w, 12.5, 9), { fill: col, lw: 2.7 }); cuff(c, e, w, 10.5, 0.86, 4.5); pin(c, e[0], e[1]); if (near) pin(c, s[0] + 1, s[1] + 1);
@@ -40,37 +40,37 @@ export function shani(c, p) {
   // neck + torso
   shape(c, curve([[-4, -158, 1], [-6, -132], [-14, -120, 1], [36, -120, 1], [24, -134], [21, -154, 1]]), { fill: skin, lw: 2.5 });
   shape(c, curve([[-54, -128], [-18, -133], [10, -130], [36, -133], [54, -126], [57, -106], [51, -66], [47, -34], [48, -6, 1], [-44, -6, 1], [-43, -34], [-47, -66], [-58, -106]]), { fill: skin, lw: 2.8, edge: 15 });
-  stroke(c, [[-34, -82], [-20, -76], [-6, -82]], 1.2, 'rgba(32,26,26,.42)'); stroke(c, [[6, -82], [20, -76], [36, -82]], 1.2, 'rgba(32,26,26,.42)');
+  stroke(c, [[-40, -88], [-30, -79], [-14, -77], [-2, -83]], 1.4, 'rgba(32,26,26,.4)'); stroke(c, [[8, -83], [20, -77], [34, -79], [43, -88]], 1.4, 'rgba(32,26,26,.4)');
   shape(c, curve([[-51, -118, 1], [-42, -126, 1], [46, -18, 1], [47, -6, 1], [33, -6, 1]]), { fill: '#5d5551', lw: 1.3, shade: 0.4, edge: 5 }); // thin muted sacred strap
   // collar + pendant necklace
   c.lineCap = 'round'; const col = curve([[-28, -130], [-8, -114], [14, -112], [40, -130]], false); c.strokeStyle = INK; c.lineWidth = 10; c.stroke(col); c.strokeStyle = GOLD; c.lineWidth = 7; c.stroke(col); dots(c, along([[-25, -127], [-8, -114.5], [14, -112.5], [37, -127]], 13), 1.2, '#7a4b1c');
   // dhoti
   const sw = (p.sway || 0) * 5;
   shape(c, curve([[-50, -2, 1], [-60, 20], [-63, 60], [-66 + sw, 100, 1], [-44 + sw, 112], [-26 + sw, 110], [-4 + sw * 0.5, 80, 1], [6 + sw * 0.5, 80, 1], [28 + sw, 112], [46 + sw, 114], [68 + sw, 102, 1], [64, 58], [61, 20], [52, -2, 1]]), { fill: cloth, lw: 2.8, edge: 16 });
-  const hem = [[[-64 + sw, 97], [-44 + sw, 108], [-26 + sw, 106], [-5 + sw * 0.5, 77]], [[7 + sw * 0.5, 77], [28 + sw, 108], [46 + sw, 110], [66 + sw, 99]]]; for (const h of hem) { stroke(c, h, 6.6); stroke(c, h, 4.2, GOLD); }
+  const hem = [[[-64 + sw, 97], [-44 + sw, 108], [-26 + sw, 106], [-5 + sw * 0.5, 77]], [[7 + sw * 0.5, 77], [28 + sw, 108], [46 + sw, 110], [66 + sw, 99]]]; for (const h of hem) { stroke(c, h, 7.6); stroke(c, h, 5, GOLD); }
   for (const h of [[[-54, 48], [-34, 68], [-10, 52]], [[12, 52], [34, 68], [56, 48]]]) dots(c, along(h, 9), 1.5, '#d8dbe0');
-  shape(c, poly([[-3, 0], [5, 0], [14 + sw * 1.3, 122], [-9 + sw * 1.3, 122]]), { fill: GOLD, lw: 2.3, edge: 5 }); stroke(c, [[1, 10], [2 + sw * 1.3, 118]], 1, GOLD2);
+  shape(c, poly([[-1, 4], [4, 4], [15 + sw * 1.3, 126], [-10 + sw * 1.3, 126]]), { fill: GOLD, lw: 2.3, edge: 5 }); stroke(c, [[1, 10], [2 + sw * 1.3, 118]], 1, GOLD2);
   shape(c, curve([[-53, -12, 1], [0, -7], [54, -12, 1], [56, 4, 1], [0, 9], [-55, 4, 1]]), { fill: GOLD, lw: 2.6, edge: 5 }); dots(c, along([[-48, -4], [0, 1], [50, -4]], 19), 1.3, '#80551f');
   arm(53, -114, p.armN, skin, true);
   c.save(); c.translate(8, -144); c.rotate(p.headA || 0); c.translate(-8, 144); shaniHead(c, p, skin); c.restore();
   c.restore();
 }
-function bow(c, x, y, a) { at(c, x, y, a, k => { k.strokeStyle = 'rgba(226,216,190,.75)'; k.lineWidth = 1; k.beginPath(); k.moveTo(5, -92); k.lineTo(5, 84); k.stroke(); shape(k, curve([[6, -98, 1], [-7, -58], [-7, -14], [-4, 0], [-8, 18], [-7, 54], [6, 92, 1], [-1, 54], [-1, 18], [2, 0], [-1, -14], [-1, -58]]), { fill: '#9a7434', lw: 1.9, edge: 3 });  }); }
+function bow(c, x, y, a) { at(c, x, y, a, k => { k.strokeStyle = 'rgba(226,216,190,.75)'; k.lineWidth = 1; k.beginPath(); k.moveTo(7, -100); k.lineTo(7, 94); k.stroke(); shape(k, curve([[8, -104, 1], [-8, -66], [-14, -18], [-13, 0], [-14, 18], [-8, 60], [8, 98, 1], [2, 60], [-5, 18], [-4, 0], [-5, -18], [2, -66]]), { fill: '#b0863a', lw: 2.2, edge: 3 }); for (const q of [-8, 0, 8]) stroke(k, [[-13, q], [-4, q]], 1.6, '#4a3320');  }); }
 function shaniHead(c, p, skin) {
   // hair falling behind
   shape(c, curve([[2, -226, 1], [-26, -214], [-40, -182], [-43, -148], [-38, -122], [-24, -114], [-12, -122], [-8, -146], [0, -170, 1]]), { fill: '#332a2b', lw: 2.6, edge: 10 });
   for (const o of [0, 9, 18]) stroke(c, [[-6 - o * 0.5, -212 + o], [-20 - o * 0.7, -180], [-24 - o * 0.6, -146], [-22 - o * 0.5, -124]], 1, 'rgba(120,104,100,.35)');
   // face, looking right
-  shape(c, curve([[-6, -226, 1], [36, -226, 1], [43, -214], [43, -203, 1], [49, -192], [57, -180, 1], [54, -174], [45, -173, 1], [49, -167, 1], [46, -163, 1], [48, -157, 1], [43, -152, 1], [44, -143], [36, -136], [22, -137], [6, -145], [-6, -156], [-9, -186]]), { fill: skin, lw: 2.7, edge: 13 });
+  shape(c, curve([[-6, -226, 1], [36, -226, 1], [43, -214], [43, -203, 1], [50, -192], [60, -179, 1], [56, -174], [46, -173, 1], [49, -167, 1], [46, -163, 1], [48, -157, 1], [43, -152, 1], [44, -143], [36, -136], [22, -137], [6, -145], [-6, -156], [-9, -186]]), { fill: skin, lw: 2.7, edge: 13 });
   stroke(c, [[15, -210], [24, -213.5 - (p.brow || 0)], [39, -208]], 3, '#2b2326');
   if (p.blink) stroke(c, [[16, -199], [27, -196], [38, -200]], 2.4);
-  else { shape(c, curve([[17, -199, 1], [25, -203.5], [33, -203], [39, -199, 1], [30, -195.5], [23, -196]]), { fill: '#e6dcc4', lw: 1.6, shade: 0 }); dots(c, [[31 + (p.gaze || 0), -199.6]], 2.9, '#1d1517'); dots(c, [[32 + (p.gaze || 0), -200.6]], 0.8, '#fff3d8'); stroke(c, [[15, -199], [25, -204.5], [34, -204], [41, -199]], 2); }
+  else { shape(c, curve([[17, -199, 1], [25, -203.5], [33, -203], [39, -199, 1], [30, -195.5], [23, -196]]), { fill: '#e6dcc4', lw: 1.6, shade: 0 }); shape(c, curve([[16, -200, 1], [25, -205], [34, -204.5], [40, -200, 1], [33, -201 + (p.lid || 0) * 3], [24, -201 + (p.lid || 0) * 3]]), { fill: skin, lw: 1.2, shade: 0 }); dots(c, [[31 + (p.gaze || 0), -198.8 + (p.lid || 0) * 1.2]], 2.6, '#1d1517'); dots(c, [[32 + (p.gaze || 0), -200.6]], 0.8, '#fff3d8'); stroke(c, [[15, -199], [25, -204.5], [34, -204], [41, -199]], 2); }
   stroke(c, [[45, -178], [49, -177]], 1.5);
-  shape(c, curve([[45, -170.5, 1], [35, -172], [25, -167], [19, -171, 1], [18, -165], [27, -162.5], [39, -166]]), { fill: '#2b2326', lw: 1.2, shade: 0 });
+  shape(c, curve([[46, -170, 1], [36, -171], [26, -166.5], [18, -168], [15, -174, 1], [14, -167], [22, -163], [32, -164.5]]), { fill: '#2b2326', lw: 1.2, shade: 0 });
   stroke(c, [[39, -161], [45, -162]], 1.8, '#4b2c2c'); 
-  jewel(c, 5, -188, 11);
+  jewel(c, 5, -188, 11.5); pin(c, 12, -147, 2.4);
   // crown: red plume, five tiers, spire
-  shape(c, curve([[-4, -246, 1], [-26, -256, 1], [-36, -276, 1], [-28, -274, 1], [-26, -290, 1], [-20, -272], [-8, -262], [0, -258, 1]]), { fill: RED, lw: 2.3, edge: 6 }); dots(c, along([[-26, -256], [-36, -276], [-28, -274], [-26, -290]], 11), 1.2, '#f0dcae'); dots(c, [[-18, -264], [-22, -268], [-14, -260], [-17, -270], [-22, -261]], 1.1, '#f0dcae');
+  shape(c, curve([[-4, -242, 1], [-26, -252, 1], [-43, -278, 1], [-34, -277, 1], [-34, -288, 1], [-27, -284, 1], [-23, -298, 1], [-17, -276], [-6, -264], [2, -260, 1]]), { fill: RED, lw: 2.3, edge: 6 }); dots(c, along([[-26, -252], [-43, -278], [-34, -277], [-34, -288], [-27, -284], [-23, -298]], 17), 1.4, '#f0e2c0'); dots(c, [[-18, -264], [-22, -268], [-14, -260], [-17, -270], [-22, -261]], 1.1, '#f0dcae');
   const tier = (y, w0, w1, h, g) => { shape(c, curve([[20 - w0, y, 1], [20 - w1, y - h, 1], [20, y - h - 2.5], [20 + w1, y - h, 1], [20 + w0, y, 1], [20, y + 2.5]]), { fill: GOLD, lw: 2.5, edge: 6 }); dots(c, along([[20 - w0 + 4, y - 3.2], [20 + w0 - 4, y - 3.2]], Math.round(w0 / 2.2)), 1, '#f6e6a8'); if (g) shape(c, ell(20, y - h * 0.52, g), { fill: RED, lw: 1.6, shade: 0.3, edge: 3 }); };
   shape(c, curve([[11, -300, 1], [12, -314], [20, -336, 1], [28, -314], [29, -300, 1]]), { fill: GOLD, lw: 2.4, edge: 5 }); stroke(c, [[20, -328], [20, -304]], 1, GOLD2);
   tier(-284, 16, 18, 17, 2.8); tier(-266, 22, 24, 18, 3.6); tier(-246, 27, 29, 20, 5.2);
@@ -78,7 +78,7 @@ function shaniHead(c, p, skin) {
 }
 
 /** Seated worshipper, facing right. Origin: middle of the seat on the ground. pose: hand:[x,y], hand2, ha (hand angle), headA, blink, breathe */
-export function devotee(c, p) {
+export function devotee(c, p, lamp) {
   const skin = '#bd8e62', far = '#a87b53', sari = '#a63a35', blouse = '#47744e', b = p.breathe || 0, UA = 46, FA = 44;
   const arm = (s, h, col, near) => { const [e, w] = ik(s, h, UA, FA, -1); shape(c, limb(s, e, 11, 8.5), { fill: col, lw: 2.3, edge: 8 }); if (near) cuff(c, s, e, 10.5, 0.5, 4); const a = Math.atan2(w[1] - e[1], w[0] - e[0]); hand(c, w[0] + Math.cos(p.ha) * 3, w[1] + Math.sin(p.ha) * 3, p.ha, 0.74, col, false); shape(c, limb(e, w, 8.5, 6.2), { fill: col, lw: 2.3, edge: 7 }); for (const u of [0.72, 0.81, 0.9]) cuff(c, e, w, 7, u, 2.3, u === 0.81 ? RED : GOLD); pin(c, e[0], e[1], 2); if (near) pin(c, s[0], s[1], 2); };
   arm([22, -141 + b], [p.hand2[0], p.hand2[1]], far, false);
@@ -104,6 +104,7 @@ export function devotee(c, p) {
   c.restore();
   const bx = p.braid || 0; shape(c, curve([[-32, -196], [-20, -178], [-19, -140], [-20 + bx, -96], [-24 + bx * 1.5, -58, 1], [-34 + bx * 1.5, -60, 1], [-38 + bx, -98], [-38, -144], [-38, -178]]), { fill: '#2a2020', lw: 2.2, edge: 7 });
   for (let i = 0; i < 8; i++) { const y = -164 + i * 13; stroke(c, [[-36 + bx * i / 8, y - 4], [-28 + bx * i / 8, y + 3], [-21 + bx * i / 8, y - 4]], 1.1, 'rgba(150,116,92,.5)'); } shape(c, curve([[-35 + bx * 1.5, -61, 1], [-23 + bx * 1.5, -59, 1], [-28 + bx * 1.8, -38, 1]]), { fill: RED, lw: 1.7, shade: 0 }); for (const y of [-158, -132, -106]) dots(c, [[-28, y], [-31, y + 3], [-25, y + 3]], 2, '#e9dfc4');
+  if (lamp) at(c, p.hand[0] + Math.cos(p.ha) * 15, p.hand[1] + Math.sin(p.ha) * 15 - 3, 0, lamp);
   arm([24, -138 + b], p.hand, skin, true);
 }
 
