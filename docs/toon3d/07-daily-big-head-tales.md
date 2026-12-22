@@ -119,3 +119,7 @@ bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/
   `big-head-tales/music-moods/`.
 - New sets on main: `sets/museum.py` (gallery + case), `sets/mesopotamia.py` (Ur city, stall, tablet, ingots), `sets/rome.py`
   (street, fullery, palace hall, `roman()` costumes).
+- **Renders: Colab GPU first, GitHub runners as fallback** (Rahul, 22 Dec). The render workflow's `colab` job sends the whole
+  film to one Colab GPU (`channels/big_head_tales/colab_render.py`, studio/colab), frames come back as quality-95 JPEGs and
+  are turned back into PNGs for the usual finish step. If Colab fails (no GPU, sign-in, a missing frame), the 16-runner
+  GitHub matrix renders the film as before. Old film branches get main's `look.py` for the Colab run (GPU denoise).
