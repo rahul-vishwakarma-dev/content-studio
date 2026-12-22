@@ -1,16 +1,83 @@
-"""Mix a storybook2d film's sound: voice with a little air between lines, a light bed, and soft effects.
+"""Mix a storybook2d film's sound: voice with a little air between lines, the story's tune far below it, and soft effects.
 python studio/storybook2d/mix.py productions/<film>
-Reads script.json ("sound": {gap, tail, fx: [{at: [line, seconds], kind}]}) and voice/; writes voice/track.json and voice/mix.m4a."""
-import json, os, subprocess, sys
+Reads script.json ("sound": {gap, tail, music, fx: [{at: [line, seconds], kind}]}) and voice/; writes voice/track.json and voice/mix.m4a.
+
+THE SOUND STANDARD (Rahul, 22 Dec 2026: every word must be easy to follow, music fits the story, nothing random):
+- Music is one of the fixed tunes in assets/story_music/tracks.json, picked by the story's mood. Any other mood stops the build.
+- The voice is brought to the same level in every film first; takes differ by more than 10 dB as they come.
+- Music sits UNDER dB below the voice while someone speaks and PAUSE dB below it between lines, with its 900-4000 Hz part turned
+  down, because that is where Hindi consonants are.
+- The finished mix is measured. A film that misses the limits in check() is not built, so it can't be posted."""
+import json, os, re, subprocess, sys
 
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(ROOT, "katha-puppet"))
-import bed  # noqa: E402
-
+TUNES = os.path.join(ROOT, "assets", "story_music")
 SR = 48000
 LEAD = 0.1  # the picture cuts this long before a line starts
+UNDER, PAUSE, FX = 24, 20, 15   # the reel Rahul sent as the target (22 Dec 2026) has its music about 20 dB down between lines. dB below the voice: music under speech, music between lines, effects
+FINAL = -14.0                   # LUFS of the finished film
+
+
+def spectrum_gain(x, gain):
+    """Filter x with a gain curve gain(frequency)."""
+    n = 1 << int(np.ceil(np.log2(len(x) + SR)))
+    return np.fft.irfft(np.fft.rfft(x, n) * gain(np.fft.rfftfreq(n, 1 / SR)), n)[:len(x)]
+
+
+def k_weight(f):
+    """Size of the ITU-R BS.1770 loudness filter at 48 kHz."""
+    z = np.exp(-2j * np.pi * f / SR)
+    shelf = (1.53512485958697 - 2.69169618940638 * z + 1.19839281085285 * z ** 2) / (1 - 1.69065929318241 * z + 0.73248077421585 * z ** 2)
+    high = (1 - 2 * z + z ** 2) / (1 - 1.99004745483398 * z + 0.99007225036621 * z ** 2)
+    return np.abs(shelf * high)
+
+
+def level(x, where=None, band=None):
+    """Loudness in dB (LUFS scale, one channel heard on both sides) of the samples in `where`; band = (low, high) Hz only."""
+    y = spectrum_gain(x, (lambda f: ((f > band[0]) & (f < band[1])).astype(float)) if band else k_weight)
+    y = y if where is None else y[where]
+    return -0.691 + 10 * np.log10(2 * np.mean(y ** 2) + 1e-12)
+
+
+db = lambda d: 10 ** (d / 20)
+
+
+def ffmpeg(x, chain, out):
+    """Run mono samples through an ffmpeg filter chain. out = extra output arguments, or None to get the samples back."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", chain] + (out or ["-f", "f32le", "-ar", str(SR), "-ac", "1", "-"]),
+                       input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).astype(float) if not out else None
+
+
+def decode(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).astype(float)
+
+
+def smooth(x, seconds):
+    """Moving average over `seconds`."""
+    k = max(1, int(seconds * SR)); c = np.cumsum(np.concatenate([np.full(k // 2 + 1, x[0]), x, np.full(k - k // 2, x[-1])]))
+    return ((c[k:] - c[:-k]) / k)[:len(x)]
+
+
+def tune(mood, n):
+    """The tune for this mood, n samples long, evened out, with the band of the consonants turned down."""
+    book = json.load(open(os.path.join(TUNES, "tracks.json"), encoding="utf-8"))["tracks"]
+    names = [k for k, t in book.items() if mood in t["moods"]]
+    if not names: sys.exit(f"STOP: no tune for the mood '{mood}'. Moods: {', '.join(m for t in book.values() for m in t['moods'])}")
+    x = decode(os.path.join(TUNES, names[0] + ".mp3"))
+    loud = np.flatnonzero(np.abs(x) > 0.02 * np.abs(x).max()); x = x[loud[0]:loud[-1]]
+    fade = int(1.5 * SR); ramp = np.sin(np.linspace(0, np.pi / 2, fade)) ** 2
+    while len(x) < n:                                            # a longer film: the tune starts again under its own ending
+        x = np.concatenate([x[:-fade], x[-fade:] * ramp[::-1] + x[:fade] * ramp, x[fade:]])
+    x = x[:n].copy(); x[:fade // 3] *= ramp[::3][:fade // 3]
+    low = lambda f: 1 / np.sqrt(1 + (65 / np.maximum(f, 1)) ** 6)
+    dip = lambda f: db(-8 * np.exp(-(np.log2(np.maximum(f, 1) / 1900) / 1.1) ** 2) - 12 / (1 + (5000 / np.maximum(f, 1)) ** 4))
+    x = spectrum_gain(x, lambda f: low(f) * dip(f))
+    body = np.sqrt(smooth(spectrum_gain(x, k_weight) ** 2, 3.0)); usual = np.median(body)
+    return names[0], x * np.clip(usual / np.maximum(body, usual / 8), 0.3, 2.0)   # a swell in the tune never climbs over the voice
 
 
 def swell(n, seed, peak):
@@ -38,6 +105,23 @@ def effect(kind, seed):
     raise ValueError(kind)
 
 
+def check(voice, back, music, talk, lines, final):
+    """The limits every film has to meet. Returns (numbers, faults)."""
+    speech = (500, 4000)
+    gap = level(voice, talk) - level(back, talk)
+    clear = level(voice, talk, speech) - level(back, talk, speech)
+    each = [level(voice[a:b]) - level(back[a:b]) for a, b in ((int(l["start"] * SR), int(l["end"] * SR)) for l in lines)]
+    seen = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", final, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    loud = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", seen)[-1]); peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", seen)[-1])
+    got = {"voice_over_music": round(level(voice, talk) - level(music, talk), 1), "voice_over_all": round(gap, 1), "voice_over_all_500_4000hz": round(clear, 1),
+           "weakest_line": round(min(each), 1), "loudness": loud, "peak": peak}
+    faults = [f"{k} is {got[k]}, needs {want}" for k, ok, want in (
+        ("voice_over_music", got["voice_over_music"] >= 22, "22 dB or more"), ("voice_over_all", gap >= 17, "17 dB or more"),
+        ("voice_over_all_500_4000hz", clear >= 18, "18 dB or more"), ("weakest_line", min(each) >= 11, "11 dB or more"),
+        ("loudness", abs(loud - FINAL) <= 1, "-15 to -13 LUFS"), ("peak", peak <= -1, "-1 dB or less")) if not ok]
+    return got, faults
+
+
 def main(prod):
     voice_dir = os.path.join(prod, "voice")
     script = json.load(open(os.path.join(prod, "script.json"), encoding="utf-8"))
@@ -60,22 +144,34 @@ def main(prod):
         part, at = source[a:b], int((lines[i]["start"] - 0.05) * SR)
         voice[at:at + len(part)] += part[:n - at]
     cuts = [0] + [round(line["start"] - LEAD, 3) for line in lines[1:]]
-    music = bed.make(n / SR, cuts[1:], seed=sum(map(ord, script["id"])), mood=sound.get("music", "story"))
-    music = np.interp(np.arange(n) / SR, np.arange(len(music)) / bed.SR, music)
-    speaking = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(SR // 5) / (SR // 5), "same")
-    out = voice * 0.95 + music * (0.26 - 0.15 * np.clip(speaking, 0, 1))
+    talk = np.zeros(n, bool)
+    for line in lines: talk[int(line["start"] * SR):int(line["end"] * SR)] = True
+    voice = spectrum_gain(voice, lambda f: 1 / np.sqrt(1 + (75 / np.maximum(f, 1)) ** 8))
+    voice = ffmpeg(voice * db(-20 - level(voice, talk)), "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=140:knee=6", None)[:n]   # quiet words come up
+    voice *= db(FINAL - level(voice, talk)); loudest = level(voice, talk)
+    name, music = tune(sound.get("music", "story"), n)
+    near = np.convolve(talk[::480].astype(float), np.ones(31), "same") > 0   # speech within 0.15 s: the music goes down before the line starts
+    duck = smooth(np.interp(np.arange(n), np.arange(len(near)) * 480, near.astype(float)), 0.35)
+    music *= db(loudest - level(music, talk)) * db(-PAUSE - (UNDER - PAUSE) * duck)
+    effects = np.zeros(n)
     for k, fx in enumerate(sound["fx"]):
-        x, at = effect(fx["kind"], k + 1), int((cuts[fx["at"][0]] + fx["at"][1]) * SR)
-        at = max(0, at)
-        x = x[:n - at]
-        out[at:at + len(x)] += x
+        x, at = effect(fx["kind"], k + 1), max(0, int((cuts[fx["at"][0]] + fx["at"][1]) * SR))
+        x = x[:n - at] * db(min(0, loudest - FX - level(x)))
+        effects[at:at + len(x)] += x
     fade = int(1.1 * SR)
-    out[-fade:] *= np.linspace(1, 0, fade)
-    out *= 0.9 / np.abs(out).max()
+    end = np.ones(n); end[-fade:] = np.linspace(1, 0, fade)
+    music, effects = music * end, effects * end
     json.dump({"frames": frames, "cuts": cuts, "lines": lines, "engine": timing["engine"]}, open(os.path.join(voice_dir, "track.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "192k",
-                    os.path.join(voice_dir, "mix.m4a")], input=out.astype(np.float32).tobytes(), check=True)
+    final, trim = os.path.join(voice_dir, "mix.m4a"), 0.0
+    for _ in range(3):   # the limiter takes a little loudness away, so set the level again until it fits
+        ffmpeg((voice + music + effects) * db(trim), "alimiter=limit=0.79:attack=4:release=80:level=false,pan=stereo|c0=c0|c1=c0", ["-ar", str(SR), "-c:a", "aac", "-b:a", "192k", final])
+        got, faults = check(voice, music + effects, music, talk, lines, final)
+        if abs(got["loudness"] - FINAL) <= 0.5: break
+        trim += FINAL - got["loudness"]
+    print(f"SOUND {script['id']}: tune {name} ({sound.get('music', 'story')}) {json.dumps(got)} {'FAILED: ' + '; '.join(faults) if faults else 'OK'}")
+    if faults: sys.exit(1)
     print(f"{frames} frames, {frames / 30:.2f} s, cuts {cuts}")
 
 
-main(sys.argv[1])
+if __name__ == "__main__":
+    main(sys.argv[1])

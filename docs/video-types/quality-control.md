@@ -34,6 +34,7 @@ Report the measured values, not the file name or the settings. Never enlarge a s
 - [ ] Characters consistent between shots
 - [ ] Style belongs to one Video Type only
 - [ ] No third-party footage, music or logos
+- [ ] Katha Kosh sound: the build log says `SOUND … OK` (voice 22 dB or more above the music)
 - [ ] Complete ending
 
 ## 5. Before publishing

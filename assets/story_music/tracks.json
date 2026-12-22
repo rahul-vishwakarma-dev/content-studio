@@ -1,0 +1,44 @@
+{
+ "about": "The only background music Katha Kosh films may use. One soft tune per story mood. script.json \"sound.music\" names a mood; mix.py finds its tune here and stops on a mood that is not listed. Made once with ElevenLabs Music (workflow \"Storybook · music\"); a tune that already exists is never bought again. (The \"light\" tune was dropped on 22 Dec 2026: the listening check heard plucked strings in it.)",
+ "seconds": 42,
+ "tracks": {
+  "calm": {
+   "moods": [
+    "story",
+    "tender",
+    "forest",
+    "moon",
+    "snow",
+    "playful"
+   ],
+   "prompt": "Gentle Indian storytelling underscore, warm and tender. Soft felt piano playing sparse slow notes in the middle register, warm low string pad, a quiet low-register bansuri far in the background. Slow tempo, very even and quiet dynamics, smooth and mellow tone, no build-up, no percussion."
+  },
+  "sorrow": {
+   "moods": [
+    "lonely",
+    "sacrifice"
+   ],
+   "prompt": "Quiet emotional Indian orchestral underscore, sad but dignified. Slow warm cello and viola section in a low register, very soft sustained string pad, a few felt piano notes. Very slow tempo, even and restrained dynamics, dark smooth tone, no build-up, no percussion."
+  },
+  "wonder": {
+   "moods": [
+    "heaven",
+    "sky",
+    "sea"
+   ],
+   "prompt": "Soft devotional Indian ambient underscore with a sense of wonder. Warm string ensemble pad, gentle low harmonium-like organ tone, soft low-register bansuri phrases with long breaths. Slow tempo, even quiet dynamics, warm rounded tone, no bright bells, no build-up, no percussion."
+  },
+  "mystery": {
+   "moods": [
+    "mystery"
+   ],
+   "prompt": "Subtle mysterious Indian cinematic underscore. Low sustained strings, soft dark synth pad, sparse muted felt piano notes, a very quiet slow heartbeat-like soft drum. Slow tempo, tense but calm, even quiet dynamics, dark smooth tone, no jump scares, no high notes, no build-up."
+  },
+  "brave": {
+   "moods": [
+    "brave"
+   ],
+   "prompt": "Restrained heroic Indian epic underscore. Low string ostinato played softly, warm low brass pad, soft deep dhol and frame drum pulse kept quiet. Medium tempo, steady determined energy, even dynamics, dark warm tone, no cymbals, no loud hits, no build-up."
+  }
+ }
+}

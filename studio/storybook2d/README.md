@@ -8,7 +8,7 @@ Hand-inked 2D cut-out storybook engine (Canvas 2D in headless Chromium). Separat
 | `nature.js` | Sky, clouds, hills, Peepal tree and leaves, ferns, grass |
 | `village.js` | House, wall, well, plinth, rangoli, shrine, bells |
 | `puppets.js` | `shani`, `devotee`, `boy`: drawn from a pose object |
-| `voice.py` / `mix.py` | `script.json` to a free stand-in voice with word times (runs in the "Storybook · voice" workflow; by hand with voice = viraj it uses the paid ElevenLabs plan) / voice, light bed and soft effects to `voice/track.json` and `mix.m4a` |
+| `voice.py` / `mix.py` | `script.json` to a free stand-in voice with word times (runs in the "Storybook · voice" workflow; by hand with voice = viraj it uses the paid ElevenLabs plan) / voice, the story's tune (`assets/story_music/`, made by `music.py`) and soft effects to `voice/track.json` and `mix.m4a`, measured against the sound standard |
 | `filmkit.js` | `run(here, make)`: shots, cuts and captions from `voice/track.json`; start new films here |
 | `play.js` | The short way to write a film: `film(id, w => [scene…])`, one `scene()` per spoken line, plus poses, places, props and 60 extra looks. Captions come from the script. Example: `productions/t4_n21_vatapi/film.js` |
 | `cast.js` | `figure()` adult rig with looks (sage, king, Indra, Agni, Varuna, Dadhichi, Hanuman, villager), asura, newborn, vajra, mace |

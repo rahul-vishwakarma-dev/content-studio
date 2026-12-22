@@ -1,0 +1,38 @@
+{
+ "calm": {
+  "error": "no listener answered"
+ },
+ "sorrow": {
+  "instruments": [
+   "violins",
+   "cellos",
+   "synth pads"
+  ],
+  "mood": "tense and mysterious",
+  "plucked_strings": false,
+  "vocals": false,
+  "shrill_or_harsh": false,
+  "distracting_under_speech": 2,
+  "note": "A slow-building, suspenseful string arrangement with a mysterious and slightly ominous atmosphere."
+ },
+ "wonder": {
+  "error": "no listener answered"
+ },
+ "mystery": {
+  "instruments": [
+   "synth bass",
+   "atmospheric pads",
+   "percussion",
+   "piano"
+  ],
+  "mood": "tense and suspenseful",
+  "plucked_strings": false,
+  "vocals": false,
+  "shrill_or_harsh": false,
+  "distracting_under_speech": 2,
+  "note": "A low-key, pulsing electronic track that builds a sense of mystery and anticipation."
+ },
+ "brave": {
+  "error": "no listener answered"
+ }
+}

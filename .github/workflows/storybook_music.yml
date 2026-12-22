@@ -1,0 +1,29 @@
+name: "Storybook · music"
+# Makes the fixed set of Katha Kosh story tunes (assets/story_music/tracks.json) and commits them to the branch. Never posts anything.
+# Tunes that already exist are kept, so a repeat costs no credits. Uses ELEVENLABS_API_KEY_2, the key with the paid plan.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["assets/story_music/tracks.json"]
+permissions: { contents: write }
+concurrency: { group: storybook-music, cancel-in-progress: false }
+jobs:
+  music:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - run: python -u studio/storybook2d/music.py
+      - name: Save the tunes
+        if: always()
+        run: |
+          git config user.name "storybook-bot"; git config user.email "actions@users.noreply.github.com"
+          git add assets/story_music; git diff --cached --quiet && exit 0
+          git commit -qm "Storybook: story tunes" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
