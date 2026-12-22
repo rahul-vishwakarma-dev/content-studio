@@ -1,0 +1,68 @@
+{
+ "id": "n02_kakudmi",
+ "storybook": "productions/t4_n02_kakudmi",
+ "title": "कुछ पल रुके, धरती पर युग बीत गए",
+ "title_en": "The King Who Lost 27 Ages",
+ "yt_title": "He Waited A Few Moments, Ages Passed On Earth 😲 | राजा ककुद्मी और रेवती #shorts",
+ "summary": "King Kakudmi waited a few moments in Brahma's world, and ages went by on earth.\nराजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए!",
+ "tags": [
+  "#kakudmi",
+  "#balaram",
+  "#brahma",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "राजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए!",
+   "en": "The king paused a few moments in Brahma's world, and *ages* passed on earth!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "ककुद्मी अपनी बेटी रेवती के लिए, ब्रह्मा जी से वर पूछने गए थे।",
+   "en": "Kakudmi had gone to ask Brahma for a groom for his daughter *Revati*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वहाँ संगीत चल रहा था, तो वे रुक गए।",
+   "en": "*Music* was playing there, so they waited.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "ब्रह्मा जी हँसे, इतने में सत्ताईस चतुर्युग बीत चुके हैं।",
+   "en": "Brahma laughed: *27 chaturyugas* have passed by now.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "नीचे सब बदल चुका था, लोग भी छोटे हो गए थे।",
+   "en": "Below, everything had *changed*; even people had grown smaller.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वहीं रेवती का विवाह, कृष्ण के भाई बलराम से हुआ।",
+   "en": "There Revati was married to Krishna's brother *Balarama*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री कृष्णा",
+ "date": "2026-12-26",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "cover_at": 1.0,
+ "source": "https://vedabase.io/en/library/sb/9/3/32/",
+ "held_reason": "New look. Waits for the Viraj voice (Rahul chose the paid ElevenLabs Starter plan, 22 Dec 2026). To post it: voice it, review it, delete this line, check date and slot, and move the file to episodes/."
+}

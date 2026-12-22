@@ -109,6 +109,16 @@ export function devotee(c, p, lamp) {
 }
 
 /** Orphan boy, seated cross-legged and facing left. Origin: middle of the seat. pose: breathe, headA, blink, lift, hand:[x,y], palm (0..1: fig hand becomes a raised open palm), cloth, crown (a small prince), frown, gaze */
+/** The child's head, facing left, chin at the origin. Shared by the seated boy and the standing one in cast.js. */
+export function boyHead(c, p, skin) {
+  shape(c, curve([[4, -52], [22, -48], [31, -30], [31, -8], [24, 10], [15, 11], [11, -4], [8, -24]]), { fill: '#3d2a20', lw: 2.2, edge: 8 });
+  shape(c, curve([[-14, -51], [4, -55], [20, -46], [23, -26], [18, -8], [6, 0], [-8, 1], [-18, -3], [-21, -9, 1], [-23, -12, 1], [-21, -14, 1], [-23, -16.5, 1], [-22, -19, 1], [-28, -23, 1], [-25, -28], [-23, -33, 1], [-23, -43]]), { fill: skin, lw: 2.3, edge: 10 });
+  shape(c, curve([[-23, -41, 1], [-20, -54], [-2, -61], [18, -56], [29, -38], [28, -16], [21, -6], [18, -18], [15, -32], [4, -43], [-10, -45]]), { fill: '#3d2a20', lw: 2.2, edge: 7 }); shape(c, ell(7, -66, 10.5, 9.5), { fill: '#3d2a20', lw: 2.2, edge: 5 }); stroke(c, [[-1, -59], [7, -57], [15, -60]], 3, '#b8392d'); stroke(c, [[1, -70], [7, -73], [13, -69]], 1, 'rgba(180,140,100,.5)'); for (const q of [[[-14, -52], [2, -53], [18, -42]], [[-6, -57], [10, -54], [23, -36]]]) stroke(c, q, 0.9, 'rgba(180,140,100,.4)');
+  const fr = p.frown || 0; stroke(c, [[-21, -36 + 4.5 * fr], [-15, -38.5 + 2 * fr], [-8, -36 - 2.5 * fr]], 2 + 0.6 * fr, '#3d2a20');
+  if (p.blink) stroke(c, [[-20, -28], [-14, -26], [-8, -28.5]], 1.9); else { shape(c, curve([[-21, -28, 1], [-15, -32.5], [-8, -28, 1], [-14, -24.5]]), { fill: '#f7ecd4', lw: 1.6, shade: 0 }); dots(c, [[-16, -28.2 - 1.6 * (p.gaze || 0)]], 3, '#1d1517'); dots(c, [[-17, -29.4 - 1.6 * (p.gaze || 0)]], 0.9, '#fff'); stroke(c, [[-22, -29], [-15, -33.5], [-6, -28]], 1.8); }
+  if (p.crown) { shape(c, curve([[-22, -46, 1], [-25, -64, 1], [-13, -57, 1], [-4, -80, 1], [6, -61, 1], [19, -73, 1], [22, -53, 1], [31, -60, 1], [28, -40, 1], [4, -48]]), { fill: GOLD, lw: 2.1, edge: 5 }); const q = [[-21, -44], [3, -50], [27, -39]]; stroke(c, q, 6.4); stroke(c, q, 4, GOLD2); dots(c, along(q, 7), 1.2, '#f6e6b4'); shape(c, ell(-3, -61, 2.8, 4), { fill: RED, lw: 1.1, shade: 0 }); }
+  if (p.mouth) shape(c, ell(-17.5, -11.5, 3.2, 1 + 2.6 * p.mouth), { fill: '#5b2422', lw: 1.2, shade: 0 }); else stroke(c, p.smile ? [[-21.5, -12.8 - p.smile], [-17, -10.6 + p.smile * 0.6], [-11.5, -13 - p.smile]] : [[-21, -12.3], [-15, -11.4]], 1.5, '#7d3f30'); c.fillStyle = 'rgba(196,96,62,.25)'; c.fill(ell(-9, -15, 6, 4.2)); shape(c, curve([[7, -28], [13, -30], [14, -21], [8, -17]]), { fill: skin, lw: 1.6, shade: 0.5, edge: 3 }); dots(c, [[9, -15]], 1.8, GOLD);
+}
 export function boy(c, p) {
   const skin = '#d0a673', far = '#b98f60', cloth = p.cloth || '#d8c79c', b = p.breathe || 0;
   // far arm rests on the knee
@@ -123,14 +133,7 @@ export function boy(c, p) {
   for (const q of [[[-14, -28], [-30, -20], [-46, -16]], [[14, -28], [30, -20], [46, -16]], [[0, -28], [1, -14]]]) stroke(c, q, 1.1, 'rgba(90,66,40,.55)'); const bl = [[-22, -27], [0, -25], [22, -27]]; stroke(c, bl, 6); stroke(c, bl, 3.8, '#b98a3c');
   // neck and head (large, childlike)
   shape(c, curve([[-9, -92, 1], [-9, -80 + b], [0, -77 + b], [10, -80 + b], [10, -92, 1]]), { fill: skin, lw: 1.9, edge: 5 }); const th = [[-11, -80 + b], [0, -72 + b], [11, -80 + b]]; stroke(c, th, 1.4, '#7a3a2a'); shape(c, ell(-1, -71 + b, 2.6), { fill: '#a87034', lw: 1.2, shade: 0 });
-  c.save(); c.translate(2, -86 + b); c.rotate(p.headA || 0);
-  shape(c, curve([[4, -52], [22, -48], [31, -30], [31, -8], [24, 10], [15, 11], [11, -4], [8, -24]]), { fill: '#3d2a20', lw: 2.2, edge: 8 });
-  shape(c, curve([[-14, -51], [4, -55], [20, -46], [23, -26], [18, -8], [6, 0], [-8, 1], [-18, -3], [-21, -9, 1], [-23, -12, 1], [-21, -14, 1], [-23, -16.5, 1], [-22, -19, 1], [-28, -23, 1], [-25, -28], [-23, -33, 1], [-23, -43]]), { fill: skin, lw: 2.3, edge: 10 });
-  shape(c, curve([[-23, -41, 1], [-20, -54], [-2, -61], [18, -56], [29, -38], [28, -16], [21, -6], [18, -18], [15, -32], [4, -43], [-10, -45]]), { fill: '#3d2a20', lw: 2.2, edge: 7 }); shape(c, ell(7, -66, 10.5, 9.5), { fill: '#3d2a20', lw: 2.2, edge: 5 }); stroke(c, [[-1, -59], [7, -57], [15, -60]], 3, '#b8392d'); stroke(c, [[1, -70], [7, -73], [13, -69]], 1, 'rgba(180,140,100,.5)'); for (const q of [[[-14, -52], [2, -53], [18, -42]], [[-6, -57], [10, -54], [23, -36]]]) stroke(c, q, 0.9, 'rgba(180,140,100,.4)');
-  const fr = p.frown || 0; stroke(c, [[-21, -36 + 4.5 * fr], [-15, -38.5 + 2 * fr], [-8, -36 - 2.5 * fr]], 2 + 0.6 * fr, '#3d2a20');
-  if (p.blink) stroke(c, [[-20, -28], [-14, -26], [-8, -28.5]], 1.9); else { shape(c, curve([[-21, -28, 1], [-15, -32.5], [-8, -28, 1], [-14, -24.5]]), { fill: '#f7ecd4', lw: 1.6, shade: 0 }); dots(c, [[-16, -28.2 - 1.6 * (p.gaze || 0)]], 3, '#1d1517'); dots(c, [[-17, -29.4 - 1.6 * (p.gaze || 0)]], 0.9, '#fff'); stroke(c, [[-22, -29], [-15, -33.5], [-6, -28]], 1.8); }
-  if (p.crown) { shape(c, curve([[-22, -46, 1], [-25, -64, 1], [-13, -57, 1], [-4, -80, 1], [6, -61, 1], [19, -73, 1], [22, -53, 1], [31, -60, 1], [28, -40, 1], [4, -48]]), { fill: GOLD, lw: 2.1, edge: 5 }); const q = [[-21, -44], [3, -50], [27, -39]]; stroke(c, q, 6.4); stroke(c, q, 4, GOLD2); dots(c, along(q, 7), 1.2, '#f6e6b4'); shape(c, ell(-3, -61, 2.8, 4), { fill: RED, lw: 1.1, shade: 0 }); }
-  stroke(c, [[-21, -12.3], [-15, -11.4]], 1.5, '#7d3f30'); c.fillStyle = 'rgba(196,96,62,.25)'; c.fill(ell(-9, -15, 6, 4.2)); shape(c, curve([[7, -28], [13, -30], [14, -21], [8, -17]]), { fill: skin, lw: 1.6, shade: 0.5, edge: 3 }); dots(c, [[9, -15]], 1.8, GOLD); c.restore();
+  c.save(); c.translate(2, -86 + b); c.rotate(p.headA || 0); boyHead(c, p, skin); c.restore();
   // near arm holds a small peepal fig
   const h = p.hand || [-30, -50 - (p.lift || 0)]; [e, w] = ik([-15, -72 + b], h, 27, 25, 1); if (p.fig !== false) shape(c, ell(h[0] - 6, h[1] - 4, 5), { fill: '#b0402f', lw: 1.6, shade: 0.4, edge: 3 });
   if (p.palm) hand(c, w[0], w[1], -Math.PI / 2 - 0.25, 0.42, skin, false);

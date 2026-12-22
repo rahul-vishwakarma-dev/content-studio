@@ -41,7 +41,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **bird_king** (to build): Great bird rig used for Garuda, Sampati and Jatayu: layered feather wings, spline neck, human-like eyes. Garuda in gold, Sampati in grey, Jatayu in brown.
 - **nagas** (to build): Three dark olive snakes with spline bodies, small hoods and flicking tongues.
-- **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
+- **queen** (ready): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 - **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
 
 ## Animation

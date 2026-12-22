@@ -28,7 +28,7 @@
                "design": "Small seated boy, cloth #d8c79c, soft amber halo. Reused as any young child who sits."
           },
           "boy_stand": {
-               "status": "rig",
+               "status": "ready",
                "design": "Standing, walking child built from boy(): same face and cloth, adds legs, two arms and a pointing pose."
           },
           "king": {
@@ -40,7 +40,7 @@
                "design": "Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff."
           },
           "queen": {
-               "status": "rig",
+               "status": "ready",
                "design": "Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses."
           },
           "warrior": {
@@ -84,7 +84,7 @@
                "design": "Vishnu: deep blue-grey skin, ochre silk, four arms with conch, discus, mace and lotus in the correct hands, tall crown, still posture."
           },
           "brahma": {
-               "status": "skin",
+               "status": "ready",
                "design": "Brahma on the seated sage rig: three visible faces, white beard, cream robe, manuscript and water pot, lotus seat.",
                "base": "sage"
           },
@@ -94,7 +94,7 @@
                "base": "king"
           },
           "yama": {
-               "status": "rig",
+               "status": "ready",
                "design": "Yama: large, dark olive-grey skin, muted red cloth, broad crown, noose coiled at the belt, mace planted on the ground. Grave, never monstrous."
           },
           "chandra": {
@@ -108,13 +108,13 @@
                "base": "king"
           },
           "balarama": {
-               "status": "skin",
+               "status": "ready",
                "design": "Balarama on the king rig: fair skin, blue-grey cloth, wooden plough upright on the far shoulder.",
                "base": "king"
           },
           "revati": {
-               "status": "skin",
-               "design": "Revati on the queen rig at 1.35 scale: cream and gold sari, old-age jewellery.",
+               "status": "ready",
+               "design": "Revati on the standing woman rig (`woman` in cast.js): red sari, green blouse, gold pallu, white flowers in the bun, long braid. Drawn taller than her father until Balarama's plough.",
                "base": "queen"
           },
           "ravana": {
@@ -249,7 +249,7 @@
                "base": "boy_stand"
           },
           "nachiketa": {
-               "status": "skin",
+               "status": "ready",
                "design": "Nachiketa: the standing boy in white cloth with a small shoulder bag.",
                "base": "boy_stand"
           },
@@ -318,7 +318,7 @@
                "palette": "#43352b pillars, #8e2f27 cloth, #b98a2c gold"
           },
           "heaven": {
-               "status": "new",
+               "status": "ready",
                "foreground": "soft cloud bank",
                "middle": "lotus seat or gate on painted clouds",
                "background": "tall pale arches and stars",
@@ -390,7 +390,7 @@
                "palette": "#101722 night, #b98a2c walls, #f0a53c torches"
           },
           "yamalok": {
-               "status": "new",
+               "status": "ready",
                "foreground": "dark stone rail",
                "middle": "tall plain gate, stone steps",
                "background": "olive-grey mist with faint lamps",
@@ -981,7 +981,7 @@
                "slot": "am",
                "kind": "parked",
                "existing_episode": "52_nachiketa",
-               "title": "यमराज ने एक बच्चे से माफ़ी क्यों माँगी?",
+               "title": "यमराज ने एक बच्चे के सामने हाथ जोड़े",
                "topic": "Yama apologises to the boy Nachiketa for keeping him waiting three nights unfed",
                "structure": "Reversal of power, how he got there, wait, apology, the question no wealth could stop",
                "what_changed": "The old hook is a summary. The new hook is a picture nobody expects: Death bowing to a child.",
@@ -997,28 +997,28 @@
                "shots": [
                     {
                          "set": "yamalok",
-                         "line_hi": "मृत्यु के देवता यमराज, एक बच्चे के सामने हाथ जोड़कर खड़े हो गए!",
+                         "line_hi": "मृत्यु के देवता यमराज, एक बच्चे के सामने हाथ जोड़े खड़े थे!",
                          "picture": "Yama, 45% of frame, lowers his head and folds his hands before a small boy on the steps.",
                          "camera": "3% push-in from low angle",
                          "key_words_hi": "यमराज"
                     },
                     {
                          "set": "hermitage",
-                         "line_hi": "नचिकेता के पिता ने गुस्से में कह दिया था, तुझे यमराज को देता हूँ।",
+                         "line_hi": "पिता ने गुस्से में कह दिया था, जा, तुझे यमराज को दिया।",
                          "picture": "The father turns from the altar fire with a raised hand; the boy stands still with his bag.",
                          "camera": "slow pan father to son",
                          "key_words_hi": "यमराज को देता हूँ"
                     },
                     {
                          "set": "yamalok",
-                         "line_hi": "बालक सचमुच यमलोक पहुँचा, और तीन रात भूखा इंतज़ार करता रहा।",
+                         "line_hi": "नचिकेता सचमुच यमलोक पहुँचा, और तीन रात भूखा इंतज़ार किया।",
                          "picture": "Tiny figure at a huge closed gate. Two lamps burn lower and lower to count three nights.",
                          "camera": "very slow pull-out",
                          "key_words_hi": "तीन रात"
                     },
                     {
                          "set": "yamalok",
-                         "line_hi": "यमराज लौटे, क्षमा माँगी, और तीन वरदान दिए।",
+                         "line_hi": "यमराज लौटे, माफ़ी माँगी, और तीन वरदान दिए।",
                          "picture": "Yama kneels to offer a water pot. Three small flames rise over his palm.",
                          "camera": "2% push-in to the flames",
                          "key_words_hi": "तीन वरदान"
@@ -1032,7 +1032,7 @@
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "धन और राज्य ठुकराकर उसने यही ज्ञान लिया।",
+                         "line_hi": "धन और राज्य ठुकराकर, उसने यही ज्ञान लिया।",
                          "picture": "Gold, horses and a crown appear in mist and fade as he shakes his head. Only the flame remains.",
                          "camera": "slow push to the flame, hold 1.5 s",
                          "key_words_hi": "यही ज्ञान"
@@ -1043,7 +1043,8 @@
                     "https://www.wisdomlib.org/hinduism/book/katha-upanishad-shankara-bhashya/d/doc145156.html",
                     "https://en.wikipedia.org/wiki/Nachiketa"
                ],
-               "care": "Yama is dignified, not frightening. The boy is brave, not rude."
+               "care": "Yama is dignified, not frightening. The boy is brave, not rude.",
+               "film": "finished"
           },
           {
                "id": "t4_n02_kakudmi",
@@ -1068,28 +1069,28 @@
                "shots": [
                     {
                          "set": "heaven",
-                         "line_hi": "राजा ब्रह्मा से मिलकर लौटा, तो धरती पर युग बीत चुके थे!",
+                         "line_hi": "राजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए!",
                          "picture": "The king and his tall daughter stand at a cloud edge and look down, stunned, at a changed earth.",
                          "camera": "3% push-in on both faces",
                          "key_words_hi": "युग बीत चुके थे"
                     },
                     {
                          "set": "court",
-                         "line_hi": "राजा ककुद्मी को बेटी रेवती के लिए योग्य वर चाहिए था।",
+                         "line_hi": "ककुद्मी अपनी बेटी रेवती के लिए, ब्रह्मा जी से वर पूछने गए थे।",
                          "picture": "Father and daughter over a row of painted portraits; he shakes his head at each.",
                          "camera": "slow pan along the portraits",
                          "key_words_hi": "रेवती"
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "ब्रह्मलोक में गीत चल रहा था, तो वे कुछ पल रुक गए।",
+                         "line_hi": "वहाँ संगीत चल रहा था, तो वे रुक गए।",
                          "picture": "Brahma listens to music with closed eyes. The two wait politely at the side.",
                          "camera": "2% push-in",
                          "key_words_hi": "कुछ पल"
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "ब्रह्मा हँसे, इतनी देर में सत्ताईस चतुर्युग बीत गए।",
+                         "line_hi": "ब्रह्मा जी हँसे, इतने में सत्ताईस चतुर्युग बीत चुके हैं।",
                          "picture": "Behind Brahma, 27 small suns rise and set in one arc.",
                          "camera": "still, suns move",
                          "key_words_hi": "सत्ताईस चतुर्युग"
@@ -1114,7 +1115,8 @@
                     "https://en.wikipedia.org/wiki/Kakudmi",
                     "https://vedabase.io/en/library/sb/9/3/32/"
                ],
-               "care": "Do not convert the wait into minutes; no text gives a modern duration."
+               "care": "Do not convert the wait into minutes; no text gives a modern duration.",
+               "film": "finished"
           },
           {
                "id": "t4_n10_nahusha",

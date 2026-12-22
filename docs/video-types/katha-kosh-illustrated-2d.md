@@ -127,7 +127,7 @@ New film: copy `productions/t4_n03_mandhata/` to `productions/<id>/`, write `scr
 Never report 1080p for a 512×910 file. The reference is 512×910; every delivered sample was 1080×1920.
 
 ## 16. Audio workflow
-`script.json` goes to the workflow "Storybook · free stand-in voice", which commits `voice/` with word times. `mix.py` adds a light bed and soft effects, and `build.sh` puts the sound in the film. Cuts, captions and actions follow the word times, so a new voice means a new review of the film. Viraj (ElevenLabs) needs a paid plan: free keys are refused (checked 22 Dec 2026). Do not spend ElevenLabs credits on tests without approval.
+`script.json` goes to the workflow "Storybook · voice", which commits `voice/` with word times. `mix.py` adds a light bed and soft effects, and `build.sh` puts the sound in the film. Cuts, captions and actions follow the word times, so a new voice means a new review of the film. Viraj (ElevenLabs) needs a paid plan: free keys are refused (checked 22 Dec 2026). Do not spend ElevenLabs credits on tests without approval.
 
 **Posting:** an episode file with the key `storybook` (see `episodes/held/README.md`); `run.py` renders and posts it.
 

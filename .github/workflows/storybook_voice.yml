@@ -1,10 +1,12 @@
-name: "Storybook · free stand-in voice"
-# Voices productions/<film>/script.json with the free engines only (Microsoft neural first: it reports exact word times; Gemini is the spare) and commits
-# voice/{voice.mp3,timing.json} back to the branch. Never uses ElevenLabs credits and never posts anything.
+name: "Storybook · voice"
+# Voices productions/<film>/script.json and commits voice/{voice.mp3,timing.json} back to the branch. Never posts anything.
+# A pushed script gets the free voice (Microsoft neural first: it reports exact word times; Gemini is the spare).
+# By hand with voice = viraj: the channel's own voice, on the one paid ElevenLabs key only. It stops if that plan is not paid.
 on:
   workflow_dispatch:
     inputs:
-      production: { description: "Folder in productions/" , required: true }
+      production: { description: "Folders in productions/, separated by spaces", required: true }
+      voice: { description: "free or viraj (paid ElevenLabs credits)", type: choice, options: [free, viraj], default: free }
   push:
     branches: ["claude/**"]
     paths: ["productions/*/script.json"]
@@ -16,7 +18,8 @@ jobs:
     timeout-minutes: 12
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      KK_TTS: "edge,gemini"
+      KK_TTS: ${{ inputs.voice == 'viraj' && 'eleven' || 'edge,gemini' }}
+      ELEVENLABS_API_KEY: ${{ inputs.voice == 'viraj' && secrets.ELEVENLABS_API_KEY || '' }}
       PRODUCTION: ${{ inputs.production }}
     steps:
       - uses: actions/checkout@v4
@@ -30,10 +33,11 @@ jobs:
           command -v ffmpeg || (mkdir -p "$HOME/bin" && ln -s "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg" && echo "$HOME/bin" >> "$GITHUB_PATH")
       - name: Voice
         run: |
-          if [ -n "$PRODUCTION" ]; then LIST="productions/$PRODUCTION/script.json"; else LIST=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'productions/*/script.json'); fi
+          if [ -n "$PRODUCTION" ]; then LIST=$(for p in $PRODUCTION; do echo "productions/$p/script.json"; done); else LIST=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'productions/*/script.json'); fi
           for f in $LIST; do python studio/storybook2d/voice.py "$(dirname "$f")"; done
       - name: Save to the branch
+        if: always()
         run: |
           git config user.name "storybook-bot"; git config user.email "actions@users.noreply.github.com"
-          git add productions/*/voice
-          git diff --cached --quiet || (git commit -qm "Storybook: stand-in voice" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")
+          git add productions/*/voice; [ -d assets/voice ] && git add assets/voice   # Viraj lines are kept, so a repeat costs no credits
+          git diff --cached --quiet || (git commit -qm "Storybook: voice" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")

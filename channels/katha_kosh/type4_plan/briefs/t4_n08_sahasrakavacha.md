@@ -43,7 +43,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **surya** (to build): Surya on the king rig: copper skin, gold cloth, layered sun disc behind the head.
 - **warrior** (to build): Base warrior rig: bronze breastplate over dhoti, bow or mace held away from the body, kneel and draw poses.
-- **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
+- **queen** (ready): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 
 ## Animation
 

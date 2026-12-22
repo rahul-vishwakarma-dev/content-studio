@@ -62,7 +62,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- Not drawn today: doorkeepers, kumaras, vishnu, ravana; sets lanka, heaven. Some will exist by the time a remake is made.
+- Not drawn today: doorkeepers, kumaras, vishnu, ravana; sets lanka. Some will exist by the time a remake is made.
 - Props: Vaikuntha gate leaves that open, three and seven small lamps used as a visual count
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
