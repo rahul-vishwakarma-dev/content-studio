@@ -1,0 +1,14 @@
+01   rome_palace 4.70s  141f  A king in ancient Sicily had a problem with his new gold crown.
+02   rome_palace 5.23s  157f  King Hiero of Syracuse suspected the goldsmith had mixed in cheaper silver.
+03   rome_palace 5.77s  173f  So he asked the great thinker Archimedes to find out, without damaging the crown.
+04   greek_street 4.60s  138f  The story says Archimedes was stuck, so he went for a bath.
+05   greek_street 2.87s   86f  As he stepped in, the water rose.
+06   greek_street 10.03s  301f  He realised the water pushed aside showed the crown's volume. Gold is heavier than silver, so a fake crown of the same weight would be bigger.
+07   greek_street 6.73s  202f  Then, the story goes, he jumped out and ran through the streets shouting eureka: I found it!
+08   greek_street 1.93s   58f  Forgetting his clothes.
+09   greek_street 7.57s  227f  But this tale was first written about two hundred years later, and some scholars doubt it happened like this.
+10   greek_street 4.13s  124f  Still, the word stuck. We still shout eureka today.
+11   greek_street 3.37s  101f  Follow for more stories like this.
+total 53.6s 1609 frames  (ESTIMATED: no voice yet)
+
+all shots ok
