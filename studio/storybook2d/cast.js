@@ -8,6 +8,7 @@ export const STAND = 200, SIT = 40; // hip height
 export const LOOKS = {
   agastya: { skin: '#b98256', far: '#a5714a', cloth: '#a8713c', hem: '#7a4a26', scarf: '#c08a4c', hair: 'jata', hairCol: '#5a4a40', beard: '#d9d0bd', w: 1.12, belly: 12, beads: true, legs: 'short' },
   sage: { skin: '#c49468', far: '#ae7f56', cloth: '#c9a25c', hem: '#96642e', scarf: '#b5763c', hair: 'jata', hairCol: '#8d8478', beard: '#cfc6b4', w: 0.94, belly: 0, beads: true, legs: 'short' },
+  dadhichi: { skin: '#cf9f73', far: '#b9895f', cloth: '#d2a04e', hem: '#8a4a2a', scarf: '#e0c48c', hair: 'jata', hairCol: '#b4aa9a', beard: '#ece4d2', w: 0.9, belly: 0, beads: true, legs: 'short' },
   king: { skin: '#c18d60', far: '#ab794f', cloth: '#d9c9a0', hem: GOLD, scarf: '#7d8050', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 0.98, belly: 0, gold: true, legs: 'long' },
   indra: { skin: '#d9ac74', far: '#c0935e', cloth: '#d8b25a', hem: '#a8442f', scarf: '#a8442f', hair: 'long', hairCol: '#2b2222', crown: 'deva', w: 1, belly: 0, gold: true, legs: 'long' },
   agni: { skin: '#c9804f', far: '#b26d40', cloth: '#a8442f', hem: GOLD, scarf: '#d39a3a', hair: 'long', hairCol: '#4a2a1e', tache: true, crown: 'deva', w: 0.97, belly: 0, gold: true, legs: 'long' },
