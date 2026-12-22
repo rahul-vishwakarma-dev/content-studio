@@ -21,6 +21,9 @@ def use_gpu():
         if gpus:
             for d in prefs.devices: d.use = (d.type == kind)
             bpy.context.scene.cycles.device = 'GPU'
+            # without these the GPU sits idle: denoising runs on the CPU, and every frame reloads scene and kernels
+            bpy.context.scene.cycles.denoising_use_gpu = True
+            bpy.context.scene.render.use_persistent_data = True
             print('[look] rendering on GPU via', kind, [d.name for d in gpus], flush=True)
             return kind
     print('[look] no GPU found, rendering on CPU', flush=True)

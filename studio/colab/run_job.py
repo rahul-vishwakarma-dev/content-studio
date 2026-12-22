@@ -141,6 +141,7 @@ def main():
         mins = (time.time() - t0) / 60
         print(f"[colab] VM released after {mins:.1f} min" if r.returncode == 0 else
               f"[colab] WARNING: stop failed, check colab.research.google.com > Manage sessions: {r.stdout}{r.stderr}")
+        print(colab("sessions", check=False).stdout.strip())   # what Google still counts as rented
         print(colab("usage", check=False).stdout.strip())
     json.dump(dict(gpu=gpu, minutes=round(mins, 1)), open(f"{OUT}/colab_result.json", "w"))
 
