@@ -1,5 +1,5 @@
 // storybook2d / sea — painted ocean, underwater light, the bare sea bed and what lives there.
-import { W, INK, TAU, curve, ell, shape, stroke, dots, lerp, ss, rng, noise, clamp, ribbon, cubicAt, at } from './ink.js';
+import { W, INK, TAU, curve, ell, shape, stroke, dots, lerp, ss, rng, noise, clamp, ribbon, cubicAt, at, hangDisc } from './ink.js';
 import { glow } from './light.js';
 
 /** One rolling wave strip with pointed crests. phase moves it sideways; every crest keeps its own height. */
@@ -18,7 +18,7 @@ export function sea(c, view, t, { horizon = 560, front = 720, n = 6, level = 1, 
     waves(c, { y: lerp(horizon, front, Math.pow(u, 1.25)) + drop + 2 * Math.sin(t * 1.1 + i), amp: lerp(5, 25, u) * lerp(0.4, 1, level), len: lerp(46, 128, u), phase: t * lerp(0.1, 0.24, u) * (i % 2 ? 1 : -1) + i * 0.37, a: ['#5c7488', '#4b6880', '#3f5e79', '#355371', '#2c4766', '#243c59'][Math.min(5, i + tone)], b: ['#40566c', '#34506a', '#2a435e', '#223852', '#1b2e46', '#14243a'][Math.min(5, i + tone)], seed: seed + i, foam: lerp(0.5, 0.95, u) });
   }
 }
-export function moon(c, x, y, r) { glow(c, x, y, r * 6, '236,222,180', 0.42); shape(c, ell(x, y, r), { fill: '#f1e6c6', lw: 1.6, shade: 0.35, edge: 8, line: 'rgba(80,66,44,.6)' }); for (const [a, b, q] of [[-0.3, -0.2, 0.2], [0.25, 0.3, 0.16], [0.1, -0.45, 0.11]]) shape(c, ell(x + a * r, y + b * r, q * r), { fill: 'rgba(190,174,134,.5)', lw: 0, shade: 0 }); }
+export function moon(c, x, y, r) { glow(c, x, y, r * 6, '236,222,180', 0.42); shape(c, ell(x, y, r), { fill: '#f1e6c6', lw: 1.6, shade: 0.35, edge: 8, line: 'rgba(80,66,44,.6)' }); for (const [a, b, q] of [[-0.3, -0.2, 0.2], [0.25, 0.3, 0.16], [0.1, -0.45, 0.11]]) shape(c, ell(x + a * r, y + b * r, q * r), { fill: 'rgba(190,174,134,.5)', lw: 0, shade: 0 }); hangDisc(c, x, y, r); }
 export function moonPath(c, x, y0, y1, t, a = 0.5) { for (let y = y0; y < y1; y += 9) { const u = (y - y0) / (y1 - y0), w = lerp(12, 70, u) * (0.5 + noise(t * 1.4 + y, 4)); stroke(c, [[x - w + 8 * Math.sin(t + y), y], [x + w + 8 * Math.sin(t + y), y]], 1.6 + 1.2 * u, `rgba(244,228,180,${a * (0.35 + 0.65 * noise(t * 2 + y * 0.7, 9))})`); } }
 export function fish(c, x, y, a, s, col = '#c08a4a', t = 0) { at(c, x, y, a, k => { const f = Math.sin(t * 9 + x) * 4; shape(k, curve([[-13, 0, 1], [-27, -10 + f, 1], [-23, f * 0.4], [-27, 10 + f, 1]]), { fill: col, lw: 1.7, edge: 4 }); shape(k, curve([[18, 0, 1], [8, -9], [-6, -8], [-15, 0, 1], [-6, 8], [8, 9]]), { fill: col, lw: 2, edge: 5 }); stroke(k, [[7, -7], [4, 0], [7, 7]], 1.2); for (const q of [-1, -6]) stroke(k, [[q, -5], [q - 2, 0], [q, 5]], 1, 'rgba(60,30,16,.5)'); dots(k, [[11, -2.4]], 1.8, '#1d1517'); }, s); }
 /** Rushing water along a cubic. from..to are the part of the path that is wet. */

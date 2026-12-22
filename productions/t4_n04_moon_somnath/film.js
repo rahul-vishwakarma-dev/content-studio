@@ -1,5 +1,5 @@
 // "चाँद घटता-बढ़ता क्यों है?": Chandra, Rohini and Daksha's curse (Mahabharata, Shalya 35; Shiva Purana, Kotirudra 14; Prabhasa is Somnath).
-import { W, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, at } from '/studio/storybook2d/ink.js';
+import { W, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, at, hangDisc } from '/studio/storybook2d/ink.js';
 import { glow } from '/studio/storybook2d/light.js';
 import * as N from '/studio/storybook2d/nature.js';
 import * as V from '/studio/storybook2d/village.js';
@@ -14,7 +14,7 @@ const talk = u => 0.2 + 0.55 * Math.abs(Math.sin(u * 8.5));
 const night = (c, view, t, y = 760) => { screen(c); N.sky(c, [[0, '#0f1730'], [0.35, '#24345a'], [0.7, '#57688a'], [1, '#9aa0a4']], -200, W + 400, y); view(0.12); N.stars(c, t, 41, 90, 560); };
 /** Moon disc at (x, y); p = lit part, 1 full to 0 new. */
 function moon(c, x, y, r, p, k = 1) {
-  glow(c, x, y, r * 3.4, '226,230,236', (0.15 + 0.6 * p) * k); shape(c, ell(x, y, r), { fill: '#2c3753', lw: 2.4, shade: 0.3, edge: 12 }); if (p < 0.02) return;
+  glow(c, x, y, r * 3.4, '226,230,236', (0.15 + 0.6 * p) * k); shape(c, ell(x, y, r), { fill: '#2c3753', lw: 2.4, shade: 0.3, edge: 12 }); hangDisc(c, x, y, r); if (p < 0.02) return;
   c.save(); c.clip(ell(x, y, r - 1)); const q = new Path2D(), e = (1 - 2 * p) * r; q.arc(x, y, r, -Math.PI / 2, Math.PI / 2); q.ellipse(x, y, Math.abs(e), r, 0, Math.PI / 2, -Math.PI / 2, e > 0); c.fillStyle = '#f3ecd4'; c.fill(q); c.clip(q); for (const [a, b, s] of [[-0.3, -0.25, 0.2], [0.28, 0.3, 0.17], [0.15, -0.42, 0.12], [-0.36, 0.34, 0.13], [0.55, -0.1, 0.12]]) { c.fillStyle = 'rgba(150,140,120,.32)'; c.fill(ell(x + a * r, y + b * r, s * r)); } c.restore();
 }
 const bank = (c, view, t, y) => { view(1); for (const [x, d, s] of [[-10, 14, 1.6], [120, 0, 1.7], [262, 10, 1.8], [400, 0, 1.7], [520, 14, 1.6]]) N.cloud(c, x, y + d, s, t); };

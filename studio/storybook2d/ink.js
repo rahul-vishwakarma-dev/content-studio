@@ -76,4 +76,18 @@ export function ik(h, a, l1, l2, dir = 1) {
   const base = Math.atan2(dy, dx), al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
   const an = base - dir * al; return [[h[0] + Math.cos(an) * l1, h[1] + Math.sin(an) * l1], [h[0] + dx, h[1] + dy]];
 }
+/**
+ * Katputli threads: thin black threads tied to an object at each [x, y] and running straight up out of the frame. Always one screen
+ * width, whatever the camera or scale. An object lying low in the frame (a cloud floor) is not hung, so its threads fade out.
+ */
+export function threads(c, pts) {
+  const u = c.canvas.width / W, m = c.getTransform(); c.save(); c.setTransform(u, 0, 0, u, 0, 0); c.strokeStyle = c.fillStyle = '#08080a'; c.lineWidth = 0.95; const a0 = c.globalAlpha;
+  for (const [px, py] of pts) {
+    const x = (m.a * px + m.c * py + m.e) / u, y = (m.b * px + m.d * py + m.f) / u, k = clamp((430 - y) / 50); if (!k || y < 0) continue;
+    c.globalAlpha = a0 * k * 0.92; c.beginPath(); c.moveTo(x, -4); c.lineTo(x, y - 5); c.stroke(); c.beginPath(); c.ellipse(x, y - 2, 1.7, 3.2, 0, 0, TAU); c.stroke(); c.beginPath(); c.arc(x, y - 5.4, 1.5, 0, TAU); c.fill(); // loop and knot
+  }
+  c.restore();
+}
+/** Two threads for a round sun or moon. */
+export const hangDisc = (c, x, y, r) => threads(c, [-0.42, 0.42].map(q => [x + q * r, y - r * Math.sqrt(1 - q * q)]));
 export function at(c, x, y, rot, fn, sx = 1, sy = sx) { c.save(); c.translate(x, y); if (rot) c.rotate(rot); if (sx !== 1 || sy !== 1) c.scale(sx, sy); fn(c); c.restore(); }

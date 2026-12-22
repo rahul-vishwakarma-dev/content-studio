@@ -1,6 +1,6 @@
 // storybook2d / play — the short way to write a film: one scene() per spoken line, a cast of extra looks, common poses, places and props.
 // See productions/t4_n21_vatapi/film.js. Everything a film needs is re-exported from here.
-import { INK, W, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, limb, along, at } from './ink.js';
+import { INK, W, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, limb, along, at, hangDisc } from './ink.js';
 import { glow } from './light.js';
 import * as N from './nature.js';
 import * as V from './village.js';
@@ -12,7 +12,7 @@ import { shaft } from './kuan.js';
 import { figure, LOOKS, mace, asura, trident } from './cast.js';
 import { run, viewer, screen, actor, contact, stage } from './filmkit.js';
 import { GOLD, blink, br, talk, namaste, vig, sky, bank, rays, petals, spark, thing, dust, rope, snow, flakes, woods, field, ferns, court } from './scene.js';
-export { INK, W, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, limb, along, at, glow, N, V, M, A, F, bow, shaft, figure, LOOKS, mace, asura, trident, viewer, screen, actor, contact, GOLD, blink, br, talk, namaste, vig, sky, bank, rays, petals, spark, thing, dust, rope, snow, flakes, woods, field, ferns, court };
+export { INK, W, hangDisc, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, limb, along, at, glow, N, V, M, A, F, bow, shaft, figure, LOOKS, mace, asura, trident, viewer, screen, actor, contact, GOLD, blink, br, talk, namaste, vig, sky, bank, rays, petals, spark, thing, dust, rope, snow, flakes, woods, field, ferns, court };
 
 export const WARM = { rgb: '255,214,146' }, COOL = { rgb: '190,214,240' }, RED = { rgb: '255,140,96' }, DAWN = { rgb: '255,176,110' };
 
@@ -67,7 +67,7 @@ export const cave = (c, view, t, lit = 1, y = 730) => {
 };
 export const river = (c, view, t, { kind = 'day', y = 690, level = 1, dry = 0 } = {}) => { sky(c, view, kind, t); view(0.3); glow(c, 340, 440, 300, '255,226,150', 0.4); view(0.4); N.hills(c, y - 70, '#6d8478', '#8a9a72', 12, 30); view(0.7); V.groves(c, 11, -300, 800, y - 14, 24, '#4c6440'); view(1); V.ground(c, y - 14, dry ? '#c2a574' : '#8f8050', '#4a3d2c'); if (dry) for (let i = 0; i < 26; i++) { const r = rng(i + 3), x = r() * 560 - 24, Y = y + 10 + r() * 190; stroke(c, [[x, Y], [x + 18, Y + 7], [x + 32, Y + 1], [x + 50, Y + 9]], 1.8, 'rgba(90,60,34,.6)'); } else M.waves(c, { y: y + 10, amp: 8 * level, len: 118, phase: t * 0.8, a: '#5d8f98', b: '#24485c' }); };
 export const shore = (c, y = 800) => { V.ground(c, y, '#9a8a58', '#3a3424'); };
-export const desert = (c, view, t, kind = 'day', y = 690) => { sky(c, view, kind, t); view(0.2); glow(c, 380, 330, 230, '255,240,190', kind === 'day' ? 0.9 : 0.2); if (kind === 'day') dots(c, [[380, 330]], 34, '#fff3cf'); view(0.4); N.hills(c, y - 60, '#c9a468', '#d9b87c', 7, 40); view(0.7); N.hills(c, y - 20, '#c2985a', '#d2ab6c', 15, 26); view(1); V.ground(c, y, '#d2ab6a', '#6d5030'); for (let i = 0; i < 7; i++) stroke(c, [[-40 + i * 20, y + 26 + i * 26], [180 + i * 14, y + 18 + i * 27], [560, y + 32 + i * 25]], 1.8, 'rgba(120,80,40,.35)'); };
+export const desert = (c, view, t, kind = 'day', y = 690) => { sky(c, view, kind, t); view(0.2); glow(c, 380, 330, 230, '255,240,190', kind === 'day' ? 0.9 : 0.2); if (kind === 'day') { dots(c, [[380, 330]], 34, '#fff3cf'); hangDisc(c, 380, 330, 34); } view(0.4); N.hills(c, y - 60, '#c9a468', '#d9b87c', 7, 40); view(0.7); N.hills(c, y - 20, '#c2985a', '#d2ab6c', 15, 26); view(1); V.ground(c, y, '#d2ab6a', '#6d5030'); for (let i = 0; i < 7; i++) stroke(c, [[-40 + i * 20, y + 26 + i * 26], [180 + i * 14, y + 18 + i * 27], [560, y + 32 + i * 25]], 1.8, 'rgba(120,80,40,.35)'); };
 export const mountain = (c, view, t, kind = 'day', y = 700) => { sky(c, view, kind, t); view(0.3); for (const [x, w, h, s, q] of [[60, 380, 330, 3, '#6d7a84'], [440, 420, 390, 7, '#64727e']]) M.rock(c, x, y - 20, w, h, s, q); view(0.6); N.hills(c, y - 40, '#7a7f60', '#8f8a62', 5, 34); view(1); V.ground(c, y, '#9a8660', '#3a3026'); for (const [x, Y, w, h, s] of [[10, y + 30, 130, 60, 4], [500, y + 24, 140, 74, 9]]) M.rock(c, x, Y, w, h, s, '#6b6458'); };
 export const vedi = (c, view, t) => { woods(c, view, t, { hut: 430 }); view(1); }; // hermitage
 

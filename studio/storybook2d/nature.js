@@ -1,19 +1,19 @@
 // storybook2d / nature — sky, hills, Peepal tree, ferns, grass, petals.
-import { W, H, TAU, INK, canvas, lerp, rng, noise, curve, ell, shape, stroke, ribbon, cubicAt, at, rad, dots, clamp } from './ink.js';
+import { W, H, TAU, INK, canvas, lerp, rng, noise, curve, ell, shape, stroke, ribbon, cubicAt, at, rad, dots, clamp, threads } from './ink.js';
 
 export function sky(c, stops, x = -200, w = W + 400, h = 700) { const g = c.createLinearGradient(0, 0, 0, h); stops.forEach(([p, k]) => g.addColorStop(p, k)); c.fillStyle = g; c.fillRect(x, -100, w, h + 300); }
 export function stars(c, t, seed, n, y1, x0 = -100, x1 = W + 100) {
   const r = rng(seed); for (let i = 0; i < n; i++) { const x = lerp(x0, x1, r()), y = r() * y1, s = 0.7 + r() * 1.3, a = 0.35 + 0.4 * noise(t * 0.8, i); c.fillStyle = `rgba(232,220,186,${a})`; c.beginPath(); c.arc(x, y, s, 0, TAU); c.fill(); }
 }
 export function star8(c, x, y, r, col = '#c99a4a') { const p = []; for (let i = 0; i < 16; i++) { const q = i % 2 ? r * 0.55 : r, a = i / 16 * TAU; p.push([x + Math.cos(a) * q, y + Math.sin(a) * q, 1]); } shape(c, curve(p), { fill: col, lw: 1, shade: 0.4, edge: 3 }); }
-/** Scalloped theatre cloud hanging on two threads. */
+/** Scalloped theatre cloud. High in the frame it hangs on two threads; in a low bank of cloud it has none. */
 export function cloud(c, x, y, s, t = 0) {
   at(c, x + Math.sin(t * 0.5 + x) * 1.5, y, 0, k => {
-    k.strokeStyle = 'rgba(20,20,26,.5)'; k.lineWidth = 0.9; k.beginPath(); k.moveTo(-34, -30); k.lineTo(-34, -400); k.moveTo(40, -28); k.lineTo(40, -400); k.stroke();
     for (const q of [-66, -22, 22, 66]) shape(k, curve([[q - 24, 28, 1], [q, 50], [q + 24, 28, 1]]), { fill: '#a96f45', lw: 1.6, shade: 0.5 });
     shape(k, curve([[-96, 30, 1], [-104, 8], [-86, -10], [-70, -10, 1], [-58, -36], [-28, -46], [2, -30, 1], [22, -50], [54, -42], [66, -14, 1], [92, -12], [104, 10], [96, 30, 1], [72, 42], [44, 30, 1], [22, 43], [0, 30, 1], [-22, 43], [-44, 30, 1], [-72, 42]]), { fill: '#5a6470', lw: 2, shade: 0.8 });
     for (const [a, b, r] of [[-50, 14, 22], [-4, 14, 24], [44, 14, 22], [-28, -14, 16], [36, -16, 16]]) { k.strokeStyle = 'rgba(176,186,192,.4)'; k.lineWidth = 3; k.beginPath(); k.arc(a, b, r, Math.PI, TAU); k.stroke(); }
     dots(k, Array.from({ length: 19 }, (_, i) => [-90 + i * 10, 24]), 1.2, 'rgba(232,226,206,.7)');
+    threads(k, [[-38, -43], [38, -47]]);
   }, s);
 }
 export function hills(c, y, col0, col1, seed, amp = 14, line = 'rgba(28,24,26,.55)', x0 = -400, x1 = 1000, bottom = 700) {

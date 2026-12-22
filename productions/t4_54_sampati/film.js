@@ -1,8 +1,8 @@
 // "भाई को बचाने के लिए पंख जला लिए": Sampati shields Jatayu from the sun (Valmiki Ramayana, Kishkindha 58-63).
-import { F, M, N, NAM, RED, SHOCK, WARM, bank, blink, ell, film, frac, glow, lerp, mountain, petals, rad, rays, rng, scene, shape, shore, sky, spark, ss, thing } from '/studio/storybook2d/play.js';
+import { F, M, N, NAM, RED, SHOCK, WARM, bank, blink, ell, film, frac, glow, lerp, mountain, petals, rad, rays, rng, scene, shape, shore, sky, spark, ss, thing, hangDisc } from '/studio/storybook2d/play.js';
 
 const JAT = { cols: ['#6d5a4a', '#8f7a62', '#b8a07e'], body: '#6a5848', neck: '#b88a64' };
-const sun = (c, x, y, r, t) => { rays(c, x, y, t, 1.3, '#fff0b8'); glow(c, x, y, r * 4, '255,220,130', 0.9); shape(c, ell(x, y, r), { fill: '#f6d060', lw: 2.6, edge: 14 }); };
+const sun = (c, x, y, r, t) => { rays(c, x, y, t, 1.3, '#fff0b8'); glow(c, x, y, r * 4, '255,220,130', 0.9); shape(c, ell(x, y, r), { fill: '#f6d060', lw: 2.6, edge: 14 }); hangDisc(c, x, y, r); };
 const fly = (x, y, s, o, l = {}) => (c, k) => thing(c, k.cam, x, y, s, q => F.bird(q, k.t, { blink: blink(k.t, 3, s), ...o }), { shadow: 0, ...WARM, ...l });
 const high = (c, v, t) => { sky(c, v, 'day', t, 860); v(1); sun(c, 330, 330, 62, t); bank(c, v, t, 850, 0.8); };
 const edge = (c, x, y, t, k) => { for (let i = 0; i < 26; i++) { const r = rng(i), q = frac(r() + t * 0.7); spark(c, x + (r() - 0.5) * 330, y - 40 - r() * 150 - 60 * q, 6 * k * (1 - q)); } };
