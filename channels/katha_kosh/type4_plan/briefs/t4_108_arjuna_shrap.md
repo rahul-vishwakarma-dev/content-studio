@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Video ID | `t4_108_arjuna_shrap` |
-| Target slot | Thu 24 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | none yet |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Scheduled, not published (old look). Type 4 remake brief ready |
+| Status | Held, never published: repeats an earlier story. Type 4 brief ready, no date yet |
 | Existing episode | `108_arjuna_s_second_son` |
 | Core topic and summary | Why Arjuna had to fall to his son Babhruvahana: the Vasus' curse for Bhishma, softened for Ulupi |
 | Opening hook | अर्जुन का अपने ही बेटे के हाथों मरना, एक श्राप का इलाज था! |
@@ -13,11 +13,9 @@
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
 | Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
-> The queued old-look episode keeps this slot. Use this brief for a remake, or if Rahul asks to hold the old version. A remake gets its own new date.
-
 ## What changed from the old brief
 
-The queued episode retells 93_arjuna_was_killed, posted on 16 Dec, and ends on a general moral. The brief keeps the topic but answers a new question: why it had to happen.
+The old episode 108 retells 93_arjuna_was_killed, posted on 16 Dec, so it was taken out of its 24 Dec slot on 22 Dec and never published. This brief keeps the topic but answers a new question: why it had to happen.
 
 ## Storyboard and script
 
@@ -86,7 +84,7 @@ The build script accepts silent films only today, so the audio step has to be ad
 
 ## Dependencies and approvals
 
-- [ ] Rahul signs off the Type 4 look (10 s sample) and the Hindi lettering
+- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
 - [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile

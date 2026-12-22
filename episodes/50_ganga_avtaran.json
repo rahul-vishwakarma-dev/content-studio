@@ -1,0 +1,112 @@
+{
+ "id": "50_ganga_avtaran",
+ "title": "शिव की जटाओं में गंगा",
+ "subtitle": "भगीरथ की दो तपस्याएँ",
+ "yt_title": "Shiva Trapped Ganga In His Hair 😲 | शिव की जटाओं में गंगा #shorts",
+ "summary": "Shiva held proud Ganga in his matted locks for years.\nशिव जी ने गंगा को, बरसों अपनी जटाओं में रोके रखा था!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#ganga",
+  "#mahadev",
+  "#bhagirath",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "शिव जी ने गंगा को, बरसों अपनी जटाओं में रोके रखा था!",
+   "en": "Shiva held Ganga *trapped* in his hair for years.",
+   "bg": "mountain",
+   "cast": [
+    {
+     "who": "shiva",
+     "action": "meditate"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "राजा भगीरथ की तपस्या से, गंगा स्वर्ग से धरती पर उतरीं।",
+   "en": "King *Bhagiratha's* penance brought Ganga down from heaven.",
+   "bg": "sky",
+   "cast": [
+    {
+     "who": "king",
+     "action": "namaste"
+    }
+   ]
+  },
+  {
+   "text": "गंगा को घमंड था, कि शिव को भी बहा ले जाएँगी।",
+   "en": "Proud Ganga thought she would sweep *Shiva* away too.",
+   "bg": "river",
+   "cast": [
+    {
+     "who": "devi",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "शिव ने उन्हें जटाओं में बाँधा, और रास्ता नहीं मिला।",
+   "en": "Shiva caught her in his locks. For *years* she found no way out.",
+   "bg": "mountain",
+   "cast": [
+    {
+     "who": "shiva",
+     "action": "angry"
+    }
+   ]
+  },
+  {
+   "text": "भगीरथ ने फिर तपस्या की। शिव ने गंगा को छोड़ा, और पूर्वज मुक्त हुए।",
+   "en": "Bhagiratha prayed again. Shiva *released* her, and his ancestors were freed.",
+   "bg": "river",
+   "cast": [
+    {
+     "who": "king",
+     "pos": "left",
+     "action": "namaste"
+    },
+    {
+     "who": "shiva",
+     "pos": "right",
+     "action": "bless"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "date": "2026-12-24",
+ "slot": "am",
+ "title_en": "Ganga Trapped in Shiva's Hair",
+ "hook_en": "SHIVA *TRAPPED* GANGA IN HIS HAIR",
+ "hero": "shiva",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "Valmiki Ramayana, Bala Kanda 43: https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc423893.html",
+ "theme": "असली वजह",
+ "cover": {
+  "bg": "mountain",
+  "cast": [
+   {
+    "who": "shiva",
+    "pos": "left",
+    "action": "bless"
+   },
+   {
+    "who": "devi",
+    "pos": "right",
+    "action": "namaste"
+   }
+  ]
+ }
+}

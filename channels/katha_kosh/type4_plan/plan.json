@@ -621,14 +621,14 @@
   },
   {
    "id": "t4_108_arjuna_shrap",
-   "date": "2026-12-24",
-   "slot": "am",
-   "kind": "scheduled",
+   "date": null,
+   "slot": null,
+   "kind": "held",
    "existing_episode": "108_arjuna_s_second_son",
    "title": "अर्जुन का अपने बेटे से मरना क्यों ज़रूरी था?",
    "topic": "Why Arjuna had to fall to his son Babhruvahana: the Vasus' curse for Bhishma, softened for Ulupi",
    "structure": "Known shock with a new question, hidden cause, plan, death, return",
-   "what_changed": "The queued episode retells 93_arjuna_was_killed, posted on 16 Dec, and ends on a general moral. The brief keeps the topic but answers a new question: why it had to happen.",
+   "what_changed": "The old episode 108 retells 93_arjuna_was_killed, posted on 16 Dec, so it was taken out of its 24 Dec slot on 22 Dec and never published. This brief keeps the topic but answers a new question: why it had to happen.",
    "cast": [
     "arjuna",
     "babhruvahana",
@@ -2109,7 +2109,7 @@
    "title": "एक ऋषि पूरी गंगा पी गए",
    "topic": "Sage Jahnu drinks the whole Ganga and releases her from his ear, so she is called Jahnavi",
    "structure": "Impossible act, why, crisis, release, name",
-   "what_changed": "The descent through Shiva's hair is widely told. This brief starts where that story usually stops. Fits Makar Sankranti, the day of the Ganga bath.",
+   "what_changed": "The descent through Shiva's hair goes out in the old look on 24 Dec. This film starts where that story stops: a different sage, a different event. Fits Makar Sankranti, the day of the Ganga bath.",
    "cast": [
     "sage",
     "ganga",
@@ -2871,6 +2871,16 @@
     "https://sanskritdocuments.org/sites/valmikiramayan/yuddha/sarga128/yuddha_128_prose.htm"
    ],
    "care": "Ram and Sita are shown together, front-facing, equal light."
+  }
+ ],
+ "swaps": [
+  {
+   "date": "2026-12-24",
+   "slot": "am",
+   "episode": "50_ganga_avtaran",
+   "replaces": "108_arjuna_s_second_son",
+   "reason": "108 tells the same story as 93_arjuna_was_killed, posted on 16 Dec",
+   "decided": "2026-12-22"
   }
  ]
 }
