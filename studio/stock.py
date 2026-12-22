@@ -80,11 +80,14 @@ def ready(channel, ep_id, key):
     return m if m and m.get("key") == key else None
 
 
-def fetch(channel, ep_id, key, dest):
-    """Download a stocked set whose key matches. dest = {name: local path}. True when every file arrived."""
+def fetch(channel, ep_id, key, dest, voice=None):
+    """Download a stocked set whose key matches. dest = {name: local path}. True when every file arrived.
+    voice = the only voice engine to accept (None = any)."""
     m = ready(channel, ep_id, key)
     if not m:
         return False
+    if voice and m.get("voice") != voice:
+        print(f"   stock: {ep_id} was made with the voice {m.get('voice')}, not {voice}: not using it"); return False
     import requests
     try:
         for name, path in dest.items():

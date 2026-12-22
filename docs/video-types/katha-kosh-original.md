@@ -89,7 +89,7 @@ Workflows: `daily.yml` (posts), `stock.yml` (renders ahead), `kk_optimize.yml` (
 1080×1920, 30 fps, H.264, CRF 20 from Remotion, AAC audio, plus a cover image. Check the finished file with the FFprobe command in [quality-control.md](quality-control.md).
 
 ## 16. Audio workflow
-- **Voice:** ElevenLabs "Viraj, Calm Devotional Narrator" (`uuyFQegRan8rpIQCGu9K`), speed 1.12, hook 1.15. Fallbacks: Gemini, Edge, Kokoro. Since about 20 Dec 2026 videos use a stand-in voice because the ElevenLabs credits ran out.
+- **Voice:** ElevenLabs "Viraj, Calm Devotional Narrator" (`uuyFQegRan8rpIQCGu9K`), speed 1.12, hook 1.15. No fallback since 22 Dec 2026 (Rahul): a reel without Viraj is not posted. Reels of about 20 to 22 Dec carry a stand-in voice because ElevenLabs refuses library voices on free plans.
 - **Music:** `bed.py`, soft pad with sparse notes, nothing below about 140 Hz, volume 0.32 falling to 0.15 under the voice.
 - **Mix:** −14 LUFS, true peak −1.5 dB; 0.4 s lead, 0.35 s between lines.
 - **NOT APPROVED:** tanpura or heavy guitar "satsang" music.
