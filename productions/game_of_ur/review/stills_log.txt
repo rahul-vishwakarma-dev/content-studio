@@ -1,14 +1,14 @@
-01   museum   6.80s  204f  This board game is about four and a half thousand years old, and we know how to play it.
-02   dig      7.83s  235f  In the 1920s, archaeologists dug up five of these boards in the royal tombs of Ur, in what is now Iraq.
-03   board    4.83s  145f  It's a race game for two players, with special rosette squares.
-04   board    3.97s  119f  But for thousands of years, nobody knew the rules.
-05   tablet   5.73s  172f  Then, in the early 1980s, a British Museum curator translated a clay tablet.
-06   tablet   6.77s  203f  A Babylonian scribe had written it around 177 BC, and it explained how the game was played.
-07   board    7.10s  213f  In that reading of the rules, land on a rosette and you are safe, and you get another roll.
-08   kochi    4.20s  126f  And here's the twist: the game never fully disappeared.
-09   kochi    6.23s  187f  In Kochi, India, the Jewish community played a version called Aasha until the 1950s.
-10   museum   6.93s  208f  Today one of the boards is in the British Museum, among the oldest game boards in the world.
-11   museum   3.43s  103f  Follow for more stories like this.
-total 60.5s 1816 frames  (ESTIMATED: no voice yet)
+01   museum   5.20s  156f  This board game is about four and a half thousand years old, and we know how to play it.
+02   dig      8.47s  254f  In the 1920s, archaeologists dug up five of these boards in the royal tombs of Ur, in what is now Iraq.
+03   board    4.23s  127f  It's a race game for two players, with special rosette squares.
+04   board    4.17s  125f  But for thousands of years, nobody knew the rules.
+05   tablet   5.20s  156f  Then, in the early 1980s, a British Museum curator translated a clay tablet.
+06   tablet   6.97s  209f  A Babylonian scribe had written it around 177 BC, and it explained how the game was played.
+07   board    6.40s  192f  In that reading of the rules, land on a rosette and you are safe, and you get another roll.
+08   kochi    4.00s  120f  And here's the twist: the game never fully disappeared.
+09   kochi    6.73s  202f  In Kochi, India, the Jewish community played a version called Aasha until the 1950s.
+10   museum   5.63s  169f  Today one of the boards is in the British Museum, among the oldest game boards in the world.
+11   museum   3.20s   96f  Follow for more stories like this.
+total 56.9s 1707 frames
 
 all shots ok
