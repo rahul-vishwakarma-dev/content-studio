@@ -2200,48 +2200,6 @@
   ],
   "posted_at": "2026-12-22T17:48:31.052937+00:00"
  },
- "n01_pippalada_shani": {
-  "platforms": [
-   "instagram",
-   "youtube"
-  ],
-  "log": [
-   {
-    "platform": "instagram",
-    "provider": "buffer",
-    "at": "2026-12-23T03:30:00+00:00",
-    "scheduled": true
-   },
-   {
-    "platform": "youtube",
-    "provider": "zernio",
-    "at": "2026-12-23T03:30:00+00:00",
-    "scheduled": true
-   }
-  ],
-  "posted_at": "2026-12-23T03:30:00+00:00"
- },
- "n09_agastya": {
-  "platforms": [
-   "instagram",
-   "youtube"
-  ],
-  "log": [
-   {
-    "platform": "instagram",
-    "provider": "buffer",
-    "at": "2026-12-23T13:30:00+00:00",
-    "scheduled": true
-   },
-   {
-    "platform": "youtube",
-    "provider": "zernio",
-    "at": "2026-12-23T13:30:00+00:00",
-    "scheduled": true
-   }
-  ],
-  "posted_at": "2026-12-23T13:30:00+00:00"
- },
  "n47_abhimanyu": {
   "platforms": [
    "instagram",
