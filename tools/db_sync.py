@@ -49,6 +49,12 @@ def rows(day, ins, ks, yt):
             "comments": n(a.get("comments")), "shares": n(a.get("shares")), "saves": n(a.get("saves")),
             "avg_watch_s": n(a.get("igReelsAvgWatchTime")) / 1000 if a.get("igReelsAvgWatchTime") else None,
             "skip_rate": n(a.get("reelsSkipRate")), "duration_s": n(a.get("videoDurationSeconds"))}
+    for p in (ins.get("instagram") or {}).get("posts") or []:   # since 22 Dec 2026; before that Instagram came with Zernio's posts
+        if p.get("views") is None:
+            continue   # an older reel, not read today: its last row stays the latest one
+        posts["katha-kosh", "instagram", p["id"]] = {
+            "post_key": p["id"], "platform_post_id": p["id"], "published_at": p.get("publishedAt"),
+            **{k: p.get(k) for k in ("title", "url", "views", "reach", "likes", "comments", "shares", "saves", "avg_watch_s", "skip_rate", "duration_s", "watch_min")}}
     eps = ks_titles() if ks.get("posts") else {}
     for r in ks.get("posts") or []:
         if r.get("status") == "scheduled":

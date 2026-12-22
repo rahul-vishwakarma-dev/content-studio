@@ -24,7 +24,7 @@ The workflow **Insights · all channels** runs after midnight IST, and once more
 
 | Channel | Source | Watch time |
 |---|---|---|
-| Katha Kosh Instagram | Zernio + Upload-Post | yes (average watch, skip rate) |
+| Katha Kosh Instagram | Upload-Post (Zernio until 22 Dec 2026); the newest 50 reels are read each time | yes (average watch, skip rate) |
 | Katha Kosh YouTube | Zernio + Upload-Post | partly, from the afternoon run |
 | Big Head Tales YouTube | Upload-Post (`tools/yt_stats.py`) | partly, from the afternoon run |
 | Kabhi Socha YouTube | public YouTube counts + Buffer | no: the channel is not signed in to an analytics service |
