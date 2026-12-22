@@ -98,8 +98,6 @@ on:
           - 103_parikshit_takshak
           - 104_surpanakha_pati
           - 105_abhimanyu_chandra
-          - 106_jaya_vijaya
-          - 107_ashtavakra
       platforms:
         description: "Where to post (default = repo variable KK_PLATFORMS)"
         type: choice

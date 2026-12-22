@@ -271,8 +271,9 @@ def props(e, words, bounds, dur):
 def public_link(e, mp4):
     try:
         from studio import stock   # a stocked Short is already on a public URL Buffer can fetch
-        if stock.ready(STOCK_CH, e.get("id", ""), stock_key(e)) if e.get("scenes") else None:
-            return stock.url(STOCK_CH, e["id"], "video.mp4")
+        m = stock.ready(STOCK_CH, e.get("id", ""), stock_key(e)) if e.get("scenes") else None
+        if m:
+            return stock.url(STOCK_CH, e["id"], "video.mp4", m)
     except Exception as ex:
         print("  stock link unavailable:", str(ex)[:120])
     if os.environ.get("MEDIA_REPO_TOKEN"):
