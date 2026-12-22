@@ -1219,7 +1219,7 @@
                     },
                     {
                          "set": "ocean",
-                         "line_hi": "समुद्र पार करके, वे रात को लंका के द्वार पहुँचे।",
+                         "line_hi": "समुद्र पार करके, वे रात को लंका पहुँचे।",
                          "picture": "Moon path on the sea. A small figure lands on the rocks and looks up at far towers.",
                          "camera": "slow tilt up to the city",
                          "key_words_hi": "छोटे रूप में"
@@ -1233,14 +1233,14 @@
                     },
                     {
                          "set": "lanka",
-                         "line_hi": "हनुमान जी ने क्रोध नहीं किया, बाएँ हाथ से बस हल्का मुक्का मारा।",
+                         "line_hi": "हनुमान जी ने क्रोध नहीं किया, बाएँ हाथ से हल्का मुक्का मारा।",
                          "picture": "Hanuman's left arm, a short clean arc; dust jumps, then she sits down heavily, more stunned than hurt.",
                          "camera": "tiny 1% push, no shake",
                          "key_words_hi": "हल्का सा"
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "गिरते ही उसे ब्रह्मा जी का वचन याद आया, वानर हराए, तो लंका का अंत निकट है।",
+                         "line_hi": "गिरते ही ब्रह्मा जी का वचन याद आया, वानर हराए, तो लंका का अंत निकट है।",
                          "picture": "Memory in pale gold: Brahma speaks, a painted vanara shadow crosses the wall.",
                          "camera": "2% push-in",
                          "key_words_hi": "अंत निकट है"
@@ -1285,28 +1285,28 @@
                "shots": [
                     {
                          "set": "well",
-                         "line_hi": "लाखों गाय दान करने वाला राजा, एक कुएँ में गिरगिट बन गया!",
+                         "line_hi": "लाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया!",
                          "picture": "The giant lizard fills the well, one human-looking eye turned up to the light.",
                          "camera": "3% push-in to the eye",
                          "key_words_hi": "छिपकली"
                     },
                     {
                          "set": "well",
-                         "line_hi": "श्रीकृष्ण के बेटों ने उसे निकालना चाहा, पर हिला भी न सके।",
+                         "line_hi": "श्रीकृष्ण के बेटे उसे निकालने लगे, पर हिला न सके।",
                          "picture": "Boys at the rim pull a rope; the lizard does not move.",
                          "camera": "slow tilt from rim to bottom",
                          "key_words_hi": "कोई न निकाल सका"
                     },
                     {
                          "set": "well",
-                         "line_hi": "तब श्रीकृष्ण ने बाएँ हाथ से उठाया, और वह राजा नृग बन गया।",
+                         "line_hi": "श्रीकृष्ण ने बाएँ हाथ से उठाया, और वह राजा नृग बन गया।",
                          "picture": "Krishna's hand touches the scales; light runs along them and a crowned king kneels there.",
                          "camera": "push to the hand",
                          "key_words_hi": "राजा नृग"
                     },
                     {
                          "set": "court",
-                         "line_hi": "नृग बोले, भूल से मैंने एक ही गाय, दो लोगों को दान कर दी थी।",
+                         "line_hi": "नृग बोले, भूल से मैंने एक ही गाय, दो लोगों को दे दी।",
                          "picture": "Two brahmins hold one rope with one calm cow between them.",
                          "camera": "slow pan across the three",
                          "key_words_hi": "एक गाय"
@@ -1320,7 +1320,7 @@
                     },
                     {
                          "set": "river",
-                         "line_hi": "उस एक भूल का फल, हज़ार साल कुएँ में काटना पड़ा।",
+                         "line_hi": "उस भूल का फल, हज़ार साल कुएँ में काटना पड़ा।",
                          "picture": "Nriga bows to Krishna and rises in dawn light; the empty well stays behind.",
                          "camera": "gentle tilt up, hold 1.5 s",
                          "key_words_hi": "एक भूल"

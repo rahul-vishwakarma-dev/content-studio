@@ -36,7 +36,7 @@ const court = (c, view, t, y = 716) => { screen(c); c.fillStyle = '#241d22'; c.f
 const memory = c => { screen(c); const g = c.createRadialGradient(256, 520, 250, 256, 520, 520); g.addColorStop(0, 'rgba(255,220,150,0)'); g.addColorStop(1, 'rgba(236,190,110,.34)'); c.fillStyle = g; c.fillRect(0, 0, W, 911); };
 
 run('/productions/t4_n06_nriga/', ({ CUT, word, END }) => {
-  const EYE = word(0, 9) - 0.15, STUCK = word(1, 7) - 0.12, LIFT = word(2, 6) - 0.25, KING = word(2, 8) - 0.12, TWO = word(3, 8) - 0.12, NO = word(4, 7) - 0.1, FREE = word(5, 9) - 0.12;
+  const EYE = word(0, 7) - 0.15, STUCK = word(1, 6) - 0.12, LIFT = word(2, 5) - 0.25, KING = word(2, 7) - 0.12, TWO = word(3, 8) - 0.12, NO = word(4, 7) - 0.1, FREE = word(5, 8) - 0.12;
 
   // 1: a giant chameleon at the bottom of a well
   function shot1(c, t, u, L) {
@@ -129,6 +129,6 @@ run('/productions/t4_n06_nriga/', ({ CUT, word, END }) => {
 
   return {
     shots: [{ from: 0, draw: shot1 }, { from: CUT[1], draw: shot2a }, { from: STUCK, draw: shot2b }, { from: CUT[2], draw: shot3a }, { from: KING, draw: shot3b }, { from: CUT[3], draw: shot4a }, { from: TWO, draw: shot4b }, { from: CUT[4], draw: shot5 }, { from: CUT[5], draw: shot6a }, { from: FREE, draw: shot6b }],
-    phrases: [[0, [0, 2, 3]], [0, [3, 5, 6]], [0, [6, 9, 12]], [1, [0, 1, 4]], [1, [4, 5, 7]], [1, [7, 8, 12]], [2, [0, 1, 3]], [2, [3, 5, 7]], [2, [7, 9, 13]], [3, [0, 1, 2]], [3, [2, 5, 8]], [3, [8, 11, 15]], [4, [0, 2, 4]], [4, [4, 5, 7]], [4, [7, 8, 11]], [5, [0, 1, 5]], [5, [5, 7, 11]]],
+    phrases: [[0, [0, 2, 5]], [0, [5, 7, 10]], [1, [0, 1, 3]], [1, [3, 4, 6]], [1, [6, 7, 10]], [2, [0, 2, 6]], [2, [6, 8, 12]], [3, [0, 1, 2]], [3, [2, 5, 8]], [3, [8, 11, 13]], [4, [0, 2, 4]], [4, [4, 5, 7]], [4, [7, 8, 11]], [5, [0, 1, 4]], [5, [4, 6, 10]]],
   };
 });

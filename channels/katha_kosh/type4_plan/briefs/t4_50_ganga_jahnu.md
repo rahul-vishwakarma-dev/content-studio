@@ -44,7 +44,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **ganga** (to build): Ganga on the queen rig: white and pale turquoise sari that turns into painted water below the waist.
-- **king_story** (to build): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
+- **king_story** (ready): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
 
 ## Animation
 

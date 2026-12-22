@@ -10,7 +10,7 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 
 - 35 full briefs: 3 scheduled episodes, 1 held episode, 15 parked drafts, 16 new stories.
 - **Changed on 22 Dec:** Rahul asked for the new look from now on, not from 28 Dec. Every slot from 23 Dec, 7 PM is planned in Type 4.
-- 31 films are planned; 7 are finished: एक बच्चे ने शनिदेव को गिरा दिया, जब ऋषि पूरा समुद्र पी गए, जब एक राजा ने बच्चे को जन्म दिया, इंद्र का वज्र हड्डियों से बना था, जब पहाड़ उड़ा करते थे, यमराज ने एक बच्चे के सामने हाथ जोड़े, कुछ पल रुके, धरती पर युग बीत गए.
+- 31 films are planned; 10 are finished: एक बच्चे ने शनिदेव को गिरा दिया, जब ऋषि पूरा समुद्र पी गए, जब एक राजा ने बच्चे को जन्म दिया, इंद्र का वज्र हड्डियों से बना था, जब पहाड़ उड़ा करते थे, यमराज ने एक बच्चे के सामने हाथ जोड़े, कुछ पल रुके, धरती पर युग बीत गए, स्वर्ग का राजा अजगर कैसे बना?, एक मुक्का, और लंका का अंत तय हो गया, लाखों गाय दान कीं, फिर भी गिरगिट बना.
 - **Rule for a slot whose new film is not ready:** the old-look reel goes out, so no slot stays empty. Dates of films still to make are targets, not promises.
 - **Nothing in the new look is posted yet.** It waits for Rahul's choice of voice: a paid ElevenLabs plan for Viraj, or the free Hindi voice the finished films have now.
 - 26 later slots have no film yet and stay with the pipeline until new stories are written.
@@ -29,9 +29,9 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 | Fri 25 Dec 2026 | 19:00 | [जब पहाड़ उड़ा करते थे](briefs/t4_n05_mainaka.md) | **Type 4** | **Film finished**, waits for the voice choice |
 | Sat 26 Dec 2026 | 09:00 | [यमराज ने एक बच्चे के सामने हाथ जोड़े](briefs/t4_52_nachiketa.md) | **Type 4** | **Film finished**, waits for the voice choice |
 | Sat 26 Dec 2026 | 19:00 | [कुछ पल रुके, धरती पर युग बीत गए](briefs/t4_n02_kakudmi.md) | **Type 4** | **Film finished**, waits for the voice choice |
-| Sun 27 Dec 2026 | 09:00 | [स्वर्ग का राजा अजगर कैसे बना?](briefs/t4_n10_nahusha.md) | **Type 4** | To make |
-| Sun 27 Dec 2026 | 19:00 | [एक मुक्का, और लंका का अंत तय हो गया](briefs/t4_57_lankini.md) | **Type 4** | To make, brief revised |
-| Mon 28 Dec 2026 | 09:00 | [लाखों गाय दान कीं, फिर भी छिपकली बना](briefs/t4_n06_nriga.md) | **Type 4** | To make |
+| Sun 27 Dec 2026 | 09:00 | [स्वर्ग का राजा अजगर कैसे बना?](briefs/t4_n10_nahusha.md) | **Type 4** | **Film finished**, waits for the voice choice |
+| Sun 27 Dec 2026 | 19:00 | [एक मुक्का, और लंका का अंत तय हो गया](briefs/t4_57_lankini.md) | **Type 4** | **Film finished**, waits for the voice choice |
+| Mon 28 Dec 2026 | 09:00 | [लाखों गाय दान कीं, फिर भी गिरगिट बना](briefs/t4_n06_nriga.md) | **Type 4** | **Film finished**, waits for the voice choice |
 | Mon 28 Dec 2026 | 19:00 | [शिव जी ने अपनी ही बुराई की](briefs/t4_61_parvati.md) | **Type 4** | To make, brief revised |
 | Tue 29 Dec 2026 | 09:00 | [चाँद घटता-बढ़ता क्यों है?](briefs/t4_n04_moon_somnath.md) | **Type 4** | To make |
 | Tue 29 Dec 2026 | 19:00 | [कैकेयी ने पहले दशरथ की जान बचाई थी](briefs/t4_53_kaikeyi.md) | **Type 4** | To make, brief revised |
@@ -125,7 +125,7 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 
 - `tools/kk_topics.py` can bring a parked episode back in the old look when a slot is within 36 hours and empty. Check `state/posted.json` before making any film from 48 to 62.
 - Films 48 to 62 use a new angle, so a remake is still a new video if the old one was posted.
-- 12 new rigs, 25 costume variants and 8 new sets are needed over the month.
+- 8 new rigs, 22 costume variants and 4 new sets are needed over the month.
 - The Sahasrakavacha film rests on folk tradition and has the weakest source.
 - Sources were checked on 22 Dec, mostly as translations or encyclopedia pages. Some chapter numbers come from general reference and are rechecked at script lock.
 
@@ -133,16 +133,16 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 
 | Film | New rigs | New costumes | New sets |
 |---|---|---|---|
-| Wed 23 Dec PM · एक बच्चे ने शनिदेव को गिरा दिया | - | - | sky |
+| Wed 23 Dec PM · एक बच्चे ने शनिदेव को गिरा दिया | - | - | - |
 | Thu 24 Dec AM · जब ऋषि पूरा समुद्र पी गए | - | - | - |
 | Thu 24 Dec PM · जब एक राजा ने बच्चे को जन्म दिया | - | - | - |
 | Fri 25 Dec AM · इंद्र का वज्र हड्डियों से बना था | - | - | battlefield |
 | Fri 25 Dec PM · जब पहाड़ उड़ा करते थे | - | - | - |
 | Sat 26 Dec AM · यमराज ने एक बच्चे के सामने हाथ जोड़े | - | - | - |
 | Sat 26 Dec PM · कुछ पल रुके, धरती पर युग बीत गए | - | - | river |
-| Sun 27 Dec AM · स्वर्ग का राजा अजगर कैसे बना? | python | king_story, yudhishthira | forest |
-| Sun 27 Dec PM · एक मुक्का, और लंका का अंत तय हो गया | lankini | - | lanka |
-| Mon 28 Dec AM · लाखों गाय दान कीं, फिर भी छिपकली बना | lizard, cow | krishna | well |
+| Sun 27 Dec AM · स्वर्ग का राजा अजगर कैसे बना? | - | - | - |
+| Sun 27 Dec PM · एक मुक्का, और लंका का अंत तय हो गया | - | - | - |
+| Mon 28 Dec AM · लाखों गाय दान कीं, फिर भी गिरगिट बना | - | - | - |
 | Mon 28 Dec PM · शिव जी ने अपनी ही बुराई की | shiva | parvati | mountain |
 | Tue 29 Dec AM · चाँद घटता-बढ़ता क्यों है? | - | chandra | - |
 | Tue 29 Dec PM · कैकेयी ने पहले दशरथ की जान बचाई थी | horses | kaikeyi, dasharatha | - |

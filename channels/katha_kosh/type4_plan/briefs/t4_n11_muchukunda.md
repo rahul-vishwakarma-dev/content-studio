@@ -38,9 +38,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **krishna** (to build): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
+- **krishna** (ready): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
 - **kalayavana** (to build): Kalayavana on the warrior rig: heavy foreign armour in iron grey, dark cloak.
-- **king_story** (to build): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
+- **king_story** (ready): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
 
 ## Animation
 

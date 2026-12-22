@@ -65,7 +65,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- Not drawn today: chandra, abhimanyu, warrior; sets sky, battlefield. Some will exist by the time a remake is made.
+- Not drawn today: chandra, abhimanyu, warrior; sets battlefield. Some will exist by the time a remake is made.
 - Props: Chakravyuh drawn as a floor pattern of shields, small moon toy
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
