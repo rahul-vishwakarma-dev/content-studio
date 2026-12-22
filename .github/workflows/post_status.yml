@@ -2,7 +2,7 @@ name: "Posting status · all channels"
 # Reads what Buffer, Zernio and bundle.social really sent, scheduled or failed. Red when a post failed in the last 24 h.
 on:
   schedule:
-    - cron: "20 15 * * *"   # 8:50 PM IST, after the evening posts
+    - cron: "20 15 * * *"   # 8:50 PM IST, after the evening posts: the only alarm for failed posts
   workflow_dispatch:
 permissions: { contents: read }
 jobs:

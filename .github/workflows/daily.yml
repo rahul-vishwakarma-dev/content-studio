@@ -136,7 +136,7 @@ jobs:
         env:
           KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
           KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
-          KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'buffer,meta,upload-post,zernio' }}
+          KK_IG_PROVIDERS: 'buffer,meta,upload-post,zernio'
           KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
           KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
           KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am' }}   # 1 reel/day on Instagram: 9 AM reels got ~3x the reach of 7 PM ones (Nov 22-28); PM reel goes to YouTube only
@@ -162,7 +162,7 @@ jobs:
     env:
       KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
       KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
-      KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'buffer,meta,upload-post,zernio' }}
+      KK_IG_PROVIDERS: 'buffer,meta,upload-post,zernio'
       KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
       KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
       KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am' }}   # 1 reel/day on Instagram: 9 AM reels got ~3x the reach of 7 PM ones (Nov 22-28); PM reel goes to YouTube only
@@ -192,6 +192,9 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # reels rendered ahead by stock.yml are fetched from here
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}   # write access: a reel made in this run is put in R2, so Buffer has a lasting link
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
@@ -207,7 +210,7 @@ jobs:
           sudo apt-get install -y -q ffmpeg fonts-noto-core libfribidi0 libharfbuzz0b
 
       - name: Python packages
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt boto3
 
       - uses: actions/setup-node@v4
         with: { node-version: "20", cache: npm, cache-dependency-path: katha-puppet/package-lock.json }
