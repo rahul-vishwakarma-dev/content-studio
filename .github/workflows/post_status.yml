@@ -1,0 +1,22 @@
+name: "Posting status · all channels"
+# Reads what Buffer, Zernio and bundle.social really sent, scheduled or failed. Red when a post failed in the last 24 h.
+on:
+  schedule:
+    - cron: "20 15 * * *"   # 8:50 PM IST, after the evening posts
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  status:
+    name: What went out, what is scheduled, what failed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          pip install -q requests
+          python3 -u tools/post_status.py | tee -a "$GITHUB_STEP_SUMMARY"

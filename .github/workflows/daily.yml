@@ -136,13 +136,14 @@ jobs:
         env:
           KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
           KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
-          KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'meta,upload-post,zernio' }}
+          KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'buffer,meta,upload-post,zernio' }}
           KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
           KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
           KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am' }}   # 1 reel/day on Instagram: 9 AM reels got ~3x the reach of 7 PM ones (Nov 22-28); PM reel goes to YouTube only
           KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
@@ -161,13 +162,14 @@ jobs:
     env:
       KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
       KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
-      KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'meta,upload-post,zernio' }}
+      KK_IG_PROVIDERS: ${{ vars.KK_IG_PROVIDERS || 'buffer,meta,upload-post,zernio' }}
       KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
       KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
       KK_IG_SLOTS: ${{ vars.KK_IG_SLOTS || 'am' }}   # 1 reel/day on Instagram: 9 AM reels got ~3x the reach of 7 PM ones (Nov 22-28); PM reel goes to YouTube only
       KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
       UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       KEYS_ELEVENLABS: ELEVENLABS_API_KEY_2   # the key with the paid plan; no other key is used

@@ -20,7 +20,7 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 72,
+   "zernio": 73,
    "telegram": 40,
    "upload-post": 2
   }
@@ -612,7 +612,8 @@
  "70_ashok_sundari": {
   "platforms": [
    "instagram",
-   "telegram"
+   "telegram",
+   "youtube"
   ],
   "log": [
    {
@@ -629,9 +630,14 @@
     "platform": "telegram",
     "provider": "telegram",
     "at": "2026-11-19T06:57:56.060592+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-22T10:25:40.029854+00:00"
    }
   ],
-  "posted_at": "2026-11-19T06:57:56.060592+00:00"
+  "posted_at": "2026-12-22T10:25:40.029854+00:00"
  },
  "71_makardhwaj": {
   "platforms": [

@@ -94,7 +94,7 @@ def wanted_platforms():
     return ps
 
 
-NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
+NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "buffer": "BUFFER_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
          "telegram": "TELEGRAM_BOT_TOKEN", "threads": "THREADS_ACCESS_TOKEN"}
 
 
@@ -103,7 +103,7 @@ def configured(prov):
 
 
 def providers_for(plat):
-    default = {"instagram": "meta,upload-post,zernio", "youtube": "zernio,upload-post",
+    default = {"instagram": "buffer,meta,upload-post,zernio", "youtube": "zernio,upload-post",
                "telegram": "telegram", "threads": "threads"}[plat]
     env = {"instagram": "KK_IG_PROVIDERS", "youtube": "KK_YT_PROVIDERS",
            "telegram": "KK_TG_PROVIDERS", "threads": "KK_TH_PROVIDERS"}[plat]
@@ -184,8 +184,17 @@ def spaced(st, plat):
     return all(abs((now - t).total_seconds()) >= gap * 3600 for t in ts)
 
 
+def public_link(ep, mp4):
+    """A public https address of the reel, for services that fetch the video themselves."""
+    if os.environ.get("MEDIA_REPO_TOKEN"):
+        from kk import media_host
+        return media_host.public_url(ep, mp4)
+    from kk import temp_host
+    return temp_host.public_url(mp4)
+
+
 LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "20")))   # GitHub runs come up to ~14 h apart; 20 h gives every slot 2+ chances
-SCHEDULERS = ("zernio",)   # providers that can publish at an exact future time
+SCHEDULERS = ("zernio", "buffer")   # providers that can publish at an exact future time
 
 
 def ahead(ep):
@@ -375,6 +384,9 @@ def do_episode(ep, platforms, st, a):
                     from kk import zernio
                     zernio.publish(ep, out, plat, cap, cover=covers[0] if plat == "instagram" else covers[1],
                                    scheduled_for=slot_dt(ep) if early else None)
+                elif prov == "buffer" and plat == "instagram":   # Buffer's third free channel; leaves a Zernio seat for Kabhi Socha
+                    from kk import buffer
+                    buffer.publish_instagram(public_link(ep, out), cap, channel="kath", due_at=slot_dt(ep) if early else None)
                 elif prov == "meta" and plat == "instagram":
                     from kk import meta
                     meta.publish(ep, out, cap)

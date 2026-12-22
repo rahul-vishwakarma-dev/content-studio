@@ -118,7 +118,7 @@ Needs `GEMINI_API_KEY` and the Cloudflare keys from GitHub Secrets, so a full re
 | Queue empty (5 to 9 Dec) | Keep topics ahead; the refill job runs every 4 hours |
 
 ## 20. Known technical limitations
-Free picture and checking quotas limit output to about one video a day, although two slots exist (1 PM and 7 PM IST). Photos are still, so real motion is not possible. Small details can be wrong in generated pictures.
+Two slots a day: 2 PM and 7 PM IST. Zernio posts both once Kabhi Socha's YouTube is connected there; until then Buffer's free plan posts only the 2 PM one. Free picture and checking quotas limit how many videos can be made ahead in a day. Photos are still, so real motion is not possible. Small details can be wrong in generated pictures.
 
 ## 21. Approved versus experimental decisions
 | Decision | Status |
