@@ -32,7 +32,7 @@ jobs:
       - name: Install (ffmpeg from pip, because the apt mirror can hang for minutes)
         timeout-minutes: 4
         run: |
-          pip install -q edge-tts requests numpy soundfile imageio-ffmpeg
+          pip install -q edge-tts requests numpy soundfile imageio-ffmpeg faster-whisper
           command -v ffmpeg || (mkdir -p "$HOME/bin" && ln -s "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg" && echo "$HOME/bin" >> "$GITHUB_PATH")
       - name: Voice
         run: |

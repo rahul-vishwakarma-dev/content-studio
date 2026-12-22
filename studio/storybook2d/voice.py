@@ -58,7 +58,20 @@ def listen(mp3, text):
                               json={"contents": [{"parts": parts}], "generationConfig": {"response_mime_type": "application/json", "temperature": 0}}, timeout=60)
             if r.ok: return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
         except Exception: pass
-    return {"error": "no listener answered"}
+    return hear(mp3, text)
+
+EAR = []
+def hear(mp3, text):
+    """Spare listener: Whisper on this machine, free. It spells Hindi its own way, so "wrong_words" is only a list to look at."""
+    try:
+        import re, difflib
+        from faster_whisper import WhisperModel
+        if not EAR: EAR.append(WhisperModel("medium", device="cpu", compute_type="int8"))
+        got = " ".join(s.text.strip() for s in EAR[0].transcribe(mp3, language="hi", beam_size=5)[0])
+        flat = lambda w: re.sub("[^\u0905-\u0939]", "", w)   # consonants and full vowels only
+        said = [flat(w) for w in got.split()]; joined = "".join(said)
+        return {"heard": got, "by": "whisper", "wrong_words": [w for w in text.split() if flat(w) and flat(w) not in joined and not difflib.get_close_matches(flat(w), said, 1, 0.6)], "note": "heard by Whisper"}
+    except Exception as e: return {"error": f"no listener answered ({str(e)[:80]})"}
 
 prod = sys.argv[1]
 out = os.path.join(prod, "voice")
