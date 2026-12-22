@@ -29,6 +29,9 @@ def effect(kind, seed):
         return 0.34 * np.sin(2 * np.pi * (95 * t - 28 * t ** 2)) * np.exp(-t * 9) + 0.09 * swell(len(t), seed, 0.04)
     if kind == "leaves":
         return 0.07 * swell(int(1.6 * SR), seed, 0.25)
+    if kind == "waves":
+        x = np.convolve(swell(int(2.6 * SR), seed, 0.42), np.hanning(240) / 120, "same")
+        return 0.13 * x / np.abs(x).max()
     if kind == "bell":
         t = np.arange(int(2.6 * SR)) / SR
         return 0.075 * sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((1318, 1, 1.7), (2640, 0.45, 2.8), (3960, 0.2, 4.2)))
