@@ -69,22 +69,6 @@
    "status": "planned"
   },
   {
-   "id": "antikythera",
-   "title": "Sponge Divers Found a 2,000-Year-Old Computer",
-   "story": "1901: divers off Antikythera pulled up a corroded lump of bronze. Inside: gears that predicted eclipses.",
-   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
-   "set": "sea_greek",
-   "status": "planned"
-  },
-  {
-   "id": "vespasian_urine_tax",
-   "title": "Rome Taxed Pee",
-   "story": "Romans collected urine to wash clothes, so Emperor Vespasian taxed it: \"Money doesn't stink.\"",
-   "source": "https://en.wikipedia.org/wiki/Urine_tax",
-   "set": "rome_street",
-   "status": "planned"
-  },
-  {
    "id": "first_strike",
    "title": "The First Strike in History Was 3,000 Years Ago",
    "story": "1157 BC: tomb-builders of Ramesses III weren't paid their grain, so they put down their tools and sat down.",
@@ -98,14 +82,6 @@
    "story": "Women watered wheat and barley with urine; a 1963 lab test found it detected pregnancy about 70% of the time.",
    "source": "https://en.wikipedia.org/wiki/Pregnancy_test",
    "set": "egypt_village",
-   "status": "planned"
-  },
-  {
-   "id": "diogenes_alexander",
-   "title": "The Man Who Told Alexander the Great to Move",
-   "story": "Alexander offered Diogenes anything he wanted. Diogenes asked him to stop blocking the sun.",
-   "source": "https://en.wikipedia.org/wiki/Diogenes",
-   "set": "greek_street",
    "status": "planned"
   },
   {
@@ -157,14 +133,6 @@
    "status": "planned"
   },
   {
-   "id": "archimedes_eureka",
-   "title": "Why Archimedes Ran Out Shouting Eureka",
-   "story": "A king's crown might be fake gold. Archimedes found the test in his bath, says the ancient writer Vitruvius.",
-   "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
-   "set": "greek_street",
-   "status": "planned"
-  },
-  {
    "id": "taj_scaffolding",
    "title": "How India Hid the Taj Mahal in WWII",
    "story": "1942: the Taj Mahal was covered in bamboo scaffolding to fool enemy bombers.",
@@ -178,14 +146,6 @@
    "story": "When Nineveh burned in 612 BC, the fire baked Ashurbanipal's clay tablets hard, preserving them.",
    "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
    "set": "mesopotamia",
-   "status": "planned"
-  },
-  {
-   "id": "spartan_stealing",
-   "title": "Spartan Boys Were Told to Steal Food",
-   "story": "Spartan trainees were underfed on purpose and expected to steal; getting caught was what got punished.",
-   "source": "https://en.wikipedia.org/wiki/Agoge",
-   "set": "greek_street",
    "status": "planned"
   },
   {
@@ -210,14 +170,6 @@
    "story": "1925: con man Victor Lustig convinced a scrap dealer the Eiffel Tower was for sale.",
    "source": "https://en.wikipedia.org/wiki/Victor_Lustig",
    "set": "paris_1920s",
-   "status": "planned"
-  },
-  {
-   "id": "augustus_bachelors",
-   "title": "Ancient Rome Punished Bachelors",
-   "story": "Emperor Augustus passed laws penalising unmarried people and rewarding parents of three or more children.",
-   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
-   "set": "rome_street",
    "status": "planned"
   },
   {
@@ -275,6 +227,126 @@
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "kushim",
+   "title": "The First Name Ever Written Belonged to... an Accountant?",
+   "story": "One of the oldest names ever written may be Kushim, on a clay tablet from Uruk, around 3200 BC. The tablet records 28,086 measures of barley over 37 months, likely for making beer. Some experts think Kushim was a person; others think it was",
+   "source": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "vespasian_urine_tax",
+   "title": "Rome Taxed Pee. Seriously.",
+   "story": "Around AD 70, Emperor Vespasian taxed the urine collected from Rome's public urinals. Fullers, launderers and tanners bought it for its ammonia. When his son Titus complained, Vespasian held up a coin and asked if it smelled. Pecunia non ol",
+   "source": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "antikythera",
+   "title": "Divers Found a 2,000-Year-Old Computer",
+   "story": "In 1901, sponge divers pulled a lump of corroded bronze from a shipwreck off the Greek island of Antikythera. Inside were gears. The Antikythera mechanism, built in the 2nd or 1st century BC, could predict eclipses and the positions of the ",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "vomitorium_myth",
+   "title": "Romans Did NOT Have Vomit Rooms",
+   "story": "You may have heard that rich Romans had a 'vomitorium', a room to throw up in so they could keep feasting. It's a myth. A vomitorium was a passage in an amphitheatre or stadium that let crowds pour out fast after a show. The name comes from",
+   "source": "https://en.wikipedia.org/wiki/Vomitorium",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "roman_concrete",
+   "title": "Roman Concrete Heals Itself",
+   "story": "Roman concrete has lasted two thousand years. A 2023 study found tiny white lumps of lime in it, lime clasts, that let cracks reseal themselves when water seeps in. Roman sea walls even got stronger from seawater. The Pantheon's dome in Rom",
+   "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "egypt_cats",
+   "title": "In Ancient Egypt, Hurting a Cat Could Get You Killed",
+   "story": "In ancient Egypt, the domestic cat was seen as a living form of the goddess Bastet. Killing one was a serious crime: in 60 to 56 BC an angry crowd killed a Roman who had killed a cat. Cats were mummified by the hundreds of thousands, and in",
+   "source": "https://en.wikipedia.org/wiki/Cats_in_ancient_Egypt",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "hammurabi_code",
+   "title": "The 3,800-Year-Old Law About Bad Builders",
+   "story": "Around 1753 BC, King Hammurabi of Babylon had his laws carved on a basalt stone over two metres tall. Law 229 says that if a house collapses and kills its owner, the builder is put to death. The code also has the famous 'eye for an eye', bu",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "penicillin_mould",
+   "title": "A Messy Lab Gave Us Penicillin",
+   "story": "In 1928, Alexander Fleming came back from his summer holiday to his lab at St Mary's Hospital in London. On a dish he had left out, a mould had grown, and the bacteria around it had stopped growing. He called the substance penicillin. Years",
+   "source": "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "archimedes_eureka",
+   "title": "Did Archimedes Really Run Naked Shouting Eureka?",
+   "story": "The story goes that King Hiero of Syracuse suspected his new gold crown had silver mixed in. Archimedes, stepping into a bath, saw the water rise and realised he could measure the crown's volume, then ran naked through the streets shouting ",
+   "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "diogenes_alexander",
+   "title": "The Man Who Told Alexander the Great to Move",
+   "story": "Diogenes, the Greek philosopher, owned almost nothing and slept in a large clay storage jar, a pithos. By tradition, when Alexander the Great met him in Corinth and offered him anything he wanted, Diogenes asked him to stand a little out of",
+   "source": "https://en.wikipedia.org/wiki/Diogenes",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "augustus_bachelors",
+   "title": "Rome Punished You for Being Single",
+   "story": "In AD 9, a Roman law, the Lex Papia Poppaea, built on Augustus' earlier marriage laws. Unmarried people could not inherit from wills unless they married within 100 days, and married couples without children could take only half. Parents got",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "curie_notebooks",
+   "title": "Marie Curie's Notebooks Are Still Radioactive",
+   "story": "Marie Curie discovered polonium and radium in 1898 and won two Nobel Prizes, in physics (1903) and chemistry (1911), the only person to win in two different sciences. She worked for years with radioactive material, even carrying test tubes ",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "spartan_stealing",
+   "title": "Sparta Taught Kids to Steal",
+   "story": "In ancient Sparta, boys from age seven trained in the agoge. They were probably kept hungry on purpose and expected to steal food. If they were caught, they were beaten: not for stealing, but for getting caught. The Greek writer Xenophon sa",
+   "source": "https://en.wikipedia.org/wiki/Agoge",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "ninkasi_beer",
+   "title": "The Oldest Beer Recipe Is a Song",
+   "story": "The Sumerians had a goddess of beer, Ninkasi, whose name means 'mistress of beer'. A poem to her, the Hymn to Ninkasi, written on clay tablets in the Old Babylonian period nearly 4,000 years ago, describes how beer was brewed. Experts still",
+   "source": "https://en.wikipedia.org/wiki/Ninkasi",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "gladiator_barley",
+   "title": "Gladiators Were Called Barley Men",
+   "story": "Roman gladiators weren't meat-eating giants. Their daily diet was mostly vegetarian: barley, boiled beans, oatmeal, dried fruit, even ash. They were sometimes nicknamed hordearii, 'barley eaters'. Romans thought barley inferior to wheat, bu",
+   "source": "https://en.wikipedia.org/wiki/Gladiator",
+   "set": "storyboard",
+   "status": "in_prep"
   }
  ]
 }

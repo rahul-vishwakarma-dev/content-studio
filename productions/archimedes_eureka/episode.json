@@ -1,0 +1,509 @@
+{
+ "id": "archimedes_eureka",
+ "channel": "Big Head Tales",
+ "title": "Did Archimedes Really Run Naked Shouting Eureka?",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_palace",
+   "A king in ancient Sicily had a problem with his new gold crown.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused",
+      "toga": true,
+      "emperor": true,
+      "hold": "crown"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "rome_palace",
+   "King Hiero of Syracuse suspected the goldsmith had mixed in cheaper silver.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "POINT",
+      "expr": "angry",
+      "toga": true,
+      "emperor": true,
+      "mouth": "talk"
+     },
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -25,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "tunic": "#6a8a3a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "crown",
+      "at": [
+       0,
+       -0.3,
+       0.9
+      ],
+      "s": 1.5
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "rome_palace",
+   "So he asked the great thinker Archimedes to find out, without damaging the crown.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused",
+      "tunic": "#f4efe4",
+      "hair": "#8a8a8a"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "greek_street",
+   "The story says Archimedes was stuck, so he went for a bath.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 60,
+      "pose": "walk",
+      "expr": "neutral",
+      "tunic": "#f4efe4",
+      "hair": "#8a8a8a",
+      "walk": [
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tub",
+      "at": [
+       0.8,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "greek_street",
+   "As he stepped in, the water rose.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "tunic": "#f4efe4",
+      "hair": "#8a8a8a",
+      "z": 0.35,
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tub",
+      "at": [
+       0,
+       0,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "greek_street",
+   "He realised the water pushed aside showed the crown's volume. Gold is heavier than silver, so a fake crown of the same weight would be bigger.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "happy",
+      "tunic": "#f4efe4",
+      "hair": "#8a8a8a",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tub",
+      "at": [
+       0,
+       0,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "greek_street",
+   "Then, the story goes, he jumped out and ran through the streets shouting eureka: I found it!",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -1.4,
+       0.2
+      ],
+      "rz": -90,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#f4efe4",
+      "hair": "#8a8a8a",
+      "walk": [
+       1.4,
+       -0.3
+      ],
+      "mouth": "O"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.6,
+       0.8
+      ],
+      "rz": -20,
+      "pose": "FACEPALM",
+      "expr": "surprised",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "greek_street",
+   "Forgetting his clothes.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "surprised",
+      "tunic": "#3a7fc0",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "greek_street",
+   "But this tale was first written about two hundred years later, and some scholars doubt it happened like this.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "hold": "scroll",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "greek_street",
+   "Still, the word stuck. We still shout eureka today.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#f4efe4",
+      "hair": "#8a8a8a",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "greek_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#f4efe4",
+      "hair": "#8a8a8a",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "A king in ancient Sicily had a problem with his new gold crown.",
+  "King Hiero of Syracuse suspected the goldsmith had mixed in cheaper silver.",
+  "So he asked the great thinker Archimedes to find out, without damaging the crown.",
+  "The story says Archimedes was stuck, so he went for a bath.",
+  "As he stepped in, the water rose.",
+  "He realised the water pushed aside showed the crown's volume. Gold is heavier than silver, so a fake crown of the same weight would be bigger.",
+  "Then, the story goes, he jumped out and ran through the streets shouting eureka: I found it!",
+  "Forgetting his clothes.",
+  "But this tale was first written about two hundred years later, and some scholars doubt it happened like this.",
+  "Still, the word stuck. We still shout eureka today.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "King Hiero suspected silver in a gold crown",
+   "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
+   "proof": "suspected the goldsmith had replaced some gold with silver"
+  },
+  {
+   "claim": "bath, water rose, displacement",
+   "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
+   "proof": "water level rise when he stepped into a bath"
+  },
+  {
+   "claim": "ran naked through Syracuse",
+   "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
+   "proof": "leapt from the bath and run naked"
+  },
+  {
+   "claim": "first told by Vitruvius ~2 centuries later; doubted",
+   "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
+   "proof": "first appears in Vitruvius... some scholars doubt"
+  }
+ ],
+ "dropped": [
+  "No nudity shown: he runs in a towel-like tunic"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "GOLD OR SILVER?",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.3,
+    "EUREKA!",
+    "huge",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "LEGEND?",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "05",
+    0.4,
+    "pop"
+   ],
+   [
+    "07",
+    1.0,
+    "boom"
+   ],
+   [
+    "08",
+    0.2,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

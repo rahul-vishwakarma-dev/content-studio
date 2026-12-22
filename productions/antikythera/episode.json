@@ -1,0 +1,604 @@
+{
+ "id": "antikythera",
+ "channel": "Big Head Tales",
+ "title": "Divers Found a 2,000-Year-Old Computer",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "museum",
+   "This lump of green bronze is over two thousand years old, and it's a computer.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "from": [
+      0.3,
+      -2.4,
+      1.6
+     ],
+     "end": [
+      0.2,
+      -1.9,
+      1.5
+     ],
+     "to": [
+      0.35,
+      0,
+      1.15
+     ],
+     "lens": 30
+    },
+    "exhibit": {
+     "kind": "gear_box",
+     "s": 2.5
+    }
+   }
+  ],
+  [
+   "02",
+   "dig",
+   "In nineteen-oh-one, sponge divers found a shipwreck off the Greek island of Antikythera.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       0,
+       -0.4
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "hold": "gear_box",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "amphora",
+      "at": [
+       -0.8,
+       0.2,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "amphora",
+      "at": [
+       0.9,
+       0.4,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "amphora",
+      "at": [
+       -0.5,
+       0.8,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ],
+    "light": {
+     "world": [
+      0.2,
+      0.45,
+      0.6
+     ]
+    }
+   }
+  ],
+  [
+   "03",
+   "dig",
+   "Among the statues and jars, they pulled up a corroded lump. Nobody paid much attention.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       -0.3,
+       -0.4
+      ],
+      "rz": 10,
+      "pose": "SHRUG",
+      "expr": "neutral",
+      "hold": "gear_box"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "amphora",
+      "at": [
+       0.8,
+       0.0,
+       0.0
+      ],
+      "s": 1.3
+     },
+     {
+      "kind": "amphora",
+      "at": [
+       1.2,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "column",
+      "at": [
+       -1.4,
+       0.8,
+       0.0
+      ],
+      "s": 0.5
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "lab",
+   "Then the lump split open, and inside were tiny bronze gears.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.6,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "gear_box",
+      "at": [
+       0,
+       -0.6,
+       0.85
+      ],
+      "s": 2.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "lab",
+   "Scans show about thirty gears still there, cut by hand.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "POINT",
+      "expr": "confident",
+      "mouth": "talk"
+     },
+     {
+      "id": "s2",
+      "who": "scientist2",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "THINK",
+      "expr": "surprised"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.6,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "gear_box",
+      "at": [
+       0,
+       -0.6,
+       0.85
+      ],
+      "s": 2.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "lab",
+   "It was built in the second or first century BC.",
+   {
+    "cast": [
+     {
+      "id": "s2",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s2",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "greek_street",
+   "Turn a handle, and it showed where the sun and moon would be.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "happy",
+      "toga": true,
+      "hold": "gear_box"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "greek_street",
+   "It could predict eclipses decades ahead.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 25,
+      "pose": "POINT",
+      "expr": "happy",
+      "toga": true,
+      "mouth": "talk"
+     },
+     {
+      "id": "h",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "tunic": "#3a7fc0",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "light": {
+     "elev": 12,
+     "strength": 2.5,
+     "world": [
+      0.5,
+      0.35,
+      0.4
+     ]
+    }
+   }
+  ],
+  [
+   "09",
+   "greek_street",
+   "It even tracked the four-year cycle of athletic games, like the Olympics.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "museum",
+   "Its eighty-two surviving pieces are now kept in a museum in Athens.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "THINK",
+      "expr": "happy",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "gear_box",
+     "s": 2.5
+    }
+   }
+  ],
+  [
+   "11",
+   "museum",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.6,
+       -0.55
+      ],
+      "rz": -10,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "gear_box",
+     "s": 2.5
+    }
+   }
+  ]
+ ],
+ "script": [
+  "This lump of green bronze is over two thousand years old, and it's a computer.",
+  "In nineteen-oh-one, sponge divers found a shipwreck off the Greek island of Antikythera.",
+  "Among the statues and jars, they pulled up a corroded lump. Nobody paid much attention.",
+  "Then the lump split open, and inside were tiny bronze gears.",
+  "Scans show about thirty gears still there, cut by hand.",
+  "It was built in the second or first century BC.",
+  "Turn a handle, and it showed where the sun and moon would be.",
+  "It could predict eclipses decades ahead.",
+  "It even tracked the four-year cycle of athletic games, like the Olympics.",
+  "Its eighty-two surviving pieces are now kept in a museum in Athens.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "found 1901 by sponge divers in a shipwreck off Antikythera",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "proof": "Kontos and sponge divers from Symi; retrieved 1901"
+  },
+  {
+   "claim": "built 2nd/1st century BC",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "proof": "late 2nd or early 1st century BC"
+  },
+  {
+   "claim": "predict eclipses decades ahead",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "proof": "predict astronomical positions and eclipses decades in advance"
+  },
+  {
+   "claim": "tracked athletic games cycle",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "proof": "four-year cycle of athletic games"
+  },
+  {
+   "claim": "about 30 gears visible, 82 fragments, Athens museum",
+   "source": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+   "proof": "30 still visible; 82 fragments; National Archaeological Museum"
+  }
+ ],
+ "dropped": [
+  "'Nothing as complex for a thousand years' left out (not confirmed on the page read)"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.3,
+    "2,000 YEARS OLD",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "02",
+    0.3,
+    "1901",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "~30 GEARS",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "ECLIPSES",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "10",
+    0.3,
+    "82 PIECES, ATHENS",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "drum"
+   ],
+   [
+    "04",
+    0.6,
+    "boom"
+   ],
+   [
+    "08",
+    0.5,
+    "pop"
+   ],
+   [
+    "10",
+    0.4,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

@@ -1,0 +1,503 @@
+{
+ "id": "roman_concrete",
+ "channel": "Big Head Tales",
+ "title": "Roman Concrete Heals Itself",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_street",
+   "Some Roman concrete has stood for two thousand years. Ours can crack in decades.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "tunic": "#3a7fc0",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "column",
+      "at": [
+       -1.0,
+       0.9,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "column",
+      "at": [
+       1.0,
+       0.9,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "lab",
+   "For years, scientists noticed tiny white lumps in it, and thought it was just sloppy mixing.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.6,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "rock",
+      "at": [
+       0,
+       -0.6,
+       0.78
+      ],
+      "s": 0.5
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "lab",
+   "Then a study in twenty twenty-three found those lumps are the secret.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "s2",
+      "who": "scientist2",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "lab",
+   "They're lime. When a crack opens and water seeps in, the lime reacts and fills the crack with new crystals.",
+   {
+    "cast": [
+     {
+      "id": "s2",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s2",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "flask",
+      "at": [
+       0.8,
+       -0.3,
+       0.0
+      ],
+      "s": 1.5
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "lab",
+   "The concrete heals itself.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "rome_street",
+   "Romans probably got this by mixing in hot quicklime.",
+   {
+    "cast": [
+     {
+      "id": "w",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "happy",
+      "tunic": "#e8dcc0",
+      "skin": "#c8946a"
+     }
+    ],
+    "cam": {
+     "on": "w",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "basket",
+      "at": [
+       0.7,
+       -0.2,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "grain_bag",
+      "at": [
+       -0.7,
+       0.0,
+       0.0
+      ],
+      "s": 1.0,
+      "color": "#f2efe6"
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "rome_street",
+   "Their sea walls did something even stranger: seawater made them grow tough new minerals.",
+   {
+    "cast": [
+     {
+      "id": "w",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "ARMS_OUT",
+      "expr": "surprised",
+      "tunic": "#e8dcc0",
+      "skin": "#c8946a",
+      "mouth": "O"
+     },
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "THINK",
+      "expr": "confused",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "light": {
+     "world": [
+      0.3,
+      0.55,
+      0.75
+     ]
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_palace",
+   "And the Pantheon dome in Rome is still the biggest unreinforced concrete dome in the world.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 180,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "tunic": "#3a7fc0",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "lab",
+   "Two thousand years later, we are still learning from Roman builders.",
+   {
+    "cast": [
+     {
+      "id": "s2",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "hold": "flask",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s2",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "lab",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Some Roman concrete has stood for two thousand years. Ours can crack in decades.",
+  "For years, scientists noticed tiny white lumps in it, and thought it was just sloppy mixing.",
+  "Then a study in twenty twenty-three found those lumps are the secret.",
+  "They're lime. When a crack opens and water seeps in, the lime reacts and fills the crack with new crystals.",
+  "The concrete heals itself.",
+  "Romans probably got this by mixing in hot quicklime.",
+  "Their sea walls did something even stranger: seawater made them grow tough new minerals.",
+  "And the Pantheon dome in Rome is still the biggest unreinforced concrete dome in the world.",
+  "Two thousand years later, we are still learning from Roman builders.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "2023 study: lime clasts let cracks self-heal",
+   "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+   "proof": "lime clasts react with water... reseal the cracks (MIT News Jan 2023)"
+  },
+  {
+   "claim": "lime clasts once seen as poor mixing",
+   "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+   "proof": "seen as a sign of poor aggregation"
+  },
+  {
+   "claim": "hot-mixing with quicklime",
+   "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+   "proof": "hot-mixing with quicklime"
+  },
+  {
+   "claim": "seawater forms tobermorite, very durable",
+   "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+   "proof": "seawater reacting with volcanic ash and quicklime to form tobermorite"
+  },
+  {
+   "claim": "Pantheon: world's largest unreinforced concrete dome",
+   "source": "https://en.wikipedia.org/wiki/Roman_concrete",
+   "proof": "the world's largest and oldest unreinforced concrete dome"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.3,
+    "2,000 YEARS",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "2023 STUDY",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "SELF-HEALING",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "PANTHEON",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "03",
+    0.5,
+    "drum"
+   ],
+   [
+    "05",
+    0.3,
+    "boom"
+   ],
+   [
+    "08",
+    0.5,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

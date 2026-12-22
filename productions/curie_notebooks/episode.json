@@ -1,0 +1,503 @@
+{
+ "id": "curie_notebooks",
+ "channel": "Big Head Tales",
+ "title": "Marie Curie's Notebooks Are Still Radioactive",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "museum",
+   "To read Marie Curie's notebooks, you have to wear protective gear.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.6,
+       -0.6
+      ],
+      "rz": -20,
+      "pose": "HOLD",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#f2f0e8",
+       "jacket_d": "#d8d4c8"
+      },
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "scroll",
+     "s": 1.4
+    }
+   }
+  ],
+  [
+   "02",
+   "lab",
+   "Over a century ago, she and her husband Pierre found two new elements: polonium and radium.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "scientist2",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "CHEER",
+      "expr": "happy",
+      "spec": {
+       "hat": "bun",
+       "hat_main": "#6a6a6a"
+      },
+      "mouth": "grin"
+     },
+     {
+      "id": "p",
+      "who": "scientist",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "PROUD",
+      "expr": "happy",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "flask",
+      "at": [
+       0,
+       -0.7,
+       0
+      ],
+      "s": 1.3
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "lab",
+   "It was the start of a whole new science.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "spec": {
+       "hat": "bun",
+       "hat_main": "#6a6a6a"
+      },
+      "hold": "flask",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "m",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "light": {
+     "strength": 1.5,
+     "world": [
+      0.1,
+      0.15,
+      0.25
+     ]
+    }
+   }
+  ],
+  [
+   "04",
+   "lab",
+   "She won two Nobel Prizes, in physics and in chemistry. She's still the only person to win in two different sciences.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "hat": "bun",
+       "hat_main": "#6a6a6a"
+      },
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "m",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "lab",
+   "But nobody knew yet how dangerous radiation was.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "neutral",
+      "spec": {
+       "hat": "bun",
+       "hat_main": "#6a6a6a"
+      }
+     }
+    ],
+    "cam": {
+     "on": "m",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.5,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "scroll",
+      "at": [
+       0,
+       -0.5,
+       0.8
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "lab",
+   "She even carried tubes of radioactive material in her pockets.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "spec": {
+       "hat": "bun",
+       "hat_main": "#6a6a6a"
+      },
+      "hold": "flask",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "m",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "lab",
+   "She died in nineteen thirty-four, from an illness linked to all that radiation.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SLUMP",
+      "expr": "sad",
+      "spec": {
+       "hat": "bun",
+       "hat_main": "#6a6a6a"
+      }
+     }
+    ],
+    "cam": {
+     "on": "m",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "light": {
+     "strength": 2.0
+    }
+   }
+  ],
+  [
+   "08",
+   "museum",
+   "Her papers, and even her cookbooks, are still radioactive. They're kept in boxes lined with lead.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.7,
+       -0.6
+      ],
+      "rz": -20,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "gear_box",
+     "s": 2.2,
+     "color": "#5a5a64"
+    }
+   }
+  ],
+  [
+   "09",
+   "museum",
+   "And they'll stay radioactive for well over a thousand years.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "museum",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.6,
+       -0.6
+      ],
+      "rz": -10,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "To read Marie Curie's notebooks, you have to wear protective gear.",
+  "Over a century ago, she and her husband Pierre found two new elements: polonium and radium.",
+  "It was the start of a whole new science.",
+  "She won two Nobel Prizes, in physics and in chemistry. She's still the only person to win in two different sciences.",
+  "But nobody knew yet how dangerous radiation was.",
+  "She even carried tubes of radioactive material in her pockets.",
+  "She died in nineteen thirty-four, from an illness linked to all that radiation.",
+  "Her papers, and even her cookbooks, are still radioactive. They're kept in boxes lined with lead.",
+  "And they'll stay radioactive for well over a thousand years.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "papers too dangerous to handle, even cookbooks",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "considered too dangerous to handle; even her cookbooks"
+  },
+  {
+   "claim": "lead-lined boxes, protective clothing",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "kept in lead-lined boxes... protective clothing"
+  },
+  {
+   "claim": "radioactive for over a thousand years",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "well over a thousand years"
+  },
+  {
+   "claim": "polonium and radium 1898",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "July 1898; 26 December 1898"
+  },
+  {
+   "claim": "Nobel 1903 physics, 1911 chemistry; only person in two sciences",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "only person to win in two different sciences"
+  },
+  {
+   "claim": "carried test tubes in pocket",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "carried test tubes containing radioactive isotopes in her pocket"
+  },
+  {
+   "claim": "died 1934 aplastic anaemia, radiation",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "4 July 1934"
+  },
+  {
+   "claim": "Pierre co-discovered",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "proof": "shared the 1903 prize with Pierre Curie; joint discovery"
+  }
+ ],
+ "dropped": [
+  "Generic cartoon scientist, no likeness; library not named"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "POLONIUM + RADIUM",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "04",
+    0.3,
+    "2 NOBEL PRIZES",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "LEAD-LINED BOXES",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "1,000+ YEARS",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.4,
+    "drum"
+   ],
+   [
+    "07",
+    0.5,
+    "boom"
+   ],
+   [
+    "09",
+    0.6,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

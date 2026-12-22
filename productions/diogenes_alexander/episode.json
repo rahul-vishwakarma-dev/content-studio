@@ -1,0 +1,572 @@
+{
+ "id": "diogenes_alexander",
+ "channel": "Big Head Tales",
+ "title": "The Man Who Told Alexander the Great to Move",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "greek_street",
+   "This man lived in a giant clay jar, and he once told Alexander the Great to get out of his way.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.8,
+       0.3,
+       0.0
+      ],
+      "s": 3.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "greek_street",
+   "He was Diogenes, a Greek philosopher who thought people needed almost nothing to be happy.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 15,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.7,
+       0.4,
+       0.0
+      ],
+      "s": 3.0
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "greek_street",
+   "So he owned almost nothing, and slept in a big storage jar.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SLUMP",
+      "expr": "happy",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.7,
+       0.3,
+       0.0
+      ],
+      "s": 3.0
+     },
+     {
+      "kind": "cup",
+      "at": [
+       -0.6,
+       -0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "greek_street",
+   "He even walked around in daylight with a lit lamp, saying he was looking for a real human.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 80,
+      "pose": "HOLD",
+      "expr": "confused",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c",
+      "walk": [
+       0.6,
+       -0.2
+      ]
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "greek_street",
+   "Then, the story goes, the most powerful man in the world came to see him in Corinth.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -1.2,
+       0.4
+      ],
+      "rz": -70,
+      "pose": "walk",
+      "expr": "confident",
+      "toga": true,
+      "emperor": true,
+      "hair": "#c8843a",
+      "walk": [
+       -0.4,
+       0.0
+      ]
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.9,
+       0.3,
+       0.0
+      ],
+      "s": 3.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "greek_street",
+   "Alexander the Great stood over him and said: ask me for anything you want.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": -50,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "toga": true,
+      "emperor": true,
+      "hair": "#c8843a",
+      "mouth": "talk"
+     },
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": 50,
+      "pose": "SLUMP",
+      "expr": "neutral",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": -20,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "greek_street",
+   "Diogenes looked up and said: stand a little out of my sunlight.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "greek_street",
+   "Then Alexander gave an answer nobody expected.",
+   {
+    "cast": [
+     {
+      "id": "s1",
+      "who": "roman",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#c0452f",
+      "mouth": "grin"
+     },
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0.4,
+       0.2
+      ],
+      "rz": -10,
+      "pose": "THINK",
+      "expr": "neutral",
+      "toga": true,
+      "emperor": true,
+      "hair": "#c8843a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "greek_street",
+   "He said: if I were not Alexander, I would want to be Diogenes.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "toga": true,
+      "emperor": true,
+      "hair": "#c8843a",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "greek_street",
+   "The king who had everything, impressed by the man who wanted nothing.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 40,
+      "pose": "IDLE",
+      "expr": "happy",
+      "toga": true,
+      "emperor": true,
+      "hair": "#c8843a",
+      "mouth": "smile"
+     },
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -40,
+      "pose": "PROUD",
+      "expr": "happy",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       1.3,
+       0.5,
+       0.0
+      ],
+      "s": 3.0
+     }
+    ]
+   }
+  ],
+  [
+   "11",
+   "greek_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.8,
+       0.3,
+       0.0
+      ],
+      "s": 3.0
+     }
+    ]
+   }
+  ]
+ ],
+ "script": [
+  "This man lived in a giant clay jar, and he once told Alexander the Great to get out of his way.",
+  "He was Diogenes, a Greek philosopher who thought people needed almost nothing to be happy.",
+  "So he owned almost nothing, and slept in a big storage jar.",
+  "He even walked around in daylight with a lit lamp, saying he was looking for a real human.",
+  "Then, the story goes, the most powerful man in the world came to see him in Corinth.",
+  "Alexander the Great stood over him and said: ask me for anything you want.",
+  "Diogenes looked up and said: stand a little out of my sunlight.",
+  "Then Alexander gave an answer nobody expected.",
+  "He said: if I were not Alexander, I would want to be Diogenes.",
+  "The king who had everything, impressed by the man who wanted nothing.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "lived in a large ceramic jar (pithos)",
+   "source": "https://en.wikipedia.org/wiki/Diogenes",
+   "proof": "took shelter in a pithos"
+  },
+  {
+   "claim": "by tradition met Alexander at Corinth (Plutarch)",
+   "source": "https://en.wikipedia.org/wiki/Diogenes",
+   "proof": "According to tradition, he met... Alexander"
+  },
+  {
+   "claim": "\"stand a little out of my sun\"",
+   "source": "https://en.wikipedia.org/wiki/Diogenes",
+   "proof": "stand a little out of my sun"
+  },
+  {
+   "claim": "\"if I were not Alexander, I would be Diogenes\"",
+   "source": "https://en.wikipedia.org/wiki/Diogenes",
+   "proof": "if I were not Alexander, I would be Diogenes"
+  },
+  {
+   "claim": "lamp by day, looking for a man",
+   "source": "https://en.wikipedia.org/wiki/Diogenes",
+   "proof": "wandered the marketplace by day with a lit lamp"
+  }
+ ],
+ "dropped": [
+  "'Honest man' avoided (modern translation); story told as tradition"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "DIOGENES",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "ALEXANDER THE GREAT",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.3,
+    "MOVE.",
+    "huge",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "06",
+    0.5,
+    "drum"
+   ],
+   [
+    "07",
+    1.5,
+    "boom"
+   ],
+   [
+    "08",
+    0.3,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
