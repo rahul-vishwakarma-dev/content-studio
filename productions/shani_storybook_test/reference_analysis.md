@@ -29,7 +29,7 @@ It is a **jointed paper-puppet theatre**. Limbs are separate cut-outs with visib
 
 Shot changes found later in the minute (scene-change detector, so soft dissolves may be missed): ~10.4, 14.7, 18.5, 21.5, 23.3, 25.0, 31.1, 52.3, 56.5 s.
 
-## Measured match (reference → our render)
+## Measured match of iteration 01 (reference → our render)
 | Frame | Mean RGB | Luma 5/50/95/99 % |
 |---|---|---|
 | Walk | 81,74,62 → 80,72,60 | 24/74/132/161 → 28/68/135/156 |
