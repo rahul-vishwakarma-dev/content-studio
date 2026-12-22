@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests numpy soundfile imageio-ffmpeg && mkdir -p ~/bin && ln -sf "$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())")" ~/bin/ffmpeg && echo ~/bin >> $GITHUB_PATH
+      - run: pip install -q edge-tts requests numpy soundfile imageio-ffmpeg && mkdir -p ~/bin && ln -sf "$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())")" ~/bin/ffmpeg && echo ~/bin >> $GITHUB_PATH
       - run: python tools/eleven_free_voices.py
       - if: always()
         run: |
