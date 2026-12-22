@@ -42,3 +42,5 @@ credentials", scopes `yt-analytics.readonly` and `youtube.readonly`. All of them
 A channel without its secret is skipped; a token of the wrong channel is refused.
 
 All three channels were connected and checked on 22 Dec 2026. Each sign-in also has the upload permission.
+
+To see what each sign-in may do, run the workflow **YouTube · check sign-ins (all channels)**. It only reads.
