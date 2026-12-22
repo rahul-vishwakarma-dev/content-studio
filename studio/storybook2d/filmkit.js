@@ -4,6 +4,7 @@ import { RENDER } from './render_config.js';
 import { W, H, lerp } from './ink.js';
 import { PuppetStage, Grade, caption } from './light.js';
 import { figure, LOOKS } from './cast.js';
+import { drawThumb } from './thumb.js';
 
 export const FPS = RENDER.fps, FONT = 'Noto Serif Devanagari KK';
 const PX = RENDER.resolution_x * RENDER.resolution_percentage / 100;
@@ -43,14 +44,15 @@ export async function run(here, make) {
   const END = TR.frames / FPS, CUT = [...TR.cuts, END], word = (l, w) => TR.lines[l].words[w][1], { shots, phrases, setup } = make({ CUT, word, END });
   for (const [l, r] of phrases) if (r[2] > TR.lines[l].words.length) throw new Error(`phrase ${l} ${r}: line has ${TR.lines[l].words.length} words`);
   let caps;
-  const renderFrame = f => {
+  const renderFrame = (f, words = true) => {
     const t = f / FPS + 1e-6; let i = shots.length - 1; while (i && t < shots[i].from) i--;
     const a = shots[i].from, b = shots[i + 1]?.from ?? END; screen(C); shots[i].draw(C, t, t - a, b - a);
-    grade.apply(C, f); screen(C); for (const k of caps) caption(C, t, k);
+    grade.apply(C, f); screen(C); if (words) for (const k of caps) caption(C, t, k);
   };
+  const renderThumb = () => { renderFrame(Math.round((SCRIPT.thumb.at ?? 1) * FPS), false); drawThumb(C, S, FONT, SCRIPT.thumb.text); };
   const init = async () => {
     document.fonts.add(await new FontFace(FONT, 'url(/fonts/NotoSerifDevanagari-Variable.ttf)', { weight: '100 900' }).load());
     stage = new PuppetStage(S); grade = new Grade(S); setup?.(); caps = layCaptions(TR, SCRIPT, CUT, phrases);
   };
-  window.film = { init, renderFrame, FRAMES: TR.frames, FPS };
+  window.film = { init, renderFrame, renderThumb, FRAMES: TR.frames, FPS };
 }

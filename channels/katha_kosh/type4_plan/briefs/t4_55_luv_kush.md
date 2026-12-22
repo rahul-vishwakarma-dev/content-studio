@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_55_luv_kush` |
-| Target slot | Wed 06 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Tue 05 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `55_luv_kush` |
@@ -11,7 +11,7 @@
 | Opening hook | श्री राम अपनी ही कहानी सुन रहे थे, और गाने वाले उनके बेटे थे! |
 | Narrative structure | Dramatic irony, song, resemblance, refusal of gold, recognition |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ The battle over the horse is not in Valmiki and was the weakest-sourced part. Th
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 7.0 s | श्री राम अपनी ही कहानी सुन रहे थे, और गाने वाले उनके बेटे थे! | Ram, large on the throne, leans forward. Two small singers stand in the light below, backs to us. | court | 3% push-in on Ram | उनके बेटे |
-| 2 | 7.0 to 12.0 s | वाल्मीकि ने लव और कुश को पूरी रामायण सिखाई थी। | Forest hut. The sage keeps time with a finger; the boys play veena and drum. | hermitage | slow pan | लव और कुश |
-| 3 | 12.0 to 16.5 s | यज्ञ की सभा में, दोनों ने गाना शुरू किया। | Musical motes drift from the veena through the pillars; courtiers fall silent one by one. | court | slow pull-out | यज्ञ की सभा |
-| 4 | 16.5 to 21.0 s | लोग फुसफुसाए, ये तो बिल्कुल राम जैसे दिखते हैं। | Ram's profile and a boy's profile line up in one frame, same nose, same brow. | court | still two-profile frame | राम जैसे |
-| 5 | 21.0 to 26.5 s | राम ने सोना दिया, बच्चों ने लौटा दिया, हम वनवासी हैं। | A plate of gold is pushed gently back by a small hand. | court | 2% push-in to the hand | लौटा दिया |
-| 6 | 26.5 to 34.0 s | और गीत सुनते सुनते, राम जान गए, ये सीता के पुत्र हैं। | Ram rises, eyes wet; behind him a faint painted memory of Sita. | court | slow push, hold 1.5 s | सीता के पुत्र |
+| 1 | 0.0 to 5.4 s | श्री राम अपनी ही कहानी सुन रहे थे, और गाने वाले उनके बेटे थे! | Ram, large on the throne, leans forward. Two small singers stand in the light below, backs to us. | court | 3% push-in on Ram | उनके बेटे |
+| 2 | 5.4 to 9.2 s | वाल्मीकि ने लव और कुश को पूरी रामायण सिखाई थी। | Forest hut. The sage keeps time with a finger; the boys play veena and drum. | hermitage | slow pan | लव और कुश |
+| 3 | 9.2 to 12.7 s | यज्ञ की सभा में, दोनों ने गाना शुरू किया। | Musical motes drift from the veena through the pillars; courtiers fall silent one by one. | court | slow pull-out | यज्ञ की सभा |
+| 4 | 12.7 to 16.2 s | लोग फुसफुसाए, ये तो बिल्कुल राम जैसे दिखते हैं। | Ram's profile and a boy's profile line up in one frame, same nose, same brow. | court | still two-profile frame | राम जैसे |
+| 5 | 16.2 to 20.4 s | राम ने सोना दिया, बच्चों ने लौटा दिया, हम वनवासी हैं। | A plate of gold is pushed gently back by a small hand. | court | 2% push-in to the hand | लौटा दिया |
+| 6 | 20.4 to 28.0 s | और गीत सुनते सुनते, राम जान गए, ये सीता के पुत्र हैं। | Ram rises, eyes wet; behind him a faint painted memory of Sita. | court | slow push, hold 1.5 s | सीता के पुत्र |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -79,7 +79,7 @@ Valmiki Ramayana, Uttara 94 to 95: the twins sing, resemble Ram, decline gold, a
 ```bash
 # after productions/t4_55_luv_kush/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_55_luv_kush /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_55_luv_kush out t4_55_luv_kush 1020
+bash studio/storybook2d/build.sh productions/t4_55_luv_kush out t4_55_luv_kush 840
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -87,11 +87,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

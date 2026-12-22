@@ -43,7 +43,7 @@
  ],
  "sound": {
   "gap": 0.36,
-  "tail": 2.2,
+  "tail": 2.8,
   "fx": [
    {
     "at": [
@@ -54,26 +54,20 @@
    },
    {
     "at": [
-     2,
-     0.3
-    ],
-    "kind": "bell"
-   },
-   {
-    "at": [
      3,
      1.4
     ],
     "kind": "whoosh"
-   },
-   {
-    "at": [
-     5,
-     1.6
-    ],
-    "kind": "bell"
    }
+  ],
+  "music": "heaven"
+ },
+ "follow": "रोज़ नई कथा के लिए Follow करें",
+ "thumb": {
+  "text": [
+   "कुछ पल में",
+   "युग बीत गए!"
   ]
  },
- "follow": "रोज़ नई कथा के लिए Follow करें"
+ "narrator": "suspense"
 }

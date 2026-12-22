@@ -1,5 +1,5 @@
 // "जब ऋषि पूरा समुद्र पी गए": Agastya drinks the ocean (Mahabharata, Vana Parva 103 to 105).
-import { W, clamp, lerp, ss, frac, rad, noise, curve, shape, ell, cubicAt, at } from '/studio/storybook2d/ink.js';
+import { W, clamp, lerp, ss, frac, rad, rng, noise, curve, shape, ell, cubicAt, at } from '/studio/storybook2d/ink.js';
 import { glow, silhouette } from '/studio/storybook2d/light.js';
 import * as N from '/studio/storybook2d/nature.js';
 import * as V from '/studio/storybook2d/village.js';
@@ -92,8 +92,20 @@ run('/productions/t4_n09_agastya/', ({ CUT, word, END }) => {
     view(1); at(c, 300, 806, 0, q => M.fish(q, 0, 0, Math.sin(t * 8) * 0.25, 0.9, '#c98a45', t)); view(1.1); M.coral(c, 24, 890, 1.5, '#5c2f2c'); M.rock(c, 500, 940, 240, 100, 12, '#2b241c'); N.motes(c, t, 95, 18, [0, 420, 520, 780]); vig(c);
   }
 
+  // 7: ages later Ganga comes down and the sea is whole again
+  function shot7(c, t, u, L) {
+    const cam = { x: 256, y: lerp(26, 0, ss(0, L, u)), z: lerp(1.1, 1, ss(0, L, u)) }, view = viewer(c, cam), fall = ss(-0.15, 0.75, u), fill = ss(0.5, Math.min(L - 1.2, 3.6), u);
+    screen(c); N.sky(c, [[0, '#25405c'], [0.3, '#4f7288'], [0.58, '#a39c86'], [0.8, '#dcae6c'], [1, '#e8c280']], -200, W + 400, 760); view(0.12); glow(c, 330, 120, 330, '236,244,240', 0.7); glow(c, 120, 560, 330, '255,214,140', 0.5 + 0.3 * fill); view(0.3); N.hills(c, 566, '#5f7280', '#93836c', 12, 24);
+    view(0.9); M.bed(c, t, 590, { a: '#a48d68', b: '#4a3d2c', seed: 5 }); M.sea(c, view, t, { horizon: 574, front: 750, n: 6, level: fill }); view(1);
+    M.stream(c, [[372, 20], [300, 190], [392, 380], [330, 690]], 54, 150, t, { to: Math.max(0.02, fall) }); if (fall > 0.9) { glow(c, 330, 690, 150, '226,240,236', 0.6); const r = rng(6); for (let i = 0; i < 60; i++) { const q = frac(r() + t * 0.9), a = r() * Math.PI; shape(c, ell(330 + Math.cos(a) * 130 * q, 706 - Math.sin(a) * 110 * Math.sin(q * Math.PI), 1.6 + r() * 4 * (1 - q)), { fill: '#dfeae4', lw: 0.9, shade: 0, line: 'rgba(22,32,46,.5)' }); } }
+    for (const [x, y, s] of [[300, 70, 1.1], [430, 84, 1.0], [366, 46, 1.3]]) N.cloud(c, x, y, s, t);
+    if (fill > 0.6) for (let i = 0; i < 3; i++) { const q = frac(t * 0.42 + i / 3), x = lerp(210, 470, (i * 0.37) % 1) + 60 * q, y = 770 - 80 * Math.sin(q * Math.PI); if (q < 0.96) M.fish(c, x, y, lerp(-0.9, 0.9, q), 1.1, ['#c98a45', '#b5563c', '#8fa56a'][i], t); }
+    view(1); M.rock(c, 96, 850, 330, 110, 6, '#5a5248'); actor(c, cam, 'agastya', 104, 776, 0.86, { hand: [66, -108], ha: rad(-78), hand2: [60, -106], ha2: rad(-80), headA: rad(-9), smile: 1, breathe: br(t), blink: blink(t, 3.1, 0.3) }, { rgb: '255,226,160' });
+    view(1.1); M.rock(c, 500, 960, 240, 110, 3, '#2b2723'); N.motes(c, t, 95, 20, [0, 300, 520, 780]); vig(c);
+  }
+
   return {
-    shots: [{ from: 0, draw: shot1 }, { from: CUT[1], draw: shot2a }, { from: NIGHT, draw: shot2b }, { from: CUT[2], draw: shot3 }, { from: CUT[3], draw: shot4 }, { from: CUT[4], draw: shot5 }, { from: CUT[5], draw: shot6 }],
-    phrases: [[0, [0, 3, 7]], [0, [7, 9, 12]], [1, [0, 4, 7]], [1, [7, 9, 12]], [2, [0, 3, 7]], [3, [0, 4, 7]], [3, [7, 8, 10]], [4, [0, 3, 6]], [4, [6, 9, 12]], [5, [0, 2, 6]], [5, [6, 8, 12]]],
+    shots: [{ from: 0, draw: shot1 }, { from: CUT[1], draw: shot2a }, { from: NIGHT, draw: shot2b }, { from: CUT[2], draw: shot3 }, { from: CUT[3], draw: shot4 }, { from: CUT[4], draw: shot5 }, { from: CUT[5], draw: shot6 }, { from: CUT[6], draw: shot7 }],
+    phrases: [[0, [0, 3, 7]], [0, [7, 9, 12]], [1, [0, 4, 7]], [1, [7, 9, 12]], [2, [0, 3, 7]], [3, [0, 4, 7]], [3, [7, 8, 10]], [4, [0, 3, 6]], [4, [6, 9, 12]], [5, [0, 2, 6]], [5, [6, 8, 12]], [6, [0, 2, 7]], [6, [7, 8, 12]]],
   };
 });

@@ -101,7 +101,7 @@ run('/productions/t4_n05_mainaka/', ({ CUT, word, END }) => {
 
   // 6: the golden peak rises, and he touches it with one hand
   function shot6(c, t, u, L) {
-    const cam = { x: 256, y: lerp(10, 0, ss(0, L, u)), z: lerp(1.07, 1, ss(0, L, u)) }, view = viewer(c, cam), up = ss(0.0, 1.2, u), r = REST - CUT[5], touch = ss(r - 0.5, r + 0.1, u) * (1 - ss(r + 1.5, r + 2.0, u)), go = ss(r + 1.7, L + 0.8, u); moonSea(c, view, t, u); M.sea(c, view, t, { horizon: 660, front: 760, n: 4, tone: 1 });
+    const n = CUT[6] - CUT[5], tap = word(6, 4) - CUT[5], fly = word(6, 8) - CUT[5], cam = u < n ? { x: 256, y: lerp(10, 0, ss(0, n, u)), z: lerp(1.07, 1, ss(0, n, u)) } : { x: 256, y: lerp(-40, 0, ss(fly - 0.4, L - 0.6, u)), z: lerp(1.3, 1, ss(fly - 0.4, L - 0.6, u)) }, view = viewer(c, cam), up = ss(0.0, 1.2, u), r = REST - CUT[5], touch = ss(tap - 0.6, tap + 0.1, u) * (1 - ss(fly - 0.5, fly, u)), go = ss(fly - 0.1, L + 0.2, u); moonSea(c, view, t, u); M.sea(c, view, t, { horizon: 660, front: 760, n: 4, tone: 1 });
     const mx = 344, my = lerp(1040, 838, up); view(1); glow(c, mx, my - 150, 330, '255,214,120', 0.55 * up); peak(c, cam, 1, mx, my, 0.98, { gold: 1, wings: 0.62, flap: 0.5 + 0.12 * Math.sin(t * 1.6) }, { halo: 1, rgb: '255,220,140' });
     HAN(c, cam, lerp(lerp(60, 172, ss(-0.2, r - 0.5, u)) + 74 * touch, 470, go), lerp(lerp(440, 432, up) + 108 * touch, 300, go), 0.72 * (1 - 0.35 * go), t, { tilt: lerp(lerp(56, 42, touch), 58, go), pose: { hand: [lerp(66, 118, touch), lerp(-232, -120, touch)], ha: rad(lerp(-84, 6, touch)), smile: 1, headA: rad(lerp(-44, -22, touch)) } }); if (touch > 0.05) { view(1); glow(c, mx + 2, my - 250, 90, '255,236,180', 0.6 * touch); }
     view(1); for (let i = 0; i < 3; i++) M.waves(c, { y: 800 + i * 34, amp: 20 + i * 4, len: 120 + i * 16, phase: t * (i % 2 ? -0.22 : 0.26) + i * 0.4, a: ['#355371', '#2c4766', '#243c59'][i], b: ['#223852', '#1b2e46', '#14243a'][i], seed: i + 4 }); const q = rng(9); for (let i = 0; i < 40; i++) { const p = (q() + t * 0.5) % 1, x = mx + (q() - 0.5) * 290; c.fillStyle = `rgba(214,226,222,${0.7 * (1 - p) * (0.35 + 0.65 * (1 - ss(1.2, 2.2, u)))})`; c.beginPath(); c.arc(x, 806 - 60 * Math.sin(p * Math.PI) * (0.4 + q()), 2.4, 0, 7); c.fill(); } N.motes(c, t, 95, 22, [180, 480, 500, 800]); vig(c);
@@ -109,6 +109,6 @@ run('/productions/t4_n05_mainaka/', ({ CUT, word, END }) => {
 
   return {
     shots: [{ from: 0, draw: shot1 }, { from: CUT[1], draw: shot2 }, { from: CUT[2], draw: shot3 }, { from: CUT[3], draw: shot4 }, { from: CUT[4], draw: shot5 }, { from: CUT[5], draw: shot6 }],
-    phrases: [[0, [0, 3, 6]], [0, [6, 8, 10]], [1, [0, 2, 3]], [1, [3, 5, 9]], [2, [0, 3, 5]], [2, [5, 7, 10]], [3, [0, 1, 3]], [3, [3, 6, 10]], [4, [0, 2, 4]], [4, [4, 5, 8]], [5, [0, 1, 3]], [5, [3, 5, 8]], [5, [8, 9, 11]]],
+    phrases: [[0, [0, 3, 6]], [0, [6, 8, 10]], [1, [0, 2, 3]], [1, [3, 5, 9]], [2, [0, 3, 5]], [2, [5, 7, 10]], [3, [0, 1, 3]], [3, [3, 6, 10]], [4, [0, 2, 4]], [4, [4, 5, 8]], [5, [0, 1, 3]], [5, [3, 5, 8]], [5, [8, 9, 11]], [6, [0, 3, 7]], [6, [7, 8, 13]]],
   };
 });

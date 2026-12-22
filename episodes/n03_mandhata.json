@@ -1,0 +1,73 @@
+{
+ "id": "n03_mandhata",
+ "storybook": "productions/t4_n03_mandhata",
+ "title": "जब एक राजा ने बच्चे को जन्म दिया",
+ "title_en": "The King Who Gave Birth",
+ "yt_title": "A King Gave Birth To His Own Son 😲 | राजा मान्धाता की कथा #shorts",
+ "summary": "A thirsty king drank the water meant for his queen, and bore a son.\nएक राजा ने खुद अपने बेटे को जन्म दिया था!",
+ "tags": [
+  "#mandhata",
+  "#mahabharata",
+  "#indradev",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक राजा ने खुद अपने बेटे को जन्म दिया था!",
+   "en": "A king *himself gave birth* to his son!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "ऋषियों ने संतान के लिए, रानी का मंत्र वाला जल रखा था।",
+   "en": "The sages had kept charged water for *the queen*, for a child.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "रात को प्यासे राजा ने, अनजाने में वही जल पी लिया।",
+   "en": "At night the thirsty king drank it *by mistake*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर राजा की बाईं ओर से, एक तेजस्वी बालक प्रकट हुआ।",
+   "en": "Then a *radiant boy* appeared from the king's left side.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "इसे दूध कौन पिलाएगा? इंद्र ने अपनी उँगली दे दी।",
+   "en": "Who will feed him? *Indra* gave him his finger.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "इंद्र बोले, यह मुझे पिएगा। इसी से नाम पड़ा मान्धाता।",
+   "en": "He will drink from me, said Indra. So he was named *Mandhata*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वही बालक बड़ा होकर, पूरी पृथ्वी का राजा बना।",
+   "en": "That child grew up to be *king of the whole earth*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री हरि",
+ "date": "2026-12-24",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "cover_at": 1.0,
+ "source": "https://sacred-texts.com/hin/m03/m03126.htm"
+}

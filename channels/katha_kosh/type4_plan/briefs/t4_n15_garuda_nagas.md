@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n15_garuda_nagas` |
-| Target slot | Sat 02 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Fri 01 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -11,18 +11,18 @@
 | Opening hook | साँप की जीभ दो हिस्सों में है, क्योंकि वह अमृत चाटने गया था! |
 | Narrative structure | Everyday question, slavery, impossible price, trick, answer |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 33 s, 63 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 27 s, 63 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | साँप की जीभ दो हिस्सों में है, क्योंकि वह अमृत चाटने गया था! | A snake, very large, flicks its forked tongue over shining blades of grass. | forest | 3% push-in to the tongue | अमृत |
-| 2 | 6.5 to 13.5 s | छल से हारी शर्त में, गरुड़ की माँ साँपों की दासी बन गई थीं। | Vinata carries water, head bowed, past three coiled snakes. | hermitage | slow pan | दासी |
-| 3 | 13.5 to 17.0 s | साँप बोले, अमृत लाओ, तो माँ आज़ाद। | Garuda's gold wings fill the frame as he climbs to a far light. | sky | tilt up with him | माँ आज़ाद |
-| 4 | 17.0 to 21.5 s | गरुड़ ने अमृत लाकर कुशा घास पर रख दिया। | He sets the pot on the grass; his mother's bowed head lifts. | forest | 2% push-in | कुशा घास |
-| 5 | 21.5 to 26.0 s | साँप नहाने गए, और इंद्र अमृत उठा ले गए। | Snakes slide into the water; a pale hand lifts the pot behind them. | river | slow pan from river to pot | इंद्र |
-| 6 | 26.0 to 33.0 s | साँप खाली घास चाटते रहे, और धार से जीभ कट गई। | Three snakes lick the bright blades; each tongue parts into two with a small spark. Garuda and Vinata walk free behind. | forest | slow pull-out, hold 1.5 s | जीभ |
+| 1 | 0.0 to 5.0 s | साँप की जीभ दो हिस्सों में है, क्योंकि वह अमृत चाटने गया था! | A snake, very large, flicks its forked tongue over shining blades of grass. | forest | 3% push-in to the tongue | अमृत |
+| 2 | 5.0 to 10.4 s | छल से हारी शर्त में, गरुड़ की माँ साँपों की दासी बन गई थीं। | Vinata carries water, head bowed, past three coiled snakes. | hermitage | slow pan | दासी |
+| 3 | 10.4 to 13.1 s | साँप बोले, अमृत लाओ, तो माँ आज़ाद। | Garuda's gold wings fill the frame as he climbs to a far light. | sky | tilt up with him | माँ आज़ाद |
+| 4 | 13.1 to 16.5 s | गरुड़ ने अमृत लाकर कुशा घास पर रख दिया। | He sets the pot on the grass; his mother's bowed head lifts. | forest | 2% push-in | कुशा घास |
+| 5 | 16.5 to 20.0 s | साँप नहाने गए, और इंद्र अमृत उठा ले गए। | Snakes slide into the water; a pale hand lifts the pot behind them. | river | slow pan from river to pot | इंद्र |
+| 6 | 20.0 to 27.2 s | साँप खाली घास चाटते रहे, और धार से जीभ कट गई। | Three snakes lick the bright blades; each tongue parts into two with a small spark. Garuda and Vinata walk free behind. | forest | slow pull-out, hold 1.5 s | जीभ |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -78,7 +78,7 @@ Mahabharata, Adi Parva 34 (sacred-texts m01035): amrita on kusha grass, Indra ta
 ```bash
 # after productions/t4_n15_garuda_nagas/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n15_garuda_nagas /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n15_garuda_nagas out t4_n15_garuda_nagas 990
+bash studio/storybook2d/build.sh productions/t4_n15_garuda_nagas out t4_n15_garuda_nagas 817
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -86,11 +86,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

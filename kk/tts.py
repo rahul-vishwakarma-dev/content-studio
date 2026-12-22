@@ -143,6 +143,9 @@ def _eleven_one(text, mp3, prev=None, nxt=None, hook=False, seed=None, voice=Non
     if seed is not None: body["seed"] = seed
     if prev: body["previous_text"] = prev
     if nxt: body["next_text"] = nxt
+    if EL_MODEL == "eleven_v3":   # v3 takes no style, speed or neighbouring text
+        body = {k: v for k, v in body.items() if k in ("text", "model_id", "seed")}
+        body["voice_settings"] = {"stability": 0.5}
     from studio.voice import eleven   # shared key pool: every ELEVENLABS_API_KEY* secret, next key when one runs out
     d, key_name = eleven.request(EL_TASK, voice or EL_VOICE, body)
     print(f"   voice via {key_name}")

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_62_rajyabhishek` |
-| Target slot | Wed 06 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Wed 06 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `62_ram_rajyabhishek` |
@@ -11,7 +11,7 @@
 | Opening hook | राम के राज्याभिषेक के लिए, वानर चारों समुद्रों का जल लाए थे! |
 | Narrative structure | Impossible errand, race against dawn, four seas, arrival, abhishek |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 31 s, 59 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 26 s, 59 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ An event description becomes a mission with a deadline. A bright finale for the 
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | राम के राज्याभिषेक के लिए, वानर चारों समुद्रों का जल लाए थे! | A vanara leaps through cloud holding a shining pot, large and joyful, the sea far below. | sky | 3% push-in, cloth streams | चारों समुद्र |
-| 2 | 6.0 to 11.5 s | सुग्रीव ने सोने के घड़े दिए, कहा, सुबह से पहले लौटना। | Four vanaras take pots under brass lamps; the sky in the arch is deep night. | court | slow pan along the pots | सुबह से पहले |
-| 3 | 11.5 to 16.5 s | सुषेण पूरब गए, ऋषभ दक्षिण, गवय पश्चिम, और नल उत्तर। | Four stacked strips of sea, each its own colour and moon, a small leaper in each. | ocean | slow tilt down the four strips | चार दिशाएँ |
-| 4 | 16.5 to 21.0 s | और पाँच सौ नदियों का जल भी लाया गया। | Many thin rivers meet like a painted tree; pots dip in one after another. | river | slow pull-out | पाँच सौ नदियाँ |
-| 5 | 21.0 to 25.0 s | भोर हुई, और सारे घड़े अयोध्या पहुँच गए। | First light through the arch. Rows of wet shining pots; Hanuman sets down the last one. | court | slow pan to Hanuman | अयोध्या |
-| 6 | 25.0 to 31.0 s | उसी जल से वशिष्ठ ने राम का अभिषेक किया। | Ram seated with Sita beside him; one clear stream of water catches the dawn. Lamps rise in rows. | court | gentle pull-out, hold 1.5 s | अभिषेक |
+| 1 | 0.0 to 4.6 s | राम के राज्याभिषेक के लिए, वानर चारों समुद्रों का जल लाए थे! | A vanara leaps through cloud holding a shining pot, large and joyful, the sea far below. | sky | 3% push-in, cloth streams | चारों समुद्र |
+| 2 | 4.6 to 8.8 s | सुग्रीव ने सोने के घड़े दिए, कहा, सुबह से पहले लौटना। | Four vanaras take pots under brass lamps; the sky in the arch is deep night. | court | slow pan along the pots | सुबह से पहले |
+| 3 | 8.8 to 12.7 s | सुषेण पूरब गए, ऋषभ दक्षिण, गवय पश्चिम, और नल उत्तर। | Four stacked strips of sea, each its own colour and moon, a small leaper in each. | ocean | slow tilt down the four strips | चार दिशाएँ |
+| 4 | 12.7 to 16.2 s | और पाँच सौ नदियों का जल भी लाया गया। | Many thin rivers meet like a painted tree; pots dip in one after another. | river | slow pull-out | पाँच सौ नदियाँ |
+| 5 | 16.2 to 19.2 s | भोर हुई, और सारे घड़े अयोध्या पहुँच गए। | First light through the arch. Rows of wet shining pots; Hanuman sets down the last one. | court | slow pan to Hanuman | अयोध्या |
+| 6 | 19.2 to 25.7 s | उसी जल से वशिष्ठ ने राम का अभिषेक किया। | Ram seated with Sita beside him; one clear stream of water catches the dawn. Lamps rise in rows. | court | gentle pull-out, hold 1.5 s | अभिषेक |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -82,7 +82,7 @@ Valmiki Ramayana, Yuddha 128: four pots for the four seas (Sushena east, Rishabh
 ```bash
 # after productions/t4_62_rajyabhishek/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_62_rajyabhishek /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_62_rajyabhishek out t4_62_rajyabhishek 930
+bash studio/storybook2d/build.sh productions/t4_62_rajyabhishek out t4_62_rajyabhishek 771
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -90,11 +90,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

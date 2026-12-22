@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n14_aruna` |
-| Target slot | Wed 30 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Tue 29 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -11,18 +11,18 @@
 | Opening hook | सूर्यदेव का रथ चलाने वाले के पैर ही नहीं हैं! |
 | Narrative structure | Strange charioteer, impatience, half-formed son, curse, dignity |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 32 s, 60 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 26 s, 60 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | सूर्यदेव का रथ चलाने वाले के पैर ही नहीं हैं! | Aruna, large and proud, holds the reins; below the waist he is dawn cloud. | sky | 3% push-in | पैर ही नहीं |
-| 2 | 5.0 to 10.5 s | माँ विनता के दो अंडे, पाँच सौ साल तक नहीं फूटे। | Vinata sits by two great eggs; seasons turn in the window. | hermitage | slow pull-out | पाँच सौ साल |
-| 3 | 10.5 to 14.5 s | अधीर होकर उन्होंने एक अंडा खुद तोड़ दिया। | Her hand hesitates, then touches one shell. A line of red light opens. | hermitage | push to the hand | अधीर |
-| 4 | 14.5 to 17.5 s | अंदर अरुण थे, आधे बने हुए। | A half-formed glowing son looks up at her; she covers her mouth. | hermitage | 2% push-in | आधे बने हुए |
-| 5 | 17.5 to 24.0 s | दुखी अरुण बोले, माँ, दूसरे अंडे को समय देना, वही तुम्हें मुक्त करेगा। | He rises and looks back at the second egg, where a wing shadow stirs. | sky | slow tilt up | समय देना |
-| 6 | 24.0 to 31.5 s | और वह सूर्य के आगे बैठ गए, रोज़ की पहली लाली बनकर। | The sun chariot lifts; Aruna's red spreads over the hills before the disc appears. | sky | slow pull-out, hold 1.5 s | पहली लाली |
+| 1 | 0.0 to 3.8 s | सूर्यदेव का रथ चलाने वाले के पैर ही नहीं हैं! | Aruna, large and proud, holds the reins; below the waist he is dawn cloud. | sky | 3% push-in | पैर ही नहीं |
+| 2 | 3.8 to 8.1 s | माँ विनता के दो अंडे, पाँच सौ साल तक नहीं फूटे। | Vinata sits by two great eggs; seasons turn in the window. | hermitage | slow pull-out | पाँच सौ साल |
+| 3 | 8.1 to 11.2 s | अधीर होकर उन्होंने एक अंडा खुद तोड़ दिया। | Her hand hesitates, then touches one shell. A line of red light opens. | hermitage | push to the hand | अधीर |
+| 4 | 11.2 to 13.5 s | अंदर अरुण थे, आधे बने हुए। | A half-formed glowing son looks up at her; she covers her mouth. | hermitage | 2% push-in | आधे बने हुए |
+| 5 | 13.5 to 18.5 s | दुखी अरुण बोले, माँ, दूसरे अंडे को समय देना, वही तुम्हें मुक्त करेगा। | He rises and looks back at the second egg, where a wing shadow stirs. | sky | slow tilt up | समय देना |
+| 6 | 18.5 to 26.1 s | और वह सूर्य के आगे बैठ गए, रोज़ की पहली लाली बनकर। | The sun chariot lifts; Aruna's red spreads over the hills before the disc appears. | sky | slow pull-out, hold 1.5 s | पहली लाली |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -75,7 +75,7 @@ Mahabharata, Adi Parva 16: Vinata breaks one egg after 500 years, Aruna is undev
 ```bash
 # after productions/t4_n14_aruna/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n14_aruna /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n14_aruna out t4_n14_aruna 945
+bash studio/storybook2d/build.sh productions/t4_n14_aruna out t4_n14_aruna 782
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -83,11 +83,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

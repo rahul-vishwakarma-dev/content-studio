@@ -472,8 +472,11 @@ def render_storybook(ep, work, out):
     shutil.copy(os.path.join(ROOT, ep["storybook"], "voice", "timing.json"), os.path.join(work, "timing.json"))
     vc = os.path.join(work, "cover_vertical.jpg")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ep.get("cover_at", 1.0)), "-i", out, "-frames:v", "1", "-q:v", "2", vc], check=True)
+    thumb = os.path.join(film, "thumb.jpg")   # the designed thumbnail; its two big lines sit in the upper third
+    if os.path.exists(thumb): shutil.copy(thumb, vc)
     from PIL import Image
-    im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, 620, 1280, 1340))
+    top = 330 if os.path.exists(thumb) else 620
+    im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, top, 1280, top + 720))
     bg.save(os.path.join(work, "cover_landscape.jpg"), quality=90)
 
 
@@ -520,7 +523,8 @@ def viraj_ready(ep, st):
         return True
     if ep.get("storybook"):
         p = os.path.join(ROOT, ep["storybook"], "voice", "timing.json")
-        return os.path.exists(p) and json.load(open(p, encoding="utf-8")).get("engine") == "eleven"
+        t = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        return t.get("engine") == "eleven" and t.get("narrator") == "viraj"
     from studio import stock
     m = stock.ready(STOCK_CH, ep["id"], stock_key(enrich(dict(ep))))
     return bool(m and m.get("voice") == "eleven") or stock.paid_voice_ready("KK")

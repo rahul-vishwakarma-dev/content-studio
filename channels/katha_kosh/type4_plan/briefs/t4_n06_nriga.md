@@ -3,26 +3,27 @@
 | | |
 |---|---|
 | Video ID | `t4_n06_nriga` |
-| Target slot | Mon 28 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sun 27 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | King Nriga becomes a lizard in a well over one wrongly given cow, until Krishna lifts him out |
 | Opening hook | लाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया! |
 | Narrative structure | Unfair fate, discovery, touch, backstory, lesson |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 66 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 33 s, 77 words, 7 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | लाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया! | The giant lizard fills the well, one human-looking eye turned up to the light. | well | 3% push-in to the eye | छिपकली |
-| 2 | 5.0 to 10.0 s | श्रीकृष्ण के बेटे उसे निकालने लगे, पर हिला न सके। | Boys at the rim pull a rope; the lizard does not move. | well | slow tilt from rim to bottom | कोई न निकाल सका |
-| 3 | 10.0 to 16.0 s | श्रीकृष्ण ने बाएँ हाथ से उठाया, और वह राजा नृग बन गया। | Krishna's hand touches the scales; light runs along them and a crowned king kneels there. | well | push to the hand | राजा नृग |
-| 4 | 16.0 to 22.5 s | नृग बोले, भूल से मैंने एक ही गाय, दो लोगों को दे दी। | Two brahmins hold one rope with one calm cow between them. | court | slow pan across the three | एक गाय |
-| 5 | 22.5 to 28.0 s | बदले में लाख गायें भी देनी चाहीं, पर दोनों नहीं माने। | A painted herd stretches to the horizon; both men turn away from it. | court | slow pull-out | लाख गायें |
-| 6 | 28.0 to 34.5 s | उस भूल का फल, हज़ार साल कुएँ में काटना पड़ा। | Nriga bows to Krishna and rises in dawn light; the empty well stays behind. | river | gentle tilt up, hold 1.5 s | एक भूल |
+| 1 | 0.0 to 3.8 s | लाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया! | The giant lizard fills the well, one human-looking eye turned up to the light. | well | 3% push-in to the eye | छिपकली |
+| 2 | 3.8 to 7.7 s | श्रीकृष्ण के बेटे उसे निकालने लगे, पर हिला न सके। | Boys at the rim pull a rope; the lizard does not move. | well | slow tilt from rim to bottom | कोई न निकाल सका |
+| 3 | 7.7 to 12.3 s | श्रीकृष्ण ने बाएँ हाथ से उठाया, और वह राजा नृग बन गया। | Krishna's hand touches the scales; light runs along them and a crowned king kneels there. | well | push to the hand | राजा नृग |
+| 4 | 12.3 to 17.3 s | नृग बोले, भूल से मैंने एक ही गाय, दो लोगों को दे दी। | Two brahmins hold one rope with one calm cow between them. | court | slow pan across the three | एक गाय |
+| 5 | 17.3 to 21.5 s | बदले में लाख गायें भी देनी चाहीं, पर दोनों नहीं माने। | A painted herd stretches to the horizon; both men turn away from it. | court | slow pull-out | लाख गायें |
+| 6 | 21.5 to 25.4 s | उस भूल का फल, हज़ार साल कुएँ में काटना पड़ा। | Nriga bows to Krishna and rises in dawn light; the empty well stays behind. | river | gentle tilt up, hold 1.5 s | एक भूल |
+| 7 | 25.4 to 32.6 s | श्रीकृष्ण के छूते ही श्राप मिटा, और नृग स्वर्ग चले गए। | Free, he bows to Krishna and rises on a cloud. | river | slow pull-out, then hold | श्राप स्वर्ग |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -78,7 +79,7 @@ Mahabharata, Anushasana (sacred-texts m13b035) and Bhagavata 10.64: one cow give
 ```bash
 # after productions/t4_n06_nriga/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n06_nriga /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n06_nriga out t4_n06_nriga 1035
+bash studio/storybook2d/build.sh productions/t4_n06_nriga out t4_n06_nriga 978
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -86,11 +87,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

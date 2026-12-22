@@ -132,28 +132,7 @@ VOICES = {
     "mystery":   "K24eC7JpUgk8zMtQYrpV",  # Viraj - Suspense Stories ka Badshah (planes, secrets, "what if")
     "curious":   "pHG3exaXQt8bmTWbaVOs",  # Viraj - Viral Ad & Content Voice (home, food, everyday)
 }
-FALLBACK_VOICE = "3AMU7jXQuQa3oRvRqUmb"   # Viraj - Expressive & Natural Storyteller
 KS_MODEL = os.environ.get("KS_ELEVEN_MODEL", "eleven_turbo_v2_5")  # half the credits of multilingual v2
-
-
-def edge_voice(text, work):
-    """Free Microsoft neural Hindi voice, so a Short still goes out when ElevenLabs is unavailable."""
-    import asyncio
-    from kk import tts
-    voice_name = os.environ.get("KS_EDGE_VOICE", "hi-IN-MadhurNeural")
-    print("   voice: edge-tts", voice_name)
-    tts.EDGE_VOICE, tts.EDGE_RATE, tts.EDGE_PITCH = voice_name, os.environ.get("KS_EDGE_RATE", "+8%"), "+0Hz"
-    mp3 = os.path.join(work, "edge.mp3")
-    for attempt in range(3):
-        try:
-            bounds = asyncio.run(tts._edge_one(text, mp3)); break
-        except Exception as ex:
-            print("   edge-tts attempt", attempt + 1, "failed:", str(ex)[:120])
-            if attempt == 2: raise
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3],
-                         capture_output=True, text=True, check=True).stdout.strip()
-    al = tts._align(text.split(), bounds, float(out))
-    return mp3, [(w, t0, t1) for w, t0, t1 in al]
 
 
 def voice(e, work):
@@ -167,18 +146,11 @@ def voice(e, work):
     tts.EL_VOICE = VOICES.get(e.get("mood"), VOICES["curious"])
     print("   voice:", e.get("mood", "curious"), tts.EL_VOICE, KS_MODEL)
     text = " ".join(says)
-    tts.EL_TASK = "KS"   # shared key pool: every ElevenLabs key is tried in turn before the free voice
-    mp3 = None
-    for vid in (tts.EL_VOICE, FALLBACK_VOICE):
-        tts.EL_VOICE = vid
-        try:
-            mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False); break
-        except Exception as ex:
-            print(f"   ElevenLabs voice {vid} failed on every key:", str(ex)[:200])
-    if mp3 is None:
-        global VOICE_USED
-        VOICE_USED = "edge"
-        mp3, b = edge_voice(text, work)
+    tts.EL_TASK = "KS"
+    try:   # no other voice ever stands in (Rahul, 22 Dec 2026): the Short waits, and a later run tries again
+        mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False)
+    except Exception as ex:
+        print(f"::error::{e['id']}: no Viraj voice from ElevenLabs, so this Short waits: {str(ex)[:200]}"); raise
     wav = os.path.join(work, "v.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
     a, _ = sf.read(wav)
@@ -368,7 +340,6 @@ def make(e, work, mp4, cover):
 
 
 # ---------------------------------------------------------------- render ahead (stock in R2)
-VOICE_USED = "eleven"   # set to "edge" when the free voice had to stand in
 STOCK_CH = "ks"
 STOCK_DAYS = float(os.environ.get("KS_STOCK_DAYS", "12"))
 STOCK_VERSION = "1"   # bump when ks_run's voice/image/mix code changes the picture or sound, so stocked Shorts are made again
@@ -395,12 +366,8 @@ def stock_run(max_new, budget_min):
             stock.delete(STOCK_CH, ep_id)
     todo = [e for e in sorted(eps.values(), key=slot) if e["id"] not in st
             and now + LEAD + datetime.timedelta(hours=1) < slot(e) <= now + datetime.timedelta(days=STOCK_DAYS)]
-    ready = [e for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
-    # Shorts stocked with the free stand-in voice are made again once a paid ElevenLabs key is back
-    standin = [e for e in ready if have[e["id"]].get("voice", "eleven") != "eleven"]
-    if standin and stock.paid_voice_ready("KS"):
-        print("ElevenLabs is usable again, remaking with the real voice:", ", ".join(e["id"] for e in standin))
-        ready = [e for e in ready if e not in standin]
+    ready = [e for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)
+             and have[e["id"]].get("voice", "eleven") == "eleven"]   # one stocked with the old free voice is made again
     print(f"Kabhi Socha stock: {len(ready)}/{len(todo)} upcoming Shorts ready (window {STOCK_DAYS:g} days)")
     made = 0
     for e in todo:
@@ -409,8 +376,6 @@ def stock_run(max_new, budget_min):
         print(f"== stocking {e['id']}  ({e['date']} {e.get('time_ist')})  {e['title']}")
         work = os.path.join(REPO, "build", "ks_" + e["id"]); os.makedirs(work, exist_ok=True)
         mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")
-        global VOICE_USED
-        VOICE_USED = "eleven"
         from kk import scenes
         if scenes._CF_OUT[0]:   # today's free Cloudflare image allowance is used up: wait for tomorrow's, don't burn the fallbacks
             print("Cloudflare image allowance used up for today: stopping, the next runs continue"); break
@@ -419,15 +384,7 @@ def stock_run(max_new, budget_min):
         except Exception as ex:
             # usually the free image/check quotas (Cloudflare, Gemini): stop here so the next runs (every 2 h) retry
             print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); break
-        # Voices a stocked Short may carry (KS_STOCK_VOICES). Only Viraj: a paid key is back since 22 Dec 2026 and Rahul
-        # wants no stand-in voice.
-        allowed = [x.strip() for x in os.environ.get("KS_STOCK_VOICES", "eleven").split(",") if x.strip()]
-        if VOICE_USED not in allowed:
-            print(f"::warning::{e['id']}: voice came from {VOICE_USED}, not stocking it; stopping this run"); break
-        prev = have.get(e["id"])
-        if prev and prev.get("voice", "eleven") == "eleven" and VOICE_USED != "eleven":
-            print(f"   {e['id']}: keeping the stocked Viraj version"); continue
-        stock.put(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover}, slot=slot(e).isoformat(), title=e["title"], voice=VOICE_USED)
+        stock.put(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover}, slot=slot(e).isoformat(), title=e["title"], voice="eleven")
         made += 1
     gh_out(made=made, ready=len(ready) + made, upcoming=len(todo))
 
@@ -478,7 +435,7 @@ def main():
     stocked = False
     if not a.dry_run:
         from studio import stock   # rendered ahead by the stock workflow: just upload it
-        stocked = stock.fetch(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover})
+        stocked = stock.fetch(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover}, "eleven")
     if not stocked:
         make(e, work, mp4, cover)
     gh_out(video=mp4, cover=cover, episode=e["id"], scenes=os.path.join(work, "scenes"))

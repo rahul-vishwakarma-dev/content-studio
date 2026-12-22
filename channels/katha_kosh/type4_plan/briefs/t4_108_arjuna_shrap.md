@@ -11,7 +11,7 @@
 | Opening hook | अर्जुन का अपने ही बेटे के हाथों मरना, एक श्राप का इलाज था! |
 | Narrative structure | Known shock with a new question, hidden cause, plan, death, return |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ The old episode 108 retells 93_arjuna_was_killed, posted on 16 Dec, so it was ta
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | अर्जुन का अपने ही बेटे के हाथों मरना, एक श्राप का इलाज था! | Arjuna kneels, large, one hand on his bow. Behind him his young son lowers his own bow in horror. | battlefield | 3% push-in | अपने ही बेटे |
-| 2 | 6.5 to 13.0 s | अर्जुन ने भीष्म को छल से गिराया, इसलिए वसु श्राप देने वाले थे। | Dusk. Bhishma's silhouette on the arrow bed; eight pale lights gather above him. | battlefield | slow tilt up to the lights | वसु |
-| 3 | 13.0 to 17.0 s | नागकन्या उलूपी के पिता ने उनसे दया माँगी। | Night river. Ulupi and her father fold hands before the eight lights reflected in the water. | river | 2% push-in | दया |
-| 4 | 17.0 to 23.0 s | वसु बोले, बेटा उसे युद्ध में गिरा दे, तो दोष मिट जाएगा। | The lights drop into one single flame on the water. Ulupi looks up, afraid. | river | still, only water and flame move | दोष मिट जाएगा |
-| 5 | 23.0 to 26.5 s | बभ्रुवाहन के बाण से अर्जुन गिर पड़े। | Wide shot in dust. One arrow of light, then Arjuna's bow lies on the ground. The son runs to him. | battlefield | slow pull-out | बभ्रुवाहन |
-| 6 | 26.5 to 34.0 s | फिर उलूपी की नागमणि ने उन्हें जीवित कर दिया, श्राप से मुक्त। | The son places the gem on Arjuna's chest. Warm light opens; Arjuna's hand closes over his son's. | battlefield | push to the two hands, hold 1.5 s | श्राप से मुक्त |
+| 1 | 0.0 to 5.0 s | अर्जुन का अपने ही बेटे के हाथों मरना, एक श्राप का इलाज था! | Arjuna kneels, large, one hand on his bow. Behind him his young son lowers his own bow in horror. | battlefield | 3% push-in | अपने ही बेटे |
+| 2 | 5.0 to 10.0 s | अर्जुन ने भीष्म को छल से गिराया, इसलिए वसु श्राप देने वाले थे। | Dusk. Bhishma's silhouette on the arrow bed; eight pale lights gather above him. | battlefield | slow tilt up to the lights | वसु |
+| 3 | 10.0 to 13.1 s | नागकन्या उलूपी के पिता ने उनसे दया माँगी। | Night river. Ulupi and her father fold hands before the eight lights reflected in the water. | river | 2% push-in | दया |
+| 4 | 13.1 to 17.7 s | वसु बोले, बेटा उसे युद्ध में गिरा दे, तो दोष मिट जाएगा। | The lights drop into one single flame on the water. Ulupi looks up, afraid. | river | still, only water and flame move | दोष मिट जाएगा |
+| 5 | 17.7 to 20.4 s | बभ्रुवाहन के बाण से अर्जुन गिर पड़े। | Wide shot in dust. One arrow of light, then Arjuna's bow lies on the ground. The son runs to him. | battlefield | slow pull-out | बभ्रुवाहन |
+| 6 | 20.4 to 28.0 s | फिर उलूपी की नागमणि ने उन्हें जीवित कर दिया, श्राप से मुक्त। | The son places the gem on Arjuna's chest. Warm light opens; Arjuna's hand closes over his son's. | battlefield | push to the two hands, hold 1.5 s | श्राप से मुक्त |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -77,7 +77,7 @@ Vasus' curse for Bhishma's fall, commuted at the request of Ulupi's father; revi
 ```bash
 # after productions/t4_108_arjuna_shrap/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_108_arjuna_shrap /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_108_arjuna_shrap out t4_108_arjuna_shrap 1020
+bash studio/storybook2d/build.sh productions/t4_108_arjuna_shrap out t4_108_arjuna_shrap 840
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -85,11 +85,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

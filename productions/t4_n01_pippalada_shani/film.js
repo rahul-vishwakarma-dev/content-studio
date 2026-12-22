@@ -1,5 +1,6 @@
 // "एक बच्चे ने शनिदेव को गिरा दिया": Pippalada and Shani, the first full film in the storybook2d style.
 // Cuts, captions and actions all follow voice/track.json, so a new voice only needs mix.py and a new render.
+import { drawThumb } from '/studio/storybook2d/thumb.js';
 import { RENDER } from '/studio/storybook2d/render_config.js';
 import { W, H, TAU, clamp, lerp, ss, frac, rad, noise, curve, ribbon, shape, stroke, rng, ell, at } from '/studio/storybook2d/ink.js';
 import { PuppetStage, Grade, caption, silhouette, diya, glow } from '/studio/storybook2d/light.js';
@@ -183,7 +184,7 @@ function shot6(c, t0) {
 }
 
 // ---- captions: whole phrase readable at once, each word brightens as it is spoken --------------------------------------
-const PHRASES = [[0, [0, 6, 11]], [1, [0, 5, 8]], [1, [8, 11, 12]], [2, [0, 6, 10]], [3, [0, 4, 7]], [3, [7, 9, 12]], [4, [0, 2, 5]], [4, [5, 8, 10]], [5, [0, 2, 4]], [5, [4, 6, 9]]];
+const PHRASES = [[0, [0, 6, 11]], [1, [0, 5, 8]], [1, [8, 11, 12]], [2, [0, 6, 10]], [3, [0, 4, 7]], [3, [7, 9, 12]], [4, [0, 2, 5]], [4, [5, 8, 10]], [5, [0, 2, 4]], [5, [4, 6, 9]], [6, [0, 2, 7]], [6, [7, 9, 13]]];
 let CAPS = [];
 function layCaptions() {
   const fit = (txt, size) => { C.font = `800 100px "${FONT}"`; const w = txt.reduce((a, q) => a + C.measureText(q).width, 0) + 40 * (txt.length - 1); return Math.min(size, 452 / w * 100); };
@@ -192,12 +193,13 @@ function layCaptions() {
     return [row(r[0], r[1], 118, 36, 0.55), row(r[1], r[2], 172, 46, 0)]; });
   const f = SCRIPT.follow.split(' '); CAPS.push({ words: f.map(q => [q, q === 'Follow']), t0: last + 0.6, t1: 1e9, y: 150, size: fit(f, 30), per: 0.05, veil: 0.55, track: 0, weight: 800, font: FONT, hold: true });
 }
-export function renderFrame(f) {
+export function renderFrame(f, words = true) {
   const t = f / FPS + EPS; if (t < CUT[1]) shot1(C, t); else if (t < CUT[2]) shot2(C, t); else if (t < CUT[3]) shot3(C, t); else if (t < FALL) shot4a(C, t); else if (t < CUT[4]) shot4b(C, t); else if (t < CUT[5]) shot5(C, t); else shot6(C, t);
-  grade.apply(C, f); screen(C); for (const k of CAPS) caption(C, t, k);
+  grade.apply(C, f); screen(C); if (words) for (const k of CAPS) caption(C, t, k);
 }
+export function renderThumb() { renderFrame(Math.round((SCRIPT.thumb.at ?? 1) * FPS), false); drawThumb(C, S, FONT, SCRIPT.thumb.text); }
 export async function init() {
   document.fonts.add(await new FontFace(FONT, 'url(/fonts/NotoSerifDevanagari-Variable.ttf)', { weight: '100 900' }).load());
   stage = new PuppetStage(S); grade = new Grade(S); night = N.leafSprites([...N.NIGHT, N.AUTUMN[1]]); deep = N.leafSprites(N.DEEP, 'rgba(90,100,50,.4)'); lit = N.leafSprites([...N.LIT, N.AUTUMN[0]], 'rgba(236,226,130,.7)'); dusk = N.leafSprites([...N.NIGHT, N.DEEP[0], N.AUTUMN[1]]); layCaptions();
 }
-window.film = { init, renderFrame, FRAMES, FPS };
+window.film = { init, renderFrame, renderThumb, FRAMES, FPS };

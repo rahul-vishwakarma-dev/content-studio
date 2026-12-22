@@ -3,26 +3,26 @@
 | | |
 |---|---|
 | Video ID | `t4_n10_nahusha` |
-| Target slot | Sun 27 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sat 26 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Nahusha rules heaven, makes sages carry him, and one word turns him into a python |
 | Opening hook | यह विशाल अजगर, कभी स्वर्ग का राजा था! |
 | Narrative structure | Fall from the top, sudden power, arrogance, one word, redemption |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 29 s, 55 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 24 s, 55 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 4.0 s | यह विशाल अजगर, कभी स्वर्ग का राजा था! | A massive python fills the frame; the faint mark of a crown shows on its head. | forest | 3% push-in to the crown mark | स्वर्ग का राजा |
-| 2 | 4.0 to 10.0 s | इंद्र छिप गए, तो देवताओं ने राजा नहुष को सिंहासन दे दिया। | Nahusha climbs pale steps and sits on a throne too large for him. | heaven | slow tilt up the steps | नहुष |
-| 3 | 10.0 to 14.5 s | घमंड ऐसा चढ़ा, कि ऋषियों से अपनी पालकी उठवाई। | Old sages bend under the poles; Nahusha lounges above. | heaven | follow pan | पालकी |
-| 4 | 14.5 to 18.0 s | फिर चिल्लाया, सर्प, सर्प! यानी जल्दी चलो। | He leans out and stamps his foot near a small sage, Agastya, who stops walking. | heaven | 2% push-in on Agastya | सर्प, सर्प |
-| 5 | 18.0 to 22.5 s | ऋषि अगस्त्य बोले, जा, तू सर्प ही बन जा! | A falling cloth stretches and coils into a python through the clouds. | sky | slow tilt down with the fall | सर्प ही बन जा |
-| 6 | 22.5 to 29.0 s | हज़ारों साल बाद, युधिष्ठिर के उत्तरों ने उसे मुक्त किया। | Yudhishthira sits facing the python, unafraid; light lifts out of the coils as a king. | forest | gentle pull-out, hold 1.5 s | युधिष्ठिर |
+| 1 | 0.0 to 3.1 s | यह विशाल अजगर, कभी स्वर्ग का राजा था! | A massive python fills the frame; the faint mark of a crown shows on its head. | forest | 3% push-in to the crown mark | स्वर्ग का राजा |
+| 2 | 3.1 to 7.7 s | इंद्र छिप गए, तो देवताओं ने राजा नहुष को सिंहासन दे दिया। | Nahusha climbs pale steps and sits on a throne too large for him. | heaven | slow tilt up the steps | नहुष |
+| 3 | 7.7 to 11.2 s | घमंड ऐसा चढ़ा, कि ऋषियों से अपनी पालकी उठवाई। | Old sages bend under the poles; Nahusha lounges above. | heaven | follow pan | पालकी |
+| 4 | 11.2 to 13.8 s | फिर चिल्लाया, सर्प, सर्प! यानी जल्दी चलो। | He leans out and stamps his foot near a small sage, Agastya, who stops walking. | heaven | 2% push-in on Agastya | सर्प, सर्प |
+| 5 | 13.8 to 17.3 s | ऋषि अगस्त्य बोले, जा, तू सर्प ही बन जा! | A falling cloth stretches and coils into a python through the clouds. | sky | slow tilt down with the fall | सर्प ही बन जा |
+| 6 | 17.3 to 24.2 s | हज़ारों साल बाद, युधिष्ठिर के उत्तरों ने उसे मुक्त किया। | Yudhishthira sits facing the python, unafraid; light lifts out of the coils as a king. | forest | gentle pull-out, hold 1.5 s | युधिष्ठिर |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -78,7 +78,7 @@ Mahabharata, Udyoga 11 to 17 and Vana 178 to 181: ruler of heaven in Indra's abs
 ```bash
 # after productions/t4_n10_nahusha/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n10_nahusha /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n10_nahusha out t4_n10_nahusha 870
+bash studio/storybook2d/build.sh productions/t4_n10_nahusha out t4_n10_nahusha 725
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -86,11 +86,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 
