@@ -1,0 +1,17 @@
+name: "YouTube · check sign-ins (all channels)"
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/yt_access.py
+        env:
+          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+          BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
+          KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
+          KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
