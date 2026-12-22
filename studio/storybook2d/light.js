@@ -69,10 +69,11 @@ let silA, silB; export function silhouette(ctx, S, view, fn, { alpha = 0.6, blur
   y.clearRect(0, 0, silB.width, silB.height); y.filter = `blur(${blur}px)`; y.drawImage(silA, 0, 0); y.filter = 'none';
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = alpha; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(silB, 0, 0, W, H); ctx.restore();
 }
-export function caption(c, t, { words, t0, t1, y, size = 26, hold = false, per = 0.13, pre = 0.12, veil = 0.36, cutIn = false, cutOut = false }) {
+export function caption(c, t, { words, t0, t1, y, size = 26, hold = false, per = 0.13, pre = 0.12, veil = 0.36, cutIn = false, cutOut = false, font = 'Cinzel', weight = 700, track = 0.055 }) {
   if (t < t0 - 1e-6 || (t >= t1 - 1e-6 && !hold)) return;
   const fade = (cutIn ? 1 : ss(t0 - pre, t0 + 0.16, t)) * (hold || cutOut ? 1 : 1 - ss(t1 - 0.16, t1, t)); // cutIn/cutOut: full strength right up to a shot change
-  c.save(); c.font = `700 ${size}px Cinzel`; c.letterSpacing = `${size * 0.055}px`; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.save(); c.font = `${weight} ${size}px "${font}"`; c.letterSpacing = `${size * track}px`; // Devanagari needs track 0, or the headline breaks
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   const gap = size * 0.4, ws = words.map(w => c.measureText(w[0]).width); let x = (W - ws.reduce((a, b) => a + b, 0) - gap * (words.length - 1)) / 2;
   { c.save(); c.globalAlpha = fade * veil; c.translate(W / 2, y - size * 0.35); c.scale(1, 0.27); const R = 290, g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, 'rgba(9,11,15,1)'); g.addColorStop(0.55, 'rgba(9,11,15,.72)'); g.addColorStop(1, 'rgba(9,11,15,0)'); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore(); }
   words.forEach(([txt, key], i) => {
