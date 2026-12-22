@@ -14,6 +14,7 @@ studio/                    shared, channel-agnostic library (never imports a cha
                            characters from specs, cel + ink, vehicles, sets, finish/QA
   storybook2d/             2D cut-out storybook look (Canvas): puppets, village, tree,  🧪
                            grade, captions; style test, not used by any channel yet
+  colab/                   run a render job on a Google Colab GPU (workflow Colab GPU)    🧪
   voice/edge.py, gemini.py from kk/tts.py                                          ⏳ phase 2
   llm/gemini.py            from kk/gem.py (auto model pick)                        ⏳ phase 2
   publish/                 buffer, bundle, zernio, upload_post, youtube, meta,     ⏳ phase 3
