@@ -2,7 +2,7 @@
 Current balance: 0.00 compute units
 Usage rate: 0.00/hr
 Active assignments: 0
-[colab] no L4: [colab] Creating session 'gh-50970173208'...
+[colab] no L4: [colab] Creating session 'gh-50995925254'...
 [colab] Backend rejected accelerator 'L4'. You may not have quota or entitlement for this accelerator on your account. Try a different one (e.g. --gpu T4) or omit --gpu/--tpu for a CPU runtime.
 [colab] rented T4
 Tesla T4, 15360 MiB, 580.82.07
@@ -10,42 +10,42 @@ Tesla T4, 15360 MiB, 580.82.07
 W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
 [setup] took 23 s
 2
-04:15:21 START 04
-04:15:23 [look] rendering on GPU via OPTIX ['Tesla T4']
-[colab] no answer (1/8): no answer in 20 min
-04:15:54 FRAME 04 0 t 0.0 dt 28.1
-04:16:20 FRAME 04 1 t 0.033 dt 25.1
-04:16:43 FRAME 04 2 t 0.067 dt 23.7
-04:17:08 FRAME 04 3 t 0.1 dt 24.8
-04:17:33 FRAME 04 4 t 0.133 dt 25.1
-04:17:57 FRAME 04 5 t 0.167 dt 23.6
-04:18:21 FRAME 04 6 t 0.2 dt 24.7
-04:18:47 FRAME 04 7 t 0.233 dt 25.3
-04:19:11 FRAME 04 8 t 0.267 dt 23.8
-04:19:35 FRAME 04 9 t 0.3 dt 24.3
-04:20:00 FRAME 04 10 t 0.333 dt 25.6
-04:20:24 FRAME 04 11 t 0.367 dt 23.8
-04:20:49 FRAME 04 12 t 0.4 dt 24.6
-04:21:14 FRAME 04 13 t 0.433 dt 25.2
-04:21:38 FRAME 04 14 t 0.467 dt 24.1
-04:21:39 START E1
-04:21:40 [look] rendering on GPU via OPTIX ['Tesla T4']
-04:22:03 FRAME E1 0 t 0.0 dt 22.1
-04:22:25 FRAME E1 1 t 0.033 dt 22.5
-04:22:47 FRAME E1 2 t 0.067 dt 21.3
-04:23:09 FRAME E1 3 t 0.1 dt 22.2
-04:23:30 FRAME E1 4 t 0.133 dt 20.7
-04:23:52 FRAME E1 5 t 0.167 dt 22.1
-04:24:13 FRAME E1 6 t 0.2 dt 20.9
-04:24:35 FRAME E1 7 t 0.233 dt 21.9
-04:24:56 FRAME E1 8 t 0.267 dt 21.3
-04:25:19 FRAME E1 9 t 0.3 dt 22.7
-04:25:40 FRAME E1 10 t 0.333 dt 21.4
-04:26:03 FRAME E1 11 t 0.367 dt 23.0
-04:26:25 FRAME E1 12 t 0.4 dt 21.4
-04:26:47 FRAME E1 13 t 0.433 dt 22.6
-04:27:09 FRAME E1 14 t 0.467 dt 21.7
-[colab] VM released after 21.2 min
+07:02:31 START 04
+07:02:33 [look] rendering on GPU via OPTIX ['Tesla T4']
+07:02:46 FRAME 04 0 t 0.0 dt 9.8
+07:02:49 FRAME 04 1 t 0.033 dt 3.5
+07:02:53 FRAME 04 2 t 0.067 dt 4.1
+07:02:57 FRAME 04 3 t 0.1 dt 3.8
+07:03:00 FRAME 04 4 t 0.133 dt 3.3
+07:03:04 FRAME 04 5 t 0.167 dt 3.3
+07:03:08 FRAME 04 6 t 0.2 dt 4.4
+07:03:11 FRAME 04 7 t 0.233 dt 3.4
+07:03:15 FRAME 04 8 t 0.267 dt 3.9
+07:03:19 FRAME 04 9 t 0.3 dt 3.9
+07:03:23 FRAME 04 10 t 0.333 dt 4.1
+07:03:27 FRAME 04 11 t 0.367 dt 3.3
+07:03:30 FRAME 04 12 t 0.4 dt 3.3
+07:03:34 FRAME 04 13 t 0.433 dt 4.5
+07:03:38 FRAME 04 14 t 0.467 dt 3.5
+07:03:38 START E1
+07:03:39 [look] rendering on GPU via OPTIX ['Tesla T4']
+07:03:44 FRAME E1 0 t 0.0 dt 4.0
+07:03:47 FRAME E1 1 t 0.033 dt 2.5
+07:03:49 FRAME E1 2 t 0.067 dt 2.0
+07:03:51 FRAME E1 3 t 0.1 dt 1.8
+07:03:52 FRAME E1 4 t 0.133 dt 1.8
+07:03:54 FRAME E1 5 t 0.167 dt 1.8
+07:03:56 FRAME E1 6 t 0.2 dt 1.8
+07:03:58 FRAME E1 7 t 0.233 dt 1.9
+07:04:01 FRAME E1 8 t 0.267 dt 2.6
+07:04:03 FRAME E1 9 t 0.3 dt 2.0
+07:04:04 FRAME E1 10 t 0.333 dt 1.9
+07:04:06 FRAME E1 11 t 0.367 dt 1.8
+07:04:08 FRAME E1 12 t 0.4 dt 1.8
+07:04:10 FRAME E1 13 t 0.433 dt 1.8
+07:04:12 FRAME E1 14 t 0.467 dt 2.3
+[colab] VM released after 2.4 min
+[colab] No active sessions found on server.
 Current balance: 0.00 compute units
 Usage rate: 1.32/hr
 Active assignments: 1
