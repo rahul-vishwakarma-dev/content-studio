@@ -19,7 +19,7 @@ from toon import lathe, ball, tube
 from sets import egypt, mesopotamia as meso, museum
 FIRE = SET in ('burn', 'shelfburn')
 sc, sun = bht.scene(sun_elev=14 if FIRE else 42, sun_azim=-35 if SET != 'museum' else -70,
-                    strength=4.0 if FIRE else (5.0 if SET != 'museum' else 3.5), world=(0.55, 0.22, 0.12) if SET == 'burn' else None)
+                    strength=4.0 if FIRE else (5.0 if SET != 'museum' else 3.5), world=(0.45, 0.16, 0.08) if SET == 'burn' else ((0.3, 0.12, 0.06) if SET == 'shelfburn' else None))
 if FIRE: sun.data.color = (1.0, 0.6, 0.35)
 cel = hybrid.cel; hull = hybrid.hull
 def put(R, P, hands=('fist', 'fist'), **f):
@@ -50,7 +50,7 @@ def flame(name, loc, s=1.0, seed=0):
     for i, (col, r) in enumerate((('#d8402a', 1.0), ('#f28a2a', 0.72), ('#ffd54a', 0.45))):
         m = cel(f'flame{i}', col, shade=1.0, k=0.0)
         o = lathe(f'{name}_{i}', [(0.0, 0.0), (0.22 * r * s, 0.12 * s), (0.2 * r * s, 0.4 * s * r + 0.1 * s), (0.08 * r * s, 0.75 * s * r + 0.1 * s), (0.0, 0.95 * s * r + 0.1 * s)],
-                  m, root, loc=(0, -0.02 * i * s, 0), n=16)
+                  m, root, loc=(0, -0.24 * s * (1 - r) - 0.03 * s * i, 0.02 * s * i), n=16)
         hull(o, 0.004 * s) if i == 0 else None
     FL.append((root, seed)); return root
 def flicker(t):
@@ -82,10 +82,12 @@ def shelves_room(burning=False):
                 t = box(f'stab{k}_{j}_{i}', (0.1, 0.05 + 0.03 * rnd.random(), 0.2 + 0.08 * rnd.random()), (x - 0.8 + i * 0.16, 2.0 + rnd.uniform(-0.08, 0.05), z + 0.15),
                         tm, rot=(0, rnd.uniform(-0.12, 0.12), 0), bev=0.012); hull(t, 0.004)
         for sx in (-1, 1): p = box(f'shelf_post{k}{sx}', (0.07, 0.5, 2.5), (x + sx * 0.92, 2.0, 1.25), egypt.M('wood'), bev=0.01); hull(p, 0.006)
+    W['tabs'] = [o for o in bpy.data.objects if o.name.startswith('stab')]
+    random.Random(3).shuffle(W['tabs'])
     if burning:
-        for i, (x, y, s) in enumerate(((-2.6, 1.2, 1.4), (-1.0, 1.4, 1.1), (1.1, 1.3, 1.3), (2.7, 1.1, 1.5), (0.1, 0.6, 0.8), (-1.9, 0.4, 0.9), (2.0, 0.5, 0.7))):
+        for i, (x, y, s) in enumerate(((-2.9, 1.3, 2.4), (-1.0, 1.4, 2.0), (1.0, 1.3, 2.2), (2.9, 1.2, 2.6), (0.1, 0.3, 1.4), (-1.9, -0.2, 1.6), (2.0, -0.1, 1.3), (-0.5, -1.4, 1.0))):
             flame(f'lf{i}', (x, y, 0.0), s, seed=i * 1.7)
-        smoke('lsmoke', (0, 1.6, 2.5), 6, 0.8, 1.0)
+        smoke('lsmoke', (0, 1.6, 3.2), 6, 0.8, 1.0)
         for i in range(5):   # fallen roof beams
             b = box(f'beam{i}', (1.6, 0.14, 0.14), (-2 + i, 0.8 - 0.2 * (i % 2), 0.08), cel('charred', '#2a1e18', shade=0.9, k=0.1), rot=(0, 0, rnd.uniform(-0.6, 0.6)), bev=0.02)
     return W
@@ -96,8 +98,8 @@ def build():
     if SET in ('city', 'tablet', 'burn'):
         meso.city()
         if SET == 'burn':
-            for i, (x, y, s) in enumerate(((-3.5, 4.5, 2.2), (-1.0, 6.0, 1.8), (2.0, 5.0, 2.4), (4.5, 7.0, 2.0), (-5.5, 9.0, 2.6), (1.0, 11.0, 3.0), (6.0, 12.0, 2.8), (-2.5, 14.0, 3.2))):
-                flame(f'cf{i}', (x, y, 0.0 if i < 4 else 2.0), s, seed=i * 1.3)
+            for i, (x, y, s) in enumerate(((-2.2, 1.0, 2.6), (2.4, 1.6, 3.0), (-0.6, 3.6, 3.4), (3.8, 4.5, 3.2), (-4.0, 4.0, 3.6), (1.0, 7.0, 4.2), (6.0, 9.0, 4.0), (-3.0, 10.0, 4.6), (0.5, 3.2, 2.2))):
+                flame(f'cf{i}', (x, y, 0.0 if i < 5 else 2.5), s, seed=i * 1.3)
             for i, (x, y) in enumerate(((-3.0, 6.0), (2.5, 8.0), (0.0, 16.0), (6.0, 14.0))): smoke(f'cs{i}', (x, y, 3.0), 5, 1.6, i)
         if SET == 'tablet':
             tb = box('desk', (1.0, 0.6, 0.62), (0.0, -0.25, 0.31), egypt.M('rock1'), bev=0.05); hull(tb, 0.014)
@@ -137,7 +139,7 @@ def build_cast(W):
     elif SET == 'tablet':
         C['s'] = hybrid.character('scribe', (0.0, 0.3, 0.0), 0, SCRIBE); meso.robe(C['s'], '#6a8a3a', fringe=False)
         C['sty'] = tube('stylus', (0, -0.04, -0.02), (0.0, 0.05, -0.2), 0.01, 0.006, egypt.M('reed'), C['s']['J']['wrist.R'], n=8)
-        C['k'] = king((1.15, 0.6, 0.0), -40)
+        C['k'] = king((1.0, 0.5, 0.0), -35)
     elif SET == 'shelves':
         C['k'] = king((0.0, 0.6, 0.0), 0)
     elif SET == 'dig':
@@ -167,14 +169,13 @@ def act(t):
     elif SHOT == '04':    # the king shows off his packed shelves
         k = back(seg(t, 0.3, 1.0))
         put(C['k'], hybrid.blend(P.P_IDLE, P.P_ARMS_OUT, k), ('open', 'open'), expr='happy', mouth='grin' if t > 0.9 else 'smile', blink=blink(t))
-    elif SHOT == '06':    # the tablets glow as they bake
-        g = seg(t, 0.2, DUR * 0.8)
-        for m in W['tabmats']:
-            c = lerp3((0.79, 0.6, 0.42), (0.95, 0.42, 0.18), g)
-            for n in m.node_tree.nodes:
-                if 'Color' in n.inputs and n.type not in ('OUTPUT_MATERIAL',):
-                    try: n.inputs['Color'].default_value = (c.x ** 2.2, c.y ** 2.2, c.z ** 2.2, 1.0)
-                    except Exception: pass
+    elif SHOT == '06':    # the tablets glow one by one as they bake
+        global EMBER
+        try: EMBER
+        except NameError: EMBER = cel('ember', '#ff8a2a', shade=1.0, k=0.0)
+        n = int(len(W['tabs']) * seg(t, 0.2, DUR * 0.85))
+        for i, o in enumerate(W['tabs']):
+            o.data.materials[0] = EMBER if i < n else W['tabmats'][0]
     elif SHOT == '07':    # the archaeologist brushes, then lifts a tablet
         if t < DUR * 0.55:
             egypt.hide(C['held'])
@@ -196,10 +197,10 @@ def camera(t):
     u = seg(t, 0, DUR)
     if SHOT == '01':   cam(lerp3((1.5, -7.0, 2.0), (1.0, -8.0, 4.0), u), (0.5, 8.0, 3.0), 24, ink=1.3)
     elif SHOT == '02': cam(lerp3((0.4, -3.2, 1.3), (0.3, -2.8, 1.3), u), (0.0, -0.4 * u, 1.2), 32, 4.0)
-    elif SHOT == '03': cam(lerp3((0.9, -1.9, 1.45), (0.7, -1.6, 1.4), u), (0.4, 0.0, 1.0), 28, 4.0, ink=0.9)
+    elif SHOT == '03': cam(lerp3((0.7, -2.6, 1.5), (0.6, -2.3, 1.45), u), (0.55, 0.2, 1.05), 28, 4.0, ink=0.9)
     elif SHOT == '04': cam(lerp3((0.0, -3.6, 1.5), (0.0, -3.0, 1.45), u), (0.0, 1.2, 1.3), 28, 5.0)
     elif SHOT == '05': cam(lerp3((0.0, -4.2, 1.6), (0.3, -3.6, 1.5), u), (0.0, 1.5, 1.2), 26, 5.0, ink=1.1)
-    elif SHOT == '06': cam(lerp3((-0.5, 0.6, 1.3), (-0.2, 0.9, 1.2), u), (0.0, 2.0, 1.1), 34, 2.8, ink=0.9)
+    elif SHOT == '06': cam(lerp3((-0.9, -1.2, 1.2), (-0.5, -0.6, 1.25), u), (0.0, 2.0, 1.15), 30, 4.0, ink=0.9)
     elif SHOT == '07': cam(lerp3((1.3, -2.9, 1.4), (0.9, -2.6, 1.3), u), (0.0, -0.5, 0.7), 28, 4.0)
     elif SHOT == '08': cam(lerp3((0.0, -2.6, 1.45), (0.1, -2.3, 1.45), u), (0.45, -0.3, 1.3), 30, 4.0)
     elif SHOT == '09': cam(lerp3((-0.25, -1.3, 1.65), (-0.1, -0.85, 1.55), u), (0.0, 0.0, 1.38), 32, 2.8)
