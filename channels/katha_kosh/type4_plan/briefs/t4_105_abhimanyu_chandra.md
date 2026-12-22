@@ -60,7 +60,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
@@ -85,11 +85,11 @@ node studio/storybook2d/render.mjs productions/t4_105_abhimanyu_chandra /tmp/f -
 bash studio/storybook2d/build.sh productions/t4_105_abhimanyu_chandra out t4_105_abhimanyu_chandra 1005
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
 - [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
