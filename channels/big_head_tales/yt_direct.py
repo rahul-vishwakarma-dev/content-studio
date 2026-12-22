@@ -19,6 +19,16 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 
 
+def fetch(url, path):
+    """R2's public URL refuses urllib's default User-Agent (HTTP 403), so send a normal one."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (big-head-tales uploader)"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
+        while True:
+            b = r.read(1 << 20)
+            if not b: break
+            f.write(b)
+
+
 def creds():
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
@@ -39,7 +49,7 @@ def main(film, publish_at=None):
     path = src
     if src.startswith("http"):
         path = os.path.join(tempfile.mkdtemp(), f"{film}.mp4")
-        urllib.request.urlretrieve(src, path)
+        fetch(src, path)
     yt = build("youtube", "v3", credentials=creds(), cache_discovery=False)
     ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]["title"]
     print("channel:", ch)
@@ -109,7 +119,7 @@ def verify():
         else:
             subprocess.run(["git", "worktree", "add", "-f", f"/tmp/wt_{film}", "FETCH_HEAD"], check=True)
             spec = json.load(open(f"/tmp/wt_{film}/productions/{film}/publish.json"))
-            path = os.path.join(tempfile.mkdtemp(), f"{film}.mp4"); urllib.request.urlretrieve(spec["video_url"], path)
+            path = os.path.join(tempfile.mkdtemp(), f"{film}.mp4"); fetch(spec["video_url"], path)
             rec["fallback"] = upload_post_fallback(film, spec, path); rec["verified"] = "fallback-upload-post"
             print(f"{film}: NOT public ({st.get('privacyStatus')}): posted through Upload-Post instead")
         wt = f"/tmp/wt_{film}"
