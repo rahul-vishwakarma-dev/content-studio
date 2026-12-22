@@ -1,0 +1,602 @@
+{
+ "id": "kushim",
+ "channel": "Big Head Tales",
+ "title": "The First Name Ever Written Belonged to... an Accountant?",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "meso_tablet",
+   "The first name of a person ever written down might not be a king's.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "neutral",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "meso_city",
+   "It's on a clay tablet from the city of Uruk, about five thousand two hundred years ago.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 20,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       0.6,
+       -0.2
+      ],
+      "robe": "#2f5f9a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "meso_tablet",
+   "And the name on it is Kushim.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "meso_city",
+   "So who was Kushim? A great warrior? A priest?",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 30,
+      "pose": "THINK",
+      "expr": "confused",
+      "robe": "#2f5f9a"
+     },
+     {
+      "id": "b",
+      "who": "eg_wife",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -30,
+      "pose": "SHRUG",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "meso_city",
+   "No. The tablet is basically a receipt.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "hold": "tablet",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "meso_city",
+   "It records twenty-eight thousand and eighty-six measures of barley, over thirty-seven months.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "surprised",
+      "robe": "#2f5f9a",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "grain_bag",
+      "at": [
+       -0.7,
+       0.2,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "grain_bag",
+      "at": [
+       0.7,
+       0.3,
+       0.0
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "grain_bag",
+      "at": [
+       -1.1,
+       0.6,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "grain_bag",
+      "at": [
+       1.1,
+       0.8,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "basket",
+      "at": [
+       0.4,
+       0.9,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "meso_city",
+   "That much barley was probably for brewing beer.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 25,
+      "pose": "drink",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "hold": "cup"
+     },
+     {
+      "id": "b",
+      "who": "eg_wife",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -25,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0,
+       0.6,
+       0.0
+      ],
+      "s": 1.3
+     }
+    ]
+   }
+  ],
+  [
+   "08",
+   "meso_tablet",
+   "So the first name in history may belong to an accountant, keeping track of beer supplies.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     },
+     {
+      "kind": "jar",
+      "at": [
+       -0.8,
+       0.2,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "jar",
+      "at": [
+       0.8,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "meso_city",
+   "There's a twist: some experts think Kushim wasn't a person at all, but a job title.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "robe": "#2f5f9a",
+      "mouth": "O"
+     },
+     {
+      "id": "b",
+      "who": "eg_wife",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "POINT",
+      "expr": "confident",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "meso_city",
+   "Either way, writing may have started not with poems or kings, but with keeping count.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "meso_city",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "The first name of a person ever written down might not be a king's.",
+  "It's on a clay tablet from the city of Uruk, about five thousand two hundred years ago.",
+  "And the name on it is Kushim.",
+  "So who was Kushim? A great warrior? A priest?",
+  "No. The tablet is basically a receipt.",
+  "It records twenty-eight thousand and eighty-six measures of barley, over thirty-seven months.",
+  "That much barley was probably for brewing beer.",
+  "So the first name in history may belong to an accountant, keeping track of beer supplies.",
+  "There's a twist: some experts think Kushim wasn't a person at all, but a job title.",
+  "Either way, writing may have started not with poems or kings, but with keeping count.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "possibly the earliest known name of a person in writing",
+   "source": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+   "proof": "potentially the earliest-known recorded name of a person in writing"
+  },
+  {
+   "claim": "around 3200 BC, Uruk",
+   "source": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+   "proof": "fl. c. 3200 BC, Uruk period"
+  },
+  {
+   "claim": "28,086 measures of barley, 37 months",
+   "source": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+   "proof": "28,086 measures barley 37 months Kushim"
+  },
+  {
+   "claim": "may be a title not a person",
+   "source": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+   "proof": "uncertain whether a personal name or a title"
+  },
+  {
+   "claim": "tablets linked to beer ingredients",
+   "source": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+   "proof": "other tablets list beer ingredients"
+  }
+ ],
+ "dropped": [
+  "Tablet MS 1717 (Schoyen Collection) not named on screen"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "URUK, c. 3200 BC",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "KUSHIM",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "A RECEIPT",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "28,086 MEASURES",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "A JOB TITLE?",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.2,
+    "pop"
+   ],
+   [
+    "03",
+    0.4,
+    "drum"
+   ],
+   [
+    "05",
+    0.6,
+    "boom"
+   ],
+   [
+    "09",
+    0.5,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
