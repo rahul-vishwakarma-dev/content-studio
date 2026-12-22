@@ -20,10 +20,10 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 75,
+   "zernio": 76,
    "telegram": 41,
    "upload-post": 2,
-   "buffer": 3
+   "buffer": 4
   }
  },
  "03_hanuman_bhookh": {
@@ -2241,5 +2241,24 @@
    }
   ],
   "posted_at": "2026-12-23T13:30:00+00:00"
+ },
+ "n47_abhimanyu": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "buffer",
+    "at": "2026-12-22T18:13:33.577032+00:00"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-22T18:13:54.099525+00:00"
+   }
+  ],
+  "posted_at": "2026-12-22T18:13:54.099525+00:00"
  }
 }
