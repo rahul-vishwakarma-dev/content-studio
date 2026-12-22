@@ -5,7 +5,7 @@
 | Video ID | `t4_n16_dadhichi` |
 | Target slot | Fri 25 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
 | Existing episode | none, new story |
 | Core topic and summary | Dadhichi gives up his body so the gods can make the vajra |
 | Opening hook | इंद्र का वज्र, एक ऋषि की हड्डियों से बना था! |

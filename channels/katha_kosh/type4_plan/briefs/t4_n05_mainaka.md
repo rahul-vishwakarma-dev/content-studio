@@ -5,7 +5,7 @@
 | Video ID | `t4_n05_mainaka` |
 | Target slot | Fri 25 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
 | Existing episode | none, new story |
 | Core topic and summary | Mountains once had wings; Mainaka escaped Indra and later offered Hanuman rest |
 | Opening hook | पहले पहाड़ों के पंख होते थे, और वे उड़ते थे! |
@@ -39,7 +39,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Characters
 
 - **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
-- **hanuman** (to build): Hanuman: russet-gold fur #a8733f, red-brown loincloth, small gold crown, long tail as a spline, mace resting on the shoulder away from the body. Full-size and tiny-size scales.
+- **hanuman** (ready): Hanuman: russet-gold fur #a8733f, red-brown loincloth, small gold crown, long tail as a spline, mace resting on the shoulder away from the body. Full-size and tiny-size scales.
 
 ## Animation
 
@@ -55,7 +55,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- New rigs to draw for this film: hanuman
+- New rigs to draw for this film: none
 - New costumes or faces on an existing rig: none
 - New sets: none
 - Props: winged mountains, three sizes, Mainaka rising from the sea with a gold peak
