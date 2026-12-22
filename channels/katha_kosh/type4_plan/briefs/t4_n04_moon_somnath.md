@@ -5,7 +5,7 @@
 | Video ID | `t4_n04_moon_somnath` |
 | Target slot | Mon 28 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Daksha's curse on the Moon and Shiva's half-relief at Somnath |
 | Opening hook | चाँद हर महीने घटता है, क्योंकि उसे एक ससुर का श्राप लगा था! |

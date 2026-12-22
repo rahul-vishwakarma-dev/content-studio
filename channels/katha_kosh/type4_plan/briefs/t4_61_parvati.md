@@ -5,7 +5,7 @@
 | Video ID | `t4_61_parvati` |
 | Target slot | Mon 28 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `61_shiv_parvati` |
 | Core topic and summary | Shiva visits Parvati in disguise and insults himself to test her |
 | Opening hook | शिव जी एक बार, अपनी ही बुराई करने पहुँच गए! |

@@ -10,7 +10,7 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 
 - 35 full briefs: 3 scheduled episodes, 1 held episode, 15 parked drafts, 16 new stories.
 - **Changed on 22 Dec:** Rahul asked for the new look from now on, not from 28 Dec. Every slot from 23 Dec, 9 AM is planned in Type 4.
-- 31 films are planned; 10 are finished: एक बच्चे ने शनिदेव को गिरा दिया, जब ऋषि पूरा समुद्र पी गए, जब एक राजा ने बच्चे को जन्म दिया, इंद्र का वज्र हड्डियों से बना था, जब पहाड़ उड़ा करते थे, यमराज ने एक बच्चे के सामने हाथ जोड़े, कुछ पल रुके, धरती पर युग बीत गए, स्वर्ग का राजा अजगर कैसे बना?, एक मुक्का, और लंका का अंत तय हो गया, लाखों गाय दान कीं, फिर भी गिरगिट बना.
+- 31 films are planned; 12 are finished: एक बच्चे ने शनिदेव को गिरा दिया, जब ऋषि पूरा समुद्र पी गए, जब एक राजा ने बच्चे को जन्म दिया, इंद्र का वज्र हड्डियों से बना था, जब पहाड़ उड़ा करते थे, यमराज ने एक बच्चे के सामने हाथ जोड़े, कुछ पल रुके, धरती पर युग बीत गए, स्वर्ग का राजा अजगर कैसे बना?, एक मुक्का, और लंका का अंत तय हो गया, लाखों गाय दान कीं, फिर भी गिरगिट बना, शिव जी ने अपनी ही बुराई की, चाँद घटता-बढ़ता क्यों है?.
 - **Voice rule (Rahul, 22 Dec):** always Viraj, in the version that fits the story (`narrator` in script.json: devotional, suspense, expressive or energetic), on the paid key `ELEVENLABS_API_KEY_2`. No other voice stands in: a film without it is not posted. Dates of films still to make are targets, not promises.
 - **Film rules (Rahul, 22 Dec):** the story reaches a clear ending, the music is light and chosen for the story (`sound.music`, nothing plucked), and every film has its own thumbnail (`thumb`).
 - 24 later slots have no film yet and stay with the pipeline until new stories are written.
@@ -31,8 +31,8 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 | Sat 26 Dec 2026 | 19:00 | [स्वर्ग का राजा अजगर कैसे बना?](briefs/t4_n10_nahusha.md) | **Type 4** | **Film finished**, queued |
 | Sun 27 Dec 2026 | 09:00 | [एक मुक्का, और लंका का अंत तय हो गया](briefs/t4_57_lankini.md) | **Type 4** | **Film finished**, queued |
 | Sun 27 Dec 2026 | 19:00 | [लाखों गाय दान कीं, फिर भी गिरगिट बना](briefs/t4_n06_nriga.md) | **Type 4** | **Film finished**, queued |
-| Mon 28 Dec 2026 | 09:00 | [शिव जी ने अपनी ही बुराई की](briefs/t4_61_parvati.md) | **Type 4** | To make, brief revised |
-| Mon 28 Dec 2026 | 19:00 | [चाँद घटता-बढ़ता क्यों है?](briefs/t4_n04_moon_somnath.md) | **Type 4** | To make |
+| Mon 28 Dec 2026 | 09:00 | [शिव जी ने अपनी ही बुराई की](briefs/t4_61_parvati.md) | **Type 4** | **Film finished**, queued |
+| Mon 28 Dec 2026 | 19:00 | [चाँद घटता-बढ़ता क्यों है?](briefs/t4_n04_moon_somnath.md) | **Type 4** | **Film finished**, queued |
 | Tue 29 Dec 2026 | 09:00 | [कैकेयी ने पहले दशरथ की जान बचाई थी](briefs/t4_53_kaikeyi.md) | **Type 4** | To make, brief revised |
 | Tue 29 Dec 2026 | 19:00 | [सूर्य के सारथी के पैर क्यों नहीं हैं?](briefs/t4_n14_aruna.md) | **Type 4** | To make |
 | Wed 30 Dec 2026 | 09:00 | [साँप-बिच्छू में ज़हर कहाँ से आया?](briefs/t4_49_neelkanth.md) | **Type 4** | To make, brief revised |
