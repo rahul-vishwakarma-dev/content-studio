@@ -113,16 +113,16 @@ def build():
 def build_cast(W):
     C = {}
     if SET == 'board':
-        C['a'] = hybrid.character('p1', (-0.65, -0.2, 0.0), math.radians(-80), P1); meso.robe(C['a'], '#2f5f9a')
-        C['b'] = hybrid.character('p2', (0.65, -0.2, 0.0), math.radians(80), P2); meso.robe(C['b'], '#8e3a2a')
+        C['a'] = hybrid.character('p1', (-0.65, -0.2, 0.0), math.radians(80), P1); meso.robe(C['a'], '#2f5f9a')
+        C['b'] = hybrid.character('p2', (0.65, -0.2, 0.0), math.radians(-80), P2); meso.robe(C['b'], '#8e3a2a')
     elif SET == 'tablet' and SHOT != '05':     # 05: just the tablet and the board, nobody at the desk
         C['s'] = hybrid.character('scribe', (0.0, 0.3, 0.0), 0, P2); meso.robe(C['s'], '#6a8a3a', fringe=False)
         C['sty'] = tube('stylus', (0, -0.04, -0.02), (0.0, 0.05, -0.2), 0.01, 0.006, egypt.M('reed'), C['s']['J']['wrist.R'], n=8)
     elif SET == 'dig':
         C['ar'] = hybrid.character('arch', (0.1, -0.9, 0.0), math.radians(-15), ARCH)
     elif SET == 'kochi':
-        C['k1'] = hybrid.character('kid1', (-0.55, -0.2, 0.0), math.radians(-80), KID1); C['k1']['root'].scale = (0.8,) * 3
-        C['k2'] = hybrid.character('kid2', (0.55, -0.2, 0.0), math.radians(80), KID2); C['k2']['root'].scale = (0.8,) * 3
+        C['k1'] = hybrid.character('kid1', (-0.55, -0.2, 0.0), math.radians(80), KID1); C['k1']['root'].scale = (0.8,) * 3
+        C['k2'] = hybrid.character('kid2', (0.55, -0.2, 0.0), math.radians(-80), KID2); C['k2']['root'].scale = (0.8,) * 3
     elif SET == 'museum' and SHOT in ('01', '10', '11'):
         C['v'] = hybrid.character('vis', (0.85, -0.55, 0.0), math.radians(-20), VIS)
     return C
@@ -180,7 +180,7 @@ def camera(t):
     u = seg(t, 0, DUR)
     if SHOT == '01':   cam(lerp3((0.0, -1.5, 1.8), (0.0, -1.2, 1.7), u), (0.0, 0.0, 1.15), 32, 2.8)
     elif SHOT == '02': cam(lerp3((1.3, -3.0, 1.5), (0.9, -2.7, 1.3), u), (0.0, -0.3, 0.3), 28, 4.0)
-    elif SHOT in ('03', '07'): cam(lerp3((0.2, -1.9, 1.45), (0.1, -1.6, 1.35), u), (0.0, -0.2, 0.85), 30, 3.0, ink=0.8)
+    elif SHOT in ('03', '07'): cam(lerp3((0.0, -2.6, 1.6), (0.0, -2.3, 1.5), u), (0.0, -0.2, 0.85), 30, 4.0, ink=0.9)
     elif SHOT == '04': cam(lerp3((0.0, -3.4, 1.4), (0.0, -3.1, 1.35), u), (0.0, -0.2, 0.95), 28, 4.0)
     elif SHOT == '05': cam(lerp3((0.3, -1.2, 1.15), (0.2, -1.0, 1.05), u), (-0.05, -0.25, 0.7), 32, 2.4, ink=0.8)
     elif SHOT == '06': cam(lerp3((0.8, -1.8, 1.4), (0.6, -1.5, 1.35), u), (0.0, -0.1, 0.95), 28, 4.0, ink=0.9)
