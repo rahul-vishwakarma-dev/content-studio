@@ -501,7 +501,8 @@ def viraj_ready(ep, st):
         return True
     if ep.get("storybook"):
         p = os.path.join(ROOT, ep["storybook"], "voice", "timing.json")
-        return os.path.exists(p) and json.load(open(p, encoding="utf-8")).get("engine") == "eleven"
+        t = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        return t.get("engine") == "eleven" and t.get("narrator") == "viraj"
     from studio import stock
     m = stock.ready(STOCK_CH, ep["id"], stock_key(enrich(dict(ep))))
     return bool(m and m.get("voice") == "eleven") or stock.paid_voice_ready("KK")
