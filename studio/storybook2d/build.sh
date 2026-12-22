@@ -8,7 +8,7 @@ PROD=$1; OUT=$2; NAME=$3; N=${4:-300}; FR=$(mktemp -d); SOUND=(-an)
 if [ -f "$PROD/voice/timing.json" ]; then
   python3 studio/storybook2d/mix.py "$PROD"
   N=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['frames'])" "$PROD/voice/track.json")
-  SOUND=(-i "$PROD/voice/mix.m4a" -map 0:v -map 1:a -c:a copy -shortest)
+  SOUND=(-i "$PROD/voice/mix.m4a" -map 0:v -map 1:a -c:a copy -t "$(python3 -c "print($N / 30)")")
 fi
 mkdir -p "$OUT"
 node studio/storybook2d/render.mjs "$PROD" "$FR" --from 0 --to "$N"

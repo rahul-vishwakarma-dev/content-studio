@@ -8,6 +8,9 @@ export const STAND = 200, SIT = 40; // hip height
 export const LOOKS = {
   agastya: { skin: '#b98256', far: '#a5714a', cloth: '#a8713c', hem: '#7a4a26', scarf: '#c08a4c', hair: 'jata', hairCol: '#5a4a40', beard: '#d9d0bd', w: 1.12, belly: 12, beads: true, legs: 'short' },
   sage: { skin: '#c49468', far: '#ae7f56', cloth: '#c9a25c', hem: '#96642e', scarf: '#b5763c', hair: 'jata', hairCol: '#8d8478', beard: '#cfc6b4', w: 0.94, belly: 0, beads: true, legs: 'short' },
+  dadhichi: { skin: '#cf9f73', far: '#b9895f', cloth: '#d2a04e', hem: '#8a4a2a', scarf: '#e0c48c', hair: 'jata', hairCol: '#b4aa9a', beard: '#ece4d2', w: 0.9, belly: 0, beads: true, legs: 'short' },
+  villager: { skin: '#b98458', far: '#a3724a', cloth: '#cfc3a4', hem: '#8a4a34', scarf: '#6f8a80', hair: 'long', hairCol: '#2b2222', tache: true, w: 0.94, belly: 4, beads: false, legs: 'short' },
+  hanuman: { skin: '#b57a42', far: '#9c6636', cloth: '#a03a2c', hem: GOLD, scarf: '#c98a35', hair: 'long', hairCol: '#5e3a22', crown: 'king', w: 1.06, belly: 0, gold: true, legs: 'short', muzzle: '#e2b780', tail: true },
   king: { skin: '#c18d60', far: '#ab794f', cloth: '#d9c9a0', hem: GOLD, scarf: '#7d8050', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 0.98, belly: 0, gold: true, legs: 'long' },
   indra: { skin: '#d9ac74', far: '#c0935e', cloth: '#d8b25a', hem: '#a8442f', scarf: '#a8442f', hair: 'long', hairCol: '#2b2222', crown: 'deva', w: 1, belly: 0, gold: true, legs: 'long' },
   agni: { skin: '#c9804f', far: '#b26d40', cloth: '#a8442f', hem: GOLD, scarf: '#d39a3a', hair: 'long', hairCol: '#4a2a1e', tache: true, crown: 'deva', w: 0.97, belly: 0, gold: true, legs: 'long' },
@@ -26,6 +29,7 @@ export function figure(c, L, p) {
     shape(c, limb(e, q, 12, 8.8), { fill: col, lw: 2.6 }); if (L.gold) { cuff(c, e, q, 10, 0.84, 4.5); cuff(c, e, q, 10, 0.72, 2.4, RED); } else dots(c, [-7, -2, 3, 8].map(k => [lerp(e[0], q[0], 0.86) + k * (q[1] - e[1]) / FA, lerp(e[1], q[1], 0.86) - k * (q[0] - e[0]) / FA]), 2.4, '#6a3a22'); pin(c, e[0], e[1], 2.3);
   };
   c.save(); c.translate(0, HY);
+  if (L.tail) { const q = (p.tail || 0) * 14, T = [[-30, 2], [-84, 22 + q], [-138, -8 + q], [-154, -78], [-128, -132 - q], [-140, -186 - q], [-184, -204 - q]]; stroke(c, T, 17); stroke(c, T, 12.4, L.skin); stroke(c, T.map(([x, y]) => [x + 2, y + 3]), 3, 'rgba(60,32,20,.3)'); shape(c, curve([[-172, -212 - q, 1], [-196, -226 - q], [-218, -212 - q, 1], [-206, -194 - q], [-176, -192 - q, 1]]), { fill: L.hairCol, lw: 2.3, edge: 5 }); }
   if (!p.sit) legs(c, L, p, -HY, sway);
   c.save(); c.rotate(p.lean || 0);
   if (L.scarf) shape(c, curve([[-46 * w, -126 + b, 1], [-62 * w, -96], [-70 * w + sway, -40], [-74 * w + sway * 1.6, 26, 1], [-54 * w + sway * 1.6, 34, 1], [-46 * w, -30], [-34 * w, -100, 1]]), { fill: L.scarf, lw: 2.3, edge: 8 });
@@ -88,6 +92,11 @@ function head(c, L, p) {
     if (L.tache) shape(c, curve([[47, -170, 1], [36, -171], [26, -166.5], [17, -169 - s * 2], [13, -175, 1], [13, -167], [22, -163], [34, -164.5]]), { fill: hc, lw: 1.1, shade: 0 });
     if (m) shape(c, ell(41, -160, 4.6, 1 + 3.6 * m), { fill: '#5b2422', lw: 1.4, shade: 0 }); else stroke(c, [[34, -160 - s * 2], [40, -159 + s], [47, -162]], 1.9, '#7d2f2a');
   }
+  if (L.muzzle) { // vanara face: warm muzzle over the human profile
+    shape(c, curve([[14, -183], [30, -186], [46, -186], [58, -180], [65, -170], [64, -158], [55, -147], [38, -139], [20, -143], [10, -157], [9, -172]]), { fill: L.muzzle, lw: 2.3, edge: 9 }); shape(c, ell(60, -176, 5, 3.6, 0.5), { fill: '#7a4a30', lw: 1.3, shade: 0 });
+    if (m) shape(c, ell(52, -158, 7, 1.5 + 3.5 * m), { fill: '#5b2422', lw: 1.5, shade: 0 }); else stroke(c, [[28, -160 - s * 5], [42, -154 + s], [54, -156], [63, -162 - s]], 2, '#6d2f22'); stroke(c, [[60, -172], [59, -165]], 1.3, 'rgba(90,46,28,.7)');
+    for (const q of [[[4, -152], [0, -140], [8, -132]], [[12, -144], [11, -133], [20, -130]]]) stroke(c, q, 3, L.hairCol);
+  }
   // ear
   shape(c, curve([[-2, -196], [6, -199], [8, -188], [3, -178], [-2, -182]]), { fill: skin, lw: 1.6, shade: 0.5, edge: 3 }); if (L.gold) { shape(c, ell(2, -169, 6), { fill: GOLD, lw: 1.7, shade: 0.4, edge: 3 }); dots(c, [[2, -169]], 2, RED); } else shape(c, ell(1, -174, 3.4), { fill: '#7a4226', lw: 1.1, shade: 0 });
   if (jata) {
@@ -97,11 +106,16 @@ function head(c, L, p) {
     for (const y of [-221.5, -218, -214.6]) stroke(c, [[16, y], [27, y - 0.6], [38, y + 0.6]], 1.5, '#eadfc8');
   } else {
     if (L.crown === 'king') { const pk = [[-10, -228], [-17, -252], [-5, -244], [2, -268], [13, -250], [21, -278], [30, -250], [40, -266], [44, -244], [53, -250], [47, -228]]; shape(c, curve(pk.map((q, i) => [...q, i % 2 || i === 0 || i === 10 ? 1 : 1]), true), { fill: GOLD, lw: 2.5, edge: 7 }); for (const i of [1, 3, 5, 7, 9]) shape(c, ell(pk[i][0], pk[i][1] - 2, 3), { fill: '#f0e0b4', lw: 1.3, shade: 0 }); shape(c, ell(21, -249, 4.6, 6.5), { fill: RED, lw: 1.5, shade: 0.3, edge: 3 }); dots(c, [[3, -246], [38, -247]], 2.6, '#4d7a72'); }
+    else if (!L.crown) { shape(c, curve([[-12, -218, 1], [-18, -240], [4, -262], [34, -256], [50, -236], [44, -216, 1], [18, -222]]), { fill: L.hem, lw: 2.5, edge: 9 }); for (const q of [[[-14, -228], [14, -244], [44, -242]], [[-10, -222], [16, -232], [46, -228]], [[-6, -250], [16, -254], [36, -250]]]) stroke(c, q, 1.3, 'rgba(40,18,12,.5)'); }
     else { shape(c, curve([[-6, -240, 1], [-10, -262], [2, -288], [15, -306], [20, -326, 1], [25, -306], [38, -288], [50, -262], [47, -240, 1]]), { fill: GOLD, lw: 2.5, edge: 9 }); for (const [y, r] of [[-258, 27], [-276, 21], [-292, 13]]) { const l = [[20 - r, y], [20, y + 4], [20 + r, y]]; stroke(c, l, 3.4, INK); stroke(c, l, 1.8, '#f0d98c'); dots(c, along(l, 7), 1.2, '#8a5a24'); } shape(c, ell(20, -267, 4.4, 6), { fill: RED, lw: 1.5, shade: 0.3, edge: 3 }); shape(c, curve([[-8, -244, 1], [-26, -262], [-30, -244], [-22, -224], [-8, -226, 1]]), { fill: GOLD, lw: 2.1, edge: 5 }); shape(c, ell(-19, -243, 3.4), { fill: '#4d7a72', lw: 1.2, shade: 0 }); }
+    if (L.crown) {
     shape(c, curve([[-11, -244, 1], [49, -244, 1], [47, -225, 1], [20, -221], [-10, -225, 1]]), { fill: GOLD2, lw: 2.4, edge: 5 }); dots(c, along([[-6, -234], [44, -234]], 12), 1.9, '#f6e6b4');
+    }
     shape(c, curve([[27, -219, 1], [30, -214], [27, -208, 1], [24, -214]]), { fill: RED, lw: 0.8, shade: 0 });
   }
 }
+/** Hanuman's mace, held at the grip, head up. */
+export function mace(c, a = 0, s = 1) { at(c, 0, 0, a, k => { stroke(k, [[0, 34], [0, -84]], 10); stroke(k, [[0, 34], [0, -84]], 6.6, GOLD2); for (const y of [-14, 12, 30]) stroke(k, [[-5, y], [5, y]], 3, '#f0dca0'); shape(k, curve([[-9, -80, 1], [-31, -94], [-36, -118], [-22, -140], [0, -148], [22, -140], [36, -118], [31, -94], [9, -80, 1]]), { fill: GOLD, lw: 2.6, edge: 12 }); for (const x of [-19, 0, 19]) stroke(k, [[x * 0.4, -83], [x * 1.25, -116], [x * 0.4, -145]], 1.6, '#80551f'); shape(k, curve([[-6, -146, 1], [0, -164, 1], [6, -146, 1]]), { fill: '#f0dca0', lw: 1.8, edge: 3 }); }, s); }
 /** Indra's vajra: two-ended thunderbolt, held in the middle. */
 export function vajra(c, a = 0, s = 1) { at(c, 0, 0, a, k => { for (const d of [-1, 1]) { shape(k, curve([[-5, d * 7, 1], [-15, d * 18], [-12, d * 32], [0, d * 44, 1], [12, d * 32], [15, d * 18], [5, d * 7, 1]]), { fill: '#e2c66a', lw: 2, edge: 5 }); stroke(k, [[0, d * 10], [0, d * 40]], 1.6, '#8a5a24'); stroke(k, [[-6, d * 14], [-7, d * 28]], 1.1, '#8a5a24'); stroke(k, [[6, d * 14], [7, d * 28]], 1.1, '#8a5a24'); } shape(k, ell(0, 0, 7, 9), { fill: GOLD2, lw: 1.8, edge: 3 }); }, s); }
 /** Asura as one dark cut-out with ember eyes. Faces left. a1, a2: near and far upper-arm angles, up = positive. */
