@@ -12,10 +12,11 @@ OUT = os.path.join(ROOT, "state", "yt_insights.json")
 API = "https://api.upload-post.com/api"
 READER = "bigheadtales"   # profile used for public reads
 # channel slug -> (YouTube channel id, Upload-Post profile that is signed in to it, or None)
+# Order matters: on 22 Dec 2026 the watch-time quota ran out after about 30 videos, and Katha Kosh can also be read in vidIQ.
 CHANNELS = {
+    "big-head-tales": ("UCNGVk6ECF4cTVN47_NAYmCw", "bigheadtales"),
     "katha-kosh": ("UCJwexYUro-u_mJOxN5OLxcw", "default"),
     "kabhi-socha": ("UCwVPnnUMcs6--SWZMs6dfMA", None),
-    "big-head-tales": ("UCNGVk6ECF4cTVN47_NAYmCw", "bigheadtales"),
 }
 DEEP_POSTS = 40   # newest videos per channel asked for watch time (the live endpoint allows 100 per 5 minutes)
 
