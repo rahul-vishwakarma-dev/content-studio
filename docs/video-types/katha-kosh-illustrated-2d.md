@@ -127,7 +127,19 @@ New film: copy `productions/t4_n03_mandhata/` to `productions/<id>/`, write `scr
 Never report 1080p for a 512×910 file. The reference is 512×910; every delivered sample was 1080×1920.
 
 ## 16. Audio workflow
-`script.json` goes to the workflow "Storybook · voice", which commits `voice/` with word times. `mix.py` adds a light bed and soft effects, and `build.sh` puts the sound in the film. Cuts, captions and actions follow the word times, so a new voice means a new review of the film. Viraj (ElevenLabs) needs a paid plan: free keys are refused (checked 22 Dec 2026). Do not spend ElevenLabs credits on tests without approval.
+`script.json` goes to the workflow "Storybook · voice", which commits `voice/` with word times. `mix.py` adds the story's tune and soft effects to the standard below, and `build.sh` puts the sound in the film. Cuts, captions and actions follow the word times, so a new voice means a new review of the film. Viraj (ElevenLabs) needs a paid plan: free keys are refused (checked 22 Dec 2026). Do not spend ElevenLabs credits on tests without approval.
+
+**Sound standard (Rahul, 22 Dec 2026).** Every word must be easy to follow, and music is never picked at random.
+
+| What | Value |
+|---|---|
+| Tunes | Only the five in `assets/story_music/tracks.json`: calm, sorrow, wonder, mystery, brave. `sound.music` in `script.json` names the mood |
+| Voice | Brought to the same level in every film before mixing |
+| Music under speech / between lines | 24 dB / 20 dB below the voice, with 900 to 4000 Hz turned down |
+| Effects | 15 dB below the voice |
+| Finished film | -14 LUFS, true peak under -1 dB |
+
+`mix.py` measures the result and stops the build when a film misses the limits, so it can't be posted. Plucked strings (guitar, sitar, tanpura), shrill flutes and heavy drums are not allowed. A new tune: add it to `tracks.json` and push; the workflow "Storybook · music" buys it once (about 525 ElevenLabs credits for 42 s) and a listening model describes it in `check.json`.
 
 **Posting:** an episode file with the key `storybook` (see `episodes/held/README.md`); `run.py` renders and posts it.
 

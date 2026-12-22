@@ -34,18 +34,5 @@
  },
  "brave": {
   "error": "no listener answered"
- },
- "light": {
-  "instruments": [
-   "muted guitar",
-   "percussion",
-   "bass"
-  ],
-  "mood": "steady",
-  "plucked_strings": true,
-  "vocals": false,
-  "shrill_or_harsh": false,
-  "distracting_under_speech": 1,
-  "note": "A repetitive and steady rhythmic track featuring muted plucked strings and light percussion."
  }
 }

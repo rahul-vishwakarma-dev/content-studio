@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 TUNES = os.path.join(ROOT, "assets", "story_music")
 SR = 48000
 LEAD = 0.1  # the picture cuts this long before a line starts
-UNDER, PAUSE, FX = 21, 15, 15   # dB below the voice: music under speech, music between lines, effects
+UNDER, PAUSE, FX = 24, 20, 15   # the reel Rahul sent as the target (22 Dec 2026) has its music about 20 dB down between lines. dB below the voice: music under speech, music between lines, effects
 FINAL = -14.0                   # LUFS of the finished film
 
 
@@ -73,7 +73,7 @@ def tune(mood, n):
     while len(x) < n:                                            # a longer film: the tune starts again under its own ending
         x = np.concatenate([x[:-fade], x[-fade:] * ramp[::-1] + x[:fade] * ramp, x[fade:]])
     x = x[:n].copy(); x[:fade // 3] *= ramp[::3][:fade // 3]
-    low = lambda f: 1 / np.sqrt(1 + (90 / np.maximum(f, 1)) ** 6)
+    low = lambda f: 1 / np.sqrt(1 + (65 / np.maximum(f, 1)) ** 6)
     dip = lambda f: db(-8 * np.exp(-(np.log2(np.maximum(f, 1) / 1900) / 1.1) ** 2) - 12 / (1 + (5000 / np.maximum(f, 1)) ** 4))
     x = spectrum_gain(x, lambda f: low(f) * dip(f))
     body = np.sqrt(smooth(spectrum_gain(x, k_weight) ** 2, 3.0)); usual = np.median(body)
@@ -116,7 +116,7 @@ def check(voice, back, music, talk, lines, final):
     got = {"voice_over_music": round(level(voice, talk) - level(music, talk), 1), "voice_over_all": round(gap, 1), "voice_over_all_500_4000hz": round(clear, 1),
            "weakest_line": round(min(each), 1), "loudness": loud, "peak": peak}
     faults = [f"{k} is {got[k]}, needs {want}" for k, ok, want in (
-        ("voice_over_music", got["voice_over_music"] >= 19, "19 dB or more"), ("voice_over_all", gap >= 16, "16 dB or more"),
+        ("voice_over_music", got["voice_over_music"] >= 22, "22 dB or more"), ("voice_over_all", gap >= 17, "17 dB or more"),
         ("voice_over_all_500_4000hz", clear >= 18, "18 dB or more"), ("weakest_line", min(each) >= 11, "11 dB or more"),
         ("loudness", abs(loud - FINAL) <= 1, "-15 to -13 LUFS"), ("peak", peak <= -1, "-1 dB or less")) if not ok]
     return got, faults
@@ -164,7 +164,7 @@ def main(prod):
     json.dump({"frames": frames, "cuts": cuts, "lines": lines, "engine": timing["engine"]}, open(os.path.join(voice_dir, "track.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     final, trim = os.path.join(voice_dir, "mix.m4a"), 0.0
     for _ in range(3):   # the limiter takes a little loudness away, so set the level again until it fits
-        ffmpeg((voice + music + effects) * db(trim), "alimiter=limit=0.79:attack=4:release=80:level=false", ["-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "192k", final])
+        ffmpeg((voice + music + effects) * db(trim), "alimiter=limit=0.79:attack=4:release=80:level=false,pan=stereo|c0=c0|c1=c0", ["-ar", str(SR), "-c:a", "aac", "-b:a", "192k", final])
         got, faults = check(voice, music + effects, music, talk, lines, final)
         if abs(got["loudness"] - FINAL) <= 0.5: break
         trim += FINAL - got["loudness"]
