@@ -1,0 +1,14 @@
+01   meso_tablet 4.97s  149f  The first name of a person ever written down might not be a king's.
+02   meso_city 6.37s  191f  It's on a clay tablet from the city of Uruk, about five thousand two hundred years ago.
+03   meso_tablet 2.60s   78f  And the name on it is Kushim.
+04   meso_city 4.00s  120f  So who was Kushim? A great warrior? A priest?
+05   meso_city 3.23s   97f  No. The tablet is basically a receipt.
+06   meso_city 6.10s  183f  It records twenty-eight thousand and eighty-six measures of barley, over thirty-seven months.
+07   meso_city 3.53s  106f  That much barley was probably for brewing beer.
+08   meso_tablet 6.33s  190f  So the first name in history may belong to an accountant, keeping track of beer supplies.
+09   meso_city 6.13s  184f  There's a twist: some experts think Kushim wasn't a person at all, but a job title.
+10   meso_city 6.10s  183f  Either way, writing may have started not with poems or kings, but with keeping count.
+11   meso_city 3.37s  101f  Follow for more stories like this.
+total 49.4s 1483 frames  (ESTIMATED: no voice yet)
+
+all shots ok
