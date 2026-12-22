@@ -13,7 +13,7 @@ Hand-inked 2D cut-out storybook engine (Canvas 2D in headless Chromium). Separat
 Page units are 512 × 910. Every frame depends only on its number, so any frame can be rendered alone.
 
     node studio/storybook2d/render.mjs productions/shani_storybook_test /tmp/f --only 0,130,280   # stills
-    bash studio/storybook2d/build.sh productions/shani_storybook_test out reference_style_10s_silent
+    bash studio/storybook2d/build.sh productions/shani_storybook_test out reference_style_10s_iteration_02
 
 New film: copy `productions/shani_storybook_test/`, keep `index.html`, and write new shots and `CAPS` in `film.js`.
 On GitHub: the "Storybook · render sample (silent)" workflow.

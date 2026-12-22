@@ -7,30 +7,32 @@ import { shani, devotee, boy, SHANI } from '/studio/storybook2d/puppets.js';
 
 export const FPS = 30, FRAMES = 300;
 const S = +(new URLSearchParams(location.search).get('scale') || 1080 / W);
-const CUT1 = 3.4, CUT2 = 7.8, X2 = 0.2; // clean cut inside the same set, then a soft dissolve (half-length X2)
+const CUT1 = 3.4, CUT2 = 7.8, EPS = 1e-6; // both changes are clean cuts: no frame ever holds two shots
 const main = document.getElementById('c'); main.width = Math.round(W * S); main.height = Math.round(H * S);
-const C = main.getContext('2d'), alt = canvas(main.width, main.height), A = alt.getContext('2d');
-let stage, grade, night, deep, lit, autumn, blurPlant;
+const C = main.getContext('2d');
+let stage, grade, night, deep, lit, blurPlant;
 
 // ---- Shani's walk: feet are planted in world space; the bad (far) leg drags and the body dips over it ------------
-const SC = 0.86, STRIDE = 90, V0 = 69, STOP = 168, T1 = 6.43, TAIL = 0.7;
-function travel(t) { const q = -300 + V0 * Math.min(t, T1); if (t <= T1) return q; const rest = STOP - (-300 + V0 * T1), u = clamp((t - T1) / TAIL); return q + rest * (2 * u - u * u) * 1; }
+const SC = 0.86, STRIDE = 86, START = -300, V0 = 74, STOP = 158, T1 = 5.9, TAIL = 2 * (STOP - START - V0 * T1) / V0; // TAIL: eases to a halt with no speed jump
+function travel(t) { const q = START + V0 * Math.min(t, T1); if (t <= T1) return q; const u = clamp((t - T1) / TAIL); return q + (STOP - q) * (2 * u - u * u); }
+const PH0 = 0.07;
 function gait(t) {
-  const D = travel(t), X = D + 4.2 * (Math.sin(TAU * ((D - STOP) / STRIDE + 0.05)) - Math.sin(TAU * 0.05)), ph = (X - STOP) / STRIDE + 0.05, L = STRIDE / SC, GY = SHANI.groundY;
-  const foot = (off, s, lead, lift, drag) => { const u = frac(ph + off); if (u < s) return { x: lead - u * L, y: GY, a: 0, st: Math.sin(Math.PI * u / s) };
-    const v = (u - s) / (1 - s), e = v * v * (3 - 2 * v), from = lead - s * L; return { x: lerp(from, lead, e), y: GY - Math.sin(Math.PI * v) * lift, a: rad(drag ? 20 * Math.sin(Math.PI * Math.min(1, v * 1.15)) : 24 * Math.sin(Math.PI * Math.min(1, v * 1.6)) - 9 * Math.sin(Math.PI * clamp(v * 2 - 1))), st: 0 }; };
-  const near = foot(0, 0.66, 41, 21, false), far = foot(0.5, 0.56, 17, 7, true), w = Math.pow(far.st, 1.4), moving = 1 - ss(T1 + 0.2, T1 + TAIL, t), sw = Math.sin(TAU * ph);
-  return { X, pose: { hipY: -5 + 15 * w + near.st, lean: rad(-1 + 6.5 * w), headA: rad(-4.5 * w + 0.6 * Math.sin(t * 1.3)), sway: Math.sin(TAU * ph - 0.9) * (0.25 + 0.75 * moving), feet: { near, far },
-    armN: [rad(20 + 15 * sw * moving), rad(-14 + 20 * sw * moving)], armF: [rad(-36 + 9 * sw * moving), rad(-26 + 7 * sw * moving)], bow: rad(-2 - 6.5 * w) } };
+  const D = travel(t), X = D + 5.2 * (Math.sin(TAU * ((D - STOP) / STRIDE + PH0)) - Math.sin(TAU * PH0)), ph = (X - STOP) / STRIDE + PH0, L = STRIDE / SC, GY = SHANI.groundY;
+  // good leg (near): long stance, quick high swing. bad leg (far): short stance, slow swing with the toe scraping.
+  const foot = (off, s, lead, lift, drag) => { const u = frac(ph + off); if (u < s) return { x: lead - u * L, y: GY, a: 0, st: Math.sin(Math.PI * u / s), u: u / s };
+    const v = (u - s) / (1 - s), e = v * v * (3 - 2 * v), from = lead - s * L; return { x: lerp(from, lead, e), y: GY - Math.sin(Math.PI * v) * lift, a: rad(drag ? 27 * Math.sin(Math.PI * Math.min(1, v * 1.1)) : 24 * Math.sin(Math.PI * Math.min(1, v * 1.6)) - 9 * Math.sin(Math.PI * clamp(v * 2 - 1))), st: 0, u: 0 }; };
+  const near = foot(0, 0.68, 42, 24, false), far = foot(0.5, 0.52, 14, 5, true), moving = 1 - ss(T1 + 0.15, T1 + TAIL, t);
+  const w = far.st > 0 ? Math.pow(Math.sin(Math.PI * Math.pow(far.u, 0.72)), 1.3) : 0, sw = Math.sin(TAU * ph); // sharp drop onto the bad leg, slower recovery
+  return { X, pose: { hipY: -6 + 20 * w + near.st, lean: rad(-1.5 + 10 * w), headA: rad(-7.5 * w + 0.6 * Math.sin(t * 1.3)), sway: Math.sin(TAU * ph - 0.9) * (0.25 + 0.75 * moving), brow: -1.2 * w, feet: { near, far },
+    armN: [rad(22 + 13 * sw * moving - 6 * w), rad(-12 + 20 * sw * moving - 8 * w)], armF: [rad(-34 + 8 * sw * moving - 9 * w), rad(-25 + 6 * sw * moving - 3 * w)], bow: rad(-2 - 10 * w) } };
 }
 const drawShani = (g, s) => x => { x.translate(g.X, 655 - SHANI.groundY * s); x.scale(s, s); shani(x, g.pose); };
 
 // ---- set data ---------------------------------------------------------------------------------------------------
-const TX = 352, BO = [
-  [[334, 352], [290, 300], [200, 262], [60, 262], 27, 9], [[338, 350], [290, 270], [230, 210], [110, 170], 25, 7], [[344, 348], [320, 250], [290, 190], [250, 60], 24, 8], [[352, 348], [352, 250], [372, 160], [366, 20], 24, 9],
-  [[362, 348], [392, 260], [430, 190], [500, 120], 25, 9], [[368, 352], [410, 300], [470, 262], [600, 236], 27, 10], [[330, 356], [270, 320], [190, 300], [90, 306], 18, 6], [[232, 214], [200, 180], [180, 130], [120, 90], 13, 5]];
-const VL = { back: N.cluster([[120, 120, 110, 60, 20], [290, 60, 130, 60, 24], [440, 90, 110, 70, 20], [30, 200, 60, 40, 9]], 21, 50, 2), front: N.cluster([[50, 215, 80, 45, 15], [150, 185, 60, 45, 12], [110, 292, 70, 28, 10], [212, 268, 36, 42, 8], [240, 130, 50, 40, 9], [330, 100, 60, 45, 9], [430, 160, 45, 55, 10], [505, 260, 34, 50, 8], [560, 200, 50, 60, 9], [330, 200, 20, 16, 2]], 4, 47, 4) };
-const FORE = N.cluster([[40, 20, 60, 30, 9], [80, 62, 44, 34, 8], [8, 74, 34, 28, 6], [112, 112, 20, 16, 3]], 13, 62, 4);
+const TX = 352, VT = N.growTree({ seed: 58, leaf: 50, kids: 4, twigs: 6, len: [64, 128], limbs: [
+  [[342, 392], [312, 306], [214, 316], [92, 262], 34, 9], [[346, 386], [306, 276], [262, 244], [168, 142], 29, 8], [[352, 388], [336, 262], [372, 184], [318, 52], 30, 7], [[358, 386], [392, 272], [384, 214], [462, 118], 27, 7], [[362, 394], [404, 322], [470, 318], [598, 236], 33, 9], [[0, 0.42], [196, 256], [120, 246], [14, 196], 17, 5], [[4, 0.42], [470, 262], [508, 196], [590, 150], 15, 5], [[2, 0.45], [310, 180], [240, 120], [214, 28], 14, 5]],
+  keep: (x, y) => y < 330 - Math.max(0, 1 - Math.abs(x - 330) / 150) * 70 + 26 * Math.sin(x * 0.045) }) ;
+const FORE = N.growTree({ seed: 41, leaf: 60, kids: 4, twigs: 5, len: [44, 84], limbs: [[[-190, -60], [-110, -46], [-52, 4], [70, 26], 24, 6]], from: 0.42, keep: (x, y) => y < 128 && x < 100 });
 
 function village(c, t, cam, o) {
   const S0 = () => c.setTransform(S, 0, 0, S, 0, 0), view = p => { S0(); c.translate(W / 2, 480); c.scale(cam.z, cam.z); c.translate(-(256 + (cam.x - 256) * p), -480 + cam.y); };
@@ -42,13 +44,13 @@ function village(c, t, cam, o) {
   view(0.82); V.wall(c, -760, 900, 592, 634); V.house(c, -214, 634); V.house(c, -640, 634, 200, 104); V.well(c, 62, 634);
   view(1); V.ground(c, 632, '#65573f', '#2c261b'); V.pole(c, 96, 312, 640, t);
   for (let i = 0; i < 9; i++) diya(c, -455 + i * 56, 634, 0.72, t, i * 5 + 1, true);
-  N.drawLeaves(c, VL.back, deep, t, 0.7);
-  N.tree(c, { x: TX, top: 340, base: 652, wt: 62, wb: 122, boughs: BO, a: '#6e5c4b', b: '#42342a' });
+  N.foliageMass(c, VT.dabs, 'rgba(32,46,34,.5)'); N.drawLeaves(c, VT.back, deep, t, 0.7);
+  N.tree(c, { x: TX, top: 352, base: 652, wt: 64, wb: 84, grown: VT, a: '#6f5d4c', b: '#43352b' });
   V.trunkOffering(c, TX, 486, 34); V.crow(c, 446, 232, 0.8, t);
   V.shrine(c, 500, 650); V.plinth(c, 58, 640, 680, 356);
   for (const [x, y, l, k] of [[70, 262, 50, '#8e2f27'], [262, 150, 84, '#b58a32'], [470, 196, 64, '#8e2f27'], [340, 150, 58, '#b58a32']]) V.ribbonTie(c, x, y, l, k, t);
   V.bell(c, 150, 306, 62, 0.95, t); V.bell(c, 194, 292, 108, 1.05, t); V.bell(c, 24, 268, 84, 0.8, t);
-  N.drawLeaves(c, VL.front, night, t); N.berries(c, [[132, 322], [218, 306], [86, 318], [250, 196], [392, 172], [494, 304], [320, 218], [28, 250]], t, 8);
+  N.drawLeaves(c, VT.front, night, t); N.berries(c, VT.figs, t, 8);
   glow(c, 356, 640, 260, '255,190,96', 0.36); glow(c, 250, 665, 300, '255,180,86', 0.16);
   V.lampRow(c, 316, 548, 650, 6, 0.86, t, 30); 
   V.rangoli(c, 362, 786, 79); V.petals(c, 6, 40, 110, 480, 722, 830); for (const [x, y, s] of [[34, 716, 34], [128, 796, 40], [506, 800, 44], [-90, 700, 36], [-250, 730, 42], [-390, 705, 34]]) N.grass(c, x, y, s, '#3e4a2c', t, x);
@@ -61,8 +63,8 @@ function village(c, t, cam, o) {
   if (o.woman) {
     view(1); V.lampRow(c, 116, 176, 676, 2, 0.86, t, 60);
     // aarti-like offering, then palms joined at the chest
-    const j = ss(5.35, 6.0, t), a = (t - 3.4) * 2.1, off = [70 + 9 * Math.cos(a), -112 + 8 * Math.sin(a)], pr = [47, -118 + Math.sin(t * 1.6) * 0.8], hnd = [lerp(off[0], pr[0], j), lerp(off[1], pr[1], j)];
-    const bow = ss(5.5, 6.3, t), P = { hand: hnd, hand2: [hnd[0] + lerp(-5, 4, j), hnd[1] + lerp(9, 1, j)], ha: lerp(-0.5 + 0.12 * Math.sin(a), -1.45, j), headA: rad(1.5 * Math.sin(t * 1.1) + 8 * bow), blink: t > 5.75 || (t > 4.42 && t < 4.54), breathe: Math.sin(t * 2) * 0.8, braid: Math.sin(t * 1.2) * 1.5 };
+    const j = ss(5.0, 5.75, t), a = (t - 3.4) * 2.1, off = [84 + 7 * Math.cos(a), -124 + 6 * Math.sin(a)], pr = [50, -136 + Math.sin(t * 1.6) * 0.7], hnd = [lerp(off[0], pr[0], j), lerp(off[1], pr[1], j)];
+    const bow = ss(5.3, 6.1, t), P = { hand: hnd, hand2: [hnd[0] + lerp(-5, 4, j), hnd[1] + lerp(9, 1, j)], ha: lerp(-0.42 + 0.12 * Math.sin(a), -1.32, j), headA: rad(1.2 * Math.sin(t * 1.1) + 11 * bow), blink: t > 5.6 || (t > 4.42 && t < 4.54), breathe: Math.sin(t * 2) * 0.8, braid: Math.sin(t * 1.2) * 1.5 };
     stage.draw(c, x => { x.translate(W / 2, 480); x.scale(cam.z, cam.z); x.translate(-cam.x, -480 + cam.y); x.translate(272, 688); x.scale(0.98, 0.98); }, x => devotee(x, P), { halo: 0.85, warm: 0.22 });
     view(1); V.lampRow(c, 392, 470, 684, 2, 0.95, t, 80);
   }
@@ -81,52 +83,54 @@ function shot1(c, t) {
   const g = gait(t), z = lerp(1.16, 1.1, ss(0, 3, t)), sx = 172; // eased tracking keeps him left of centre
   const cx = -300 + V0 * t - sx / z + W / 2 / z + 4; village(c, t, { x: cx, y: lerp(46, 38, ss(0, 3, t)), z }, { woman: false });
   c.setTransform(S, 0, 0, S, 0, 0); // near bough, upper right, drifting faster than the set
-  c.save(); c.translate(452 - t * 26, 196 - t * 3); c.scale(-1, 1); c.translate(-60, 0); shape(c, ribbon([-190, -60], [-110, -40], [-40, 10], [96, 60], 30, 6), { fill: '#4a3b30', lw: 2.3 }); N.drawLeaves(c, FORE, night, t); N.berries(c, [[60, 92], [100, 118], [20, 98]], t, 3); c.restore();
+  c.save(); c.translate(452 - t * 26, 196 - t * 3); c.scale(-1, 1); c.translate(-60, 0); N.foliageMass(c, FORE.dabs, 'rgba(30,44,32,.5)'); N.drawLeaves(c, FORE.back, deep, t); for (const q of FORE.wood) shape(c, ribbon(...q), { fill: '#4a3b30', lw: 1.8, shade: 0 }); for (const q of FORE.twig) { c.strokeStyle = 'rgba(40,28,18,.8)'; c.lineWidth = 1.5; c.stroke(curve(q, false)); } N.drawLeaves(c, FORE.front, night, t); N.berries(c, FORE.figs, t, 3); c.restore();
   c.save(); c.drawImage(blurPlant, -110 - t * 14, 668, 460, 290); c.restore();
 }
-function shot2(c, t) { const u = ss(3.2, 8.2, t); village(c, t, { x: lerp(292, 254, u), y: lerp(2, -3, u), z: lerp(1.0, 1.045, u) }, { woman: true }); }
+function shot2(c, t) { const u = ss(3.2, 8.2, t); village(c, t, { x: lerp(230, 246, u), y: lerp(6, 0, u), z: lerp(0.965, 1.01, u) }, { woman: true }); }
 
 // ---- shot 3 -----------------------------------------------------------------------------------------------------
-const B3 = [[[292, 362], [230, 300], [130, 290], [-20, 296], 25, 8], [[296, 358], [250, 280], [190, 230], [120, 176], 23, 7], [[302, 356], [280, 270], [262, 210], [226, 130], 21, 7], [[310, 354], [308, 260], [330, 190], [334, 110], 22, 7], [[318, 356], [350, 280], [390, 230], [452, 150], 23, 7], [[324, 360], [370, 310], [430, 288], [540, 280], 25, 8], [[290, 368], [240, 336], [190, 316], [110, 322], 15, 5], [[326, 366], [370, 334], [410, 326], [480, 336], 14, 5]];
-const L3 = { back: N.cluster([[256, 130, 170, 60, 30], [90, 220, 110, 60, 20], [430, 220, 100, 60, 20]], 3, 38, 2), front: N.cluster([[60, 250, 78, 52, 25], [140, 185, 66, 48, 20], [232, 138, 66, 42, 19], [336, 134, 66, 40, 19], [430, 176, 58, 46, 18], [486, 262, 48, 58, 17], [110, 345, 46, 26, 9], [166, 300, 36, 30, 7], [448, 338, 34, 26, 6], [300, 246, 46, 26, 6], [380, 250, 30, 24, 4], [18, 310, 26, 30, 6]], 12, 41, 5), red: N.cluster([[88, 262, 10, 8, 1], [146, 366, 14, 6, 2], [150, 142, 10, 8, 1], [462, 302, 10, 8, 1]], 8, 42, 2) };
+const T3 = N.growTree({ seed: 7, leaf: 40, kids: 4, twigs: 7, len: [58, 120], tones: 5, limbs: [
+  [[298, 412], [264, 334], [176, 344], [38, 286], 31, 8], [[301, 406], [254, 296], [196, 276], [70, 190], 27, 7], [[306, 408], [286, 290], [312, 214], [252, 104], 27, 6], [[311, 406], [342, 296], [338, 222], [446, 128], 25, 6], [[314, 412], [360, 334], [430, 344], [560, 268], 30, 8], [[0, 0.45], [130, 306], [60, 236], [-34, 226], 16, 5], [[4, 0.36], [430, 290], [470, 214], [560, 190], 15, 5], [[1, 0.6], [166, 200], [130, 160], [118, 100], 13, 4]],
+  keep: (x, y) => y < 372 - Math.max(0, 1 - Math.abs(x - 285) / 170) * 92 + 24 * Math.sin(x * 0.05 + 1) });
 function shot3(c, t) {
-  const u = ss(7.4, 10.6, t), z = lerp(1.0, 1.085, u), view = p => { c.setTransform(S, 0, 0, S, 0, 0); const k = 1 + (z - 1) * p; c.translate(256, 560); c.scale(k, k); c.translate(-256 + (u - 0.5) * 16 * (p - 0.8), -560); };
-  c.setTransform(S, 0, 0, S, 0, 0); N.sky(c, [[0, '#151c2a'], [0.22, '#22324a'], [0.5, '#484c5c'], [0.72, '#7a6a5b'], [1, '#947a58']]);
-  view(0.2); N.stars(c, t, 15, 55, 380); N.star8(c, 60, 74, 6); N.star8(c, 452, 60, 8); N.cloud(c, 474, 214, 0.7, t); N.cloud(c, 20, 200, 0.55, t); glow(c, 256, 470, 300, '205,164,112', 0.36);
-  view(0.45); N.hills(c, 512, '#2c3d5c', '#24344e', 4, 30, 'rgba(24,18,20,.85)');
-  c.fillStyle = 'rgba(150,170,190,.16)'; const r = rng(4); for (let i = 0; i < 20; i++) { const x = r() * 512, y = 548 + r() * 40, w = 14 + r() * 40; c.globalAlpha = 0.4 + 0.6 * noise(t * 0.7, i); c.fillRect(x, y, w, 1.2); } c.globalAlpha = 1;
-  N.hills(c, 594, '#25331f', '#2a3420', 9, 12, 'rgba(18,20,12,.7)');
-  view(1); V.ground(c, 606, '#5d5a35', '#39402a'); N.drawLeaves(c, L3.back, deep, t, 0.7);
-  N.tree(c, { x: 308, top: 352, base: 610, wt: 46, wb: 92, boughs: B3, a: '#8a7256', b: '#57432f', seed: 11 });
-  N.drawLeaves(c, L3.red, autumn, t); N.drawLeaves(c, L3.front, lit, t); N.berries(c, [[116, 302], [196, 252], [62, 372], [252, 222], [344, 228], [408, 268], [470, 318], [140, 400], [30, 268], [300, 208]], t, 5, 4.2);
-  // stone seat, roots, offering lamp
-  V.plinth(c, 112, 470, 622, 0); glow(c, 206, 585, 175, '255,204,124', 0.52); glow(c, 214, 560, 80, '255,226,170', 0.3);
-  c.save(); c.translate(212, 636); c.scale(1, 0.1); const q = c.createRadialGradient(0, 0, 0, 0, 0, 78); q.addColorStop(0, 'rgba(16,10,6,.6)'); q.addColorStop(1, 'rgba(16,10,6,0)'); c.fillStyle = q; c.fillRect(-80, -80, 160, 160); c.restore();
-  diya(c, 282, 624, 0.8, t, 3); diya(c, 128, 626, 0.62, t, 12);
+  const u = ss(7.2, 10.8, t), z = lerp(1.0, 1.06, u), view = p => { c.setTransform(S, 0, 0, S, 0, 0); const k = 1 + (z - 1) * p; c.translate(256, 580); c.scale(k, k); c.translate(-256 + (u - 0.5) * 18 * (p - 0.8), -580); };
+  c.setTransform(S, 0, 0, S, 0, 0); N.sky(c, [[0, '#101722'], [0.25, '#1a2738'], [0.52, '#323b4b'], [0.74, '#525257'], [1, '#6b6153']]);
+  view(0.2); N.stars(c, t, 15, 55, 400); N.star8(c, 40, 60, 6); N.star8(c, 470, 46, 7); glow(c, 230, 520, 330, '150,136,120', 0.3);
+  // far ridge, lake, near bank: each paler with distance
+  view(0.4); N.hills(c, 528, '#33445c', '#2b3a50', 4, 34, 'rgba(24,22,28,.7)'); glow(c, 256, 566, 300, '120,136,152', 0.22);
+  c.fillStyle = 'rgba(160,178,196,.15)'; const r = rng(4); for (let i = 0; i < 22; i++) { const x = r() * 512, y = 566 + r() * 38, w = 14 + r() * 40; c.globalAlpha = 0.4 + 0.6 * noise(t * 0.7, i); c.fillRect(x, y, w, 1.2); } c.globalAlpha = 1;
+  view(0.6); N.hills(c, 610, '#1f2c22', '#253022', 9, 16, 'rgba(14,18,14,.7)');
+  view(1); V.ground(c, 622, '#45452e', '#20261a'); N.foliageMass(c, T3.dabs, 'rgba(34,50,30,.55)'); N.drawLeaves(c, T3.back, deep, t, 0.7);
+  N.tree(c, { x: 306, top: 372, base: 632, wt: 52, wb: 74, grown: T3, a: '#7d6850', b: '#493928', seed: 11 });
+  N.drawLeaves(c, T3.front, lit, t); N.berries(c, T3.figs, t, 5, 3.8);
+  // stone seat, then a wide soft halo behind the child
+  V.plinth(c, 126, 440, 640, 0); const pul = 1 + 0.03 * Math.sin(t * 1.5); glow(c, 208, 590, 250, '232,164,82', 0.34); glow(c, 208, 580, 128 * pul, '255,204,120', 0.6); glow(c, 208, 576, 66 * pul, '255,230,176', 0.42);
+  c.save(); c.translate(210, 652); c.scale(1, 0.1); const q = c.createRadialGradient(0, 0, 0, 0, 0, 62); q.addColorStop(0, 'rgba(16,10,6,.6)'); q.addColorStop(1, 'rgba(16,10,6,0)'); c.fillStyle = q; c.fillRect(-70, -70, 140, 140); c.restore();
+  diya(c, 268, 642, 0.62, t, 3); diya(c, 146, 643, 0.5, t, 12);
   const P = { breathe: Math.sin(t * 2.1) * 1.1, headA: rad(-3 + 5 * ss(8.5, 9.6, t) + Math.sin(t * 0.9)), blink: t > 9.16 && t < 9.28, lift: 2 * Math.sin(t * 0.9) };
-  stage.draw(c, x => { const k = z; x.translate(256, 560); x.scale(k, k); x.translate(-256 + (u - 0.5) * 3.2, -560); x.translate(208, 633); x.scale(1.14, 1.14); }, x => boy(x, P), { halo: 1, rgb: '255,212,138', warm: 0.1, cool: 0 });
-  view(1); V.petals(c, 17, 12, 60, 420, 660, 720); for (const [x, y, s] of [[70, 668, 30], [372, 672, 30], [440, 650, 34]]) N.grass(c, x, y, s, '#46552e', t, x);
-  view(1.1); N.motes(c, t, 71, 30, [20, 380, 500, 720], '240,238,160');
-  c.setTransform(S, 0, 0, S, 0, 0); const dk = c.createLinearGradient(0, 700, 0, 900); dk.addColorStop(0, 'rgba(8,11,6,0)'); dk.addColorStop(1, 'rgba(8,11,6,.8)'); c.fillStyle = dk; c.fillRect(0, 700, W, 210);
-  view(1.9); const f = (x, y, l, a, b, p, k = '#0a0d07') => N.frond(c, x, y, l, a, b, k, t, p, 6.4);
-  f(560, 770, 250, -2.45, -0.75, 1, '#18210f'); f(-50, 760, 210, -0.95, 0.7, 2, '#18210f');
-  f(420, 850, 250, -1.95, -1.15, 3); f(540, 820, 270, -2.1, -0.9, 4); f(470, 870, 210, -1.45, 0.8, 5); f(400, 880, 190, -2.35, -0.9, 6); f(540, 890, 230, -2.6, -0.5, 7);
-  f(20, 850, 215, -1.25, -0.8, 8); f(70, 870, 190, -0.95, 0.9, 9); f(-20, 830, 220, -1.0, 0.85, 10); f(110, 890, 150, -1.5, -0.8, 11); f(10, 890, 190, -0.7, 0.6, 12); f(60, 910, 200, -1.45, -0.5, 13); f(150, 930, 170, -1.2, 0.8, 14); f(330, 930, 170, -1.9, -0.8, 15); f(500, 920, 230, -1.75, -0.7, 16); f(-10, 900, 230, -1.35, 0.6, 17);
+  stage.draw(c, x => { x.translate(256, 580); x.scale(z, z); x.translate(-256 + (u - 0.5) * 3.6, -580); x.translate(208, 650); x.scale(0.82, 0.82); }, x => boy(x, P), { halo: 0.95, rgb: '255,206,126', warm: 0.12, cool: 0 });
+  view(1); V.petals(c, 17, 10, 60, 420, 676, 730); for (const [x, y, s] of [[64, 680, 28], [386, 684, 28], [452, 664, 34]]) N.grass(c, x, y, s, '#3a472a', t, x);
+  view(1.1); N.motes(c, t, 71, 26, [20, 400, 500, 720], '240,226,150');
+  // foreground vegetation in two depths; the nearest fronds run off the bottom of the frame
+  const f = (x, y, l, a, b, p, w, k) => N.frond(c, x, y, l, a, b, k, t, p, w), M = '#17201a', K = '#070a08';
+  view(1.6); f(590, 806, 300, -2.35, -0.7, 1, 6, M); f(-96, 806, 280, -0.85, 0.65, 2, 6, M); f(540, 830, 330, -1.95, -0.8, 21, 6, M); f(-60, 850, 290, -1.25, 0.6, 22, 6, M);
+  c.setTransform(S, 0, 0, S, 0, 0); const dk = c.createLinearGradient(0, 730, 0, 900); dk.addColorStop(0, 'rgba(7,10,9,0)'); dk.addColorStop(1, 'rgba(7,10,9,.88)'); c.fillStyle = dk; c.fillRect(0, 730, W, 180);
+  view(2.3); f(470, 930, 320, -1.75, -1.1, 3, 9, K); f(580, 880, 330, -2.2, -0.75, 4, 9, K); f(520, 950, 300, -1.45, 0.7, 5, 9, K); f(440, 960, 260, -1.95, -0.5, 6, 8, K); f(600, 940, 360, -2.0, -0.6, 7, 9, K);
+  f(30, 930, 300, -1.4, 1.0, 8, 9, K); f(-60, 890, 320, -0.95, 0.75, 9, 9, K); f(-20, 960, 310, -1.65, -0.6, 10, 9, K); f(70, 970, 260, -1.2, 0.5, 11, 8, K); f(-80, 950, 350, -1.15, 0.55, 12, 9, K);
 }
 
 const CAPS = [
-  { words: [['Why'], ['does'], ['Shani', 1], ['Dev', 1]], t0: -0.32, t1: 1.5, y: 134, per: 0.17 }, { words: [['Walk'], ['with'], ['a'], ['limp?', 1]], t0: 1.58, t1: 3.4, y: 134 },
-  { words: [['And'], ['those'], ['who'], ['worship', 1]], t0: 3.54, t1: 4.9, y: 437 }, { words: [['On'], ['Saturdays,', 1]], t0: 4.98, t1: 5.9, y: 437 }, { words: [['Why'], ['does'], ['he'], ['spare', 1], ['them?']], t0: 6.0, t1: 7.78, y: 134 },
-  { words: [['The'], ['answer,', 1]], t0: 8.0, t1: 8.72, y: 690, size: 26 }, { words: [['Is'], ['an'], ['orphan', 1], ['boy.', 1]], t0: 8.8, t1: 10, y: 690, size: 26, hold: true }];
+  { words: [['Why'], ['does'], ['Shani', 1], ['Dev', 1]], t0: -0.2, t1: 1.56, y: 132 }, { words: [['Walk'], ['with'], ['a'], ['limp?', 1]], t0: 1.64, t1: 3.4, y: 132, cutOut: true },
+  { words: [['And'], ['those'], ['who'], ['worship', 1]], t0: 3.4, t1: 4.84, y: 132, cutIn: true }, { words: [['On'], ['Saturdays,', 1]], t0: 4.92, t1: 5.9, y: 132 }, { words: [['Why'], ['does'], ['he'], ['spare', 1], ['them?']], t0: 5.98, t1: 7.8, y: 132, size: 25, cutOut: true },
+  { words: [['The'], ['answer,', 1]], t0: 7.8, t1: 8.76, y: 722, size: 28, per: 0.1, cutIn: true }, { words: [['Is'], ['an'], ['orphan', 1], ['boy.', 1]], t0: 8.84, t1: 10, y: 722, size: 28, hold: true }];
 
 export function renderFrame(f) {
-  const t = f / FPS; const mix = (a, b, k) => { a(C, t); if (k > 0) { b(A, t); C.save(); C.setTransform(1, 0, 0, 1, 0, 0); C.globalAlpha = k; C.drawImage(alt, 0, 0); C.restore(); } };
-  if (t < CUT1 - 1e-6) shot1(C, t); else if (t < CUT2 - X2) shot2(C, t); else if (t < CUT2 + X2) mix(shot2, shot3, ss(CUT2 - X2, CUT2 + X2, t)); else shot3(C, t);
+  const t = f / FPS; (t < CUT1 - EPS ? shot1 : t < CUT2 - EPS ? shot2 : shot3)(C, t);
   grade.apply(C, f); C.setTransform(S, 0, 0, S, 0, 0); for (const k of CAPS) caption(C, t, k);
 }
 export async function init() {
   const ff = new FontFace('Cinzel', 'url(/fonts/Cinzel.ttf)', { weight: '400 900' }); document.fonts.add(await ff.load());
-  stage = new PuppetStage(S); grade = new Grade(S); night = N.leafSprites(N.NIGHT); deep = N.leafSprites(N.DEEP, 'rgba(90,100,50,.4)'); lit = N.leafSprites(N.LIT, 'rgba(236,226,130,.85)'); autumn = N.leafSprites(N.AUTUMN);
+  stage = new PuppetStage(S); grade = new Grade(S); night = N.leafSprites([...N.NIGHT, N.AUTUMN[1]]); deep = N.leafSprites(N.DEEP, 'rgba(90,100,50,.4)'); lit = N.leafSprites([...N.LIT, N.AUTUMN[0]], 'rgba(236,226,130,.7)');
   const p = canvas(420, 260), x = p.getContext('2d'); x.filter = 'blur(9px)'; const r = rng(2); for (let i = 0; i < 13; i++) { const a = -Math.PI / 2 + (i / 12 - 0.5) * 2.5, l = 90 + r() * 80; x.fillStyle = '#050403'; x.fill(ribbon([200, 250], [200 + Math.cos(a) * l * 0.4, 250 + Math.sin(a) * l * 0.6], [200 + Math.cos(a) * l * 0.8, 250 + Math.sin(a) * l * 0.95], [200 + Math.cos(a) * l * 1.2, 250 + Math.sin(a) * l * 0.95], 30, 5)); } blurPlant = p;
 }
 window.film = { init, renderFrame, FRAMES, FPS, gait };

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       production: { description: "Folder in productions/", default: shani_storybook_test }
-      name: { description: "Output file name", default: reference_style_10s_silent }
+      name: { description: "Output file name", default: reference_style_10s_iteration_02 }
       frames: { description: "Frame count (30 fps)", default: "300" }
   push:
     branches: ["claude/**"]
@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 15
     env:
       PRODUCTION: ${{ inputs.production || 'shani_storybook_test' }}
-      NAME: ${{ inputs.name || 'reference_style_10s_silent' }}
+      NAME: ${{ inputs.name || 'reference_style_10s_iteration_02' }}
       FRAMES: ${{ inputs.frames || '300' }}
       CHROME_PATH: /usr/bin/google-chrome
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
