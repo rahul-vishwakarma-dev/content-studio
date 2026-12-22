@@ -182,6 +182,7 @@ Shared checks: [quality-control.md](quality-control.md).
 | Failure | Solution |
 |---|---|
 | Confused with V6 | Use `storybook2d` only; no Blender, no big heads |
+| Hanging threads look like bars over faces | Clouds, sun and moon hang on thin black threads tied with a knot: use `threads()` or `hangDisc()` in `ink.js`, never your own lines. Clouds low in the frame have none |
 | Ghosting in a dissolve | Clean cut; both changes in the sample are cuts |
 | Tree looks like a pattern | Grow limbs at different heights, vary leaf size, tone and spacing |
 | Character changes between shots | One function per character, one scale constant |

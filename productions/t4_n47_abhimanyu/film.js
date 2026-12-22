@@ -1,5 +1,5 @@
 // "अभिमन्यु असल में किसका पुत्र था": Varchas, son of the Moon, born as Abhimanyu for sixteen years (Mahabharata, Adi Parva 67; Drona Parva).
-import { BLESS, BLUE, COOL, HIP, KNEEL, LOOKS, N, NAM, OPEN, RED, SAD, SHOCK, SIT, TAU, W, WARM, F, arrowOf, at, bank, bow, court, curve, dash, dots, dust, ell, field, figure, film, glow, heaven, lerp, lie, noise, petals, poly, rad, rays, scene, shape, sky, ss, step, stroke, talk, thing, viewer } from '/studio/storybook2d/play.js';
+import { BLESS, BLUE, COOL, HIP, KNEEL, LOOKS, N, NAM, OPEN, RED, SAD, SHOCK, SIT, TAU, W, WARM, F, arrowOf, at, bank, bow, court, curve, dash, dots, dust, ell, field, figure, film, glow, heaven, lerp, lie, noise, petals, poly, rad, rays, scene, shape, sky, ss, step, stroke, talk, thing, viewer, hangDisc } from '/studio/storybook2d/play.js';
 
 LOOKS.varchas = { ...LOOKS.chandra, w: 0.84, cloth: '#e6dcc0', hem: '#d9b13f', scarf: '#7f97b8', crown: 'king' };
 LOOKS.abhimanyu = { ...LOOKS.samba, skin: '#c99468', far: '#b27f56', cloth: '#d9a441', scarf: '#a8442f', w: 0.92 };
@@ -8,7 +8,7 @@ LOOKS.balak = { ...LOOKS.nachiketa, cloth: '#d9a441', scarf: '#a8442f', skin: '#
 LOOKS.mahar1 = { ...LOOKS.king, cloth: '#5d3a4a', scarf: '#8e2f27' }; LOOKS.mahar2 = { ...LOOKS.king, cloth: '#6d4a2c', scarf: '#3f4a5a', skin: '#b08058', far: '#9a6c46' }; LOOKS.mahar3 = { ...LOOKS.king, cloth: '#4a3a44', scarf: '#a8713c' };
 const JOYFUL = { hand: [60, -128], ha: rad(-70), hand2: [-56, -126], ha2: rad(-110), smile: 1 };
 
-const moon = (c, x, y, r) => { glow(c, x, y, r * 3.2, '226,230,236', 0.75); shape(c, ell(x, y, r), { fill: '#f3ecd4', lw: 2.4, shade: 0.25, edge: 12 }); for (const [a, b, s] of [[-0.3, -0.25, 0.2], [0.28, 0.3, 0.17], [0.15, -0.42, 0.12], [-0.36, 0.34, 0.13], [0.55, -0.1, 0.12]]) { c.fillStyle = 'rgba(150,140,120,.32)'; c.fill(ell(x + a * r, y + b * r, s * r)); } };
+const moon = (c, x, y, r) => { glow(c, x, y, r * 3.2, '226,230,236', 0.75); shape(c, ell(x, y, r), { fill: '#f3ecd4', lw: 2.4, shade: 0.25, edge: 12 }); for (const [a, b, s] of [[-0.3, -0.25, 0.2], [0.28, 0.3, 0.17], [0.15, -0.42, 0.12], [-0.36, 0.34, 0.13], [0.55, -0.1, 0.12]]) { c.fillStyle = 'rgba(150,140,120,.32)'; c.fill(ell(x + a * r, y + b * r, s * r)); } hangDisc(c, x, y, r); };
 /** The moon god's sky: a big moon over banks of cloud. */
 const moonland = (x = 256, y = 430, r = 120) => (c, v, t) => { sky(c, v, 'night', t, 860); v(0.4); moon(c, x, y, r); bank(c, v, t, 720, 0.6); bank(c, v, t, 800, 0.9); };
 const front = (c, { t, view }) => { view(1); for (const X of [20, 170, 340, 490]) N.cloud(c, X, 896, 1.6, t); N.motes(c, t, 31, 24, [20, 260, 500, 800], '226,232,240'); };

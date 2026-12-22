@@ -1,5 +1,5 @@
 // "सूर्य के सारथी के पैर क्यों नहीं हैं?": Aruna, Vinata and the two eggs (Mahabharata, Adi Parva 16). He opens and closes the film as its strongest figure.
-import { W, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, at } from '/studio/storybook2d/ink.js';
+import { W, TAU, lerp, ss, frac, rad, rng, noise, curve, poly, shape, stroke, dots, ell, at, hangDisc } from '/studio/storybook2d/ink.js';
 import { glow } from '/studio/storybook2d/light.js';
 import * as N from '/studio/storybook2d/nature.js';
 import * as V from '/studio/storybook2d/village.js';
@@ -16,7 +16,7 @@ const half = (c, cam, x, y, s, t, pose, o = {}) => thing(c, cam, x, y, s, k => {
   for (const [a, w, col] of [[0, 1, '#c4532a'], [1, 0.72, '#e08a4a'], [2, 0.42, '#f2bd76']]) { const f = 9 * Math.sin(t * 1.7 + a); shape(k, curve([[-52 * w, -206, 1], [-66 * w, -150], [-50 * w + f, -96], [-74 * w + f, -48], [-34 + f * 1.6, -6, 1], [-10 + f, -40], [18 + f, -14, 1], [30 * w + f, -62], [64 * w, -112], [54 * w, -206, 1]]), { fill: col, lw: a ? 1.4 : 2.6, edge: 10, line: a ? 'rgba(120,40,20,.5)' : undefined }); }
   k.save(); k.beginPath(); k.rect(-500, -900, 1000, 710); k.clip(); figure(k, LOOKS.aruna, pose); k.restore();
 }, { shadow: 0, ...DAWN, ...o });
-const sun = (c, x, y, r, t, k = 1) => { rays(c, x, y, t, k); glow(c, x, y, r * 3.2, '255,214,130', 0.8 * k); shape(c, ell(x, y, r), { fill: '#f2c04e', lw: 2.6, edge: 16 }); shape(c, ell(x, y, r * 0.8), { fill: '#f8dc8a', lw: 1.6, shade: 0 }); };
+const sun = (c, x, y, r, t, k = 1) => { rays(c, x, y, t, k); glow(c, x, y, r * 3.2, '255,214,130', 0.8 * k); shape(c, ell(x, y, r), { fill: '#f2c04e', lw: 2.6, edge: 16 }); shape(c, ell(x, y, r * 0.8), { fill: '#f8dc8a', lw: 1.6, shade: 0 }); hangDisc(c, x, y, r); };
 /** The sun's horses, one behind another. */
 const team = (c, cam, x, y, s, run, n = 3) => { for (let i = n - 1; i >= 0; i--) thing(c, cam, x + i * 30 * s, y - i * 20 * s, s, k => F.horse(k, run + i * 0.13, { coat: ['#f0e2c0', '#e6cf9c', '#d9b97c'][i % 3], mane: '#b8602f' }), { shadow: 0, ...WARM }); };
 /** Leafy shelter whose light goes through the seasons. */
