@@ -11,7 +11,7 @@
 | Opening hook | भगवान सामने आए, सब कुछ दिया, फिर भी ध्रुव पछताए! |
 | Narrative structure | Paradox, wound, tapas, boon, regret, meaning |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 32 s, 62 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 27 s, 62 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Everyone knows the pole star ending. The Bhagavata's next page, his regret, is r
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | भगवान सामने आए, सब कुछ दिया, फिर भी ध्रुव पछताए! | Small Dhruva walks away from a huge soft glow, head down, the pole star above him. | sky | 3% push-in on his face | पछताए |
-| 2 | 5.0 to 12.5 s | पाँच साल के ध्रुव को, सौतेली माँ ने पिता की गोद में बैठने नहीं दिया। | The throne from a child's height. A hand stops the boy at the step. | court | low slow push | गोद |
-| 3 | 12.5 to 17.0 s | वह जंगल गया, और छह महीने कठोर तप किया। | The boy stands on one spot while light and leaves around him change through seasons. | forest | still frame, light changes | छह महीने |
-| 4 | 17.0 to 21.0 s | भगवान विष्णु आए, और उसे अटल स्थान दिया। | Vishnu, large, bends to touch the boy's cheek with the conch. | forest | 2% push-in | अटल स्थान |
-| 5 | 21.0 to 26.5 s | लौटते हुए ध्रुव रोया, मैंने मोक्ष की जगह मान माँग लिया। | He opens his palm: a few broken grains of rice shine there like dull stars. | forest | push to the palm | मान माँग लिया |
-| 6 | 26.5 to 32.5 s | जैसे राजा मिले, और कोई टूटे चावल माँग ले। | The grains rise and become the night sky; one stays fixed. | sky | slow tilt up, hold 1.5 s | टूटे चावल |
+| 1 | 0.0 to 3.8 s | भगवान सामने आए, सब कुछ दिया, फिर भी ध्रुव पछताए! | Small Dhruva walks away from a huge soft glow, head down, the pole star above him. | sky | 3% push-in on his face | पछताए |
+| 2 | 3.8 to 9.6 s | पाँच साल के ध्रुव को, सौतेली माँ ने पिता की गोद में बैठने नहीं दिया। | The throne from a child's height. A hand stops the boy at the step. | court | low slow push | गोद |
+| 3 | 9.6 to 13.1 s | वह जंगल गया, और छह महीने कठोर तप किया। | The boy stands on one spot while light and leaves around him change through seasons. | forest | still frame, light changes | छह महीने |
+| 4 | 13.1 to 16.2 s | भगवान विष्णु आए, और उसे अटल स्थान दिया। | Vishnu, large, bends to touch the boy's cheek with the conch. | forest | 2% push-in | अटल स्थान |
+| 5 | 16.2 to 20.4 s | लौटते हुए ध्रुव रोया, मैंने मोक्ष की जगह मान माँग लिया। | He opens his palm: a few broken grains of rice shine there like dull stars. | forest | push to the palm | मान माँग लिया |
+| 6 | 20.4 to 26.8 s | जैसे राजा मिले, और कोई टूटे चावल माँग ले। | The grains rise and become the night sky; one stays fixed. | sky | slow tilt up, hold 1.5 s | टूटे चावल |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -80,7 +80,7 @@ Bhagavata Purana 4.8 to 4.9: six months of tapas, conch touched to the cheek, an
 ```bash
 # after productions/t4_48_dhruva/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_48_dhruva /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_48_dhruva out t4_48_dhruva 975
+bash studio/storybook2d/build.sh productions/t4_48_dhruva out t4_48_dhruva 805
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

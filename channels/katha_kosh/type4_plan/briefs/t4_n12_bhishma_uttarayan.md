@@ -11,18 +11,18 @@
 | Opening hook | बाणों पर लेटे भीष्म, अट्ठावन रातें मौत को रोके रहे! |
 | Narrative structure | Superhuman wait, boon, wait, teaching, the Sun turns |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 30 s, 58 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 25 s, 58 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | बाणों पर लेटे भीष्म, अट्ठावन रातें मौत को रोके रहे! | Bhishma's calm profile fills the lower frame on a bed of arrows, a low red sun behind. | battlefield | 3% push-in on his open eyes | अट्ठावन रातें |
-| 2 | 5.0 to 10.5 s | पिता से उन्हें वरदान मिला था, मृत्यु उनकी इच्छा से आएगी। | Memory: young Devavrata bows; his father's hand rests on his head. | river | 2% push-in | इच्छा से |
-| 3 | 10.5 to 16.5 s | वह गिरे, तब सूर्य दक्षिण की ओर था, इसलिए वे रुक गए। | The painted sun arc leans south; Bhishma watches it. | battlefield | slow pan along the arc | दक्षिण की ओर |
-| 4 | 16.5 to 20.5 s | उन रातों में, उन्होंने युधिष्ठिर को धर्म सिखाया। | Yudhishthira sits at his side by one lamp; Krishna stands behind. | battlefield | slow pull-out | धर्म |
-| 5 | 20.5 to 24.5 s | फिर सूर्य उत्तर की ओर मुड़ा, उत्तरायण आया। | The sun disc turns on its arc and warm light crosses the clouds. | sky | slow tilt up | उत्तरायण |
-| 6 | 24.5 to 30.5 s | और भीष्म ने, अपनी इच्छा से देह छोड़ दी। | Dawn over the field; the eyes close, one light rises to the sky. | battlefield | gentle pull-out, hold 1.5 s | अपनी इच्छा से |
+| 1 | 0.0 to 3.8 s | बाणों पर लेटे भीष्म, अट्ठावन रातें मौत को रोके रहे! | Bhishma's calm profile fills the lower frame on a bed of arrows, a low red sun behind. | battlefield | 3% push-in on his open eyes | अट्ठावन रातें |
+| 2 | 3.8 to 8.1 s | पिता से उन्हें वरदान मिला था, मृत्यु उनकी इच्छा से आएगी। | Memory: young Devavrata bows; his father's hand rests on his head. | river | 2% push-in | इच्छा से |
+| 3 | 8.1 to 12.7 s | वह गिरे, तब सूर्य दक्षिण की ओर था, इसलिए वे रुक गए। | The painted sun arc leans south; Bhishma watches it. | battlefield | slow pan along the arc | दक्षिण की ओर |
+| 4 | 12.7 to 15.8 s | उन रातों में, उन्होंने युधिष्ठिर को धर्म सिखाया। | Yudhishthira sits at his side by one lamp; Krishna stands behind. | battlefield | slow pull-out | धर्म |
+| 5 | 15.8 to 18.8 s | फिर सूर्य उत्तर की ओर मुड़ा, उत्तरायण आया। | The sun disc turns on its arc and warm light crosses the clouds. | sky | slow tilt up | उत्तरायण |
+| 6 | 18.8 to 25.3 s | और भीष्म ने, अपनी इच्छा से देह छोड़ दी। | Dawn over the field; the eyes close, one light rises to the sky. | battlefield | gentle pull-out, hold 1.5 s | अपनी इच्छा से |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -77,7 +77,7 @@ Mahabharata, Anushasana 167: 58 nights on the arrows, waiting for the northern c
 ```bash
 # after productions/t4_n12_bhishma_uttarayan/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n12_bhishma_uttarayan /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n12_bhishma_uttarayan out t4_n12_bhishma_uttarayan 915
+bash studio/storybook2d/build.sh productions/t4_n12_bhishma_uttarayan out t4_n12_bhishma_uttarayan 759
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

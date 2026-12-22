@@ -11,7 +11,7 @@
 | Opening hook | भाई को बचाने के लिए, इस पक्षी ने अपने पंख जला लिए! |
 | Narrative structure | Sacrifice, race, fall, long wait, service, return |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 64 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 64 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Sampati was a helper in the old script. He is now the hero, and the wings pay of
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | भाई को बचाने के लिए, इस पक्षी ने अपने पंख जला लिए! | Sampati spreads huge grey wings over smaller Jatayu; the wing edges glow gold. | sky | 3% push-in | पंख जला लिए |
-| 2 | 6.0 to 11.0 s | संपाती और जटायु, सूर्य तक उड़ने की होड़ लगा बैठे। | Two birds climb side by side through cloud layers. | sky | slow tilt up with them | सूर्य तक |
-| 3 | 11.0 to 16.5 s | जटायु झुलसने लगा, तो संपाती ने पंख फैलाकर उसे ढक लिया। | The sun disc fills the top of frame. One shadow falls over the other bird. | sky | still, light pulses | ढक लिया |
-| 4 | 16.5 to 22.5 s | पंख जल गए, और वह बरसों एक पर्वत पर अकेला पड़ा रहा। | Wingless shape on a ledge; seasons of haze pass behind him. | mountain | very slow pull-out | बरसों अकेला |
-| 5 | 22.5 to 28.5 s | फिर वानर सीता को खोजते आए, और उसने लंका का पता बताया। | Vanaras lean in. Sampati looks across the dark sea to a point of gold. | ocean | slow pan to the horizon | लंका का पता |
-| 6 | 28.5 to 33.5 s | उसी पल, उसके नए पंख निकल आए। | New red-gold feathers open one by one; the vanaras step back in wonder. He lifts off. | ocean | tilt up with him, hold 1.5 s | नए पंख |
+| 1 | 0.0 to 4.6 s | भाई को बचाने के लिए, इस पक्षी ने अपने पंख जला लिए! | Sampati spreads huge grey wings over smaller Jatayu; the wing edges glow gold. | sky | 3% push-in | पंख जला लिए |
+| 2 | 4.6 to 8.5 s | संपाती और जटायु, सूर्य तक उड़ने की होड़ लगा बैठे। | Two birds climb side by side through cloud layers. | sky | slow tilt up with them | सूर्य तक |
+| 3 | 8.5 to 12.7 s | जटायु झुलसने लगा, तो संपाती ने पंख फैलाकर उसे ढक लिया। | The sun disc fills the top of frame. One shadow falls over the other bird. | sky | still, light pulses | ढक लिया |
+| 4 | 12.7 to 17.3 s | पंख जल गए, और वह बरसों एक पर्वत पर अकेला पड़ा रहा। | Wingless shape on a ledge; seasons of haze pass behind him. | mountain | very slow pull-out | बरसों अकेला |
+| 5 | 17.3 to 21.9 s | फिर वानर सीता को खोजते आए, और उसने लंका का पता बताया। | Vanaras lean in. Sampati looks across the dark sea to a point of gold. | ocean | slow pan to the horizon | लंका का पता |
+| 6 | 21.9 to 27.6 s | उसी पल, उसके नए पंख निकल आए। | New red-gold feathers open one by one; the vanaras step back in wonder. He lifts off. | ocean | tilt up with him, hold 1.5 s | नए पंख |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -79,7 +79,7 @@ Valmiki Ramayana, Kishkindha 58 to 63: race to the Sun, wings burned while shiel
 ```bash
 # after productions/t4_54_sampati/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_54_sampati /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_54_sampati out t4_54_sampati 1005
+bash studio/storybook2d/build.sh productions/t4_54_sampati out t4_54_sampati 828
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

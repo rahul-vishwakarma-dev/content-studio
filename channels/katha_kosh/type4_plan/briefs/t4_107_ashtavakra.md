@@ -11,7 +11,7 @@
 | Opening hook | एक पिता ने बच्चे को जन्म से पहले ही श्राप दे दिया! |
 | Narrative structure | Impossible opening, wound, laughter reversed, rescue of the one who cursed |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 66 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 66 words, 6 shots (estimate, voice sets the final timing) |
 
 > The queued old-look episode keeps this slot. Use this brief for a remake, or if Rahul asks to hold the old version. A remake gets its own new date.
 
@@ -23,12 +23,12 @@ The old script ends on the cure. The stronger turn is that the cursed son saves 
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | एक पिता ने बच्चे को जन्म से पहले ही श्राप दे दिया! | Kahoda, large, stops reading and turns sharply to his seated wife, who covers her belly with both hands. | hermitage | 3% push-in | जन्म से पहले |
-| 2 | 6.0 to 12.5 s | बच्चे ने गर्भ से ही उनके वेद पाठ की गलती बता दी थी। | The manuscript leaves tremble. A soft amber glow pulses at the mother's sari. | hermitage | slow pan from manuscript to mother | गलती |
-| 3 | 12.5 to 17.0 s | बालक आठ जगह से टेढ़ा जन्मा, नाम पड़ा अष्टावक्र। | The boy walks away from camera with his staff, each step planted, the hut small behind him. | hermitage | slow follow | अष्टावक्र |
-| 4 | 17.0 to 23.0 s | पिता विद्वान वंदी से हारे, और जल में डुबो दिए गए थे। | Janaka's court. Vandin stands tall by the throne; a painted ripple of dark water moves behind him. | court | 2% push-in on Vandin | वंदी |
-| 5 | 23.0 to 28.0 s | उसी बालक ने भरी सभा में वंदी को हरा दिया। | Ashtavakra is small in the centre, one hand raised in calm argument. Vandin's head slowly bows. | court | pull-out to show the whole court | हरा दिया |
-| 6 | 28.0 to 34.5 s | जिसने श्राप दिया, बेटे ने उसी पिता को छुड़ा लिया। | Dawn. The father kneels to his son's height. The boy steps from the river standing straighter. | river | gentle push, hold 1.5 s | उसी पिता को |
+| 1 | 0.0 to 4.6 s | एक पिता ने बच्चे को जन्म से पहले ही श्राप दे दिया! | Kahoda, large, stops reading and turns sharply to his seated wife, who covers her belly with both hands. | hermitage | 3% push-in | जन्म से पहले |
+| 2 | 4.6 to 9.6 s | बच्चे ने गर्भ से ही उनके वेद पाठ की गलती बता दी थी। | The manuscript leaves tremble. A soft amber glow pulses at the mother's sari. | hermitage | slow pan from manuscript to mother | गलती |
+| 3 | 9.6 to 13.1 s | बालक आठ जगह से टेढ़ा जन्मा, नाम पड़ा अष्टावक्र। | The boy walks away from camera with his staff, each step planted, the hut small behind him. | hermitage | slow follow | अष्टावक्र |
+| 4 | 13.1 to 17.7 s | पिता विद्वान वंदी से हारे, और जल में डुबो दिए गए थे। | Janaka's court. Vandin stands tall by the throne; a painted ripple of dark water moves behind him. | court | 2% push-in on Vandin | वंदी |
+| 5 | 17.7 to 21.5 s | उसी बालक ने भरी सभा में वंदी को हरा दिया। | Ashtavakra is small in the centre, one hand raised in calm argument. Vandin's head slowly bows. | court | pull-out to show the whole court | हरा दिया |
+| 6 | 21.5 to 28.4 s | जिसने श्राप दिया, बेटे ने उसी पिता को छुड़ा लिया। | Dawn. The father kneels to his son's height. The boy steps from the river standing straighter. | river | gentle push, hold 1.5 s | उसी पिता को |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -81,7 +81,7 @@ Mahabharata Vana Parva: Kahoda's curse, Kahoda drowned after losing to Vandin, V
 ```bash
 # after productions/t4_107_ashtavakra/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_107_ashtavakra /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_107_ashtavakra out t4_107_ashtavakra 1035
+bash studio/storybook2d/build.sh productions/t4_107_ashtavakra out t4_107_ashtavakra 852
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

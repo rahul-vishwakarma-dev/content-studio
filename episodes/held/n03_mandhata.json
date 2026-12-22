@@ -49,6 +49,12 @@
    "en": "He will drink from me, said Indra. So he was named *Mandhata*.",
    "bg": "storybook",
    "cast": []
+  },
+  {
+   "text": "वही बालक बड़ा होकर, पूरी पृथ्वी का राजा बना।",
+   "en": "That child grew up to be *king of the whole earth*.",
+   "bg": "storybook",
+   "cast": []
   }
  ],
  "cta_title": "जय श्री हरि",
@@ -64,5 +70,5 @@
  "hand_checked": "2026-12-22",
  "cover_at": 1.0,
  "source": "https://sacred-texts.com/hin/m03/m03126.htm",
- "held_reason": "New look. Waits for the Viraj voice (Rahul chose the paid ElevenLabs Starter plan, 22 Dec 2026). To post it: voice it, review it, delete this line, check date and slot, and move the file to episodes/."
+ "held_reason": "New look, voice of Brian (Rahul, 22 Dec 2026). Waits for Rahul's answer about the ElevenLabs plan, because free-plan audio has no commercial licence. To post it: delete this line, check date and slot, and move the file to episodes/."
 }

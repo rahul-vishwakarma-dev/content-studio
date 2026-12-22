@@ -11,18 +11,18 @@
 | Opening hook | इंद्र का वज्र, एक ऋषि की हड्डियों से बना था! |
 | Narrative structure | Strange weapon, unbeatable enemy, unbearable request, yes, victory |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 29 s, 55 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 24 s, 55 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | इंद्र का वज्र, एक ऋषि की हड्डियों से बना था! | The vajra, large, turns slowly in Indra's hand; a sage's calm face shows in its light. | sky | 3% push-in to the weapon | हड्डियों से |
-| 2 | 5.0 to 10.0 s | वृत्रासुर को, कोई भी हथियार हरा नहीं पा रहा था। | Vritra's shape blocks half the sky; small gods lower broken weapons. | battlefield | slow tilt up | वृत्रासुर |
-| 3 | 10.0 to 14.0 s | उपाय एक ही था, दधीचि ऋषि की हड्डियाँ। | Indra stands at the hut door, unable to speak. | hermitage | 2% push-in on Indra | दधीचि |
-| 4 | 14.0 to 18.0 s | देवता कैसे माँगते? पर दधीचि मुस्कुराकर मान गए। | The old sage smiles, sets his staff aside and touches the ground. | hermitage | slow pan to his face | मुस्कुराकर |
-| 5 | 18.0 to 22.0 s | उन्होंने ध्यान में बैठकर, अपनी देह छोड़ दी। | He sits by the river of light; the lamp flame grows steady, then rises. | hermitage | still, only light moves | देह छोड़ दी |
-| 6 | 22.0 to 29.0 s | उसी वज्र से वृत्र हारा, और दधीचि सबसे बड़े दानी कहलाए। | One clean line of light parts the dark sky; morning over a quiet hut. | sky | slow pull-out, hold 1.5 s | सबसे बड़े दानी |
+| 1 | 0.0 to 3.8 s | इंद्र का वज्र, एक ऋषि की हड्डियों से बना था! | The vajra, large, turns slowly in Indra's hand; a sage's calm face shows in its light. | sky | 3% push-in to the weapon | हड्डियों से |
+| 2 | 3.8 to 7.7 s | वृत्रासुर को, कोई भी हथियार हरा नहीं पा रहा था। | Vritra's shape blocks half the sky; small gods lower broken weapons. | battlefield | slow tilt up | वृत्रासुर |
+| 3 | 7.7 to 10.8 s | उपाय एक ही था, दधीचि ऋषि की हड्डियाँ। | Indra stands at the hut door, unable to speak. | hermitage | 2% push-in on Indra | दधीचि |
+| 4 | 10.8 to 13.8 s | देवता कैसे माँगते? पर दधीचि मुस्कुराकर मान गए। | The old sage smiles, sets his staff aside and touches the ground. | hermitage | slow pan to his face | मुस्कुराकर |
+| 5 | 13.8 to 16.9 s | उन्होंने ध्यान में बैठकर, अपनी देह छोड़ दी। | He sits by the river of light; the lamp flame grows steady, then rises. | hermitage | still, only light moves | देह छोड़ दी |
+| 6 | 16.9 to 24.2 s | उसी वज्र से वृत्र हारा, और दधीचि सबसे बड़े दानी कहलाए। | One clean line of light parts the dark sky; morning over a quiet hut. | sky | slow pull-out, hold 1.5 s | सबसे बड़े दानी |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -77,7 +77,7 @@ Mahabharata, Vana Parva 100 (Ganguli): Dadhicha gives up his body willingly and 
 ```bash
 # after productions/t4_n16_dadhichi/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n16_dadhichi /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n16_dadhichi out t4_n16_dadhichi 870
+bash studio/storybook2d/build.sh productions/t4_n16_dadhichi out t4_n16_dadhichi 725
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

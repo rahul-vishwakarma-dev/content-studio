@@ -681,6 +681,13 @@
                          "picture": "A mother with her child at the rangoli; Shani passes far behind with his limp, no longer feared.",
                          "camera": "slow pull-out, hold 1.5 s",
                          "key_words_hi": "वचन"
+                    },
+                    {
+                         "set": "village",
+                         "line_hi": "मान्यता है, पिप्पलाद का नाम लेने से शनि की पीड़ा शांत होती है।",
+                         "picture": "Shani walks on under a calm evening sky; the village keeps its lamps.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "पीड़ा शांत"
                     }
                ],
                "facts": "Skanda Purana, Reva-khanda 42: Pippalada's angry look makes Saturn fall; he frees him on the condition that children up to sixteen are not tormented. Shiva Purana gives the same age limit. Name from the Pippala tree.",
@@ -753,6 +760,13 @@
                          "picture": "The gods stare; Agastya pats his belly, a calm half smile.",
                          "camera": "slow pull-out, hold 1.5 s",
                          "key_words_hi": "पच गया"
+                    },
+                    {
+                         "set": "ocean",
+                         "line_hi": "बरसों बाद गंगा जी धरती पर उतरीं, और समुद्र फिर भर गया।",
+                         "picture": "Ganga pours from the sky, the bare bed fills with waves, the fish swim again.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "गंगा जी"
                     }
                ],
                "facts": "Mahabharata, Vana Parva 105 (Ganguli): Agastya drinks the ocean, the gods slay the Kaleyas, and he says the water has been digested.",
@@ -825,6 +839,13 @@
                          "picture": "The child sits up on the king's lap like a small king, between both men.",
                          "camera": "slow pull-out, hold 1.5 s",
                          "key_words_hi": "मान्धाता"
+                    },
+                    {
+                         "set": "court",
+                         "line_hi": "वही बालक बड़ा होकर, पूरी पृथ्वी का राजा बना।",
+                         "picture": "The grown king stands above his land at sunrise.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "पृथ्वी राजा"
                     }
                ],
                "facts": "Mahabharata, Vana Parva 126 (Ganguli): the king drinks the consecrated jar, the son comes from his left side, Indra offers his forefinger, and the name comes from Indra's words.",
@@ -966,6 +987,13 @@
                          "picture": "The gold peak rises. Hanuman touches it with one hand, smiles, and flies on.",
                          "camera": "slow pull-out, hold 1.5 s",
                          "key_words_hi": "पिता का ऋण"
+                    },
+                    {
+                         "set": "ocean",
+                         "line_hi": "हनुमान जी ने उसे छूकर धन्यवाद दिया, और लंका की ओर उड़ चले।",
+                         "picture": "Hanuman lays a hand on the golden peak, then flies on to the moon.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "लंका"
                     }
                ],
                "facts": "Valmiki Ramayana, Sundara 1: winged mountains, Indra's vajra, Vayu hides Mainaka in the ocean, Mainaka offers rest and Hanuman only touches it.",
@@ -1036,6 +1064,13 @@
                          "picture": "Gold, horses and a crown appear in mist and fade as he shakes his head. Only the flame remains.",
                          "camera": "slow push to the flame, hold 1.5 s",
                          "key_words_hi": "यही ज्ञान"
+                    },
+                    {
+                         "set": "heaven",
+                         "line_hi": "उत्तर मिला, शरीर मिटता है, आत्मा कभी नहीं मरती।",
+                         "picture": "Teacher and pupil, the flame between them stays lit.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "आत्मा कभी"
                     }
                ],
                "facts": "Katha Upanishad 1.1: three nights without food, Yama's salutation and three boons, the third question refused and then answered.",
@@ -1251,6 +1286,13 @@
                          "picture": "She rises, opens the gate herself and bows. Hanuman's small shadow enters a golden city.",
                          "camera": "slow pull-out, hold 1.5 s",
                          "key_words_hi": "सीता को खोजो"
+                    },
+                    {
+                         "set": "lanka",
+                         "line_hi": "उसी रात अशोक वाटिका में, हनुमान जी ने माता सीता को खोज लिया।",
+                         "picture": "Sita sits under the Ashoka tree; Hanuman bows to her.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "माता सीता"
                     }
                ],
                "facts": "Valmiki Ramayana, Sundara 3: left fist, gently because she is a woman, Brahma's words, permission to enter.",
@@ -1324,6 +1366,13 @@
                          "picture": "Nriga bows to Krishna and rises in dawn light; the empty well stays behind.",
                          "camera": "gentle tilt up, hold 1.5 s",
                          "key_words_hi": "एक भूल"
+                    },
+                    {
+                         "set": "river",
+                         "line_hi": "श्रीकृष्ण के छूते ही श्राप मिटा, और नृग स्वर्ग चले गए।",
+                         "picture": "Free, he bows to Krishna and rises on a cloud.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "श्राप स्वर्ग"
                     }
                ],
                "facts": "Mahabharata, Anushasana (sacred-texts m13b035) and Bhagavata 10.64: one cow given twice, both brahmins refuse a hundred thousand cows, Krishna frees the lizard.",
@@ -1395,6 +1444,13 @@
                          "picture": "Shiva, large and gentle, moonlight and warm halo together. Parvati looks up; the snow stops.",
                          "camera": "slow pull-out, hold 1.5 s",
                          "key_words_hi": "स्वयं शिव"
+                    },
+                    {
+                         "set": "mountain",
+                         "line_hi": "पार्वती जी का तप सफल हुआ, और दोनों का विवाह हुआ।",
+                         "picture": "Shiva and Parvati together before the snow peaks.",
+                         "camera": "slow pull-out, then hold",
+                         "key_words_hi": "विवाह"
                     }
                ],
                "facts": "Shiva Purana, Parvati-khanda 26 to 28: Shiva as a brahmin student or elder criticises Shiva; Parvati refuses to listen; he reveals himself and asks where she will go.",

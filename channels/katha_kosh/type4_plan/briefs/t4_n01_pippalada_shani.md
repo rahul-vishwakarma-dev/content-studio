@@ -11,18 +11,19 @@
 | Opening hook | एक अनाथ बच्चे की नज़र से, शनिदेव आसमान से गिर पड़े! |
 | Narrative structure | Impossible fall, orphan, question, look, condition, comfort |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 64 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 33 s, 77 words, 7 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.5 s | एक अनाथ बच्चे की नज़र से, शनिदेव आसमान से गिर पड़े! | Shani, iteration 03 scale, rises from one knee on the ground, looking up in surprise at a small boy under the tree. | peepal | 3% push-in from Shani to the boy | शनिदेव गिर पड़े |
-| 2 | 5.5 to 11.5 s | वह बच्चा पीपल के नीचे अकेला पला था, इसलिए नाम पड़ा पिप्पलाद। | The boy sits small among huge roots and lifts a fallen fig. Leaves move like a roof. | peepal | slow tilt down the tree | पिप्पलाद |
-| 3 | 11.5 to 16.5 s | कहते हैं, उसके दुख का कारण, शनि की दशा थी। | An empty woman's shawl on the plinth in lamp light. The boy's face turns to the night sky. | peepal | 2% push-in | शनि की दशा |
-| 4 | 16.5 to 22.5 s | बच्चे ने क्रोध से आकाश को देखा, और शनि नीचे आ गिरे। | A blue-grey streak crosses the stars and falls behind the hills; every leaf shakes once. | sky | slow pan with the streak | क्रोध |
-| 5 | 22.5 to 27.5 s | पिप्पलाद बोले, सोलह साल तक किसी बच्चे को मत सताना। | The boy, still small and seated on the plinth, lifts one palm in front of large kneeling Shani. Village lamps behind them. | village | still frame, flames and cloth move | सोलह साल तक |
-| 6 | 27.5 to 33.5 s | शनिदेव ने वचन दिया, और उन्हें छोड़ दिया गया। | A mother with her child at the rangoli; Shani passes far behind with his limp, no longer feared. | village | slow pull-out, hold 1.5 s | वचन |
+| 1 | 0.0 to 4.2 s | एक अनाथ बच्चे की नज़र से, शनिदेव आसमान से गिर पड़े! | Shani, iteration 03 scale, rises from one knee on the ground, looking up in surprise at a small boy under the tree. | peepal | 3% push-in from Shani to the boy | शनिदेव गिर पड़े |
+| 2 | 4.2 to 8.8 s | वह बच्चा पीपल के नीचे अकेला पला था, इसलिए नाम पड़ा पिप्पलाद। | The boy sits small among huge roots and lifts a fallen fig. Leaves move like a roof. | peepal | slow tilt down the tree | पिप्पलाद |
+| 3 | 8.8 to 12.7 s | कहते हैं, उसके दुख का कारण, शनि की दशा थी। | An empty woman's shawl on the plinth in lamp light. The boy's face turns to the night sky. | peepal | 2% push-in | शनि की दशा |
+| 4 | 12.7 to 17.3 s | बच्चे ने क्रोध से आकाश को देखा, और शनि नीचे आ गिरे। | A blue-grey streak crosses the stars and falls behind the hills; every leaf shakes once. | sky | slow pan with the streak | क्रोध |
+| 5 | 17.3 to 21.2 s | पिप्पलाद बोले, सोलह साल तक किसी बच्चे को मत सताना। | The boy, still small and seated on the plinth, lifts one palm in front of large kneeling Shani. Village lamps behind them. | village | still frame, flames and cloth move | सोलह साल तक |
+| 6 | 21.2 to 24.6 s | शनिदेव ने वचन दिया, और उन्हें छोड़ दिया गया। | A mother with her child at the rangoli; Shani passes far behind with his limp, no longer feared. | village | slow pull-out, hold 1.5 s | वचन |
+| 7 | 24.6 to 32.6 s | मान्यता है, पिप्पलाद का नाम लेने से शनि की पीड़ा शांत होती है। | Shani walks on under a calm evening sky; the village keeps its lamps. | village | slow pull-out, then hold | पीड़ा शांत |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -77,7 +78,7 @@ Skanda Purana, Reva-khanda 42: Pippalada's angry look makes Saturn fall; he free
 ```bash
 # after productions/t4_n01_pippalada_shani/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n01_pippalada_shani /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n01_pippalada_shani out t4_n01_pippalada_shani 1005
+bash studio/storybook2d/build.sh productions/t4_n01_pippalada_shani out t4_n01_pippalada_shani 978
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

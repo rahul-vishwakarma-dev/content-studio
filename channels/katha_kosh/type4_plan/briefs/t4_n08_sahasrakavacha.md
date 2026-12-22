@@ -11,18 +11,18 @@
 | Opening hook | कर्ण जिस कवच के साथ जन्मा, वह हज़ार में से आखिरी था! |
 | Narrative structure | Mystery object, demon, slow war, escape, rebirth |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 64 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 64 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | कर्ण जिस कवच के साथ जन्मा, वह हज़ार में से आखिरी था! | A basket drifts at dawn; a small gold armour glows inside, large in the foreground. | river | 3% push-in to the glow | आखिरी कवच |
-| 2 | 6.0 to 10.5 s | कहते हैं, एक असुर के पास हज़ार कवच थे। | The asura in layer on layer of gold plates, ember eyes, 45% of frame. | battlefield | slow tilt up the armour | हज़ार कवच |
-| 3 | 10.5 to 15.5 s | एक कवच तोड़ने के लिए, बरसों का तप चाहिए था। | Two sages, Nara and Narayana: one sits in tapas while the other walks out to fight. | forest | slow pan from one to the other | बरसों का तप |
-| 4 | 15.5 to 21.0 s | नर और नारायण ने, बारी बारी नौ सौ निन्यानवे तोड़ दिए। | Plates lift off as rings of light, faster and faster, then one is left. | battlefield | still, rings fly | 999 |
-| 5 | 21.0 to 26.0 s | आखिरी कवच लेकर, वह सूर्यदेव की शरण में छिप गया। | A small shape vanishes into Surya's great disc. | sky | slow push into the light | सूर्यदेव |
-| 6 | 26.0 to 33.5 s | वही सूर्यपुत्र कर्ण बना, और वही कवच उसे अर्जुन से बचाता रहा। | Kunti sets the basket on the water; the reflection shows a grown warrior in gold. | river | tilt down to the reflection, hold 1.5 s | सूर्यपुत्र कर्ण |
+| 1 | 0.0 to 4.6 s | कर्ण जिस कवच के साथ जन्मा, वह हज़ार में से आखिरी था! | A basket drifts at dawn; a small gold armour glows inside, large in the foreground. | river | 3% push-in to the glow | आखिरी कवच |
+| 2 | 4.6 to 8.1 s | कहते हैं, एक असुर के पास हज़ार कवच थे। | The asura in layer on layer of gold plates, ember eyes, 45% of frame. | battlefield | slow tilt up the armour | हज़ार कवच |
+| 3 | 8.1 to 11.9 s | एक कवच तोड़ने के लिए, बरसों का तप चाहिए था। | Two sages, Nara and Narayana: one sits in tapas while the other walks out to fight. | forest | slow pan from one to the other | बरसों का तप |
+| 4 | 11.9 to 16.2 s | नर और नारायण ने, बारी बारी नौ सौ निन्यानवे तोड़ दिए। | Plates lift off as rings of light, faster and faster, then one is left. | battlefield | still, rings fly | 999 |
+| 5 | 16.2 to 20.0 s | आखिरी कवच लेकर, वह सूर्यदेव की शरण में छिप गया। | A small shape vanishes into Surya's great disc. | sky | slow push into the light | सूर्यदेव |
+| 6 | 20.0 to 27.6 s | वही सूर्यपुत्र कर्ण बना, और वही कवच उसे अर्जुन से बचाता रहा। | Kunti sets the basket on the water; the reflection shows a grown warrior in gold. | river | tilt down to the reflection, hold 1.5 s | सूर्यपुत्र कर्ण |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -78,7 +78,7 @@ Folk and regional tradition (for example the Malayalam Krishnarjuna-vijayam). No
 ```bash
 # after productions/t4_n08_sahasrakavacha/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n08_sahasrakavacha /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n08_sahasrakavacha out t4_n08_sahasrakavacha 1005
+bash studio/storybook2d/build.sh productions/t4_n08_sahasrakavacha out t4_n08_sahasrakavacha 828
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

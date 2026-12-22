@@ -21,8 +21,8 @@ KIND = {
     "parked": "Draft (parked episode). Brief revised for Type 4",
     "new": "Planned (new story). Brief ready for Type 4",
 }
-WORDS_PER_SECOND = 2.0
-END_HOLD = 1.5
+WORDS_PER_SECOND = 2.6  # Brian, measured with the pauses between lines
+END_HOLD = 3.0  # the last picture stays, so the ending lands
 
 
 def words(text):
@@ -88,10 +88,10 @@ def check(plan):
                 errors.append(f"{name}: slot used twice")
             group.add(order(film))
         count = sum(words(s["line_hi"]) for s in film["shots"])
-        if not 45 <= count <= 66:
-            errors.append(f"{name}: {count} words, must be 45 to 66")
-        if not 25 <= seconds(film) <= 35:
-            errors.append(f"{name}: about {seconds(film):.0f} s, must be 25 to 35")
+        if not 45 <= count <= 80:
+            errors.append(f"{name}: {count} words, must be 45 to 80")
+        if not 20 <= seconds(film) <= 35:
+            errors.append(f"{name}: about {seconds(film):.0f} s, must be 20 to 35")
         errors += [f"{name}: unknown puppet {c}" for c in film["cast"] if c not in plan["puppets"]]
         errors += [f"{name}: unknown set {s['set']}" for s in film["shots"] if s["set"] not in plan["sets"]]
         if not film["sources"]:

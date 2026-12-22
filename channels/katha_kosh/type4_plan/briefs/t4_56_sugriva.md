@@ -11,7 +11,7 @@
 | Opening hook | सुग्रीव को श्री राम की ताकत पर शक था! |
 | Narrative structure | Surprising doubt, reason, test one, test two, trust |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 32 s, 60 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 26 s, 60 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Friendship summary replaced by a scene with conflict: a frightened ally asks Ram
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 4.5 s | सुग्रीव को श्री राम की ताकत पर शक था! | Sugriva, close and worried, looks sideways at Ram, who stands calm and large beside him. | mountain | 3% push-in on Sugriva | शक था |
-| 2 | 4.5 to 10.5 s | भाई बालि इतना बलवान था, कि सुग्रीव उससे छिपकर जी रहे थे। | Bali's huge shadow passes over the cave mouth; Sugriva presses against the rock. | cave | slow pan with the shadow | बालि |
-| 3 | 10.5 to 14.0 s | उन्होंने राक्षस दुंदुभि का विशाल कंकाल दिखाया। | Wide shot. Sugriva points at pale ribs as large as a hill. | mountain | slow pull-out for scale | दुंदुभि |
-| 4 | 14.0 to 19.5 s | राम ने पैर के अँगूठे से उसे कोसों दूर फेंक दिया। | Ram's foot, one light push; the shape lifts into haze and is gone. Dust settles. | mountain | still, then a slow pan right | अँगूठे से |
-| 5 | 19.5 to 25.5 s | फिर एक ही बाण, सात साल के पेड़ों के पार निकल गया। | One line of light threads seven trunks in turn; leaves shiver one after another. | forest | long slow pan along the trees | सात पेड़ |
-| 6 | 25.5 to 31.5 s | सुग्रीव का डर टूटा, और मित्रता पक्की हो गई। | Sugriva bows; Ram lifts him by the shoulders beside a small fire. | mountain | gentle push, hold 1.5 s | मित्रता |
+| 1 | 0.0 to 3.5 s | सुग्रीव को श्री राम की ताकत पर शक था! | Sugriva, close and worried, looks sideways at Ram, who stands calm and large beside him. | mountain | 3% push-in on Sugriva | शक था |
+| 2 | 3.5 to 8.1 s | भाई बालि इतना बलवान था, कि सुग्रीव उससे छिपकर जी रहे थे। | Bali's huge shadow passes over the cave mouth; Sugriva presses against the rock. | cave | slow pan with the shadow | बालि |
+| 3 | 8.1 to 10.8 s | उन्होंने राक्षस दुंदुभि का विशाल कंकाल दिखाया। | Wide shot. Sugriva points at pale ribs as large as a hill. | mountain | slow pull-out for scale | दुंदुभि |
+| 4 | 10.8 to 15.0 s | राम ने पैर के अँगूठे से उसे कोसों दूर फेंक दिया। | Ram's foot, one light push; the shape lifts into haze and is gone. Dust settles. | mountain | still, then a slow pan right | अँगूठे से |
+| 5 | 15.0 to 19.6 s | फिर एक ही बाण, सात साल के पेड़ों के पार निकल गया। | One line of light threads seven trunks in turn; leaves shiver one after another. | forest | long slow pan along the trees | सात पेड़ |
+| 6 | 19.6 to 26.1 s | सुग्रीव का डर टूटा, और मित्रता पक्की हो गई। | Sugriva bows; Ram lifts him by the shoulders beside a small fire. | mountain | gentle push, hold 1.5 s | मित्रता |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -80,7 +80,7 @@ Valmiki Ramayana, Kishkindha 11 (skeleton moved with the toe, ten yojanas) and 1
 ```bash
 # after productions/t4_56_sugriva/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_56_sugriva /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_56_sugriva out t4_56_sugriva 945
+bash studio/storybook2d/build.sh productions/t4_56_sugriva out t4_56_sugriva 782
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

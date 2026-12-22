@@ -11,7 +11,7 @@
 | Opening hook | अभिमन्यु असल में चंद्रदेव के बेटे थे, इसीलिए सोलह साल ही जिए! |
 | Narrative structure | Shock fact, father's condition, birth, the cost, bittersweet return |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 64 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 64 words, 6 shots (estimate, voice sets the final timing) |
 
 > The queued old-look episode keeps this slot. Use this brief for a remake, or if Rahul asks to hold the old version. A remake gets its own new date.
 
@@ -23,12 +23,12 @@ The old script states the condition and then the death in one breath. The new on
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | अभिमन्यु असल में चंद्रदेव के बेटे थे, इसीलिए सोलह साल ही जिए! | Chandra fills 45% of the frame, one hand resting on the shoulder of a small glowing son; both turn their eyes down to the earth. | sky | 3% push-in on the two faces | सोलह साल |
-| 2 | 6.0 to 11.0 s | देवताओं ने कहा, अपने पुत्र वर्चस को धरती पर भेजिए। | Three gods in half shadow face Chandra. He draws the child behind his cloth in one small protective move. | heaven | slow pan left to right | वर्चस |
-| 3 | 11.0 to 17.0 s | चंद्रदेव बोले, भेजूँगा, पर सोलह साल से ज़्यादा दूर नहीं रह पाऊँगा। | Close on Chandra. He raises one hand, then lowers his eyes. The cool rim light dims slightly. | heaven | 2% push-in | सोलह साल से ज़्यादा |
-| 4 | 17.0 to 21.0 s | वही बालक अर्जुन के घर अभिमन्यु बनकर जन्मा। | Night palace. A cradle in lamp light with a crescent visible through the arch exactly above it. | court | slow tilt from moon to cradle | अभिमन्यु |
-| 5 | 21.0 to 27.0 s | सोलह की उम्र में वह अकेला चक्रव्यूह में उतरा, और वीरगति पाई। | Wide shot. Small Abhimanyu stands upright inside rings of dark shields that keep turning. He lifts his bow; no wound is shown. | battlefield | slow pull-out so the rings grow | अकेला |
-| 6 | 27.0 to 33.5 s | चाँद के पास लौटने का वादा उसी दिन पूरा हुआ। | A small light rises from the dark field to the moon. Chandra opens his arms. | sky | gentle tilt up, hold 1.5 s | वादा |
+| 1 | 0.0 to 4.6 s | अभिमन्यु असल में चंद्रदेव के बेटे थे, इसीलिए सोलह साल ही जिए! | Chandra fills 45% of the frame, one hand resting on the shoulder of a small glowing son; both turn their eyes down to the earth. | sky | 3% push-in on the two faces | सोलह साल |
+| 2 | 4.6 to 8.5 s | देवताओं ने कहा, अपने पुत्र वर्चस को धरती पर भेजिए। | Three gods in half shadow face Chandra. He draws the child behind his cloth in one small protective move. | heaven | slow pan left to right | वर्चस |
+| 3 | 8.5 to 13.1 s | चंद्रदेव बोले, भेजूँगा, पर सोलह साल से ज़्यादा दूर नहीं रह पाऊँगा। | Close on Chandra. He raises one hand, then lowers his eyes. The cool rim light dims slightly. | heaven | 2% push-in | सोलह साल से ज़्यादा |
+| 4 | 13.1 to 16.2 s | वही बालक अर्जुन के घर अभिमन्यु बनकर जन्मा। | Night palace. A cradle in lamp light with a crescent visible through the arch exactly above it. | court | slow tilt from moon to cradle | अभिमन्यु |
+| 5 | 16.2 to 20.8 s | सोलह की उम्र में वह अकेला चक्रव्यूह में उतरा, और वीरगति पाई। | Wide shot. Small Abhimanyu stands upright inside rings of dark shields that keep turning. He lifts his bow; no wound is shown. | battlefield | slow pull-out so the rings grow | अकेला |
+| 6 | 20.8 to 27.6 s | चाँद के पास लौटने का वादा उसी दिन पूरा हुआ। | A small light rises from the dark field to the moon. Chandra opens his arms. | sky | gentle tilt up, hold 1.5 s | वादा |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -82,7 +82,7 @@ Varchas, son of Soma, is born as Abhimanyu and Soma allows only sixteen years (M
 ```bash
 # after productions/t4_105_abhimanyu_chandra/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_105_abhimanyu_chandra /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_105_abhimanyu_chandra out t4_105_abhimanyu_chandra 1005
+bash studio/storybook2d/build.sh productions/t4_105_abhimanyu_chandra out t4_105_abhimanyu_chandra 828
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

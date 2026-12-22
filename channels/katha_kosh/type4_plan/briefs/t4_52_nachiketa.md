@@ -11,7 +11,7 @@
 | Opening hook | मृत्यु के देवता यमराज, एक बच्चे के सामने हाथ जोड़े खड़े थे! |
 | Narrative structure | Reversal of power, how he got there, wait, apology, the question no wealth could stop |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 31 s, 59 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 29 s, 68 words, 7 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,13 @@ The old hook is a summary. The new hook is a picture nobody expects: Death bowin
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | मृत्यु के देवता यमराज, एक बच्चे के सामने हाथ जोड़े खड़े थे! | Yama, 45% of frame, lowers his head and folds his hands before a small boy on the steps. | yamalok | 3% push-in from low angle | यमराज |
-| 2 | 6.0 to 12.0 s | पिता ने गुस्से में कह दिया था, जा, तुझे यमराज को दिया। | The father turns from the altar fire with a raised hand; the boy stands still with his bag. | hermitage | slow pan father to son | यमराज को देता हूँ |
-| 3 | 12.0 to 17.0 s | नचिकेता सचमुच यमलोक पहुँचा, और तीन रात भूखा इंतज़ार किया। | Tiny figure at a huge closed gate. Two lamps burn lower and lower to count three nights. | yamalok | very slow pull-out | तीन रात |
-| 4 | 17.0 to 21.0 s | यमराज लौटे, माफ़ी माँगी, और तीन वरदान दिए। | Yama kneels to offer a water pot. Three small flames rise over his palm. | yamalok | 2% push-in to the flames | तीन वरदान |
-| 5 | 21.0 to 25.5 s | बालक ने पूछा, मरने के बाद क्या होता है? | Close on the boy's calm face lit by the third flame. Yama's eyes widen. | yamalok | still frame | मरने के बाद? |
-| 6 | 25.5 to 31.0 s | धन और राज्य ठुकराकर, उसने यही ज्ञान लिया। | Gold, horses and a crown appear in mist and fade as he shakes his head. Only the flame remains. | heaven | slow push to the flame, hold 1.5 s | यही ज्ञान |
+| 1 | 0.0 to 4.6 s | मृत्यु के देवता यमराज, एक बच्चे के सामने हाथ जोड़े खड़े थे! | Yama, 45% of frame, lowers his head and folds his hands before a small boy on the steps. | yamalok | 3% push-in from low angle | यमराज |
+| 2 | 4.6 to 9.2 s | पिता ने गुस्से में कह दिया था, जा, तुझे यमराज को दिया। | The father turns from the altar fire with a raised hand; the boy stands still with his bag. | hermitage | slow pan father to son | यमराज को देता हूँ |
+| 3 | 9.2 to 13.1 s | नचिकेता सचमुच यमलोक पहुँचा, और तीन रात भूखा इंतज़ार किया। | Tiny figure at a huge closed gate. Two lamps burn lower and lower to count three nights. | yamalok | very slow pull-out | तीन रात |
+| 4 | 13.1 to 16.2 s | यमराज लौटे, माफ़ी माँगी, और तीन वरदान दिए। | Yama kneels to offer a water pot. Three small flames rise over his palm. | yamalok | 2% push-in to the flames | तीन वरदान |
+| 5 | 16.2 to 19.6 s | बालक ने पूछा, मरने के बाद क्या होता है? | Close on the boy's calm face lit by the third flame. Yama's eyes widen. | yamalok | still frame | मरने के बाद? |
+| 6 | 19.6 to 22.7 s | धन और राज्य ठुकराकर, उसने यही ज्ञान लिया। | Gold, horses and a crown appear in mist and fade as he shakes his head. Only the flame remains. | heaven | slow push to the flame, hold 1.5 s | यही ज्ञान |
+| 7 | 22.7 to 29.2 s | उत्तर मिला, शरीर मिटता है, आत्मा कभी नहीं मरती। | Teacher and pupil, the flame between them stays lit. | heaven | slow pull-out, then hold | आत्मा कभी |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -80,7 +81,7 @@ Katha Upanishad 1.1: three nights without food, Yama's salutation and three boon
 ```bash
 # after productions/t4_52_nachiketa/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_52_nachiketa /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_52_nachiketa out t4_52_nachiketa 930
+bash studio/storybook2d/build.sh productions/t4_52_nachiketa out t4_52_nachiketa 875
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

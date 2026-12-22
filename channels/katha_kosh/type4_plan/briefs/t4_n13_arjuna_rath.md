@@ -11,18 +11,18 @@
 | Opening hook | महाभारत जीतते ही, अर्जुन का रथ अपने आप जलकर राख हो गया! |
 | Narrative structure | Odd order, obedience, fire, explanation |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 32 s, 60 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 26 s, 60 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | महाभारत जीतते ही, अर्जुन का रथ अपने आप जलकर राख हो गया! | The great chariot burns in gold light; Arjuna, large in front, turns in shock. | battlefield | 3% push-in on Arjuna | राख हो गया |
-| 2 | 6.0 to 10.5 s | युद्ध खत्म हुआ, कृष्ण बोले, अर्जुन, पहले तुम उतरो। | Evening calm. Krishna holds the reins and points to the ground. | battlefield | 2% push-in | पहले तुम उतरो |
-| 3 | 10.5 to 14.5 s | रोज़ कृष्ण पहले उतरते थे, आज उलटा क्यों? | Arjuna steps down, puzzled, one hand still on the rail. | battlefield | slow pan down with him | उलटा क्यों? |
-| 4 | 14.5 to 19.5 s | फिर कृष्ण उतरे, और ध्वज से हनुमान भी चले गए। | Krishna's foot touches earth; Hanuman's golden shape lifts off the flag. | battlefield | slow tilt up the flag | हनुमान |
-| 5 | 19.5 to 23.0 s | उसी पल पूरा रथ भस्म हो गया। | Wheel, pole and rail break into embers and rise. | battlefield | still, embers rise | भस्म |
-| 6 | 23.0 to 31.5 s | कृष्ण बोले, ब्रह्मास्त्रों से यह कब का जल चुका था, बस मैं बैठा था। | Krishna's quiet face in ember light; Arjuna folds his hands. | battlefield | gentle push, hold 1.5 s | बस मैं बैठा था |
+| 1 | 0.0 to 4.6 s | महाभारत जीतते ही, अर्जुन का रथ अपने आप जलकर राख हो गया! | The great chariot burns in gold light; Arjuna, large in front, turns in shock. | battlefield | 3% push-in on Arjuna | राख हो गया |
+| 2 | 4.6 to 8.1 s | युद्ध खत्म हुआ, कृष्ण बोले, अर्जुन, पहले तुम उतरो। | Evening calm. Krishna holds the reins and points to the ground. | battlefield | 2% push-in | पहले तुम उतरो |
+| 3 | 8.1 to 11.2 s | रोज़ कृष्ण पहले उतरते थे, आज उलटा क्यों? | Arjuna steps down, puzzled, one hand still on the rail. | battlefield | slow pan down with him | उलटा क्यों? |
+| 4 | 11.2 to 15.0 s | फिर कृष्ण उतरे, और ध्वज से हनुमान भी चले गए। | Krishna's foot touches earth; Hanuman's golden shape lifts off the flag. | battlefield | slow tilt up the flag | हनुमान |
+| 5 | 15.0 to 17.7 s | उसी पल पूरा रथ भस्म हो गया। | Wheel, pole and rail break into embers and rise. | battlefield | still, embers rise | भस्म |
+| 6 | 17.7 to 26.1 s | कृष्ण बोले, ब्रह्मास्त्रों से यह कब का जल चुका था, बस मैं बैठा था। | Krishna's quiet face in ember light; Arjuna folds his hands. | battlefield | gentle push, hold 1.5 s | बस मैं बैठा था |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -74,7 +74,7 @@ Mahabharata, Shalya Parva 62: Arjuna dismounts first, the ape vanishes, the car 
 ```bash
 # after productions/t4_n13_arjuna_rath/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n13_arjuna_rath /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n13_arjuna_rath out t4_n13_arjuna_rath 945
+bash studio/storybook2d/build.sh productions/t4_n13_arjuna_rath out t4_n13_arjuna_rath 782
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

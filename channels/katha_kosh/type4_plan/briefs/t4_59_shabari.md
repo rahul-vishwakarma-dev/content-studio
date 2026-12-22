@@ -11,7 +11,7 @@
 | Opening hook | इस जंगल के फूल मुरझाते नहीं थे, क्योंकि वे पसीने से बने थे! |
 | Narrative structure | Wonder, origin, promise, lifelong wait, arrival |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 66 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 66 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Shabari's berries were already told in episode 06. This brief uses a detail of t
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | इस जंगल के फूल मुरझाते नहीं थे, क्योंकि वे पसीने से बने थे! | White flowers glow, large in front. Behind them old Shabari touches one petal. | forest | 3% push-in through the flowers | पसीने से |
-| 2 | 6.5 to 12.0 s | मतंग ऋषि के शिष्य, गुरु के लिए भारी बोझ ढोते थे। | Three disciples walk uphill with firewood; drops shine on their foreheads. | forest | follow pan | शिष्य |
-| 3 | 12.0 to 17.0 s | उनके पसीने की बूँदें जहाँ गिरीं, वहाँ फूल खिल गए। | A drop meets the soil and a white flower opens in one slow move. | forest | slow tilt down to the ground | बूँदें |
-| 4 | 17.0 to 22.5 s | जाते हुए गुरु ने शबरी से कहा, राम यहाँ ज़रूर आएँगे। | The old sage fades into altar light. Young Shabari bows alone. | hermitage | 2% push-in | राम आएँगे |
-| 5 | 22.5 to 27.5 s | शबरी बूढ़ी हो गईं, पर हर दिन राह सजाती रहीं। | Same frame and same hut; her hair is now white, the path lined with fresh petals. | hermitage | matched frame, clean cut | हर दिन |
-| 6 | 27.5 to 34.5 s | एक दिन राम आए, और शबरी ने उन्हें वही फूल दिखाए। | Ram and Lakshman stand among the flowers. Shabari, small and radiant, points to them. | forest | slow pull-out, hold 1.5 s | राम आए |
+| 1 | 0.0 to 5.0 s | इस जंगल के फूल मुरझाते नहीं थे, क्योंकि वे पसीने से बने थे! | White flowers glow, large in front. Behind them old Shabari touches one petal. | forest | 3% push-in through the flowers | पसीने से |
+| 2 | 5.0 to 9.2 s | मतंग ऋषि के शिष्य, गुरु के लिए भारी बोझ ढोते थे। | Three disciples walk uphill with firewood; drops shine on their foreheads. | forest | follow pan | शिष्य |
+| 3 | 9.2 to 13.1 s | उनके पसीने की बूँदें जहाँ गिरीं, वहाँ फूल खिल गए। | A drop meets the soil and a white flower opens in one slow move. | forest | slow tilt down to the ground | बूँदें |
+| 4 | 13.1 to 17.3 s | जाते हुए गुरु ने शबरी से कहा, राम यहाँ ज़रूर आएँगे। | The old sage fades into altar light. Young Shabari bows alone. | hermitage | 2% push-in | राम आएँगे |
+| 5 | 17.3 to 21.2 s | शबरी बूढ़ी हो गईं, पर हर दिन राह सजाती रहीं। | Same frame and same hut; her hair is now white, the path lined with fresh petals. | hermitage | matched frame, clean cut | हर दिन |
+| 6 | 21.2 to 28.4 s | एक दिन राम आए, और शबरी ने उन्हें वही फूल दिखाए। | Ram and Lakshman stand among the flowers. Shabari, small and radiant, points to them. | forest | slow pull-out, hold 1.5 s | राम आए |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -79,7 +79,7 @@ Valmiki Ramayana, Aranya 73 (flowers from the sweat of Matanga's disciples that 
 ```bash
 # after productions/t4_59_shabari/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_59_shabari /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_59_shabari out t4_59_shabari 1035
+bash studio/storybook2d/build.sh productions/t4_59_shabari out t4_59_shabari 852
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

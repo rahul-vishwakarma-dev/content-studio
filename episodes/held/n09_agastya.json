@@ -49,6 +49,12 @@
    "en": "Give the water back, said the gods. It is already *digested*, said the sage!",
    "bg": "storybook",
    "cast": []
+  },
+  {
+   "text": "बरसों बाद गंगा जी धरती पर उतरीं, और समुद्र फिर भर गया।",
+   "en": "Ages later *Ganga* came down to earth, and filled the sea again.",
+   "bg": "storybook",
+   "cast": []
   }
  ],
  "cta_title": "हर हर महादेव",
@@ -64,5 +70,5 @@
  "hand_checked": "2026-12-22",
  "cover_at": 1.0,
  "source": "https://sacred-texts.com/hin/m03/m03105.htm",
- "held_reason": "New look. Waits for the Viraj voice (Rahul chose the paid ElevenLabs Starter plan, 22 Dec 2026). To post it: voice it, review it, delete this line, check date and slot, and move the file to episodes/."
+ "held_reason": "New look, voice of Brian (Rahul, 22 Dec 2026). Waits for Rahul's answer about the ElevenLabs plan, because free-plan audio has no commercial licence. To post it: delete this line, check date and slot, and move the file to episodes/."
 }

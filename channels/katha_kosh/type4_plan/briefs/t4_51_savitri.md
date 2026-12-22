@@ -11,7 +11,7 @@
 | Opening hook | सावित्री को पता था, उनके पति किस दिन मरेंगे, फिर भी विवाह किया! |
 | Narrative structure | Dread with a date, countdown, pursuit, boons, trap closes |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Tells the viewer the date at the start so every shot counts down to it. Adds the
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | सावित्री को पता था, उनके पति किस दिन मरेंगे, फिर भी विवाह किया! | Savitri, large, watches Satyavan chop wood; one dry leaf falls between them. | forest | 3% push-in on her eyes | किस दिन मरेंगे |
-| 2 | 6.5 to 11.0 s | ठीक एक साल बाद, सत्यवान जंगल में गिर पड़े। | The same tree now bare. He rests his head in her lap; the axe lies flat. | forest | slow tilt down | एक साल बाद |
-| 3 | 11.0 to 15.5 s | यमराज प्राण लेकर चले, सावित्री पीछे पीछे चल पड़ीं। | Yama walks into mist carrying a small thread of light. Savitri follows, foot after planted foot. | forest | follow pan | पीछे पीछे |
-| 4 | 15.5 to 21.0 s | प्रसन्न होकर यम बोले, पति के प्राण छोड़, कुछ भी माँगो। | Yama turns, very tall; she folds her hands without lowering her eyes. | yamalok | 2% push-in | कुछ भी माँगो |
-| 5 | 21.0 to 26.5 s | उन्होंने ससुर की आँखें माँगीं, राज्य माँगा, फिर सौ पुत्र माँगे। | Three lights appear one after another over Yama's palm. On the third, his expression changes. | yamalok | still, lights rise | सौ पुत्र |
-| 6 | 26.5 to 34.0 s | पति के बिना सौ पुत्र कैसे? यमराज हार गए, सत्यवान जी उठे। | Dawn. Satyavan opens his eyes; new leaves open on the bare branch. | forest | slow pull-out, hold 1.5 s | यमराज हार गए |
+| 1 | 0.0 to 5.0 s | सावित्री को पता था, उनके पति किस दिन मरेंगे, फिर भी विवाह किया! | Savitri, large, watches Satyavan chop wood; one dry leaf falls between them. | forest | 3% push-in on her eyes | किस दिन मरेंगे |
+| 2 | 5.0 to 8.5 s | ठीक एक साल बाद, सत्यवान जंगल में गिर पड़े। | The same tree now bare. He rests his head in her lap; the axe lies flat. | forest | slow tilt down | एक साल बाद |
+| 3 | 8.5 to 11.9 s | यमराज प्राण लेकर चले, सावित्री पीछे पीछे चल पड़ीं। | Yama walks into mist carrying a small thread of light. Savitri follows, foot after planted foot. | forest | follow pan | पीछे पीछे |
+| 4 | 11.9 to 16.2 s | प्रसन्न होकर यम बोले, पति के प्राण छोड़, कुछ भी माँगो। | Yama turns, very tall; she folds her hands without lowering her eyes. | yamalok | 2% push-in | कुछ भी माँगो |
+| 5 | 16.2 to 20.4 s | उन्होंने ससुर की आँखें माँगीं, राज्य माँगा, फिर सौ पुत्र माँगे। | Three lights appear one after another over Yama's palm. On the third, his expression changes. | yamalok | still, lights rise | सौ पुत्र |
+| 6 | 20.4 to 28.0 s | पति के बिना सौ पुत्र कैसे? यमराज हार गए, सत्यवान जी उठे। | Dawn. Satyavan opens his eyes; new leaves open on the bare branch. | forest | slow pull-out, hold 1.5 s | यमराज हार गए |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -78,7 +78,7 @@ Mahabharata, Vana Parva 295 (Ganguli): she remembers Narada's words about the da
 ```bash
 # after productions/t4_51_savitri/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_51_savitri /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_51_savitri out t4_51_savitri 1020
+bash studio/storybook2d/build.sh productions/t4_51_savitri out t4_51_savitri 840
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

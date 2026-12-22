@@ -11,18 +11,19 @@
 | Opening hook | पहले पहाड़ों के पंख होते थे, और वे उड़ते थे! |
 | Narrative structure | Wonder, danger, punishment, one survivor, repayment |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 30 s, 58 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 30 s, 71 words, 7 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | पहले पहाड़ों के पंख होते थे, और वे उड़ते थे! | A huge mountain with painted wings glides over a tiny village. | sky | 3% push-in from below | पंख |
-| 2 | 5.0 to 9.5 s | वे जहाँ उतरते, वहाँ लोग डर से काँप उठते। | A shadow slides over the houses; lamps flicker, a mother looks up. | village | slow pan with the shadow | डर |
-| 3 | 9.5 to 14.5 s | तब इंद्र ने वज्र से, पहाड़ों के पंख काट दिए। | Indra raises the vajra; wings turn to drifting cloud and the mountains settle. | sky | still, one soft flash | वज्र |
-| 4 | 14.5 to 19.5 s | सिर्फ़ मैनाक बचा, वायुदेव ने उसे समुद्र में छिपा दिया। | Wind ribbons push one small winged peak under the waves. | ocean | slow tilt down below water | मैनाक |
-| 5 | 19.5 to 23.5 s | बरसों बाद, वायुपुत्र हनुमान समुद्र लाँघ रहे थे। | Hanuman crosses the moonlit sea, large, mace on the far shoulder. | ocean | follow pan | वायुपुत्र |
-| 6 | 23.5 to 30.5 s | मैनाक बाहर आया, आपके पिता का ऋण है, थोड़ा विश्राम कीजिए। | The gold peak rises. Hanuman touches it with one hand, smiles, and flies on. | ocean | slow pull-out, hold 1.5 s | पिता का ऋण |
+| 1 | 0.0 to 3.8 s | पहले पहाड़ों के पंख होते थे, और वे उड़ते थे! | A huge mountain with painted wings glides over a tiny village. | sky | 3% push-in from below | पंख |
+| 2 | 3.8 to 7.3 s | वे जहाँ उतरते, वहाँ लोग डर से काँप उठते। | A shadow slides over the houses; lamps flicker, a mother looks up. | village | slow pan with the shadow | डर |
+| 3 | 7.3 to 11.2 s | तब इंद्र ने वज्र से, पहाड़ों के पंख काट दिए। | Indra raises the vajra; wings turn to drifting cloud and the mountains settle. | sky | still, one soft flash | वज्र |
+| 4 | 11.2 to 15.0 s | सिर्फ़ मैनाक बचा, वायुदेव ने उसे समुद्र में छिपा दिया। | Wind ribbons push one small winged peak under the waves. | ocean | slow tilt down below water | मैनाक |
+| 5 | 15.0 to 18.1 s | बरसों बाद, वायुपुत्र हनुमान समुद्र लाँघ रहे थे। | Hanuman crosses the moonlit sea, large, mace on the far shoulder. | ocean | follow pan | वायुपुत्र |
+| 6 | 18.1 to 22.3 s | मैनाक बाहर आया, आपके पिता का ऋण है, थोड़ा विश्राम कीजिए। | The gold peak rises. Hanuman touches it with one hand, smiles, and flies on. | ocean | slow pull-out, hold 1.5 s | पिता का ऋण |
+| 7 | 22.3 to 30.3 s | हनुमान जी ने उसे छूकर धन्यवाद दिया, और लंका की ओर उड़ चले। | Hanuman lays a hand on the golden peak, then flies on to the moon. | ocean | slow pull-out, then hold | लंका |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -74,7 +75,7 @@ Valmiki Ramayana, Sundara 1: winged mountains, Indra's vajra, Vayu hides Mainaka
 ```bash
 # after productions/t4_n05_mainaka/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n05_mainaka /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n05_mainaka out t4_n05_mainaka 915
+bash studio/storybook2d/build.sh productions/t4_n05_mainaka out t4_n05_mainaka 909
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

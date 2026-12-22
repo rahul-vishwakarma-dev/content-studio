@@ -11,7 +11,7 @@
 | Opening hook | साँप और बिच्छू में ज़हर, शिव जी की हथेली से गिरा था! |
 | Narrative structure | Everyday question, world in danger, Shiva drinks, the spill, answer |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 33 s, 63 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 27 s, 63 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ The old script tells the best-known part only. The new angle answers an everyday
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | साँप और बिच्छू में ज़हर, शिव जी की हथेली से गिरा था! | Shiva, 45% of frame, cups a dark blue glow in his palm; one drop hangs from his fingers above a small snake. | mountain | 3% push-in on the drop | हथेली से गिरा |
-| 2 | 6.0 to 10.5 s | समुद्र मंथन में अमृत से पहले, हलाहल विष निकला। | The sea darkens and blue smoke climbs. Tiny gods and asuras drop the rope and back away. | ocean | slow tilt up with the smoke | हलाहल |
-| 3 | 10.5 to 16.0 s | संसार जलने लगा, तो सब शिव जी की शरण में आए। | Small figures with folded hands below Shiva's huge calm shape. | mountain | slow pull-out | शरण |
-| 4 | 16.0 to 21.0 s | शिव जी ने पूरा विष हथेली में समेटकर पी लिया। | He raises the palm. A blue band of light settles at his throat and stays. Parvati watches, steady. | mountain | 2% push-in to the throat | पी लिया |
-| 5 | 21.0 to 27.5 s | जो बूँदें छलक गईं, उन्हें साँप, बिच्छू और कुछ पौधों ने पी लिया। | Three drops fall on dark ground: a snake, a scorpion and a thorny plant each glow blue for a moment. | forest | pan across the three | बूँदें |
-| 6 | 27.5 to 33.0 s | ज़हर उनमें रह गया, और महादेव नीलकंठ कहलाए। | Shiva in profile under the crescent, throat blue, the snake now resting quietly around his neck. | mountain | gentle push, hold 1.5 s | नीलकंठ |
+| 1 | 0.0 to 4.6 s | साँप और बिच्छू में ज़हर, शिव जी की हथेली से गिरा था! | Shiva, 45% of frame, cups a dark blue glow in his palm; one drop hangs from his fingers above a small snake. | mountain | 3% push-in on the drop | हथेली से गिरा |
+| 2 | 4.6 to 8.1 s | समुद्र मंथन में अमृत से पहले, हलाहल विष निकला। | The sea darkens and blue smoke climbs. Tiny gods and asuras drop the rope and back away. | ocean | slow tilt up with the smoke | हलाहल |
+| 3 | 8.1 to 12.3 s | संसार जलने लगा, तो सब शिव जी की शरण में आए। | Small figures with folded hands below Shiva's huge calm shape. | mountain | slow pull-out | शरण |
+| 4 | 12.3 to 16.2 s | शिव जी ने पूरा विष हथेली में समेटकर पी लिया। | He raises the palm. A blue band of light settles at his throat and stays. Parvati watches, steady. | mountain | 2% push-in to the throat | पी लिया |
+| 5 | 16.2 to 21.2 s | जो बूँदें छलक गईं, उन्हें साँप, बिच्छू और कुछ पौधों ने पी लिया। | Three drops fall on dark ground: a snake, a scorpion and a thorny plant each glow blue for a moment. | forest | pan across the three | बूँदें |
+| 6 | 21.2 to 27.2 s | ज़हर उनमें रह गया, और महादेव नीलकंठ कहलाए। | Shiva in profile under the crescent, throat blue, the snake now resting quietly around his neck. | mountain | gentle push, hold 1.5 s | नीलकंठ |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -80,7 +80,7 @@ Bhagavata Purana 8.7: Shiva drinks Halahala; the drops that slipped were taken b
 ```bash
 # after productions/t4_49_neelkanth/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_49_neelkanth /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_49_neelkanth out t4_49_neelkanth 990
+bash studio/storybook2d/build.sh productions/t4_49_neelkanth out t4_49_neelkanth 817
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

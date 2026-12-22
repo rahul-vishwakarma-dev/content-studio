@@ -11,7 +11,7 @@
 | Opening hook | हनुमान जी के एक मुक्के से, लंका का अंत तय हो गया! |
 | Narrative structure | Threat, scale contrast, blow, unexpected relief, prophecy |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 66 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 33 s, 79 words, 7 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,13 @@ The prophecy used to be a footnote in the last line. Now the first line promises
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | हनुमान जी के एक मुक्के से, लंका का अंत तय हो गया! | Lankini, 45% of frame, bends down over a tiny Hanuman at her feet by the golden gate. | lanka | 3% push-in down to him | लंका का अंत |
-| 2 | 6.0 to 10.0 s | समुद्र पार करके, वे रात को लंका पहुँचे। | Moon path on the sea. A small figure lands on the rocks and looks up at far towers. | ocean | slow tilt up to the city | छोटे रूप में |
-| 3 | 10.0 to 15.0 s | नगर की रक्षक लंकिनी ने रोका, और पहला वार किया। | Her spear comes down across the gate. Torch flames lean with the movement. | lanka | slow pan along the spear | लंकिनी |
-| 4 | 15.0 to 21.0 s | हनुमान जी ने क्रोध नहीं किया, बाएँ हाथ से हल्का मुक्का मारा। | Hanuman's left arm, a short clean arc; dust jumps, then she sits down heavily, more stunned than hurt. | lanka | tiny 1% push, no shake | हल्का सा |
-| 5 | 21.0 to 29.0 s | गिरते ही ब्रह्मा जी का वचन याद आया, वानर हराए, तो लंका का अंत निकट है। | Memory in pale gold: Brahma speaks, a painted vanara shadow crosses the wall. | heaven | 2% push-in | अंत निकट है |
-| 6 | 29.0 to 34.5 s | उसने हाथ जोड़े, जाओ, सीता माता को खोजो। | She rises, opens the gate herself and bows. Hanuman's small shadow enters a golden city. | lanka | slow pull-out, hold 1.5 s | सीता को खोजो |
+| 1 | 0.0 to 4.6 s | हनुमान जी के एक मुक्के से, लंका का अंत तय हो गया! | Lankini, 45% of frame, bends down over a tiny Hanuman at her feet by the golden gate. | lanka | 3% push-in down to him | लंका का अंत |
+| 2 | 4.6 to 7.7 s | समुद्र पार करके, वे रात को लंका पहुँचे। | Moon path on the sea. A small figure lands on the rocks and looks up at far towers. | ocean | slow tilt up to the city | छोटे रूप में |
+| 3 | 7.7 to 11.5 s | नगर की रक्षक लंकिनी ने रोका, और पहला वार किया। | Her spear comes down across the gate. Torch flames lean with the movement. | lanka | slow pan along the spear | लंकिनी |
+| 4 | 11.5 to 16.2 s | हनुमान जी ने क्रोध नहीं किया, बाएँ हाथ से हल्का मुक्का मारा। | Hanuman's left arm, a short clean arc; dust jumps, then she sits down heavily, more stunned than hurt. | lanka | tiny 1% push, no shake | हल्का सा |
+| 5 | 16.2 to 22.3 s | गिरते ही ब्रह्मा जी का वचन याद आया, वानर हराए, तो लंका का अंत निकट है। | Memory in pale gold: Brahma speaks, a painted vanara shadow crosses the wall. | heaven | 2% push-in | अंत निकट है |
+| 6 | 22.3 to 25.4 s | उसने हाथ जोड़े, जाओ, सीता माता को खोजो। | She rises, opens the gate herself and bows. Hanuman's small shadow enters a golden city. | lanka | slow pull-out, hold 1.5 s | सीता को खोजो |
+| 7 | 25.4 to 33.4 s | उसी रात अशोक वाटिका में, हनुमान जी ने माता सीता को खोज लिया। | Sita sits under the Ashoka tree; Hanuman bows to her. | lanka | slow pull-out, then hold | माता सीता |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -79,7 +80,7 @@ Valmiki Ramayana, Sundara 3: left fist, gently because she is a woman, Brahma's 
 ```bash
 # after productions/t4_57_lankini/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_57_lankini /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_57_lankini out t4_57_lankini 1035
+bash studio/storybook2d/build.sh productions/t4_57_lankini out t4_57_lankini 1002
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.

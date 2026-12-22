@@ -11,18 +11,18 @@
 | Opening hook | चाँद हर महीने घटता है, क्योंकि उसे एक ससुर का श्राप लगा था! |
 | Narrative structure | Everyday sight, unfair husband, curse, fading, half mercy |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 32 s, 61 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 26 s, 61 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | चाँद हर महीने घटता है, क्योंकि उसे एक ससुर का श्राप लगा था! | Chandra, large, holds up a fading arm of light while the moon behind him thins. | sky | 3% push-in | ससुर का श्राप |
-| 2 | 6.5 to 10.5 s | दक्ष की सत्ताईस बेटियाँ चंद्रमा की पत्नियाँ थीं। | 27 lamps in a curve, each with a faint woman's face in the flame. | heaven | slow pan along the lamps | सत्ताईस |
-| 3 | 10.5 to 14.5 s | पर वह सिर्फ़ रोहिणी के पास रहते थे। | One lamp burns bright beside Chandra; the others dim. | heaven | 2% push-in to the bright lamp | रोहिणी |
-| 4 | 14.5 to 20.0 s | दुखी बेटियों की बात सुनकर, दक्ष ने क्षय का श्राप दिया। | Daksha raises his staff; silver drains from Chandra's cloth. | heaven | still, colour drains | क्षय |
-| 5 | 20.0 to 24.5 s | चंद्रमा ने समुद्र किनारे शिव जी की पूजा की। | A pale small Chandra kneels at a Shivling in the moonless surf. | ocean | slow pull-out | शिव जी |
-| 6 | 24.5 to 32.0 s | शिव बोले, पंद्रह दिन घटोगे, पंद्रह दिन बढ़ोगे। वही जगह सोमनाथ है। | Shiva's huge soft shape over the sea; the moon fills again above the shrine. | ocean | tilt up to the moon, hold 1.5 s | सोमनाथ |
+| 1 | 0.0 to 5.0 s | चाँद हर महीने घटता है, क्योंकि उसे एक ससुर का श्राप लगा था! | Chandra, large, holds up a fading arm of light while the moon behind him thins. | sky | 3% push-in | ससुर का श्राप |
+| 2 | 5.0 to 8.1 s | दक्ष की सत्ताईस बेटियाँ चंद्रमा की पत्नियाँ थीं। | 27 lamps in a curve, each with a faint woman's face in the flame. | heaven | slow pan along the lamps | सत्ताईस |
+| 3 | 8.1 to 11.2 s | पर वह सिर्फ़ रोहिणी के पास रहते थे। | One lamp burns bright beside Chandra; the others dim. | heaven | 2% push-in to the bright lamp | रोहिणी |
+| 4 | 11.2 to 15.4 s | दुखी बेटियों की बात सुनकर, दक्ष ने क्षय का श्राप दिया। | Daksha raises his staff; silver drains from Chandra's cloth. | heaven | still, colour drains | क्षय |
+| 5 | 15.4 to 18.8 s | चंद्रमा ने समुद्र किनारे शिव जी की पूजा की। | A pale small Chandra kneels at a Shivling in the moonless surf. | ocean | slow pull-out | शिव जी |
+| 6 | 18.8 to 26.5 s | शिव बोले, पंद्रह दिन घटोगे, पंद्रह दिन बढ़ोगे। वही जगह सोमनाथ है। | Shiva's huge soft shape over the sea; the moon fills again above the shrine. | ocean | tilt up to the moon, hold 1.5 s | सोमनाथ |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -77,7 +77,7 @@ Shiva Purana, Kotirudra: Daksha's curse of consumption for favouring Rohini; Shi
 ```bash
 # after productions/t4_n04_moon_somnath/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n04_moon_somnath /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n04_moon_somnath out t4_n04_moon_somnath 960
+bash studio/storybook2d/build.sh productions/t4_n04_moon_somnath out t4_n04_moon_somnath 794
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
