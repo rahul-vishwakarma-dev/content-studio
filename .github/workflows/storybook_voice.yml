@@ -23,7 +23,11 @@ jobs:
         with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q edge-tts requests numpy soundfile && (command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg))
+      - name: Install (ffmpeg from pip, because the apt mirror can hang for minutes)
+        timeout-minutes: 4
+        run: |
+          pip install -q edge-tts requests numpy soundfile imageio-ffmpeg
+          command -v ffmpeg || (mkdir -p "$HOME/bin" && ln -s "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg" && echo "$HOME/bin" >> "$GITHUB_PATH")
       - name: Voice
         run: |
           if [ -n "$PRODUCTION" ]; then LIST="productions/$PRODUCTION/script.json"; else LIST=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'productions/*/script.json'); fi
