@@ -1,0 +1,2 @@
+{"gpu": ["L4", "T4"], "max_minutes": 25, "setup": "toon3d", "include": ["studio", "fonts", "productions/terracotta_tomb", "bench.sh"],
+ "commands": ["bash bench.sh"], "outputs": ["bench"]}

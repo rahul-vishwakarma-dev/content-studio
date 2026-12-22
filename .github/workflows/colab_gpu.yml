@@ -1,0 +1,56 @@
+name: "Colab GPU · run a render job"
+run-name: "Colab GPU · ${{ inputs.job || github.ref_name }}"
+# Runs a job file (studio/colab/README.md) on a rented Google Colab GPU. Never posts anything.
+#   by push:  branch colab/<name> with the job in colab_job.json. Results are committed back to it in colab_out/
+#   by hand:  Actions tab, pick a job file. Results are the run's artifact
+# Needs the secret COLAB_ADC_JSON (Google login). Uses the compute units of that Google account.
+on:
+  push:
+    branches: ["colab/**"]
+  workflow_dispatch:
+    inputs:
+      job: { description: "Job file", default: studio/colab/jobs/benchmark_toon3d.json }
+permissions: { contents: write }
+concurrency: { group: "colab-gpu", cancel-in-progress: false }   # one GPU at a time
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env:
+      JOB: ${{ inputs.job || 'colab_job.json' }}
+      COLAB_SESSION: gh-${{ github.run_id }}
+      GOOGLE_APPLICATION_CREDENTIALS: /dev/shm/colab_adc.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -q google-colab-cli==0.8.1
+      - name: Google sign-in
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+        run: |
+          [ -n "$COLAB_ADC_JSON" ] || { echo "::error::Add the secret COLAB_ADC_JSON first, see studio/colab/README.md"; exit 1; }
+          (umask 077; printf '%s' "$COLAB_ADC_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS")
+      - name: Render on Colab
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/log"
+          python -u studio/colab/run_job.py "$JOB" 2>&1 | tee "$RUNNER_TEMP/log/colab_log.txt"
+      - name: Release the GPU (also after a cancel)
+        if: always()
+        run: |
+          colab --auth=adc stop -s "$COLAB_SESSION" || true   # already released after a normal run
+          rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
+      - name: Collect the log
+        if: always()
+        run: mkdir -p colab_out && cp "$RUNNER_TEMP/log/colab_log.txt" colab_out/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: colab-out, path: colab_out/, retention-days: 7, if-no-files-found: ignore }
+      - name: Commit the results to the job branch
+        if: always() && github.event_name == 'push'
+        run: |
+          find colab_out -size +95M -print -delete      # GitHub refuses files over 100 MB; the artifact has them
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f colab_out
+          git diff --cached --quiet || (git commit -qm "Colab: ${{ job.status }}" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")
