@@ -64,10 +64,11 @@ EAR = []
 def hear(mp3, text):
     """Spare listener: Whisper on this machine, free. It spells Hindi its own way, so "wrong_words" is only a list to look at."""
     try:
-        import re, difflib
+        import re, difflib, numpy
         from faster_whisper import WhisperModel
         if not EAR: EAR.append(WhisperModel("medium", device="cpu", compute_type="int8"))
-        got = " ".join(s.text.strip() for s in EAR[0].transcribe(mp3, language="hi", beam_size=5)[0])
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout   # its own reader breaks with newer PyAV
+        got = " ".join(s.text.strip() for s in EAR[0].transcribe(numpy.frombuffer(pcm, numpy.float32), language="hi", beam_size=5)[0])
         flat = lambda w: re.sub("[^\u0905-\u0939]", "", w)   # consonants and full vowels only
         said = [flat(w) for w in got.split()]; joined = "".join(said)
         return {"heard": got, "by": "whisper", "wrong_words": [w for w in text.split() if flat(w) and flat(w) not in joined and not difflib.get_close_matches(flat(w), said, 1, 0.6)], "note": "heard by Whisper"}
