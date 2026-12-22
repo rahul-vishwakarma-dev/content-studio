@@ -1,18 +1,107 @@
 {
- "at": "2026-12-22T04:03:40+00:00",
+ "at": "2026-12-22T08:20:47+00:00",
  "zernio": {
   "posts": {
    "overview": {
-    "totalPosts": 153,
-    "publishedPosts": 153,
+    "totalPosts": 154,
+    "publishedPosts": 154,
     "scheduledPosts": 0,
-    "lastSync": "2026-12-22T03:48:26.693Z",
+    "lastSync": "2026-12-22T08:08:08.624Z",
     "dataStaleness": {
-     "staleAccountCount": 1,
-     "syncTriggered": true
+     "staleAccountCount": 0,
+     "syncTriggered": false
     }
    },
    "posts": [
+    {
+     "_id": "6b29f7471c11f81484aa2f1d",
+     "latePostId": "6b29972bd0cf419fbe5dd6a3",
+     "content": "रावण ने, अपनी ही बहन शूर्पणखा के पति को मार डाला था!\nRavan Killed His Sister's Husband 😲\n🔖 छुपे रिश्ते · कथा कोश सीरीज\n\nRavan killed his own sister's husband.\n\nक्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇\n⏭️ अगली कथा: विष्णु के द्वारपाल — फॉलो करें ताकि छूटे नहीं!\nऐसी ही कथाओं के लिए @kathakosh_official को फॉलो करें 🪔\n\n#ravan #surpanakha #ramayan #untoldstories #hindumythology #reels",
+     "publishedAt": "2026-12-22T03:31:48.000Z",
+     "scheduledFor": "2026-12-22T03:31:48.000Z",
+     "status": "published",
+     "analytics": {
+      "impressions": 129,
+      "reach": 118,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 129,
+      "follows": null,
+      "igReelsAvgWatchTime": 8777,
+      "igReelsVideoViewTotalTime": 1027010,
+      "reelsSkipRate": 50,
+      "completionRate": 0,
+      "profileViews": 0,
+      "websiteClicks": 0,
+      "impressionSources": {},
+      "audienceTypes": {},
+      "audienceCountries": {},
+      "retentionCurve": {},
+      "replays": 0,
+      "reposts": 0,
+      "totalViews": null,
+      "totalLikes": null,
+      "totalComments": null,
+      "videoDurationSeconds": 29,
+      "engagementRate": 0.78,
+      "lastUpdated": "2026-12-22T08:08:06Z"
+     },
+     "platforms": [
+      {
+       "platform": "instagram",
+       "status": "published",
+       "platformPostId": "18105598940071767",
+       "accountId": "6af55679b93526dfe37fff4c",
+       "accountUsername": "kathakosh_official",
+       "analytics": {
+        "impressions": 129,
+        "reach": 118,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 129,
+        "follows": null,
+        "igReelsAvgWatchTime": 8777,
+        "igReelsVideoViewTotalTime": 1027010,
+        "reelsSkipRate": 50,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "impressionSources": {},
+        "audienceTypes": {},
+        "audienceCountries": {},
+        "retentionCurve": {},
+        "replays": 0,
+        "reposts": 0,
+        "totalViews": null,
+        "totalLikes": null,
+        "totalComments": null,
+        "videoDurationSeconds": 29,
+        "engagementRate": 0.78,
+        "lastUpdated": "2026-12-22T08:08:06Z"
+       },
+       "syncStatus": "synced",
+       "platformPostUrl": "https://www.instagram.com/reel/DhPF9XmKr6d/",
+       "errorMessage": null,
+       "errorCode": null,
+       "isOwner": null
+      }
+     ],
+     "platform": "instagram",
+     "platformPostUrl": "https://www.instagram.com/reel/DhPF9XmKr6d/",
+     "isExternal": true,
+     "isAd": false,
+     "profileId": "6aeeb4c85f291b6e352d4ebe",
+     "mediaType": "video",
+     "mediaProductType": "REELS",
+     "isAiGenerated": false,
+     "isSharedToFeed": true
+    },
     {
      "_id": "6b29f30adc5598896e23158f",
      "latePostId": "6b299730fc9958a3768b5dca",
@@ -28,7 +117,7 @@
       "shares": 0,
       "saves": 0,
       "clicks": 0,
-      "views": 0,
+      "views": 1,
       "follows": 0,
       "igReelsAvgWatchTime": 0,
       "igReelsVideoViewTotalTime": 0,
@@ -47,7 +136,7 @@
       "totalComments": null,
       "videoDurationSeconds": 30,
       "engagementRate": 0,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -64,7 +153,7 @@
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 0,
+        "views": 1,
         "follows": 0,
         "igReelsAvgWatchTime": 0,
         "igReelsVideoViewTotalTime": 0,
@@ -83,7 +172,7 @@
         "totalComments": null,
         "videoDurationSeconds": 30,
         "engagementRate": 0,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=_z0MrSwM8rU",
@@ -133,7 +222,7 @@
       "totalComments": null,
       "videoDurationSeconds": 32,
       "engagementRate": 3.78,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -169,7 +258,7 @@
         "totalComments": null,
         "videoDurationSeconds": 32,
         "engagementRate": 3.78,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=lcjT6Zmm1Sk",
@@ -219,7 +308,7 @@
       "totalComments": null,
       "videoDurationSeconds": 31,
       "engagementRate": 3.13,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -255,7 +344,7 @@
         "totalComments": null,
         "videoDurationSeconds": 31,
         "engagementRate": 3.13,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DhMhFuMMnL-/",
@@ -308,7 +397,7 @@
       "totalComments": null,
       "videoDurationSeconds": 32,
       "engagementRate": 3.17,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -344,7 +433,7 @@
         "totalComments": null,
         "videoDurationSeconds": 32,
         "engagementRate": 3.17,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=DHoEQHHgZrU",
@@ -394,7 +483,7 @@
       "totalComments": null,
       "videoDurationSeconds": 29,
       "engagementRate": 4.36,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -430,7 +519,7 @@
         "totalComments": null,
         "videoDurationSeconds": 29,
         "engagementRate": 4.36,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=-X2vvmHm69g",
@@ -480,7 +569,7 @@
       "totalComments": null,
       "videoDurationSeconds": 35,
       "engagementRate": 4.61,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -516,7 +605,7 @@
         "totalComments": null,
         "videoDurationSeconds": 35,
         "engagementRate": 4.61,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=ATsOkeWLIGw",
@@ -566,7 +655,7 @@
       "totalComments": null,
       "videoDurationSeconds": 35,
       "engagementRate": 4.65,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -602,7 +691,7 @@
         "totalComments": null,
         "videoDurationSeconds": 35,
         "engagementRate": 4.65,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DhJ8ayYRo4I/",
@@ -655,7 +744,7 @@
       "totalComments": null,
       "videoDurationSeconds": 36,
       "engagementRate": 2.53,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -691,7 +780,7 @@
         "totalComments": null,
         "videoDurationSeconds": 36,
         "engagementRate": 2.53,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=lOkShOfsdyU",
@@ -741,7 +830,7 @@
       "totalComments": null,
       "videoDurationSeconds": 29,
       "engagementRate": 10,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -777,7 +866,7 @@
         "totalComments": null,
         "videoDurationSeconds": 29,
         "engagementRate": 10,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=EL9ccPe75L0",
@@ -827,7 +916,7 @@
       "totalComments": null,
       "videoDurationSeconds": 32,
       "engagementRate": 2.33,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -863,7 +952,7 @@
         "totalComments": null,
         "videoDurationSeconds": 32,
         "engagementRate": 2.33,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=QtWoSGLNzRQ",
@@ -913,7 +1002,7 @@
       "totalComments": null,
       "videoDurationSeconds": 37,
       "engagementRate": 0.72,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -949,7 +1038,7 @@
         "totalComments": null,
         "videoDurationSeconds": 37,
         "engagementRate": 0.72,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DhHXodLhTgl/",
@@ -1002,7 +1091,7 @@
       "totalComments": null,
       "videoDurationSeconds": 38,
       "engagementRate": 2.95,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1038,7 +1127,7 @@
         "totalComments": null,
         "videoDurationSeconds": 38,
         "engagementRate": 2.95,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=N0u1OD16x5M",
@@ -1088,7 +1177,7 @@
       "totalComments": null,
       "videoDurationSeconds": 39,
       "engagementRate": 2.43,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1124,7 +1213,7 @@
         "totalComments": null,
         "videoDurationSeconds": 39,
         "engagementRate": 2.43,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=cqzEjNB7IfA",
@@ -1174,7 +1263,7 @@
       "totalComments": null,
       "videoDurationSeconds": 52,
       "engagementRate": 2.4,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1210,7 +1299,7 @@
         "totalComments": null,
         "videoDurationSeconds": 52,
         "engagementRate": 2.4,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=PMcCGRzkAyQ",
@@ -1260,7 +1349,7 @@
       "totalComments": null,
       "videoDurationSeconds": 42,
       "engagementRate": 2.16,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -1296,7 +1385,7 @@
         "totalComments": null,
         "videoDurationSeconds": 42,
         "engagementRate": 2.16,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DhEywiwg_Su/",
@@ -1349,7 +1438,7 @@
       "totalComments": null,
       "videoDurationSeconds": 43,
       "engagementRate": 4.9,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1385,7 +1474,7 @@
         "totalComments": null,
         "videoDurationSeconds": 43,
         "engagementRate": 4.9,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=EzLvCKa5rwE",
@@ -1435,7 +1524,7 @@
       "totalComments": null,
       "videoDurationSeconds": 34,
       "engagementRate": 3.6,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -1471,7 +1560,7 @@
         "totalComments": null,
         "videoDurationSeconds": 34,
         "engagementRate": 3.6,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DhDSpkNt3qf/",
@@ -1524,7 +1613,7 @@
       "totalComments": null,
       "videoDurationSeconds": 35,
       "engagementRate": 11.11,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1560,7 +1649,7 @@
         "totalComments": null,
         "videoDurationSeconds": 35,
         "engagementRate": 11.11,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=f-Byamko4Tg",
@@ -1610,7 +1699,7 @@
       "totalComments": null,
       "videoDurationSeconds": 50,
       "engagementRate": 0,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1646,7 +1735,7 @@
         "totalComments": null,
         "videoDurationSeconds": 50,
         "engagementRate": 0,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=GyR4sOGKjuM",
@@ -1696,7 +1785,7 @@
       "totalComments": null,
       "videoDurationSeconds": 39,
       "engagementRate": 5.76,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -1732,7 +1821,7 @@
         "totalComments": null,
         "videoDurationSeconds": 39,
         "engagementRate": 5.76,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DhCN_K7pynb/",
@@ -1785,7 +1874,7 @@
       "totalComments": null,
       "videoDurationSeconds": 40,
       "engagementRate": 4.29,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1821,7 +1910,7 @@
         "totalComments": null,
         "videoDurationSeconds": 40,
         "engagementRate": 4.29,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=rgp-cHj_ZMc",
@@ -1871,7 +1960,7 @@
       "totalComments": null,
       "videoDurationSeconds": 41,
       "engagementRate": 0.79,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -1907,7 +1996,7 @@
         "totalComments": null,
         "videoDurationSeconds": 41,
         "engagementRate": 0.79,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DhAtzTKvVbb/",
@@ -1960,7 +2049,7 @@
       "totalComments": null,
       "videoDurationSeconds": 42,
       "engagementRate": 3.03,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -1996,7 +2085,7 @@
         "totalComments": null,
         "videoDurationSeconds": 42,
         "engagementRate": 3.03,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=9bnIGanjnbs",
@@ -2046,7 +2135,7 @@
       "totalComments": null,
       "videoDurationSeconds": 35,
       "engagementRate": 1.67,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -2082,7 +2171,7 @@
         "totalComments": null,
         "videoDurationSeconds": 35,
         "engagementRate": 1.67,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Dg_pKQ7i8A_/",
@@ -2135,7 +2224,7 @@
       "totalComments": null,
       "videoDurationSeconds": 36,
       "engagementRate": 2.33,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -2171,7 +2260,7 @@
         "totalComments": null,
         "videoDurationSeconds": 36,
         "engagementRate": 2.33,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=2OC0xlGOvU0",
@@ -2221,7 +2310,7 @@
       "totalComments": null,
       "videoDurationSeconds": 33,
       "engagementRate": 16.97,
-      "lastUpdated": "2026-12-22T01:24:55Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -2257,7 +2346,7 @@
         "totalComments": null,
         "videoDurationSeconds": 33,
         "engagementRate": 16.97,
-        "lastUpdated": "2026-12-22T01:24:55Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Dg-JClEPn0O/",
@@ -2310,7 +2399,7 @@
       "totalComments": null,
       "videoDurationSeconds": 34,
       "engagementRate": 4.46,
-      "lastUpdated": "2026-12-22T03:48:26Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -2346,7 +2435,7 @@
         "totalComments": null,
         "videoDurationSeconds": 34,
         "engagementRate": 4.46,
-        "lastUpdated": "2026-12-22T03:48:26Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=es-FuIy696g",
@@ -3153,18 +3242,18 @@
      "scheduledFor": "2026-12-12T03:31:53.000Z",
      "status": "published",
      "analytics": {
-      "impressions": 152,
-      "reach": 147,
+      "impressions": 153,
+      "reach": 148,
       "likes": 14,
       "comments": 0,
       "shares": 0,
       "saves": 1,
       "clicks": 0,
-      "views": 152,
+      "views": 153,
       "follows": null,
-      "igReelsAvgWatchTime": 4912,
-      "igReelsVideoViewTotalTime": 722180,
-      "reelsSkipRate": 52.1,
+      "igReelsAvgWatchTime": 4882,
+      "igReelsVideoViewTotalTime": 722675,
+      "reelsSkipRate": 52.4,
       "completionRate": 0,
       "profileViews": 0,
       "websiteClicks": 0,
@@ -3178,8 +3267,8 @@
       "totalLikes": null,
       "totalComments": null,
       "videoDurationSeconds": 32,
-      "engagementRate": 9.87,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "engagementRate": 9.8,
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -3189,18 +3278,18 @@
        "accountId": "6af55679b93526dfe37fff4c",
        "accountUsername": "kathakosh_official",
        "analytics": {
-        "impressions": 152,
-        "reach": 147,
+        "impressions": 153,
+        "reach": 148,
         "likes": 14,
         "comments": 0,
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 152,
+        "views": 153,
         "follows": null,
-        "igReelsAvgWatchTime": 4912,
-        "igReelsVideoViewTotalTime": 722180,
-        "reelsSkipRate": 52.1,
+        "igReelsAvgWatchTime": 4882,
+        "igReelsVideoViewTotalTime": 722675,
+        "reelsSkipRate": 52.4,
         "completionRate": 0,
         "profileViews": 0,
         "websiteClicks": 0,
@@ -3214,8 +3303,8 @@
         "totalLikes": null,
         "totalComments": null,
         "videoDurationSeconds": 32,
-        "engagementRate": 9.87,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "engagementRate": 9.8,
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Dg1WBnyB6JX/",
@@ -3268,7 +3357,7 @@
       "totalComments": null,
       "videoDurationSeconds": 33,
       "engagementRate": 16.67,
-      "lastUpdated": "2026-12-21T05:53:39Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -3304,7 +3393,7 @@
         "totalComments": null,
         "videoDurationSeconds": 33,
         "engagementRate": 16.67,
-        "lastUpdated": "2026-12-21T05:53:39Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=CTVyWUMfQIo",
@@ -3529,7 +3618,7 @@
       "totalComments": null,
       "videoDurationSeconds": 54,
       "engagementRate": 3.15,
-      "lastUpdated": "2026-12-21T05:43:37Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -3565,7 +3654,7 @@
         "totalComments": null,
         "videoDurationSeconds": 54,
         "engagementRate": 3.15,
-        "lastUpdated": "2026-12-21T05:43:37Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgyxLcmJzo5/",
@@ -4206,18 +4295,18 @@
      "scheduledFor": "2026-12-08T13:32:57.000Z",
      "status": "published",
      "analytics": {
-      "impressions": 153,
-      "reach": 137,
+      "impressions": 154,
+      "reach": 138,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saves": 1,
       "clicks": 0,
-      "views": 153,
+      "views": 154,
       "follows": null,
-      "igReelsAvgWatchTime": 8762,
-      "igReelsVideoViewTotalTime": 1209280,
-      "reelsSkipRate": 40.6,
+      "igReelsAvgWatchTime": 8714,
+      "igReelsVideoViewTotalTime": 1211270,
+      "reelsSkipRate": 41,
       "completionRate": 0,
       "profileViews": 0,
       "websiteClicks": 0,
@@ -4231,8 +4320,8 @@
       "totalLikes": null,
       "totalComments": null,
       "videoDurationSeconds": 27,
-      "engagementRate": 2.61,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "engagementRate": 2.6,
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -4242,18 +4331,18 @@
        "accountId": "6af55679b93526dfe37fff4c",
        "accountUsername": "kathakosh_official",
        "analytics": {
-        "impressions": 153,
-        "reach": 137,
+        "impressions": 154,
+        "reach": 138,
         "likes": 3,
         "comments": 0,
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 153,
+        "views": 154,
         "follows": null,
-        "igReelsAvgWatchTime": 8762,
-        "igReelsVideoViewTotalTime": 1209280,
-        "reelsSkipRate": 40.6,
+        "igReelsAvgWatchTime": 8714,
+        "igReelsVideoViewTotalTime": 1211270,
+        "reelsSkipRate": 41,
         "completionRate": 0,
         "profileViews": 0,
         "websiteClicks": 0,
@@ -4267,8 +4356,8 @@
         "totalLikes": null,
         "totalComments": null,
         "videoDurationSeconds": 27,
-        "engagementRate": 2.61,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "engagementRate": 2.6,
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgsHl7ghEJQ/",
@@ -4496,7 +4585,7 @@
       "totalComments": null,
       "videoDurationSeconds": 36,
       "engagementRate": 2.26,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -4532,7 +4621,7 @@
         "totalComments": null,
         "videoDurationSeconds": 36,
         "engagementRate": 2.26,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgpiogIT0q3/",
@@ -4760,7 +4849,7 @@
       "totalComments": null,
       "videoDurationSeconds": 30,
       "engagementRate": 0.75,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -4796,7 +4885,7 @@
         "totalComments": null,
         "videoDurationSeconds": 30,
         "engagementRate": 0.75,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Dgm93weprIj/",
@@ -5024,7 +5113,7 @@
       "totalComments": null,
       "videoDurationSeconds": 32,
       "engagementRate": 2.38,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -5060,7 +5149,7 @@
         "totalComments": null,
         "videoDurationSeconds": 32,
         "engagementRate": 2.38,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgkZM7vtilQ/",
@@ -5288,7 +5377,7 @@
       "totalComments": null,
       "videoDurationSeconds": 29,
       "engagementRate": 2.34,
-      "lastUpdated": "2026-12-21T05:43:37Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -5324,7 +5413,7 @@
         "totalComments": null,
         "videoDurationSeconds": 29,
         "engagementRate": 2.34,
-        "lastUpdated": "2026-12-21T05:43:37Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Dgh0SmKBeLY/",
@@ -5463,7 +5552,7 @@
       "totalComments": null,
       "videoDurationSeconds": 31,
       "engagementRate": 8.54,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -5499,7 +5588,7 @@
         "totalComments": null,
         "videoDurationSeconds": 31,
         "engagementRate": 8.54,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DggvpU8B0jV/",
@@ -5552,7 +5641,7 @@
       "totalComments": null,
       "videoDurationSeconds": 32,
       "engagementRate": 4.05,
-      "lastUpdated": "2026-12-21T05:43:37Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -5588,7 +5677,7 @@
         "totalComments": null,
         "videoDurationSeconds": 32,
         "engagementRate": 4.05,
-        "lastUpdated": "2026-12-21T05:43:37Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgfPiRuyDjC/",
@@ -5727,7 +5816,7 @@
       "totalComments": null,
       "videoDurationSeconds": 30,
       "engagementRate": 7.89,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -5763,7 +5852,7 @@
         "totalComments": null,
         "videoDurationSeconds": 30,
         "engagementRate": 7.89,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgeK2VCgxIB/",
@@ -5991,7 +6080,7 @@
       "totalComments": null,
       "videoDurationSeconds": 35,
       "engagementRate": 5.96,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -6027,7 +6116,7 @@
         "totalComments": null,
         "videoDurationSeconds": 35,
         "engagementRate": 5.96,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgbmGiZhIad/",
@@ -6255,7 +6344,7 @@
       "totalComments": null,
       "videoDurationSeconds": 63,
       "engagementRate": 3.29,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -6291,7 +6380,7 @@
         "totalComments": null,
         "videoDurationSeconds": 63,
         "engagementRate": 3.29,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgZBMr0BlpQ/",
@@ -6519,7 +6608,7 @@
       "totalComments": null,
       "videoDurationSeconds": 28,
       "engagementRate": 5.38,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -6555,7 +6644,7 @@
         "totalComments": null,
         "videoDurationSeconds": 28,
         "engagementRate": 5.38,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgWceL1OyWx/",
@@ -6608,7 +6697,7 @@
       "totalComments": null,
       "videoDurationSeconds": 33,
       "engagementRate": 2.89,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -6644,7 +6733,7 @@
         "totalComments": null,
         "videoDurationSeconds": 33,
         "engagementRate": 2.89,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgU8XK8BdVg/",
@@ -6783,7 +6872,7 @@
       "totalComments": null,
       "videoDurationSeconds": 31,
       "engagementRate": 2.83,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -6819,7 +6908,7 @@
         "totalComments": null,
         "videoDurationSeconds": 31,
         "engagementRate": 2.83,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgT3mDMp8qT/",
@@ -7400,7 +7489,7 @@
       "totalComments": null,
       "videoDurationSeconds": 38,
       "engagementRate": 6.55,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -7436,7 +7525,7 @@
         "totalComments": null,
         "videoDurationSeconds": 38,
         "engagementRate": 6.55,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgNOA3uyOAO/",
@@ -7664,7 +7753,7 @@
       "totalComments": null,
       "videoDurationSeconds": 36,
       "engagementRate": 7.16,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -7700,7 +7789,7 @@
         "totalComments": null,
         "videoDurationSeconds": 36,
         "engagementRate": 7.16,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgKpIbCNkms/",
@@ -7928,7 +8017,7 @@
       "totalComments": null,
       "videoDurationSeconds": 37,
       "engagementRate": 5.44,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -7964,7 +8053,7 @@
         "totalComments": null,
         "videoDurationSeconds": 37,
         "engagementRate": 5.44,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgIES7dhbtP/",
@@ -8103,7 +8192,7 @@
       "totalComments": null,
       "videoDurationSeconds": 57,
       "engagementRate": 2.66,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -8139,7 +8228,7 @@
         "totalComments": null,
         "videoDurationSeconds": 57,
         "engagementRate": 2.66,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgG_obzqpAG/",
@@ -8631,7 +8720,7 @@
       "totalComments": null,
       "videoDurationSeconds": 36,
       "engagementRate": 2.54,
-      "lastUpdated": "2026-12-21T01:49:27Z"
+      "lastUpdated": "2026-12-22T04:06:30Z"
      },
      "platforms": [
       {
@@ -8667,7 +8756,7 @@
         "totalComments": null,
         "videoDurationSeconds": 36,
         "engagementRate": 2.54,
-        "lastUpdated": "2026-12-21T01:49:27Z"
+        "lastUpdated": "2026-12-22T04:06:30Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DgB2ChUhYXU/",
@@ -10257,17 +10346,17 @@
      "scheduledFor": "2026-11-19T06:57:12.000Z",
      "status": "published",
      "analytics": {
-      "impressions": 1646,
+      "impressions": 1647,
       "reach": 1476,
       "likes": 24,
       "comments": 0,
       "shares": 2,
       "saves": 1,
       "clicks": 0,
-      "views": 1646,
+      "views": 1647,
       "follows": null,
-      "igReelsAvgWatchTime": 13043,
-      "igReelsVideoViewTotalTime": 19303915,
+      "igReelsAvgWatchTime": 13036,
+      "igReelsVideoViewTotalTime": 19307086,
       "reelsSkipRate": 45.3,
       "completionRate": 0,
       "profileViews": 0,
@@ -10283,7 +10372,7 @@
       "totalComments": null,
       "videoDurationSeconds": 36,
       "engagementRate": 1.64,
-      "lastUpdated": "2026-12-19T05:27:48Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -10293,17 +10382,17 @@
        "accountId": "6af55679b93526dfe37fff4c",
        "accountUsername": "kathakosh_official",
        "analytics": {
-        "impressions": 1646,
+        "impressions": 1647,
         "reach": 1476,
         "likes": 24,
         "comments": 0,
         "shares": 2,
         "saves": 1,
         "clicks": 0,
-        "views": 1646,
+        "views": 1647,
         "follows": null,
-        "igReelsAvgWatchTime": 13043,
-        "igReelsVideoViewTotalTime": 19303915,
+        "igReelsAvgWatchTime": 13036,
+        "igReelsVideoViewTotalTime": 19307086,
         "reelsSkipRate": 45.3,
         "completionRate": 0,
         "profileViews": 0,
@@ -10319,7 +10408,7 @@
         "totalComments": null,
         "videoDurationSeconds": 36,
         "engagementRate": 1.64,
-        "lastUpdated": "2026-12-19T05:27:48Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Df6fOhwCmyz/",
@@ -10372,7 +10461,7 @@
       "totalComments": null,
       "videoDurationSeconds": 39,
       "engagementRate": 0.83,
-      "lastUpdated": "2026-12-19T05:27:48Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -10408,7 +10497,7 @@
         "totalComments": null,
         "videoDurationSeconds": 39,
         "engagementRate": 0.83,
-        "lastUpdated": "2026-12-19T05:27:48Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Df6eExWuKWt/",
@@ -10461,7 +10550,7 @@
       "totalComments": null,
       "videoDurationSeconds": 44,
       "engagementRate": 1.18,
-      "lastUpdated": "2026-12-19T05:27:48Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -10497,7 +10586,7 @@
         "totalComments": null,
         "videoDurationSeconds": 44,
         "engagementRate": 1.18,
-        "lastUpdated": "2026-12-19T05:27:48Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/Df6dLhnyGGB/",
@@ -10817,7 +10906,7 @@
       "totalComments": null,
       "videoDurationSeconds": 34,
       "engagementRate": 2.16,
-      "lastUpdated": "2026-12-19T05:27:48Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -10853,7 +10942,7 @@
         "totalComments": null,
         "videoDurationSeconds": 34,
         "engagementRate": 2.16,
-        "lastUpdated": "2026-12-19T05:27:48Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DfzOr2TBMQG/",
@@ -12315,7 +12404,7 @@
       "totalComments": null,
       "videoDurationSeconds": 48,
       "engagementRate": 1.45,
-      "lastUpdated": "2026-12-19T05:27:48Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -12351,7 +12440,7 @@
         "totalComments": null,
         "videoDurationSeconds": 48,
         "engagementRate": 1.45,
-        "lastUpdated": "2026-12-19T05:27:48Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DfjxuN0xfJ-/",
@@ -13107,7 +13196,7 @@
       "totalComments": null,
       "videoDurationSeconds": 50,
       "engagementRate": 8.7,
-      "lastUpdated": "2026-12-19T05:37:14Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -13143,7 +13232,7 @@
         "totalComments": null,
         "videoDurationSeconds": 50,
         "engagementRate": 8.7,
-        "lastUpdated": "2026-12-19T05:37:14Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=owwE2GCSioc",
@@ -13193,7 +13282,7 @@
       "totalComments": null,
       "videoDurationSeconds": 57,
       "engagementRate": 1.92,
-      "lastUpdated": "2026-12-19T05:37:14Z"
+      "lastUpdated": "2026-12-22T07:49:17Z"
      },
      "platforms": [
       {
@@ -13229,7 +13318,7 @@
         "totalComments": null,
         "videoDurationSeconds": 57,
         "engagementRate": 1.92,
-        "lastUpdated": "2026-12-19T05:37:14Z"
+        "lastUpdated": "2026-12-22T07:49:17Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.youtube.com/watch?v=tQjr61TGpxk",
@@ -13279,7 +13368,7 @@
       "totalComments": null,
       "videoDurationSeconds": 49,
       "engagementRate": 3.85,
-      "lastUpdated": "2026-12-19T05:27:48Z"
+      "lastUpdated": "2026-12-22T08:08:06Z"
      },
      "platforms": [
       {
@@ -13315,7 +13404,7 @@
         "totalComments": null,
         "videoDurationSeconds": 49,
         "engagementRate": 3.85,
-        "lastUpdated": "2026-12-19T05:27:48Z"
+        "lastUpdated": "2026-12-22T08:08:06Z"
        },
        "syncStatus": "synced",
        "platformPostUrl": "https://www.instagram.com/reel/DfbYsHjAUe9/",
@@ -13427,7 +13516,7 @@
    "pagination": {
     "page": 1,
     "limit": 100,
-    "total": 153,
+    "total": 154,
     "pages": 2
    },
    "accounts": [
@@ -13845,19 +13934,15 @@
  "upload_post": {
   "instagram": {
    "followers": 17,
-   "reach": 12420.0,
-   "views": 13861.0,
-   "impressions": 13861.0,
-   "profileViews": 613.0,
-   "likes": 626.0,
+   "reach": 12120.0,
+   "views": 13514.0,
+   "impressions": 13514.0,
+   "profileViews": 603.0,
+   "likes": 609.0,
    "comments": 5.0,
    "shares": 13.0,
    "saves": 35.0,
    "reach_timeseries": [
-    {
-     "date": "2026-11-23",
-     "value": 419.0
-    },
     {
      "date": "2026-11-24",
      "value": 1256.0
@@ -13968,14 +14053,18 @@
     },
     {
      "date": "2026-12-21",
-     "value": 22.0
+     "value": 141.0
+    },
+    {
+     "date": "2026-12-22",
+     "value": 0.0
     }
    ],
    "follower_demographics": {},
    "engaged_audience_demographics": {},
    "metric_type": "reach",
-   "accounts_engaged": 613.0,
-   "total_interactions": 713.0,
+   "accounts_engaged": 603.0,
+   "total_interactions": 697.0,
    "replies": 0.0,
    "reposts": 4.0,
    "follows_and_unfollows": 0.0,
@@ -13992,16 +14081,16 @@
     },
     "likes": {
      "media_product_type": {
-      "REEL": 626
+      "REEL": 609
      }
     },
     "reach": {
      "media_product_type": {
-      "REEL": 12272
+      "REEL": 11947
      },
      "follow_type": {
       "FOLLOWER": 12,
-      "NON_FOLLOWER": 12272
+      "NON_FOLLOWER": 11947
      }
     },
     "saves": {
@@ -14016,12 +14105,12 @@
     },
     "total_interactions": {
      "media_product_type": {
-      "REEL": 713
+      "REEL": 697
      }
     },
     "views": {
      "media_product_type": {
-      "REEL": 13861
+      "REEL": 13514
      }
     }
    },
@@ -14043,8 +14132,8 @@
     "profileViews": "Accounts Engaged"
    },
    "primary_impressions_field": "reach",
-   "as_of": "2026-12-22T04:03:45.031890Z",
-   "next_refresh_at": "2026-12-22T04:13:45.031890Z",
+   "as_of": "2026-12-22T08:20:51.482874Z",
+   "next_refresh_at": "2026-12-22T08:30:51.482874Z",
    "views_field": "views"
   },
   "youtube": {
@@ -14202,7 +14291,7 @@
    "primary_impressions_field": "impressions",
    "missing_reason": "quota",
    "as_of": null,
-   "next_refresh_at": "2026-12-22T04:13:45.031953Z",
+   "next_refresh_at": "2026-12-22T08:30:51.482900Z",
    "missing": {
     "reach": "not_supported",
     "saves": "not_supported",
