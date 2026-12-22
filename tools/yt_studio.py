@@ -39,7 +39,9 @@ def save(body):
 def access_token(refresh):
     form = {"grant_type": "refresh_token", "refresh_token": refresh, "client_id": os.environ["BHT_YT_CLIENT_ID"],
             "client_secret": os.environ["BHT_YT_CLIENT_SECRET"]}
-    return call("https://oauth2.googleapis.com/token", urllib.parse.urlencode(form).encode())["access_token"]
+    d = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode(form).encode())
+    print("  sign-in works, permissions:", ", ".join(sorted(s.rsplit("/", 1)[-1] for s in d.get("scope", "").split())))
+    return d["access_token"]
 
 
 def report(token, dimensions, metrics, **more):
