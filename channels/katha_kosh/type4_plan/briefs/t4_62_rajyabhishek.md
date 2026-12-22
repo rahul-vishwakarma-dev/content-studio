@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_62_rajyabhishek` |
-| Target slot | Wed 20 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Wed 06 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `62_ram_rajyabhishek` |
@@ -46,7 +46,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **vanaras** (to build): Vanara group from the Hanuman rig in browns and greys: Angad, Jambavan silhouette, Sushena, Rishabha, Gavaya, Nala.
 - **hanuman** (to build): Hanuman: russet-gold fur #a8733f, red-brown loincloth, small gold crown, long tail as a spline, mace resting on the shoulder away from the body. Full-size and tiny-size scales.
 - **ram** (to build): Shri Ram on the warrior rig: soft blue-grey skin #6f8797, bark cloth in the forest and ochre silk in Ayodhya, longbow vertical in the left hand.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **attendants** (to build): Crowd strip: five overlapping courtiers or soldiers in shadow tones, heads and shoulders only, each breathing off-beat.
 
 ## Animation
@@ -94,7 +94,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

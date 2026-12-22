@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n04_moon_somnath` |
-| Target slot | Mon 04 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Tue 29 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -39,7 +39,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Characters
 
 - **chandra** (to build): Chandra on the king rig: ivory skin, silver-blue cloth, thin crescent behind the crown, cool rim light instead of amber.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 - **shiva** (to build): Shiva: ash-grey blue skin, tiger cloth, crescent, matted hair, snake as a quiet ornament, trident planted upright beside him. Large and dominant in frame.
 
@@ -57,9 +57,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- New rigs to draw for this film: shiva
+- New rigs to draw for this film: none
 - New costumes or faces on an existing rig: chandra
-- New sets: ocean
+- New sets: none
 - Props: 27 star lamps, Shivling on the shore, moon phases
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -89,7 +89,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

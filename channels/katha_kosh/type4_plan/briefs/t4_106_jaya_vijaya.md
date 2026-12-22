@@ -91,7 +91,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

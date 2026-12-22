@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_50_ganga_jahnu` |
-| Target slot | Fri 15 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Tue 05 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `50_ganga_avtaran` |
@@ -42,7 +42,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **ganga** (to build): Ganga on the queen rig: white and pale turquoise sari that turns into painted water below the waist.
 - **king_story** (to build): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
 
@@ -91,7 +91,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

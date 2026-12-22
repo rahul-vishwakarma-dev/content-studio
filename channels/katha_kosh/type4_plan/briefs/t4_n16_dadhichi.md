@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n16_dadhichi` |
-| Target slot | Wed 20 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Fri 25 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -38,10 +38,10 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
-- **indra** (to build): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
-- **asuras** (to build): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
+- **asuras** (ready): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
 
 ## Animation
 
@@ -59,7 +59,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - New rigs to draw for this film: none
 - New costumes or faces on an existing rig: none
-- New sets: none
+- New sets: battlefield
 - Props: vajra, Vritra as a mountain-high silhouette
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -89,7 +89,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

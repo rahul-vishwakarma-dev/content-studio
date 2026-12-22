@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_57_lankini` |
-| Target slot | Tue 12 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sun 27 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `57_hanuman_lanka_pravesh` |
@@ -90,7 +90,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Video ID | `t4_n01_pippalada_shani` |
-| Target slot | Mon 28 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Wed 23 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
 | Existing episode | none, new story |
 | Core topic and summary | The orphan Pippalada, raised under a Peepal, brings down Saturn with one look and wins protection for children |
 | Opening hook | एक अनाथ बच्चे की नज़र से, शनिदेव आसमान से गिर पड़े! |
@@ -89,7 +89,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

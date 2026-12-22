@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_59_shabari` |
-| Target slot | Thu 14 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Sun 03 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `59_shabri_guru` |
@@ -44,7 +44,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **shabari** (to build): Shabari on the queen rig, aged: white hair, bark-brown sari, leaf bowl.
 - **ram** (to build): Shri Ram on the warrior rig: soft blue-grey skin #6f8797, bark cloth in the forest and ochre silk in Ayodhya, longbow vertical in the left hand.
 - **lakshman** (to build): Lakshman on the warrior rig: warm fair skin, green-grey cloth, quiver, always half a head behind Ram.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 
 ## Animation
 
@@ -61,7 +61,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Assets
 
 - New rigs to draw for this film: none
-- New costumes or faces on an existing rig: shabari
+- New costumes or faces on an existing rig: shabari, lakshman
 - New sets: none
 - Props: glowing white wildflowers, leaf bowl, carry-loads of firewood
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
@@ -91,7 +91,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

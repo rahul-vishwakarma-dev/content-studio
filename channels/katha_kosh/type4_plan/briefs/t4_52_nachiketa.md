@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_52_nachiketa` |
-| Target slot | Fri 01 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sat 26 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `52_nachiketa` |
@@ -44,7 +44,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **nachiketa** (to build): Nachiketa: the standing boy in white cloth with a small shoulder bag.
 - **yama** (to build): Yama: large, dark olive-grey skin, muted red cloth, broad crown, noose coiled at the belt, mace planted on the ground. Grave, never monstrous.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 
 ## Animation
 
@@ -62,7 +62,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - New rigs to draw for this film: boy_stand, yama
 - New costumes or faces on an existing rig: nachiketa
-- New sets: hermitage, yamalok
+- New sets: heaven, yamalok
 - Props: thin old cows as background strip, water pot offered by Yama
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -92,7 +92,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

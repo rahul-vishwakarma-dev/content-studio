@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_49_neelkanth` |
-| Target slot | Mon 11 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Wed 30 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `49_neelkanth` |
@@ -45,7 +45,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **shiva** (to build): Shiva: ash-grey blue skin, tiger cloth, crescent, matted hair, snake as a quiet ornament, trident planted upright beside him. Large and dominant in frame.
 - **parvati** (to build): Parvati on the queen rig: leaf-green and ochre sari, flowers in the hair, simple forest ornaments.
 - **nagas** (to build): Three dark olive snakes with spline bodies, small hoods and flicking tongues.
-- **asuras** (to build): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
+- **asuras** (ready): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
 
 ## Animation
 
@@ -62,8 +62,8 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Assets
 
 - New rigs to draw for this film: nagas
-- New costumes or faces on an existing rig: parvati
-- New sets: mountain
+- New costumes or faces on an existing rig: none
+- New sets: none
 - Props: dark blue poison as painted smoke, scorpion, thorn plant
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -92,7 +92,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

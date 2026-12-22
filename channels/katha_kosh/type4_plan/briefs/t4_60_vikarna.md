@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_60_vikarna` |
-| Target slot | Wed 13 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Mon 04 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `60_draupadi_raksha` |
@@ -45,7 +45,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **draupadi** (to build): Draupadi on the queen rig: crimson sari, open dark hair, dignified standing pose, always fully draped.
 - **krishna** (to build): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
 - **attendants** (to build): Crowd strip: five overlapping courtiers or soldiers in shadow tones, heads and shoulders only, each breathing off-beat.
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
 
 ## Animation
 
@@ -92,7 +92,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 
