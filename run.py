@@ -186,6 +186,16 @@ def spaced(st, plat):
 
 def public_link(ep, mp4):
     """A public https address of the reel, for services that fetch the video themselves."""
+    try:
+        from studio import stock   # R2: the address stays valid until 2 days after the slot, so Buffer can fetch it any time
+        key = stock_key(ep); m = stock.ready(STOCK_CH, ep["id"], key)
+        if not m and stock.can_write():
+            files = {n: f for n, f in stock_files(os.path.join(ROOT, "build", ep["id"]), mp4).items() if os.path.exists(f)}
+            stock.put(STOCK_CH, ep["id"], key, files, slot=slot_dt(ep).isoformat(), title=ep["title"], voice="eleven")
+            m = stock.ready(STOCK_CH, ep["id"], key)
+        if m: return stock.url(STOCK_CH, ep["id"], "video.mp4", m)
+    except Exception as ex:
+        print("  R2 link unavailable:", str(ex)[:160])
     if os.environ.get("MEDIA_REPO_TOKEN"):
         from kk import media_host
         return media_host.public_url(ep, mp4)
