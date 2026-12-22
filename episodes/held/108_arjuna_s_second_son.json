@@ -55,5 +55,8 @@
  "date": "2026-12-24",
  "slot": "am",
  "opt": 1,
- "auto": true
+ "auto": true,
+ "held_on": "2026-12-22",
+ "held_from": "2026-12-24 am",
+ "held_reason": "Same story as 93_arjuna_was_killed, posted 2026-12-16. Never published. Replaced in the slot by 50_ganga_avtaran."
 }

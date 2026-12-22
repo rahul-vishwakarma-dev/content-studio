@@ -8,9 +8,9 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 
 ## In short
 
-- 35 full briefs: 4 scheduled episodes, 15 parked drafts, 16 new stories.
+- 35 full briefs: 3 scheduled episodes, 1 held episode, 15 parked drafts, 16 new stories.
 - 31 slots are planned for Type 4: 4 films in launch week (28 Dec to 3 Jan), one each morning from 4 Jan, and a second each evening from 11 Jan.
-- 28 slots stay in the old look as a **documented exception, awaiting Rahul's approval**: 4 already scheduled and 24 that the pipeline fills by itself. This keeps every slot filled while the new format is finished.
+- 28 slots stay in the old look for now: 4 already scheduled and 24 that the pipeline fills by itself. This keeps every slot filled while the new format is finished. Rahul was told on 22 Dec that this is the default and can stop it at any time.
 - Nothing in the new format has been produced yet except a silent 10 s sample.
 
 ## Calendar
@@ -21,7 +21,7 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 | Tue 22 Dec 2026 | 19:00 | `105_abhimanyu_chandra` ([remake brief](briefs/t4_105_abhimanyu_chandra.md)) | old look (exception) | Scheduled, not published |
 | Wed 23 Dec 2026 | 09:00 | `106_jaya_vijaya` ([remake brief](briefs/t4_106_jaya_vijaya.md)) | old look (exception) | Scheduled, not published |
 | Wed 23 Dec 2026 | 19:00 | `107_ashtavakra` ([remake brief](briefs/t4_107_ashtavakra.md)) | old look (exception) | Scheduled, not published |
-| Thu 24 Dec 2026 | 09:00 | `108_arjuna_s_second_son` ([remake brief](briefs/t4_108_arjuna_shrap.md)) | old look (exception) | Scheduled, not published |
+| Thu 24 Dec 2026 | 09:00 | `50_ganga_avtaran` | old look (exception) | Scheduled, replaces `108_arjuna_s_second_son` |
 | Thu 24 Dec 2026 | 19:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
 | Fri 25 Dec 2026 | 09:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
 | Fri 25 Dec 2026 | 19:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
@@ -82,7 +82,7 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 
 | Gate | Who | Needed by |
 |---|---|---|
-| Sign off the 10 s sample as the production look | Rahul | 24 Dec |
+| 10 s sample, iteration 04, as the base look | Taken as accepted from Rahul's message of 22 Dec, open to correction | Done |
 | Hindi lettering test approved | Claude makes, Rahul approves | 25 Dec |
 | Voice, music and captions working in a Type 4 film | Claude | 26 Dec |
 | ElevenLabs credits or a yes to the stand-in voice | Rahul | 26 Dec |
@@ -106,15 +106,21 @@ If a gate slips, the Type 4 dates slide in the same order and the old look fills
 | Class | Items | Action |
 |---|---|---|
 | Already published | 01 to 47 and 63 to 104 | Untouched |
-| Scheduled, not published | 105, 106, 107, 108 | Slots kept, Type 4 remake briefs written |
+| Scheduled, not published | 105, 106, 107 | Slots kept, Type 4 remake briefs written |
+| Held | 108 | Repeats 93; replaced on 24 Dec, 09:00 by 50, file kept in `episodes/held/` |
 | Draft (parked) | 48 to 62 | Briefs revised, new dates proposed |
 | In production | The 10 s storybook sample | Separate thread, silent, never for publishing |
-| Awaiting approval | The Type 4 look | Rahul |
-| Blocked | All full Type 4 films | Look sign-off, Hindi lettering, audio route, voice |
+| Awaiting approval | Hindi lettering, voice, every finished Type 4 film | Rahul |
+| Blocked | All full Type 4 films | Hindi lettering, audio route, voice |
+
+## Changes to the queue
+
+| Slot | Now | Was | Reason |
+|---|---|---|---|
+| Thu 24 Dec 2026, 09:00 | `50_ganga_avtaran` | `108_arjuna_s_second_son` | 108 tells the same story as 93_arjuna_was_killed, posted on 16 Dec (decided Tue 22 Dec 2026) |
 
 ## Known risks
 
-- `108_arjuna_s_second_son` tells the same story as `93_arjuna_was_killed`, posted on 16 Dec. It is still queued for 24 Dec, 09:00.
 - `tools/kk_topics.py` can bring a parked episode back in the old look when a slot is within 36 hours and empty. Check `state/posted.json` before making any film from 48 to 62.
 - Films 48 to 62 use a new angle, so a remake is still a new video if the old one was posted.
 - 19 new rigs, 30 costume variants and 13 new sets are needed over the month.

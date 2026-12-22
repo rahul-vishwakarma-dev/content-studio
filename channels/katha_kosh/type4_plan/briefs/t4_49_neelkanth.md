@@ -87,7 +87,7 @@ The build script accepts silent films only today, so the audio step has to be ad
 
 ## Dependencies and approvals
 
-- [ ] Rahul signs off the Type 4 look (10 s sample) and the Hindi lettering
+- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
 - [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile

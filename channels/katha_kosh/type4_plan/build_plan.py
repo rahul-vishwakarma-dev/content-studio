@@ -17,6 +17,7 @@ SLOT_TIME = {"am": "09:00", "pm": "19:00"}
 SLOT_WHERE = {"am": "Instagram, YouTube, Telegram", "pm": "YouTube, Telegram"}
 KIND = {
     "scheduled": "Scheduled, not published (old look). Type 4 remake brief ready",
+    "held": "Held, never published: repeats an earlier story. Type 4 brief ready, no date yet",
     "parked": "Draft (parked episode). Brief revised for Type 4",
     "new": "Planned (new story). Brief ready for Type 4",
 }
@@ -45,8 +46,8 @@ def order(film):
 
 
 def on_air(plan):
-    """Films that take a slot in the new format; the four queued episodes keep the old look."""
-    return sorted((f for f in plan["films"] if f["kind"] != "scheduled"), key=order)
+    """Films that take a slot in the new format; queued episodes keep the old look."""
+    return sorted((f for f in plan["films"] if f["kind"] in ("parked", "new")), key=order)
 
 
 def new_assets(plan):
@@ -72,11 +73,15 @@ def check(plan):
     taken = set()
     for film in plan["films"]:
         name = film["id"]
-        if not start <= day(film["date"]) <= end:
-            errors.append(f"{name}: outside the window")
-        if order(film) in taken:
-            errors.append(f"{name}: slot used twice")
-        taken.add(order(film))
+        if film["kind"] == "held":
+            if film["date"]:
+                errors.append(f"{name}: held films have no date")
+        else:
+            if not start <= day(film["date"]) <= end:
+                errors.append(f"{name}: outside the window")
+            if order(film) in taken:
+                errors.append(f"{name}: slot used twice")
+            taken.add(order(film))
         count = sum(words(s["line_hi"]) for s in film["shots"])
         if not 45 <= count <= 66:
             errors.append(f"{name}: {count} words, must be 45 to 66")
@@ -111,11 +116,13 @@ def shot_table(plan, film):
 def brief(plan, film, assets):
     puppets, sets = plan["puppets"], plan["sets"]
     used_sets = list(dict.fromkeys(s["set"] for s in film["shots"]))
-    slot = f"{nice(film['date'])}, {SLOT_TIME[film['slot']]} IST"
+    slot = "none yet"
+    if film["date"]:
+        slot = f"{nice(film['date'])}, {SLOT_TIME[film['slot']]} IST ({SLOT_WHERE[film['slot']]})"
     out = [f"# {film['title']}", ""]
     out += ["| | |", "|---|---|",
             f"| Video ID | `{film['id']}` |",
-            f"| Target slot | {slot} ({SLOT_WHERE[film['slot']]}) |",
+            f"| Target slot | {slot} |",
             "| Video type | 4, illustrated 2D mythological storybook |",
             f"| Status | {KIND[film['kind']]} |",
             f"| Existing episode | {'`' + film['existing_episode'] + '`' if film['existing_episode'] else 'none, new story'} |",
@@ -173,7 +180,7 @@ def brief(plan, film, assets):
             "```", "",
             "The build script accepts silent films only today, so the audio step has to be added first.", "",
             "## Dependencies and approvals", "",
-            "- [ ] Rahul signs off the Type 4 look (10 s sample) and the Hindi lettering",
+            "- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)",
             "- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)",
             "- [ ] New rigs and sets above drawn and approved as stills",
             "- [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile",
@@ -192,7 +199,8 @@ def brief(plan, film, assets):
 
 
 def readme(plan, assets):
-    films = {order(f): f for f in plan["films"]}
+    films = {order(f): f for f in plan["films"] if f["date"]}
+    swaps = {(s["date"], s["slot"]): s for s in plan["swaps"]}
     posted = {(p["date"], p["slot"]): p["episode"] for p in plan["already_posted"]}
     start, end = map(day, plan["window"])
     count = {k: sum(f["kind"] == k for f in plan["films"]) for k in KIND}
@@ -204,6 +212,9 @@ def readme(plan, assets):
             when = f"{nice(date)} | {SLOT_TIME[slot]}"
             if key in posted:
                 rows.append(f"| {when} | `{posted[key]}` | old look | Already published, untouched |")
+            elif key in swaps:
+                s = swaps[key]
+                rows.append(f"| {when} | `{s['episode']}` | old look (exception) | Scheduled, replaces `{s['replaces']}` |")
             elif key in films and films[key]["kind"] == "scheduled":
                 f = films[key]
                 rows.append(f"| {when} | `{f['existing_episode']}` ([remake brief](briefs/{f['id']}.md)) | old look (exception) | Scheduled, not published |")
@@ -230,14 +241,14 @@ def readme(plan, assets):
         f"Format rules: `{FORMAT_DOC}` and [Notion]({FORMAT_NOTION}). "
         "Edit `plan.json`, then run `python3 channels/katha_kosh/type4_plan/build_plan.py`; the README and briefs are generated.", "",
         "## In short", "",
-        f"- {len(plan['films'])} full briefs: {count['scheduled']} scheduled episodes, {count['parked']} parked drafts, {count['new']} new stories.",
+        f"- {len(plan['films'])} full briefs: {count['scheduled']} scheduled episodes, {count['held']} held episode, {count['parked']} parked drafts, {count['new']} new stories.",
         f"- {len(air)} slots are planned for Type 4: 4 films in launch week (28 Dec to 3 Jan), one each morning from 4 Jan, and a second each evening from 11 Jan.",
-        f"- {old_look + count['scheduled']} slots stay in the old look as a **documented exception, awaiting Rahul's approval**: {count['scheduled']} already scheduled and {old_look} that the pipeline fills by itself. This keeps every slot filled while the new format is finished.",
+        f"- {old_look + count['scheduled'] + len(swaps)} slots stay in the old look for now: {count['scheduled'] + len(swaps)} already scheduled and {old_look} that the pipeline fills by itself. This keeps every slot filled while the new format is finished. Rahul was told on 22 Dec that this is the default and can stop it at any time.",
         "- Nothing in the new format has been produced yet except a silent 10 s sample.", "",
         "## Calendar", "", "| Date | IST | Working title | Look | Status |", "|---|---|---|---|---|", *rows, "",
         "## Gates before the first film", "",
         "| Gate | Who | Needed by |", "|---|---|---|",
-        "| Sign off the 10 s sample as the production look | Rahul | 24 Dec |",
+        "| 10 s sample, iteration 04, as the base look | Taken as accepted from Rahul's message of 22 Dec, open to correction | Done |",
         "| Hindi lettering test approved | Claude makes, Rahul approves | 25 Dec |",
         "| Voice, music and captions working in a Type 4 film | Claude | 26 Dec |",
         "| ElevenLabs credits or a yes to the stand-in voice | Rahul | 26 Dec |",
@@ -254,13 +265,15 @@ def readme(plan, assets):
         "## Audit of upcoming content (22 Dec)", "",
         "| Class | Items | Action |", "|---|---|---|",
         "| Already published | 01 to 47 and 63 to 104 | Untouched |",
-        "| Scheduled, not published | 105, 106, 107, 108 | Slots kept, Type 4 remake briefs written |",
+        "| Scheduled, not published | 105, 106, 107 | Slots kept, Type 4 remake briefs written |",
+        "| Held | 108 | Repeats 93; replaced on 24 Dec, 09:00 by 50, file kept in `episodes/held/` |",
         "| Draft (parked) | 48 to 62 | Briefs revised, new dates proposed |",
         "| In production | The 10 s storybook sample | Separate thread, silent, never for publishing |",
-        "| Awaiting approval | The Type 4 look | Rahul |",
-        "| Blocked | All full Type 4 films | Look sign-off, Hindi lettering, audio route, voice |", "",
+        "| Awaiting approval | Hindi lettering, voice, every finished Type 4 film | Rahul |",
+        "| Blocked | All full Type 4 films | Hindi lettering, audio route, voice |", "",
+        "## Changes to the queue", "", "| Slot | Now | Was | Reason |", "|---|---|---|---|",
+        *[f"| {nice(s['date'])}, {SLOT_TIME[s['slot']]} | `{s['episode']}` | `{s['replaces']}` | {s['reason']} (decided {nice(s['decided'])}) |" for s in plan["swaps"]], "",
         "## Known risks", "",
-        "- `108_arjuna_s_second_son` tells the same story as `93_arjuna_was_killed`, posted on 16 Dec. It is still queued for 24 Dec, 09:00.",
         "- `tools/kk_topics.py` can bring a parked episode back in the old look when a slot is within 36 hours and empty. Check `state/posted.json` before making any film from 48 to 62.",
         "- Films 48 to 62 use a new angle, so a remake is still a new video if the old one was posted.",
         f"- {len(rigs)} new rigs, {len(total_p) - len(rigs)} costume variants and {len({s for a in assets.values() for s in a[1]})} new sets are needed over the month.",
