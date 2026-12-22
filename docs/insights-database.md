@@ -20,19 +20,16 @@ where channel = 'big-head-tales' order by views desc;
 
 ## Where the numbers come from
 
-The workflow **Insights · all channels** runs after midnight IST, and once more between about 2:05 and 5:30 PM IST for YouTube watch time.
+The workflow **Insights · all channels** runs once a day, after midnight IST (GitHub may start it hours late). Run it by hand for numbers right now.
 
 | Channel | Source | Watch time |
 |---|---|---|
 | Katha Kosh Instagram | Upload-Post (Zernio until 22 Dec 2026); the newest 50 reels are read each time | yes (average watch, skip rate) |
-| Katha Kosh YouTube | Zernio + Upload-Post | partly, from the afternoon run |
-| Big Head Tales YouTube | Upload-Post (`tools/yt_stats.py`) | partly, from the afternoon run |
-| Kabhi Socha YouTube | public YouTube counts + Buffer | no: the channel is not signed in to an analytics service |
+| YouTube, all three channels | views, likes: Upload-Post (`tools/yt_stats.py`), Zernio, Buffer. Watch time, retention, traffic, audience: Google (`tools/yt_studio.py`) | yes, 2-3 days late |
 
-- Watch time is not guaranteed: on 22 Dec 2026 Upload-Post's quota ran out after about 30 videos.
-- Upload-Post's YouTube Analytics quota opens around 08:35 UTC and is usually gone by 14:00 UTC. GitHub starts scheduled runs hours late, so the workflow tries many times and only the first run inside 08:35-12:00 UTC does the work. YouTube itself publishes watch time 2-3 days late, so new videos have none at first. A run without watch time never erases it (`keep_known` trigger).
+- YouTube itself publishes watch time 2-3 days late, so new videos have none at first. Over 100% watched means replays. A run without a number never erases a known one (`keep_known` trigger).
 - Missed days: run the workflow by hand with **backfill** ticked. It replays every snapshot in the git history; running it twice is harmless.
-- New channel: add it to `channels` in the database and to `CHANNELS` in `tools/yt_stats.py`.
+- New channel: add it to `channels` in the database and to `CHANNELS` in `tools/yt_stats.py` and `tools/yt_studio.py`.
 - Table changes are in `docs/sql/`; apply them before merging code that needs them.
 
 ## Connecting a channel to Google (once per channel)
@@ -43,3 +40,5 @@ refresh token per channel: `BHT_YT_REFRESH_TOKEN` (also used for direct uploads,
 `KK_YT_STATS_REFRESH_TOKEN`, `KS_YT_STATS_REFRESH_TOKEN`. The channel owner makes them in Google's OAuth Playground with "Use your own OAuth
 credentials", scopes `yt-analytics.readonly` and `youtube.readonly`. All of them live in GitHub Secrets only.
 A channel without its secret is skipped; a token of the wrong channel is refused.
+
+All three channels were connected and checked on 22 Dec 2026. Each sign-in also has the upload permission.
