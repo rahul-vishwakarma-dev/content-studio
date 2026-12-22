@@ -1,0 +1,13 @@
+01   rome_palace 4.37s  131f  In ancient Rome, being single could cost you your inheritance.
+02   rome_palace 4.43s  133f  Emperor Augustus wanted more Romans to marry and have children.
+03   rome_palace 4.73s  142f  So in AD nine, Rome passed a law to push people into marriage.
+04   rome_street 5.37s  161f  If you weren't married, you couldn't inherit money left to you in a will.
+05   rome_street 3.47s  104f  Unless you got married within one hundred days.
+06   rome_street 3.57s  107f  Married but no children? You only got half.
+07   rome_street 4.80s  144f  Parents with lots of kids got perks and got ahead in public jobs.
+08   rome_palace 6.03s  181f  And here's the funny part: the two officials who proposed the law were both unmarried.
+09   rome_palace 2.77s   83f  Rules for everyone else, apparently.
+10   rome_palace 3.33s  100f  Follow for more stories like this.
+total 39.9s 1196 frames  (ESTIMATED: no voice yet)
+
+FAILED: 04
