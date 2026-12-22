@@ -41,7 +41,7 @@ function layCaptions(TR, SCRIPT, CUT, phrases) {
 /** make({CUT, word, END}) returns {shots, phrases, setup?}. */
 export async function run(here, make) {
   const get = async f => (await fetch(here + f)).json(), TR = await get('voice/track.json'), SCRIPT = await get('script.json');
-  const END = TR.frames / FPS, CUT = [...TR.cuts, END], word = (l, w) => TR.lines[l].words[w][1], { shots, phrases, setup } = make({ CUT, word, END });
+  const END = TR.frames / FPS, CUT = [...TR.cuts, END], word = (l, w) => TR.lines[l].words[w][1], { shots, phrases, setup } = make({ CUT, word, END, TR });
   for (const [l, r] of phrases) if (r[2] > TR.lines[l].words.length) throw new Error(`phrase ${l} ${r}: line has ${TR.lines[l].words.length} words`);
   let caps;
   const renderFrame = (f, words = true) => {

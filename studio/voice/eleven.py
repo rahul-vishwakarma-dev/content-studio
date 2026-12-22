@@ -9,7 +9,7 @@ the caller fall back to a free voice (Microsoft / Gemini / Kokoro).
     synth(text, voice_ids, task)   -> (mp3_bytes, words[[w, start, end]], meta)        # whole take with word timings
     credits(task)                  -> [{"key", "tier", "status", "left", "limit"}]       # free call, spends nothing
 """
-import base64, re, time, requests
+import base64, os, re, time, requests
 from studio import keys
 
 API = "https://api.elevenlabs.io/v1"
@@ -55,9 +55,33 @@ def _post(key_name, key, voice_id, body, fmt):
             raise
 
 
+_HISTORY = {}      # key -> takes made in the last ELEVEN_REUSE_HOURS hours, read once per process
+
+
+def _made_before(key, voice_id, text):
+    """A take of the same text in the same voice that a stopped run already paid for (ElevenLabs keeps it, with its timings). Free."""
+    if key not in _HISTORY:
+        found, after, since = [], None, time.time() - 3600 * float(os.environ["ELEVEN_REUSE_HOURS"])
+        for _ in range(5):
+            r = requests.get(f"{API}/history", headers={"xi-api-key": key}, params={"page_size": 200, "voice_id": voice_id, **({"start_after_history_item_id": after} if after else {})}, timeout=60)
+            if not r.ok: print(f"[eleven] no history: HTTP {r.status_code} {r.text[:120]}"); break
+            j = r.json(); found += [h for h in j["history"] if h["date_unix"] > since]; after = j.get("last_history_item_id")
+            if not j.get("has_more") or not j["history"] or j["history"][-1]["date_unix"] <= since: break
+        _HISTORY[key] = found; print(f"[eleven] {len(found)} earlier takes can be used again")
+    for h in _HISTORY[key]:
+        if h.get("voice_id") != voice_id or (h.get("text") or "").strip() != text.strip(): continue
+        one = requests.get(f"{API}/history/{h['history_item_id']}", headers={"xi-api-key": key}, timeout=60).json().get("alignments") or {}
+        audio = requests.get(f"{API}/history/{h['history_item_id']}/audio", headers={"xi-api-key": key}, timeout=120)
+        if one.get("alignment") and audio.ok: return {"audio_base64": base64.b64encode(audio.content).decode(), **one}
+
+
 def request(task, voice_id, body, fmt="mp3_44100_128"):
     """One TTS call through the task's key pool. Returns (response json, key_name)."""
     names = {k: n for n, k in keys.pool("ELEVENLABS", task)}
+    if os.environ.get("ELEVEN_REUSE_HOURS"):
+        for k, n in names.items():
+            old = _made_before(k, voice_id, body.get("text", ""))
+            if old: print(f"[eleven] used an earlier take again: {body['text'][:40]}"); return old, n
     out = keys.call("ELEVENLABS", task, lambda k: _post(names.get(k, "?"), k, voice_id, body, fmt))
     SPENT[task] = SPENT.get(task, 0) + len(body.get("text", "")) * (0.5 if re.search("turbo|flash", body.get("model_id", "")) else 1)
     return out
