@@ -106,3 +106,16 @@ limit, 4 vCPU, 6 h per job). Workflow `.github/workflows/big_head_tales_render.y
   the film gets `HOLD:` and the queue moves on. An assemble or length problem also commits `HOLD:` on `render/<id>`.
 - Prep (topic, script, film code, stills) still needs a Claude prep run: GitHub only renders and uploads what is READY.
 bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.
+
+## 22 Dec 2026 rules: GitHub runners only, key 2 only, music per story
+- **Nothing renders in Claude's cloud**, not even stills (Rahul, 22 Dec). Prep checks run on GitHub: push the film to a
+  branch `stills/<film>`; workflow "Big Head Tales · stills check (prep)" commits `productions/<film>/review/stills_sheet.jpg`
+  back (two small stills a shot). Put `shots: 03 07` in the commit message to redo only those shots. Then push the same
+  commit as `film/<film>` with a `READY:` commit; the render workflow does the rest.
+- **Voice uses ElevenLabs key 2 only** (`KEYS_ELEVENLABS_ANIM=ELEVENLABS_API_KEY_2`): no rotation over other free accounts.
+  When key 2 runs out, finished films wait as `VOICE-PENDING` until its monthly reset (~29th, 23:37 UTC).
+- **Music fits the story**: episode.json `"music": {"mood": "comic" | "curious" | "mystery" | "epic" | "warm" | "sad"}`.
+  Soft sine pad + mallet/bell notes (no guitar-like plucks), mixed low under the voice. Samples: project files
+  `big-head-tales/music-moods/`.
+- New sets on main: `sets/museum.py` (gallery + case), `sets/mesopotamia.py` (Ur city, stall, tablet, ingots), `sets/rome.py`
+  (street, fullery, palace hall, `roman()` costumes).
