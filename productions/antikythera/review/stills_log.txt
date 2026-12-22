@@ -1,0 +1,14 @@
+01   museum   5.63s  169f  This lump of green bronze is over two thousand years old, and it's a computer.
+02   dig      5.90s  177f  In nineteen-oh-one, sponge divers found a shipwreck off the Greek island of Antikythera.
+03   dig      6.33s  190f  Among the statues and jars, they pulled up a corroded lump. Nobody paid much attention.
+04   lab      4.47s  134f  Then the lump split open, and inside were tiny bronze gears.
+05   lab      4.17s  125f  Scans show about thirty gears still there, cut by hand.
+06   lab      3.70s  111f  It was built in the second or first century BC.
+07   greek_street 4.70s  141f  Turn a handle, and it showed where the sun and moon would be.
+08   greek_street 3.00s   90f  It could predict eclipses decades ahead.
+09   greek_street 5.17s  155f  It even tracked the four-year cycle of athletic games, like the Olympics.
+10   museum   4.80s  144f  Its eighty-two surviving pieces are now kept in a museum in Athens.
+11   museum   3.33s  100f  Follow for more stories like this.
+total 47.9s 1437 frames  (ESTIMATED: no voice yet)
+
+all shots ok
