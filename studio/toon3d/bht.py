@@ -158,7 +158,9 @@ def scene(sun_elev=36, sun_azim=-30, strength=5.0, exposure=0.5, world=None):
     if os.environ.get('THREADS'): sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ['THREADS'])
     if world:   # sky colour override (night, interiors): (r, g, b) 0-1
         bg = sc.world.node_tree.nodes.get('Background')
-        if bg: bg.inputs[0].default_value = tuple(world) + (1.0,)
+        if bg:
+            for l in list(bg.inputs[0].links): sc.world.node_tree.links.remove(l)   # the sky texture would win over the colour
+            bg.inputs[0].default_value = tuple(world) + (1.0,)
     hybrid.set_sun(sun)
     return sc, sun
 

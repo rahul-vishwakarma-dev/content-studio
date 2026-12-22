@@ -132,3 +132,11 @@ Direct route: run "Big Head Tales · 2 PM post straight to YouTube" with the fil
 and `YT_CLIENT_ID`/`YT_CLIENT_SECRET` (the Katha Kosh OAuth client; `BHT_YT_CLIENT_*` override). It refuses a token for
 any other channel, and fails with "LOCKED PRIVATE" while Google's free API audit for the project is pending.
 After an upload it deletes the film's Buffer post (cancel_post.py).
+
+## Storyboard films: a new film is data only (since 22 Dec 2026)
+To save Claude usage, new films need no film code. Write one spec (script beats, facts, a shot list per beat, titles,
+thumbnail) and run `python channels/big_head_tales/new_film.py specs.json`; it writes productions/<id>/ with a 3-line
+film.py that calls `studio/toon3d/storyboard.py`. The shot spec (sets, cast, poses, props, camera) is documented at the
+top of storyboard.py. Then push stills/<id> and voice/<id> as usual, check the one stills sheet, merge the voice branch,
+and push READY to film/<id>. Sets so far: egypt_village, meso_city, meso_tablet, meso_stall, rome_street, greek_street,
+rome_fullery, rome_palace, museum, lab, dig, courtyard, egypt_night.
