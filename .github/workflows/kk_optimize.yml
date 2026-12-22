@@ -1,8 +1,7 @@
 name: "Katha Kosh · Shorts optimiser (tighten upcoming scripts)"
 run-name: "Katha Kosh · Shorts optimiser"
 on:
-  schedule:
-    - cron: "10 19 * * *"   # 00:40 IST, before the 7:30 AM make-and-schedule run
+  # no schedule since 22 Dec 2026 (Rahul: nothing runs that posting doesn't need): only tightens old-look scripts, which are retired
   workflow_dispatch:
 concurrency: { group: state-writer, cancel-in-progress: false }
 permissions: { contents: write }
