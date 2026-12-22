@@ -97,7 +97,7 @@ on:
           - 102_samba_musal
           - 103_parikshit_takshak
           - 104_surpanakha_pati
-          - 105_abhimanyu_chandra
+          - n47_abhimanyu
       platforms:
         description: "Where to post (default = repo variable KK_PLATFORMS)"
         type: choice
