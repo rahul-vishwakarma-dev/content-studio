@@ -1,2 +1,2 @@
-public copy: https://private-storage.bundle.social/e1b7ec80-5927-490c-946e-ff0bfbb71182/bd1587ef-0e68-47eb-bdd1-9b793598206c.mp4
-result: buffer-scheduled:6b23b2612a6f32de5b491401
+already done, not posting again: buffer-scheduled:6b23b2612a6f32de5b491401
+buffer status now: {'status': 'sent', 'dueAt': '2026-12-17T10:10:00.000Z', 'externalLink': 'https://www.youtube.com/shorts/7MPvkNQxD5Y', 'error': None}
