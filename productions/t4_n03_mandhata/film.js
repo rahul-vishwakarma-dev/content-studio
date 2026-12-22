@@ -72,8 +72,16 @@ run('/productions/t4_n03_mandhata/', ({ CUT, word, END }) => {
     for (let i = 0; i < 26; i++) { const q = u - n - (i % 9) * 0.14; if (q < 0) continue; const x = 40 + (i * 73) % 440 + 16 * Math.sin(q * 2 + i), y = 210 + q * (120 + (i * 29) % 70); if (y < 850) at(c, x, y, q * 1.6 + i, z => shape(z, curve([[-7, 0, 1], [0, -4.4], [7, 0, 1], [0, 4.4]]), { fill: ['#d9a441', '#c0702f', '#b8423a'][i % 3], lw: 1.1, shade: 0.2, edge: 2 })); }
     V.lampRow(c, 170, 342, 826, 4, 0.7, t, 30); V.petals(c, 56, 24, 60, 460, 836, 868); view(1.1); N.motes(c, t, 95, 20, [0, 420, 520, 780], '255,220,140'); vig(c);
   }
+  function shot7(c, t, u, L) { // grown, and king of the whole earth
+    const cam = { x: 256, y: lerp(-20, 0, ss(0, L, u)), z: lerp(1.12, 1, ss(0, L, u)) }, view = viewer(c, cam), k = ss(0.4, 1.3, u); screen(c); N.sky(c, [[0, '#2b3f5c'], [0.3, '#6b7386'], [0.58, '#c79a72'], [0.8, '#ecc07c'], [1, '#f3d493']], -200, W + 400, 720);
+    view(0.15); glow(c, 256, 470, 420, '255,224,140', 0.8); rays(c, 256, 470, 520, t, 0.9); N.cloud(c, 70, 330, 0.8, t); N.cloud(c, 452, 350, 0.75, t); view(0.3); N.hills(c, 590, '#8a7f86', '#b08f68', 12, 40); view(0.5); for (const [x, s] of [[60, 1.1], [452, 1.2]]) V.farTemple(c, x, 640, s, '#8d6a58'); for (const x of [128, 380]) V.palm(c, x, 644, 76, '#6d5a4c', t); V.groves(c, 9, -300, 800, 652, 16, '#5d6844');
+    view(1); V.ground(c, 676, '#a08a52', '#3a3220'); M.rock(c, 256, 852, 330, 74, 6, '#7a6a50'); const fold = (d) => ({ hand: [66, -108], ha: rad(-78), hand2: [60, -106], ha2: rad(-80), headA: rad(-6), smile: 1, lean: rad(5), breathe: br(t + d), blink: blink(t, 2.8, d) });
+    actor(c, cam, 'mandhata', 256, 792, 1.24, { hand: [lerp(74, 86, k), lerp(-20, -134, k)], ha: rad(lerp(40, -84, k)), hand2: [-66, -34], ha2: rad(160), headA: rad(-3), smile: 1, breathe: br(t), blink: blink(t, 3), sway: Math.sin(t * 1.4) * 0.8 }, { rgb: '255,222,140' });
+    actor(c, cam, 'king', 62, 872, 0.74, fold(0.2), { rgb: '255,222,140' }); actor(c, cam, 'sage', 452, 872, 0.74, fold(0.6), { flip: true, rgb: '255,222,140' });
+    view(1); for (let i = 0; i < 30; i++) { const q = frac(t * 0.16 + i * 0.381), x = (i * 73) % 520 + 14 * Math.sin(t + i), y = 200 + q * 660; at(c, x, y, t * 1.2 + i, z => shape(z, curve([[-7, 0, 1], [0, -4.4], [7, 0, 1], [0, 4.4]]), { fill: ['#d9a441', '#c0702f', '#b8423a'][i % 3], lw: 1.1, shade: 0.2, edge: 2 })); } N.motes(c, t, 95, 20, [0, 420, 520, 780], '255,220,140'); vig(c);
+  }
   return {
-    shots: [shot1, shot2, shot3, shot4, shot5, shot6].map((draw, i) => ({ from: CUT[i], draw })),
-    phrases: [[0, [0, 3, 7]], [0, [7, 8, 10]], [1, [0, 2, 5]], [1, [5, 7, 12]], [2, [0, 2, 5]], [2, [5, 7, 11]], [3, [0, 2, 6]], [3, [6, 7, 11]], [4, [0, 2, 4]], [4, [4, 6, 10]], [5, [0, 2, 5]], [5, [5, 8, 10]]],
+    shots: [shot1, shot2, shot3, shot4, shot5, shot6, shot7].map((draw, i) => ({ from: CUT[i], draw })),
+    phrases: [[0, [0, 3, 7]], [0, [7, 8, 10]], [1, [0, 2, 5]], [1, [5, 7, 12]], [2, [0, 2, 5]], [2, [5, 7, 11]], [3, [0, 2, 6]], [3, [6, 7, 11]], [4, [0, 2, 4]], [4, [4, 6, 10]], [5, [0, 2, 5]], [5, [5, 8, 10]], [6, [0, 1, 4]], [6, [4, 5, 9]]],
   };
 });

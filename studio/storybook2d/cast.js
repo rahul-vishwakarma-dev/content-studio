@@ -14,6 +14,7 @@ export const LOOKS = {
   yama: { skin: '#74806c', far: '#637060', cloth: '#93382d', hem: GOLD, scarf: '#4a2f33', hair: 'long', hairCol: '#211c20', tache: true, crown: 'deva', w: 1.12, belly: 3, gold: true, legs: 'long', noose: true },
   nachiketa: { skin: '#cf9f6e', far: '#b98a5b', cloth: '#ece2c8', hem: '#c0813a', scarf: '#d9a24a', hair: 'long', hairCol: '#3d2a20', w: 0.76, belly: 0, legs: 'short', kid: 1.62 },
   king: { skin: '#c18d60', far: '#ab794f', cloth: '#d9c9a0', hem: GOLD, scarf: '#7d8050', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 0.98, belly: 0, gold: true, legs: 'long' },
+  mandhata: { skin: '#c8946a', far: '#b07f56', cloth: '#d9a441', hem: '#8e2f27', scarf: '#8e2f27', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 1, belly: 0, gold: true, legs: 'long' },
   nahusha: { skin: '#c99262', far: '#b07d50', cloth: '#6d4472', hem: GOLD, scarf: '#b5572f', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 1.02, belly: 4, gold: true, legs: 'long' },
   yudhishthira: { skin: '#cf9f6e', far: '#b98a5b', cloth: '#b98f58', hem: '#6f5230', scarf: '#d9c39a', hair: 'jata', hairCol: '#33261f', tache: true, w: 0.98, belly: 0, beads: true, legs: 'short' },
   revati: { skin: '#d3a274', far: '#bb8a5e', cloth: '#a8433f', hem: GOLD, scarf: '#d8a03e', hair: 'long', hairCol: '#2a2020', w: 0.8, belly: 0, gold: true, legs: 'long', woman: '#3f6f5a' },

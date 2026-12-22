@@ -1,13 +1,13 @@
 name: "Storybook · voice"
 # Voices productions/<film>/script.json and commits voice/{voice.mp3,timing.json} back to the branch. Never posts anything.
 # A pushed script gets the free voice (Microsoft neural first: it reports exact word times; Gemini is the spare).
-# By hand with voice = brian: the channel's own voice (Rahul, 22 Dec 2026), on the main ElevenLabs key only.
-# voice = viraj is the earlier one; it stops unless that key has a paid plan.
+# By hand with voice = viraj: the channel's own voice (Rahul, 22 Dec 2026), on ELEVENLABS_API_KEY_2, the key with the Starter plan.
+# The Viraj version comes from "narrator" in script.json. It stops if that key has no paid plan or too few credits.
 on:
   workflow_dispatch:
     inputs:
       production: { description: "Folders in productions/, separated by spaces", required: true }
-      voice: { description: "brian or viraj use ElevenLabs credits", type: choice, options: [free, brian, viraj], default: free }
+      voice: { description: "viraj uses ElevenLabs credits", type: choice, options: [free, viraj], default: free }
   push:
     branches: ["claude/**"]
     paths: ["productions/*/script.json"]
@@ -19,10 +19,9 @@ jobs:
     timeout-minutes: 12
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      KK_TTS: ${{ (inputs.voice == 'viraj' || inputs.voice == 'brian') && 'eleven' || 'edge,gemini' }}
-      KK_NARRATOR: ${{ inputs.voice }}
+      KK_TTS: ${{ inputs.voice == 'viraj' && 'eleven' || 'edge,gemini' }}
       KK_VOICE_QA: "0"
-      ELEVENLABS_API_KEY: ${{ (inputs.voice == 'viraj' || inputs.voice == 'brian') && secrets.ELEVENLABS_API_KEY || '' }}
+      ELEVENLABS_API_KEY_2: ${{ inputs.voice == 'viraj' && secrets.ELEVENLABS_API_KEY_2 || '' }}
       PRODUCTION: ${{ inputs.production }}
     steps:
       - uses: actions/checkout@v4

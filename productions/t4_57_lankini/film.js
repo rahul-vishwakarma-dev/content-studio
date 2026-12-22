@@ -100,8 +100,17 @@ run('/productions/t4_57_lankini/', ({ CUT, word, END }) => {
     actor(c, cam, 'lankini', 96, 872, 0.98, namaste({ lean: rad(9 * ss(0.1, 0.8, u)), headA: rad(8), lid: 0.4, smile: 0.7, mouth: u > g && u < L - 2.4 ? 0.2 + 0.4 * Math.abs(Math.sin(u * 8)) : 0, breathe: br(t), blink: blink(t, 3.1, 0.3), sway: Math.sin(t * 1.4) * 0.6 }), GOLDRIM); N.motes(c, t, 51, 24, [20, 300, 500, 780]); vig(c);
   }
 
+  // 7: the same night, under the ashoka tree
+  function shot7(c, t, u, L) {
+    const cam = { x: 256, y: lerp(-24, 0, ss(0, L, u)), z: lerp(1.14, 1, ss(0, L, u)) }, view = viewer(c, cam), k = ss(0.2, 1.1, u); screen(c); K.nightSky(c, view, t, { moon: [420, 250, 28] }); view(0.35); K.skyline(c, 620); view(0.7); V.groves(c, 4, -300, 800, 690, 24, '#263a2c'); glow(c, 220, 560, 330, '255,226,150', 0.35 + 0.3 * k);
+    view(1); V.ground(c, 690, '#5d6240', '#1e2016'); A.trunks(c, 3, 730, [[210, 58, 8]], '#4d3a2a'); const r = rng(8); for (const [x, y, q] of [[60, 380, 86], [360, 380, 92], [210, 320, 118], [130, 440, 84], [300, 446, 88], [214, 410, 100]]) shape(c, ell(x, y, q, q * 0.68), { fill: '#48693e', lw: 2.4, edge: 20 }); for (let i = 0; i < 90; i++) { const a = r() * TAU, q = Math.sqrt(r()); dots(c, [[210 + Math.cos(a) * 220 * q, 390 + Math.sin(a) * 110 * q]], 4.2, i % 2 ? '#d9683a' : '#e8a04a'); }
+    at(c, 176, 846, 0, z => devotee(z, { hand: [44, -52], hand2: [36, -48], ha: rad(10), breathe: br(t), headA: rad(lerp(12, -2, k)), blink: blink(t, 3, 0.2), braid: Math.sin(t * 1.2) * 1.5 }, () => {}), 1.18);
+    actor(c, cam, 'hanuman', lerp(450, 392, ss(-0.2, 0.9, u)), 862, 0.74, namaste({ lean: rad(14 * k), headA: rad(8 * k), lid: 0.4, smile: 1, tail: Math.sin(t * 2.2), breathe: br(t), blink: blink(t, 3, 0.5) }), { flip: true, rgb: '255,226,150' });
+    view(1); for (let i = 0; i < 12; i++) { const q = frac(t * 0.13 + i * 0.381); dots(c, [[(i * 67) % 400 + 12 * Math.sin(t + i), 440 + q * 420]], 3.4, '#d9683a'); } N.motes(c, t, 95, 24, [20, 420, 500, 800]); vig(c);
+  }
+
   return {
-    shots: [{ from: 0, draw: shot1 }, { from: CUT[1], draw: shot2a }, { from: GATE, draw: shot2b }, { from: CUT[2], draw: shot3 }, { from: CUT[3], draw: shot4a }, { from: FIST, draw: shot4b }, { from: CUT[4], draw: shot5a }, { from: BRAHMA, draw: shot5b }, { from: NOW, draw: shot5c }, { from: CUT[5], draw: shot6 }],
-    phrases: [[0, [0, 3, 6]], [0, [6, 9, 12]], [1, [0, 1, 3]], [1, [3, 4, 6]], [1, [6, 7, 8]], [2, [0, 3, 6]], [2, [6, 7, 10]], [3, [0, 3, 6]], [3, [6, 9, 12]], [4, [0, 2, 5]], [4, [5, 6, 8]], [4, [8, 9, 10]], [4, [10, 13, 16]], [5, [0, 1, 3]], [5, [3, 4, 8]]],
+    shots: [{ from: 0, draw: shot1 }, { from: CUT[1], draw: shot2a }, { from: GATE, draw: shot2b }, { from: CUT[2], draw: shot3 }, { from: CUT[3], draw: shot4a }, { from: FIST, draw: shot4b }, { from: CUT[4], draw: shot5a }, { from: BRAHMA, draw: shot5b }, { from: NOW, draw: shot5c }, { from: CUT[5], draw: shot6 }, { from: CUT[6], draw: shot7 }],
+    phrases: [[0, [0, 3, 6]], [0, [6, 9, 12]], [1, [0, 1, 3]], [1, [3, 4, 6]], [1, [6, 7, 8]], [2, [0, 3, 6]], [2, [6, 7, 10]], [3, [0, 3, 6]], [3, [6, 9, 12]], [4, [0, 2, 5]], [4, [5, 6, 8]], [4, [8, 9, 10]], [4, [10, 13, 16]], [5, [0, 1, 3]], [5, [3, 4, 8]], [6, [0, 2, 5]], [6, [5, 8, 13]]],
   };
 });
