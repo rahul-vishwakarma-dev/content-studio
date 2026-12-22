@@ -480,7 +480,7 @@
           },
           {
                "id": "t4_106_jaya_vijaya",
-               "date": "2026-12-23",
+               "date": "2027-01-08",
                "slot": "am",
                "kind": "scheduled",
                "existing_episode": "106_jaya_vijaya",
@@ -550,7 +550,7 @@
           },
           {
                "id": "t4_107_ashtavakra",
-               "date": "2026-12-23",
+               "date": "2027-01-07",
                "slot": "pm",
                "kind": "scheduled",
                "existing_episode": "107_ashtavakra",
@@ -2888,26 +2888,13 @@
      ],
      "swaps": [
           {
-               "date": "2026-12-24",
+               "date": "2027-01-09",
                "slot": "am",
                "episode": "50_ganga_avtaran",
                "replaces": "108_arjuna_s_second_son",
-               "reason": "108 tells the same story as 93_arjuna_was_killed, posted on 16 Dec",
+               "reason": "108 tells the same story as 93_arjuna_was_killed, posted on 16 Dec; moved from 24 Dec because it has no Viraj voice yet",
                "decided": "2026-12-22"
           }
      ],
-     "fallbacks": [
-          {
-               "date": "2026-12-23",
-               "slot": "pm",
-               "episode": "107_ashtavakra",
-               "decide_by": "22 Dec, 23:00 IST"
-          },
-          {
-               "date": "2026-12-24",
-               "slot": "am",
-               "episode": "50_ganga_avtaran",
-               "decide_by": "23 Dec, 13:00 IST"
-          }
-     ]
+     "fallbacks": []
 }

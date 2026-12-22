@@ -90,7 +90,11 @@ def main():
 
 def unpark_if_needed(parked, hours=36):
     """Never let a slot go empty: if the AI refill could not write enough new stories, bring back parked
-    (older, well-known-story) episodes for the next slots. Better a famous story than no post."""
+    (older, well-known-story) episodes for the next slots. Better a famous story than no post.
+    Off since 22 Dec 2026: those stories are being remade in the storybook look, and a slot waits rather than post
+    without the Viraj voice (Rahul). KK_UNPARK=1 turns it on again."""
+    if os.environ.get("KK_UNPARK") != "1":
+        return
     eps = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))]
     now = datetime.datetime.now(IST)
     soon = [e for e in eps if now < slot_dt(e) <= now + datetime.timedelta(hours=hours)]

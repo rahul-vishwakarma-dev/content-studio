@@ -1,0 +1,47 @@
+name: "Storybook · render films"
+# Renders storybook films on GitHub runners, one runner per film, all at the same time. Films are never rendered in Claude's cloud
+# container (Rahul, 22 Dec 2026). Never posts anything and uses no channel secrets.
+# Each finished film goes to its own one-commit branch render/<production> (film.mp4, contact_sheet.jpg, render_metadata.txt).
+# Fetch it with git, then delete the branch, so the videos do not stay in the repository.
+on:
+  workflow_dispatch:
+    inputs:
+      production: { description: "Folders in productions/, separated by spaces", required: true }
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { films: "${{ steps.l.outputs.films }}" }
+    steps:
+      - id: l
+        env: { P: "${{ inputs.production }}" }
+        run: echo "films=$(jq -cn --arg p "$P" '$p | split(" ") | map(select(test("^[A-Za-z0-9_]+$")))')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { film: "${{ fromJSON(needs.list.outputs.films) }}" }
+    concurrency: { group: "storybook-film-${{ matrix.film }}", cancel-in-progress: true }
+    env:
+      FILM: ${{ matrix.film }}
+      CHROME_PATH: /usr/bin/google-chrome
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "studio/storybook2d\nproductions\nfonts\nkatha-puppet" }
+      - name: Install
+        timeout-minutes: 5
+        run: |
+          npm install --no-save --no-package-lock --prefix . playwright@1.56.1 &
+          pip install -q numpy scipy soundfile &
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          wait
+      - run: bash studio/storybook2d/build.sh "productions/$FILM" "$RUNNER_TEMP/out" film
+      - name: Save to branch render/<production>
+        run: |
+          mkdir "$RUNNER_TEMP/b" && cd "$RUNNER_TEMP/b" && git init -q -b out && cp ../out/* .
+          git config user.name "storybook-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Render: $FILM"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/render/$FILM"

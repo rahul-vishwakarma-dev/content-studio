@@ -343,8 +343,9 @@ def synth_kokoro(ep, models_dir, voice="hm_omega", speed=1.0):
 
 
 def synth(ep, workdir, models_dir):
-    """Most natural first: Gemini storyteller -> Microsoft neural (edge) -> Kokoro (offline)."""
-    order = os.environ.get("KK_TTS", "eleven,gemini,edge,kokoro").split(",")
+    """Viraj (ElevenLabs) only: every Katha Kosh post uses his voice, and no other voice stands in (Rahul, 22 Dec 2026).
+    KK_TTS names other engines for a silent-draft test; nothing that posts sets it."""
+    order = os.environ.get("KK_TTS", "eleven").split(",")
     if not os.environ.get("GEMINI_API_KEY") and "gemini" in order: order.remove("gemini")
     from studio.voice import eleven
     if not eleven.available(EL_TASK) and "eleven" in order: order.remove("eleven")

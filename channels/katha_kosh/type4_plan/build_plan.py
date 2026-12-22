@@ -223,7 +223,7 @@ def readme(plan, assets):
                 rows.append(f"| {when} | `{posted[key]}` | old look | Already published, untouched |")
             elif key in films and films[key]["kind"] in ("new", "parked"):
                 f = films[key]
-                note = "**Film finished**, waits for the voice choice" if f.get("film") == "finished" else "To make" if f["kind"] == "new" else "To make, brief revised"
+                note = "**Film finished**, waits for the Viraj voice" if f.get("film") == "finished" else "To make" if f["kind"] == "new" else "To make, brief revised"
                 if key in fallback:
                     note += f". Without a yes by {fallback[key]['decide_by']} the queued `{fallback[key]['episode']}` goes out"
                 rows.append(f"| {when} | [{f['title']}](briefs/{f['id']}.md) | **Type 4** | {note} |")
@@ -256,8 +256,8 @@ def readme(plan, assets):
         f"- {len(plan['films'])} full briefs: {count['scheduled']} scheduled episodes, {count['held']} held episode, {count['parked']} parked drafts, {count['new']} new stories.",
         "- **Changed on 22 Dec:** Rahul asked for the new look from now on, not from 28 Dec. Every slot from 23 Dec, 7 PM is planned in Type 4.",
         f"- {len(air)} films are planned; {sum(f.get('film') == 'finished' for f in air)} are finished: {', '.join(f['title'] for f in air if f.get('film') == 'finished')}.",
-        "- **Rule for a slot whose new film is not ready:** the old-look reel goes out, so no slot stays empty. Dates of films still to make are targets, not promises.",
-        "- **Nothing in the new look is posted yet.** It waits for Rahul's choice of voice: a paid ElevenLabs plan for Viraj, or the free Hindi voice the finished films have now.",
+        "- **Voice rule (Rahul, 22 Dec):** every post has the Viraj voice. A reel without it is not posted, so a slot stays empty until the ElevenLabs plan is paid. Dates of films still to make are targets, not promises.",
+        "- **Nothing in the new look is posted yet.** The finished films wait for Viraj: Rahul chose the paid ElevenLabs Starter plan, and all keys were still on the free plan on 22 Dec, 08:11 UTC.",
         f"- {old_look} later slots have no film yet and stay with the pipeline until new stories are written.", "",
         "## Calendar", "", "| Date | IST | Working title | Look | Status |", "|---|---|---|---|---|", *rows, "",
         "## Open points", "",
@@ -265,7 +265,7 @@ def readme(plan, assets):
         "| Base look, iteration 04 | Taken as accepted from Rahul's message of 22 Dec, open to correction | Done |",
         "| Hindi lettering: Noto Serif Devanagari Bold | Rahul chose it on 22 Dec | Done |",
         "| Voice, music and captions in a full film | Claude | Done in three films |",
-        "| Voice for posting: paid plan for Viraj, or the free voice | Rahul | Open. All five saved ElevenLabs keys are on the free plan, which refuses Viraj (checked 22 Dec) |", "",
+        "| Voice for posting: Viraj on the paid Starter plan | Rahul | Chosen, payment open. All five saved ElevenLabs keys are on the free plan, which refuses Viraj (checked 22 Dec) |", "",
         "## How a finished film is queued", "",
         "1. The film is in `productions/<id>/` with its voice. Its episode file waits in `episodes/held/`, which nothing reads.",
         "2. After the yes: move that file to `episodes/` and move the old-look episode of the same slot to a later free date. "
@@ -276,19 +276,19 @@ def readme(plan, assets):
         "| Step 1 | Script and facts locked, posted list checked for a repeat, voice made on the runner |",
         "| Step 2 | New characters and sets drawn in `studio/storybook2d/`, stills reviewed |",
         "| Step 3 | Full render, every shot reviewed, sound measured |",
-        "| At least 21 hours before the slot | Episode file merged. Otherwise the old look keeps the slot |", "",
+        "| At least 21 hours before the slot | Episode file merged. Otherwise the slot stays empty |", "",
         "## Audit of upcoming content (22 Dec)", "",
         "| Class | Items | Action |", "|---|---|---|",
         "| Already published | 01 to 47 and 63 to 104 | Untouched |",
-        "| Scheduled, not published | 105, 106, 107 | 105 and 106 keep their slots; 107 is the fallback on 23 Dec, 7 PM |",
-        "| Held | 108 | Repeats 93; replaced by 50 (now the fallback on 24 Dec, 09:00), file kept in `episodes/held/` |",
+        "| Scheduled, not published | 105, 106, 107 | 105 went to the scheduler before the voice rule; 107 and 106 moved to 7 and 8 Jan because they have no Viraj voice |",
+        "| Held | 108 | Repeats 93; replaced by 50 (now on 9 Jan, 09:00), file kept in `episodes/held/` |",
         "| Draft (parked) | 48 to 62 | Briefs revised, new dates proposed |",
         "| In production | The 10 s storybook sample | Separate thread, silent, never for publishing |",
-        "| Awaiting approval | Voice for the three finished Type 4 films | Rahul |", "",
+        "| Awaiting approval | Payment of the ElevenLabs plan, for Viraj in the finished films | Rahul |", "",
         "## Changes to the queue", "", "| Slot | Now | Was | Reason |", "|---|---|---|---|",
         *[f"| {nice(s['date'])}, {SLOT_TIME[s['slot']]} | `{s['episode']}` | `{s['replaces']}` | {s['reason']} (decided {nice(s['decided'])}) |" for s in plan["swaps"]], "",
         "## Known risks", "",
-        "- `tools/kk_topics.py` can bring a parked episode back in the old look when a slot is within 36 hours and empty. Check `state/posted.json` before making any film from 48 to 62.",
+        "- `tools/kk_topics.py` no longer brings parked episodes back into empty slots (22 Dec). Check `state/posted.json` before making any film from 48 to 62.",
         "- Films 48 to 62 use a new angle, so a remake is still a new video if the old one was posted.",
         f"- {len(rigs)} new rigs, {len(total_p) - len(rigs)} costume variants and {len({s for a in assets.values() for s in a[1]})} new sets are needed over the month.",
         "- The Sahasrakavacha film rests on folk tradition and has the weakest source.",

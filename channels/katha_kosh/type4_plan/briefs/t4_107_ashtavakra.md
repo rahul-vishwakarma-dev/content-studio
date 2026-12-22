@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_107_ashtavakra` |
-| Target slot | Wed 23 Dec 2026, 19:00 IST (YouTube, Telegram) |
+| Target slot | Thu 07 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Scheduled, not published (old look). Type 4 remake brief ready |
 | Existing episode | `107_ashtavakra` |
