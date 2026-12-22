@@ -1,0 +1,24 @@
+name: "ElevenLabs · free-plan Hindi voice test"
+# Which voices the main key can use in Hindi through the API on its present plan. Posts nothing. Runs on this test branch only.
+on:
+  push:
+    branches: ["claude/free-voices-17979272785627"]
+    paths: ["tools/eleven_free_voices.py", "productions/_voice_test/request.json"]
+permissions: { contents: write }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests numpy
+      - run: python tools/eleven_free_voices.py
+      - if: always()
+        run: |
+          git config user.name "storybook-bot"; git config user.email "actions@users.noreply.github.com"
+          git add productions/_voice_test && git commit -qm "ElevenLabs free-plan voice test: results" && git push -q origin "HEAD:$GITHUB_REF_NAME"
