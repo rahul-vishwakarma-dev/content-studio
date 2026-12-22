@@ -1,0 +1,19 @@
+# storybook2d
+Hand-inked 2D cut-out storybook engine (Canvas 2D in headless Chromium). Separate from `toon3d`, `scene25d` and `katha-puppet`; it imports nothing from them.
+
+| File | Holds |
+|---|---|
+| `ink.js` | Seeded noise, curves, limbs, two-bone IK, `shape()` (fill + soft edge + contour) |
+| `light.js` | Puppet halo, diyas, glow, aged-page grade, captions |
+| `nature.js` | Sky, clouds, hills, Peepal tree and leaves, ferns, grass |
+| `village.js` | House, wall, well, plinth, rangoli, shrine, bells |
+| `puppets.js` | `shani`, `devotee`, `boy`: drawn from a pose object |
+| `render.mjs` / `build.sh` | Frames in parallel / encode, contact sheet and FFprobe checks |
+
+Page units are 512 × 910. Every frame depends only on its number, so any frame can be rendered alone.
+
+    node studio/storybook2d/render.mjs productions/shani_storybook_test /tmp/f --only 0,130,280   # stills
+    bash studio/storybook2d/build.sh productions/shani_storybook_test out reference_style_10s_silent
+
+New film: copy `productions/shani_storybook_test/`, keep `index.html`, and write new shots and `CAPS` in `film.js`.
+On GitHub: the "Storybook · render sample (silent)" workflow.
