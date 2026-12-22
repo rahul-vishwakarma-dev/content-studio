@@ -1,0 +1,2 @@
+voice ok: pNInz6obpgDQGcFmaJgB via ELEVENLABS_API_KEY_2, 598 chars, 41.7s, 113 words
+credits: ELEVENLABS_API_KEY_2: 27973 left of 33219, tier starter, status active
