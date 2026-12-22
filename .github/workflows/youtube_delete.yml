@@ -1,0 +1,26 @@
+name: "YouTube · delete one video (by hand)"
+run-name: "YouTube · delete ${{ inputs.video }} (${{ inputs.channel }})"
+# Cannot be undone. Only for a video Rahul asked to remove. Stops if the channel or the title does not match.
+on:
+  workflow_dispatch:
+    inputs:
+      channel: { description: "Channel", type: choice, options: [katha-kosh, kabhi-socha, big-head-tales], required: true }
+      video: { description: "YouTube video id", required: true }
+      title: { description: "A part of its title, as a check", required: true }
+permissions: { contents: read }
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/yt_delete.py "$CHANNEL" "$VIDEO" "$TITLE"
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          VIDEO: ${{ inputs.video }}
+          TITLE: ${{ inputs.title }}
+          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+          BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
+          KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
+          KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
