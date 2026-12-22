@@ -128,7 +128,7 @@ Workflows: `daily.yml` (posts), `stock.yml` (renders ahead), `kk_optimize.yml` (
 | Scheduled job runs late | The posting window catches up; nothing is posted twice (`state/posted.json`) |
 
 ## 20. Known technical limitations
-Limited set of figures and actions, flat backdrops, little facial acting. Instagram gets only the 9 AM video (`KK_IG_SLOTS`, since 17 Dec); YouTube and Telegram get both. Direct posting through Meta's API is blocked, so Zernio and Upload-Post are used within their free limits.
+Limited set of figures and actions, flat backdrops, little facial acting. Instagram, YouTube and Telegram get both daily videos (Instagram got only the 9 AM one from 17 to 22 Dec, `KK_IG_SLOTS`). Direct posting through Meta's API is blocked, so Zernio and Upload-Post are used within their free limits.
 
 ## 21. Approved versus experimental decisions
 | Decision | Status |
@@ -136,7 +136,7 @@ Limited set of figures and actions, flat backdrops, little facial acting. Instag
 | Flat puppet look, seamless joints, dark glowing backdrops | APPROVED (21 Nov 2026) |
 | Hindi captions, whole hook line in frame 0 | APPROVED |
 | Rare stories, one complete story per video | APPROVED (10 Dec 2026) |
-| 9 AM and 7 PM IST, Instagram at 9 AM only | APPROVED |
+| 9 AM and 7 PM IST on YouTube and Instagram | APPROVED (evening Instagram back on 23 Dec 2026) |
 | AI-painted backdrops without figures | EXPERIMENTAL |
 | AI deities, English captions, multi-part series | NOT APPROVED |
 | Parchment and violet-sky look | DEPRECATED |

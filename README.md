@@ -48,7 +48,7 @@ Providers are tried in order until one works (repo variables `KK_YT_PROVIDERS`, 
 Turn YouTube on by setting `KK_PLATFORMS` = `instagram,youtube`. To post an old episode to YouTube only, run the workflow manually: pick the episode, platforms = `youtube`.
 
 ## Instagram format (17 Dec 2026, from per-reel data)
-- **One reel a day on Instagram, the 9 AM one** (`KK_IG_SLOTS`, default `am`). Nov 22–28 the 9 AM reels averaged ~1,040 views and the 7 PM ones ~390; the 7 PM reel still goes to YouTube Shorts. Set the variable to `am,pm` to go back.
+- **Two reels a day on Instagram, 9 AM and 7 PM, from 23 Dec 2026** (`KK_IG_SLOTS` in `daily.yml`; `am` = morning only). It was 9 AM only from 17 to 22 Dec, because on Nov 22–28 the 9 AM reels averaged ~1,040 views and the 7 PM ones ~390. Evening reels dated before `KK_IG_PM_SINCE` are not posted late.
 - **Only rare stories on Instagram.** Famous stories (Eklavya, Govardhan, Ram Setu…) got 100–250 views and dragged the account's reach down from ~1,100 to ~130 per reel. Fill-ins that `tools/kk_topics.py` brings back from `episodes/parked/` are marked `"famous": true` and go to YouTube/Telegram only (`KK_IG_FAMOUS=1` to allow).
 - **Recurring series (`theme`)**: छुपे रिश्ते, एक श्राप, भगवान ने भी चुकाया, असली पहचान — one complete story per reel, rotating by day. Shown in the top strip of the video and cover, and in the caption.
 - **Hook rules** in the generator: line 1 = a famous name + the shocking fact, a statement (no question), max 12 words; the AI rates how many of 10 viewers already know the story and anything above 3 is dropped.
