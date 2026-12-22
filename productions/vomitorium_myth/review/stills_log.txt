@@ -1,0 +1,13 @@
+01   rome_palace 5.40s  162f  You've probably heard that rich Romans had a special room for throwing up.
+02   rome_palace 6.20s  186f  The story goes: they feasted, went to the vomitorium, and came back to eat more.
+03   rome_palace 1.87s   56f  But that's a myth.
+04   greek_street 4.90s  147f  A real vomitorium was a passage in an amphitheatre or a stadium.
+05   greek_street 5.70s  171f  Under or behind the seats, it let huge crowds pour out fast after a show.
+06   greek_street 5.30s  159f  The name comes from the Latin word vomere, which means to spew forth.
+07   greek_street 4.07s  122f  So it was the crowd being spewed out, not dinner.
+08   rome_palace 4.03s  121f  Romans did feast. But there were no vomit rooms.
+09   greek_street 6.17s  185f  And the next time you leave a stadium in a hurry, you're being spewed forth too.
+10   greek_street 3.43s  103f  Follow for more stories like this.
+total 44.1s 1322 frames  (ESTIMATED: no voice yet)
+
+all shots ok
