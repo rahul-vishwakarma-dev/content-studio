@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n02_kakudmi` |
-| Target slot | Wed 30 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sat 26 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -38,7 +38,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
 - **revati** (to build): Revati on the queen rig at 1.35 scale: cream and gold sari, old-age jewellery.
 - **brahma** (to build): Brahma on the seated sage rig: three visible faces, white beard, cream robe, manuscript and water pot, lotus seat.
 - **balarama** (to build): Balarama on the king rig: fair skin, blue-grey cloth, wooden plough upright on the far shoulder.
@@ -57,9 +57,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- New rigs to draw for this film: king, queen, sage
+- New rigs to draw for this film: queen
 - New costumes or faces on an existing rig: revati, brahma, balarama
-- New sets: court, heaven, river
+- New sets: river
 - Props: musicians of heaven as silhouettes, ruined and new city of Kushasthali, later Dwarka
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -89,7 +89,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

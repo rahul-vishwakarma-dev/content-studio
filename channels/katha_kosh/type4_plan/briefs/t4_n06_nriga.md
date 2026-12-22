@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n06_nriga` |
-| Target slot | Wed 06 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Mon 28 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -42,7 +42,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **krishna** (to build): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
 - **king_story** (to build): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
 - **cow** (to build): White cow with a small bell, walking and standing, painted horns.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 
 ## Animation
 
@@ -59,7 +59,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Assets
 
 - New rigs to draw for this film: lizard, cow
-- New costumes or faces on an existing rig: krishna, king_story
+- New costumes or faces on an existing rig: krishna
 - New sets: well
 - Props: rope that fails, two brahmins from the sage rig
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
@@ -90,7 +90,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

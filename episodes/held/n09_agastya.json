@@ -1,0 +1,68 @@
+{
+ "id": "n09_agastya",
+ "storybook": "productions/t4_n09_agastya",
+ "title": "जब ऋषि पूरा समुद्र पी गए",
+ "title_en": "The Sage Who Drank the Ocean",
+ "yt_title": "This Sage Drank The Entire Ocean 😲 | ऋषि अगस्त्य #shorts",
+ "summary": "Sage Agastya drank the whole ocean, and could not give it back.\nएक ऋषि ने पूरा समुद्र पी लिया, और फिर लौटा नहीं पाए!",
+ "tags": [
+  "#agastya",
+  "#mahabharata",
+  "#indradev",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "एक ऋषि ने पूरा समुद्र पी लिया, और फिर लौटा नहीं पाए!",
+   "en": "A sage drank the *whole ocean*, and could not give it back!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "कालेय राक्षस दिन में समुद्र में छिपते, रात को ऋषियों को मारते।",
+   "en": "The Kaleya demons *hid in the sea* by day and killed sages by night.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "हारे हुए देवता, अगस्त्य के पास पहुँचे।",
+   "en": "The beaten gods came to *Agastya*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "अगस्त्य ने समुद्र को हथेली में भरा, और पी गए।",
+   "en": "He took the sea *in his palm* and drank it.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "सूखे तल पर राक्षस दिख गए, और देवताओं ने उन्हें हरा दिया।",
+   "en": "The *demons* stood exposed on the dry sea bed, and the gods beat them.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "देवता बोले, अब जल लौटा दीजिए। ऋषि बोले, वह तो पच गया!",
+   "en": "Give the water back, said the gods. It is already *digested*, said the sage!",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "date": "2026-12-24",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "cover_at": 1.0,
+ "source": "https://sacred-texts.com/hin/m03/m03105.htm",
+ "held_reason": "New look, finished film. Waits for Rahul's choice of voice (22 Dec 2026). To post it: delete this line, check date and slot, and move the file to episodes/."
+}

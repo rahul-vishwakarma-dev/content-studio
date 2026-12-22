@@ -1,6 +1,6 @@
 # Type 4 · Katha Kosh: Illustrated 2D Mythological Storybook Format
 
-**Status: direction APPROVED, production EXPERIMENTAL.** Rahul approved this look on 22 Dec 2026 as the standard for upcoming Katha Kosh videos. It is not production-ready: only a silent 10 s sample exists. Nothing in this format is published without his approval.
+**Status: direction APPROVED, production EXPERIMENTAL.** Rahul approved this look on 22 Dec 2026 as the standard for upcoming Katha Kosh videos. On the same day he asked for it on every post from now on. Three full films with sound exist (27 s each); posting waits only for his choice of voice.
 Notion: [04 — Katha Kosh: Illustrated 2D Mythological Storybook Format](https://app.notion.com/p/43e75ba8649e8134987bf96ab7a05f6e). Last reviewed: 22 Dec 2026 (iteration 04, which Rahul has not reviewed yet).
 
 Labels used here: **APPROVED**, **EXPERIMENTAL**, **NOT APPROVED**, **DEPRECATED**, **UNKNOWN** (needs validation).
@@ -89,12 +89,12 @@ One complete rare story per video. No multi-part series. The sample shows a patt
 | Reveal | A new location or a smaller figure in a wide frame |
 | Story, turn, pay-off | One picture per line, each answering the last question |
 
-Existing Katha Kosh script rules still apply: 45 to 66 Hindi words, about 25 to 35 s, facts checked. A full-length Type 4 storyboard is **UNKNOWN**: the longest film so far is 10 s.
+Existing Katha Kosh script rules still apply: 45 to 66 Hindi words, about 25 to 35 s, facts checked. Full-length examples: `productions/t4_n01_pippalada_shani/`, `t4_n09_agastya/`, `t4_n03_mandhata/` (six lines, six shots, about 27 s).
 
 ## 11. Typography
 Cinzel Bold (`fonts/Cinzel.ttf`), uppercase with small-cap feel, size 25 to 28 drawing units (about 53 to 59 px), letter spacing 0.055 em. Ivory rgb(250,243,226), key words muted turquoise rgb(122,208,197). Words brighten in turn. A soft dark veil sits behind the line; there is no caption box and no bouncing or flashing. Place text in empty sky or ground, never on a face.
 
-**UNKNOWN: Hindi text.** Cinzel has no Devanagari letters, and Katha Kosh uses Hindi captions (English captions were rejected in Nov 2026). Suggested test: `katha-puppet/public/fonts/NotoSerifDevanagari-Bold.ttf`, already in the repo. Rahul has to approve the Hindi lettering.
+**Hindi text:** Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec 2026. Letter spacing must be 0, or the headline of the letters breaks.
 
 ## 12. Asset requirements
 Everything is drawn by code; there are no image files. Per film: characters in `puppets.js`, set parts in `village.js` and `nature.js`, shots and `CAPS` in the film's own `film.js`. Only three characters exist, so most stories need new puppets first.
@@ -117,7 +117,7 @@ Everything is drawn by code; there are no image files. Per film: characters in `
     node studio/storybook2d/render.mjs productions/shani_storybook_test /tmp/f --only 0,130,280
     bash studio/storybook2d/build.sh productions/shani_storybook_test out reference_style_10s_iteration_04 300
 
-New film: copy `productions/shani_storybook_test/` to `productions/<id>/`, keep `index.html`, write new shots and captions. Review stills, then a short silent sample, then the full film. On GitHub, run the workflow "Storybook · render sample (silent)" (`storybook_render.yml`); it never posts. 300 frames take about 1 minute in Claude's container and about 2 on a runner.
+New film: copy `productions/t4_n03_mandhata/` to `productions/<id>/`, write `script.json`, get the voice, then write the shots in `film.js` with `filmkit.js`. Review stills, then the full film. On GitHub, run the workflow "Storybook · render sample (silent)" (`storybook_render.yml`); it never posts. 300 frames take about 1 minute in Claude's container and about 2 on a runner.
 
 ## 15. Export specifications
 1080×1920, 100%, 30 fps, H.264 High, yuv420p, CRF 18, bt709 limited range, faststart. Verify the real file:
@@ -127,7 +127,9 @@ New film: copy `productions/shani_storybook_test/` to `productions/<id>/`, keep 
 Never report 1080p for a 512×910 file. The reference is 512×910; every delivered sample was 1080×1920.
 
 ## 16. Audio workflow
-**Not built.** Samples are silent, and `build.sh` stops if it finds an audio stream. The likely route is the Katha Kosh voice and bed (`katha-puppet/prep.py`: voice, soft music, −14 LUFS) added to the finished picture, with shot lengths taken from the word timings. This is **UNKNOWN** until tested. Do not spend ElevenLabs credits on tests without approval.
+`script.json` goes to the workflow "Storybook · free stand-in voice", which commits `voice/` with word times. `mix.py` adds a light bed and soft effects, and `build.sh` puts the sound in the film. Cuts, captions and actions follow the word times, so a new voice means a new review of the film. Viraj (ElevenLabs) needs a paid plan: free keys are refused (checked 22 Dec 2026). Do not spend ElevenLabs credits on tests without approval.
+
+**Posting:** an episode file with the key `storybook` (see `episodes/held/README.md`); `run.py` renders and posts it.
 
 ## 17. Reusable production prompts
 **Storyboard**
@@ -188,11 +190,13 @@ Three characters only. No audio, Hindi text, cover image, episode pipeline or po
 | Shani Dev's iteration 03 scale | APPROVED |
 | Palette, lamp light, vignette, lettering style, clean cuts | APPROVED direction (Rahul asked to keep them) |
 | Iteration 04: costume and face, staged entrance, acting, looming shadow, village depth, boy's seat | EXPERIMENTAL, awaiting Rahul's review |
-| Publishing any video in this format | NOT APPROVED yet |
+| Publishing in this format from now on | Asked for by Rahul on 22 Dec 2026; waits for the choice of voice |
 | Reference's shots or lines in a published film | NOT APPROVED |
 | Cross-dissolves between shots | NOT APPROVED |
 | Radial or patterned tree, muscular ornamented Shani (iterations 01 and 02) | DEPRECATED |
-| Hindi lettering, narration, music, length over 10 s, effect on retention | UNKNOWN |
+| Hindi lettering: Noto Serif Devanagari Bold | APPROVED (22 Dec 2026) |
+| Voice for posting (paid Viraj or the free voice) | OPEN |
+| Effect on retention | UNKNOWN |
 
 ## 22. Reference videos and source links
 In the project Library, `/mnt/project-files/katha-kosh/reference_style_test_10s/`: iteration 01 (`reference_style_10s_silent.mp4`), `iteration_02/`, `iteration_03/`, `iteration_04/` (video, contact sheet, `reference_vs_iteration_04.jpg`). Analysis: [`reference_analysis.md`](../../productions/shani_storybook_test/reference_analysis.md) and [`shot_plan.md`](../../productions/shani_storybook_test/shot_plan.md).

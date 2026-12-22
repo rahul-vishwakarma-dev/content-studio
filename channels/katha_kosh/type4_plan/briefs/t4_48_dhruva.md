@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_48_dhruva` |
-| Target slot | Sat 16 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Fri 01 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `48_dhruv` |
@@ -44,7 +44,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **dhruva** (to build): Dhruva: the standing boy in princely ochre, then forest cloth.
 - **vishnu** (to build): Vishnu: deep blue-grey skin, ochre silk, four arms with conch, discus, mace and lotus in the correct hands, tall crown, still posture.
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
 - **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 
 ## Animation
@@ -92,7 +92,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

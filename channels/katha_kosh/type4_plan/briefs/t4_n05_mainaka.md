@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n05_mainaka` |
-| Target slot | Tue 05 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Fri 25 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -38,7 +38,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **indra** (to build): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
+- **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
 - **hanuman** (to build): Hanuman: russet-gold fur #a8733f, red-brown loincloth, small gold crown, long tail as a spline, mace resting on the shoulder away from the body. Full-size and tiny-size scales.
 
 ## Animation
@@ -86,7 +86,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

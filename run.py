@@ -308,10 +308,10 @@ def do_episode(ep, platforms, st, a):
     if ep.get("prebuilt") and not a.stills:
         out = os.path.join(ROOT, ep["prebuilt"])
     elif puppet and not a.dry_run and a.stills is None and stock_fetch(ep, work, out):
-        print("Look: 2D puppet (rendered ahead, from R2)")
+        print(f"Look: {look_name(ep)} (rendered ahead, from R2)")
     elif puppet:
-        render_puppet(ep, work, out)
-        print("Look: 2D puppet")
+        render_reel(ep, work, out)
+        print("Look:", look_name(ep))
     else:
         models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
         fresh = now_ist() - slot_dt(ep) < datetime.timedelta(hours=6)
@@ -432,6 +432,35 @@ def render_puppet(ep, work, out):
     bg.save(os.path.join(work, "cover_landscape.jpg"), quality=90)
 
 
+def render_storybook(ep, work, out):
+    """Video Type 4 (illustrated storybook). ep["storybook"] is a folder in productions/ that already holds the script,
+    drawings and voice, so no voice service is called here. Writes the same files as render_puppet."""
+    import shutil
+    if subprocess.run(["node", "-e", "require('playwright')"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode:
+        subprocess.run(["npm", "install", "--no-save", "--no-package-lock", "--prefix", ".", "playwright@1.56.1"], cwd=ROOT, check=True,
+                       env={**os.environ, "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"})
+    env = dict(os.environ)
+    if os.path.exists("/usr/bin/google-chrome"):
+        env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
+    film = os.path.join(work, "film")
+    subprocess.run(["bash", "studio/storybook2d/build.sh", ep["storybook"], film, "film"], cwd=ROOT, check=True, env=env)
+    shutil.move(os.path.join(film, "film.mp4"), out)
+    shutil.copy(os.path.join(ROOT, ep["storybook"], "voice", "timing.json"), os.path.join(work, "timing.json"))
+    vc = os.path.join(work, "cover_vertical.jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ep.get("cover_at", 1.0)), "-i", out, "-frames:v", "1", "-q:v", "2", vc], check=True)
+    from PIL import Image
+    im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, 620, 1280, 1340))
+    bg.save(os.path.join(work, "cover_landscape.jpg"), quality=90)
+
+
+def look_name(ep):
+    return "illustrated storybook" if ep.get("storybook") else "2D puppet"
+
+
+def render_reel(ep, work, out):
+    (render_storybook if ep.get("storybook") else render_puppet)(ep, work, out)
+
+
 STOCK_CH = "kk"
 STOCK_DAYS = float(os.environ.get("KK_STOCK_DAYS", "5"))
 STOCK_VERSION = "1"   # bump when kk/tts.py or the voice settings change the sound, so stocked reels are made again
@@ -440,6 +469,10 @@ STOCK_VERSION = "1"   # bump when kk/tts.py or the voice settings change the sou
 def stock_key(ep):
     """Everything that shows up in the reel (what prep.py reads, with the enriched CTA line) + the puppet code."""
     from studio import stock
+    if ep.get("storybook"):   # only the files a render reads, not the ones it writes (voice/track.json, voice/mix.m4a)
+        film = [os.path.join(ep["storybook"], f) for f in ("index.html", "film.js", "script.json", "voice/voice.mp3", "voice/timing.json")]
+        return stock.key_of({"storybook": ep["storybook"], "cover_at": ep.get("cover_at")}, STOCK_VERSION,
+                            stock.tree_key(ROOT, film + ["studio/storybook2d", "katha-puppet/bed.py"]))
     look = {k: ep.get(k) for k in ("segments", "title", "subtitle", "hero", "heroItem", "cta_title", "cta_line", "part",
                                    "series_name", "theme", "art", "cover", "palette")}
     return stock.key_of(look, STOCK_VERSION, os.environ.get("KK_TTS", ""),
@@ -480,7 +513,8 @@ def stock_run(max_new, budget_min):
         todo.append(enrich(e))
     ready = [e["id"] for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
     # reels stocked with a stand-in voice are made again (one a run) once a paid ElevenLabs key is back
-    standin = [i for i in ready if have[i].get("voice", "eleven") != "eleven"]
+    # (a storybook film carries its own finished voice, so it is left alone)
+    standin = [i for i in ready if not eps[i].get("storybook") and have[i].get("voice", "eleven") != "eleven"]
     if standin and stock.paid_voice_ready("KK"):
         print(f"ElevenLabs is usable again: remaking {standin[0]} with the real voice")
         ready.remove(standin[0])
@@ -493,7 +527,7 @@ def stock_run(max_new, budget_min):
         work = os.path.join(ROOT, "build", e["id"]); os.makedirs(work, exist_ok=True)
         out = os.path.join(ROOT, "build", f"katha_kosh_{e['id']}.mp4")
         try:
-            render_puppet(e, work, out)
+            render_reel(e, work, out)
         except Exception as ex:
             print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
         engine = json.load(open(os.path.join(work, "timing.json"))).get("engine")

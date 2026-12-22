@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n10_nahusha` |
-| Target slot | Wed 13 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sun 27 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -39,7 +39,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Characters
 
 - **king_story** (to build): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **python** (to build): Massive coiled python, bronze-olive scales, faint memory of a gold crown pattern on the head.
 - **yudhishthira** (to build): Yudhishthira on the king rig in plain forest cloth, spear carried upright.
 
@@ -58,8 +58,8 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Assets
 
 - New rigs to draw for this film: python
-- New costumes or faces on an existing rig: yudhishthira
-- New sets: none
+- New costumes or faces on an existing rig: king_story, yudhishthira
+- New sets: forest
 - Props: palanquin, heaven steps
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -88,7 +88,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

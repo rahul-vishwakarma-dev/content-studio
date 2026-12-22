@@ -45,9 +45,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Characters
 
 - **ashtavakra** (to build): Ashtavakra: the standing boy with a bent posture and staff, drawn with dignity, never as a joke.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **devotee** (ready): Kneeling woman, sari #a63a35, blouse #47744e, long braid. Reused as mother or attendant when seated.
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
 - **attendants** (to build): Crowd strip: five overlapping courtiers or soldiers in shadow tones, heads and shoulders only, each breathing off-beat.
 
 ## Animation
@@ -64,7 +64,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- Not drawn today: ashtavakra, sage, king, attendants; sets hermitage, court, river. Some will exist by the time a remake is made.
+- Not drawn today: ashtavakra, attendants; sets river. Some will exist by the time a remake is made.
 - Props: palm-leaf manuscript, river Samanga reeds
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -93,7 +93,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

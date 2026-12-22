@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Video ID | `t4_n09_agastya` |
-| Target slot | Mon 11 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Thu 24 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
 | Existing episode | none, new story |
 | Core topic and summary | Agastya drinks the ocean to expose demons hiding in it, and cannot give it back |
 | Opening hook | एक ऋषि ने पूरा समुद्र पी लिया, और फिर लौटा नहीं पाए! |
@@ -37,9 +37,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
-- **asuras** (to build): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
-- **indra** (to build): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **asuras** (ready): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
+- **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
 
 ## Animation
 
@@ -87,7 +87,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

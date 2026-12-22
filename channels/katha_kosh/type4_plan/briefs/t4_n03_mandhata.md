@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Video ID | `t4_n03_mandhata` |
-| Target slot | Sun 03 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Thu 24 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
 | Existing episode | none, new story |
 | Core topic and summary | King Yuvanashva drinks water meant for his queen and bears Mandhata |
 | Opening hook | एक राजा ने खुद अपने बेटे को जन्म दिया था! |
@@ -37,9 +37,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
-- **indra** (to build): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
 - **boy** (ready): Small seated boy, cloth #d8c79c, soft amber halo. Reused as any young child who sits.
 
 ## Animation
@@ -57,7 +57,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Assets
 
 - New rigs to draw for this film: none
-- New costumes or faces on an existing rig: indra
+- New costumes or faces on an existing rig: none
 - New sets: none
 - Props: consecrated water jar, cradle cloth
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
@@ -87,7 +87,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

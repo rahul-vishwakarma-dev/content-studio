@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n14_aruna` |
-| Target slot | Sun 17 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Wed 30 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -57,7 +57,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Assets
 
 - New rigs to draw for this film: none
-- New costumes or faces on an existing rig: aruna
+- New costumes or faces on an existing rig: aruna, surya
 - New sets: none
 - Props: two great eggs, one glowing, sun chariot
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
@@ -87,7 +87,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

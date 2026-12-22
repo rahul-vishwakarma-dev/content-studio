@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n15_garuda_nagas` |
-| Target slot | Mon 18 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sat 02 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -42,7 +42,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **bird_king** (to build): Great bird rig used for Garuda, Sampati and Jatayu: layered feather wings, spline neck, human-like eyes. Garuda in gold, Sampati in grey, Jatayu in brown.
 - **nagas** (to build): Three dark olive snakes with spline bodies, small hoods and flicking tongues.
 - **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
-- **indra** (to build): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
+- **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
 
 ## Animation
 
@@ -90,7 +90,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

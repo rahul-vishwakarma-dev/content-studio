@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n11_muchukunda` |
-| Target slot | Thu 14 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sun 03 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -58,7 +58,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - New rigs to draw for this film: none
 - New costumes or faces on an existing rig: kalayavana
-- New sets: none
+- New sets: cave
 - Props: Krishna's ochre shawl, dust of ages on the sleeper
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -87,7 +87,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

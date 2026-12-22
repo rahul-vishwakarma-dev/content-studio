@@ -48,8 +48,8 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **chandra** (to build): Chandra on the king rig: ivory skin, silver-blue cloth, thin crescent behind the crown, cool rim light instead of amber.
 - **abhimanyu** (to build): Abhimanyu on the warrior rig at 0.9 scale: young face, no beard, pale gold cloth.
 - **warrior** (to build): Base warrior rig: bronze breastplate over dhoti, bow or mace held away from the body, kneel and draw poses.
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
-- **asuras** (to build): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **asuras** (ready): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
 
 ## Animation
 
@@ -65,7 +65,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- Not drawn today: chandra, abhimanyu, warrior, king, asuras; sets sky, heaven, court, battlefield. Some will exist by the time a remake is made.
+- Not drawn today: chandra, abhimanyu, warrior; sets sky, heaven, battlefield. Some will exist by the time a remake is made.
 - Props: Chakravyuh drawn as a floor pattern of shields, small moon toy
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -94,7 +94,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 

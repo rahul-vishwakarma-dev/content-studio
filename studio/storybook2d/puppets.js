@@ -2,13 +2,13 @@
 import { INK, TAU, curve, poly, ell, shape, stroke, dots, along, limb, ik, at, rad, lerp } from './ink.js';
 
 const GOLD = '#d9b13f', GOLD2 = '#b98a2c', RED = '#b8392d';
-const pin = (c, x, y, r = 2.6) => shape(c, ell(x, y, r), { fill: '#cdb45a', lw: 1.5, shade: 0 });
+export const pin = (c, x, y, r = 2.6) => shape(c, ell(x, y, r), { fill: '#cdb45a', lw: 1.5, shade: 0 });
 const band = (c, a, b, w, col = GOLD) => { c.lineCap = 'butt'; c.strokeStyle = INK; c.lineWidth = w + 3; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
 /** Bracelet across a limb at parameter u. */
-const cuff = (c, a, b, r, u, w, col) => { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * r, ny = (b[0] - a[0]) / l * r; band(c, [x + nx, y + ny], [x - nx, y - ny], w, col); };
-const jewel = (c, x, y, r) => { shape(c, ell(x, y, r), { fill: '#e6cb78', lw: 1.7, shade: 0.4, edge: 4 }); dots(c, Array.from({ length: 10 }, (_, i) => [x + Math.cos(i / 10 * TAU) * r * 0.72, y + Math.sin(i / 10 * TAU) * r * 0.72]), r * 0.09, '#8a5a24'); shape(c, ell(x, y, r * 0.38), { fill: '#bf5a2c', lw: 1, shade: 0 }); shape(c, curve([[x, y + r + 1, 1], [x + r * 0.42, y + r * 2.1], [x - r * 0.42, y + r * 2.1]]), { fill: GOLD, lw: 1.4, shade: 0 }); };
+export const cuff = (c, a, b, r, u, w, col) => { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * r, ny = (b[0] - a[0]) / l * r; band(c, [x + nx, y + ny], [x - nx, y - ny], w, col); };
+export const jewel = (c, x, y, r) => { shape(c, ell(x, y, r), { fill: '#e6cb78', lw: 1.7, shade: 0.4, edge: 4 }); dots(c, Array.from({ length: 10 }, (_, i) => [x + Math.cos(i / 10 * TAU) * r * 0.72, y + Math.sin(i / 10 * TAU) * r * 0.72]), r * 0.09, '#8a5a24'); shape(c, ell(x, y, r * 0.38), { fill: '#bf5a2c', lw: 1, shade: 0 }); shape(c, curve([[x, y + r + 1, 1], [x + r * 0.42, y + r * 2.1], [x - r * 0.42, y + r * 2.1]]), { fill: GOLD, lw: 1.4, shade: 0 }); };
 /** Mitten hand: grip = fist, else fingers held together along `a`. */
-function hand(c, x, y, a, s, col, grip) {
+export function hand(c, x, y, a, s, col, grip) {
   at(c, x, y, a, k => {
     if (grip) { shape(k, curve([[-8, -8], [5, -10], [12, -3], [11, 7], [2, 11], [-8, 8]]), { fill: col, lw: 2.3, edge: 6 }); stroke(k, [[0, -3], [6, -4], [10, -2]], 1.3); stroke(k, [[-1, 2], [5, 1], [10, 3]], 1.3); }
     else { shape(k, curve([[-7, -7], [6, -8], [20, -5], [27, 0], [20, 5], [6, 8], [-7, 7]]), { fill: col, lw: 2.1, edge: 5 }); stroke(k, [[9, 0.5], [23, 0.5]], 1); shape(k, curve([[0, -6], [8, -12], [13, -10], [9, -4]]), { fill: col, lw: 1.7, shade: 0.2, edge: 3 }); }
@@ -108,9 +108,9 @@ export function devotee(c, p, lamp) {
   arm([24, -138 + b], p.hand, skin, true);
 }
 
-/** Orphan boy, seated cross-legged and facing left. Origin: middle of the seat. pose: breathe, headA, blink, lift, hand:[x,y], palm (0..1: fig hand becomes a raised open palm), frown, gaze */
+/** Orphan boy, seated cross-legged and facing left. Origin: middle of the seat. pose: breathe, headA, blink, lift, hand:[x,y], palm (0..1: fig hand becomes a raised open palm), cloth, crown (a small prince), frown, gaze */
 export function boy(c, p) {
-  const skin = '#d0a673', far = '#b98f60', cloth = '#d8c79c', b = p.breathe || 0;
+  const skin = '#d0a673', far = '#b98f60', cloth = p.cloth || '#d8c79c', b = p.breathe || 0;
   // far arm rests on the knee
   let [e, w] = ik([13, -73 + b], [35, -28], 27, 25, 1); 
   shape(c, limb([13, -73 + b], e, 7.5, 5.8), { fill: far, lw: 2, edge: 5 }); shape(c, limb(e, w, 5.8, 4.6), { fill: far, lw: 2, edge: 5 }); shape(c, ell(w[0] + 1, w[1] + 1, 5.5, 4.8), { fill: far, lw: 1.8, edge: 3 });
@@ -129,6 +129,7 @@ export function boy(c, p) {
   shape(c, curve([[-23, -41, 1], [-20, -54], [-2, -61], [18, -56], [29, -38], [28, -16], [21, -6], [18, -18], [15, -32], [4, -43], [-10, -45]]), { fill: '#3d2a20', lw: 2.2, edge: 7 }); shape(c, ell(7, -66, 10.5, 9.5), { fill: '#3d2a20', lw: 2.2, edge: 5 }); stroke(c, [[-1, -59], [7, -57], [15, -60]], 3, '#b8392d'); stroke(c, [[1, -70], [7, -73], [13, -69]], 1, 'rgba(180,140,100,.5)'); for (const q of [[[-14, -52], [2, -53], [18, -42]], [[-6, -57], [10, -54], [23, -36]]]) stroke(c, q, 0.9, 'rgba(180,140,100,.4)');
   const fr = p.frown || 0; stroke(c, [[-21, -36 + 4.5 * fr], [-15, -38.5 + 2 * fr], [-8, -36 - 2.5 * fr]], 2 + 0.6 * fr, '#3d2a20');
   if (p.blink) stroke(c, [[-20, -28], [-14, -26], [-8, -28.5]], 1.9); else { shape(c, curve([[-21, -28, 1], [-15, -32.5], [-8, -28, 1], [-14, -24.5]]), { fill: '#f7ecd4', lw: 1.6, shade: 0 }); dots(c, [[-16, -28.2 - 1.6 * (p.gaze || 0)]], 3, '#1d1517'); dots(c, [[-17, -29.4 - 1.6 * (p.gaze || 0)]], 0.9, '#fff'); stroke(c, [[-22, -29], [-15, -33.5], [-6, -28]], 1.8); }
+  if (p.crown) { shape(c, curve([[-22, -46, 1], [-25, -64, 1], [-13, -57, 1], [-4, -80, 1], [6, -61, 1], [19, -73, 1], [22, -53, 1], [31, -60, 1], [28, -40, 1], [4, -48]]), { fill: GOLD, lw: 2.1, edge: 5 }); const q = [[-21, -44], [3, -50], [27, -39]]; stroke(c, q, 6.4); stroke(c, q, 4, GOLD2); dots(c, along(q, 7), 1.2, '#f6e6b4'); shape(c, ell(-3, -61, 2.8, 4), { fill: RED, lw: 1.1, shade: 0 }); }
   stroke(c, [[-21, -12.3], [-15, -11.4]], 1.5, '#7d3f30'); c.fillStyle = 'rgba(196,96,62,.25)'; c.fill(ell(-9, -15, 6, 4.2)); shape(c, curve([[7, -28], [13, -30], [14, -21], [8, -17]]), { fill: skin, lw: 1.6, shade: 0.5, edge: 3 }); dots(c, [[9, -15]], 1.8, GOLD); c.restore();
   // near arm holds a small peepal fig
   const h = p.hand || [-30, -50 - (p.lift || 0)]; [e, w] = ik([-15, -72 + b], h, 27, 25, 1); if (p.fig !== false) shape(c, ell(h[0] - 6, h[1] - 4, 5), { fill: '#b0402f', lw: 1.6, shade: 0.4, edge: 3 });

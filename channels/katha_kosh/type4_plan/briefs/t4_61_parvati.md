@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_61_parvati` |
-| Target slot | Mon 18 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Mon 28 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Draft (parked episode). Brief revised for Type 4 |
 | Existing episode | `61_shiv_parvati` |
@@ -40,7 +40,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **shiva** (to build): Shiva: ash-grey blue skin, tiger cloth, crescent, matted hair, snake as a quiet ornament, trident planted upright beside him. Large and dominant in frame.
 - **parvati** (to build): Parvati on the queen rig: leaf-green and ochre sari, flowers in the hair, simple forest ornaments.
 - **devotee** (ready): Kneeling woman, sari #a63a35, blouse #47744e, long braid. Reused as mother or attendant when seated.
@@ -59,9 +59,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- New rigs to draw for this film: none
-- New costumes or faces on an existing rig: none
-- New sets: none
+- New rigs to draw for this film: shiva
+- New costumes or faces on an existing rig: parvati
+- New sets: mountain
 - Props: water pot and umbrella of the disguised brahmin
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -91,7 +91,7 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
 
 ## Quality check
 
