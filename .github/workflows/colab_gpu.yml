@@ -53,4 +53,4 @@ jobs:
           find colab_out -size +95M -print -delete      # GitHub refuses files over 100 MB; the artifact has them
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           git add -f colab_out
-          git diff --cached --quiet || (git commit -qm "Colab: ${{ job.status }}" && git push -q origin "HEAD:$GITHUB_REF_NAME")
+          git diff --cached --quiet || (git commit -qm "Colab: ${{ job.status }}" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")
