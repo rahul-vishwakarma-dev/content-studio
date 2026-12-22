@@ -41,7 +41,8 @@ export class Grade {
     this.S = S; const r = rng(77), w = 270, h = 480;
     const paper = this.paper = canvas(w, h), px = paper.getContext('2d'); px.fillStyle = '#808080'; px.fillRect(0, 0, w, h);
     for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, q = 6 + r() * 46, v = r() > 0.5 ? 255 : 0; const g = px.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, `rgba(${v},${v},${v},.06)`); g.addColorStop(1, `rgba(${v},${v},${v},0)`); px.fillStyle = g; px.fillRect(x - q, y - q, 2 * q, 2 * q); }
-    this.grain = [0, 1, 2, 3, 4, 5].map(() => { const c = canvas(540, 960), k = c.getContext('2d'), d = k.createImageData(540, 960); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 95; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } k.putImageData(d, 0, 0); return c; });
+    // Grain is generated at full output size, never enlarged.
+    this.grain = [0, 1, 2, 3].map(() => { const c = canvas(W * S, H * S), k = c.getContext('2d'), d = k.createImageData(c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 92; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } k.putImageData(d, 0, 0); return c; });
     this.small = canvas(W / 4, H / 4); this.small2 = canvas(W / 4, H / 4);
   }
   apply(c, f, { vig = 1, bloom = 0.3 } = {}) {
@@ -55,7 +56,7 @@ export class Grade {
     c.save(); c.translate(W / 2, H * 0.52); c.scale(1, 1.62); let g = c.createRadialGradient(0, 0, 120, 0, 0, 345);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, `rgba(180,177,170,${vig})`); g.addColorStop(0.8, `rgba(80,80,80,${vig})`); g.addColorStop(1, `rgba(42,43,45,${vig})`); c.fillStyle = g; c.fillRect(-W, -H, 2 * W, 2 * H); c.restore();
     c.globalCompositeOperation = 'screen'; g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0f131a'); g.addColorStop(0.6, '#121212'); g.addColorStop(1, '#13110d'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.13; c.drawImage(this.grain[Math.floor(f / 2) % 6], 0, 0, W, H); c.restore();
+    c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.13; c.drawImage(this.grain[Math.floor(f / 2) % 4], 0, 0, W, H); c.restore();
   }
 }
 /** Narrative caption. words: [text, key?]. The whole phrase is readable at once; words brighten in turn. `veil` darkens the art behind. */

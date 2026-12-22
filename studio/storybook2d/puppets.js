@@ -15,7 +15,7 @@ function hand(c, x, y, a, s, col, grip) {
   }, s);
 }
 
-export const SHANI = { skin: '#5f6977', skinFar: '#535c69', cloth: '#475b94', thigh: 98, shin: 100, groundY: 225 };
+export const SHANI = { skin: '#687079', skinFar: '#5d646d', cloth: '#53659c', thigh: 98, shin: 100, groundY: 225 };
 /** pose: hipY, lean, headA, feet:{near,far:{x,y,a}}, armN:[shoulder,elbow], armF:[…], blink, brow */
 export function shani(c, p) {
   const { skin, skinFar, cloth, thigh, shin } = SHANI, b = p.lean, HY = p.hipY || 0;
@@ -23,46 +23,39 @@ export function shani(c, p) {
   const leg = (hx, f, col) => {
     const h = rot([hx, 24]), foot = [f.x, f.y], an = [foot[0] - 4 + Math.sin(f.a) * 13, foot[1] - 15], [k, e] = ik(h, an, thigh, shin, 1);
     const dx = e[0] - an[0], dy = e[1] - an[1];
-    shape(c, limb(h, k, 22, 16), { fill: col, lw: 2.7 }); shape(c, limb(k, e, 16.5, 10.5), { fill: col, lw: 2.7 }); stroke(c, [[k[0] + 6, k[1] + 12], [lerp(k[0], e[0], 0.45) + 5, lerp(k[1], e[1], 0.45)]], 1.2, 'rgba(30,24,24,.45)'); pin(c, k[0], k[1]);
+    shape(c, limb(h, k, 19, 15), { fill: col, lw: 2.7 }); shape(c, limb(k, e, 15.5, 11), { fill: col, lw: 2.7 }); pin(c, k[0], k[1]);
     at(c, foot[0] + dx, foot[1] + dy, f.a, q => { shape(q, curve([[-15, 0, 1], [-17, -13], [-8, -21], [6, -19], [22, -11], [33, -5], [31, 0, 1]]), { fill: col, lw: 2.7, edge: 8 }); stroke(q, [[25, -7], [23, -2]], 1.1); stroke(q, [[19, -9], [18, -4]], 1); });
     cuff(c, k, e, 12.5, 0.83, 5);
   };
   const arm = (sx, sy, [a1, a2], col, near) => {
     const s = [sx, sy], e = [s[0] + Math.sin(a1) * 62, s[1] + Math.cos(a1) * 62], w = [e[0] + Math.sin(a2) * 62, e[1] + Math.cos(a2) * 62], hd = [w[0] + Math.sin(a2) * 10, w[1] + Math.cos(a2) * 10];
     if (!near) bow(c, hd[0] - 1, hd[1] - 2, p.bow || 0);
-    shape(c, limb(s, e, 18, 13.5), { fill: col, lw: 2.7 }); cuff(c, s, e, 16.5, 0.52, 6); shape(c, ell(lerp(s[0], e[0], 0.52), lerp(s[1], e[1], 0.52), 3.6), { fill: RED, lw: 1.2, shade: 0 });
+    shape(c, limb(s, e, 15.5, 12), { fill: col, lw: 2.7 }); cuff(c, s, e, 14.5, 0.55, 4.5);
     hand(c, hd[0], hd[1], Math.PI / 2 - a2, 1.08, col, true);
-    shape(c, limb(e, w, 14, 9.5), { fill: col, lw: 2.7 }); cuff(c, e, w, 11, 0.86, 5.5); pin(c, e[0], e[1]); if (near) pin(c, s[0] + 1, s[1] + 1);
+    shape(c, limb(e, w, 12.5, 9), { fill: col, lw: 2.7 }); cuff(c, e, w, 10.5, 0.86, 4.5); pin(c, e[0], e[1]); if (near) pin(c, s[0] + 1, s[1] + 1);
   };
   leg(-17, p.feet.far, skinFar); leg(18, p.feet.near, skin);
   c.save(); c.translate(0, HY); c.rotate(b);
-  arm(-60, -113, p.armF, skinFar, false);
-  // red uttariya tail behind the hip
-  shape(c, curve([[-46, -8, 1], [-66, 30], [-74 + (p.sway || 0) * 5, 78], [-62 + (p.sway || 0) * 7, 104, 1], [-54, 78], [-40, 40], [-34, 0, 1]]), { fill: RED, lw: 2.4 }); band(c, [-74 + (p.sway || 0) * 6, 92], [-55 + (p.sway || 0) * 6, 94], 4);
+  arm(-52, -114, p.armF, skinFar, false);
   // neck + torso
   shape(c, curve([[-4, -158, 1], [-6, -132], [-14, -120, 1], [36, -120, 1], [24, -134], [21, -154, 1]]), { fill: skin, lw: 2.5 });
-  shape(c, curve([[-64, -128], [-18, -134], [10, -130], [38, -134], [62, -126], [66, -104], [57, -66], [50, -34], [50, -6, 1], [-46, -6, 1], [-47, -34], [-55, -66], [-70, -104]]), { fill: skin, lw: 2.9, edge: 18 });
-  stroke(c, [[-46, -78], [-30, -68], [-10, -72], [-3, -80]], 1.5, 'rgba(32,26,26,.6)'); stroke(c, [[3, -80], [12, -71], [34, -68], [48, -79]], 1.5, 'rgba(32,26,26,.6)'); stroke(c, [[1, -60], [2, -34]], 1.1, 'rgba(32,26,26,.35)');
-  shape(c, ell(2, -24, 1.8, 2.6), { fill: '#3c3f49', lw: 0.8, shade: 0 });
-  shape(c, curve([[-63, -112, 1], [-50, -128, 1], [2, -62], [49, -24, 1], [49, -6, 1], [30, -10], [-20, -62]]), { fill: '#8d3129', lw: 2.2, edge: 8 });
-  dots(c, along([[-52, -112], [-4, -58], [42, -16]], 15), 1.3, '#e2c070');
+  shape(c, curve([[-54, -128], [-18, -133], [10, -130], [36, -133], [54, -126], [57, -106], [51, -66], [47, -34], [48, -6, 1], [-44, -6, 1], [-43, -34], [-47, -66], [-58, -106]]), { fill: skin, lw: 2.8, edge: 15 });
+  stroke(c, [[-34, -82], [-20, -76], [-6, -82]], 1.2, 'rgba(32,26,26,.42)'); stroke(c, [[6, -82], [20, -76], [36, -82]], 1.2, 'rgba(32,26,26,.42)');
+  shape(c, curve([[-51, -118, 1], [-42, -126, 1], [46, -18, 1], [47, -6, 1], [33, -6, 1]]), { fill: '#5d5551', lw: 1.3, shade: 0.4, edge: 5 }); // thin muted sacred strap
   // collar + pendant necklace
   c.lineCap = 'round'; const col = curve([[-28, -130], [-8, -114], [14, -112], [40, -130]], false); c.strokeStyle = INK; c.lineWidth = 10; c.stroke(col); c.strokeStyle = GOLD; c.lineWidth = 7; c.stroke(col); dots(c, along([[-25, -127], [-8, -114.5], [14, -112.5], [37, -127]], 13), 1.2, '#7a4b1c');
-  const m = [[-34, -122], [-16, -92], [8, -86], [30, -94], [44, -122]]; stroke(c, m, 3.4); stroke(c, m, 1.8, GOLD); shape(c, curve([[8, -90, 1], [15, -82], [8, -70, 1], [1, -82]]), { fill: RED, lw: 1.7, shade: 0.3, edge: 3 });
   // dhoti
   const sw = (p.sway || 0) * 5;
   shape(c, curve([[-50, -2, 1], [-60, 20], [-63, 60], [-66 + sw, 100, 1], [-44 + sw, 112], [-26 + sw, 110], [-4 + sw * 0.5, 80, 1], [6 + sw * 0.5, 80, 1], [28 + sw, 112], [46 + sw, 114], [68 + sw, 102, 1], [64, 58], [61, 20], [52, -2, 1]]), { fill: cloth, lw: 2.8, edge: 16 });
   const hem = [[[-64 + sw, 97], [-44 + sw, 108], [-26 + sw, 106], [-5 + sw * 0.5, 77]], [[7 + sw * 0.5, 77], [28 + sw, 108], [46 + sw, 110], [66 + sw, 99]]]; for (const h of hem) { stroke(c, h, 6.6); stroke(c, h, 4.2, GOLD); }
   for (const h of [[[-54, 48], [-34, 68], [-10, 52]], [[12, 52], [34, 68], [56, 48]]]) dots(c, along(h, 9), 1.5, '#d8dbe0');
-  for (const [x, y] of [[-46, 28], [-24, 34], [24, 34], [46, 28], [-40, 84], [36, 86], [52, 80]]) { dots(c, [[x, y - 3], [x, y + 3], [x - 3, y], [x + 3, y]], 1, 'rgba(222,196,120,.8)'); }
-  for (const x of [-38, -22, 24, 40]) stroke(c, [[x, 2], [x * 1.1, 30], [x * 1.22 + sw * 0.4, 62]], 1, 'rgba(18,22,48,.4)');
-  shape(c, poly([[-3, 0], [5, 0], [14 + sw * 1.3, 122], [-9 + sw * 1.3, 122]]), { fill: GOLD, lw: 2.3, edge: 5 }); stroke(c, [[1, 10], [2 + sw * 1.3, 118]], 1, GOLD2); band(c, [-7 + sw * 1.3, 113], [12 + sw * 1.3, 113], 4, RED);
-  shape(c, curve([[-53, -12, 1], [0, -7], [54, -12, 1], [56, 4, 1], [0, 9], [-55, 4, 1]]), { fill: GOLD, lw: 2.6, edge: 5 }); dots(c, along([[-48, -4], [0, 1], [50, -4]], 19), 1.3, '#80551f'); shape(c, ell(1, 1, 7.5), { fill: RED, lw: 2, shade: 0.4, edge: 4 });
-  arm(60, -113, p.armN, skin, true);
+  shape(c, poly([[-3, 0], [5, 0], [14 + sw * 1.3, 122], [-9 + sw * 1.3, 122]]), { fill: GOLD, lw: 2.3, edge: 5 }); stroke(c, [[1, 10], [2 + sw * 1.3, 118]], 1, GOLD2);
+  shape(c, curve([[-53, -12, 1], [0, -7], [54, -12, 1], [56, 4, 1], [0, 9], [-55, 4, 1]]), { fill: GOLD, lw: 2.6, edge: 5 }); dots(c, along([[-48, -4], [0, 1], [50, -4]], 19), 1.3, '#80551f');
+  arm(53, -114, p.armN, skin, true);
   c.save(); c.translate(8, -144); c.rotate(p.headA || 0); c.translate(-8, 144); shaniHead(c, p, skin); c.restore();
   c.restore();
 }
-function bow(c, x, y, a) { at(c, x, y, a, k => { k.strokeStyle = 'rgba(226,216,190,.75)'; k.lineWidth = 1; k.beginPath(); k.moveTo(5, -92); k.lineTo(5, 84); k.stroke(); shape(k, curve([[6, -98, 1], [-7, -58], [-7, -14], [-4, 0], [-8, 18], [-7, 54], [6, 92, 1], [-1, 54], [-1, 18], [2, 0], [-1, -14], [-1, -58]]), { fill: '#a4742c', lw: 2.4, edge: 3 }); for (const q of [-56, -30, 28, 52]) band(k, [-9, q], [1, q], 3, RED); }); }
+function bow(c, x, y, a) { at(c, x, y, a, k => { k.strokeStyle = 'rgba(226,216,190,.75)'; k.lineWidth = 1; k.beginPath(); k.moveTo(5, -92); k.lineTo(5, 84); k.stroke(); shape(k, curve([[6, -98, 1], [-7, -58], [-7, -14], [-4, 0], [-8, 18], [-7, 54], [6, 92, 1], [-1, 54], [-1, 18], [2, 0], [-1, -14], [-1, -58]]), { fill: '#9a7434', lw: 1.9, edge: 3 });  }); }
 function shaniHead(c, p, skin) {
   // hair falling behind
   shape(c, curve([[2, -226, 1], [-26, -214], [-40, -182], [-43, -148], [-38, -122], [-24, -114], [-12, -122], [-8, -146], [0, -170, 1]]), { fill: '#332a2b', lw: 2.6, edge: 10 });
@@ -75,14 +68,13 @@ function shaniHead(c, p, skin) {
   stroke(c, [[45, -178], [49, -177]], 1.5);
   shape(c, curve([[45, -170.5, 1], [35, -172], [25, -167], [19, -171, 1], [18, -165], [27, -162.5], [39, -166]]), { fill: '#2b2326', lw: 1.2, shade: 0 });
   stroke(c, [[39, -161], [45, -162]], 1.8, '#4b2c2c'); 
-  shape(c, curve([[36, -222, 1], [39.5, -216], [37, -209, 1], [33.5, -216]]), { fill: RED, lw: 0.8, shade: 0 });
   jewel(c, 5, -188, 11);
   // crown: red plume, five tiers, spire
   shape(c, curve([[-4, -246, 1], [-26, -256, 1], [-36, -276, 1], [-28, -274, 1], [-26, -290, 1], [-20, -272], [-8, -262], [0, -258, 1]]), { fill: RED, lw: 2.3, edge: 6 }); dots(c, along([[-26, -256], [-36, -276], [-28, -274], [-26, -290]], 11), 1.2, '#f0dcae'); dots(c, [[-18, -264], [-22, -268], [-14, -260], [-17, -270], [-22, -261]], 1.1, '#f0dcae');
   const tier = (y, w0, w1, h, g) => { shape(c, curve([[20 - w0, y, 1], [20 - w1, y - h, 1], [20, y - h - 2.5], [20 + w1, y - h, 1], [20 + w0, y, 1], [20, y + 2.5]]), { fill: GOLD, lw: 2.5, edge: 6 }); dots(c, along([[20 - w0 + 4, y - 3.2], [20 + w0 - 4, y - 3.2]], Math.round(w0 / 2.2)), 1, '#f6e6a8'); if (g) shape(c, ell(20, y - h * 0.52, g), { fill: RED, lw: 1.6, shade: 0.3, edge: 3 }); };
   shape(c, curve([[11, -300, 1], [12, -314], [20, -336, 1], [28, -314], [29, -300, 1]]), { fill: GOLD, lw: 2.4, edge: 5 }); stroke(c, [[20, -328], [20, -304]], 1, GOLD2);
-  tier(-284, 16, 18, 17, 2.8); tier(-266, 22, 24, 18, 3.6); tier(-246, 27, 29, 20, 5.2); for (const x of [2, 38]) shape(c, ell(x, -257, 2.4), { fill: '#3f7a63', lw: 1.1, shade: 0 });
-  shape(c, curve([[-9, -246, 1], [48, -246, 1], [47, -226, 1], [20, -222], [-9, -226, 1]]), { fill: GOLD2, lw: 2.5, edge: 5 }); dots(c, along([[-5, -240], [44, -240]], 13), 1.7, '#f6e6b4'); stroke(c, [[-7, -234], [46, -234]], 1.1); dots(c, along([[-5, -229], [44, -229]], 9), 1.6, RED);
+  tier(-284, 16, 18, 17, 2.8); tier(-266, 22, 24, 18, 3.6); tier(-246, 27, 29, 20, 5.2);
+  shape(c, curve([[-9, -246, 1], [48, -246, 1], [47, -226, 1], [20, -222], [-9, -226, 1]]), { fill: GOLD2, lw: 2.5, edge: 5 }); dots(c, along([[-5, -235], [44, -235]], 13), 1.9, '#f6e6b4');
 }
 
 /** Seated worshipper, facing right. Origin: middle of the seat on the ground. pose: hand:[x,y], hand2, ha (hand angle), headA, blink, breathe */
