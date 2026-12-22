@@ -49,11 +49,11 @@ print("@@STARTED")
 """
 
 
-def colab(*args, code=None, check=True):
+def colab(*args, code=None, check=True, timeout=1200):
     try:
-        r = subprocess.run(COLAB + list(args), input=code, text=True, capture_output=True, timeout=1200)
+        r = subprocess.run(COLAB + list(args), input=code, text=True, capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        r = subprocess.CompletedProcess(args, 124, "", "no answer in 20 min")
+        r = subprocess.CompletedProcess(args, 124, "", f"no answer in {timeout} s")
     if check and r.returncode:
         raise RuntimeError(f"colab {args[0]} failed ({r.returncode}): {(r.stdout + r.stderr)[-1500:]}")
     return r
@@ -104,7 +104,7 @@ def wait(name, minutes):
     """Follow the detached job. Returns its exit code, or raises when the time budget is used up."""
     offset = errors = 0; end = time.time() + minutes * 60
     while time.time() < end:
-        r = colab("exec", "-s", name, code=POLL.format(vm=VM, offset=offset), check=False)
+        r = colab("exec", "-s", name, code=POLL.format(vm=VM, offset=offset), check=False, timeout=90)   # a poll can hang
         line = next((x for x in r.stdout.splitlines() if x.startswith("@@POLL")), None)
         if line is None:
             errors += 1
