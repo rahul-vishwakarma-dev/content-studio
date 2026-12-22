@@ -1,6 +1,6 @@
-name: "Animation · voice (ElevenLabs, shared key pool)"
+name: "Animation · voice (ElevenLabs key 2 only)"
 run-name: "Animation voice · ${{ inputs.production || github.ref_name }}"
-# Makes productions/<film>/voice/{voice.mp3,words.json} from the shared ElevenLabs key pool (the film's key_env first)
+# Makes productions/<film>/voice/{voice.mp3,words.json} with ElevenLabs key 2 only
 # and commits them back to the branch. Skips if the voice already exists unless "force" is ticked (spends credits).
 # Start it by hand (Actions tab) or by pushing a branch named voice/<film>, e.g. voice/mangalyaan.
 on:
@@ -19,11 +19,9 @@ jobs:
     env:
       # ELEVENLABS_API_KEY (the paid plan) is left out on purpose: its credits are for Katha Kosh and Kabhi Socha.
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
-      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
-      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
-      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
-      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
-      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
+      # Only key 2. No rotation over other free accounts (ElevenLabs allows one free account per person). When key 2
+      # is out of credits the voice waits for its monthly reset (films stay VOICE-PENDING).
+      KEYS_ELEVENLABS_ANIM: ELEVENLABS_API_KEY_2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

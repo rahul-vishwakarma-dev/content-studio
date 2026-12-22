@@ -8,7 +8,7 @@ concurrency: { group: state-writer, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
   optimise:
-    name: "Refill queue (new fact-checked stories) + tighten next 6 days"
+    name: "Tighten next 6 days (old-look refill is off, see tools/kk_topics.py)"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

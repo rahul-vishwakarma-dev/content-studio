@@ -2,19 +2,21 @@
 
 Read through Upload-Post's YouTube API: about 10 units a day of the free 200. Public counts work for any channel; watch time and
 average view duration only for channels connected to an Upload-Post profile (free plan: 2 profiles), and only while Upload-Post's
-own YouTube Analytics quota lasts. It refills at 08:00 UTC, so the early-afternoon (IST) run is the one that gets them.
+own YouTube Analytics quota lasts: it opens about 08:35 UTC and is usually gone by the afternoon.
+python tools/yt_stats.py --window-open   prints true when watch time is probably readable and today's is not saved yet
 Read-only. A failure never stops the job: the error is written into the snapshot."""
-import datetime, json, os, re, urllib.error, urllib.parse, urllib.request
+import datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "state", "yt_insights.json")
 API = "https://api.upload-post.com/api"
 READER = "bigheadtales"   # profile used for public reads
 # channel slug -> (YouTube channel id, Upload-Post profile that is signed in to it, or None)
+# Order matters: on 22 Dec 2026 the watch-time quota ran out after about 30 videos, and Katha Kosh can also be read in vidIQ.
 CHANNELS = {
+    "big-head-tales": ("UCNGVk6ECF4cTVN47_NAYmCw", "bigheadtales"),
     "katha-kosh": ("UCJwexYUro-u_mJOxN5OLxcw", "default"),
     "kabhi-socha": ("UCwVPnnUMcs6--SWZMs6dfMA", None),
-    "big-head-tales": ("UCNGVk6ECF4cTVN47_NAYmCw", "bigheadtales"),
 }
 DEEP_POSTS = 40   # newest videos per channel asked for watch time (the live endpoint allows 100 per 5 minutes)
 
@@ -63,7 +65,7 @@ def videos(ids):
 
 def add_watch_time(vids, profile):
     """Adds watch_min / avg_view_s / avg_view_pct in place. Returns how many videos got them."""
-    done = missing = 0
+    done = 0
     for v in vids[:DEEP_POSTS]:
         try:
             p = get("uploadposts/post-analytics", platform_post_id=v["id"], platform="youtube", user=profile)
@@ -73,11 +75,18 @@ def add_watch_time(vids, profile):
         if m.get("average_view_duration_seconds"):
             v.update(watch_min=m.get("watch_time_minutes"), avg_view_s=m["average_view_duration_seconds"], avg_view_pct=m.get("average_view_percentage"))
             done += 1
-        else:
-            missing += 1
-            if not done and missing >= 3:   # quota used up for today: don't ask for the rest
-                break
+        elif "quota" in " ".join(m.get("warnings") or []):   # used up until tomorrow. (Videos under ~3 days old also have no watch time yet.)
+            print("  watch time: Upload-Post's YouTube Analytics quota is used up"); break
     return done
+
+
+def window_open(now, last):
+    """last = the previous snapshot. Its watch time counts as today's when it was taken since today's window opened."""
+    start = now.replace(hour=8, minute=35, second=0, microsecond=0)
+    if not start <= now < now.replace(hour=12, minute=0, second=0, microsecond=0):
+        return False
+    done = any(c.get("watch_time_for") for c in (last.get("channels") or {}).values())
+    return not (done and datetime.datetime.fromisoformat(last["at"]) >= start)
 
 
 def main():
@@ -109,4 +118,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--window-open" in sys.argv:
+        last = json.load(open(OUT)) if os.path.exists(OUT) else {}
+        print(str(window_open(datetime.datetime.now(datetime.timezone.utc), last)).lower())
+    else:
+        main()

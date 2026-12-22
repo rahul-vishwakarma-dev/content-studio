@@ -467,7 +467,7 @@ def render_reel(ep, work, out):
 
 
 STOCK_CH = "kk"
-STOCK_DAYS = float(os.environ.get("KK_STOCK_DAYS", "5"))
+STOCK_DAYS = float(os.environ.get("KK_STOCK_DAYS", "10"))
 STOCK_VERSION = "1"   # bump when kk/tts.py or the voice settings change the sound, so stocked reels are made again
 
 
@@ -526,7 +526,7 @@ def stock_run(max_new, budget_min):
     for e in order:
         if e.get("prebuilt") or e["id"] in st or not (now + LEAD + datetime.timedelta(hours=1) < slot_dt(e) <= now + datetime.timedelta(days=STOCK_DAYS)):
             continue
-        if not e.get("opt") and slot_dt(e) - now > datetime.timedelta(hours=36):   # the nightly optimiser may still tighten the script
+        if not e.get("opt") and not e.get("storybook") and slot_dt(e) - now > datetime.timedelta(hours=36):   # the nightly optimiser may still tighten the script
             continue
         todo.append(enrich(e))
     ready = [e["id"] for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]

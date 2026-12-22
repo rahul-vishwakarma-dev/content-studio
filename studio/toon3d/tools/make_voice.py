@@ -2,8 +2,8 @@
     python studio/toon3d/tools/make_voice.py productions/<film> [--force]
     python studio/toon3d/tools/make_voice.py productions/_credits   (only prints the key's credits left, spends nothing)
 Reads <film>/episode.json: script (list of lines), voice {voice_ids, model, settings, key_env}.
-Tries the key named in voice.key_env first, then every other ElevenLabs key in the shared pool (studio/keys.py),
-so a film still gets its voice when that key runs out. Writes into <film>/voice/.
+Uses only the key named in voice.key_env (key 2 for Big Head Tales): no rotation over other free accounts.
+When that key is out of credits the film waits for the monthly reset. Writes into <film>/voice/.
 """
 import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
@@ -13,7 +13,7 @@ if os.path.basename(prod) == '_credits':
     ep, v = {}, {}
 else:
     ep = json.load(open(os.path.join(prod, 'episode.json'))); v = ep['voice']
-os.environ.setdefault('KEYS_ELEVENLABS_ANIM', v.get('key_env', 'ELEVENLABS_API_KEY_2') + ',*')   # its own key first, then the pool
+os.environ.setdefault('KEYS_ELEVENLABS_ANIM', v.get('key_env', 'ELEVENLABS_API_KEY_2'))   # this film's key only: no rotation over other free accounts
 from studio.voice import eleven
 
 

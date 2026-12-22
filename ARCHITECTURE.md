@@ -19,7 +19,7 @@ studio/                    shared, channel-agnostic library (never imports a cha
   llm/gemini.py            from kk/gem.py (auto model pick)                        ⏳ phase 2
   publish/                 buffer, bundle, zernio, upload_post, youtube, meta,     ⏳ phase 3
                            telegram, media hosts (from kk/)
-  stock.py                 render-ahead store in R2 (stock/<channel>/<episode>/), filled by stock.yml   ✅
+  stock.py                 render-ahead store in R2 and its naming rule (see the file header), filled by stock.yml   ✅
   data/supabase.py         one client for every channel (channels table keyed)     ⏳ phase 3
   assets/                  shared fonts, music beds, SFX (small files only)
 productions/               one folder per animated film on toon3d (_template = start here)    ✅
