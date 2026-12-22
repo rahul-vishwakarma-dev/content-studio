@@ -16,7 +16,7 @@ REM = os.path.join(ROOT, "remotion")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 MAX_LATE = datetime.timedelta(hours=float(os.environ.get("KS_MAX_LATE_HOURS", "6")))   # older missed slots are moved to the end of the queue by the refill job (Buffer allows only 2 YouTube posts/day)
 # GitHub often runs scheduled jobs hours late, so we make each Short early and let Buffer publish it at the exact slot.
-LEAD = datetime.timedelta(hours=float(os.environ.get("KS_LEAD_HOURS", "12")))
+LEAD = datetime.timedelta(hours=float(os.environ.get("KS_LEAD_HOURS", "20")))
 QA_WAIT_BUDGET = int(os.environ.get("KS_QA_WAIT_BUDGET", "480"))   # seconds the image check may spend waiting out Gemini limits per run
 _QA_WAITED = 0
 STY = ", ultra realistic cinematic photograph, 9:16 vertical, shallow depth of field, rich color grade, high detail, no text, no watermark, no logo"
