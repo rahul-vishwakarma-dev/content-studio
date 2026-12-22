@@ -1,0 +1,13 @@
+01   meso_city 5.10s  153f  One of the oldest beer recipes in the world was written as a song.
+02   meso_city 6.80s  204f  In ancient Mesopotamia, beer had its own goddess: Ninkasi. Her name means mistress of beer.
+03   meso_tablet 5.70s  171f  Nearly four thousand years ago, scribes wrote a hymn to her on clay tablets.
+04   meso_city 3.60s  108f  And the hymn walks through how beer is made.
+05   meso_city 5.97s  179f  Soak the grain. Spread it out. Mix it with a special bread called bappir.
+06   meso_city 3.73s  112f  Pour it into a big vat, and let it ferment.
+07   meso_city 6.07s  182f  Experts still argue about some steps. Bappir might have been a kind of sourdough.
+08   meso_city 4.67s  140f  One copy was found at Nippur, the city of her main temple.
+09   meso_city 3.93s  118f  A song, a goddess, and a recipe, all in one.
+10   meso_city 3.40s  102f  Follow for more stories like this.
+total 46.0s 1379 frames  (ESTIMATED: no voice yet)
+
+all shots ok
