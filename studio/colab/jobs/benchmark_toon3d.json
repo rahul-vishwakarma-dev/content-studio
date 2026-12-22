@@ -1,0 +1,15 @@
+{
+  "about": "Speed and look test: 30 frames of one Mangalyaan shot at production settings (1080x1920, SPP 4)",
+  "gpu": ["L4", "T4"],
+  "max_minutes": 25,
+  "setup": "toon3d",
+  "include": ["studio", "fonts", "productions/mangalyaan"],
+  "env": {"SPP": "4"},
+  "commands": [
+    "T1=$(date +%s); python productions/mangalyaan/film.py shot 01 0 30 | grep --line-buffered -E 'look|FRAME'; T2=$(date +%s)",
+    "echo \"[bench] GPU: 30 frames in $((T2 - T1)) s, scene build included\"",
+    "D=out/toon3d/mangalyaan/frames/01; mkdir -p bench; cp $D/0000.png bench/gpu_0000.png",
+    "ffmpeg -loglevel error -y -framerate 30 -i $D/%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p bench/gpu_30f.mp4"
+  ],
+  "outputs": ["bench"]
+}

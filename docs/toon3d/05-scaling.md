@@ -14,7 +14,7 @@ Goal: many films and many channels (Tiger vs Tractor first, then more true-story
 ## Phase B: faster production
 | Step | What |
 |---|---|
-| B1 | **GPU render.** `look.use_gpu()` already auto-detects. Run on Rahul's NVIDIA PC (Remote Control) or a rented GPU (needs approval). Expected minutes instead of about 3 h per 4.5 s |
+| B1 | **GPU render.** `look.use_gpu()` already auto-detects. Run on Rahul's NVIDIA PC (Remote Control) or a rented GPU (needs approval). Expected minutes instead of about 3 h per 4.5 s. Google Colab route: [`studio/colab/`](../../studio/colab/README.md) |
 | B2 | **Shot-list files.** `productions/<film>/shots.yaml` (time ranges, camera marks, lens, beats) read by a generic `director.py`, so most films need little Python |
 | B3 | **Auto lip-sync.** Map ElevenLabs word/character timings to visemes (rest/M/A/E/O/U/F/L) in `studio/toon3d/lipsync.py`, feeding `set_face(mouth=...)` per frame |
 | B4 | **Audio and edit.** Reuse `studio/scene25d` encode/captions or the Remotion edit for voice, bed, SFX and captions over the rendered frames |
