@@ -223,10 +223,17 @@
   "bundle": "2026-12-22T12:05:48.252946+00:00"
  },
  "37_indian_coin_marks": {
-  "url": "zernio-scheduled:6b2a730c3352a9103bee7442",
+  "url": "https://www.youtube.com/shorts/4lr-YmjEHFY",
   "slot": "2026-12-22T19:00:00+05:30",
   "at": "2026-12-22T19:00+05:30",
   "posted_at": "2026-12-22T12:54:37+00:00",
+  "provider": "zernio"
+ },
+ "43_plug_pin": {
+  "url": "zernio-scheduled:6b2a9372eca78fd3fe6fb65f",
+  "slot": "2026-12-23T14:00:00+05:30",
+  "at": "2026-12-23T14:00+05:30",
+  "posted_at": "2026-12-22T15:12:51+00:00",
   "provider": "zernio"
  }
 }
