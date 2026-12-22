@@ -1,0 +1,13 @@
+01   meso_city 5.50s  165f  Almost four thousand years ago, being a bad builder could get you executed.
+02   meso_city 5.63s  169f  Around seventeen fifty-three BC, King Hammurabi of Babylon wrote down his laws.
+03   meso_city 4.40s  132f  He had them carved on a black stone taller than a man.
+04   meso_city 6.97s  209f  Law two twenty-nine: if a house falls down and kills its owner, the builder is put to death.
+05   meso_city 4.43s  133f  And if the owner's son dies, the builder's son dies too.
+06   meso_city 3.73s  112f  The code also has the famous eye for an eye.
+07   meso_city 7.47s  224f  But punishments depended on who you were. Hurting a rich man cost far more than hurting a poor one.
+08   meso_city 3.83s  115f  Builders got the message. Houses had to stand.
+09   museum   8.20s  246f  The stone was found in nineteen-oh-one in Susa, in what is now Iran. Today it stands in the Louvre in Paris.
+10   museum   3.40s  102f  Follow for more stories like this.
+total 50.6s 1517 frames  (ESTIMATED: no voice yet)
+
+FAILED: 05 07
