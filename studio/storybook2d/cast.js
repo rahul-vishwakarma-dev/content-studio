@@ -104,17 +104,21 @@ function head(c, L, p) {
 }
 /** Indra's vajra: two-ended thunderbolt, held in the middle. */
 export function vajra(c, a = 0, s = 1) { at(c, 0, 0, a, k => { for (const d of [-1, 1]) { shape(k, curve([[-5, d * 7, 1], [-15, d * 18], [-12, d * 32], [0, d * 44, 1], [12, d * 32], [15, d * 18], [5, d * 7, 1]]), { fill: '#e2c66a', lw: 2, edge: 5 }); stroke(k, [[0, d * 10], [0, d * 40]], 1.6, '#8a5a24'); stroke(k, [[-6, d * 14], [-7, d * 28]], 1.1, '#8a5a24'); stroke(k, [[6, d * 14], [7, d * 28]], 1.1, '#8a5a24'); } shape(k, ell(0, 0, 7, 9), { fill: GOLD2, lw: 1.8, edge: 3 }); }, s); }
-/** Asura as a dark cut-out with ember eyes. Faces left. arms: angles of the two upper arms from vertical, up = positive. */
+/** Asura as one dark cut-out with ember eyes. Faces left. a1, a2: near and far upper-arm angles, up = positive. */
 export function asura(c, o = {}) {
-  const { col = '#1d1a24', rim = 'rgba(150,120,110,.35)', a1 = 0.7, a2 = -0.5, glare = 1, lean = 0, club = true, horn = 1 } = o, S = { fill: col, line: rim, lw: 1.8, shade: 0 };
-  c.save(); c.rotate(lean);
-  const arm = (x, a, far) => { const s = [x, -262], e = [x + Math.cos(a + Math.PI) * 70 * (far ? -1 : 1), -262 - Math.sin(a) * 70], h = [e[0] + (far ? 16 : -16), e[1] - 66]; shape(c, limb(s, e, 21, 15), S); shape(c, limb(e, h, 15, 11), S); shape(c, ell(h[0], h[1], 14), S); if (club && !far) { shape(c, curve([[h[0] - 5, h[1] + 34, 1], [h[0] - 14, h[1] - 60], [h[0] - 24, h[1] - 92], [h[0], h[1] - 110], [h[0] + 22, h[1] - 92], [h[0] + 12, h[1] - 60], [h[0] + 6, h[1] + 34, 1]]), S); } };
-  arm(46, a2, true);
-  for (const x of [-30, 30]) { shape(c, limb([x * 0.8, -130], [x * 1.25, -62], 27, 19), S); shape(c, limb([x * 1.25, -62], [x * 1.2, -12], 19, 13), S); shape(c, curve([[x * 1.2 - 40, 0, 1], [x * 1.2 - 24, -16], [x * 1.2 + 14, -20], [x * 1.2 + 16, 0, 1]]), S); }
-  shape(c, curve([[-62, -268], [-20, -290], [24, -290], [64, -268], [66, -220], [46, -160], [54, -112, 1], [30, -96, 1], [10, -108, 1], [-14, -92, 1], [-34, -106, 1], [-54, -112, 1], [-46, -160], [-66, -220]]), S);
-  arm(-46, a1, false);
-  shape(c, curve([[-26, -286, 1], [-44, -306], [-40, -334], [-14, -352], [18, -348], [36, -322], [30, -292], [18, -280, 1]]), S);
-  for (const [x, d] of [[-24, -1], [20, 1]]) shape(c, curve([[x - 8, -340, 1], [x + d * 20, -356], [x + d * 26 * horn, -392 * (0.9 + 0.1 * horn), 1], [x + d * 10, -366], [x + 8, -346, 1]]), S);
+  const { col = '#1d1a24', rim = 'rgba(150,120,110,.35)', a1 = 0.7, a2 = -0.5, glare = 1, club = true, horn = 1 } = o, parts = [], add = q => parts.push(q);
+  const arm = (x, a, far) => { const s = [x, -262], e = [x + (far ? 1 : -1) * Math.cos(a) * 70, -262 - Math.sin(a) * 70], h = [e[0] + (far ? 16 : -16), e[1] - 66]; add(limb(s, e, 24, 15)); add(limb(e, h, 16, 10)); add(ell(h[0], h[1], 14)); for (const q of [-9, 0, 9]) add(curve([[h[0] + q - 4, h[1] - 6, 1], [h[0] + q * 1.3, h[1] - 24, 1], [h[0] + q + 5, h[1] - 6, 1]])); if (club && !far) add(curve([[h[0] - 5, h[1] + 34, 1], [h[0] - 9, h[1] - 40], [h[0] - 27, h[1] - 66], [h[0] - 25, h[1] - 100], [h[0], h[1] - 116], [h[0] + 23, h[1] - 100], [h[0] + 25, h[1] - 66], [h[0] + 9, h[1] - 40], [h[0] + 6, h[1] + 34, 1]])); };
+  arm(46, a2, true); arm(-46, a1, false);
+  for (const d of [-1, 1]) { add(limb([d * 24, -130], [d * 38, -66], 29, 18)); add(limb([d * 38, -66], [d * 33, -10], 19, 12)); add(curve([[d * 33 - 40, 0, 1], [d * 33 - 24, -18], [d * 33 + 14, -20], [d * 33 + 16, 0, 1]])); }
+  add(curve([[-66, -268], [-24, -292], [28, -292], [68, -268], [70, -216], [48, -160], [62, -92, 1], [40, -104], [26, -72, 1], [8, -100], [-10, -66, 1], [-28, -102], [-50, -78, 1], [-52, -120], [-48, -160], [-70, -216]]));
+  add(curve([[-28, -276, 1], [-50, -300, 1], [-45, -314], [-44, -334], [-16, -352], [20, -352], [44, -330], [62, -300], [56, -282, 1], [70, -262, 1], [40, -262, 1], [18, -272, 1]])); // jaw and mane
+  for (const [x, d] of [[-24, -1], [20, 1]]) add(curve([[x - 10, -338, 1], [x + d * 24, -354], [x + d * 27 * horn, -396, 1], [x + d * 9, -368], [x + 10, -344, 1]]));
+  c.lineJoin = 'round'; c.lineWidth = 4.4; c.strokeStyle = rim; for (const q of parts) c.stroke(q); c.fillStyle = col; for (const q of parts) c.fill(q); // rim first, so no joint shows inside
+  for (const y of [-196, -180]) stroke(c, [[-40, y], [-2, y + 8], [40, y]], 2, 'rgba(190,150,110,.16)'); stroke(c, [[-50, -146], [0, -138], [50, -146]], 5, 'rgba(176,132,64,.4)');
   for (const x of [-32, -10]) { const g = c.createRadialGradient(x, -318, 0, x, -318, 22); g.addColorStop(0, `rgba(255,140,52,${0.7 * glare})`); g.addColorStop(1, 'rgba(255,110,40,0)'); c.fillStyle = g; c.fillRect(x - 24, -344, 48, 52); shape(c, curve([[x - 8, -322, 1], [x, -324], [x + 7, -316, 1], [x - 1, -313]]), { fill: `rgba(255,${lerp(90, 206, glare)},${lerp(50, 110, glare)},1)`, lw: 0, shade: 0 }); }
-  c.restore();
+}
+/** Newborn in a silk wrap, head to the right. Origin: middle of the bundle. */
+export function newborn(c, o = {}) {
+  shape(c, curve([[-52, 4], [-34, -17], [6, -22], [30, -14], [34, 10], [8, 23], [-32, 20]]), { fill: '#b8423a', lw: 2.4, edge: 10 }); for (const q of [[[-40, -8], [-10, 6], [24, 14]], [[-46, 6], [-18, 14], [6, 20]], [[-16, -19], [2, -4], [30, 4]]]) stroke(c, q, 1.2, 'rgba(60,14,14,.5)'); const h = [[12, -20], [22, 0], [14, 21]]; stroke(c, h, 6); stroke(c, h, 3.8, GOLD);
+  shape(c, ell(40, -8, 21, 20), { fill: '#e0b37f', lw: 2.2, edge: 8 }); shape(c, curve([[27, -23, 1], [38, -32], [54, -24], [61, -8, 1], [52, -17], [40, -20]]), { fill: '#3d2a20', lw: 1.8, edge: 5 }); for (const x of [36, 49]) stroke(c, [[x - 5, -6], [x, -3.6], [x + 5, -6]], 1.8); stroke(c, [[39, 3], [43, 5], [47, 3]], 1.5, '#8a3f30'); c.fillStyle = 'rgba(206,96,66,.28)'; c.fill(ell(32, 1, 4.4, 3.2)); c.fill(ell(53, 1, 4.4, 3.2));
 }
