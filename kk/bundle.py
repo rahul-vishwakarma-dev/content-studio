@@ -44,20 +44,35 @@ def upload(path, team, mime="video/mp4"):
     return _req("POST", "/upload/finalize", {"teamId": team, "path": init["path"]})
 
 
-def publish_youtube(video, title, description, channel=None, privacy="PUBLIC", lang="hi", wait=900, cover=None):
+def post_status(pid):
+    """{"status": "sent"|"error"|other, "externalLink", "error"} in the same shape as kk.buffer.post_status."""
+    p = _req("GET", f"/post/{pid}"); vid = ((p.get("externalData") or {}).get("YOUTUBE") or {}).get("id")
+    st = {"POSTED": "sent", "ERROR": "error"}.get(p.get("status"), str(p.get("status")).lower())
+    return {"status": st, "externalLink": f"https://www.youtube.com/shorts/{vid}" if vid else None,
+            "error": {"message": str(p.get("errors") or p.get("error") or "")}}
+
+
+def publish_youtube(video, title, description, channel=None, privacy="PUBLIC", lang="hi", wait=900, cover=None, due_at=None):
+    """due_at (aware datetime) -> bundle.social publishes it at that time; returns "bundle-scheduled:<post id>" right away."""
     team = team_for("YOUTUBE", channel)
+    if due_at:   # a run that died after scheduling must not schedule the same Short again
+        for p in _req("GET", f"/post/?teamId={team}&limit=20&orderBy=postDate&order=DESC").get("items", []):
+            if p.get("title") == title[:100] and p.get("status") in ("SCHEDULED", "PROCESSING", "POSTED"):
+                print("  bundle: this Short is already there:", p["id"], p.get("status")); return f"bundle-scheduled:{p['id']}"
     up = upload(video, team)["id"]
     thumb = None
     if cover:
         try: thumb = upload(cover, team, "image/jpeg").get("url")
         except Exception as e: print("  thumbnail upload failed:", e)
     post = _req("POST", "/post/", {
-        "teamId": team, "title": title[:100], "postDate": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()),
+        "teamId": team, "title": title[:100], "postDate": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", due_at.utctimetuple() if due_at else time.gmtime()),
         "status": "SCHEDULED", "socialAccountTypes": ["YOUTUBE"],
         "data": {"YOUTUBE": {"type": "SHORT", "uploadIds": [up], "text": title[:100], "description": description[:4900],
                              "privacy": privacy, "madeForKids": False, **({"thumbnail": thumb} if thumb else {}), "containsSyntheticMedia": True,
                              "defaultLanguage": lang, "defaultAudioLanguage": lang}}})
     pid = post["id"]; t0 = time.time()
+    if due_at:
+        return f"bundle-scheduled:{pid}"
     while time.time() - t0 < wait:
         p = _req("GET", f"/post/{pid}")
         st = p.get("status")

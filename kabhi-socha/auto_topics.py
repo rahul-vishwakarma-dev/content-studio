@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EP_DIR = os.path.join(HERE, "episodes")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 CTA = "फॉलो करो, कभी सोचा!"
-SLOTS = tuple(os.environ.get("KS_SLOTS", "13:00").split(","))   # Buffer lets this YouTube channel post once a day (was 2 until mid-Dec 2026)
+SLOTS = tuple(os.environ.get("KS_SLOTS", "14:00,19:00").split(","))   # which service posts which: route() in ks_run.py
 COLORS = {"coral", "green", "blue", "yellow"}
 
 WRITE = """You write viral Hindi YouTube Shorts for the channel "Kabhi Socha?" (Indian audience, 18-35, Hindi in Devanagari).

@@ -1,13 +1,13 @@
 name: "Kabhi Socha · YouTube Shorts"
 run-name: >-
   ${{ github.event_name == 'workflow_dispatch' && format('Kabhi Socha · manual · {0}{1}', inputs.episode, inputs.dry_run && ' (test render)' || '') ||
-      github.event.schedule == '17,47 7-8 * * *' && 'Kabhi Socha · 1 PM Short' ||
+      github.event.schedule == '17,47 7-8 * * *' && 'Kabhi Socha · 2 PM Short' ||
       github.event.schedule == '17,47 13-14 * * *' && 'Kabhi Socha · 7 PM Short' ||
       'Kabhi Socha · catch-up + topic refill' }}
 
 on:
   schedule:
-    - cron: "17,47 7-8 * * *"    # 12:47-14:17 IST: the 1 PM Short
+    - cron: "17,47 7-8 * * *"    # 12:47-14:17 IST: the 2 PM Short
     - cron: "17,47 13-14 * * *"  # 18:47-20:17 IST: the 7 PM Short
     - cron: "7 */4 * * *"        # every 4 h: catch-up if GitHub skipped a run
   workflow_dispatch:
@@ -68,6 +68,7 @@ jobs:
       - id: check
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
           KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
           BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
@@ -122,9 +123,10 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
-      KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'buffer,bundle' }}
+      KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'zernio,buffer,bundle' }}
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # Shorts rendered ahead by stock.yml are posted from here
     steps:
       - uses: actions/checkout@v4
