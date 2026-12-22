@@ -13,7 +13,7 @@ Hindi-speaking viewers, mostly 18 to 40, scrolling fast on Instagram ([@kathakos
 - Flat cut-out figures with a dark outline, gold ornaments and a soft glow behind them. Original inspiration: the Instagram page "The Lost Puranas".
 - Dark gradient backdrop per place, a glowing centre, drifting particles, a diya on each side.
 - Brand strip at the top: `॥ कथा कोश · theme ॥` in gold.
-- **DEPRECATED:** the earlier illustrated look (parchment and starry violet sky, English captions, `kk/illus.py`, `kk/scenes.py`, `kk/render.py`). The Notion channel row of 18 Nov still describes it.
+- **DEPRECATED:** the earlier illustrated look (parchment and starry violet sky, English captions, `kk/illus.py`, `kk/render.py`). Do not delete `kk/scenes.py`: Kabhi Socha still draws its pictures with it. The Notion channel row of 18 Nov still describes it.
 
 ## 4. Character design rules
 - Figures come from `CAST` in `chars.tsx` (51 roles the staging can use); unknown names fall back to a villager. Ganesha and Vyasa have their own drawings in `puppets.tsx`.
