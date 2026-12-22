@@ -154,6 +154,8 @@ def platform_slots(plat):
 
 YT_AM_SINCE = os.environ.get("KK_YT_AM_SINCE", "2026-12-11")  # morning reels go to YouTube from this date (older ones are not posted late)
 
+IG_PM_SINCE = os.environ.get("KK_IG_PM_SINCE", "2026-12-23")  # evening reels go to Instagram from this date (older ones are not posted late)
+
 
 def slot_ok(ep, plat):
     sl = ep.get("slot", "pm")
@@ -162,6 +164,8 @@ def slot_ok(ep, plat):
     if plat == "instagram" and ep.get("famous") and os.environ.get("KK_IG_FAMOUS") != "1":
         return False
     if plat == "youtube" and sl == "am" and ep["date"] < YT_AM_SINCE:
+        return False
+    if plat == "instagram" and sl == "pm" and ep["date"] < IG_PM_SINCE:
         return False
     return sl in platform_slots(plat)
 
