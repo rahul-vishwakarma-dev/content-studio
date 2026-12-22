@@ -14,6 +14,11 @@ export const LOOKS = {
   yama: { skin: '#74806c', far: '#637060', cloth: '#93382d', hem: GOLD, scarf: '#4a2f33', hair: 'long', hairCol: '#211c20', tache: true, crown: 'deva', w: 1.12, belly: 3, gold: true, legs: 'long', noose: true },
   nachiketa: { skin: '#cf9f6e', far: '#b98a5b', cloth: '#ece2c8', hem: '#c0813a', scarf: '#d9a24a', hair: 'long', hairCol: '#3d2a20', w: 0.76, belly: 0, legs: 'short', kid: 1.62 },
   king: { skin: '#c18d60', far: '#ab794f', cloth: '#d9c9a0', hem: GOLD, scarf: '#7d8050', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 0.98, belly: 0, gold: true, legs: 'long' },
+  shiva: { skin: '#a9b4b8', far: '#94a0a6', cloth: '#c98f45', hem: '#5b3a22', hair: 'jata', hairCol: '#4a3830', w: 1.06, belly: 0, beads: true, legs: 'short', shiva: true },
+  parvati: { skin: '#d3a274', far: '#bb8a5e', cloth: '#b7793f', hem: '#7a4a26', scarf: '#d3a35c', hair: 'long', hairCol: '#2a2020', w: 0.8, belly: 0, beads: true, legs: 'long', woman: '#8a4a2e' },
+  parvatiBride: { skin: '#d3a274', far: '#bb8a5e', cloth: '#a82f2f', hem: GOLD, scarf: '#d8a03e', hair: 'long', hairCol: '#2a2020', w: 0.8, belly: 0, gold: true, legs: 'long', woman: '#2f6b52' },
+  chandra: { skin: '#dfe3e0', far: '#c6ccce', cloth: '#7f97b8', hem: '#e6d9a8', scarf: '#e8e4d4', hair: 'long', hairCol: '#2a2c3a', crown: 'deva', w: 0.96, belly: 0, gold: true, legs: 'long' },
+  daksha: { skin: '#c48c5c', far: '#ad784c', cloth: '#a8442f', hem: GOLD, scarf: '#d39a3a', hair: 'long', hairCol: '#9a9088', beard: '#d8cfbe', crown: 'king', w: 1.08, belly: 10, gold: true, legs: 'long' },
   mandhata: { skin: '#c8946a', far: '#b07f56', cloth: '#d9a441', hem: '#8e2f27', scarf: '#8e2f27', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 1, belly: 0, gold: true, legs: 'long' },
   nahusha: { skin: '#c99262', far: '#b07d50', cloth: '#6d4472', hem: GOLD, scarf: '#b5572f', hair: 'long', hairCol: '#2b2222', tache: true, crown: 'king', w: 1.02, belly: 4, gold: true, legs: 'long' },
   yudhishthira: { skin: '#cf9f6e', far: '#b98a5b', cloth: '#b98f58', hem: '#6f5230', scarf: '#d9c39a', hair: 'jata', hairCol: '#33261f', tache: true, w: 0.98, belly: 0, beads: true, legs: 'short' },
@@ -135,12 +140,16 @@ function head(c, L, p) {
     if (m) shape(c, ell(52, -158, 7, 1.5 + 3.5 * m), { fill: '#5b2422', lw: 1.5, shade: 0 }); else stroke(c, [[28, -160 - s * 5], [42, -154 + s], [54, -156], [63, -162 - s]], 2, '#6d2f22'); stroke(c, [[60, -172], [59, -165]], 1.3, 'rgba(90,46,28,.7)');
     for (const q of [[[4, -152], [0, -140], [8, -132]], [[12, -144], [11, -133], [20, -130]]]) stroke(c, q, 3, L.hairCol);
   }
+  if (L.shiva) { // crescent in the locks, third eye, cobra round the neck
+    shape(c, curve([[33, -219, 1], [36, -213], [33, -207, 1], [30, -213]]), { fill: '#f1e6cc', lw: 1.2, shade: 0 }); dots(c, [[33, -213]], 1.4, '#b8392d');
+  }
   // ear
   shape(c, curve([[-2, -196], [6, -199], [8, -188], [3, -178], [-2, -182]]), { fill: skin, lw: 1.6, shade: 0.5, edge: 3 }); if (L.gold) { shape(c, ell(2, -169, 6), { fill: GOLD, lw: 1.7, shade: 0.4, edge: 3 }); dots(c, [[2, -169]], 2, RED); } else shape(c, ell(1, -174, 3.4), { fill: '#7a4226', lw: 1.1, shade: 0 });
   if (jata) {
     shape(c, curve([[38, -213, 1], [32, -230], [14, -238], [-10, -234], [-29, -218], [-34, -196], [-20, -192, 1], [-6, -204], [6, -213], [22, -216]]), { fill: hc, lw: 2.4, edge: 8 }); for (const q of [[[30, -220], [10, -226], [-22, -206]], [[24, -230], [4, -232], [-26, -214]]]) stroke(c, q, 1.1, L.beard && hc !== '#5a4a40' ? dark : fine);
     shape(c, curve([[-12, -232], [-19, -250], [-9, -268], [9, -272], [25, -262], [27, -245], [18, -233]]), { fill: hc, lw: 2.4, edge: 8 }); for (const q of [[[-14, -246], [4, -252], [24, -246]], [[-12, -258], [4, -264], [20, -258]]]) stroke(c, q, 1.2, dark);
     for (let i = 0; i < 7; i++) shape(c, ell(-12 + i * 5.2, -234 - 2.4 * Math.sin(i / 6 * Math.PI), 3.2), { fill: '#7a4226', lw: 1, shade: 0 });
+    if (L.shiva) { shape(c, curve([[22, -282, 1], [34, -270], [35, -252], [22, -240, 1], [26, -254], [26, -268]]), { fill: '#f6edcf', lw: 1.8, shade: 0.2, edge: 3 }); const sn = [[-12, -130], [4, -118], [34, -118], [56, -112], [66, -120]]; stroke(c, sn, 11); stroke(c, sn, 7.4, '#5f7f5a'); shape(c, curve([[60, -114, 1], [55, -128], [61, -142], [73, -142], [79, -130], [71, -114, 1]]), { fill: '#6f9066', lw: 2, edge: 5 }); dots(c, [[71, -132]], 1.7, '#1d1517'); }
     for (const y of [-221.5, -218, -214.6]) stroke(c, [[16, y], [27, y - 0.6], [38, y + 0.6]], 1.5, '#eadfc8');
   } else {
     if (L.woman) { // parted hair, bun, forehead jewel and a long braid
@@ -160,6 +169,8 @@ function head(c, L, p) {
     shape(c, curve([[27, -219, 1], [30, -214], [27, -208, 1], [24, -214]]), { fill: RED, lw: 0.8, shade: 0 });
   }
 }
+/** Shiva's trident, held on the shaft, points up. */
+export function trident(c, a = 0, s = 1, len = 190) { at(c, 0, 0, a, k => { stroke(k, [[0, len], [0, -120]], 9); stroke(k, [[0, len], [0, -120]], 5.6, GOLD2); shape(k, curve([[-6, -116, 1], [-32, -132], [-34, -176, 1], [-22, -148], [-6, -136, 1], [-7, -168], [0, -194, 1], [7, -168], [6, -136, 1], [22, -148], [34, -176, 1], [32, -132], [6, -116, 1]]), { fill: GOLD, lw: 2.4, edge: 6 }); shape(k, curve([[-14, -92, 1], [14, -76, 1], [14, -92, 1], [-14, -76, 1]]), { fill: RED, lw: 1.8, edge: 4 }); }, s); }
 /** Hanuman's mace, held at the grip, head up. */
 export function mace(c, a = 0, s = 1) { at(c, 0, 0, a, k => { stroke(k, [[0, 34], [0, -84]], 10); stroke(k, [[0, 34], [0, -84]], 6.6, GOLD2); for (const y of [-14, 12, 30]) stroke(k, [[-5, y], [5, y]], 3, '#f0dca0'); shape(k, curve([[-9, -80, 1], [-31, -94], [-36, -118], [-22, -140], [0, -148], [22, -140], [36, -118], [31, -94], [9, -80, 1]]), { fill: GOLD, lw: 2.6, edge: 12 }); for (const x of [-19, 0, 19]) stroke(k, [[x * 0.4, -83], [x * 1.25, -116], [x * 0.4, -145]], 1.6, '#80551f'); shape(k, curve([[-6, -146, 1], [0, -164, 1], [6, -146, 1]]), { fill: '#f0dca0', lw: 1.8, edge: 3 }); }, s); }
 /** Balarama's plough, held at the middle of the shaft, share at the top. */
