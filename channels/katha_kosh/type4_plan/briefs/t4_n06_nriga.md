@@ -1,0 +1,104 @@
+# लाखों गाय दान कीं, फिर भी छिपकली बना
+
+| | |
+|---|---|
+| Video ID | `t4_n06_nriga` |
+| Target slot | Wed 06 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Video type | 4, illustrated 2D mythological storybook |
+| Status | Planned (new story). Brief ready for Type 4 |
+| Existing episode | none, new story |
+| Core topic and summary | King Nriga becomes a lizard in a well over one wrongly given cow, until Krishna lifts him out |
+| Opening hook | लाखों गाय दान करने वाला राजा, एक कुएँ में छिपकली बन गया! |
+| Narrative structure | Unfair fate, discovery, touch, backstory, lesson |
+| Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
+| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+
+## Storyboard and script
+
+| # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
+|---|---|---|---|---|---|---|
+| 1 | 0.0 to 6.0 s | लाखों गाय दान करने वाला राजा, एक कुएँ में छिपकली बन गया! | The giant lizard fills the well, one human-looking eye turned up to the light. | well | 3% push-in to the eye | छिपकली |
+| 2 | 6.0 to 11.5 s | कृष्ण के बेटों ने उसे देखा, पर कोई निकाल न सका। | Boys at the rim pull a rope; the lizard does not move. | well | slow tilt from rim to bottom | कोई न निकाल सका |
+| 3 | 11.5 to 16.0 s | कृष्ण ने छुआ, और वह राजा नृग बन गया। | Krishna's hand touches the scales; light runs along them and a crowned king kneels there. | well | push to the hand | राजा नृग |
+| 4 | 16.0 to 22.5 s | नृग बोले, गलती से मैंने एक गाय दो लोगों को दे दी थी। | Two brahmins hold one rope with one calm cow between them. | court | slow pan across the three | एक गाय |
+| 5 | 22.5 to 27.0 s | दोनों ने बदले में लाख गायें भी नहीं लीं। | A painted herd stretches to the horizon; both men turn away from it. | court | slow pull-out | लाख गायें |
+| 6 | 27.0 to 34.0 s | उस एक भूल का फल, इतने युग कुएँ में काटना पड़ा। | Nriga bows to Krishna and rises in dawn light; the empty well stays behind. | river | gentle tilt up, hold 1.5 s | एक भूल |
+
+All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
+
+## Visual direction, colour and light
+
+Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignette. No pure white. One warm source per shot against a cool background, and a soft halo behind the main figure.
+
+| Set | Foreground | Middle | Background | Light | Key colours |
+|---|---|---|---|---|---|
+| well | creepers over the well mouth | round brick well seen from above and in section | shaft of day at the top | daylight falling into the dark | #2c261b brick, #48633d creeper, cream shaft |
+| court | shadowed pillar edge and lamp stand | carved pillars, stepped throne, hanging bells | arched window with dusk sky | tall brass lamps | #43352b pillars, #8e2f27 cloth, #b98a2c gold |
+| river | reeds and lotus leaves | sand bank, steps, flowing water strips | far bank trees in mist | dawn sun low over the water | #5b6064 water, #a98f66 sand, #597848 trees |
+
+## Characters
+
+- **lizard** (to build): Huge chameleon-like lizard, moss green and brown, blinking eye, slow curling tail.
+- **krishna** (to build): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
+- **king_story** (to build): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
+- **cow** (to build): White cow with a small bell, walking and standing, painted horns.
+- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+
+## Animation
+
+- Every actor breathes and blinks, and the parts move slightly out of step. One clear action per shot, as written above.
+- Walking feet stay planted. Cloth, flames, leaves, water or motes keep moving when the actor is still.
+- Parallax between the layers on every camera move. No shake, whip pan or dissolve.
+
+## On-screen text
+
+- Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
+- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- No box, never on a face, inside the safe area above the app buttons.
+
+## Assets
+
+- New rigs to draw for this film: lizard, cow
+- New costumes or faces on an existing rig: krishna, king_story
+- New sets: well
+- Props: rope that fails, two brahmins from the sage rig
+- Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
+
+## Facts and sources
+
+Mahabharata, Anushasana (sacred-texts m13b035) and Bhagavata 10.64: one cow given twice, both brahmins refuse a hundred thousand cows, Krishna frees the lizard.
+
+- <https://sacred-texts.com/hin/m13/m13b035.htm>
+- <https://vedabase.io/en/library/kb/64/>
+
+**Take care:** It was an honest mistake, so the tone is sympathy. 'युग' is story language; the texts say a long time.
+
+## Render
+
+```bash
+# after productions/t4_n06_nriga/ (index.html, film.js) exists
+node studio/storybook2d/render.mjs productions/t4_n06_nriga /tmp/f --only 0,150,300,450,600,750
+bash studio/storybook2d/build.sh productions/t4_n06_nriga out t4_n06_nriga 1020
+```
+
+The build script accepts silent films only today, so the audio step has to be added first.
+
+## Dependencies and approvals
+
+- [ ] Rahul signs off the Type 4 look (10 s sample) and the Hindi lettering
+- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] New rigs and sets above drawn and approved as stills
+- [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
+- [ ] Chapter references rechecked at script lock
+- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+
+## Quality check
+
+- [ ] Reads as an illustrated storybook, not 3D, anime, slides or the old puppet look
+- [ ] Hook subject large and clear in the first frame, hook text readable at once
+- [ ] Same face, costume and proportions in every shot; weapons and hands correct
+- [ ] No sliding feet, frozen actor or repeated leaf pattern; every join is a clean cut
+- [ ] Captions correct in Hindi, never on a face, readable on a phone
+- [ ] Picture matches the spoken line in every shot; the story is complete in one film
+- [ ] Whole MP4 watched with sound, not only stills
+- [ ] ffprobe: 1080×1920, 30 fps, h264, yuv420p, expected frame count
