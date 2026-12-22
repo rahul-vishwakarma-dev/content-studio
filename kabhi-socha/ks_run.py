@@ -135,6 +135,28 @@ VOICES = {
 KS_MODEL = os.environ.get("KS_ELEVEN_MODEL", "eleven_turbo_v2_5")  # half the credits of multilingual v2
 
 
+# The ElevenLabs plan is shared with Katha Kosh and Big Head Tales. Rendering ahead stops when Kabhi Socha has used this many
+# credits in 30 days (a Short takes about 180); a Short that is due to be posted still gets its voice.
+VOICE_BUDGET = float(os.environ.get("KS_VOICE_BUDGET", "8000"))
+
+
+def voice_dir(e):
+    return os.path.join(REPO, "assets", "voice", "ks_" + e["id"])
+
+
+def note_credits(e, used):
+    """One small file per Short, next to its cached voice, so parallel runs never edit the same file."""
+    p = os.path.join(voice_dir(e), "credits.json"); os.makedirs(voice_dir(e), exist_ok=True)
+    old = json.load(open(p)) if os.path.exists(p) else []
+    json.dump(old + [{"day": datetime.date.today().isoformat(), "credits": round(used)}], open(p, "w"))
+
+
+def voice_spent(days=30):
+    import glob
+    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    return sum(x["credits"] for p in glob.glob(os.path.join(REPO, "assets", "voice", "ks_*", "credits.json")) for x in json.load(open(p)) if x["day"] >= since)
+
+
 def voice(e, work):
     """Whole script in ONE take, so tone and pitch stay the same from hook to CTA. Scene timings come from the word alignment."""
     import numpy as np, soundfile as sf
@@ -147,10 +169,14 @@ def voice(e, work):
     print("   voice:", e.get("mood", "curious"), tts.EL_VOICE, KS_MODEL)
     text = " ".join(says)
     tts.EL_TASK = "KS"
+    from studio.voice import eleven
+    before = eleven.SPENT.get("KS", 0)
     try:   # no other voice ever stands in (Rahul, 22 Dec 2026): the Short waits, and a later run tries again
         mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False)
     except Exception as ex:
         print(f"::error::{e['id']}: no Viraj voice from ElevenLabs, so this Short waits: {str(ex)[:200]}"); raise
+    finally:
+        if eleven.SPENT.get("KS", 0) > before: note_credits(e, eleven.SPENT["KS"] - before)
     wav = os.path.join(work, "v.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
     a, _ = sf.read(wav)
@@ -341,7 +367,7 @@ def make(e, work, mp4, cover):
 
 # ---------------------------------------------------------------- render ahead (stock in R2)
 STOCK_CH = "ks"
-STOCK_DAYS = float(os.environ.get("KS_STOCK_DAYS", "12"))
+STOCK_DAYS = float(os.environ.get("KS_STOCK_DAYS", "30"))
 STOCK_VERSION = "1"   # bump when ks_run's voice/image/mix code changes the picture or sound, so stocked Shorts are made again
 
 
@@ -373,6 +399,8 @@ def stock_run(max_new, budget_min):
     for e in todo:
         if e in ready: continue
         if made >= max_new or (time.time() - t0) / 60 > budget_min: break
+        if voice_spent() >= VOICE_BUDGET and not any(f.endswith(".mp3") for f in (os.listdir(voice_dir(e)) if os.path.isdir(voice_dir(e)) else [])):
+            print(f"::warning::Kabhi Socha has used its {VOICE_BUDGET:g} ElevenLabs credits for these 30 days: no new voices ahead of time"); break
         print(f"== stocking {e['id']}  ({e['date']} {e.get('time_ist')})  {e['title']}")
         work = os.path.join(REPO, "build", "ks_" + e["id"]); os.makedirs(work, exist_ok=True)
         mp4, cover = os.path.join(work, e["id"] + ".mp4"), os.path.join(work, "cover.jpg")

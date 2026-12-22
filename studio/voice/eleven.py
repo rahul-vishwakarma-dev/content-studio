@@ -9,10 +9,11 @@ the caller fall back to a free voice (Microsoft / Gemini / Kokoro).
     synth(text, voice_ids, task)   -> (mp3_bytes, words[[w, start, end]], meta)        # whole take with word timings
     credits(task)                  -> [{"key", "tier", "status", "left", "limit"}]       # free call, spends nothing
 """
-import base64, time, requests
+import base64, re, time, requests
 from studio import keys
 
 API = "https://api.elevenlabs.io/v1"
+SPENT = {}         # task -> credits used in this process (Turbo/Flash models cost half a credit a character)
 _REFUSED = set()   # (key_name, voice_id) a key can't use, for this process
 
 
@@ -57,7 +58,9 @@ def _post(key_name, key, voice_id, body, fmt):
 def request(task, voice_id, body, fmt="mp3_44100_128"):
     """One TTS call through the task's key pool. Returns (response json, key_name)."""
     names = {k: n for n, k in keys.pool("ELEVENLABS", task)}
-    return keys.call("ELEVENLABS", task, lambda k: _post(names.get(k, "?"), k, voice_id, body, fmt))
+    out = keys.call("ELEVENLABS", task, lambda k: _post(names.get(k, "?"), k, voice_id, body, fmt))
+    SPENT[task] = SPENT.get(task, 0) + len(body.get("text", "")) * (0.5 if re.search("turbo|flash", body.get("model_id", "")) else 1)
+    return out
 
 
 def words(al):
