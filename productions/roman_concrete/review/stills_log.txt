@@ -1,0 +1,13 @@
+01   rome_street 5.67s  170f  Some Roman concrete has stood for two thousand years. Ours can crack in decades.
+02   lab      6.37s  191f  For years, scientists noticed tiny white lumps in it, and thought it was just sloppy mixing.
+03   lab      4.83s  145f  Then a study in twenty twenty-three found those lumps are the secret.
+04   lab      7.60s  228f  They're lime. When a crack opens and water seeps in, the lime reacts and fills the crack with new crystals.
+05   lab      2.10s   63f  The concrete heals itself.
+06   rome_street 3.77s  113f  Romans probably got this by mixing in hot quicklime.
+07   rome_street 5.93s  178f  Their sea walls did something even stranger: seawater made them grow tough new minerals.
+08   rome_palace 6.20s  186f  And the Pantheon dome in Rome is still the biggest unreinforced concrete dome in the world.
+09   lab      4.73s  142f  Two thousand years later, we are still learning from Roman builders.
+10   lab      3.30s   99f  Follow for more stories like this.
+total 47.5s 1425 frames  (ESTIMATED: no voice yet)
+
+all shots ok
