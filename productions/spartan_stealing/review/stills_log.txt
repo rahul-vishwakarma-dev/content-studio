@@ -1,0 +1,13 @@
+01   greek_street 3.33s  100f  In ancient Sparta, kids were trained to steal.
+02   greek_street 5.20s  156f  At age seven, Spartan boys left home to train in a tough military school.
+03   greek_street 3.60s  108f  They got very little food. Probably on purpose.
+04   greek_street 3.30s   99f  Because they were expected to steal the rest.
+05   greek_street 3.73s  112f  Sneak in, grab bread, get out without being seen.
+06   greek_street 3.40s  102f  And if they were caught? They were beaten.
+07   greek_street 2.97s   89f  Not for stealing. For getting caught.
+08   greek_street 5.17s  155f  The Greek writer Xenophon said this taught them to be sneaky and resourceful.
+09   greek_street 5.07s  152f  Sparta wanted soldiers who could survive on nothing, and never get spotted.
+10   greek_street 3.27s   98f  Follow for more stories like this.
+total 36.0s 1081 frames  (ESTIMATED: no voice yet)
+
+FAILED: 03
