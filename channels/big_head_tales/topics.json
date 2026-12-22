@@ -275,6 +275,14 @@
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "game_of_ur",
+   "title": "We Can Still Play This 4,500-Year-Old Board Game",
+   "story": "Royal Game of Ur: boards from Ur's royal tombs (1920s), rules from a Babylonian tablet (c. 177 BC) read in the 1980s, still played in Kochi until the 1950s.",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "set": "mesopotamia+museum+kochi",
+   "status": "in_prep"
   }
  ]
 }

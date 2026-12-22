@@ -1,0 +1,145 @@
+{
+ "id": "game_of_ur",
+ "channel": "Big Head Tales",
+ "title": "We Can Still Play This 4,500-Year-Old Board Game",
+ "length_target_s": 50,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "museum",
+   "This board game is about four and a half thousand years old, and we know how to play it."
+  ],
+  [
+   "02",
+   "dig",
+   "In the 1920s, archaeologists dug up five of these boards in the royal tombs of Ur, in what is now Iraq."
+  ],
+  [
+   "03",
+   "board",
+   "It's a race game for two players, with special rosette squares."
+  ],
+  [
+   "04",
+   "board",
+   "But for thousands of years, nobody knew the rules."
+  ],
+  [
+   "05",
+   "tablet",
+   "Then, in the early 1980s, a British Museum curator translated a clay tablet."
+  ],
+  [
+   "06",
+   "tablet",
+   "A Babylonian scribe had written it around 177 BC, and it explained how the game was played."
+  ],
+  [
+   "07",
+   "board",
+   "In that reading of the rules, land on a rosette and you are safe, and you get another roll."
+  ],
+  [
+   "08",
+   "kochi",
+   "And here's the twist: the game never fully disappeared."
+  ],
+  [
+   "09",
+   "kochi",
+   "In Kochi, India, the Jewish community played a version called Aasha until the 1950s."
+  ],
+  [
+   "10",
+   "museum",
+   "Today one of the boards is in the British Museum, among the oldest game boards in the world."
+  ],
+  [
+   "11",
+   "museum",
+   "Follow for more stories like this."
+  ]
+ ],
+ "script": [
+  "This board game is about four and a half thousand years old, and we know how to play it.",
+  "In the 1920s, archaeologists dug up five of these boards in the royal tombs of Ur, in what is now Iraq.",
+  "It's a race game for two players, with special rosette squares.",
+  "But for thousands of years, nobody knew the rules.",
+  "Then, in the early 1980s, a British Museum curator translated a clay tablet.",
+  "A Babylonian scribe had written it around 177 BC, and it explained how the game was played.",
+  "In that reading of the rules, land on a rosette and you are safe, and you get another roll.",
+  "And here's the twist: the game never fully disappeared.",
+  "In Kochi, India, the Jewish community played a version called Aasha until the 1950s.",
+  "Today one of the boards is in the British Museum, among the oldest game boards in the world.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "about 4,500 years old",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "proof": "c. 2600 – c. 2400 BC (British Museum board)"
+  },
+  {
+   "claim": "five boards found in the Royal Cemetery at Ur, 1920s",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "proof": "excavations of the Royal Cemetery at Ur between 1922 and 1934 ... five gameboards (Woolley)"
+  },
+  {
+   "claim": "Ur is in today's Iraq",
+   "source": "https://en.wikipedia.org/wiki/Ur",
+   "proof": "located at the site of modern Tell el-Muqayyar ... Dhi Qar Governorate, Iraq (summary, as in ea_nasir_complaint)"
+  },
+  {
+   "claim": "two-player race game with rosette squares",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "proof": "two-player race game ... All surviving gameboards have a colored rosette close to the middle of the center row."
+  },
+  {
+   "claim": "early 1980s, British Museum curator translated a tablet; scribe c. 177 BC",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "proof": "written c. 177 BC by the Babylonian scribe Itti-Marduk-balāṭu (Irving Finkel, British Museum curator, early 1980s)"
+  },
+  {
+   "claim": "rosette = safe + extra roll, framed as 'that reading of the rules'",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "proof": "per Finkel a piece on a rosette is safe from capture and landing on one gives an extra roll; other historians dispute some of these rules"
+  },
+  {
+   "claim": "Jews of Kochi played a version, Aasha, until the 1950s",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "proof": "The Jewish community of Kochi, India, played a version called Aasha ... until the 1950s"
+  },
+  {
+   "claim": "a board is in the British Museum, among the oldest game boards",
+   "source": "https://en.wikipedia.org/wiki/Royal_Game_of_Ur",
+   "proof": "One of the Woolley boards is held there, among the oldest game boards in the world (paraphrase)"
+  }
+ ],
+ "dropped": [
+  "Irving Finkel (living person) not named or shown: 'a British Museum curator', no character on screen for him",
+  "Woolley not named"
+ ],
+ "cast_note": "Generic: two Ur players, an archaeologist, a scribe, two kids in Kochi, a museum visitor. No real people shown."
+}
