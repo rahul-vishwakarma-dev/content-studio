@@ -1,19 +1,37 @@
 {
- "at": "2026-12-22T13:37:11+00:00",
+ "at": "2026-12-22T23:31:56+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
    "subscribers": 8,
-   "total_views": 7735,
-   "video_count": 8,
+   "total_views": 8073,
+   "video_count": 9,
    "videos": [
+    {
+     "id": "of_E-XxQ7V4",
+     "title": "Ancient Rome Had Fast Food #shorts",
+     "publishedAt": "2026-12-22T14:35:20Z",
+     "duration_s": 56,
+     "views": 1,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "rbdhQmubCk4",
+     "title": "Napoleon Was Chased by Rabbits #shorts",
+     "publishedAt": "2026-12-22T13:50:27Z",
+     "duration_s": 31,
+     "views": 938,
+     "likes": 6,
+     "comments": 0
+    },
     {
      "id": "1LJhxQjmZlU",
      "title": "The Oldest Customer Complaint Is 3,750 Years Old #shorts",
      "publishedAt": "2026-12-22T08:57:40Z",
      "duration_s": 69,
-     "views": 881,
-     "likes": 22,
+     "views": 1241,
+     "likes": 18,
      "comments": 1
     },
     {
@@ -21,7 +39,7 @@
      "title": "Parts of the Great Wall Are Held Together With Rice #shorts",
      "publishedAt": "2026-12-21T13:40:34Z",
      "duration_s": 33,
-     "views": 935,
+     "views": 947,
      "likes": 13,
      "comments": 0
     },
@@ -30,7 +48,7 @@
      "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley #shorts",
      "publishedAt": "2026-12-21T08:30:32Z",
      "duration_s": 57,
-     "views": 1379,
+     "views": 1404,
      "likes": 46,
      "comments": 2
     },
@@ -39,7 +57,7 @@
      "title": "Cleopatra Lived Closer to the iPhone Than to the Pyramids #shorts",
      "publishedAt": "2026-12-20T13:30:59Z",
      "duration_s": 34,
-     "views": 1346,
+     "views": 1345,
      "likes": 9,
      "comments": 0
     },
@@ -48,7 +66,7 @@
      "title": "This 1,600-Year-Old Iron Pillar Barely Rusts #shorts",
      "publishedAt": "2026-12-20T08:46:50Z",
      "duration_s": 34,
-     "views": 1202,
+     "views": 1205,
      "likes": 12,
      "comments": 0
     },
@@ -66,7 +84,7 @@
      "title": "Ancient Egyptian Workers Had Sick Days (Written in Stone) #shorts",
      "publishedAt": "2026-12-17T10:10:36Z",
      "duration_s": 31,
-     "views": 1410,
+     "views": 1411,
      "likes": 17,
      "comments": 0
     },
@@ -75,7 +93,7 @@
      "title": "India Went to Mars for Less Than a Hollywood Movie 🚀 #shorts",
      "publishedAt": "2026-12-16T09:55:32Z",
      "duration_s": 52,
-     "views": 591,
+     "views": 593,
      "likes": 21,
      "comments": 0
     }
@@ -235,7 +253,7 @@
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
     "as_of": null,
-    "next_refresh_at": "2026-12-22T13:47:13.675608Z",
+    "next_refresh_at": "2026-12-22T23:41:59.254126Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
@@ -251,15 +269,15 @@
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 47,
-   "total_views": 26583,
-   "video_count": 70,
+   "total_views": 26591,
+   "video_count": 71,
    "videos": [
     {
-     "id": "gjuURm7uqFg",
+     "id": "-zXJiFyFrxU",
      "title": "Abhimanyu Was The Moon's Son 😲 | चंद्रपुत्र अभिमन्यु #shorts",
-     "publishedAt": "2026-12-22T13:30:19Z",
-     "duration_s": 33,
-     "views": 0,
+     "publishedAt": "2026-12-22T21:18:25Z",
+     "duration_s": 35,
+     "views": 1,
      "likes": 0,
      "comments": 0
     },
@@ -286,7 +304,7 @@
      "title": "A Snake Hid Inside A Fruit 😲 | फल में छिपा तक्षक #shorts",
      "publishedAt": "2026-12-21T13:30:00Z",
      "duration_s": 32,
-     "views": 370,
+     "views": 372,
      "likes": 15,
      "comments": 0
     },
@@ -313,7 +331,7 @@
      "title": "He Could Not Lift A Tail 😲 | भीम और बूढ़ा बंदर #shorts",
      "publishedAt": "2026-12-20T09:31:59Z",
      "duration_s": 35,
-     "views": 802,
+     "views": 803,
      "likes": 37,
      "comments": 0
     },
@@ -322,7 +340,7 @@
      "title": "He Gave His Life For Ayodhya 😲 | लक्ष्मण जी का अंत #shorts",
      "publishedAt": "2026-12-20T03:30:32Z",
      "duration_s": 36,
-     "views": 671,
+     "views": 670,
      "likes": 17,
      "comments": 0
     },
@@ -340,7 +358,7 @@
      "title": "Ram Had An Elder Sister 😲 | राम की बहन #shorts",
      "publishedAt": "2026-12-19T09:24:22Z",
      "duration_s": 32,
-     "views": 1029,
+     "views": 1030,
      "likes": 24,
      "comments": 0
     },
@@ -349,7 +367,7 @@
      "title": "A King Born In Two Halves 😲 | आधा-आधा जन्मा राजा #shorts",
      "publishedAt": "2026-12-19T03:30:01Z",
      "duration_s": 38,
-     "views": 746,
+     "views": 749,
      "likes": 22,
      "comments": 0
     },
@@ -457,7 +475,7 @@
      "title": "एक डाकू ने रामायण कैसे लिख दी? 📜 | वाल्मीकि कथा #shorts",
      "publishedAt": "2026-12-14T05:57:09Z",
      "duration_s": 47,
-     "views": 83,
+     "views": 84,
      "likes": 7,
      "comments": 0
     },
@@ -898,15 +916,15 @@
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
    "subscribers": 6,
-   "total_views": 6074,
-   "video_count": 37,
+   "total_views": 6087,
+   "video_count": 38,
    "videos": [
     {
      "id": "4lr-YmjEHFY",
      "title": "सिक्के के नीचे स्टार या डॉट क्यों होता है? 🪙 #shorts",
      "publishedAt": "2026-12-22T13:30:19Z",
      "duration_s": 20,
-     "views": 0,
+     "views": 147,
      "likes": 0,
      "comments": 0
     },
@@ -915,7 +933,7 @@
      "title": "प्रेशर कुकर की सीटी क्यों बजती है? 🇮🇳 #shorts",
      "publishedAt": "2026-12-22T07:30:47Z",
      "duration_s": 34,
-     "views": 10,
+     "views": 16,
      "likes": 0,
      "comments": 0
     },
@@ -933,7 +951,7 @@
      "title": "गैस सिलेंडर के हैंडल में छेद क्यों होता है? 🤯 #shorts",
      "publishedAt": "2026-12-19T07:30:37Z",
      "duration_s": 22,
-     "views": 488,
+     "views": 491,
      "likes": 5,
      "comments": 0
     },
@@ -942,7 +960,7 @@
      "title": "छत का पंखा हमेशा उल्टी दिशा में क्यों घूमता है? 🌀 #shorts",
      "publishedAt": "2026-12-18T07:30:27Z",
      "duration_s": 26,
-     "views": 115,
+     "views": 116,
      "likes": 2,
      "comments": 0
     },
@@ -951,7 +969,7 @@
      "title": "स्टील की थाली पर ये डिजाइन क्यों? #shorts",
      "publishedAt": "2026-12-16T07:30:34Z",
      "duration_s": 24,
-     "views": 70,
+     "views": 71,
      "likes": 2,
      "comments": 0
     },
@@ -969,7 +987,7 @@
      "title": "छत के पंखे पर ये घुमावदार डिजाइन क्यों होता है? 🌀 #shorts",
      "publishedAt": "2026-12-14T04:29:57Z",
      "duration_s": 21,
-     "views": 31,
+     "views": 32,
      "likes": 0,
      "comments": 0
     },
@@ -1014,7 +1032,7 @@
      "title": "दूध उबलकर गिर जाता है, पानी क्यों नहीं? 🥛 #shorts",
      "publishedAt": "2026-12-04T13:30:43Z",
      "duration_s": 26,
-     "views": 250,
+     "views": 252,
      "likes": 7,
      "comments": 0
     },
