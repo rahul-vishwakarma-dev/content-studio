@@ -72,7 +72,7 @@ def build():
         meso.city()
         tb = box('table', (1.0, 0.7, 0.62), (0.0, -0.25, 0.31), egypt.M('rock1'), bev=0.05); hull(tb, 0.014)
         if SET == 'board':
-            W['root'], W['cells'], W['pieces'] = board('bd', (0.0, -0.25, 0.62), 2.2)
+            W['root'], W['cells'], W['pieces'] = board('bd', (0.0, -0.25, 0.62), 1.1)
             W['dice'] = [dice(f'die{i}', (0.32 + 0.05 * i, -0.45, 0.62), 2.0) for i in range(4)]
         else:
             W['tab'], W['marks'] = meso.tablet('tab', (0.0, -0.33, 0.78), rot=(math.radians(-70), 0, 0), rows=9, s=1.6)
@@ -87,7 +87,7 @@ def build():
             x = -1.8 + (i % 3) * 1.6 + rnd.uniform(-0.2, 0.2); y = 0.6 + (i // 3) * 0.9
             b = box(f'ruin{i}', (rnd.choice((0.9, 0.3)), rnd.choice((0.3, 0.8)), rnd.uniform(0.3, 0.7)), (x, y, 0.1), egypt.M(f'mud{i % 3}'), bev=0.04); hull(b, 0.012)
         for i, (x, y, r) in enumerate(((-0.6, -0.3, 0.3), (0.0, 0.0, -0.2), (0.6, -0.35, 0.5))):
-            board(f'dug{i}', (x, y, 0.0), 1.6, r, pieces=False)
+            board(f'dug{i}', (x, y, 0.0), 1.0, r, pieces=False)
         egypt.basket('dig_basket', (1.4, -0.7, 0.0), 1.0); egypt.hills(40.0)
         for o in bpy.data.objects:
             if o.name == 'peak': o.hide_render = True
@@ -103,26 +103,26 @@ def build():
         box('k_grass', (60, 40, 0.1), (0, -22, -0.06), cel('k_grassc', '#5e9a3e', shade=0.75), bev=0)
         for i, (x, y) in enumerate(((-4.5, 0.5), (4.2, 1.0), (-6.0, -4.0), (6.5, -3.0))): egypt.palm(f'kpalm{i}', (x, y, 0), 6.0, (0.1 * (1 if i % 2 else -1), 0.05), seed=i + 2)
         mat = box('k_mat', (1.4, 1.0, 0.02), (0.0, -0.2, 0.03), cel('k_matc', '#d8b86a', shade=0.8), bev=0.005)
-        W['root'], W['cells'], W['pieces'] = board('kb', (0.0, -0.2, 0.05), 2.4)
+        W['root'], W['cells'], W['pieces'] = board('kb', (0.0, -0.2, 0.05), 1.3)
     elif SET == 'museum':
         W.update(museum.gallery())
-        W['root'], W['cells'], _ = board('mb', (0.0, 0.0, W['case_top'] + 0.02), 3.2, 0.0, pieces=False)
+        W['root'], W['cells'], _ = board('mb', (0.0, 0.0, W['case_top'] + 0.02), 1.8, 0.0, pieces=False)
     return W
 
 # ----------------------------------------------------------------------------- cast
 def build_cast(W):
     C = {}
     if SET == 'board':
-        C['a'] = hybrid.character('p1', (-0.75, -0.2, 0.0), math.radians(-80), P1); meso.robe(C['a'], '#2f5f9a')
-        C['b'] = hybrid.character('p2', (0.75, -0.2, 0.0), math.radians(80), P2); meso.robe(C['b'], '#8e3a2a')
+        C['a'] = hybrid.character('p1', (-0.65, -0.2, 0.0), math.radians(-80), P1); meso.robe(C['a'], '#2f5f9a')
+        C['b'] = hybrid.character('p2', (0.65, -0.2, 0.0), math.radians(80), P2); meso.robe(C['b'], '#8e3a2a')
     elif SET == 'tablet' and SHOT != '05':     # 05: just the tablet and the board, nobody at the desk
         C['s'] = hybrid.character('scribe', (0.0, 0.3, 0.0), 0, P2); meso.robe(C['s'], '#6a8a3a', fringe=False)
         C['sty'] = tube('stylus', (0, -0.04, -0.02), (0.0, 0.05, -0.2), 0.01, 0.006, egypt.M('reed'), C['s']['J']['wrist.R'], n=8)
     elif SET == 'dig':
         C['ar'] = hybrid.character('arch', (0.1, -0.9, 0.0), math.radians(-15), ARCH)
     elif SET == 'kochi':
-        C['k1'] = hybrid.character('kid1', (-0.85, -0.2, 0.0), math.radians(-80), KID1); C['k1']['root'].scale = (0.8,) * 3
-        C['k2'] = hybrid.character('kid2', (0.85, -0.2, 0.0), math.radians(80), KID2); C['k2']['root'].scale = (0.8,) * 3
+        C['k1'] = hybrid.character('kid1', (-0.55, -0.2, 0.0), math.radians(-80), KID1); C['k1']['root'].scale = (0.8,) * 3
+        C['k2'] = hybrid.character('kid2', (0.55, -0.2, 0.0), math.radians(80), KID2); C['k2']['root'].scale = (0.8,) * 3
     elif SET == 'museum' and SHOT in ('01', '10', '11'):
         C['v'] = hybrid.character('vis', (0.85, -0.55, 0.0), math.radians(-20), VIS)
     return C
@@ -178,13 +178,13 @@ def act(t):
 cam = bht.Cam()
 def camera(t):
     u = seg(t, 0, DUR)
-    if SHOT == '01':   cam(lerp3((0.0, -1.2, 1.75), (0.0, -0.8, 1.6), u), (0.0, 0.0, 1.1), 32, 2.8)
+    if SHOT == '01':   cam(lerp3((0.0, -1.5, 1.8), (0.0, -1.2, 1.7), u), (0.0, 0.0, 1.15), 32, 2.8)
     elif SHOT == '02': cam(lerp3((1.3, -3.0, 1.5), (0.9, -2.7, 1.3), u), (0.0, -0.3, 0.3), 28, 4.0)
-    elif SHOT in ('03', '07'): cam(lerp3((0.15, -1.15, 1.25), (0.05, -0.95, 1.15), u), (0.0, -0.25, 0.65), 32, 2.4, ink=0.8)
-    elif SHOT == '04': cam(lerp3((0.0, -2.6, 1.3), (0.0, -2.3, 1.3), u), (0.0, -0.2, 1.0), 28, 4.0)
+    elif SHOT in ('03', '07'): cam(lerp3((0.2, -1.9, 1.45), (0.1, -1.6, 1.35), u), (0.0, -0.2, 0.85), 30, 3.0, ink=0.8)
+    elif SHOT == '04': cam(lerp3((0.0, -3.4, 1.4), (0.0, -3.1, 1.35), u), (0.0, -0.2, 0.95), 28, 4.0)
     elif SHOT == '05': cam(lerp3((0.3, -1.2, 1.15), (0.2, -1.0, 1.05), u), (-0.05, -0.25, 0.7), 32, 2.4, ink=0.8)
     elif SHOT == '06': cam(lerp3((0.8, -1.8, 1.4), (0.6, -1.5, 1.35), u), (0.0, -0.1, 0.95), 28, 4.0, ink=0.9)
-    elif SHOT in ('08', '09'): cam(lerp3((0.0, -2.8, 1.25), (0.2, -2.4, 1.2), u), (0.0, -0.1, 0.6), 28, 4.0)
+    elif SHOT in ('08', '09'): cam(lerp3((0.0, -2.6, 1.5), (0.15, -2.3, 1.45), u), (0.0, -0.2, 0.55), 28, 4.0)
     elif SHOT == '10': cam(lerp3((-0.3, -2.4, 1.5), (-0.1, -2.1, 1.5), u), (0.35, -0.2, 1.2), 30, 4.0)
     elif SHOT == '11': cam(lerp3((0.3, -2.9, 1.4), (0.3, -2.7, 1.4), u), (0.5, -0.4, 1.25), 32, 4.0)
 
