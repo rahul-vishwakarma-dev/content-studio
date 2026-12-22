@@ -27,7 +27,7 @@ jobs:
         run: |
           [ -d assets ] || exit 0
           cp -r assets /tmp/assets
-          git config user.name "katha-kosh-bot"; git config user.email "bot@users.noreply.github.com"
+          git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             cp -r /tmp/assets/. assets/

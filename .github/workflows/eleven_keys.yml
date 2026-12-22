@@ -30,6 +30,6 @@ jobs:
         if: always()
         run: |
           cp /tmp/report_log.txt /tmp/report/ 2>/dev/null || true
-          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan eleven-key-report && git rm -rqf . && cp /tmp/report/* . && git add -A
           git commit -qm "ElevenLabs key report $(date -u +%F' '%H:%M)" && git push -qf origin HEAD:eleven-key-report
