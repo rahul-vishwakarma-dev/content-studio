@@ -3,26 +3,26 @@
 | | |
 |---|---|
 | Video ID | `t4_n02_kakudmi` |
-| Target slot | Sat 26 Dec 2026, 19:00 IST (YouTube, Telegram) |
+| Target slot | Sat 26 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Film finished. Waits for Rahul's voice choice, then it is queued |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | King Kakudmi takes his daughter to Brahma for advice and returns to find 27 chaturyugas gone |
 | Opening hook | राजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए! |
 | Narrative structure | Time shock, simple errand, short wait, reveal, new world, wedding |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | राजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए! | The king and his tall daughter stand at a cloud edge and look down, stunned, at a changed earth. | heaven | 3% push-in on both faces | युग बीत चुके थे |
-| 2 | 6.0 to 12.5 s | ककुद्मी अपनी बेटी रेवती के लिए, ब्रह्मा जी से वर पूछने गए थे। | Father and daughter over a row of painted portraits; he shakes his head at each. | court | slow pan along the portraits | रेवती |
-| 3 | 12.5 to 17.0 s | वहाँ संगीत चल रहा था, तो वे रुक गए। | Brahma listens to music with closed eyes. The two wait politely at the side. | heaven | 2% push-in | कुछ पल |
-| 4 | 17.0 to 22.0 s | ब्रह्मा जी हँसे, इतने में सत्ताईस चतुर्युग बीत चुके हैं। | Behind Brahma, 27 small suns rise and set in one arc. | heaven | still, suns move | सत्ताईस चतुर्युग |
-| 5 | 22.0 to 27.5 s | नीचे सब बदल चुका था, लोग भी छोटे हो गए थे। | On the river bank tall Revati and her father tower over small villagers and a new city. | river | slow pull-out | सब बदल चुका |
-| 6 | 27.5 to 34.0 s | वहीं रेवती का विवाह, कृष्ण के भाई बलराम से हुआ। | Balarama touches her shoulder with the plough; she comes to his height. Petals fall. | river | gentle push, hold 1.5 s | बलराम |
+| 1 | 0.0 to 4.6 s | राजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए! | The king and his tall daughter stand at a cloud edge and look down, stunned, at a changed earth. | heaven | 3% push-in on both faces | युग बीत चुके थे |
+| 2 | 4.6 to 9.6 s | ककुद्मी अपनी बेटी रेवती के लिए, ब्रह्मा जी से वर पूछने गए थे। | Father and daughter over a row of painted portraits; he shakes his head at each. | court | slow pan along the portraits | रेवती |
+| 3 | 9.6 to 13.1 s | वहाँ संगीत चल रहा था, तो वे रुक गए। | Brahma listens to music with closed eyes. The two wait politely at the side. | heaven | 2% push-in | कुछ पल |
+| 4 | 13.1 to 16.9 s | ब्रह्मा जी हँसे, इतने में सत्ताईस चतुर्युग बीत चुके हैं। | Behind Brahma, 27 small suns rise and set in one arc. | heaven | still, suns move | सत्ताईस चतुर्युग |
+| 5 | 16.9 to 21.2 s | नीचे सब बदल चुका था, लोग भी छोटे हो गए थे। | On the river bank tall Revati and her father tower over small villagers and a new city. | river | slow pull-out | सब बदल चुका |
+| 6 | 21.2 to 28.0 s | वहीं रेवती का विवाह, कृष्ण के भाई बलराम से हुआ। | Balarama touches her shoulder with the plough; she comes to his height. Petals fall. | river | gentle push, hold 1.5 s | बलराम |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -77,7 +77,7 @@ Bhagavata Purana 9.3: Brahma says 27 chaturyugas have passed while they waited f
 ```bash
 # after productions/t4_n02_kakudmi/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n02_kakudmi /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n02_kakudmi out t4_n02_kakudmi 1020
+bash studio/storybook2d/build.sh productions/t4_n02_kakudmi out t4_n02_kakudmi 840
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -85,11 +85,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

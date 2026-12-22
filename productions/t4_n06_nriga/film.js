@@ -36,7 +36,7 @@ const court = (c, view, t, y = 716) => { screen(c); c.fillStyle = '#241d22'; c.f
 const memory = c => { screen(c); const g = c.createRadialGradient(256, 520, 250, 256, 520, 520); g.addColorStop(0, 'rgba(255,220,150,0)'); g.addColorStop(1, 'rgba(236,190,110,.34)'); c.fillStyle = g; c.fillRect(0, 0, W, 911); };
 
 run('/productions/t4_n06_nriga/', ({ CUT, word, END }) => {
-  const EYE = word(0, 7) - 0.15, STUCK = word(1, 6) - 0.12, LIFT = word(2, 5) - 0.25, KING = word(2, 7) - 0.12, TWO = word(3, 8) - 0.12, NO = word(4, 7) - 0.1, FREE = word(5, 8) - 0.12;
+  const EYE = word(0, 7) - 0.15, STUCK = word(1, 6) - 0.12, LIFT = word(2, 5) - 0.25, KING = word(2, 7) - 0.12, TWO = word(3, 8) - 0.12, NO = word(4, 7) - 0.1, FREE = CUT[6];
 
   // 1: a giant chameleon at the bottom of a well
   function shot1(c, t, u, L) {
@@ -121,14 +121,14 @@ run('/productions/t4_n06_nriga/', ({ CUT, word, END }) => {
   }
   // 6b: free. He bows and rises
   function shot6b(c, t, u, L) {
-    const k = ss(0.7, L, u), cam = { x: 256, y: 0, z: lerp(1.06, 1, ss(0, L, u)) }, view = viewer(c, cam); grove(c, view, t); view(1); glow(c, 176, 540 - 60 * k, 420, '255,232,170', 0.7); rays(c, 176, 540 - 60 * k, t, 1); contact(c, 190, 862, 190, 0.6); K.parapet.back(c, 190, 770, 130, 34); K.parapet.front(c, 190, 770, 130, 34, 78);
-    actor(c, cam, 'nriga', 176, 738 - 50 * k, 0.8, namaste({ lean: rad(10 * (1 - ss(0.4, 1.2, u))), headA: rad(8 * (1 - k)), lid: 0.4, smile: 1, breathe: br(t), blink: blink(t, 3.2, 0.1), sway: Math.sin(t * 1.6) * 0.9 }), { shadow: 0, rgb: '255,236,180' }); view(1); for (const [x, s] of [[126, 0.8], [226, 0.8], [176, 1]]) N.cloud(c, x, 752 - 50 * k, s, t);
+    const k = ss(1.4, L + 0.6, u), cam = { x: 256, y: 0, z: lerp(1.06, 1, ss(0, L, u)) }, view = viewer(c, cam); grove(c, view, t); view(1); glow(c, 176, 540 - 60 * k, 420, '255,232,170', 0.7); rays(c, 176, 540 - 60 * k, t, 1); contact(c, 190, 862, 190, 0.6); K.parapet.back(c, 190, 770, 130, 34); K.parapet.front(c, 190, 770, 130, 34, 78);
+    actor(c, cam, 'nriga', 176, 738 - 190 * k, 0.8, namaste({ lean: rad(10 * (1 - ss(0.4, 1.2, u))), headA: rad(8 * (1 - k)), lid: 0.4, smile: 1, breathe: br(t), blink: blink(t, 3.2, 0.1), sway: Math.sin(t * 1.6) * 0.9 }), { shadow: 0, rgb: '255,236,180' }); view(1); for (const [x, s] of [[126, 0.8], [226, 0.8], [176, 1]]) N.cloud(c, x, 752 - 190 * k, s, t);
     actor(c, cam, 'krishna', 406, 868, 0.98, { hand: [74, -124], ha: rad(-80), hand2: [-58, 2], headA: rad(-5), gazeY: -0.8, smile: 1, breathe: br(t), blink: blink(t, 3, 0.4), sway: Math.sin(t * 1.4) * 0.6 }, { flip: true, ...WARM });
     view(1); for (let i = 0; i < 14; i++) { const q = frac(t * 0.3 + i / 14); spark(c, 176 + 120 * Math.sin(i * 2.4 + q), 780 - 420 * q, 6 * Math.sin(q * Math.PI)); } ferns(c, view, t); N.motes(c, t, 51, 24, [20, 320, 500, 780]); vig(c);
   }
 
   return {
     shots: [{ from: 0, draw: shot1 }, { from: CUT[1], draw: shot2a }, { from: STUCK, draw: shot2b }, { from: CUT[2], draw: shot3a }, { from: KING, draw: shot3b }, { from: CUT[3], draw: shot4a }, { from: TWO, draw: shot4b }, { from: CUT[4], draw: shot5 }, { from: CUT[5], draw: shot6a }, { from: FREE, draw: shot6b }],
-    phrases: [[0, [0, 2, 5]], [0, [5, 7, 10]], [1, [0, 1, 3]], [1, [3, 4, 6]], [1, [6, 7, 10]], [2, [0, 2, 6]], [2, [6, 8, 12]], [3, [0, 1, 2]], [3, [2, 5, 8]], [3, [8, 11, 13]], [4, [0, 2, 4]], [4, [4, 5, 7]], [4, [7, 8, 11]], [5, [0, 1, 4]], [5, [4, 6, 10]]],
+    phrases: [[0, [0, 2, 5]], [0, [5, 7, 10]], [1, [0, 1, 3]], [1, [3, 4, 6]], [1, [6, 7, 10]], [2, [0, 2, 6]], [2, [6, 8, 12]], [3, [0, 1, 2]], [3, [2, 5, 8]], [3, [8, 11, 13]], [4, [0, 2, 4]], [4, [4, 5, 7]], [4, [7, 8, 11]], [5, [0, 1, 4]], [5, [4, 6, 10]], [6, [0, 2, 6]], [6, [6, 8, 11]]],
   };
 });

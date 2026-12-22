@@ -1,0 +1,67 @@
+{
+ "id": "n16_dadhichi",
+ "storybook": "productions/t4_n16_dadhichi",
+ "title": "इंद्र का वज्र हड्डियों से बना था",
+ "title_en": "The Sage Who Became a Weapon",
+ "yt_title": "Indra's Weapon Was Made From A Sage's Bones 😲 | दधीचि और वज्र #shorts",
+ "summary": "Sage Dadhichi gave up his own body so that the gods could make the vajra.\nइंद्र का वज्र, एक ऋषि की हड्डियों से बना था!",
+ "tags": [
+  "#dadhichi",
+  "#indradev",
+  "#mahabharata",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "इंद्र का वज्र, एक ऋषि की हड्डियों से बना था!",
+   "en": "Indra's *vajra* was made from a sage's bones!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "वृत्रासुर को, कोई भी हथियार हरा नहीं पा रहा था।",
+   "en": "No weapon could defeat *Vritrasura*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उपाय एक ही था, दधीचि ऋषि की हड्डियाँ।",
+   "en": "There was only one way: the bones of sage *Dadhichi*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "देवता कैसे माँगते? पर दधीचि मुस्कुराकर मान गए।",
+   "en": "How could the gods ask? But he *smiled* and agreed.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उन्होंने ध्यान में बैठकर, अपनी देह छोड़ दी।",
+   "en": "He sat in meditation and *gave up his body*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसी वज्र से वृत्र हारा, और दधीचि सबसे बड़े दानी कहलाए।",
+   "en": "That vajra beat Vritra, and Dadhichi is called the *greatest giver*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "date": "2026-12-24",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "cover_at": 1.0,
+ "source": "https://sacred-texts.com/hin/m03/m03100.htm"
+}

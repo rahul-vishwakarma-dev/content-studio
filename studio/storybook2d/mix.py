@@ -60,10 +60,10 @@ def main(prod):
         part, at = source[a:b], int((lines[i]["start"] - 0.05) * SR)
         voice[at:at + len(part)] += part[:n - at]
     cuts = [0] + [round(line["start"] - LEAD, 3) for line in lines[1:]]
-    music = bed.make(n / SR, cuts[1:], seed=sum(map(ord, script["id"])))
+    music = bed.make(n / SR, cuts[1:], seed=sum(map(ord, script["id"])), mood=sound.get("music", "story"))
     music = np.interp(np.arange(n) / SR, np.arange(len(music)) / bed.SR, music)
     speaking = np.convolve((np.abs(voice) > 0.02).astype(float), np.ones(SR // 5) / (SR // 5), "same")
-    out = voice * 0.95 + music * (0.3 - 0.16 * np.clip(speaking, 0, 1))
+    out = voice * 0.95 + music * (0.26 - 0.15 * np.clip(speaking, 0, 1))
     for k, fx in enumerate(sound["fx"]):
         x, at = effect(fx["kind"], k + 1), int((cuts[fx["at"][0]] + fx["at"][1]) * SR)
         at = max(0, at)

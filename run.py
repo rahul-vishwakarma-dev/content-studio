@@ -94,7 +94,7 @@ def wanted_platforms():
     return ps
 
 
-NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
+NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "buffer": "BUFFER_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
          "telegram": "TELEGRAM_BOT_TOKEN", "threads": "THREADS_ACCESS_TOKEN"}
 
 
@@ -103,7 +103,7 @@ def configured(prov):
 
 
 def providers_for(plat):
-    default = {"instagram": "meta,upload-post,zernio", "youtube": "zernio,upload-post",
+    default = {"instagram": "buffer,meta,upload-post,zernio", "youtube": "zernio,upload-post",
                "telegram": "telegram", "threads": "threads"}[plat]
     env = {"instagram": "KK_IG_PROVIDERS", "youtube": "KK_YT_PROVIDERS",
            "telegram": "KK_TG_PROVIDERS", "threads": "KK_TH_PROVIDERS"}[plat]
@@ -184,8 +184,27 @@ def spaced(st, plat):
     return all(abs((now - t).total_seconds()) >= gap * 3600 for t in ts)
 
 
+def public_link(ep, mp4):
+    """A public https address of the reel, for services that fetch the video themselves."""
+    try:
+        from studio import stock   # R2: the address stays valid until 2 days after the slot, so Buffer can fetch it any time
+        key = stock_key(ep); m = stock.ready(STOCK_CH, ep["id"], key)
+        if not m and stock.can_write():
+            files = {n: f for n, f in stock_files(os.path.join(ROOT, "build", ep["id"]), mp4).items() if os.path.exists(f)}
+            stock.put(STOCK_CH, ep["id"], key, files, slot=slot_dt(ep).isoformat(), title=ep["title"], voice="eleven")
+            m = stock.ready(STOCK_CH, ep["id"], key)
+        if m: return stock.url(STOCK_CH, ep["id"], "video.mp4", m)
+    except Exception as ex:
+        print("  R2 link unavailable:", str(ex)[:160])
+    if os.environ.get("MEDIA_REPO_TOKEN"):
+        from kk import media_host
+        return media_host.public_url(ep, mp4)
+    from kk import temp_host
+    return temp_host.public_url(mp4)
+
+
 LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "20")))   # GitHub runs come up to ~14 h apart; 20 h gives every slot 2+ chances
-SCHEDULERS = ("zernio",)   # providers that can publish at an exact future time
+SCHEDULERS = ("zernio", "buffer")   # providers that can publish at an exact future time
 
 
 def ahead(ep):
@@ -375,6 +394,9 @@ def do_episode(ep, platforms, st, a):
                     from kk import zernio
                     zernio.publish(ep, out, plat, cap, cover=covers[0] if plat == "instagram" else covers[1],
                                    scheduled_for=slot_dt(ep) if early else None)
+                elif prov == "buffer" and plat == "instagram":   # Buffer's third free channel; leaves a Zernio seat for Kabhi Socha
+                    from kk import buffer
+                    buffer.publish_instagram(public_link(ep, out), cap, channel="kath", due_at=slot_dt(ep) if early else None)
                 elif prov == "meta" and plat == "instagram":
                     from kk import meta
                     meta.publish(ep, out, cap)
@@ -450,8 +472,11 @@ def render_storybook(ep, work, out):
     shutil.copy(os.path.join(ROOT, ep["storybook"], "voice", "timing.json"), os.path.join(work, "timing.json"))
     vc = os.path.join(work, "cover_vertical.jpg")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ep.get("cover_at", 1.0)), "-i", out, "-frames:v", "1", "-q:v", "2", vc], check=True)
+    thumb = os.path.join(film, "thumb.jpg")   # the designed thumbnail; its two big lines sit in the upper third
+    if os.path.exists(thumb): shutil.copy(thumb, vc)
     from PIL import Image
-    im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, 620, 1280, 1340))
+    top = 330 if os.path.exists(thumb) else 620
+    im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, top, 1280, top + 720))
     bg.save(os.path.join(work, "cover_landscape.jpg"), quality=90)
 
 
@@ -498,7 +523,8 @@ def viraj_ready(ep, st):
         return True
     if ep.get("storybook"):
         p = os.path.join(ROOT, ep["storybook"], "voice", "timing.json")
-        return os.path.exists(p) and json.load(open(p, encoding="utf-8")).get("engine") == "eleven"
+        t = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        return t.get("engine") == "eleven" and t.get("narrator") == "viraj"
     from studio import stock
     m = stock.ready(STOCK_CH, ep["id"], stock_key(enrich(dict(ep))))
     return bool(m and m.get("voice") == "eleven") or stock.paid_voice_ready("KK")

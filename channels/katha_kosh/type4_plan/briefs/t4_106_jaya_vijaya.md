@@ -11,7 +11,7 @@
 | Opening hook | लंका का राजा रावण, कभी भगवान विष्णु का द्वारपाल था! |
 | Narrative structure | Identity shock, mistake, curse, impossible choice, reveal |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 30 s, 56 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 25 s, 56 words, 6 shots (estimate, voice sets the final timing) |
 
 > The queued old-look episode keeps this slot. Use this brief for a remake, or if Rahul asks to hold the old version. A remake gets its own new date.
 
@@ -23,12 +23,12 @@ The choice is now the centre of the film. It gets its own silent beat before the
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | लंका का राजा रावण, कभी भगवान विष्णु का द्वारपाल था! | Ravana sits large in torch light. The shadow behind him has the shape of a doorkeeper with a planted mace. | lanka | 3% push-in on the shadow | द्वारपाल |
-| 2 | 5.0 to 11.5 s | वैकुंठ में जय और विजय ने चार ऋषियों को बच्चा समझकर रोक दिया। | Two tall guards cross their maces before four small glowing boys at the gate. The boys look up calmly. | heaven | slow pan along the gate | जय और विजय |
-| 3 | 11.5 to 16.0 s | ऋषियों ने श्राप दिया, जाओ, धरती पर जन्म लो। | The first Kumara lifts a palm. The guards' crowns lose their shine; the cloud floor thins under them. | heaven | 2% push-in | श्राप |
-| 4 | 16.0 to 21.5 s | विष्णु बोले, सात जन्म भक्त बनो, या तीन जन्म मेरे शत्रु। | Vishnu, 42% of frame, between seven lamps on the left and three on the right. The guards kneel. | heaven | still frame, only lamps and cloth move | सात या तीन |
-| 5 | 21.5 to 25.5 s | उन्होंने शत्रु बनना चुना, ताकि जल्दी लौट सकें। | The guards look at each other, then both reach to the three lamps. The seven go out one by one. | heaven | slow push to the hands | जल्दी लौट सकें |
-| 6 | 25.5 to 29.5 s | जय रावण बना, विजय कुंभकर्ण। | Ravana and the sleeping bulk of his brother on the wall. For one beat the gate of Vaikuntha glows behind them. | lanka | slow pull-out, hold 1.5 s | रावण, कुंभकर्ण |
+| 1 | 0.0 to 3.8 s | लंका का राजा रावण, कभी भगवान विष्णु का द्वारपाल था! | Ravana sits large in torch light. The shadow behind him has the shape of a doorkeeper with a planted mace. | lanka | 3% push-in on the shadow | द्वारपाल |
+| 2 | 3.8 to 8.8 s | वैकुंठ में जय और विजय ने चार ऋषियों को बच्चा समझकर रोक दिया। | Two tall guards cross their maces before four small glowing boys at the gate. The boys look up calmly. | heaven | slow pan along the gate | जय और विजय |
+| 3 | 8.8 to 12.3 s | ऋषियों ने श्राप दिया, जाओ, धरती पर जन्म लो। | The first Kumara lifts a palm. The guards' crowns lose their shine; the cloud floor thins under them. | heaven | 2% push-in | श्राप |
+| 4 | 12.3 to 16.5 s | विष्णु बोले, सात जन्म भक्त बनो, या तीन जन्म मेरे शत्रु। | Vishnu, 42% of frame, between seven lamps on the left and three on the right. The guards kneel. | heaven | still frame, only lamps and cloth move | सात या तीन |
+| 5 | 16.5 to 19.6 s | उन्होंने शत्रु बनना चुना, ताकि जल्दी लौट सकें। | The guards look at each other, then both reach to the three lamps. The seven go out one by one. | heaven | slow push to the hands | जल्दी लौट सकें |
+| 6 | 19.6 to 24.5 s | जय रावण बना, विजय कुंभकर्ण। | Ravana and the sleeping bulk of his brother on the wall. For one beat the gate of Vaikuntha glows behind them. | lanka | slow pull-out, hold 1.5 s | रावण, कुंभकर्ण |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -79,7 +79,7 @@ Curse by the Kumaras and the choice of three births as enemies or seven as devot
 ```bash
 # after productions/t4_106_jaya_vijaya/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_106_jaya_vijaya /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_106_jaya_vijaya out t4_106_jaya_vijaya 885
+bash studio/storybook2d/build.sh productions/t4_106_jaya_vijaya out t4_106_jaya_vijaya 736
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -87,11 +87,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

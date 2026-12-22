@@ -3,7 +3,7 @@ run-name: "Render ahead · ${{ inputs.channel || 'scheduled' }}"
 # Renders upcoming episodes ahead of their slot on free GitHub runners (the repo is public) and keeps them in the R2 bucket
 # (stock/<channel>/<episode>/, names explained in studio/stock.py). The posting workflows (daily.yml, kabhi_socha.yml) use a stocked video when its key still
 # matches the episode, so a post only uploads; if nothing is stocked they render as before. See studio/stock.py.
-#   Kabhi Socha  KS_STOCK_DAYS (default 14) days ahead, 1 Short a run (spreads the free Cloudflare/Gemini image quota over the day)
+#   Kabhi Socha  KS_STOCK_DAYS (30) days ahead, 1 Short a run (spreads the free Cloudflare/Gemini image quota over the day)
 #   Katha Kosh   KK_STOCK_DAYS (default 10) days ahead, 3 reels a run at most (storybook films, or scripts the nightly optimiser finished)
 # Voice is cached in assets/voice and committed, so a re-render never pays ElevenLabs twice. Keys: the shared pool (studio/keys.py).
 # Big Head Tales already renders ahead in big_head_tales_render.yml (READY films -> stocked publish branches).
@@ -52,6 +52,7 @@ jobs:
     timeout-minutes: 110
     concurrency: { group: stock-kabhi-socha, cancel-in-progress: false }
     env:
+      KEYS_ELEVENLABS: ELEVENLABS_API_KEY_2   # the key with the paid plan; no other key is used
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
       ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
@@ -67,7 +68,8 @@ jobs:
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
-      KS_STOCK_DAYS: ${{ vars.KS_STOCK_DAYS || '14' }}
+      KS_STOCK_DAYS: '30'   # 30 days at two a day (Rahul, 22 Dec 2026)
+      KS_VOICE_BUDGET: '8000'   # ElevenLabs credits per 30 days for rendering ahead
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -104,6 +106,7 @@ jobs:
     timeout-minutes: 100
     concurrency: { group: stock-katha-kosh, cancel-in-progress: false }
     env:
+      KEYS_ELEVENLABS: ELEVENLABS_API_KEY_2   # the key with the paid plan; no other key is used
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
       ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}

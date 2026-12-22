@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n11_muchukunda` |
-| Target slot | Sun 03 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sat 02 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -11,18 +11,18 @@
 | Opening hook | इस सोते हुए आदमी को जो जगाता, वह भस्म हो जाता! |
 | Narrative structure | Danger rule, chase, trap, mistake, meeting |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.5 s | इस सोते हुए आदमी को जो जगाता, वह भस्म हो जाता! | A dust-covered giant sleeper in the shaft of light; his eyelid moves. | cave | 3% push-in to the eyelid | भस्म |
-| 2 | 5.5 to 12.0 s | राजा मुचुकुंद ने देवताओं के लिए युद्ध किया, और वरदान में नींद माँगी। | A tired king lowers his sword before pale gods. | heaven | 2% push-in | नींद माँगी |
-| 3 | 12.0 to 15.5 s | युगों बाद, कालयवन कृष्ण के पीछे दौड़ा। | Krishna runs lightly, unarmed, shawl flying; a heavy warrior follows. | battlefield | follow pan | कालयवन |
-| 4 | 15.5 to 22.0 s | कहते हैं, गुफा में कृष्ण ने अपना पीतांबर सोए राजा को ओढ़ा दिया। | The ochre cloth settles over the sleeper; Krishna steps into shadow and smiles. | cave | slow pan to Krishna | पीतांबर |
-| 5 | 22.0 to 28.0 s | कालयवन ने कृष्ण समझकर ठोकर मारी, और राजा की आँख खुल गई। | A boot, the cloth slips, two amber eyes open in the dark. | cave | still, eyes light up | आँख खुल गई |
-| 6 | 28.0 to 34.0 s | एक नज़र, और कालयवन राख। सामने कृष्ण खड़े थे। | Warm flash, then drifting ash. The old king kneels to Krishna in the light. | cave | slow pull-out, hold 1.5 s | एक नज़र |
+| 1 | 0.0 to 4.2 s | इस सोते हुए आदमी को जो जगाता, वह भस्म हो जाता! | A dust-covered giant sleeper in the shaft of light; his eyelid moves. | cave | 3% push-in to the eyelid | भस्म |
+| 2 | 4.2 to 9.2 s | राजा मुचुकुंद ने देवताओं के लिए युद्ध किया, और वरदान में नींद माँगी। | A tired king lowers his sword before pale gods. | heaven | 2% push-in | नींद माँगी |
+| 3 | 9.2 to 11.9 s | युगों बाद, कालयवन कृष्ण के पीछे दौड़ा। | Krishna runs lightly, unarmed, shawl flying; a heavy warrior follows. | battlefield | follow pan | कालयवन |
+| 4 | 11.9 to 16.9 s | कहते हैं, गुफा में कृष्ण ने अपना पीतांबर सोए राजा को ओढ़ा दिया। | The ochre cloth settles over the sleeper; Krishna steps into shadow and smiles. | cave | slow pan to Krishna | पीतांबर |
+| 5 | 16.9 to 21.5 s | कालयवन ने कृष्ण समझकर ठोकर मारी, और राजा की आँख खुल गई। | A boot, the cloth slips, two amber eyes open in the dark. | cave | still, eyes light up | आँख खुल गई |
+| 6 | 21.5 to 28.0 s | एक नज़र, और कालयवन राख। सामने कृष्ण खड़े थे। | Warm flash, then drifting ash. The old king kneels to Krishna in the light. | cave | slow pull-out, hold 1.5 s | एक नज़र |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -75,7 +75,7 @@ Bhagavata Purana 10.51 and Vishnu Purana 5.23: Muchukunda's boon of sleep, Kalay
 ```bash
 # after productions/t4_n11_muchukunda/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n11_muchukunda /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n11_muchukunda out t4_n11_muchukunda 1020
+bash studio/storybook2d/build.sh productions/t4_n11_muchukunda out t4_n11_muchukunda 840
 ```
 
 The build script mixes the sound when the film folder has a `voice/` folder.
@@ -83,11 +83,11 @@ The build script mixes the sound when the film folder has a `voice/` folder.
 ## Dependencies and approvals
 
 - [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Voice settled by Rahul. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

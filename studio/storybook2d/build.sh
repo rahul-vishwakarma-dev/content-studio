@@ -11,6 +11,7 @@ if [ -f "$PROD/voice/timing.json" ]; then
   SOUND=(-i "$PROD/voice/mix.m4a" -map 0:v -map 1:a -c:a copy -t "$(python3 -c "print($N / 30)")")
 fi
 mkdir -p "$OUT"
+grep -q '"thumb"' "$PROD/script.json" && node studio/storybook2d/render.mjs "$PROD" "$OUT" --thumb
 node studio/storybook2d/render.mjs "$PROD" "$FR" --from 0 --to "$N"
 [ "$(ls "$FR" | wc -l)" = "$N" ] || { echo "missing frames"; exit 1; }
 ffmpeg -v error -y -framerate 30 -i "$FR/%04d.jpg" "${SOUND[@]}" -vf "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p" \

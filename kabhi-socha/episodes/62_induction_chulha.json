@@ -1,0 +1,58 @@
+{
+ "slug": "induction_chulha",
+ "mood": "energetic",
+ "title": "इंडक्शन पर हर बर्तन गर्म क्यों नहीं होता? 🍳 #shorts",
+ "cover": "बर्तन गर्म नहीं?",
+ "tags": [
+  "induction",
+  "kitchen",
+  "science"
+ ],
+ "desc": "इंडक्शन चूल्हा चुंबकीय क्षेत्र से सीधे बर्तन के तले में गर्मी पैदा करता है। इसलिए आम तौर पर वही बर्तन चलता है जिस पर चुंबक चिपके।",
+ "scenes": [
+  {
+   "say": "इंडक्शन चालू है, पर तांबे का बर्तन ठंडा! क्यों?",
+   "img": "copper pot on a black glass induction cooktop in an Indian kitchen"
+  },
+  {
+   "say": "क्योंकि इंडक्शन खुद गर्म होता ही नहीं।",
+   "img": "plain black glass induction cooktop surface, clean, close up",
+   "badge": "चूल्हा गर्म नहीं होता",
+   "color": "blue"
+  },
+  {
+   "say": "वो चुंबक जैसी ताकत से बर्तन के तले में बिजली दौड़ाता है, और बर्तन खुद गर्म होता है।",
+   "img": "steel pan with boiling water on a black induction cooktop, macro of the base",
+   "title": "बर्तन में बिजली",
+   "sub": "INDUCTION"
+  },
+  {
+   "say": "आम इंडक्शन पर तांबा और एल्युमिनियम नहीं चलते, लोहा चलता है।",
+   "img": "cast iron tawa and aluminium pan side by side on a kitchen counter",
+   "badge": "लोहा चलता है",
+   "color": "coral"
+  },
+  {
+   "say": "और असली कमाल ये है कि पहचान बहुत आसान है, तले पर चुंबक चिपका तो बर्तन चलेगा!",
+   "img": "hand holding a small magnet stuck to the bottom of a steel pan",
+   "chips": [
+    "चुंबक",
+    "लोहे का तला",
+    "गर्म बर्तन"
+   ]
+  },
+  {
+   "say": "फॉलो करो, कभी सोचा!",
+   "img": "soft blurred black and orange bokeh background, empty center"
+  }
+ ],
+ "checked_via": "wikipedia (by hand, 22 Dec 2026)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Induction_cooking"
+ ],
+ "topic_en": "Why do some pots not heat on an induction cooktop",
+ "id": "62_induction_chulha",
+ "date": "2027-01-02",
+ "time_ist": "14:00",
+ "description": "इंडक्शन चूल्हा चुंबकीय क्षेत्र से सीधे बर्तन के तले में गर्मी पैदा करता है। इसलिए आम तौर पर वही बर्तन चलता है जिस पर चुंबक चिपके।\n\nऐसी ही रोज़ की चीज़ों की छुपी वजह जानने के लिए @KabhiSochaOfficial को सब्सक्राइब करें 🔔\n\n#KabhiSocha #facts #hindifacts #didyouknow #induction #kitchen #science #shorts"
+}
