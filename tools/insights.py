@@ -8,7 +8,7 @@ import base64, datetime, json, os, re, urllib.parse, urllib.request
 OUT = "state/insights.json"
 FROM_DAYS = 365   # every post of the channel, so old ones keep their daily row
 ACCOUNTS = {"kathaakoshofficial", "kathakosh_official"}   # Zernio also holds other channels
-IG_DEEP = 50      # newest reels read one by one for watch time (Upload-Post allows 100 such reads per 5 minutes, shared with yt_stats.py)
+IG_DEEP = 50      # newest reels read one by one for watch time (Upload-Post allows 100 such reads per 5 minutes)
 
 
 def get(url, headers):
