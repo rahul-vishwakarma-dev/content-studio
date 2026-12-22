@@ -3,7 +3,7 @@ run-name: "Katha Kosh · admin · cancel ${{ inputs.episode }}"
 on:
   workflow_dispatch:
     inputs:
-      episode: { description: "Episode id whose scheduled Zernio posts should be cancelled", required: true, type: string }
+      episode: { description: "Episode ids, separated by spaces, whose scheduled posts (YouTube and Instagram) should be cancelled", required: true, type: string }
 permissions: { contents: write }
 concurrency: { group: katha-kosh-daily, cancel-in-progress: false }
 jobs:
@@ -14,9 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
-      - env: { ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}" }
-        run: python3 tools/zernio_cancel.py "${{ inputs.episode }}"
-      - run: |
+      - env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          EPISODES: ${{ inputs.episode }}
+        run: python3 tools/zernio_cancel.py $EPISODES
+      - if: always()   # posts already cancelled must leave the record even if a later one failed
+        run: |
           [ -n "$(git status --porcelain state)" ] || exit 0
           git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state; git commit -qm "Cancelled scheduled ${{ inputs.episode }}"

@@ -503,7 +503,7 @@ def stock_key(ep):
     if ep.get("storybook"):   # only the files a render reads, not the ones it writes (voice/track.json, voice/mix.m4a)
         film = [os.path.join(ep["storybook"], f) for f in ("index.html", "film.js", "script.json", "voice/voice.mp3", "voice/timing.json")]
         return stock.key_of({"storybook": ep["storybook"], "cover_at": ep.get("cover_at")}, STOCK_VERSION,
-                            stock.tree_key(ROOT, film + ["studio/storybook2d", "katha-puppet/bed.py"]))
+                            stock.tree_key(ROOT, film + ["studio/storybook2d", "assets/story_music"]))
     look = {k: ep.get(k) for k in ("segments", "title", "subtitle", "hero", "heroItem", "cta_title", "cta_line", "part",
                                    "series_name", "theme", "art", "cover", "palette")}
     return stock.key_of(look, STOCK_VERSION, os.environ.get("KK_TTS", ""),
