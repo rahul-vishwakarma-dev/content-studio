@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T04:03:46+00:00",
+ "at": "2026-12-22T08:20:52+00:00",
  "channels": {
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
@@ -12,7 +12,7 @@
      "title": "Ravan Killed His Sister's Husband 😲 | शूर्पणखा का पति #shorts",
      "publishedAt": "2026-12-22T03:30:09Z",
      "duration_s": 30,
-     "views": 0,
+     "views": 1,
      "likes": 0,
      "comments": 0
     },
@@ -634,9 +634,18 @@
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
    "subscribers": 6,
-   "total_views": 6070,
-   "video_count": 36,
+   "total_views": 6074,
+   "video_count": 37,
    "videos": [
+    {
+     "id": "4PUeeZ-Ty5I",
+     "title": "प्रेशर कुकर की सीटी क्यों बजती है? 🇮🇳 #shorts",
+     "publishedAt": "2026-12-22T07:30:47Z",
+     "duration_s": 34,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "-_iPF2lqDjM",
      "title": "दुकान के अंडे खुले में क्यों रहते हैं? 🥚 #shorts",
@@ -975,7 +984,7 @@
      "title": "Parts of the Great Wall Are Held Together With Rice #shorts",
      "publishedAt": "2026-12-21T13:40:34Z",
      "duration_s": 33,
-     "views": 928,
+     "views": 933,
      "likes": 13,
      "comments": 0
     },
@@ -984,7 +993,7 @@
      "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley #shorts",
      "publishedAt": "2026-12-21T08:30:32Z",
      "duration_s": 57,
-     "views": 1326,
+     "views": 1344,
      "likes": 46,
      "comments": 2
     },
@@ -993,8 +1002,8 @@
      "title": "Cleopatra Lived Closer to the iPhone Than to the Pyramids #shorts",
      "publishedAt": "2026-12-20T13:30:59Z",
      "duration_s": 34,
-     "views": 1133,
-     "likes": 6,
+     "views": 1134,
+     "likes": 9,
      "comments": 0
     },
     {
@@ -1002,7 +1011,7 @@
      "title": "This 1,600-Year-Old Iron Pillar Barely Rusts #shorts",
      "publishedAt": "2026-12-20T08:46:50Z",
      "duration_s": 34,
-     "views": 1198,
+     "views": 1200,
      "likes": 12,
      "comments": 0
     },
@@ -1190,7 +1199,7 @@
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
     "as_of": null,
-    "next_refresh_at": "2026-12-22T04:13:55.793119Z",
+    "next_refresh_at": "2026-12-22T08:31:01.394555Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
