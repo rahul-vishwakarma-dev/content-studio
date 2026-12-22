@@ -1,0 +1,73 @@
+{
+ "id": "n36_luv_kush",
+ "storybook": "productions/t4_55_luv_kush",
+ "title": "राम ने अपनी कहानी अपने ही बेटों से सुनी",
+ "title_en": "Rama Heard His Story From His Sons",
+ "yt_title": "Rama Didn't Know They Were His Sons 😢 | लव कुश #shorts",
+ "summary": "Rama was hearing his own story, sung by his own sons!\nराम अपनी ही कहानी सुन रहे थे, गाने वाले उनके बेटे थे!",
+ "tags": [
+  "#luvkush",
+  "#ramayana",
+  "#ram",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "राम अपनी ही कहानी सुन रहे थे, गाने वाले उनके बेटे थे!",
+   "en": "Rama was hearing his own story, sung by *his own sons*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "वाल्मीकि ने लव और कुश को रामायण सिखाई थी।",
+   "en": "Valmiki had taught the *Ramayana* to Lava and Kusha.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "राम के यज्ञ में, दोनों बालकों ने गाना शुरू किया।",
+   "en": "At Rama's great ritual, the two boys began to *sing*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "लोग फुसफुसाए, ये तो बिल्कुल राम जैसे दिखते हैं।",
+   "en": "People whispered: they look *just like Rama*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "राम ने सोना दिया, बच्चों ने लौटा दिया।",
+   "en": "Rama gave them gold. The boys *gave it back*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "गीत सुनते सुनते राम जान गए, ये तो सीता के पुत्र हैं।",
+   "en": "As he listened, Rama knew: these are *Sita's sons*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "और पिता ने पहली बार, अपने बेटों को पहचान लिया।",
+   "en": "And for the first time, a father *knew* his sons.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय सिया राम",
+ "date": "2027-01-05",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "royal",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Lava_(Ramayana)",
+ "cover_at": 1.0
+}

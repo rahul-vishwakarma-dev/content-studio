@@ -5,7 +5,7 @@
 | Video ID | `t4_48_dhruva` |
 | Target slot | Thu 31 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `48_dhruv` |
 | Core topic and summary | Dhruva sees God, receives everything, and goes home regretting what he asked for |
 | Opening hook | भगवान सामने आए, सब कुछ दिया, फिर भी ध्रुव पछताए! |

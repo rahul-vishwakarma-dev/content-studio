@@ -5,15 +5,13 @@
 | Video ID | `t4_106_jaya_vijaya` |
 | Target slot | Fri 08 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Scheduled, not published (old look). Type 4 remake brief ready |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `106_jaya_vijaya` |
 | Core topic and summary | Jaya and Vijaya, doorkeepers of Vishnu, choose three births as enemies over seven as devotees |
 | Opening hook | लंका का राजा रावण, कभी भगवान विष्णु का द्वारपाल था! |
 | Narrative structure | Identity shock, mistake, curse, impossible choice, reveal |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
 | Expected length | about 25 s, 56 words, 6 shots (estimate, voice sets the final timing) |
-
-> The queued old-look episode keeps this slot. Use this brief for a remake, or if Rahul asks to hold the old version. A remake gets its own new date.
 
 ## What changed from the old brief
 
@@ -62,7 +60,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Assets
 
-- Not drawn today: doorkeepers, kumaras, vishnu, ravana; sets none. Some will exist by the time a remake is made.
+- New rigs to draw for this film: none
+- New costumes or faces on an existing rig: doorkeepers, kumaras
+- New sets: none
 - Props: Vaikuntha gate leaves that open, three and seven small lamps used as a visual count
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 

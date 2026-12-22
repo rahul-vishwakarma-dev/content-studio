@@ -1,0 +1,73 @@
+{
+ "id": "n34_arjuna_rath",
+ "storybook": "productions/t4_n13_arjuna_rath",
+ "title": "युद्ध जीतते ही अर्जुन का रथ जल गया",
+ "title_en": "Why Arjuna's Chariot Burned",
+ "yt_title": "Arjuna's Chariot Burned by Itself 🔥 | कृष्ण और अर्जुन #shorts",
+ "summary": "Right after the victory, Arjuna's chariot burned to ash by itself!\nमहाभारत जीतते ही, अर्जुन का रथ अपने आप जलकर राख हो गया!",
+ "tags": [
+  "#mahabharata",
+  "#arjuna",
+  "#krishna",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "महाभारत जीतते ही, अर्जुन का रथ अपने आप जलकर राख हो गया!",
+   "en": "Right after the victory, Arjuna's chariot *burned to ash* by itself!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "युद्ध खत्म हुआ, तो कृष्ण बोले, अर्जुन, आज पहले तुम उतरो।",
+   "en": "The war was over. Krishna said: today *you* get down first.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "अर्जुन हैरान थे, पर उतर गए।",
+   "en": "Arjuna was surprised, but he *got down*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर कृष्ण उतरे, और ध्वज से हनुमान जी भी चले गए।",
+   "en": "Then Krishna got down, and *Hanuman* left the flag.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसी पल पूरा रथ भस्म हो गया।",
+   "en": "That moment the whole chariot turned to *ash*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "कृष्ण बोले, ब्रह्मास्त्रों से यह कब का जल चुका था।",
+   "en": "Krishna said: great weapons had burned it *long ago*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "मैं बैठा था, इसलिए तुम बचे रहे। अर्जुन ने हाथ जोड़ लिए।",
+   "en": "You lived because *I sat there*. Arjuna folded his hands.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "date": "2027-01-04",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://www.mahabharataonline.com/translation/mahabharata_09062.php",
+ "cover_at": 1.0
+}

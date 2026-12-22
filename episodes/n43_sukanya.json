@@ -1,0 +1,73 @@
+{
+ "id": "n43_sukanya",
+ "storybook": "productions/t4_n24_sukanya",
+ "title": "मिट्टी के ढेर में दो आँखें",
+ "title_en": "Two Eyes in a Mound of Earth",
+ "yt_title": "Two Eyes in a Mound of Mud 👀 | सुकन्या और च्यवन #shorts",
+ "summary": "Two eyes shone in a mound of earth, and the princess pricked them!\nमिट्टी के ढेर में दो आँखें चमकीं, राजकुमारी ने काँटा चुभा दिया!",
+ "tags": [
+  "#mahabharata",
+  "#chyavana",
+  "#sukanya",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "मिट्टी के ढेर में दो आँखें चमकीं, राजकुमारी ने काँटा चुभा दिया!",
+   "en": "Two eyes shone in a mound of earth, and the princess *pricked* them!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "वह ढेर नहीं, तप में बैठे बूढ़े च्यवन ऋषि थे।",
+   "en": "It was no mound but old sage *Chyavana*, deep in penance.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "भूल का मान रखकर, सुकन्या ने उन्हीं से विवाह किया।",
+   "en": "Owning her mistake, Sukanya *married* him.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "अश्विनी कुमार बोले, इन्हें जवान कर देंगे, पर पति को पहचानना होगा।",
+   "en": "The Ashvins said: we will make him young, but you must *know* him.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "तीनों सरोवर में उतरे, और एक जैसे होकर निकले।",
+   "en": "Three entered the lake and came out *looking the same*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "सुकन्या ने ध्यान से देखा, और सही पति को चुन लिया।",
+   "en": "She looked closely and *chose* her true husband.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "च्यवन को जवानी मिली, और दोनों सुख से रहे।",
+   "en": "Chyavana had his youth, and they lived *happily*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "सती सुकन्या की जय",
+ "date": "2027-01-09",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Sukanya",
+ "cover_at": 1.0
+}

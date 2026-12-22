@@ -1,0 +1,73 @@
+{
+ "id": "n42_nevla",
+ "storybook": "productions/t4_n23_nevla",
+ "title": "आधे सोने का नेवला",
+ "title_en": "The Half-Golden Mongoose",
+ "yt_title": "Why Was He Half Gold? ✨ | सोने का नेवला #shorts",
+ "summary": "Half of this mongoose's body was gold!\nइस नेवले का आधा शरीर सोने का था!",
+ "tags": [
+  "#mahabharata",
+  "#yudhishthira",
+  "#karma",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "इस नेवले का आधा शरीर सोने का था!",
+   "en": "Half of this mongoose's body was *gold*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "युधिष्ठिर के यज्ञ में वह बोला, यह यज्ञ मुट्ठी भर सत्तू के बराबर भी नहीं।",
+   "en": "He told Yudhishthira: your ritual is not worth a *handful of flour*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "अकाल में एक गरीब परिवार को, थोड़ा सत्तू मिला था।",
+   "en": "In a famine, a poor family had found a *little flour*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "तभी भूखा अतिथि आया, और चारों ने अपना हिस्सा उसे दे दिया।",
+   "en": "A hungry guest came, and all four gave him *their share*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वह अतिथि स्वयं धर्म थे, और पूरा परिवार स्वर्ग गया।",
+   "en": "The guest was *Dharma* himself, and the family went to heaven.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसी सत्तू में लोटकर, नेवला आधा सोने का हो गया।",
+   "en": "Rolling in that flour, the mongoose turned *half gold*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "बाकी आधा नहीं हुआ, क्योंकि वैसा दान फिर नहीं मिला।",
+   "en": "The rest never did, for he never found *such giving* again.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "धर्म की जय",
+ "date": "2027-01-08",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "gold",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://www.sacred-texts.com/hin/m14/m14090.htm",
+ "cover_at": 1.0
+}

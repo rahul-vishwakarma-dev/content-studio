@@ -5,7 +5,7 @@
 | Video ID | `t4_59_shabari` |
 | Target slot | Sun 03 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `59_shabri_guru` |
 | Core topic and summary | Flowers in Matanga's forest, born of his disciples' sweat, still fresh when Shabari shows them to Ram |
 | Opening hook | इस जंगल के फूल मुरझाते नहीं थे, क्योंकि वे पसीने से बने थे! |

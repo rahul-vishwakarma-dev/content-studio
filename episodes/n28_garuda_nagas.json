@@ -1,0 +1,73 @@
+{
+ "id": "n28_garuda_nagas",
+ "storybook": "productions/t4_n15_garuda_nagas",
+ "title": "साँप की जीभ दो हिस्सों में क्यों है?",
+ "title_en": "Why Snakes Have Split Tongues",
+ "yt_title": "Why Is a Snake's Tongue Split? 🐍 | गरुड़ और अमृत #shorts",
+ "summary": "The Puranas say snakes split their tongues licking for nectar!\nपुराण कहते हैं, अमृत चाटने में साँप की जीभ दो हो गई!",
+ "tags": [
+  "#garuda",
+  "#snakes",
+  "#mahabharata",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "पुराण कहते हैं, अमृत चाटने में साँप की जीभ दो हो गई!",
+   "en": "The Puranas say snakes *split* their tongues licking for nectar!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "छल से हारी शर्त में, गरुड़ की माँ साँपों की दासी बन गई थीं।",
+   "en": "After a bet lost by a trick, Garuda's mother was the snakes' *slave*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "साँप बोले, अमृत लाओ, तो माँ आज़ाद।",
+   "en": "The snakes said: bring *nectar*, and she is free.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "गरुड़ स्वर्ग से अमृत लाए, और कुशा घास पर रख दिया।",
+   "en": "Garuda brought it from heaven and set it on *sharp grass*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "साँप नहाने गए, और इंद्र अमृत वापस ले गए।",
+   "en": "The snakes went to bathe, and *Indra* took it back.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "साँप खाली घास चाटते रहे, और धार से जीभ कट गई।",
+   "en": "They kept licking the empty grass, and it *cut* their tongues.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "पर वचन पूरा हुआ, और गरुड़ की माँ आज़ाद हो गईं।",
+   "en": "But the promise was kept: Garuda's mother was *free*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "ॐ नमो नारायणाय",
+ "date": "2027-01-01",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "gold",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://www.sacred-texts.com/hin/m01/m01035.htm",
+ "cover_at": 1.0
+}

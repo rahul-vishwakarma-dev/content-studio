@@ -5,7 +5,7 @@
 | Video ID | `t4_54_sampati` |
 | Target slot | Fri 01 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `54_sampati` |
 | Core topic and summary | Sampati shields his brother Jatayu from the Sun and loses his wings, which return when he helps find Sita |
 | Opening hook | भाई को बचाने के लिए, इस पक्षी ने अपने पंख जला लिए! |

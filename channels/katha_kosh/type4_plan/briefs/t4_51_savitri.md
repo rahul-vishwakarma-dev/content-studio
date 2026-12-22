@@ -5,7 +5,7 @@
 | Video ID | `t4_51_savitri` |
 | Target slot | Sat 02 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `51_savitri` |
 | Core topic and summary | Savitri married Satyavan knowing the exact day he would die, and out-thought Yama with her boons |
 | Opening hook | सावित्री को पता था, उनके पति किस दिन मरेंगे, फिर भी विवाह किया! |

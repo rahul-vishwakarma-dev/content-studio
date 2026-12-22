@@ -5,7 +5,7 @@
 | Video ID | `t4_n11_muchukunda` |
 | Target slot | Sat 02 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Krishna leads Kalayavana to a cave where sleeping Muchukunda burns whoever wakes him |
 | Opening hook | इस सोते हुए आदमी को जो जगाता, वह भस्म हो जाता! |

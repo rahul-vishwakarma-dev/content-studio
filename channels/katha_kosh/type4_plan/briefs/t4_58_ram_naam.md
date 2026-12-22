@@ -5,7 +5,7 @@
 | Video ID | `t4_58_ram_naam` |
 | Target slot | Thu 31 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `58_ram_naam_mahima` |
 | Core topic and summary | Hanuman protects a king from Ram's arrows with nothing but Ram's name |
 | Opening hook | हनुमान, अपने ही प्रभु राम के सामने खड़े हो गए! |

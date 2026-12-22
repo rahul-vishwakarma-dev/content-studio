@@ -1,11 +1,11 @@
-# राम ने अपनी ही कहानी सुनी, अपने ही बेटों से
+# राम ने अपनी कहानी अपने ही बेटों से सुनी
 
 | | |
 |---|---|
 | Video ID | `t4_55_luv_kush` |
 | Target slot | Tue 05 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `55_luv_kush` |
 | Core topic and summary | Two unknown boys sing the Ramayana in Ram's court; the listener is their father |
 | Opening hook | श्री राम अपनी ही कहानी सुन रहे थे, और गाने वाले उनके बेटे थे! |

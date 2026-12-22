@@ -5,7 +5,7 @@
 | Video ID | `t4_n14_aruna` |
 | Target slot | Tue 29 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Aruna, hatched too early by an impatient mother, becomes the dawn |
 | Opening hook | सूर्यदेव का रथ चलाने वाले के पैर ही नहीं हैं! |

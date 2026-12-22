@@ -16,11 +16,12 @@ concurrency: { group: "storybook-voice-${{ github.ref }}", cancel-in-progress: f
 jobs:
   voice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       KK_TTS: ${{ inputs.voice == 'viraj' && 'eleven' || 'edge,gemini' }}
       KK_VOICE_QA: "0"
+      ELEVEN_REUSE_HOURS: "48"   # lines a stopped run already paid for are fetched again instead of bought again
       ELEVENLABS_API_KEY_2: ${{ inputs.voice == 'viraj' && secrets.ELEVENLABS_API_KEY_2 || '' }}
       PRODUCTION: ${{ inputs.production }}
     steps:
@@ -31,15 +32,12 @@ jobs:
       - name: Install (ffmpeg from pip, because the apt mirror can hang for minutes)
         timeout-minutes: 4
         run: |
-          pip install -q edge-tts requests numpy soundfile imageio-ffmpeg
+          pip install -q edge-tts requests numpy soundfile imageio-ffmpeg faster-whisper
           command -v ffmpeg || (mkdir -p "$HOME/bin" && ln -s "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg" && echo "$HOME/bin" >> "$GITHUB_PATH")
       - name: Voice
         run: |
           if [ -n "$PRODUCTION" ]; then LIST=$(for p in $PRODUCTION; do echo "productions/$p/script.json"; done); else LIST=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'productions/*/script.json'); fi
-          for f in $LIST; do python studio/storybook2d/voice.py "$(dirname "$f")"; done
-      - name: Save to the branch
-        if: always()
-        run: |
           git config user.name "storybook-bot"; git config user.email "actions@users.noreply.github.com"
-          git add productions/*/voice; [ -d assets/voice ] && git add assets/voice   # recorded lines are kept, so a repeat costs no credits
-          git diff --cached --quiet || (git commit -qm "Storybook: voice" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")
+          save() { git add productions/*/voice; [ -d assets/voice ] && git add assets/voice; git diff --cached --quiet || (git commit -qm "Storybook: voice" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"); }
+          for f in $LIST; do python studio/storybook2d/voice.py "$(dirname "$f")" || BAD=1; save; done   # saved after every film: recorded lines are kept, so a repeat costs no credits
+          [ -z "$BAD" ]

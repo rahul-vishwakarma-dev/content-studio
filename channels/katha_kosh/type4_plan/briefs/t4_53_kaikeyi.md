@@ -5,7 +5,7 @@
 | Video ID | `t4_53_kaikeyi` |
 | Target slot | Tue 29 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `53_kaikeyi_vardan` |
 | Core topic and summary | The queen everyone blames once saved Dasharatha in battle, which is where the two boons came from |
 | Opening hook | जिस कैकेयी को सब कोसते हैं, उसी ने दशरथ की जान बचाई थी! |

@@ -1,0 +1,67 @@
+{
+ "id": "n26_dhruva",
+ "storybook": "productions/t4_48_dhruva",
+ "title": "भगवान मिले, फिर भी ध्रुव पछताए",
+ "title_en": "Why Dhruva Regretted Meeting God",
+ "yt_title": "He Met God, Yet Cried 😢 | ध्रुव तारे की कथा #shorts",
+ "summary": "God came and gave him everything, yet Dhruva regretted it!\nभगवान सामने आए, सब कुछ दिया, फिर भी ध्रुव पछताए!",
+ "tags": [
+  "#dhruv",
+  "#vishnu",
+  "#polestar",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "भगवान सामने आए, सब कुछ दिया, फिर भी ध्रुव पछताए!",
+   "en": "God came and gave him everything, yet Dhruva *regretted* it!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "पाँच साल के ध्रुव को, सौतेली माँ ने पिता की गोद में बैठने नहीं दिया।",
+   "en": "His stepmother did not let the *five-year-old* sit on his father's lap.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "वह जंगल गया, और छह महीने कठोर तप किया।",
+   "en": "He went to the forest and did hard penance for *six months*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "भगवान विष्णु आए, और उसे अटल स्थान दिया।",
+   "en": "Vishnu came and gave him a place that *never moves*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "लौटते हुए ध्रुव रोया, मैंने मोक्ष की जगह मान माँग लिया।",
+   "en": "Going home, Dhruva wept: I asked for *honour* instead of freedom.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर भी भगवान का वचन रहा, वह आज भी आसमान में ध्रुव तारा है।",
+   "en": "Still, God's promise stands: he is the *Pole Star* today.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "ॐ नमो भगवते वासुदेवाय",
+ "date": "2026-12-31",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://vedabase.net/sb/4/9/index.htm",
+ "cover_at": 1.0
+}

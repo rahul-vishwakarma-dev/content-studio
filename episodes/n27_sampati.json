@@ -1,0 +1,67 @@
+{
+ "id": "n27_sampati",
+ "storybook": "productions/t4_54_sampati",
+ "title": "भाई के लिए जला दिए अपने पंख",
+ "title_en": "The Bird Who Burned His Wings",
+ "yt_title": "He Burned His Wings for His Brother 🔥 | संपाती और जटायु #shorts",
+ "summary": "To save his brother, this bird burned his own wings!\nभाई को बचाने के लिए, इस पक्षी ने अपने पंख जला लिए!",
+ "tags": [
+  "#ramayana",
+  "#jatayu",
+  "#sampati",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "भाई को बचाने के लिए, इस पक्षी ने अपने पंख जला लिए!",
+   "en": "To save his brother, this bird *burned* his own wings!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "संपाती और जटायु, सूर्य तक उड़ने की होड़ लगा बैठे।",
+   "en": "Sampati and Jatayu raced to fly up to the *Sun*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "जटायु झुलसने लगा, तो संपाती ने पंख फैलाकर उसे ढक लिया।",
+   "en": "Jatayu began to burn, so Sampati *covered* him with his wings.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "संपाती के पंख जल गए, वह बरसों पर्वत पर अकेला रहा।",
+   "en": "His wings were gone. He lived *alone* on a mountain for years.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर वानर सीता को खोजते आए, उसने लंका का पता बताया।",
+   "en": "Then the vanaras came looking for Sita, and he *showed the way* to Lanka.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसी पल नए पंख निकल आए, और संपाती फिर आसमान में उड़ गया।",
+   "en": "That moment *new wings* grew, and Sampati flew again.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "date": "2027-01-01",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Sampati",
+ "cover_at": 1.0
+}

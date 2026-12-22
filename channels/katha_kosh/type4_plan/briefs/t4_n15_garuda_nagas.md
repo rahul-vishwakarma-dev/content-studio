@@ -5,7 +5,7 @@
 | Video ID | `t4_n15_garuda_nagas` |
 | Target slot | Fri 01 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Garuda brings amrita to free his mother; the snakes lick sharp grass and split their tongues |
 | Opening hook | साँप की जीभ दो हिस्सों में है, क्योंकि वह अमृत चाटने गया था! |

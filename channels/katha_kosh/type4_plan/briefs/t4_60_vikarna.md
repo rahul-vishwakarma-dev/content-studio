@@ -5,7 +5,7 @@
 | Video ID | `t4_60_vikarna` |
 | Target slot | Mon 04 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `60_draupadi_raksha` |
 | Core topic and summary | Vikarna, a Kaurava prince, is the one who protests in the dice hall |
 | Opening hook | पूरी सभा चुप थी, पर एक कौरव द्रौपदी के लिए खड़ा हुआ! |
