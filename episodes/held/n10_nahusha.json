@@ -1,0 +1,67 @@
+{
+ "id": "n10_nahusha",
+ "storybook": "productions/t4_n10_nahusha",
+ "title": "स्वर्ग का राजा अजगर कैसे बना?",
+ "title_en": "King Of Heaven, Then A Python",
+ "yt_title": "The King Of Heaven Who Became A Python 😲 | राजा नहुष #shorts",
+ "summary": "King Nahusha was given the throne of heaven, made sages carry him, and was cursed to become a python.\nयह विशाल अजगर, कभी स्वर्ग का राजा था!",
+ "tags": [
+  "#nahusha",
+  "#agastya",
+  "#yudhishthira",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "यह विशाल अजगर, कभी स्वर्ग का राजा था!",
+   "en": "This huge *python* was once the *king of heaven*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "इंद्र छिप गए, तो देवताओं ने राजा नहुष को सिंहासन दे दिया।",
+   "en": "Indra hid, so the gods gave King *Nahusha* the throne.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "घमंड ऐसा चढ़ा, कि ऋषियों से अपनी पालकी उठवाई।",
+   "en": "He grew so *proud* that he made *sages* carry his litter.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर चिल्लाया, सर्प, सर्प! यानी जल्दी चलो।",
+   "en": "Then he shouted: *sarpa, sarpa*! Move faster.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "ऋषि अगस्त्य बोले, जा, तू सर्प ही बन जा!",
+   "en": "Sage Agastya said: then *be a serpent* yourself!",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "हज़ारों साल बाद, युधिष्ठिर के उत्तरों ने उसे मुक्त किया।",
+   "en": "Thousands of years later *Yudhishthira's answers* set him free.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "date": "2026-12-27",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://www.wisdomlib.org/hinduism/book/devi-bhagavata-purana/d/doc57234.html",
+ "held_reason": "New look. Waits for the Viraj voice (Rahul chose the paid ElevenLabs Starter plan, 22 Dec 2026). To post it: voice it, review it, delete this line, check date and slot, and move the file to episodes/."
+}
