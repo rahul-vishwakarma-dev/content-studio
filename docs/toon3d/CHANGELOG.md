@@ -19,3 +19,7 @@
 - `render_all.sh`: renders every shot in order. Space shots ~32 s/frame, room ~45 s/frame on the 4-core CPU.
 - Voice workflow can be started by pushing `voice/<film>`; it commits voice + `last_run_log.txt` back.
 - Lesson: an ElevenLabs *key ID* is not a key (400 api_key_id_used_as_api_key); real keys start with `sk_`.
+
+## 2026-12-22 — GPU rendering on Google Colab
+- `look.use_gpu()`: when a GPU is found, denoise on it and keep scene data between frames (T4: 41 s to 1.9 s a frame on Mangalyaan shot 01, SSIM 0.997). CPU renders are unchanged.
+- `studio/colab/`: run render jobs on Colab GPUs from a GitHub runner.
