@@ -1,0 +1,12 @@
+01   rome_street 2.77s   83f  Roman gladiators didn't live on steak.
+02   rome_street 5.67s  170f  Their daily food was mostly plants: barley, boiled beans, oatmeal and dried fruit.
+03   rome_street 5.00s  150f  They ate so much barley that people called them hordearii: barley eaters.
+04   rome_street 4.80s  144f  Romans actually looked down on barley. Wheat was the classy grain.
+05   rome_street 3.37s  101f  But they believed barley made the body strong.
+06   rome_street 2.50s   75f  And the diet even included ash.
+07   rome_street 5.43s  163f  So the fighters cheering crowds came to see were powered by porridge and beans.
+08   rome_street 3.23s   97f  Not the meat feast you see in the movies.
+09   rome_street 3.30s   99f  Follow for more stories like this.
+total 33.4s 1001 frames  (ESTIMATED: no voice yet)
+
+all shots ok
