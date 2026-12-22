@@ -39,8 +39,8 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Characters
 
 - **bhishma** (to build): Bhishma on the warrior rig: long white beard, white cloth, silver armour. Lying pose on the arrow bed, no blood.
-- **yudhishthira** (to build): Yudhishthira on the king rig in plain forest cloth, spear carried upright.
-- **krishna** (to build): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
+- **yudhishthira** (ready): Yudhishthira on the king rig in plain forest cloth, spear carried upright.
+- **krishna** (ready): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
 - **surya** (to build): Surya on the king rig: copper skin, gold cloth, layered sun disc behind the head.
 
 ## Animation

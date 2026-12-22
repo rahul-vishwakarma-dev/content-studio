@@ -58,7 +58,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - New rigs to draw for this film: none
 - New costumes or faces on an existing rig: none
-- New sets: sky
+- New sets: none
 - Props: Saturn's fall as a streak of blue-grey light, figs of the Peepal, two new poses on existing puppets: Shani kneeling and rising, the boy lifting one palm
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 

@@ -52,7 +52,7 @@
                "design": "Crowd strip: five overlapping courtiers or soldiers in shadow tones, heads and shoulders only, each breathing off-beat."
           },
           "krishna": {
-               "status": "skin",
+               "status": "ready",
                "design": "Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.",
                "base": "king"
           },
@@ -132,7 +132,7 @@
                "base": "warrior"
           },
           "yudhishthira": {
-               "status": "skin",
+               "status": "ready",
                "design": "Yudhishthira on the king rig in plain forest cloth, spear carried upright.",
                "base": "king"
           },
@@ -160,15 +160,15 @@
                "design": "Three dark olive snakes with spline bodies, small hoods and flicking tongues."
           },
           "lizard": {
-               "status": "rig",
+               "status": "ready",
                "design": "Huge chameleon-like lizard, moss green and brown, blinking eye, slow curling tail."
           },
           "python": {
-               "status": "rig",
+               "status": "ready",
                "design": "Massive coiled python, bronze-olive scales, faint memory of a gold crown pattern on the head."
           },
           "cow": {
-               "status": "rig",
+               "status": "ready",
                "design": "White cow with a small bell, walking and standing, painted horns."
           },
           "vanaras": {
@@ -182,8 +182,8 @@
                "base": "hanuman"
           },
           "lankini": {
-               "status": "rig",
-               "design": "Lankini: tall city guardian, dark green sari, bronze armour, spear planted upright beside her."
+               "status": "ready",
+               "design": "Lankini (LOOKS.lankini in cast.js): tall city guardian, grey-olive skin, dark green sari, bronze crown, spear planted upright beside her."
           },
           "horses": {
                "status": "rig",
@@ -279,7 +279,7 @@
                "base": "queen"
           },
           "king_story": {
-               "status": "skin",
+               "status": "ready",
                "design": "The story's own king on the king rig, with a cloth colour and crown shape used only in this film.",
                "base": "king"
           }
@@ -366,7 +366,7 @@
                "palette": "#5b6064 water, #a98f66 sand, #597848 trees"
           },
           "forest": {
-               "status": "new",
+               "status": "ready",
                "foreground": "dark ferns",
                "middle": "tall trunks, path, fallen log",
                "background": "olive haze with light gaps",
@@ -374,7 +374,7 @@
                "palette": "#242115 trunks, #597848 leaves, #a88b60 haze"
           },
           "sky": {
-               "status": "new",
+               "status": "ready",
                "foreground": "torn cloud edge",
                "middle": "open air with layered clouds",
                "background": "sun disc or star field",
@@ -382,7 +382,7 @@
                "palette": "#19202e to #857665 sky, #d9b13f disc"
           },
           "lanka": {
-               "status": "new",
+               "status": "ready",
                "foreground": "torch and wall edge",
                "middle": "golden gate with carved doors",
                "background": "towers against a night sky",
@@ -398,7 +398,7 @@
                "palette": "#121212 stone, #3e5838 mist, #c99a4a lamps"
           },
           "well": {
-               "status": "new",
+               "status": "ready",
                "foreground": "creepers over the well mouth",
                "middle": "round brick well seen from above and in section",
                "background": "shaft of day at the top",
@@ -1141,42 +1141,42 @@
                "shots": [
                     {
                          "set": "forest",
-                         "line_hi": "यह अजगर, कभी स्वर्ग का राजा था!",
+                         "line_hi": "यह विशाल अजगर, कभी स्वर्ग का राजा था!",
                          "picture": "A massive python fills the frame; the faint mark of a crown shows on its head.",
                          "camera": "3% push-in to the crown mark",
                          "key_words_hi": "स्वर्ग का राजा"
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "इंद्र कहीं छिप गए, तो देवताओं ने राजा नहुष को सिंहासन दे दिया।",
+                         "line_hi": "इंद्र छिप गए, तो देवताओं ने राजा नहुष को सिंहासन दे दिया।",
                          "picture": "Nahusha climbs pale steps and sits on a throne too large for him.",
                          "camera": "slow tilt up the steps",
                          "key_words_hi": "नहुष"
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "सत्ता सिर चढ़ गई, उसने ऋषियों से अपनी पालकी उठवाई।",
+                         "line_hi": "घमंड ऐसा चढ़ा, कि ऋषियों से अपनी पालकी उठवाई।",
                          "picture": "Old sages bend under the poles; Nahusha lounges above.",
                          "camera": "follow pan",
                          "key_words_hi": "पालकी"
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "जल्दी के लिए चिल्लाया, सर्प, सर्प! यानी तेज़ चलो।",
+                         "line_hi": "फिर चिल्लाया, सर्प, सर्प! यानी जल्दी चलो।",
                          "picture": "He leans out and stamps his foot near a small sage, Agastya, who stops walking.",
                          "camera": "2% push-in on Agastya",
                          "key_words_hi": "सर्प, सर्प"
                     },
                     {
                          "set": "sky",
-                         "line_hi": "अगस्त्य बोले, तो तू सर्प ही बन जा।",
+                         "line_hi": "ऋषि अगस्त्य बोले, जा, तू सर्प ही बन जा!",
                          "picture": "A falling cloth stretches and coils into a python through the clouds.",
                          "camera": "slow tilt down with the fall",
                          "key_words_hi": "सर्प ही बन जा"
                     },
                     {
                          "set": "forest",
-                         "line_hi": "युगों बाद युधिष्ठिर के उत्तरों ने, उसे मुक्त किया।",
+                         "line_hi": "हज़ारों साल बाद, युधिष्ठिर के उत्तरों ने उसे मुक्त किया।",
                          "picture": "Yudhishthira sits facing the python, unafraid; light lifts out of the coils as a king.",
                          "camera": "gentle pull-out, hold 1.5 s",
                          "key_words_hi": "युधिष्ठिर"
@@ -1184,9 +1184,12 @@
                ],
                "facts": "Mahabharata, Udyoga 11 to 17 and Vana 178 to 181: ruler of heaven in Indra's absence, palanquin of sages, the word 'sarpa', Agastya's curse, freed by Yudhishthira.",
                "sources": [
+                    "https://www.wisdomlib.org/hinduism/book/devi-bhagavata-purana/d/doc57234.html",
+                    "https://sacred-texts.com/hin/m05/m05017.htm",
                     "https://en.wikipedia.org/wiki/Nahusha"
                ],
-               "care": "Do not show the kick landing on a sage's head. Leave out his pursuit of Shachi."
+               "care": "Do not show the kick landing on a sage's head. Leave out his pursuit of Shachi.",
+               "film": "finished"
           },
           {
                "id": "t4_57_lankini",
@@ -1209,42 +1212,42 @@
                "shots": [
                     {
                          "set": "lanka",
-                         "line_hi": "हनुमान के एक मुक्के से, लंका का अंत तय हो गया था!",
+                         "line_hi": "हनुमान जी के एक मुक्के से, लंका का अंत तय हो गया!",
                          "picture": "Lankini, 45% of frame, bends down over a tiny Hanuman at her feet by the golden gate.",
                          "camera": "3% push-in down to him",
                          "key_words_hi": "लंका का अंत"
                     },
                     {
                          "set": "ocean",
-                         "line_hi": "समुद्र पार कर, हनुमान छोटे रूप में रात को लंका पहुँचे।",
+                         "line_hi": "समुद्र पार करके, वे रात को लंका पहुँचे।",
                          "picture": "Moon path on the sea. A small figure lands on the rocks and looks up at far towers.",
                          "camera": "slow tilt up to the city",
                          "key_words_hi": "छोटे रूप में"
                     },
                     {
                          "set": "lanka",
-                         "line_hi": "द्वार पर नगर की रक्षक लंकिनी ने उन्हें रोक लिया।",
+                         "line_hi": "नगर की रक्षक लंकिनी ने रोका, और पहला वार किया।",
                          "picture": "Her spear comes down across the gate. Torch flames lean with the movement.",
                          "camera": "slow pan along the spear",
                          "key_words_hi": "लंकिनी"
                     },
                     {
                          "set": "lanka",
-                         "line_hi": "हनुमान ने बाएँ हाथ से, बस हल्का सा मुक्का मारा।",
+                         "line_hi": "हनुमान जी ने क्रोध नहीं किया, बाएँ हाथ से हल्का मुक्का मारा।",
                          "picture": "Hanuman's left arm, a short clean arc; dust jumps, then she sits down heavily, more stunned than hurt.",
                          "camera": "tiny 1% push, no shake",
                          "key_words_hi": "हल्का सा"
                     },
                     {
                          "set": "heaven",
-                         "line_hi": "उसे ब्रह्मा की बात याद आई, जिस दिन वानर हराए, अंत निकट है।",
+                         "line_hi": "गिरते ही ब्रह्मा जी का वचन याद आया, वानर हराए, तो लंका का अंत निकट है।",
                          "picture": "Memory in pale gold: Brahma speaks, a painted vanara shadow crosses the wall.",
                          "camera": "2% push-in",
                          "key_words_hi": "अंत निकट है"
                     },
                     {
                          "set": "lanka",
-                         "line_hi": "उसने खुद रास्ता छोड़ दिया, जाओ, सीता को खोजो।",
+                         "line_hi": "उसने हाथ जोड़े, जाओ, सीता माता को खोजो।",
                          "picture": "She rises, opens the gate herself and bows. Hanuman's small shadow enters a golden city.",
                          "camera": "slow pull-out, hold 1.5 s",
                          "key_words_hi": "सीता को खोजो"
@@ -1252,9 +1255,11 @@
                ],
                "facts": "Valmiki Ramayana, Sundara 3: left fist, gently because she is a woman, Brahma's words, permission to enter.",
                "sources": [
+                    "https://sanskritdocuments.org/sites/valmikiramayan/sundara/sarga3/sundara_3_prose.htm",
                     "https://en.wikipedia.org/wiki/Lankini"
                ],
-               "care": "No gloating over hitting a woman: the blow is light and the respect returns at once. Mace stays off this film."
+               "care": "No gloating over hitting a woman: the blow is light and the respect returns at once. Mace stays off this film.",
+               "film": "finished"
           },
           {
                "id": "t4_n06_nriga",
@@ -1262,7 +1267,7 @@
                "slot": "am",
                "kind": "new",
                "existing_episode": null,
-               "title": "लाखों गाय दान कीं, फिर भी छिपकली बना",
+               "title": "लाखों गाय दान कीं, फिर भी गिरगिट बना",
                "topic": "King Nriga becomes a lizard in a well over one wrongly given cow, until Krishna lifts him out",
                "structure": "Unfair fate, discovery, touch, backstory, lesson",
                "what_changed": null,
@@ -1280,42 +1285,42 @@
                "shots": [
                     {
                          "set": "well",
-                         "line_hi": "लाखों गाय दान करने वाला राजा, एक कुएँ में छिपकली बन गया!",
+                         "line_hi": "लाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया!",
                          "picture": "The giant lizard fills the well, one human-looking eye turned up to the light.",
                          "camera": "3% push-in to the eye",
                          "key_words_hi": "छिपकली"
                     },
                     {
                          "set": "well",
-                         "line_hi": "कृष्ण के बेटों ने उसे देखा, पर कोई निकाल न सका।",
+                         "line_hi": "श्रीकृष्ण के बेटे उसे निकालने लगे, पर हिला न सके।",
                          "picture": "Boys at the rim pull a rope; the lizard does not move.",
                          "camera": "slow tilt from rim to bottom",
                          "key_words_hi": "कोई न निकाल सका"
                     },
                     {
                          "set": "well",
-                         "line_hi": "कृष्ण ने छुआ, और वह राजा नृग बन गया।",
+                         "line_hi": "श्रीकृष्ण ने बाएँ हाथ से उठाया, और वह राजा नृग बन गया।",
                          "picture": "Krishna's hand touches the scales; light runs along them and a crowned king kneels there.",
                          "camera": "push to the hand",
                          "key_words_hi": "राजा नृग"
                     },
                     {
                          "set": "court",
-                         "line_hi": "नृग बोले, गलती से मैंने एक गाय दो लोगों को दे दी थी।",
+                         "line_hi": "नृग बोले, भूल से मैंने एक ही गाय, दो लोगों को दे दी।",
                          "picture": "Two brahmins hold one rope with one calm cow between them.",
                          "camera": "slow pan across the three",
                          "key_words_hi": "एक गाय"
                     },
                     {
                          "set": "court",
-                         "line_hi": "दोनों ने बदले में लाख गायें भी नहीं लीं।",
+                         "line_hi": "बदले में लाख गायें भी देनी चाहीं, पर दोनों नहीं माने।",
                          "picture": "A painted herd stretches to the horizon; both men turn away from it.",
                          "camera": "slow pull-out",
                          "key_words_hi": "लाख गायें"
                     },
                     {
                          "set": "river",
-                         "line_hi": "उस एक भूल का फल, इतने युग कुएँ में काटना पड़ा।",
+                         "line_hi": "उस भूल का फल, हज़ार साल कुएँ में काटना पड़ा।",
                          "picture": "Nriga bows to Krishna and rises in dawn light; the empty well stays behind.",
                          "camera": "gentle tilt up, hold 1.5 s",
                          "key_words_hi": "एक भूल"
@@ -1326,7 +1331,8 @@
                     "https://sacred-texts.com/hin/m13/m13b035.htm",
                     "https://vedabase.io/en/library/kb/64/"
                ],
-               "care": "It was an honest mistake, so the tone is sympathy. 'युग' is story language; the texts say a long time."
+               "care": "It was an honest mistake, so the tone is sympathy. 'युग' is story language; the texts say a long time.",
+               "film": "finished"
           },
           {
                "id": "t4_61_parvati",

@@ -30,12 +30,12 @@ jobs:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "studio/storybook2d\nproductions\nfonts\nassets/music" }
+        with: { sparse-checkout: "studio/storybook2d\nproductions\nfonts\nkatha-puppet" }
       - name: Install
         timeout-minutes: 5
         run: |
           npm install --no-save --no-package-lock --prefix . playwright@1.56.1 &
-          pip install -q numpy soundfile &
+          pip install -q numpy scipy soundfile &
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
           wait
       - run: bash studio/storybook2d/build.sh "productions/$FILM" "$RUNNER_TEMP/out" film

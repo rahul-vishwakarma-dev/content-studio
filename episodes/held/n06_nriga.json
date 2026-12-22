@@ -1,0 +1,68 @@
+{
+ "id": "n06_nriga",
+ "storybook": "productions/t4_n06_nriga",
+ "title": "लाखों गाय दान कीं, फिर भी गिरगिट बना",
+ "title_en": "The King Who Became A Lizard",
+ "yt_title": "He Gave Away Lakhs Of Cows, Yet Became A Lizard 😲 | राजा नृग #shorts",
+ "summary": "King Nriga gave one cow to two people by mistake and lived in a well as a giant lizard until Krishna lifted him out.\nलाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया!",
+ "tags": [
+  "#nriga",
+  "#krishna",
+  "#bhagavatam",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "लाखों गायों का दानी राजा, कुएँ में गिरगिट बन गया!",
+   "en": "A king who gave away *lakhs of cows* became a *lizard* in a well!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "श्रीकृष्ण के बेटे उसे निकालने लगे, पर हिला न सके।",
+   "en": "Krishna's sons tried to pull it out, but could not even *move* it.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "श्रीकृष्ण ने बाएँ हाथ से उठाया, और वह राजा नृग बन गया।",
+   "en": "Krishna lifted it with his *left hand*, and it became *King Nriga*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "नृग बोले, भूल से मैंने एक ही गाय, दो लोगों को दे दी।",
+   "en": "Nriga said: by mistake I gave *one cow* to two people.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "बदले में लाख गायें भी देनी चाहीं, पर दोनों नहीं माने।",
+   "en": "I offered *a hundred thousand cows* instead, but neither agreed.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उस भूल का फल, हज़ार साल कुएँ में काटना पड़ा।",
+   "en": "For that *one mistake* he spent a *thousand years* in the well.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री कृष्णा",
+ "date": "2026-12-28",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://sacred-texts.com/hin/m13/m13b035.htm",
+ "held_reason": "New look. Waits for the Viraj voice (Rahul chose the paid ElevenLabs Starter plan, 22 Dec 2026). To post it: voice it, review it, delete this line, check date and slot, and move the file to episodes/.",
+ "cover_at": 1.0
+}
