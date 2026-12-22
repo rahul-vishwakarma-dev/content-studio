@@ -1,0 +1,1 @@
+credits: ELEVENLABS_API_KEY_2: 3219 left of 10000, tier free, status free
