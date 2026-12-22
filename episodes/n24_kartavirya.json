@@ -1,0 +1,67 @@
+{
+ "id": "n24_kartavirya",
+ "storybook": "productions/t4_n07_kartavirya",
+ "title": "रावण को किसने कैद किया था?",
+ "title_en": "The King Who Jailed Ravana",
+ "yt_title": "This King Jailed Ravana Before Rama 😲 | कार्तवीर्य अर्जुन #shorts",
+ "summary": "Before Rama, another king had jailed Ravana!\nराम से पहले, एक राजा ने रावण को कैद कर लिया था!",
+ "tags": [
+  "#ravana",
+  "#ramayana",
+  "#kartavirya",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "राम से पहले, एक राजा ने रावण को कैद कर लिया था!",
+   "en": "Before Rama, another king had *jailed* Ravana!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "हज़ार भुजाओं वाला कार्तवीर्य, नर्मदा में नहा रहा था।",
+   "en": "Kartavirya of the *thousand arms* was bathing in the Narmada.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसकी भुजाओं से नदी रुकी, और रावण की पूजा के फूल बह गए।",
+   "en": "His arms stopped the river, and Ravana's *prayer flowers* washed away.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "क्रोधित रावण लड़ने आया, और हार गया।",
+   "en": "Furious, Ravana came to fight, and *lost*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "कार्तवीर्य ने उसे बाँधकर, अपने नगर में बंद कर दिया।",
+   "en": "Kartavirya tied him up and *locked* him in his city.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "दादा पुलस्त्य ने विनती की, तब रावण छूटा, और दोनों मित्र बन गए।",
+   "en": "His grandfather Pulastya pleaded; Ravana was freed and they became *friends*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "date": "2026-12-30",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424798.html",
+ "cover_at": 1.0
+}

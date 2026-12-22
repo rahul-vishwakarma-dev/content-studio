@@ -1,0 +1,73 @@
+{
+ "id": "n45_uttanka",
+ "storybook": "productions/t4_n26_uttanka",
+ "title": "जिस पानी को ठुकराया, वह अमृत था",
+ "title_en": "He Refused Water That Was Nectar",
+ "yt_title": "He Refused Water. It Was Nectar! 😱 | उत्तंक और कृष्ण #shorts",
+ "summary": "A thirsty sage refused water, and it was nectar!\nप्यासे ऋषि ने पानी ठुकरा दिया, और वह अमृत निकला!",
+ "tags": [
+  "#krishna",
+  "#mahabharata",
+  "#uttanka",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "प्यासे ऋषि ने पानी ठुकरा दिया, और वह अमृत निकला!",
+   "en": "A thirsty sage refused water, and it was *nectar*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "कृष्ण ने उत्तंक से कहा था, मुझे याद करोगे, तो जल मिलेगा।",
+   "en": "Krishna had told Uttanka: *think of me* and you will get water.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "प्यास लगी, तो एक मैला शिकारी पानी लेकर आया।",
+   "en": "When he was thirsty, a *ragged hunter* brought some.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उत्तंक ने उसे नीचा समझा, और पानी नहीं लिया।",
+   "en": "Uttanka *looked down* on him and did not take it.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "कृष्ण बोले, वह इंद्र थे, और वह पानी अमृत था।",
+   "en": "Krishna said: that was *Indra*, and that was nectar.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर कृष्ण ने कहा, अब बादल तुम्हारी प्यास बुझाएँगे।",
+   "en": "Then Krishna said: now *clouds* will end your thirst.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "आज भी रेगिस्तान के बादल, उत्तंक मेघ कहलाते हैं।",
+   "en": "Even today, desert rain clouds are called *Uttanka's clouds*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "date": "2027-01-10",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "gold",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Uttanka",
+ "cover_at": 1.0
+}

@@ -33,7 +33,17 @@ The workflow **Colab GPU · run a render job** starts. When it ends it commits `
 | Before the fix in `look.use_gpu()` (denoise on Colab's 2-core CPU) | 41 s |
 | After (denoise on the GPU, scene kept between frames) | 1.9 s |
 
-Setup takes about 25 s. Same picture: SSIM 0.997 over the 30 encoded frames. This is a light space shot, so expect crowded sets to be slower.
+Setup takes about 25 s. Same picture: SSIM 0.997 over the 30 encoded frames. This is a light space shot.
+
+Big Head Tales (`terracotta_tomb`, 15 frames a shot, SPP 4, same code and settings, first frame left out):
+| Shot | GitHub runner (4 vCPU) | Colab T4 | One machine against one |
+|---|---|---|---|
+| 04, the army pit | 9.5 s | 3.7 s | 2.5x faster |
+| E1, the palace | 9.3 s | 2.0 s | 4.7x faster |
+
+A whole film is different: GitHub renders it on up to 16 runners at once, and the free Colab tier gives one GPU.
+So GitHub finishes a film sooner, while Colab uses far fewer Actions minutes.
+
 Two jobs with the old code were followed by a few minutes of "Active assignments: 1", which later cleared.
 
 ## Limits

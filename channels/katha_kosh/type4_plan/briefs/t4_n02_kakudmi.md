@@ -3,26 +3,26 @@
 | | |
 |---|---|
 | Video ID | `t4_n02_kakudmi` |
-| Target slot | Wed 30 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sat 26 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | King Kakudmi takes his daughter to Brahma for advice and returns to find 27 chaturyugas gone |
-| Opening hook | राजा ब्रह्मा से मिलकर लौटा, तो धरती पर युग बीत चुके थे! |
+| Opening hook | राजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए! |
 | Narrative structure | Time shock, simple errand, short wait, reveal, new world, wedding |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | राजा ब्रह्मा से मिलकर लौटा, तो धरती पर युग बीत चुके थे! | The king and his tall daughter stand at a cloud edge and look down, stunned, at a changed earth. | heaven | 3% push-in on both faces | युग बीत चुके थे |
-| 2 | 6.0 to 11.5 s | राजा ककुद्मी को बेटी रेवती के लिए योग्य वर चाहिए था। | Father and daughter over a row of painted portraits; he shakes his head at each. | court | slow pan along the portraits | रेवती |
-| 3 | 11.5 to 17.5 s | ब्रह्मलोक में गीत चल रहा था, तो वे कुछ पल रुक गए। | Brahma listens to music with closed eyes. The two wait politely at the side. | heaven | 2% push-in | कुछ पल |
-| 4 | 17.5 to 22.0 s | ब्रह्मा हँसे, इतनी देर में सत्ताईस चतुर्युग बीत गए। | Behind Brahma, 27 small suns rise and set in one arc. | heaven | still, suns move | सत्ताईस चतुर्युग |
-| 5 | 22.0 to 27.5 s | नीचे सब बदल चुका था, लोग भी छोटे हो गए थे। | On the river bank tall Revati and her father tower over small villagers and a new city. | river | slow pull-out | सब बदल चुका |
-| 6 | 27.5 to 34.0 s | वहीं रेवती का विवाह, कृष्ण के भाई बलराम से हुआ। | Balarama touches her shoulder with the plough; she comes to his height. Petals fall. | river | gentle push, hold 1.5 s | बलराम |
+| 1 | 0.0 to 4.6 s | राजा कुछ पल ब्रह्मलोक में रुका, और धरती पर युग बीत गए! | The king and his tall daughter stand at a cloud edge and look down, stunned, at a changed earth. | heaven | 3% push-in on both faces | युग बीत चुके थे |
+| 2 | 4.6 to 9.6 s | ककुद्मी अपनी बेटी रेवती के लिए, ब्रह्मा जी से वर पूछने गए थे। | Father and daughter over a row of painted portraits; he shakes his head at each. | court | slow pan along the portraits | रेवती |
+| 3 | 9.6 to 13.1 s | वहाँ संगीत चल रहा था, तो वे रुक गए। | Brahma listens to music with closed eyes. The two wait politely at the side. | heaven | 2% push-in | कुछ पल |
+| 4 | 13.1 to 16.9 s | ब्रह्मा जी हँसे, इतने में सत्ताईस चतुर्युग बीत चुके हैं। | Behind Brahma, 27 small suns rise and set in one arc. | heaven | still, suns move | सत्ताईस चतुर्युग |
+| 5 | 16.9 to 21.2 s | नीचे सब बदल चुका था, लोग भी छोटे हो गए थे। | On the river bank tall Revati and her father tower over small villagers and a new city. | river | slow pull-out | सब बदल चुका |
+| 6 | 21.2 to 28.0 s | वहीं रेवती का विवाह, कृष्ण के भाई बलराम से हुआ। | Balarama touches her shoulder with the plough; she comes to his height. Petals fall. | river | gentle push, hold 1.5 s | बलराम |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -38,10 +38,10 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
-- **revati** (to build): Revati on the queen rig at 1.35 scale: cream and gold sari, old-age jewellery.
-- **brahma** (to build): Brahma on the seated sage rig: three visible faces, white beard, cream robe, manuscript and water pot, lotus seat.
-- **balarama** (to build): Balarama on the king rig: fair skin, blue-grey cloth, wooden plough upright on the far shoulder.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **revati** (ready): Revati on the standing woman rig (`woman` in cast.js): red sari, green blouse, gold pallu, white flowers in the bun, long braid. Drawn taller than her father until Balarama's plough.
+- **brahma** (ready): Brahma on the seated sage rig: three visible faces, white beard, cream robe, manuscript and water pot, lotus seat.
+- **balarama** (ready): Balarama on the king rig: fair skin, blue-grey cloth, wooden plough upright on the far shoulder.
 
 ## Animation
 
@@ -52,14 +52,14 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
 
-- New rigs to draw for this film: king, queen, sage
-- New costumes or faces on an existing rig: revati, brahma, balarama
-- New sets: court, heaven, river
+- New rigs to draw for this film: none
+- New costumes or faces on an existing rig: none
+- New sets: river
 - Props: musicians of heaven as silhouettes, ruined and new city of Kushasthali, later Dwarka
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -77,19 +77,19 @@ Bhagavata Purana 9.3: Brahma says 27 chaturyugas have passed while they waited f
 ```bash
 # after productions/t4_n02_kakudmi/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n02_kakudmi /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n02_kakudmi out t4_n02_kakudmi 1020
+bash studio/storybook2d/build.sh productions/t4_n02_kakudmi out t4_n02_kakudmi 840
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

@@ -3,26 +3,27 @@
 | | |
 |---|---|
 | Video ID | `t4_n09_agastya` |
-| Target slot | Mon 11 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Wed 23 Dec 2026, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | Agastya drinks the ocean to expose demons hiding in it, and cannot give it back |
 | Opening hook | एक ऋषि ने पूरा समुद्र पी लिया, और फिर लौटा नहीं पाए! |
 | Narrative structure | Impossible act, hidden enemy, plea, drinking, twist |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 33 s, 77 words, 7 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | एक ऋषि ने पूरा समुद्र पी लिया, और फिर लौटा नहीं पाए! | Agastya, short and broad, 40% of frame, tips the whole sea from his cupped hands. | ocean | 3% push-in | पूरा समुद्र |
-| 2 | 6.0 to 12.0 s | कालेय राक्षस दिन में समुद्र में छिपते, रात को ऋषियों को मारते। | Ember eyes sink under moonlit waves; a hut lamp goes out on the shore. | ocean | slow tilt down below water | समुद्र में छिपते |
-| 3 | 12.0 to 15.5 s | हारे हुए देवता, अगस्त्य के पास पहुँचे। | Tall gods bend low before the small sage by his fire. | hermitage | 2% push-in | अगस्त्य |
-| 4 | 15.5 to 20.5 s | अगस्त्य ने समुद्र को हथेली में भरा, और पी गए। | Wave strips fold inward one by one into his palm. | ocean | still, waves shrink | हथेली में |
-| 5 | 20.5 to 26.5 s | सूखे तल पर राक्षस दिख गए, और देवताओं ने उन्हें हरा दिया। | Bare sea bed; asura silhouettes frozen in sudden light, gods advance. | ocean | slow pan over the bed | राक्षस दिख गए |
-| 6 | 26.5 to 34.0 s | देवता बोले, अब जल लौटा दीजिए। ऋषि बोले, वह तो पच गया! | The gods stare; Agastya pats his belly, a calm half smile. | ocean | slow pull-out, hold 1.5 s | पच गया |
+| 1 | 0.0 to 4.6 s | एक ऋषि ने पूरा समुद्र पी लिया, और फिर लौटा नहीं पाए! | Agastya, short and broad, 40% of frame, tips the whole sea from his cupped hands. | ocean | 3% push-in | पूरा समुद्र |
+| 2 | 4.6 to 9.2 s | कालेय राक्षस दिन में समुद्र में छिपते, रात को ऋषियों को मारते। | Ember eyes sink under moonlit waves; a hut lamp goes out on the shore. | ocean | slow tilt down below water | समुद्र में छिपते |
+| 3 | 9.2 to 11.9 s | हारे हुए देवता, अगस्त्य के पास पहुँचे। | Tall gods bend low before the small sage by his fire. | hermitage | 2% push-in | अगस्त्य |
+| 4 | 11.9 to 15.8 s | अगस्त्य ने समुद्र को हथेली में भरा, और पी गए। | Wave strips fold inward one by one into his palm. | ocean | still, waves shrink | हथेली में |
+| 5 | 15.8 to 20.4 s | सूखे तल पर राक्षस दिख गए, और देवताओं ने उन्हें हरा दिया। | Bare sea bed; asura silhouettes frozen in sudden light, gods advance. | ocean | slow pan over the bed | राक्षस दिख गए |
+| 6 | 20.4 to 25.0 s | देवता बोले, अब जल लौटा दीजिए। ऋषि बोले, वह तो पच गया! | The gods stare; Agastya pats his belly, a calm half smile. | ocean | slow pull-out, hold 1.5 s | पच गया |
+| 7 | 25.0 to 32.6 s | बरसों बाद गंगा जी धरती पर उतरीं, और समुद्र फिर भर गया। | Ganga pours from the sky, the bare bed fills with waves, the fish swim again. | ocean | slow pull-out, then hold | गंगा जी |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -37,9 +38,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
-- **asuras** (to build): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
-- **indra** (to build): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **asuras** (ready): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
+- **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
 
 ## Animation
 
@@ -50,7 +51,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
@@ -75,19 +76,19 @@ Mahabharata, Vana Parva 105 (Ganguli): Agastya drinks the ocean, the gods slay t
 ```bash
 # after productions/t4_n09_agastya/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n09_agastya /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n09_agastya out t4_n09_agastya 1020
+bash studio/storybook2d/build.sh productions/t4_n09_agastya out t4_n09_agastya 978
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

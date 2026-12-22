@@ -70,6 +70,10 @@ def slot_dt(e):
 
 
 def main():
+    # Off since 22 Dec 2026: this writes stories for the old 2D puppet look, which Rahul retired. New films come from
+    # channels/katha_kosh/type4_plan. It also used up the free AI quota Kabhi Socha needs. KK_OLD_LOOK_REFILL=1 turns it on.
+    if os.environ.get("KK_OLD_LOOK_REFILL") != "1":
+        print("old-look story refill is off (new-look films come from the type4 plan)"); return
     min_days = float(sys.argv[sys.argv.index("--min-days") + 1]) if "--min-days" in sys.argv else 4
     batch = int(sys.argv[sys.argv.index("--batch") + 1]) if "--batch" in sys.argv else 6
     eps = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))]
@@ -90,7 +94,11 @@ def main():
 
 def unpark_if_needed(parked, hours=36):
     """Never let a slot go empty: if the AI refill could not write enough new stories, bring back parked
-    (older, well-known-story) episodes for the next slots. Better a famous story than no post."""
+    (older, well-known-story) episodes for the next slots. Better a famous story than no post.
+    Off since 22 Dec 2026: those stories are being remade in the storybook look, and a slot waits rather than post
+    without the Viraj voice (Rahul). KK_UNPARK=1 turns it on again."""
+    if os.environ.get("KK_UNPARK") != "1":
+        return
     eps = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.json")))]
     now = datetime.datetime.now(IST)
     soon = [e for e in eps if now < slot_dt(e) <= now + datetime.timedelta(hours=hours)]

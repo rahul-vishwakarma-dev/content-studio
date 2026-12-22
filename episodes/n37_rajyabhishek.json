@@ -1,0 +1,67 @@
+{
+ "id": "n37_rajyabhishek",
+ "storybook": "productions/t4_62_rajyabhishek",
+ "title": "राम के अभिषेक का जल कहाँ से आया?",
+ "title_en": "Water From Four Seas for Rama",
+ "yt_title": "Water From 4 Seas for Rama 🌊 | राम का राज्याभिषेक #shorts",
+ "summary": "For Rama's crowning, vanaras brought water from all four seas!\nराम के राज्याभिषेक के लिए, वानर चारों समुद्रों का जल लाए थे!",
+ "tags": [
+  "#ramayana",
+  "#ram",
+  "#ayodhya",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "राम के राज्याभिषेक के लिए, वानर चारों समुद्रों का जल लाए थे!",
+   "en": "For Rama's crowning, vanaras brought water from *all four seas*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "सुग्रीव ने सोने के घड़े दिए, कहा, सुबह से पहले लौटना।",
+   "en": "Sugriva gave them golden pots: be back *before dawn*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "सुषेण पूरब गए, ऋषभ दक्षिण, गवय पश्चिम, और नल उत्तर।",
+   "en": "Sushena went east, Rishabha south, Gavaya west, *Nala* north.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "और पाँच सौ नदियों का जल भी लाया गया।",
+   "en": "Water from *five hundred rivers* was brought too.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "भोर हुई, और सारे घड़े अयोध्या पहुँच गए।",
+   "en": "Dawn broke, and every pot had *reached Ayodhya*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसी जल से वशिष्ठ ने राम और सीता का अभिषेक किया।",
+   "en": "With that water, Vashishtha *anointed* Rama and Sita.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "राजा रामचंद्र की जय",
+ "date": "2027-01-06",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "gold",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://sanskritdocuments.org/sites/valmikiramayan/yuddha/sarga128/yuddha_128_prose.htm",
+ "cover_at": 1.0
+}

@@ -7,3 +7,5 @@ katha-puppet/public/mix.wav
 katha-puppet/public/props.json
 /out/
 .env
+/node_modules/
+productions/*/voice/mix.m4a

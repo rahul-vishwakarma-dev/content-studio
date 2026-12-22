@@ -1,0 +1,67 @@
+{
+ "id": "n23_neelkanth",
+ "storybook": "productions/t4_49_neelkanth",
+ "title": "साँप-बिच्छू में ज़हर कहाँ से आया?",
+ "title_en": "Where Snakes Got Their Venom",
+ "yt_title": "Where Did Snakes Get Venom? 🐍 | नीलकंठ महादेव #shorts",
+ "summary": "The Puranas say snake venom fell from Shiva's palm!\nपुराण कहते हैं, साँप बिच्छू में ज़हर, शिव जी की हथेली से गिरा था!",
+ "tags": [
+  "#mahadev",
+  "#neelkanth",
+  "#shiva",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "पुराण कहते हैं, साँप बिच्छू में ज़हर, शिव जी की हथेली से गिरा था!",
+   "en": "The Puranas say snake *venom* fell from Shiva's palm!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "समुद्र मंथन में, अमृत से पहले हलाहल विष निकला।",
+   "en": "When the ocean was churned, *poison* came out before the nectar.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "संसार जलने लगा, तो सब शिव जी की शरण में आए।",
+   "en": "The world began to burn, and all ran to *Shiva*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "शिव जी ने सारा विष, हथेली में लेकर पी लिया।",
+   "en": "Shiva took all of it in his palm and *drank* it.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "जो बूँदें गिरीं, उन्हें साँप, बिच्छू और कुछ पौधों ने पी लिया।",
+   "en": "Snakes, scorpions and some plants drank the *drops* that fell.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "विष से कंठ नीला हुआ, संसार बचा, और महादेव नीलकंठ कहलाए।",
+   "en": "His throat turned blue, the world was saved: *Neelkanth*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "हर हर महादेव",
+ "date": "2026-12-30",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://vedabase.io/en/library/sb/8/7/46/",
+ "cover_at": 1.0
+}

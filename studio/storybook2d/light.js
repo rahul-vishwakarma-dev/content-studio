@@ -59,7 +59,7 @@ export class Grade {
     c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.13; c.drawImage(this.grain[Math.floor(f / 2) % 4], 0, 0, W, H); c.restore();
   }
 }
-/** Narrative caption. words: [text, key?]. The whole phrase is readable at once; words brighten in turn. `veil` darkens the art behind. */
+/** Narrative caption. words: [text, key?]. `times` gives each word its spoken second. The whole phrase is readable at once; words brighten in turn. `veil` darkens the art behind. */
 /** Blurred silhouette of a puppet, multiplied over the set: cast shadows and the looming shadow. */
 let silA, silB; export function silhouette(ctx, S, view, fn, { alpha = 0.6, blur = 5, col = '#0d0b10', fade } = {}) {
   if (alpha <= 0.002) return; silA ||= canvas(W / 2, H / 2); silB ||= canvas(W / 2, H / 2); const x = silA.getContext('2d'), y = silB.getContext('2d');
@@ -69,14 +69,15 @@ let silA, silB; export function silhouette(ctx, S, view, fn, { alpha = 0.6, blur
   y.clearRect(0, 0, silB.width, silB.height); y.filter = `blur(${blur}px)`; y.drawImage(silA, 0, 0); y.filter = 'none';
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = alpha; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(silB, 0, 0, W, H); ctx.restore();
 }
-export function caption(c, t, { words, t0, t1, y, size = 26, hold = false, per = 0.13, pre = 0.12, veil = 0.36, cutIn = false, cutOut = false }) {
+export function caption(c, t, { words, t0, t1, y, size = 26, hold = false, per = 0.13, pre = 0.12, veil = 0.36, cutIn = false, cutOut = false, font = 'Cinzel', weight = 700, track = 0.055, times }) {
   if (t < t0 - 1e-6 || (t >= t1 - 1e-6 && !hold)) return;
   const fade = (cutIn ? 1 : ss(t0 - pre, t0 + 0.16, t)) * (hold || cutOut ? 1 : 1 - ss(t1 - 0.16, t1, t)); // cutIn/cutOut: full strength right up to a shot change
-  c.save(); c.font = `700 ${size}px Cinzel`; c.letterSpacing = `${size * 0.055}px`; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.save(); c.font = `${weight} ${size}px "${font}"`; c.letterSpacing = `${size * track}px`; // Devanagari needs track 0, or the headline breaks
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   const gap = size * 0.4, ws = words.map(w => c.measureText(w[0]).width); let x = (W - ws.reduce((a, b) => a + b, 0) - gap * (words.length - 1)) / 2;
   { c.save(); c.globalAlpha = fade * veil; c.translate(W / 2, y - size * 0.35); c.scale(1, 0.27); const R = 290, g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, 'rgba(9,11,15,1)'); g.addColorStop(0.55, 'rgba(9,11,15,.72)'); g.addColorStop(1, 'rgba(9,11,15,0)'); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore(); }
   words.forEach(([txt, key], i) => {
-    const on = ss(t0 + i * per, t0 + i * per + 0.2, t), col = key ? [122, 208, 197] : [250, 243, 226], m = col.map(v => Math.round(lerp(v * 0.93, v, on)));
+    const ts = times ? times[i] : t0 + i * per, on = ss(ts - 0.04, ts + 0.16, t), col = key ? [122, 208, 197] : [250, 243, 226], m = col.map(v => Math.round(lerp(v * (times ? 0.88 : 0.93), v, on)));
     c.globalAlpha = fade * lerp(0.9, 1, on); c.shadowColor = 'rgba(8,6,4,.95)'; c.shadowBlur = 9; c.shadowOffsetY = 3;
     c.lineWidth = 2.4; c.lineJoin = 'round'; c.strokeStyle = 'rgba(16,12,8,.75)'; c.strokeText(txt, x, y); c.shadowColor = 'transparent';
     c.fillStyle = `rgb(${m})`; c.fillText(txt, x, y); x += ws[i] + gap;

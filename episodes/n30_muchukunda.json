@@ -1,0 +1,73 @@
+{
+ "id": "n30_muchukunda",
+ "storybook": "productions/t4_n11_muchukunda",
+ "title": "जिसे जगाया, वही भस्म",
+ "title_en": "The King Nobody Dared Wake",
+ "yt_title": "Wake This King and You Burn 🔥 | मुचुकुंद और कृष्ण #shorts",
+ "summary": "Whoever woke this sleeping king turned to ash!\nइस सोते हुए राजा को जो जगाता, वह भस्म हो जाता!",
+ "tags": [
+  "#krishna",
+  "#muchukunda",
+  "#bhagavatam",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "इस सोते हुए राजा को जो जगाता, वह भस्म हो जाता!",
+   "en": "Whoever woke this sleeping king turned to *ash*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "मुचुकुंद ने देवताओं के लिए युद्ध किया, और वरदान में नींद माँगी।",
+   "en": "Muchukunda fought for the gods and asked for *sleep* as his boon.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "युगों बाद, कालयवन कृष्ण को मारने दौड़ा।",
+   "en": "Ages later, Kalayavana chased *Krishna*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "कहते हैं, कृष्ण ने गुफा में अपना पीतांबर उसे ओढ़ा दिया।",
+   "en": "They say Krishna laid his *yellow shawl* on him in a cave.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "कालयवन ने कृष्ण समझकर ठोकर मारी, राजा की आँख खुली।",
+   "en": "Kalayavana took him for Krishna and *kicked*. The king's eyes opened.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "एक नज़र, और कालयवन राख।",
+   "en": "One look, and Kalayavana was *ash*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "सामने कृष्ण खड़े थे, मुचुकुंद को भगवान के दर्शन हो गए।",
+   "en": "Krishna stood before him: Muchukunda had *seen God*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री कृष्ण",
+ "date": "2027-01-02",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "night",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Muchukunda",
+ "cover_at": 1.0
+}

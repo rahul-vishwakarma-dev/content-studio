@@ -1,0 +1,73 @@
+{
+ "id": "n44_mudgala",
+ "storybook": "productions/t4_n25_mudgala",
+ "title": "जिन्होंने स्वर्ग जाने से मना किया",
+ "title_en": "The Sage Who Said No to Heaven",
+ "yt_title": "He Said NO to Heaven 😲 | ऋषि मुद्गल की कथा #shorts",
+ "summary": "Heaven's chariot came for sage Mudgala, and he refused!\nस्वर्ग का विमान लेने आया, और ऋषि मुद्गल ने मना कर दिया!",
+ "tags": [
+  "#mahabharata",
+  "#heaven",
+  "#moksha",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "स्वर्ग का विमान लेने आया, और ऋषि मुद्गल ने मना कर दिया!",
+   "en": "Heaven's chariot came for sage Mudgala, and he *refused*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "वे खेत में गिरे दाने चुनकर जीते, और पहले अतिथि को खिलाते।",
+   "en": "He lived on *fallen grain*, and fed guests first.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "दुर्वासा बार बार सब खा गए, पर मुद्गल को क्रोध नहीं आया।",
+   "en": "Durvasa ate it all again and again, but he was *never angry*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "तब देवदूत बोला, चलिए, स्वर्ग आपका है।",
+   "en": "A messenger of the gods said: come, *heaven* is yours.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "मुद्गल ने पूछा, वहाँ कोई दोष भी है?",
+   "en": "Mudgala asked: is there any *fault* in it?",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "दूत बोला, पुण्य खत्म होते ही, वहाँ से गिरना पड़ता है।",
+   "en": "He said: when your merit runs out, you *fall*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "मुद्गल ने विमान लौटाया, और ध्यान से मोक्ष पा लिया।",
+   "en": "Mudgala sent the chariot back and found *final freedom*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "हरि ॐ",
+ "date": "2027-01-09",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://mahabharata-online.github.io/3/258.html",
+ "cover_at": 1.0
+}

@@ -1,10 +1,10 @@
 name: "Render ahead · stock ready videos in R2"
 run-name: "Render ahead · ${{ inputs.channel || 'scheduled' }}"
 # Renders upcoming episodes ahead of their slot on free GitHub runners (the repo is public) and keeps them in the R2 bucket
-# (stock/<channel>/<episode>/). The posting workflows (daily.yml, kabhi_socha.yml) use a stocked video when its key still
+# (stock/<channel>/<episode>/, names explained in studio/stock.py). The posting workflows (daily.yml, kabhi_socha.yml) use a stocked video when its key still
 # matches the episode, so a post only uploads; if nothing is stocked they render as before. See studio/stock.py.
-#   Kabhi Socha  KS_STOCK_DAYS (default 14) days ahead, 1 Short a run (spreads the free Cloudflare/Gemini image quota over the day)
-#   Katha Kosh   KK_STOCK_DAYS (default 5) days ahead, 3 reels a run at most (only scripts the nightly optimiser finished)
+#   Kabhi Socha  KS_STOCK_DAYS (30) days ahead, 1 Short a run (spreads the free Cloudflare/Gemini image quota over the day)
+#   Katha Kosh   KK_STOCK_DAYS (default 10) days ahead, 3 reels a run at most (storybook films, or scripts the nightly optimiser finished)
 # Voice is cached in assets/voice and committed, so a re-render never pays ElevenLabs twice. Keys: the shared pool (studio/keys.py).
 # Big Head Tales already renders ahead in big_head_tales_render.yml (READY films -> stocked publish branches).
 on:
@@ -16,7 +16,7 @@ on:
         description: "Channel to stock"
         type: choice
         default: both
-        options: [both, kabhi-socha, katha-kosh, list]
+        options: [both, kabhi-socha, katha-kosh, list, tidy]
       max:
         description: "Most videos to render this run (0 = default)"
         default: "0"
@@ -25,9 +25,9 @@ permissions: { contents: write }
 jobs:
   list:
     name: What is stocked
-    if: inputs.channel == 'list'
+    if: inputs.channel == 'list' || inputs.channel == 'tidy'   # tidy = give old-style files their full names first
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -35,7 +35,15 @@ jobs:
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q boto3 && python -m studio.stock list | tee -a "$GITHUB_STEP_SUMMARY"
+        with: { ref: main }   # the queue as it is now, not as it was when the run was started
+      - run: pip install -q boto3
+      - name: Rename old-style files
+        if: inputs.channel == 'tidy'
+        run: python -u -m studio.stock tidy
+      - name: List the bucket
+        run: |
+          set -o pipefail
+          python -u -m studio.stock list | tee -a "$GITHUB_STEP_SUMMARY"
 
   kabhi-socha:
     name: Kabhi Socha stock
@@ -44,6 +52,7 @@ jobs:
     timeout-minutes: 110
     concurrency: { group: stock-kabhi-socha, cancel-in-progress: false }
     env:
+      KEYS_ELEVENLABS: ELEVENLABS_API_KEY_2   # the key with the paid plan; no other key is used
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
       ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
@@ -59,7 +68,8 @@ jobs:
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
-      KS_STOCK_DAYS: ${{ vars.KS_STOCK_DAYS || '14' }}
+      KS_STOCK_DAYS: '30'   # 30 days at two a day (Rahul, 22 Dec 2026)
+      KS_VOICE_BUDGET: '8000'   # ElevenLabs credits per 30 days for rendering ahead
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -96,6 +106,7 @@ jobs:
     timeout-minutes: 100
     concurrency: { group: stock-katha-kosh, cancel-in-progress: false }
     env:
+      KEYS_ELEVENLABS: ELEVENLABS_API_KEY_2   # the key with the paid plan; no other key is used
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
       ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
@@ -110,7 +121,7 @@ jobs:
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
-      KK_STOCK_DAYS: ${{ vars.KK_STOCK_DAYS || '5' }}
+      KK_STOCK_DAYS: ${{ vars.KK_STOCK_DAYS || '10' }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

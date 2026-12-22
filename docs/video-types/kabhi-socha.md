@@ -80,7 +80,7 @@ Needs `GEMINI_API_KEY` and the Cloudflare keys from GitHub Secrets, so a full re
 
 ## 16. Audio workflow
 - One continuous voice take for the whole script; scene cuts come from the word timings.
-- ElevenLabs Turbo v2.5, speed 1.05, voice by mood: energetic `FmBhnvP58BK0vz65OOj7`, mystery `K24eC7JpUgk8zMtQYrpV`, curious `pHG3exaXQt8bmTWbaVOs`; backup `3AMU7jXQuQa3oRvRqUmb`, then the free Edge voice `hi-IN-MadhurNeural`.
+- ElevenLabs Turbo v2.5, speed 1.05, voice by mood: energetic `FmBhnvP58BK0vz65OOj7`, mystery `K24eC7JpUgk8zMtQYrpV`, curious `pHG3exaXQt8bmTWbaVOs`. No other voice stands in since 22 Dec 2026: the Short waits. Only `ELEVENLABS_API_KEY_2` (Starter) is used.
 - Light marimba-like pluck at 96 bpm with a soft pad and a quiet air swish on cuts. No kick drum, no heavy bass. −14 LUFS, true peak −1.5 dB.
 
 ## 17. Reusable production prompts
@@ -118,7 +118,7 @@ Needs `GEMINI_API_KEY` and the Cloudflare keys from GitHub Secrets, so a full re
 | Queue empty (5 to 9 Dec) | Keep topics ahead; the refill job runs every 4 hours |
 
 ## 20. Known technical limitations
-Free picture and checking quotas limit output to about one video a day, although two slots exist (1 PM and 7 PM IST). Photos are still, so real motion is not possible. Small details can be wrong in generated pictures.
+Two slots a day: 2 PM and 7 PM IST. Zernio posts both once Kabhi Socha's YouTube is connected there; until then Buffer's free plan posts only the 2 PM one. Free picture and checking quotas limit how many videos can be made ahead in a day. Photos are still, so real motion is not possible. Small details can be wrong in generated pictures.
 
 ## 21. Approved versus experimental decisions
 | Decision | Status |

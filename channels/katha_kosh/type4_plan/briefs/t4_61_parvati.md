@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | Video ID | `t4_61_parvati` |
-| Target slot | Mon 18 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Mon 28 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `61_shiv_parvati` |
 | Core topic and summary | Shiva visits Parvati in disguise and insults himself to test her |
 | Opening hook | शिव जी एक बार, अपनी ही बुराई करने पहुँच गए! |
 | Narrative structure | Playful paradox, setting, insults, anger, reveal |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 64 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 32 s, 75 words, 7 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,13 @@ The test was one line of the old script. It is the only scene with dialogue and 
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | शिव जी एक बार, अपनी ही बुराई करने पहुँच गए! | An old brahmin leans on his staff, sly eyes. His shadow on the snow wears a crescent and trident. | mountain | 3% push-in from man to shadow | अपनी ही बुराई |
-| 2 | 5.0 to 10.0 s | पार्वती उन्हें पाने के लिए कठोर तप कर रही थीं। | Parvati sits perfectly still, snow on her shoulders, one lamp in front. | mountain | 2% push-in | कठोर तप |
-| 3 | 10.0 to 17.0 s | बूढ़ा बोला, वह तो भस्म लगाता है, साँप पहनता है, घर भी नहीं है। | He counts on his fingers. Each item appears as a small painted sign in the mist. | mountain | slow pan along the signs | भस्म, साँप |
-| 4 | 17.0 to 22.0 s | पार्वती क्रोधित हुईं, शिव की निंदा सुनना भी पाप है। | She stands, turns away and raises a palm to stop him. Her attendant steps in. | mountain | still frame, cloth moves | निंदा |
-| 5 | 22.0 to 26.5 s | वह जाने लगीं, तो बूढ़े ने रास्ता रोक लिया। | The staff in his hand slowly becomes a trident. | mountain | push to the staff | रास्ता रोक लिया |
-| 6 | 26.5 to 33.5 s | सामने स्वयं शिव खड़े थे, बोले, अब मुझे छोड़कर कहाँ जाओगी? | Shiva, large and gentle, moonlight and warm halo together. Parvati looks up; the snow stops. | mountain | slow pull-out, hold 1.5 s | स्वयं शिव |
+| 1 | 0.0 to 3.8 s | शिव जी एक बार, अपनी ही बुराई करने पहुँच गए! | An old brahmin leans on his staff, sly eyes. His shadow on the snow wears a crescent and trident. | mountain | 3% push-in from man to shadow | अपनी ही बुराई |
+| 2 | 3.8 to 7.7 s | पार्वती उन्हें पाने के लिए कठोर तप कर रही थीं। | Parvati sits perfectly still, snow on her shoulders, one lamp in front. | mountain | 2% push-in | कठोर तप |
+| 3 | 7.7 to 13.1 s | बूढ़ा बोला, वह तो भस्म लगाता है, साँप पहनता है, घर भी नहीं है। | He counts on his fingers. Each item appears as a small painted sign in the mist. | mountain | slow pan along the signs | भस्म, साँप |
+| 4 | 13.1 to 16.9 s | पार्वती क्रोधित हुईं, शिव की निंदा सुनना भी पाप है। | She stands, turns away and raises a palm to stop him. Her attendant steps in. | mountain | still frame, cloth moves | निंदा |
+| 5 | 16.9 to 20.4 s | वह जाने लगीं, तो बूढ़े ने रास्ता रोक लिया। | The staff in his hand slowly becomes a trident. | mountain | push to the staff | रास्ता रोक लिया |
+| 6 | 20.4 to 24.6 s | सामने स्वयं शिव खड़े थे, बोले, अब मुझे छोड़कर कहाँ जाओगी? | Shiva, large and gentle, moonlight and warm halo together. Parvati looks up; the snow stops. | mountain | slow pull-out, hold 1.5 s | स्वयं शिव |
+| 7 | 24.6 to 31.8 s | पार्वती जी का तप सफल हुआ, और दोनों का विवाह हुआ। | Shiva and Parvati together before the snow peaks. | mountain | slow pull-out, then hold | विवाह |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -40,7 +41,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **shiva** (to build): Shiva: ash-grey blue skin, tiger cloth, crescent, matted hair, snake as a quiet ornament, trident planted upright beside him. Large and dominant in frame.
 - **parvati** (to build): Parvati on the queen rig: leaf-green and ochre sari, flowers in the hair, simple forest ornaments.
 - **devotee** (ready): Kneeling woman, sari #a63a35, blouse #47744e, long braid. Reused as mother or attendant when seated.
@@ -54,14 +55,14 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
 
-- New rigs to draw for this film: none
-- New costumes or faces on an existing rig: none
-- New sets: none
+- New rigs to draw for this film: shiva
+- New costumes or faces on an existing rig: parvati
+- New sets: mountain
 - Props: water pot and umbrella of the disguised brahmin
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -79,19 +80,19 @@ Shiva Purana, Parvati-khanda 26 to 28: Shiva as a brahmin student or elder criti
 ```bash
 # after productions/t4_61_parvati/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_61_parvati /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_61_parvati out t4_61_parvati 1005
+bash studio/storybook2d/build.sh productions/t4_61_parvati out t4_61_parvati 955
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

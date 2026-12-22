@@ -1,0 +1,67 @@
+{
+ "id": "n25_ram_naam",
+ "storybook": "productions/t4_58_ram_naam",
+ "title": "जब हनुमान श्री राम के सामने खड़े हो गए",
+ "title_en": "When Hanuman Stood Against Rama",
+ "yt_title": "Hanuman Stood Against Rama?! 😲 | राम नाम की महिमा #shorts",
+ "summary": "Hanuman stood up against his own Lord Rama!\nहनुमान जी, अपने ही प्रभु राम के सामने खड़े हो गए!",
+ "tags": [
+  "#hanuman",
+  "#ram",
+  "#ramnaam",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "हनुमान जी, अपने ही प्रभु राम के सामने खड़े हो गए!",
+   "en": "Hanuman stood up *against* his own Lord Rama!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "कहते हैं, एक राजा से ऋषि का अपमान हुआ, राम ने दंड का वचन दिया।",
+   "en": "They say a king insulted a sage, and Rama *promised* to punish him.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "राजा ने हनुमान जी से रक्षा माँगी, पर राम का नाम नहीं बताया।",
+   "en": "The king asked Hanuman for shelter, but *hid* Rama's name.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "हनुमान जी ने गदा नहीं उठाई, बस राम नाम जपा।",
+   "en": "Hanuman did not lift his mace. He only chanted *Ram's name*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "राम के बाण, उस नाम के आगे रुक गए।",
+   "en": "Rama's arrows *stopped* before that name.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "ऋषि ने राजा को क्षमा किया, तभी से कहते हैं, राम से बड़ा राम का नाम।",
+   "en": "The sage forgave the king. Since then: greater than Rama is *his name*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "date": "2026-12-31",
+ "slot": "am",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://en.wikipedia.org/wiki/Sri_Ramanjaneya_Yuddham",
+ "cover_at": 1.0
+}

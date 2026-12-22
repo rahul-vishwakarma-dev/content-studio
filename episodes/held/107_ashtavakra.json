@@ -1,0 +1,98 @@
+{
+ "id": "107_ashtavakra",
+ "title": "अष्टावक्र",
+ "title_en": "Cursed in His Mother's Womb",
+ "subtitle": "आठ जगह से टेढ़ा",
+ "hook_en": "CURSED BEFORE HE WAS *BORN*",
+ "yt_title": "Cursed Before He Was Born 😲 | अष्टावक्र #shorts",
+ "summary": "A father cursed his son still in the womb.\nएक बच्चे को, माँ के गर्भ में ही, पिता ने श्राप दे दिया!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "tags": [
+  "#ashtavakra",
+  "#janak",
+  "#mahabharata",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "rishi",
+ "segments": [
+  {
+   "text": "एक बच्चे को, माँ के गर्भ में ही, पिता ने श्राप दे दिया!",
+   "en": "A father *cursed* his son still in the *womb*.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "angry"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "गर्भ में ही बालक ने, पिता कहोड़ के वेद पाठ की गलती बता दी।",
+   "en": "The unborn child corrected his father's *Veda* recitation.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "rishi",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "पिता के श्राप से, बालक आठ जगह से टेढ़ा पैदा हुआ, नाम पड़ा अष्टावक्र।",
+   "en": "He was born bent in *eight* places: *Ashtavakra*.",
+   "bg": "forest",
+   "cast": [
+    {
+     "who": "child",
+     "action": "sad"
+    }
+   ]
+  },
+  {
+   "text": "बचपन में ही, उसने राजा जनक की सभा में, विद्वान वंदी को हरा दिया।",
+   "en": "As a boy, he beat scholar *Vandin* in King Janak's court.",
+   "bg": "palace",
+   "cast": [
+    {
+     "who": "child",
+     "pos": "left",
+     "action": "talk"
+    },
+    {
+     "who": "king",
+     "pos": "right",
+     "action": "listen"
+    }
+   ]
+  },
+  {
+   "text": "पिता मुक्त हुए, और समंगा नदी में स्नान से, उसके अंग ठीक हो गए।",
+   "en": "His father was freed, and the *Samanga* river healed him.",
+   "bg": "river",
+   "cast": [
+    {
+     "who": "child",
+     "action": "bless"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री हरि",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2027-01-07",
+ "slot": "pm",
+ "opt": 1,
+ "hand_checked": "2026-12-17",
+ "theme": "एक श्राप",
+ "moved_reason": "Moved on 22 Dec 2026, from 23 Dec, 7 PM: Rahul wants the Viraj voice in every post. This reel had only a stand-in voice, and the ElevenLabs plan was still free.",
+ "held_reason": "Old 2D puppet look. Rahul (22 Dec 2026): no old-look videos kept for future posts, only the new storybook look. The story stays here as a base for its new-look film."
+}

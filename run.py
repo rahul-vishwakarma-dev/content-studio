@@ -94,7 +94,7 @@ def wanted_platforms():
     return ps
 
 
-NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
+NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "buffer": "BUFFER_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
          "telegram": "TELEGRAM_BOT_TOKEN", "threads": "THREADS_ACCESS_TOKEN"}
 
 
@@ -103,7 +103,7 @@ def configured(prov):
 
 
 def providers_for(plat):
-    default = {"instagram": "meta,upload-post,zernio", "youtube": "zernio,upload-post",
+    default = {"instagram": "buffer,meta,upload-post,zernio", "youtube": "zernio,upload-post",
                "telegram": "telegram", "threads": "threads"}[plat]
     env = {"instagram": "KK_IG_PROVIDERS", "youtube": "KK_YT_PROVIDERS",
            "telegram": "KK_TG_PROVIDERS", "threads": "KK_TH_PROVIDERS"}[plat]
@@ -184,8 +184,27 @@ def spaced(st, plat):
     return all(abs((now - t).total_seconds()) >= gap * 3600 for t in ts)
 
 
+def public_link(ep, mp4):
+    """A public https address of the reel, for services that fetch the video themselves."""
+    try:
+        from studio import stock   # R2: the address stays valid until 2 days after the slot, so Buffer can fetch it any time
+        key = stock_key(ep); m = stock.ready(STOCK_CH, ep["id"], key)
+        if not m and stock.can_write():
+            files = {n: f for n, f in stock_files(os.path.join(ROOT, "build", ep["id"]), mp4).items() if os.path.exists(f)}
+            stock.put(STOCK_CH, ep["id"], key, files, slot=slot_dt(ep).isoformat(), title=ep["title"], voice="eleven")
+            m = stock.ready(STOCK_CH, ep["id"], key)
+        if m: return stock.url(STOCK_CH, ep["id"], "video.mp4", m)
+    except Exception as ex:
+        print("  R2 link unavailable:", str(ex)[:160])
+    if os.environ.get("MEDIA_REPO_TOKEN"):
+        from kk import media_host
+        return media_host.public_url(ep, mp4)
+    from kk import temp_host
+    return temp_host.public_url(mp4)
+
+
 LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "20")))   # GitHub runs come up to ~14 h apart; 20 h gives every slot 2+ chances
-SCHEDULERS = ("zernio",)   # providers that can publish at an exact future time
+SCHEDULERS = ("zernio", "buffer")   # providers that can publish at an exact future time
 
 
 def ahead(ep):
@@ -290,6 +309,8 @@ def main():
         work_list = [(e, m) for e, m in due_work(st) if e["id"] not in tried]
         if not work_list: break
         ep, platforms = work_list[0]; tried.add(ep["id"])
+        if not viraj_ready(ep, st):
+            print(f"::warning::{ep['id']}: no Viraj voice (needs a paid ElevenLabs plan), so it is not posted"); continue
         done, hard_fail = do_episode(ep, platforms, st, a)
         posted += len(done); failed += hard_fail
         if a.dry_run: break
@@ -307,11 +328,11 @@ def do_episode(ep, platforms, st, a):
     puppet = os.environ.get("KK_LOOK", "puppet") == "puppet" and not ep.get("prebuilt")
     if ep.get("prebuilt") and not a.stills:
         out = os.path.join(ROOT, ep["prebuilt"])
-    elif puppet and not a.dry_run and a.stills is None and stock_fetch(ep, work, out):
-        print("Look: 2D puppet (rendered ahead, from R2)")
+    elif puppet and not a.dry_run and a.stills is None and stock_fetch(ep, work, out, None if st.get(ep["id"], {}).get("platforms") else "eleven"):
+        print(f"Look: {look_name(ep)} (rendered ahead, from R2)")
     elif puppet:
-        render_puppet(ep, work, out)
-        print("Look: 2D puppet")
+        render_reel(ep, work, out)
+        print("Look:", look_name(ep))
     else:
         models = os.environ.get("KK_MODELS", os.path.join(ROOT, "models"))
         fresh = now_ist() - slot_dt(ep) < datetime.timedelta(hours=6)
@@ -373,6 +394,9 @@ def do_episode(ep, platforms, st, a):
                     from kk import zernio
                     zernio.publish(ep, out, plat, cap, cover=covers[0] if plat == "instagram" else covers[1],
                                    scheduled_for=slot_dt(ep) if early else None)
+                elif prov == "buffer" and plat == "instagram":   # Buffer's third free channel; leaves a Zernio seat for Kabhi Socha
+                    from kk import buffer
+                    buffer.publish_instagram(public_link(ep, out), cap, channel="kath", due_at=slot_dt(ep) if early else None)
                 elif prov == "meta" and plat == "instagram":
                     from kk import meta
                     meta.publish(ep, out, cap)
@@ -432,14 +456,50 @@ def render_puppet(ep, work, out):
     bg.save(os.path.join(work, "cover_landscape.jpg"), quality=90)
 
 
+def render_storybook(ep, work, out):
+    """Video Type 4 (illustrated storybook). ep["storybook"] is a folder in productions/ that already holds the script,
+    drawings and voice, so no voice service is called here. Writes the same files as render_puppet."""
+    import shutil
+    if subprocess.run(["node", "-e", "require('playwright')"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode:
+        subprocess.run(["npm", "install", "--no-save", "--no-package-lock", "--prefix", ".", "playwright@1.56.1"], cwd=ROOT, check=True,
+                       env={**os.environ, "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"})
+    env = dict(os.environ)
+    if os.path.exists("/usr/bin/google-chrome"):
+        env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
+    film = os.path.join(work, "film")
+    subprocess.run(["bash", "studio/storybook2d/build.sh", ep["storybook"], film, "film"], cwd=ROOT, check=True, env=env)
+    shutil.move(os.path.join(film, "film.mp4"), out)
+    shutil.copy(os.path.join(ROOT, ep["storybook"], "voice", "timing.json"), os.path.join(work, "timing.json"))
+    vc = os.path.join(work, "cover_vertical.jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ep.get("cover_at", 1.0)), "-i", out, "-frames:v", "1", "-q:v", "2", vc], check=True)
+    thumb = os.path.join(film, "thumb.jpg")   # the designed thumbnail; its two big lines sit in the upper third
+    if os.path.exists(thumb): shutil.copy(thumb, vc)
+    from PIL import Image
+    top = 330 if os.path.exists(thumb) else 620
+    im = Image.open(vc).convert("RGB"); bg = im.resize((1280, 2276)).crop((0, top, 1280, top + 720))
+    bg.save(os.path.join(work, "cover_landscape.jpg"), quality=90)
+
+
+def look_name(ep):
+    return "illustrated storybook" if ep.get("storybook") else "2D puppet"
+
+
+def render_reel(ep, work, out):
+    (render_storybook if ep.get("storybook") else render_puppet)(ep, work, out)
+
+
 STOCK_CH = "kk"
-STOCK_DAYS = float(os.environ.get("KK_STOCK_DAYS", "5"))
+STOCK_DAYS = float(os.environ.get("KK_STOCK_DAYS", "10"))
 STOCK_VERSION = "1"   # bump when kk/tts.py or the voice settings change the sound, so stocked reels are made again
 
 
 def stock_key(ep):
     """Everything that shows up in the reel (what prep.py reads, with the enriched CTA line) + the puppet code."""
     from studio import stock
+    if ep.get("storybook"):   # only the files a render reads, not the ones it writes (voice/track.json, voice/mix.m4a)
+        film = [os.path.join(ep["storybook"], f) for f in ("index.html", "film.js", "script.json", "voice/voice.mp3", "voice/timing.json")]
+        return stock.key_of({"storybook": ep["storybook"], "cover_at": ep.get("cover_at")}, STOCK_VERSION,
+                            stock.tree_key(ROOT, film + ["studio/storybook2d", "katha-puppet/bed.py"]))
     look = {k: ep.get(k) for k in ("segments", "title", "subtitle", "hero", "heroItem", "cta_title", "cta_line", "part",
                                    "series_name", "theme", "art", "cover", "palette")}
     return stock.key_of(look, STOCK_VERSION, os.environ.get("KK_TTS", ""),
@@ -451,9 +511,23 @@ def stock_files(work, out):
             "cover_landscape.jpg": os.path.join(work, "cover_landscape.jpg")}
 
 
-def stock_fetch(ep, work, out):
+def stock_fetch(ep, work, out, voice=None):
     from studio import stock
-    return stock.fetch(STOCK_CH, ep["id"], stock_key(ep), stock_files(work, out))
+    return stock.fetch(STOCK_CH, ep["id"], stock_key(ep), stock_files(work, out), voice)
+
+
+def viraj_ready(ep, st):
+    """Every post uses the Viraj voice, never a stand-in (Rahul, 22 Dec 2026). True when this reel has his take or can get one.
+    A reel already out on one platform goes to the others as it is."""
+    if st.get(ep["id"], {}).get("platforms") or ep.get("prebuilt"):
+        return True
+    if ep.get("storybook"):
+        p = os.path.join(ROOT, ep["storybook"], "voice", "timing.json")
+        t = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        return t.get("engine") == "eleven" and t.get("narrator") == "viraj"
+    from studio import stock
+    m = stock.ready(STOCK_CH, ep["id"], stock_key(enrich(dict(ep))))
+    return bool(m and m.get("voice") == "eleven") or stock.paid_voice_ready("KK")
 
 
 def stock_run(max_new, budget_min):
@@ -475,36 +549,28 @@ def stock_run(max_new, budget_min):
     for e in order:
         if e.get("prebuilt") or e["id"] in st or not (now + LEAD + datetime.timedelta(hours=1) < slot_dt(e) <= now + datetime.timedelta(days=STOCK_DAYS)):
             continue
-        if not e.get("opt") and slot_dt(e) - now > datetime.timedelta(hours=36):   # the nightly optimiser may still tighten the script
+        if not e.get("opt") and not e.get("storybook") and slot_dt(e) - now > datetime.timedelta(hours=36):   # the nightly optimiser may still tighten the script
             continue
         todo.append(enrich(e))
     ready = [e["id"] for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
-    # reels stocked with a stand-in voice are made again (one a run) once a paid ElevenLabs key is back
-    standin = [i for i in ready if have[i].get("voice", "eleven") != "eleven"]
-    if standin and stock.paid_voice_ready("KK"):
-        print(f"ElevenLabs is usable again: remaking {standin[0]} with the real voice")
-        ready.remove(standin[0])
+    ready = [i for i in ready if have[i].get("voice") == "eleven"]   # a reel with a stand-in voice is never posted, so it is made again
     print(f"Katha Kosh stock: {len(ready)}/{len(todo)} upcoming reels ready (window {STOCK_DAYS:g} days)")
     made = 0
     for e in todo:
         if e["id"] in ready: continue
+        if not viraj_ready(e, st):
+            print(f"   {e['id']}: waits for the Viraj voice"); continue
         if made >= max_new or (time.time() - t0) / 60 > budget_min: break
         print(f"\n== stocking {e['id']} ({e['date']} {e.get('slot', 'pm')}) {e['title']}")
         work = os.path.join(ROOT, "build", e["id"]); os.makedirs(work, exist_ok=True)
         out = os.path.join(ROOT, "build", f"katha_kosh_{e['id']}.mp4")
         try:
-            render_puppet(e, work, out)
+            render_reel(e, work, out)
         except Exception as ex:
             print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
         engine = json.load(open(os.path.join(work, "timing.json"))).get("engine")
-        # Voices a stocked reel may carry (KK_STOCK_VOICES). Default: any, because the free ElevenLabs keys can't use the
-        # Katha Kosh library voice (Dec 2026), so a post made at the slot would get the same stand-in voice anyway.
-        allowed = [x.strip() for x in os.environ.get("KK_STOCK_VOICES", "eleven,gemini,edge,kokoro").split(",") if x.strip()]
-        if engine not in allowed:
+        if engine != "eleven":
             print(f"::warning::{e['id']}: voice came from {engine}, not stocking it; stopping this run"); break
-        prev = have.get(e["id"])
-        if prev and prev.get("voice") == "eleven" and engine != "eleven":
-            print(f"   {e['id']}: keeping the stocked ElevenLabs version"); continue
         stock.put(STOCK_CH, e["id"], stock_key(e), stock_files(work, out), slot=slot_dt(e).isoformat(), title=e["title"], voice=engine)
         made += 1
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:

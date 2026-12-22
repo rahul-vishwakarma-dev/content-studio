@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | Video ID | `t4_60_vikarna` |
-| Target slot | Wed 13 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Mon 04 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `60_draupadi_raksha` |
 | Core topic and summary | Vikarna, a Kaurava prince, is the one who protests in the dice hall |
 | Opening hook | पूरी सभा चुप थी, पर एक कौरव द्रौपदी के लिए खड़ा हुआ! |
 | Narrative structure | Unexpected ally, silence, protest, Krishna's grace, price of honesty |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 32 s, 61 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 26 s, 61 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Moves the camera from the humiliation to the one voice against it. Krishna's pro
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | पूरी सभा चुप थी, पर एक कौरव द्रौपदी के लिए खड़ा हुआ! | Vikarna rises, large, in a hall of seated shadows. One lamp lights only him. | court | 3% push-in | एक कौरव |
-| 2 | 6.0 to 10.0 s | जुए में हारकर, पांडव सिर झुकाए बैठे थे। | Dice on the board in the foreground, bowed heads behind. Draupadi stands straight in the far light. | court | rack from dice to Draupadi by layer shift | जुए में |
-| 3 | 10.0 to 14.5 s | विकर्ण बोला, यह अधर्म है, द्रौपदी दासी नहीं हैं। | Vikarna's open palm toward the elders. Bhishma's silhouette lowers its eyes. | court | slow pan along the elders | यह अधर्म है |
-| 4 | 14.5 to 20.0 s | पर किसी ने नहीं सुना, तब द्रौपदी ने कृष्ण को पुकारा। | Draupadi closes her eyes and folds her hands. The lamps bend toward her. | court | 2% push-in | कृष्ण |
-| 5 | 20.0 to 25.5 s | साड़ी का अंत ही नहीं आया, और अन्याय थककर गिर पड़ा। | Crimson cloth flows around the pillars like a river; Krishna's calm shape glows above. Draupadi remains fully covered and upright. | court | slow pull-out | अंत ही नहीं आया |
-| 6 | 25.5 to 32.0 s | युद्ध में विकर्ण को मारकर, भीम भी दुखी हुए थे। | Dusk. Bhima kneels by a fallen violet cloth, head bowed. | battlefield | gentle push, hold 1.5 s | विकर्ण |
+| 1 | 0.0 to 4.6 s | पूरी सभा चुप थी, पर एक कौरव द्रौपदी के लिए खड़ा हुआ! | Vikarna rises, large, in a hall of seated shadows. One lamp lights only him. | court | 3% push-in | एक कौरव |
+| 2 | 4.6 to 7.7 s | जुए में हारकर, पांडव सिर झुकाए बैठे थे। | Dice on the board in the foreground, bowed heads behind. Draupadi stands straight in the far light. | court | rack from dice to Draupadi by layer shift | जुए में |
+| 3 | 7.7 to 11.2 s | विकर्ण बोला, यह अधर्म है, द्रौपदी दासी नहीं हैं। | Vikarna's open palm toward the elders. Bhishma's silhouette lowers its eyes. | court | slow pan along the elders | यह अधर्म है |
+| 4 | 11.2 to 15.4 s | पर किसी ने नहीं सुना, तब द्रौपदी ने कृष्ण को पुकारा। | Draupadi closes her eyes and folds her hands. The lamps bend toward her. | court | 2% push-in | कृष्ण |
+| 5 | 15.4 to 19.6 s | साड़ी का अंत ही नहीं आया, और अन्याय थककर गिर पड़ा। | Crimson cloth flows around the pillars like a river; Krishna's calm shape glows above. Draupadi remains fully covered and upright. | court | slow pull-out | अंत ही नहीं आया |
+| 6 | 19.6 to 26.5 s | युद्ध में विकर्ण को मारकर, भीम भी दुखी हुए थे। | Dusk. Bhima kneels by a fallen violet cloth, head bowed. | battlefield | gentle push, hold 1.5 s | विकर्ण |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -43,9 +43,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **vikarna** (to build): Vikarna on the king rig: young Kaurava prince, muted violet cloth.
 - **draupadi** (to build): Draupadi on the queen rig: crimson sari, open dark hair, dignified standing pose, always fully draped.
-- **krishna** (to build): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
+- **krishna** (ready): Krishna on the king rig: dusk-blue skin #5d7893, ochre dhoti, single peacock feather, no weapon unless the shot names it. Calm half smile.
 - **attendants** (to build): Crowd strip: five overlapping courtiers or soldiers in shadow tones, heads and shoulders only, each breathing off-beat.
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
 
 ## Animation
 
@@ -56,7 +56,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
@@ -80,19 +80,19 @@ Mahabharata, Sabha Parva: Vikarna alone among the Kauravas argues for Draupadi; 
 ```bash
 # after productions/t4_60_vikarna/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_60_vikarna /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_60_vikarna out t4_60_vikarna 960
+bash studio/storybook2d/build.sh productions/t4_60_vikarna out t4_60_vikarna 794
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

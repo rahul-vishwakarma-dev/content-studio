@@ -1,19 +1,17 @@
-# गर्भ में ही मिला श्राप: अष्टावक्र
+# गर्भ में ही मिला श्राप
 
 | | |
 |---|---|
 | Video ID | `t4_107_ashtavakra` |
-| Target slot | Wed 23 Dec 2026, 19:00 IST (YouTube, Telegram) |
+| Target slot | Thu 07 Jan 2027, 19:00 IST (YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Scheduled, not published (old look). Type 4 remake brief ready |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `107_ashtavakra` |
 | Core topic and summary | A child corrects his father's recitation from the womb, is born bent in eight places, and later frees that father by defeating Vandin |
 | Opening hook | एक पिता ने बच्चे को जन्म से पहले ही श्राप दे दिया! |
 | Narrative structure | Impossible opening, wound, laughter reversed, rescue of the one who cursed |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 66 words, 6 shots (estimate, voice sets the final timing) |
-
-> The queued old-look episode keeps this slot. Use this brief for a remake, or if Rahul asks to hold the old version. A remake gets its own new date.
+| Expected length | about 28 s, 66 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -23,12 +21,12 @@ The old script ends on the cure. The stronger turn is that the cursed son saves 
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | एक पिता ने बच्चे को जन्म से पहले ही श्राप दे दिया! | Kahoda, large, stops reading and turns sharply to his seated wife, who covers her belly with both hands. | hermitage | 3% push-in | जन्म से पहले |
-| 2 | 6.0 to 12.5 s | बच्चे ने गर्भ से ही उनके वेद पाठ की गलती बता दी थी। | The manuscript leaves tremble. A soft amber glow pulses at the mother's sari. | hermitage | slow pan from manuscript to mother | गलती |
-| 3 | 12.5 to 17.0 s | बालक आठ जगह से टेढ़ा जन्मा, नाम पड़ा अष्टावक्र। | The boy walks away from camera with his staff, each step planted, the hut small behind him. | hermitage | slow follow | अष्टावक्र |
-| 4 | 17.0 to 23.0 s | पिता विद्वान वंदी से हारे, और जल में डुबो दिए गए थे। | Janaka's court. Vandin stands tall by the throne; a painted ripple of dark water moves behind him. | court | 2% push-in on Vandin | वंदी |
-| 5 | 23.0 to 28.0 s | उसी बालक ने भरी सभा में वंदी को हरा दिया। | Ashtavakra is small in the centre, one hand raised in calm argument. Vandin's head slowly bows. | court | pull-out to show the whole court | हरा दिया |
-| 6 | 28.0 to 34.5 s | जिसने श्राप दिया, बेटे ने उसी पिता को छुड़ा लिया। | Dawn. The father kneels to his son's height. The boy steps from the river standing straighter. | river | gentle push, hold 1.5 s | उसी पिता को |
+| 1 | 0.0 to 4.6 s | एक पिता ने बच्चे को जन्म से पहले ही श्राप दे दिया! | Kahoda, large, stops reading and turns sharply to his seated wife, who covers her belly with both hands. | hermitage | 3% push-in | जन्म से पहले |
+| 2 | 4.6 to 9.6 s | बच्चे ने गर्भ से ही उनके वेद पाठ की गलती बता दी थी। | The manuscript leaves tremble. A soft amber glow pulses at the mother's sari. | hermitage | slow pan from manuscript to mother | गलती |
+| 3 | 9.6 to 13.1 s | बालक आठ जगह से टेढ़ा जन्मा, नाम पड़ा अष्टावक्र। | The boy walks away from camera with his staff, each step planted, the hut small behind him. | hermitage | slow follow | अष्टावक्र |
+| 4 | 13.1 to 17.7 s | पिता विद्वान वंदी से हारे, और जल में डुबो दिए गए थे। | Janaka's court. Vandin stands tall by the throne; a painted ripple of dark water moves behind him. | court | 2% push-in on Vandin | वंदी |
+| 5 | 17.7 to 21.5 s | उसी बालक ने भरी सभा में वंदी को हरा दिया। | Ashtavakra is small in the centre, one hand raised in calm argument. Vandin's head slowly bows. | court | pull-out to show the whole court | हरा दिया |
+| 6 | 21.5 to 28.4 s | जिसने श्राप दिया, बेटे ने उसी पिता को छुड़ा लिया। | Dawn. The father kneels to his son's height. The boy steps from the river standing straighter. | river | gentle push, hold 1.5 s | उसी पिता को |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -45,9 +43,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Characters
 
 - **ashtavakra** (to build): Ashtavakra: the standing boy with a bent posture and staff, drawn with dignity, never as a joke.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **devotee** (ready): Kneeling woman, sari #a63a35, blouse #47744e, long braid. Reused as mother or attendant when seated.
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
 - **attendants** (to build): Crowd strip: five overlapping courtiers or soldiers in shadow tones, heads and shoulders only, each breathing off-beat.
 
 ## Animation
@@ -59,12 +57,14 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
 
-- Not drawn today: ashtavakra, sage, king, attendants; sets hermitage, court, river. Some will exist by the time a remake is made.
+- New rigs to draw for this film: none
+- New costumes or faces on an existing rig: ashtavakra
+- New sets: none
 - Props: palm-leaf manuscript, river Samanga reeds
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -81,19 +81,19 @@ Mahabharata Vana Parva: Kahoda's curse, Kahoda drowned after losing to Vandin, V
 ```bash
 # after productions/t4_107_ashtavakra/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_107_ashtavakra /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_107_ashtavakra out t4_107_ashtavakra 1035
+bash studio/storybook2d/build.sh productions/t4_107_ashtavakra out t4_107_ashtavakra 852
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

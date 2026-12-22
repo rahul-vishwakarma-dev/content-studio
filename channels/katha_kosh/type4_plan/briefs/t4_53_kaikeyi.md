@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | Video ID | `t4_53_kaikeyi` |
-| Target slot | Thu 07 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Tue 29 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `53_kaikeyi_vardan` |
 | Core topic and summary | The queen everyone blames once saved Dasharatha in battle, which is where the two boons came from |
 | Opening hook | जिस कैकेयी को सब कोसते हैं, उसी ने दशरथ की जान बचाई थी! |
 | Narrative structure | Reputation reversed, battle, rescue, reward, irony |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Leads with the reversal (villain as rescuer) instead of a question, and ends on 
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | जिस कैकेयी को सब कोसते हैं, उसी ने दशरथ की जान बचाई थी! | Kaikeyi, large, drives the chariot straight at us with the king slumped behind her. | battlefield | 3% push-in, chariot sways | जान बचाई |
-| 2 | 6.5 to 12.5 s | देवताओं के लिए लड़ते हुए राजा दशरथ बुरी तरह घायल हो गए। | Asura silhouettes in dust. Dasharatha's bow drops; he holds the rail. | battlefield | slow pan with the falling bow | दशरथ |
-| 3 | 12.5 to 19.0 s | कहते हैं, रथ का पहिया निकला, तो कैकेयी ने अपना हाथ लगा दिया। | Close on her hand set firmly at the wheel hub, her face steady above it. No injury shown. | battlefield | 2% push-in to the hand | अपना हाथ |
-| 4 | 19.0 to 22.0 s | वह राजा को सुरक्षित निकाल लाईं। | The chariot rests under trees. She gives him water in warm slanting light. | forest | gentle pan | सुरक्षित |
-| 5 | 22.0 to 27.5 s | राजा ने दो वरदान दिए। कैकेयी बोलीं, समय आने पर माँगूँगी। | Two small lights rest in his palms. She closes his fingers over them. | forest | push to the hands | दो वरदान |
-| 6 | 27.5 to 34.0 s | और उन्हीं दो वरदानों ने राम को वनवास भेज दिया। | Years later. The two lights now burn red beside the throne; Ram's silhouette walks out through the arch. | court | slow pull-out, hold 1.5 s | राम को वनवास |
+| 1 | 0.0 to 5.0 s | जिस कैकेयी को सब कोसते हैं, उसी ने दशरथ की जान बचाई थी! | Kaikeyi, large, drives the chariot straight at us with the king slumped behind her. | battlefield | 3% push-in, chariot sways | जान बचाई |
+| 2 | 5.0 to 9.6 s | देवताओं के लिए लड़ते हुए राजा दशरथ बुरी तरह घायल हो गए। | Asura silhouettes in dust. Dasharatha's bow drops; he holds the rail. | battlefield | slow pan with the falling bow | दशरथ |
+| 3 | 9.6 to 14.6 s | कहते हैं, रथ का पहिया निकला, तो कैकेयी ने अपना हाथ लगा दिया। | Close on her hand set firmly at the wheel hub, her face steady above it. No injury shown. | battlefield | 2% push-in to the hand | अपना हाथ |
+| 4 | 14.6 to 16.9 s | वह राजा को सुरक्षित निकाल लाईं। | The chariot rests under trees. She gives him water in warm slanting light. | forest | gentle pan | सुरक्षित |
+| 5 | 16.9 to 21.2 s | राजा ने दो वरदान दिए। कैकेयी बोलीं, समय आने पर माँगूँगी। | Two small lights rest in his palms. She closes his fingers over them. | forest | push to the hands | दो वरदान |
+| 6 | 21.2 to 28.0 s | और उन्हीं दो वरदानों ने राम को वनवास भेज दिया। | Years later. The two lights now burn red beside the throne; Ram's silhouette walks out through the arch. | court | slow pull-out, hold 1.5 s | राम को वनवास |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -45,7 +45,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **kaikeyi** (to build): Kaikeyi on the queen rig: deep green silk, reins in both hands.
 - **dasharatha** (to build): Dasharatha on the king rig: greying beard, bronze armour.
 - **horses** (to build): Four-horse team, side view, white or dawn-red, planted gallop and standing idle.
-- **asuras** (to build): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
+- **asuras** (ready): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
 
 ## Animation
 
@@ -56,14 +56,14 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
 
-- New rigs to draw for this film: horses, asuras
+- New rigs to draw for this film: horses
 - New costumes or faces on an existing rig: kaikeyi, dasharatha
-- New sets: battlefield, forest
+- New sets: none
 - Props: war chariot with separate wheel and axle
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
 
@@ -81,19 +81,19 @@ Two boons for saving the wounded king: Valmiki Ramayana, Ayodhya 9. The hand at 
 ```bash
 # after productions/t4_53_kaikeyi/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_53_kaikeyi /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_53_kaikeyi out t4_53_kaikeyi 1020
+bash studio/storybook2d/build.sh productions/t4_53_kaikeyi out t4_53_kaikeyi 840
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

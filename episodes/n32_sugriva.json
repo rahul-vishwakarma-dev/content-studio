@@ -1,0 +1,67 @@
+{
+ "id": "n32_sugriva",
+ "storybook": "productions/t4_56_sugriva",
+ "title": "सुग्रीव ने श्री राम की परीक्षा ली थी",
+ "title_en": "When Sugriva Tested Rama",
+ "yt_title": "He Doubted Rama's Power 😲 | सुग्रीव की परीक्षा #shorts",
+ "summary": "Sugriva doubted Rama's strength!\nसुग्रीव को श्री राम की ताकत पर शक था!",
+ "tags": [
+  "#ramayana",
+  "#sugriva",
+  "#ram",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "सुग्रीव को श्री राम की ताकत पर शक था!",
+   "en": "Sugriva *doubted* Rama's strength!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "भाई बालि इतना बलवान था, कि सुग्रीव छिपकर जी रहा था।",
+   "en": "His brother Bali was so strong that Sugriva lived in *hiding*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "उसने राक्षस दुंदुभि का विशाल कंकाल दिखाया, जो पहाड़ जैसा था।",
+   "en": "He showed the giant *skeleton* of Dundubhi, big as a hill.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "राम ने पैर के अँगूठे से उसे कोसों दूर फेंक दिया।",
+   "en": "With *one toe*, Rama threw it miles away.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "फिर उनका एक ही बाण, साल के सातों पेड़ों के पार निकल गया।",
+   "en": "Then his single arrow went through *seven sal trees*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "सुग्रीव का डर टूट गया, और दोनों की मित्रता पक्की हो गई।",
+   "en": "Sugriva's fear broke, and their *friendship* was sealed.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय श्री राम",
+ "date": "2027-01-03",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "gold",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://www.valmikiramayan.net/utf8/kish/sarga12/kishkindharoman12.htm",
+ "cover_at": 1.0
+}

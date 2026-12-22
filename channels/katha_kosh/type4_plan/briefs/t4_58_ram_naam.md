@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | Video ID | `t4_58_ram_naam` |
-| Target slot | Sat 09 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Thu 31 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `58_ram_naam_mahima` |
 | Core topic and summary | Hanuman protects a king from Ram's arrows with nothing but Ram's name |
 | Opening hook | हनुमान, अपने ही प्रभु राम के सामने खड़े हो गए! |
 | Narrative structure | Impossible face-off, promise, dilemma, arrows, meaning |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 66 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 66 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ The old hook gives the answer in the first line. The new one opens on the confro
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | हनुमान, अपने ही प्रभु राम के सामने खड़े हो गए! | Hanuman, large, stands with folded hands between a frightened king and Ram's drawn bow. | battlefield | 3% push-in | प्रभु राम के सामने |
-| 2 | 5.0 to 13.0 s | कहते हैं, एक राजा से ऋषि का अपमान हुआ, और राम ने दंड का वचन दिया। | The sage points at the king; Ram, still and grave, lays a hand on his bow. | court | slow pan | वचन |
-| 3 | 13.0 to 19.0 s | राजा ने हनुमान से रक्षा माँगी, पर राम का नाम नहीं बताया। | The king falls at Hanuman's feet. Hanuman lifts him, then hears the truth and freezes. | forest | 2% push-in on Hanuman's face | रक्षा |
-| 4 | 19.0 to 23.5 s | हनुमान ने हथियार नहीं उठाया, बस राम नाम जपा। | Mace laid on the ground. Hanuman closes his eyes; a warm ring of light spreads with each breath. | battlefield | still, light ring grows | राम नाम |
-| 5 | 23.5 to 28.0 s | राम के बाण, उस नाम के आगे रुक गए। | Arrows of light slow down at the ring and hang still, then settle on the ground like petals. | battlefield | slow pull-out | रुक गए |
-| 6 | 28.0 to 34.5 s | तभी से कहते हैं, राम से बड़ा राम का नाम। | Ram lowers the bow, smiles, and draws Hanuman up from his feet. | battlefield | gentle push, hold 1.5 s | राम का नाम |
+| 1 | 0.0 to 3.8 s | हनुमान, अपने ही प्रभु राम के सामने खड़े हो गए! | Hanuman, large, stands with folded hands between a frightened king and Ram's drawn bow. | battlefield | 3% push-in | प्रभु राम के सामने |
+| 2 | 3.8 to 10.0 s | कहते हैं, एक राजा से ऋषि का अपमान हुआ, और राम ने दंड का वचन दिया। | The sage points at the king; Ram, still and grave, lays a hand on his bow. | court | slow pan | वचन |
+| 3 | 10.0 to 14.6 s | राजा ने हनुमान से रक्षा माँगी, पर राम का नाम नहीं बताया। | The king falls at Hanuman's feet. Hanuman lifts him, then hears the truth and freezes. | forest | 2% push-in on Hanuman's face | रक्षा |
+| 4 | 14.6 to 18.1 s | हनुमान ने हथियार नहीं उठाया, बस राम नाम जपा। | Mace laid on the ground. Hanuman closes his eyes; a warm ring of light spreads with each breath. | battlefield | still, light ring grows | राम नाम |
+| 5 | 18.1 to 21.5 s | राम के बाण, उस नाम के आगे रुक गए। | Arrows of light slow down at the ring and hang still, then settle on the ground like petals. | battlefield | slow pull-out | रुक गए |
+| 6 | 21.5 to 28.4 s | तभी से कहते हैं, राम से बड़ा राम का नाम। | Ram lowers the bow, smiles, and draws Hanuman up from his feet. | battlefield | gentle push, hold 1.5 s | राम का नाम |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -42,10 +42,10 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **hanuman** (to build): Hanuman: russet-gold fur #a8733f, red-brown loincloth, small gold crown, long tail as a spline, mace resting on the shoulder away from the body. Full-size and tiny-size scales.
+- **hanuman** (ready): Hanuman: russet-gold fur #a8733f, red-brown loincloth, small gold crown, long tail as a spline, mace resting on the shoulder away from the body. Full-size and tiny-size scales.
 - **ram** (to build): Shri Ram on the warrior rig: soft blue-grey skin #6f8797, bark cloth in the forest and ochre silk in Ayodhya, longbow vertical in the left hand.
-- **king_story** (to build): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **king_story** (ready): The story's own king on the king rig, with a cloth colour and crown shape used only in this film.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 
 ## Animation
 
@@ -56,7 +56,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
@@ -81,19 +81,19 @@ Folk and devotional tradition, not Valmiki. Every claim is framed with 'कह�
 ```bash
 # after productions/t4_58_ram_naam/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_58_ram_naam /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_58_ram_naam out t4_58_ram_naam 1035
+bash studio/storybook2d/build.sh productions/t4_58_ram_naam out t4_58_ram_naam 852
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

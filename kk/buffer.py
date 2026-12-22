@@ -117,6 +117,29 @@ def publish_youtube(video_url, title, description, channel=None, wait=900, priva
     raise RuntimeError(f"buffer post {pid} still {st} after {wait}s")
 
 
+def publish_instagram(video_url, caption, channel=None, due_at=None):
+    """Schedule or post a Reel (free plan: up to 50 Instagram posts in 24 h). Returns "buffer-scheduled:<post id>"."""
+    try:
+        ch = channel_info("instagram", channel)
+    except RuntimeError:
+        raise RuntimeError(f"buffer: instagram account '{channel or ''}' is not connected") from None
+    text = caption[:2200]; old = find_post(ch, text)
+    if old:
+        print(f"   buffer: this Reel is already on Buffer ({old['id']}, {old.get('status')}), not posting it again")
+        return f"buffer-scheduled:{old['id']}"
+    inp = {"text": text, "channelId": ch["id"], "schedulingType": "automatic", "mode": "shareNow",
+           "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": 1500}}}],   # frame 0 can be dark (fade-in)
+           "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}}
+    if due_at:
+        inp["mode"] = "customScheduled"; inp["dueAt"] = due_at.astimezone(__import__("datetime").timezone.utc).isoformat().replace("+00:00", "Z")
+    res = gql("""mutation($in: CreatePostInput!) { createPost(input: $in) {
+      ... on PostActionSuccess { post { id status } }
+      ... on MutationError { message } } }""", {"in": inp}, retries=1)["createPost"]
+    if "post" not in res:
+        raise RuntimeError(f"buffer createPost: {res.get('message')}")
+    return f"buffer-scheduled:{res['post']['id']}"
+
+
 def delete_post(pid):
     """Delete a queued post (e.g. a film that was remade or posted another way). Returns the deleted id."""
     q = """mutation($id: PostId!) { deletePost(input: {id: $id}) {

@@ -143,6 +143,9 @@ def _eleven_one(text, mp3, prev=None, nxt=None, hook=False, seed=None, voice=Non
     if seed is not None: body["seed"] = seed
     if prev: body["previous_text"] = prev
     if nxt: body["next_text"] = nxt
+    if EL_MODEL == "eleven_v3":   # v3 takes no style, speed or neighbouring text
+        body = {k: v for k, v in body.items() if k in ("text", "model_id", "seed")}
+        body["voice_settings"] = {"stability": 0.5}
     from studio.voice import eleven   # shared key pool: every ELEVENLABS_API_KEY* secret, next key when one runs out
     d, key_name = eleven.request(EL_TASK, voice or EL_VOICE, body)
     print(f"   voice via {key_name}")
@@ -343,8 +346,9 @@ def synth_kokoro(ep, models_dir, voice="hm_omega", speed=1.0):
 
 
 def synth(ep, workdir, models_dir):
-    """Most natural first: Gemini storyteller -> Microsoft neural (edge) -> Kokoro (offline)."""
-    order = os.environ.get("KK_TTS", "eleven,gemini,edge,kokoro").split(",")
+    """Viraj (ElevenLabs) only: every Katha Kosh post uses his voice, and no other voice stands in (Rahul, 22 Dec 2026).
+    KK_TTS names other engines for a silent-draft test; nothing that posts sets it."""
+    order = os.environ.get("KK_TTS", "eleven").split(",")
     if not os.environ.get("GEMINI_API_KEY") and "gemini" in order: order.remove("gemini")
     from studio.voice import eleven
     if not eleven.available(EL_TASK) and "eleven" in order: order.remove("eleven")

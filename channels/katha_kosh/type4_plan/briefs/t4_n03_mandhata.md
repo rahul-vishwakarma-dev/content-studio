@@ -3,26 +3,27 @@
 | | |
 |---|---|
 | Video ID | `t4_n03_mandhata` |
-| Target slot | Sun 03 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Thu 24 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Planned (new story). Brief ready for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | none, new story |
 | Core topic and summary | King Yuvanashva drinks water meant for his queen and bears Mandhata |
 | Opening hook | एक राजा ने खुद अपने बेटे को जन्म दिया था! |
 | Narrative structure | Impossible fact, thirst, mistake, birth, hunger, name |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 64 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 31 s, 73 words, 7 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 5.0 s | एक राजा ने खुद अपने बेटे को जन्म दिया था! | King Yuvanashva, large, looks down in wonder at a warm glow in his folded arms. | hermitage | 3% push-in to the glow | खुद जन्म दिया |
-| 2 | 5.0 to 11.0 s | ऋषियों ने संतान के लिए, रानी का मंत्र वाला जल रखा था। | A lidded jar by the altar, chants as drifting gold motes. Sages sit asleep around it. | hermitage | slow pan to the jar | रानी का |
-| 3 | 11.0 to 16.5 s | रात को प्यासे राजा ने, अनजाने में वही जल पी लिया। | Moonlit king lifts the jar and drinks; the motes follow the water. | hermitage | 2% push-in | अनजाने में |
-| 4 | 16.5 to 22.0 s | फिर राजा की बाईं ओर से, एक तेजस्वी बालक प्रकट हुआ। | The king sits calm; light opens at his left side and becomes a child. No body detail. | court | still, light grows | तेजस्वी बालक |
-| 5 | 22.0 to 27.0 s | इसे दूध कौन पिलाएगा? इंद्र ने अपनी उँगली दे दी। | Indra leans in; the child holds his glowing finger. | court | push to the small hand | इंद्र |
-| 6 | 27.0 to 33.5 s | इंद्र बोले, यह मुझे पिएगा। इसी से नाम पड़ा मान्धाता। | The child sits up on the king's lap like a small king, between both men. | court | slow pull-out, hold 1.5 s | मान्धाता |
+| 1 | 0.0 to 3.8 s | एक राजा ने खुद अपने बेटे को जन्म दिया था! | King Yuvanashva, large, looks down in wonder at a warm glow in his folded arms. | hermitage | 3% push-in to the glow | खुद जन्म दिया |
+| 2 | 3.8 to 8.5 s | ऋषियों ने संतान के लिए, रानी का मंत्र वाला जल रखा था। | A lidded jar by the altar, chants as drifting gold motes. Sages sit asleep around it. | hermitage | slow pan to the jar | रानी का |
+| 3 | 8.5 to 12.7 s | रात को प्यासे राजा ने, अनजाने में वही जल पी लिया। | Moonlit king lifts the jar and drinks; the motes follow the water. | hermitage | 2% push-in | अनजाने में |
+| 4 | 12.7 to 16.9 s | फिर राजा की बाईं ओर से, एक तेजस्वी बालक प्रकट हुआ। | The king sits calm; light opens at his left side and becomes a child. No body detail. | court | still, light grows | तेजस्वी बालक |
+| 5 | 16.9 to 20.8 s | इसे दूध कौन पिलाएगा? इंद्र ने अपनी उँगली दे दी। | Indra leans in; the child holds his glowing finger. | court | push to the small hand | इंद्र |
+| 6 | 20.8 to 24.6 s | इंद्र बोले, यह मुझे पिएगा। इसी से नाम पड़ा मान्धाता। | The child sits up on the king's lap like a small king, between both men. | court | slow pull-out, hold 1.5 s | मान्धाता |
+| 7 | 24.6 to 31.1 s | वही बालक बड़ा होकर, पूरी पृथ्वी का राजा बना। | The grown king stands above his land at sunrise. | court | slow pull-out, then hold | पृथ्वी राजा |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -37,9 +38,9 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **king** (to build): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
-- **indra** (to build): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
+- **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **indra** (ready): Indra on the king rig: taller crown, pale gold cloth, vajra held upright at the side.
 - **boy** (ready): Small seated boy, cloth #d8c79c, soft amber halo. Reused as any young child who sits.
 
 ## Animation
@@ -51,13 +52,13 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
 
 - New rigs to draw for this film: none
-- New costumes or faces on an existing rig: indra
+- New costumes or faces on an existing rig: none
 - New sets: none
 - Props: consecrated water jar, cradle cloth
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
@@ -75,19 +76,19 @@ Mahabharata, Vana Parva 126 (Ganguli): the king drinks the consecrated jar, the 
 ```bash
 # after productions/t4_n03_mandhata/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n03_mandhata /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n03_mandhata out t4_n03_mandhata 1005
+bash studio/storybook2d/build.sh productions/t4_n03_mandhata out t4_n03_mandhata 932
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

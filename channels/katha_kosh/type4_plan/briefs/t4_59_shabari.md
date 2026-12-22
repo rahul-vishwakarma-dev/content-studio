@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | Video ID | `t4_59_shabari` |
-| Target slot | Thu 14 Jan 2027, 19:00 IST (YouTube, Telegram) |
+| Target slot | Sun 03 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `59_shabri_guru` |
 | Core topic and summary | Flowers in Matanga's forest, born of his disciples' sweat, still fresh when Shabari shows them to Ram |
 | Opening hook | इस जंगल के फूल मुरझाते नहीं थे, क्योंकि वे पसीने से बने थे! |
 | Narrative structure | Wonder, origin, promise, lifelong wait, arrival |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 66 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 66 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Shabari's berries were already told in episode 06. This brief uses a detail of t
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | इस जंगल के फूल मुरझाते नहीं थे, क्योंकि वे पसीने से बने थे! | White flowers glow, large in front. Behind them old Shabari touches one petal. | forest | 3% push-in through the flowers | पसीने से |
-| 2 | 6.5 to 12.0 s | मतंग ऋषि के शिष्य, गुरु के लिए भारी बोझ ढोते थे। | Three disciples walk uphill with firewood; drops shine on their foreheads. | forest | follow pan | शिष्य |
-| 3 | 12.0 to 17.0 s | उनके पसीने की बूँदें जहाँ गिरीं, वहाँ फूल खिल गए। | A drop meets the soil and a white flower opens in one slow move. | forest | slow tilt down to the ground | बूँदें |
-| 4 | 17.0 to 22.5 s | जाते हुए गुरु ने शबरी से कहा, राम यहाँ ज़रूर आएँगे। | The old sage fades into altar light. Young Shabari bows alone. | hermitage | 2% push-in | राम आएँगे |
-| 5 | 22.5 to 27.5 s | शबरी बूढ़ी हो गईं, पर हर दिन राह सजाती रहीं। | Same frame and same hut; her hair is now white, the path lined with fresh petals. | hermitage | matched frame, clean cut | हर दिन |
-| 6 | 27.5 to 34.5 s | एक दिन राम आए, और शबरी ने उन्हें वही फूल दिखाए। | Ram and Lakshman stand among the flowers. Shabari, small and radiant, points to them. | forest | slow pull-out, hold 1.5 s | राम आए |
+| 1 | 0.0 to 5.0 s | इस जंगल के फूल मुरझाते नहीं थे, क्योंकि वे पसीने से बने थे! | White flowers glow, large in front. Behind them old Shabari touches one petal. | forest | 3% push-in through the flowers | पसीने से |
+| 2 | 5.0 to 9.2 s | मतंग ऋषि के शिष्य, गुरु के लिए भारी बोझ ढोते थे। | Three disciples walk uphill with firewood; drops shine on their foreheads. | forest | follow pan | शिष्य |
+| 3 | 9.2 to 13.1 s | उनके पसीने की बूँदें जहाँ गिरीं, वहाँ फूल खिल गए। | A drop meets the soil and a white flower opens in one slow move. | forest | slow tilt down to the ground | बूँदें |
+| 4 | 13.1 to 17.3 s | जाते हुए गुरु ने शबरी से कहा, राम यहाँ ज़रूर आएँगे। | The old sage fades into altar light. Young Shabari bows alone. | hermitage | 2% push-in | राम आएँगे |
+| 5 | 17.3 to 21.2 s | शबरी बूढ़ी हो गईं, पर हर दिन राह सजाती रहीं। | Same frame and same hut; her hair is now white, the path lined with fresh petals. | hermitage | matched frame, clean cut | हर दिन |
+| 6 | 21.2 to 28.4 s | एक दिन राम आए, और शबरी ने उन्हें वही फूल दिखाए। | Ram and Lakshman stand among the flowers. Shabari, small and radiant, points to them. | forest | slow pull-out, hold 1.5 s | राम आए |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -44,7 +44,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **shabari** (to build): Shabari on the queen rig, aged: white hair, bark-brown sari, leaf bowl.
 - **ram** (to build): Shri Ram on the warrior rig: soft blue-grey skin #6f8797, bark cloth in the forest and ochre silk in Ayodhya, longbow vertical in the left hand.
 - **lakshman** (to build): Lakshman on the warrior rig: warm fair skin, green-grey cloth, quiver, always half a head behind Ram.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 
 ## Animation
 
@@ -55,13 +55,13 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
 
 - New rigs to draw for this film: none
-- New costumes or faces on an existing rig: shabari
+- New costumes or faces on an existing rig: shabari, lakshman
 - New sets: none
 - Props: glowing white wildflowers, leaf bowl, carry-loads of firewood
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
@@ -79,19 +79,19 @@ Valmiki Ramayana, Aranya 73 (flowers from the sweat of Matanga's disciples that 
 ```bash
 # after productions/t4_59_shabari/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_59_shabari /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_59_shabari out t4_59_shabari 1035
+bash studio/storybook2d/build.sh productions/t4_59_shabari out t4_59_shabari 852
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

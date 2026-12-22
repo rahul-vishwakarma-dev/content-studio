@@ -1,14 +1,13 @@
-name: "Insights · all channels (twice a day)"
+name: "Insights · all channels (daily)"
 on:
   schedule:
     - cron: "41 18 * * *"   # daily, ~00:11 IST
-    - cron: "23 8 * * *"    # ~1:53 PM IST: YouTube watch time is only readable for a few hours after 08:00 UTC
   workflow_dispatch:
     inputs:
       backfill: { description: "Also save every past day from the git history", type: boolean, default: false }
-concurrency: { group: state-writer, cancel-in-progress: false }
 jobs:
   pull:
+    concurrency: { group: state-writer, cancel-in-progress: false }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions: { contents: write, id-token: write }
@@ -37,6 +36,16 @@ jobs:
         id: db
         continue-on-error: true   # the snapshot below is still committed; the last step turns the run red
         run: python tools/db_sync.py
+      - name: YouTube Studio numbers of every channel (straight from Google)
+        id: studio
+        continue-on-error: true
+        run: python tools/yt_studio.py
+        env:
+          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+          BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
+          KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
+          KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
       - name: Commit snapshot
         run: |
           mkdir /tmp/snap; cp state/insights.json state/ks_insights.json state/yt_insights.json /tmp/snap/ 2>/dev/null || true
@@ -49,5 +58,5 @@ jobs:
             sleep $((i*5))
           done
       - name: Fail if the database was not updated
-        if: steps.db.outcome == 'failure'
-        run: echo "::error::Supabase did not accept today's insights, see the step above"; exit 1
+        if: steps.db.outcome == 'failure' || steps.studio.outcome == 'failure'
+        run: echo "::error::Today's insights were not all saved, see the Supabase and YouTube Studio steps"; exit 1

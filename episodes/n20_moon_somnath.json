@@ -1,0 +1,67 @@
+{
+ "id": "n20_moon_somnath",
+ "storybook": "productions/t4_n04_moon_somnath",
+ "title": "चाँद घटता-बढ़ता क्यों है?",
+ "title_en": "Why The Moon Fades",
+ "yt_title": "Why Does The Moon Fade? A Curse 🌙 | चंद्र देव और सोमनाथ #shorts",
+ "summary": "The Puranas say the moon wanes because of his father-in-law's curse.\nपुराण कहते हैं, चाँद ससुर के श्राप से घटता है!",
+ "tags": [
+  "#somnath",
+  "#mahadev",
+  "#chandradev",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "segments": [
+  {
+   "text": "पुराण कहते हैं, चाँद ससुर के श्राप से घटता है!",
+   "en": "The Puranas say the moon fades from his *father-in-law's curse*!",
+   "bg": "storybook",
+   "cast": [],
+   "hook": true
+  },
+  {
+   "text": "दक्ष की सत्ताईस बेटियाँ, चंद्र देव की पत्नियाँ थीं।",
+   "en": "Daksha's *twenty-seven* daughters were wives of Chandra.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "पर वह सिर्फ़ रोहिणी से प्रेम करते थे।",
+   "en": "But he loved only *Rohini*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "दुखी बेटियों को देखकर, दक्ष ने क्षय का श्राप दे दिया।",
+   "en": "Seeing his sad daughters, Daksha cursed him to *waste away*.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "चंद्र देव ने, समुद्र किनारे शिव जी की पूजा की।",
+   "en": "Chandra worshipped *Shiva* by the sea.",
+   "bg": "storybook",
+   "cast": []
+  },
+  {
+   "text": "शिव बोले, पंद्रह दिन घटोगे, पंद्रह दिन बढ़ोगे। वही जगह सोमनाथ है।",
+   "en": "Shiva said: fifteen days you will fade, fifteen you will grow. That place is *Somnath*.",
+   "bg": "storybook",
+   "cast": []
+  }
+ ],
+ "cta_title": "जय सोमनाथ",
+ "date": "2026-12-28",
+ "slot": "pm",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dusk",
+ "cta_line": "ये कथा उस दोस्त को भेजें जिसे ये नहीं पता 🙏",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "theme": "अनसुनी कथा",
+ "opt": 1,
+ "hand_checked": "2026-12-22",
+ "source": "https://greenmesg.org/bharatavarsha/scriptures/puranas/shiva_purana/koti_rudra_samhita/somanatha_jyotirlinga.php",
+ "cover_at": 1.0
+}

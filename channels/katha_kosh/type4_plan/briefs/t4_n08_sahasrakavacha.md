@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_n08_sahasrakavacha` |
-| Target slot | Sun 10 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Mon 11 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Planned (new story). Brief ready for Type 4 |
 | Existing episode | none, new story |
@@ -11,18 +11,18 @@
 | Opening hook | कर्ण जिस कवच के साथ जन्मा, वह हज़ार में से आखिरी था! |
 | Narrative structure | Mystery object, demon, slow war, escape, rebirth |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 64 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 64 words, 6 shots (estimate, voice sets the final timing) |
 
 ## Storyboard and script
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.0 s | कर्ण जिस कवच के साथ जन्मा, वह हज़ार में से आखिरी था! | A basket drifts at dawn; a small gold armour glows inside, large in the foreground. | river | 3% push-in to the glow | आखिरी कवच |
-| 2 | 6.0 to 10.5 s | कहते हैं, एक असुर के पास हज़ार कवच थे। | The asura in layer on layer of gold plates, ember eyes, 45% of frame. | battlefield | slow tilt up the armour | हज़ार कवच |
-| 3 | 10.5 to 15.5 s | एक कवच तोड़ने के लिए, बरसों का तप चाहिए था। | Two sages, Nara and Narayana: one sits in tapas while the other walks out to fight. | forest | slow pan from one to the other | बरसों का तप |
-| 4 | 15.5 to 21.0 s | नर और नारायण ने, बारी बारी नौ सौ निन्यानवे तोड़ दिए। | Plates lift off as rings of light, faster and faster, then one is left. | battlefield | still, rings fly | 999 |
-| 5 | 21.0 to 26.0 s | आखिरी कवच लेकर, वह सूर्यदेव की शरण में छिप गया। | A small shape vanishes into Surya's great disc. | sky | slow push into the light | सूर्यदेव |
-| 6 | 26.0 to 33.5 s | वही सूर्यपुत्र कर्ण बना, और वही कवच उसे अर्जुन से बचाता रहा। | Kunti sets the basket on the water; the reflection shows a grown warrior in gold. | river | tilt down to the reflection, hold 1.5 s | सूर्यपुत्र कर्ण |
+| 1 | 0.0 to 4.6 s | कर्ण जिस कवच के साथ जन्मा, वह हज़ार में से आखिरी था! | A basket drifts at dawn; a small gold armour glows inside, large in the foreground. | river | 3% push-in to the glow | आखिरी कवच |
+| 2 | 4.6 to 8.1 s | कहते हैं, एक असुर के पास हज़ार कवच थे। | The asura in layer on layer of gold plates, ember eyes, 45% of frame. | battlefield | slow tilt up the armour | हज़ार कवच |
+| 3 | 8.1 to 11.9 s | एक कवच तोड़ने के लिए, बरसों का तप चाहिए था। | Two sages, Nara and Narayana: one sits in tapas while the other walks out to fight. | forest | slow pan from one to the other | बरसों का तप |
+| 4 | 11.9 to 16.2 s | नर और नारायण ने, बारी बारी नौ सौ निन्यानवे तोड़ दिए। | Plates lift off as rings of light, faster and faster, then one is left. | battlefield | still, rings fly | 999 |
+| 5 | 16.2 to 20.0 s | आखिरी कवच लेकर, वह सूर्यदेव की शरण में छिप गया। | A small shape vanishes into Surya's great disc. | sky | slow push into the light | सूर्यदेव |
+| 6 | 20.0 to 27.6 s | वही सूर्यपुत्र कर्ण बना, और वही कवच उसे अर्जुन से बचाता रहा। | Kunti sets the basket on the water; the reflection shows a grown warrior in gold. | river | tilt down to the reflection, hold 1.5 s | सूर्यपुत्र कर्ण |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -39,11 +39,11 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 ## Characters
 
-- **asuras** (to build): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
-- **sage** (to build): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
+- **asuras** (ready): Asura silhouettes with ember eyes, three heights, readable outlines, no gore.
+- **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
 - **surya** (to build): Surya on the king rig: copper skin, gold cloth, layered sun disc behind the head.
 - **warrior** (to build): Base warrior rig: bronze breastplate over dhoti, bow or mace held away from the body, kneel and draw poses.
-- **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
+- **queen** (ready): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 
 ## Animation
 
@@ -54,13 +54,13 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
 
 - New rigs to draw for this film: none
-- New costumes or faces on an existing rig: surya
+- New costumes or faces on an existing rig: none
 - New sets: none
 - Props: armour plates that lift away, counter of 999 as fading rings, baby basket on water
 - Voice: one natural Hindi take. Music: soft, light, no heavy drone. Both need the untested Type 4 audio route.
@@ -78,19 +78,19 @@ Folk and regional tradition (for example the Malayalam Krishnarjuna-vijayam). No
 ```bash
 # after productions/t4_n08_sahasrakavacha/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_n08_sahasrakavacha /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_n08_sahasrakavacha out t4_n08_sahasrakavacha 1005
+bash studio/storybook2d/build.sh productions/t4_n08_sahasrakavacha out t4_n08_sahasrakavacha 828
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

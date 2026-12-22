@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | Video ID | `t4_51_savitri` |
-| Target slot | Tue 19 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Sat 02 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
-| Status | Draft (parked episode). Brief revised for Type 4 |
+| Status | Film finished and queued in `episodes/` |
 | Existing episode | `51_savitri` |
 | Core topic and summary | Savitri married Satyavan knowing the exact day he would die, and out-thought Yama with her boons |
 | Opening hook | सावित्री को पता था, उनके पति किस दिन मरेंगे, फिर भी विवाह किया! |
 | Narrative structure | Dread with a date, countdown, pursuit, boons, trap closes |
 | Main visual moments | Shot 1 (hook image), shots 4 and 5 (the turn), shot 6 (pay-off) |
-| Expected length | about 34 s, 65 words, 6 shots (estimate, voice sets the final timing) |
+| Expected length | about 28 s, 65 words, 6 shots (estimate, voice sets the final timing) |
 
 ## What changed from the old brief
 
@@ -21,12 +21,12 @@ Tells the viewer the date at the start so every shot counts down to it. Adds the
 
 | # | Time | Narration (Hindi) | Picture and action | Set | Camera | Key words on screen |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 to 6.5 s | सावित्री को पता था, उनके पति किस दिन मरेंगे, फिर भी विवाह किया! | Savitri, large, watches Satyavan chop wood; one dry leaf falls between them. | forest | 3% push-in on her eyes | किस दिन मरेंगे |
-| 2 | 6.5 to 11.0 s | ठीक एक साल बाद, सत्यवान जंगल में गिर पड़े। | The same tree now bare. He rests his head in her lap; the axe lies flat. | forest | slow tilt down | एक साल बाद |
-| 3 | 11.0 to 15.5 s | यमराज प्राण लेकर चले, सावित्री पीछे पीछे चल पड़ीं। | Yama walks into mist carrying a small thread of light. Savitri follows, foot after planted foot. | forest | follow pan | पीछे पीछे |
-| 4 | 15.5 to 21.0 s | प्रसन्न होकर यम बोले, पति के प्राण छोड़, कुछ भी माँगो। | Yama turns, very tall; she folds her hands without lowering her eyes. | yamalok | 2% push-in | कुछ भी माँगो |
-| 5 | 21.0 to 26.5 s | उन्होंने ससुर की आँखें माँगीं, राज्य माँगा, फिर सौ पुत्र माँगे। | Three lights appear one after another over Yama's palm. On the third, his expression changes. | yamalok | still, lights rise | सौ पुत्र |
-| 6 | 26.5 to 34.0 s | पति के बिना सौ पुत्र कैसे? यमराज हार गए, सत्यवान जी उठे। | Dawn. Satyavan opens his eyes; new leaves open on the bare branch. | forest | slow pull-out, hold 1.5 s | यमराज हार गए |
+| 1 | 0.0 to 5.0 s | सावित्री को पता था, उनके पति किस दिन मरेंगे, फिर भी विवाह किया! | Savitri, large, watches Satyavan chop wood; one dry leaf falls between them. | forest | 3% push-in on her eyes | किस दिन मरेंगे |
+| 2 | 5.0 to 8.5 s | ठीक एक साल बाद, सत्यवान जंगल में गिर पड़े। | The same tree now bare. He rests his head in her lap; the axe lies flat. | forest | slow tilt down | एक साल बाद |
+| 3 | 8.5 to 11.9 s | यमराज प्राण लेकर चले, सावित्री पीछे पीछे चल पड़ीं। | Yama walks into mist carrying a small thread of light. Savitri follows, foot after planted foot. | forest | follow pan | पीछे पीछे |
+| 4 | 11.9 to 16.2 s | प्रसन्न होकर यम बोले, पति के प्राण छोड़, कुछ भी माँगो। | Yama turns, very tall; she folds her hands without lowering her eyes. | yamalok | 2% push-in | कुछ भी माँगो |
+| 5 | 16.2 to 20.4 s | उन्होंने ससुर की आँखें माँगीं, राज्य माँगा, फिर सौ पुत्र माँगे। | Three lights appear one after another over Yama's palm. On the third, his expression changes. | yamalok | still, lights rise | सौ पुत्र |
+| 6 | 20.4 to 28.0 s | पति के बिना सौ पुत्र कैसे? यमराज हार गए, सत्यवान जी उठे। | Dawn. Satyavan opens his eyes; new leaves open on the bare branch. | forest | slow pull-out, hold 1.5 s | यमराज हार गए |
 
 All joins are clean cuts. Frame 1 already shows the hook subject large and moving, and is also the cover scene. In the last 1.5 s the picture keeps moving and a small ivory line reads: रोज़ नई कथा के लिए Follow करें।
 
@@ -43,7 +43,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **savitri** (to build): Savitri on the queen rig: marigold sari, red bangles, steady face.
 - **satyavan** (to build): Satyavan on the king rig without crown: bark cloth, axe laid flat on the ground.
-- **yama** (to build): Yama: large, dark olive-grey skin, muted red cloth, broad crown, noose coiled at the belt, mace planted on the ground. Grave, never monstrous.
+- **yama** (ready): Yama: large, dark olive-grey skin, muted red cloth, broad crown, noose coiled at the belt, mace planted on the ground. Grave, never monstrous.
 
 ## Animation
 
@@ -54,7 +54,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## On-screen text
 
 - Full narration as Hindi captions, words brightening in turn. Ivory rgb(250,243,226); the key words in the table in muted turquoise rgb(122,208,197).
-- Test font: Noto Serif Devanagari Bold (in the repo). **Needs validation and Rahul's approval.**
+- Test font: Noto Serif Devanagari Bold (in the repo). Chosen by Rahul on 22 Dec.
 - No box, never on a face, inside the safe area above the app buttons.
 
 ## Assets
@@ -78,19 +78,19 @@ Mahabharata, Vana Parva 295 (Ganguli): she remembers Narada's words about the da
 ```bash
 # after productions/t4_51_savitri/ (index.html, film.js) exists
 node studio/storybook2d/render.mjs productions/t4_51_savitri /tmp/f --only 0,150,300,450,600,750
-bash studio/storybook2d/build.sh productions/t4_51_savitri out t4_51_savitri 1020
+bash studio/storybook2d/build.sh productions/t4_51_savitri out t4_51_savitri 840
 ```
 
-The build script accepts silent films only today, so the audio step has to be added first.
+The build script mixes the sound when the film folder has a `voice/` folder.
 
 ## Dependencies and approvals
 
-- [ ] Rahul approves the Hindi lettering (the iteration 04 look is the accepted base)
-- [ ] Voice source settled (ElevenLabs credits or the stand-in voice)
+- [x] Hindi lettering: Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec
+- [ ] Viraj version chosen for the mood
 - [ ] New rigs and sets above drawn and approved as stills
 - [ ] `state/posted.json` checked: this story has not gone out in the old look meanwhile
 - [ ] Chapter references rechecked at script lock
-- [ ] Rahul approves the finished film. Only then is it added to `episodes/`
+- [ ] Ending, music and thumbnail checked. Only then is it added to `episodes/`
 
 ## Quality check
 

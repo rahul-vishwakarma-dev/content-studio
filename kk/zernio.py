@@ -1,4 +1,5 @@
-"""Publish through Zernio (free plan: 2 accounts, unlimited posts). Docs: https://docs.zernio.com"""
+"""Publish through Zernio (free plan: 2 accounts, unlimited posts). Docs: https://docs.zernio.com
+Two channels can share the login (Katha Kosh and Kabhi Socha), so an account is always picked by platform AND name."""
 import json, os, time, urllib.request, urllib.error
 
 BASE = "https://zernio.com/api/v1"
@@ -16,12 +17,28 @@ def _req(method, path, body=None, key=None):
         raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}") from None
 
 
-def _account(platform, key):
-    accts = _req("GET", "/accounts", key=key).get("accounts", [])
-    for a in accts:
-        if a.get("platform") == platform:
+def _account(platform, key, name="kath"):
+    """name: part of the account's handle or display name, e.g. "kath" (Katha Kosh) or "kabhi"."""
+    for a in _req("GET", "/accounts", key=key).get("accounts", []):
+        if a.get("platform") == platform and name.lower() in f"{a.get('username')} {a.get('displayName')}".lower():
             return a["_id"]
-    raise RuntimeError(f"Zernio: no connected {platform} account")
+    raise RuntimeError(f"Zernio: no connected {platform} account named '{name}'")
+
+
+def has_account(platform, name, key=None):
+    try:
+        return bool(_account(platform, key or os.environ["ZERNIO_API_KEY"], name))
+    except Exception as ex:
+        print("  ", str(ex)[:160]); return False
+
+
+def post_status(pid, key=None):
+    """{"status": "sent"|"error"|other, "externalLink", "error"} in the same shape as kk.buffer.post_status."""
+    r = _req("GET", f"/posts/{pid}", key=key or os.environ["ZERNIO_API_KEY"]); p = r.get("post", r)
+    x = (p.get("platforms") or [{}])[0]; s = str(x.get("status") or p.get("status")).lower()
+    return {"status": {"published": "sent", "failed": "error"}.get(s, s),
+            "externalLink": (x.get("platformPostUrl") or "").replace("/watch?v=", "/shorts/") or None,
+            "error": {"message": str(x.get("errorMessage") or x.get("error") or "")}}
 
 
 def _upload(video_path, key, ctype="video/mp4"):
@@ -33,10 +50,10 @@ def _upload(video_path, key, ctype="video/mp4"):
     return p["publicUrl"]
 
 
-def publish(ep, video_path, platform, caption, key=None, cover=None, scheduled_for=None):
+def publish(ep, video_path, platform, caption, key=None, cover=None, scheduled_for=None, account="kath", category="24", extra_tags=("katha kosh", "hindi kahani")):
     """scheduled_for (aware datetime): Zernio publishes at that exact time; returns as soon as it is scheduled."""
     key = key or os.environ["ZERNIO_API_KEY"]
-    acct = _account(platform, key)
+    acct = _account(platform, key, account)
     url = _upload(video_path, key)
     entry = {"platform": platform, "accountId": acct}
     item = {"type": "video", "url": url}
@@ -53,9 +70,9 @@ def publish(ep, video_path, platform, caption, key=None, cover=None, scheduled_f
     elif cover_url:
         item["thumbnail"] = cover_url
     if platform == "youtube":
-        entry["platformSpecificData"] = {"title": ep["yt_title"][:100], "visibility": "public", "categoryId": "24", "madeForKids": False}
+        entry["platformSpecificData"] = {"title": ep["yt_title"][:100], "visibility": "public", "categoryId": category, "madeForKids": False}
         tags, total = [], 0
-        for t in [x.lstrip("#") for x in ep.get("tags", [])] + ["katha kosh", "hindi kahani"]:
+        for t in [x.lstrip("#") for x in ep.get("tags", [])] + list(extra_tags):
             if total + len(t) + 1 > 480: break
             tags.append(t); total += len(t) + 1
         body["tags"] = tags

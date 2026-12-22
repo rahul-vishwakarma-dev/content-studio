@@ -1,0 +1,104 @@
+{
+ "id": "106_jaya_vijaya",
+ "title": "विष्णु के द्वारपाल",
+ "title_en": "Ravan Was Vishnu's Gatekeeper",
+ "subtitle": "जय-विजय का श्राप",
+ "hook_en": "RAVAN WAS *VISHNU'S* GATEKEEPER",
+ "yt_title": "Ravan Was Vishnu's Gatekeeper 😲 | विष्णु के द्वारपाल #shorts",
+ "summary": "Ravan was once Vishnu's gatekeeper.\nरावण, कभी भगवान विष्णु का द्वारपाल था!",
+ "moral": "क्या आप ये कथा पहले जानते थे? 🤔 Did you know this one?",
+ "palette": "dawn",
+ "tags": [
+  "#jayavijaya",
+  "#vishnu",
+  "#ravan",
+  "#untoldstories",
+  "#hindumythology"
+ ],
+ "hero": "vishnu",
+ "segments": [
+  {
+   "text": "रावण, कभी भगवान विष्णु का द्वारपाल था!",
+   "en": "Ravan was once *Vishnu's* gatekeeper.",
+   "bg": "divine",
+   "cast": [
+    {
+     "who": "vishnu",
+     "action": "idle"
+    }
+   ],
+   "hook": true
+  },
+  {
+   "text": "वैकुंठ के द्वार पर, जय और विजय ने, सनकादि ऋषियों को बच्चे समझकर रोक दिया।",
+   "en": "*Jaya* and *Vijaya* stopped the Kumara sages, thinking them children.",
+   "bg": "divine",
+   "cast": [
+    {
+     "who": "child",
+     "pos": "left",
+     "action": "talk"
+    },
+    {
+     "who": "asura",
+     "pos": "right",
+     "action": "point"
+    }
+   ]
+  },
+  {
+   "text": "ऋषियों ने श्राप दिया, तुम्हें धरती पर जन्म लेना होगा।",
+   "en": "The sages cursed them: be born on *earth*.",
+   "bg": "divine",
+   "cast": [
+    {
+     "who": "child",
+     "action": "angry"
+    }
+   ]
+  },
+  {
+   "text": "विष्णु बोले, सात जन्म भक्त बनो, या तीन जन्म मेरे शत्रु। उन्होंने तीन जन्म चुने, ताकि जल्दी लौट सकें।",
+   "en": "Seven lives as devotees or *three* as enemies. They chose three.",
+   "bg": "divine",
+   "cast": [
+    {
+     "who": "vishnu",
+     "action": "talk"
+    }
+   ]
+  },
+  {
+   "text": "दूसरे जन्म में, जय बना रावण, और विजय बना कुंभकर्ण।",
+   "en": "In one birth, Jaya became *Ravan*, Vijaya *Kumbhakarna*.",
+   "bg": "night",
+   "cast": [
+    {
+     "who": "ravana",
+     "pos": "left",
+     "action": "angry"
+    },
+    {
+     "who": "kumbhakarna",
+     "pos": "right",
+     "action": "idle"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "bg": "cta"
+  }
+ ],
+ "cta_title": "जय श्री हरि",
+ "cta_line": "क्या आप ये कथा पहले जानते थे? हाँ या ना, कमेंट करें 👇",
+ "first_comment": "क्या आपने ये कथा पहले सुनी थी? 👇 Did you know this story?",
+ "series": "untold",
+ "date": "2027-01-08",
+ "slot": "am",
+ "opt": 1,
+ "hand_checked": "2026-12-17",
+ "theme": "असली पहचान",
+ "moved_reason": "Moved on 22 Dec 2026, from 23 Dec, 9 AM: Rahul wants the Viraj voice in every post. This reel had only a stand-in voice, and the ElevenLabs plan was still free.",
+ "held_reason": "Old 2D puppet look. Rahul (22 Dec 2026): no old-look videos kept for future posts, only the new storybook look. The story stays here as a base for its new-look film."
+}

@@ -1,6 +1,8 @@
 """Big Head Tales video storage on Cloudflare R2 (bucket big-head-tales-videos).
 
 Finished Shorts are kept in R2 instead of the git repo, so the repo stays small and old videos can be deleted.
+Folder and file names follow studio/stock.py (stock/big-head-tales/<film>/big-head-tales__<film>__made-...). Films stashed
+before 22 Dec 2026 stay at bht/<film>/upload.mp4, because Buffer holds that address.
 Needs GitHub secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and variable R2_PUBLIC_BASE
 (the bucket's public URL, e.g. https://pub-xxxx.r2.dev). Without them nothing here runs and the old git path is used.
 
@@ -9,6 +11,9 @@ Needs GitHub secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and v
   python channels/big_head_tales/r2.py delete <film>   delete the film's objects (after it was posted)
 """
 import json, os, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from studio import stock  # noqa: E402
 
 BUCKET = os.environ.get("R2_BUCKET", "big-head-tales-videos")
 
@@ -28,13 +33,12 @@ def stash(film):
     d = f"productions/{film}"; mp4 = f"{d}/upload.mp4"
     if not os.path.exists(mp4):
         print("no upload.mp4 on the branch (already stashed?)"); return
-    c = client()
-    for name, ctype in (("upload.mp4", "video/mp4"), ("thumbnail.jpg", "image/jpeg")):
-        if os.path.exists(f"{d}/{name}"):
-            c.upload_file(f"{d}/{name}", BUCKET, f"bht/{film}/{name}", ExtraArgs={"ContentType": ctype})
-            print("uploaded", f"bht/{film}/{name}")
     spec = json.load(open(f"{d}/publish.json"))
-    spec["video_url"] = os.environ["R2_PUBLIC_BASE"].rstrip("/") + f"/bht/{film}/upload.mp4"
+    files = {"video.mp4": mp4}
+    if os.path.exists(f"{d}/thumbnail.jpg"): files["thumbnail.jpg"] = f"{d}/thumbnail.jpg"
+    # keep_old: a post already waiting in Buffer may point at an earlier version
+    m = stock.put("bht", film, "", files, keep_old=True, slot=spec.get("due_at") or "", title=spec.get("title", ""))
+    spec["video_url"] = stock.url("bht", film, "video.mp4", m)
     json.dump(spec, open(f"{d}/publish.json", "w"), indent=1, ensure_ascii=False)
     print("video_url:", spec["video_url"])
     os.remove(mp4)
@@ -67,8 +71,9 @@ def save_branch(film, mp4):
 
 
 def delete(film):
+    stock.delete("bht", film)
     c = client()
-    for name in ("upload.mp4", "thumbnail.jpg"):
+    for name in ("upload.mp4", "thumbnail.jpg"):   # films stashed before the naming rule
         c.delete_object(Bucket=BUCKET, Key=f"bht/{film}/{name}")
     print("deleted", film, "from R2")
 

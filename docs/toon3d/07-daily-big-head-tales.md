@@ -106,3 +106,37 @@ limit, 4 vCPU, 6 h per job). Workflow `.github/workflows/big_head_tales_render.y
   the film gets `HOLD:` and the queue moves on. An assemble or length problem also commits `HOLD:` on `render/<id>`.
 - Prep (topic, script, film code, stills) still needs a Claude prep run: GitHub only renders and uploads what is READY.
 bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.
+
+## 22 Dec 2026 rules: GitHub runners only, key 2 only, music per story
+- **Nothing renders in Claude's cloud**, not even stills (Rahul, 22 Dec). Prep checks run on GitHub: push the film to a
+  branch `stills/<film>`; workflow "Big Head Tales · stills check (prep)" commits `productions/<film>/review/stills_sheet.jpg`
+  back (two small stills a shot). Put `shots: 03 07` in the commit message to redo only those shots. Then push the same
+  commit as `film/<film>` with a `READY:` commit; the render workflow does the rest.
+- **Voice uses ElevenLabs key 2 only** (`KEYS_ELEVENLABS_ANIM=ELEVENLABS_API_KEY_2`): no rotation over other free accounts.
+  When key 2 runs out, finished films wait as `VOICE-PENDING` until its monthly reset (~29th, 23:37 UTC).
+- **Music fits the story**: episode.json `"music": {"mood": "comic" | "curious" | "mystery" | "epic" | "warm" | "sad"}`.
+  Soft sine pad + mallet/bell notes (no guitar-like plucks), mixed low under the voice. Samples: project files
+  `big-head-tales/music-moods/`.
+- New sets on main: `sets/museum.py` (gallery + case), `sets/mesopotamia.py` (Ur city, stall, tablet, ingots), `sets/rome.py`
+  (street, fullery, palace hall, `roman()` costumes).
+- **Renders: Colab GPU first, GitHub runners as fallback** (Rahul, 22 Dec). The render workflow's `colab` job sends the whole
+  film to one Colab GPU (`channels/big_head_tales/colab_render.py`, studio/colab), frames come back as quality-95 JPEGs and
+  are turned back into PNGs for the usual finish step. If Colab fails (no GPU, sign-in, a missing frame), the 16-runner
+  GitHub matrix renders the film as before. Old film branches get main's `look.py` for the Colab run (GPU denoise).
+
+## 2 PM IST post straight to YouTube (since 22 Dec 2026)
+Big Head Tales posts twice a day: 7 PM IST through Buffer (one a day is Buffer's limit, not YouTube's) and 2 PM IST
+another way. Until the direct route works, the 2 PM post goes through Upload-Post (free plan: 10 uploads a month).
+Direct route: run "Big Head Tales · 2 PM post straight to YouTube" with the film and `publish_at` (e.g.
+`2026-12-23T08:30:00Z`). It needs secrets `BHT_YT_REFRESH_TOKEN` (Rahul signs in once as the Big Head Tales channel)
+and `YT_CLIENT_ID`/`YT_CLIENT_SECRET` (the Katha Kosh OAuth client; `BHT_YT_CLIENT_*` override). It refuses a token for
+any other channel, and fails with "LOCKED PRIVATE" while Google's free API audit for the project is pending.
+After an upload it deletes the film's Buffer post (cancel_post.py).
+
+## Storyboard films: a new film is data only (since 22 Dec 2026)
+To save Claude usage, new films need no film code. Write one spec (script beats, facts, a shot list per beat, titles,
+thumbnail) and run `python channels/big_head_tales/new_film.py specs.json`; it writes productions/<id>/ with a 3-line
+film.py that calls `studio/toon3d/storyboard.py`. The shot spec (sets, cast, poses, props, camera) is documented at the
+top of storyboard.py. Then push stills/<id> and voice/<id> as usual, check the one stills sheet, merge the voice branch,
+and push READY to film/<id>. Sets so far: egypt_village, meso_city, meso_tablet, meso_stall, rome_street, greek_street,
+rome_fullery, rome_palace, museum, lab, dig, courtyard, egypt_night.

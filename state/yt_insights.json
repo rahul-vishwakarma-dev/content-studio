@@ -1,18 +1,283 @@
 {
- "at": "2026-12-22T04:03:46+00:00",
+ "at": "2026-12-22T13:37:11+00:00",
  "channels": {
+  "big-head-tales": {
+   "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
+   "subscribers": 8,
+   "total_views": 7735,
+   "video_count": 8,
+   "videos": [
+    {
+     "id": "1LJhxQjmZlU",
+     "title": "The Oldest Customer Complaint Is 3,750 Years Old #shorts",
+     "publishedAt": "2026-12-22T08:57:40Z",
+     "duration_s": 69,
+     "views": 881,
+     "likes": 22,
+     "comments": 1
+    },
+    {
+     "id": "C2W4U1cgZWY",
+     "title": "Parts of the Great Wall Are Held Together With Rice #shorts",
+     "publishedAt": "2026-12-21T13:40:34Z",
+     "duration_s": 33,
+     "views": 935,
+     "likes": 13,
+     "comments": 0
+    },
+    {
+     "id": "eyNkX83lm_E",
+     "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley #shorts",
+     "publishedAt": "2026-12-21T08:30:32Z",
+     "duration_s": 57,
+     "views": 1379,
+     "likes": 46,
+     "comments": 2
+    },
+    {
+     "id": "KQapDFoYDMM",
+     "title": "Cleopatra Lived Closer to the iPhone Than to the Pyramids #shorts",
+     "publishedAt": "2026-12-20T13:30:59Z",
+     "duration_s": 34,
+     "views": 1346,
+     "likes": 9,
+     "comments": 0
+    },
+    {
+     "id": "iykEWXWr3yg",
+     "title": "This 1,600-Year-Old Iron Pillar Barely Rusts #shorts",
+     "publishedAt": "2026-12-20T08:46:50Z",
+     "duration_s": 34,
+     "views": 1202,
+     "likes": 12,
+     "comments": 0
+    },
+    {
+     "id": "FtFIgcoZ5E4",
+     "title": "China's First Emperor Built an Army for His Afterlife #shorts",
+     "publishedAt": "2026-12-18T13:31:51Z",
+     "duration_s": 67,
+     "views": 1216,
+     "likes": 39,
+     "comments": 0
+    },
+    {
+     "id": "7MPvkNQxD5Y",
+     "title": "Ancient Egyptian Workers Had Sick Days (Written in Stone) #shorts",
+     "publishedAt": "2026-12-17T10:10:36Z",
+     "duration_s": 31,
+     "views": 1410,
+     "likes": 17,
+     "comments": 0
+    },
+    {
+     "id": "owbj5MLHuc0",
+     "title": "India Went to Mars for Less Than a Hollywood Movie 🚀 #shorts",
+     "publishedAt": "2026-12-16T09:55:32Z",
+     "duration_s": 52,
+     "views": 591,
+     "likes": 21,
+     "comments": 0
+    }
+   ],
+   "analytics": {
+    "followers": 8,
+    "reach": 0,
+    "impressions": 562,
+    "likes": 21,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "profileViews": 0,
+    "reach_timeseries": [
+     {
+      "date": "2026-11-23",
+      "value": 0
+     },
+     {
+      "date": "2026-11-24",
+      "value": 0
+     },
+     {
+      "date": "2026-11-25",
+      "value": 0
+     },
+     {
+      "date": "2026-11-26",
+      "value": 0
+     },
+     {
+      "date": "2026-11-27",
+      "value": 0
+     },
+     {
+      "date": "2026-11-28",
+      "value": 0
+     },
+     {
+      "date": "2026-11-29",
+      "value": 0
+     },
+     {
+      "date": "2026-11-30",
+      "value": 0
+     },
+     {
+      "date": "2026-12-01",
+      "value": 0
+     },
+     {
+      "date": "2026-12-02",
+      "value": 0
+     },
+     {
+      "date": "2026-12-03",
+      "value": 0
+     },
+     {
+      "date": "2026-12-04",
+      "value": 0
+     },
+     {
+      "date": "2026-12-05",
+      "value": 0
+     },
+     {
+      "date": "2026-12-06",
+      "value": 0
+     },
+     {
+      "date": "2026-12-07",
+      "value": 0
+     },
+     {
+      "date": "2026-12-08",
+      "value": 0
+     },
+     {
+      "date": "2026-12-09",
+      "value": 0
+     },
+     {
+      "date": "2026-12-10",
+      "value": 0
+     },
+     {
+      "date": "2026-12-11",
+      "value": 0
+     },
+     {
+      "date": "2026-12-12",
+      "value": 0
+     },
+     {
+      "date": "2026-12-13",
+      "value": 0
+     },
+     {
+      "date": "2026-12-14",
+      "value": 0
+     },
+     {
+      "date": "2026-12-15",
+      "value": 0
+     },
+     {
+      "date": "2026-12-16",
+      "value": 0
+     },
+     {
+      "date": "2026-12-17",
+      "value": 0
+     },
+     {
+      "date": "2026-12-18",
+      "value": 0
+     },
+     {
+      "date": "2026-12-19",
+      "value": 562
+     },
+     {
+      "date": "2026-12-20",
+      "value": 0
+     },
+     {
+      "date": "2026-12-21",
+      "value": 0
+     },
+     {
+      "date": "2026-12-22",
+      "value": 0
+     }
+    ],
+    "watch_time_minutes": 0,
+    "average_view_duration_seconds": 0,
+    "metric_type": "views",
+    "data_source": "snapshot_deltas",
+    "stale": true,
+    "stale_reason": "analytics_api_unavailable",
+    "available_metrics": [
+     "followers",
+     "impressions",
+     "likes",
+     "comments",
+     "shares",
+     "watch_time_minutes",
+     "average_view_duration_seconds"
+    ],
+    "metric_labels": {
+     "impressions": "Video Views",
+     "followers": "Subscribers",
+     "watch_time_minutes": "Watch Time (min)",
+     "average_view_duration_seconds": "Avg. View Duration (s)"
+    },
+    "primary_impressions_field": "impressions",
+    "missing_reason": "quota",
+    "as_of": null,
+    "next_refresh_at": "2026-12-22T13:47:13.675608Z",
+    "missing": {
+     "reach": "not_supported",
+     "saves": "not_supported",
+     "profileViews": "not_supported",
+     "impressions": "quota",
+     "likes": "quota",
+     "comments": "quota",
+     "shares": "quota"
+    },
+    "views_field": "impressions"
+   }
+  },
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 47,
-   "total_views": 25605,
-   "video_count": 69,
+   "total_views": 26583,
+   "video_count": 70,
    "videos": [
+    {
+     "id": "gjuURm7uqFg",
+     "title": "Abhimanyu Was The Moon's Son 😲 | चंद्रपुत्र अभिमन्यु #shorts",
+     "publishedAt": "2026-12-22T13:30:19Z",
+     "duration_s": 33,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "8xgXM-mMxc0",
+     "title": "Shiva Had A Daughter 😲 | शिव की बेटी #shorts",
+     "publishedAt": "2026-12-22T10:26:09Z",
+     "duration_s": 38,
+     "views": 1,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "_z0MrSwM8rU",
      "title": "Ravan Killed His Sister's Husband 😲 | शूर्पणखा का पति #shorts",
      "publishedAt": "2026-12-22T03:30:09Z",
      "duration_s": 30,
-     "views": 0,
+     "views": 4,
      "likes": 0,
      "comments": 0
     },
@@ -22,7 +287,7 @@
      "publishedAt": "2026-12-21T13:30:00Z",
      "duration_s": 32,
      "views": 370,
-     "likes": 14,
+     "likes": 15,
      "comments": 0
     },
     {
@@ -93,7 +358,7 @@
      "title": "Even Yama Was Cursed 😲 | यमराज बने विदुर #shorts",
      "publishedAt": "2026-12-18T13:30:05Z",
      "duration_s": 39,
-     "views": 1030,
+     "views": 1031,
      "likes": 25,
      "comments": 0
     },
@@ -628,15 +893,32 @@
      "likes": 0,
      "comments": 1
     }
-   ],
-   "watch_time_for": 0
+   ]
   },
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
    "subscribers": 6,
-   "total_views": 6070,
-   "video_count": 36,
+   "total_views": 6074,
+   "video_count": 37,
    "videos": [
+    {
+     "id": "4lr-YmjEHFY",
+     "title": "सिक्के के नीचे स्टार या डॉट क्यों होता है? 🪙 #shorts",
+     "publishedAt": "2026-12-22T13:30:19Z",
+     "duration_s": 20,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "4PUeeZ-Ty5I",
+     "title": "प्रेशर कुकर की सीटी क्यों बजती है? 🇮🇳 #shorts",
+     "publishedAt": "2026-12-22T07:30:47Z",
+     "duration_s": 34,
+     "views": 10,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "-_iPF2lqDjM",
      "title": "दुकान के अंडे खुले में क्यों रहते हैं? 🥚 #shorts",
@@ -678,7 +960,7 @@
      "title": "नुक्कड़ की चाय हमेशा कांच के गिलास में क्यों मिलती है? ☕ #shorts",
      "publishedAt": "2026-12-15T07:30:29Z",
      "duration_s": 27,
-     "views": 47,
+     "views": 49,
      "likes": 0,
      "comments": 0
     },
@@ -961,247 +1243,7 @@
      "likes": 0,
      "comments": 0
     }
-   ],
-   "watch_time_for": 0
-  },
-  "big-head-tales": {
-   "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
-   "subscribers": 6,
-   "total_views": 5474,
-   "video_count": 7,
-   "videos": [
-    {
-     "id": "C2W4U1cgZWY",
-     "title": "Parts of the Great Wall Are Held Together With Rice #shorts",
-     "publishedAt": "2026-12-21T13:40:34Z",
-     "duration_s": 33,
-     "views": 928,
-     "likes": 13,
-     "comments": 0
-    },
-    {
-     "id": "eyNkX83lm_E",
-     "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley #shorts",
-     "publishedAt": "2026-12-21T08:30:32Z",
-     "duration_s": 57,
-     "views": 1326,
-     "likes": 46,
-     "comments": 2
-    },
-    {
-     "id": "KQapDFoYDMM",
-     "title": "Cleopatra Lived Closer to the iPhone Than to the Pyramids #shorts",
-     "publishedAt": "2026-12-20T13:30:59Z",
-     "duration_s": 34,
-     "views": 1133,
-     "likes": 6,
-     "comments": 0
-    },
-    {
-     "id": "iykEWXWr3yg",
-     "title": "This 1,600-Year-Old Iron Pillar Barely Rusts #shorts",
-     "publishedAt": "2026-12-20T08:46:50Z",
-     "duration_s": 34,
-     "views": 1198,
-     "likes": 12,
-     "comments": 0
-    },
-    {
-     "id": "FtFIgcoZ5E4",
-     "title": "China's First Emperor Built an Army for His Afterlife #shorts",
-     "publishedAt": "2026-12-18T13:31:51Z",
-     "duration_s": 67,
-     "views": 1215,
-     "likes": 39,
-     "comments": 0
-    },
-    {
-     "id": "7MPvkNQxD5Y",
-     "title": "Ancient Egyptian Workers Had Sick Days (Written in Stone) #shorts",
-     "publishedAt": "2026-12-17T10:10:36Z",
-     "duration_s": 31,
-     "views": 1409,
-     "likes": 17,
-     "comments": 0
-    },
-    {
-     "id": "owbj5MLHuc0",
-     "title": "India Went to Mars for Less Than a Hollywood Movie 🚀 #shorts",
-     "publishedAt": "2026-12-16T09:55:32Z",
-     "duration_s": 52,
-     "views": 590,
-     "likes": 21,
-     "comments": 0
-    }
-   ],
-   "watch_time_for": 0,
-   "analytics": {
-    "followers": 6,
-    "reach": 0,
-    "impressions": 562,
-    "likes": 21,
-    "comments": 0,
-    "shares": 0,
-    "saves": 0,
-    "profileViews": 0,
-    "reach_timeseries": [
-     {
-      "date": "2026-11-23",
-      "value": 0
-     },
-     {
-      "date": "2026-11-24",
-      "value": 0
-     },
-     {
-      "date": "2026-11-25",
-      "value": 0
-     },
-     {
-      "date": "2026-11-26",
-      "value": 0
-     },
-     {
-      "date": "2026-11-27",
-      "value": 0
-     },
-     {
-      "date": "2026-11-28",
-      "value": 0
-     },
-     {
-      "date": "2026-11-29",
-      "value": 0
-     },
-     {
-      "date": "2026-11-30",
-      "value": 0
-     },
-     {
-      "date": "2026-12-01",
-      "value": 0
-     },
-     {
-      "date": "2026-12-02",
-      "value": 0
-     },
-     {
-      "date": "2026-12-03",
-      "value": 0
-     },
-     {
-      "date": "2026-12-04",
-      "value": 0
-     },
-     {
-      "date": "2026-12-05",
-      "value": 0
-     },
-     {
-      "date": "2026-12-06",
-      "value": 0
-     },
-     {
-      "date": "2026-12-07",
-      "value": 0
-     },
-     {
-      "date": "2026-12-08",
-      "value": 0
-     },
-     {
-      "date": "2026-12-09",
-      "value": 0
-     },
-     {
-      "date": "2026-12-10",
-      "value": 0
-     },
-     {
-      "date": "2026-12-11",
-      "value": 0
-     },
-     {
-      "date": "2026-12-12",
-      "value": 0
-     },
-     {
-      "date": "2026-12-13",
-      "value": 0
-     },
-     {
-      "date": "2026-12-14",
-      "value": 0
-     },
-     {
-      "date": "2026-12-15",
-      "value": 0
-     },
-     {
-      "date": "2026-12-16",
-      "value": 0
-     },
-     {
-      "date": "2026-12-17",
-      "value": 0
-     },
-     {
-      "date": "2026-12-18",
-      "value": 0
-     },
-     {
-      "date": "2026-12-19",
-      "value": 562
-     },
-     {
-      "date": "2026-12-20",
-      "value": 0
-     },
-     {
-      "date": "2026-12-21",
-      "value": 0
-     },
-     {
-      "date": "2026-12-22",
-      "value": 0
-     }
-    ],
-    "watch_time_minutes": 0,
-    "average_view_duration_seconds": 0,
-    "metric_type": "views",
-    "data_source": "snapshot_deltas",
-    "stale": true,
-    "stale_reason": "analytics_api_unavailable",
-    "available_metrics": [
-     "followers",
-     "impressions",
-     "likes",
-     "comments",
-     "shares",
-     "watch_time_minutes",
-     "average_view_duration_seconds"
-    ],
-    "metric_labels": {
-     "impressions": "Video Views",
-     "followers": "Subscribers",
-     "watch_time_minutes": "Watch Time (min)",
-     "average_view_duration_seconds": "Avg. View Duration (s)"
-    },
-    "primary_impressions_field": "impressions",
-    "missing_reason": "quota",
-    "as_of": null,
-    "next_refresh_at": "2026-12-22T04:13:55.793119Z",
-    "missing": {
-     "reach": "not_supported",
-     "saves": "not_supported",
-     "profileViews": "not_supported",
-     "impressions": "quota",
-     "likes": "quota",
-     "comments": "quota",
-     "shares": "quota"
-    },
-    "views_field": "impressions"
-   }
+   ]
   }
  }
 }
