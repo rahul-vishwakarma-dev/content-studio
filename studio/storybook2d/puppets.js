@@ -31,7 +31,7 @@ export function shani(c, p) {
     const s = [sx, sy], e = [s[0] + Math.sin(a1) * 62, s[1] + Math.cos(a1) * 62], w = [e[0] + Math.sin(a2) * 62, e[1] + Math.cos(a2) * 62], hd = [w[0] + Math.sin(a2) * 10, w[1] + Math.cos(a2) * 10];
     if (!near && !p.plain) bow(c, hd[0] - 1, hd[1] - 2, p.bow || 0);
     shape(c, limb(s, e, 15.5, 12), { fill: col, lw: 2.7 }); cuff(c, s, e, 14.5, 0.55, 4.5);
-    hand(c, hd[0], hd[1], Math.PI / 2 - a2, 1.08, col, true);
+    hand(c, hd[0], hd[1], Math.PI / 2 - a2 + (p.open || 0), 1.08, col, !p.open); // open: palms flat, turned by that angle
     shape(c, limb(e, w, 12.5, 9), { fill: col, lw: 2.7 }); cuff(c, e, w, 10.5, 0.86, 4.5); pin(c, e[0], e[1]); if (near) pin(c, s[0] + 1, s[1] + 1);
   };
   leg(-17, p.feet.far, skinFar); leg(18, p.feet.near, skin);
@@ -55,7 +55,7 @@ export function shani(c, p) {
   c.save(); c.translate(8, -144); c.rotate(p.headA || 0); c.translate(-8, 144); shaniHead(c, p, skin); c.restore();
   c.restore();
 }
-function bow(c, x, y, a) { at(c, x, y, a, k => { k.strokeStyle = 'rgba(226,216,190,.75)'; k.lineWidth = 1; k.beginPath(); k.moveTo(7, -100); k.lineTo(7, 94); k.stroke(); shape(k, curve([[8, -104, 1], [-8, -66], [-14, -18], [-13, 0], [-14, 18], [-8, 60], [8, 98, 1], [2, 60], [-5, 18], [-4, 0], [-5, -18], [2, -66]]), { fill: '#b0863a', lw: 2.2, edge: 3 }); for (const q of [-8, 0, 8]) stroke(k, [[-13, q], [-4, q]], 1.6, '#4a3320');  }); }
+export function bow(c, x, y, a) { at(c, x, y, a, k => { k.strokeStyle = 'rgba(226,216,190,.75)'; k.lineWidth = 1; k.beginPath(); k.moveTo(7, -100); k.lineTo(7, 94); k.stroke(); shape(k, curve([[8, -104, 1], [-8, -66], [-14, -18], [-13, 0], [-14, 18], [-8, 60], [8, 98, 1], [2, 60], [-5, 18], [-4, 0], [-5, -18], [2, -66]]), { fill: '#b0863a', lw: 2.2, edge: 3 }); for (const q of [-8, 0, 8]) stroke(k, [[-13, q], [-4, q]], 1.6, '#4a3320');  }); }
 function shaniHead(c, p, skin) {
   // hair falling behind
   shape(c, curve([[2, -226, 1], [-26, -214], [-40, -182], [-43, -148], [-38, -122], [-24, -114], [-12, -122], [-8, -146], [0, -170, 1]]), { fill: '#332a2b', lw: 2.6, edge: 10 });
@@ -108,7 +108,7 @@ export function devotee(c, p, lamp) {
   arm([24, -138 + b], p.hand, skin, true);
 }
 
-/** Orphan boy, seated cross-legged and facing left. Origin: middle of the seat. pose: breathe, headA, blink, lift */
+/** Orphan boy, seated cross-legged and facing left. Origin: middle of the seat. pose: breathe, headA, blink, lift, hand:[x,y], palm (0..1: fig hand becomes a raised open palm), frown, gaze */
 export function boy(c, p) {
   const skin = '#d0a673', far = '#b98f60', cloth = '#d8c79c', b = p.breathe || 0;
   // far arm rests on the knee
@@ -127,10 +127,11 @@ export function boy(c, p) {
   shape(c, curve([[4, -52], [22, -48], [31, -30], [31, -8], [24, 10], [15, 11], [11, -4], [8, -24]]), { fill: '#3d2a20', lw: 2.2, edge: 8 });
   shape(c, curve([[-14, -51], [4, -55], [20, -46], [23, -26], [18, -8], [6, 0], [-8, 1], [-18, -3], [-21, -9, 1], [-23, -12, 1], [-21, -14, 1], [-23, -16.5, 1], [-22, -19, 1], [-28, -23, 1], [-25, -28], [-23, -33, 1], [-23, -43]]), { fill: skin, lw: 2.3, edge: 10 });
   shape(c, curve([[-23, -41, 1], [-20, -54], [-2, -61], [18, -56], [29, -38], [28, -16], [21, -6], [18, -18], [15, -32], [4, -43], [-10, -45]]), { fill: '#3d2a20', lw: 2.2, edge: 7 }); shape(c, ell(7, -66, 10.5, 9.5), { fill: '#3d2a20', lw: 2.2, edge: 5 }); stroke(c, [[-1, -59], [7, -57], [15, -60]], 3, '#b8392d'); stroke(c, [[1, -70], [7, -73], [13, -69]], 1, 'rgba(180,140,100,.5)'); for (const q of [[[-14, -52], [2, -53], [18, -42]], [[-6, -57], [10, -54], [23, -36]]]) stroke(c, q, 0.9, 'rgba(180,140,100,.4)');
-  stroke(c, [[-21, -36], [-15, -38.5], [-8, -36]], 2, '#3d2a20');
-  if (p.blink) stroke(c, [[-20, -28], [-14, -26], [-8, -28.5]], 1.9); else { shape(c, curve([[-21, -28, 1], [-15, -32.5], [-8, -28, 1], [-14, -24.5]]), { fill: '#f7ecd4', lw: 1.6, shade: 0 }); dots(c, [[-16, -28.2]], 3, '#1d1517'); dots(c, [[-17, -29.4]], 0.9, '#fff'); stroke(c, [[-22, -29], [-15, -33.5], [-6, -28]], 1.8); }
+  const fr = p.frown || 0; stroke(c, [[-21, -36 + 4.5 * fr], [-15, -38.5 + 2 * fr], [-8, -36 - 2.5 * fr]], 2 + 0.6 * fr, '#3d2a20');
+  if (p.blink) stroke(c, [[-20, -28], [-14, -26], [-8, -28.5]], 1.9); else { shape(c, curve([[-21, -28, 1], [-15, -32.5], [-8, -28, 1], [-14, -24.5]]), { fill: '#f7ecd4', lw: 1.6, shade: 0 }); dots(c, [[-16, -28.2 - 1.6 * (p.gaze || 0)]], 3, '#1d1517'); dots(c, [[-17, -29.4 - 1.6 * (p.gaze || 0)]], 0.9, '#fff'); stroke(c, [[-22, -29], [-15, -33.5], [-6, -28]], 1.8); }
   stroke(c, [[-21, -12.3], [-15, -11.4]], 1.5, '#7d3f30'); c.fillStyle = 'rgba(196,96,62,.25)'; c.fill(ell(-9, -15, 6, 4.2)); shape(c, curve([[7, -28], [13, -30], [14, -21], [8, -17]]), { fill: skin, lw: 1.6, shade: 0.5, edge: 3 }); dots(c, [[9, -15]], 1.8, GOLD); c.restore();
   // near arm holds a small peepal fig
-  const h = [-30, -50 - (p.lift || 0)]; [e, w] = ik([-15, -72 + b], h, 27, 25, 1); shape(c, ell(h[0] - 6, h[1] - 4, 5), { fill: '#b0402f', lw: 1.6, shade: 0.4, edge: 3 });
-  shape(c, limb([-15, -72 + b], e, 7.8, 6), { fill: skin, lw: 2, edge: 5 }); shape(c, ell(w[0] - 2, w[1], 5.8, 5), { fill: skin, lw: 1.8, edge: 3 }); shape(c, limb(e, w, 6, 4.7), { fill: skin, lw: 2, edge: 5 }); cuff(c, e, w, 5.4, 0.8, 2.2, '#7a3a2a');
+  const h = p.hand || [-30, -50 - (p.lift || 0)]; [e, w] = ik([-15, -72 + b], h, 27, 25, 1); if (p.fig !== false) shape(c, ell(h[0] - 6, h[1] - 4, 5), { fill: '#b0402f', lw: 1.6, shade: 0.4, edge: 3 });
+  if (p.palm) hand(c, w[0], w[1], -Math.PI / 2 - 0.25, 0.42, skin, false);
+  shape(c, limb([-15, -72 + b], e, 7.8, 6), { fill: skin, lw: 2, edge: 5 }); if (!p.palm) shape(c, ell(w[0] - 2, w[1], 5.8, 5), { fill: skin, lw: 1.8, edge: 3 }); shape(c, limb(e, w, 6, 4.7), { fill: skin, lw: 2, edge: 5 }); cuff(c, e, w, 5.4, 0.8, 2.2, '#7a3a2a');
 }
