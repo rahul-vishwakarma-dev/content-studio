@@ -7,6 +7,7 @@
 # Shot spec keys (all optional):
 #   cast:  [{id, who, at:[x,y], rz, pose, hands:[L,R], expr, mouth, gaze:[x,y], walk:[x,y], scale, hold, spec:{...},
 #            robe:"#hex", tunic:"#hex", toga, emperor, skin:"#hex", hair:"#hex", lines:[t0,t1]}]
+#          expr: neutral happy angry confident surprised confused (sad -> confused)
 #          who = a hybrid preset (eg_worker, eg_scribe, eg_wife, scientist, scientist2, visitor, eu_man, ...) or "roman".
 #          pose = IDLE SHOCK CHEEKS POINT WAVE SHRUG THINK PROUD CHEER HOLD FACEPALM SLUMP ARMS_OUT, or walk, work, write,
 #                 drink, sit. mouth "talk" lip-flaps. hold = cup, bread, coin, scroll, tablet, jar, flask, stylus, bowl.
@@ -23,6 +24,7 @@ import bht
 from bht import ease, seg, back, talk, blink, lerp3
 
 POSES = {k[2:]: getattr(bht, k) for k in dir(bht) if k.startswith('P_')}
+EXPR_ALIAS = {'sad': 'confused', 'worried': 'confused', 'shocked': 'surprised', 'smug': 'confident'}   # faceart has no 'sad'
 
 
 def main(here):
@@ -133,6 +135,8 @@ def main(here):
             for i in range(6):
                 b = box(f'ruin{i}', (rnd.choice((0.9, 0.3)), rnd.choice((0.3, 0.8)), rnd.uniform(0.3, 0.7)), (-1.8 + (i % 3) * 1.6, 0.9 + (i // 3) * 0.9, 0.1), egypt.M(f'mud{i % 3}'), bev=0.04); hull(b, 0.012)
             egypt.basket('dig_basket', (1.4, -0.7, 0.0), 1.0); egypt.hills(40.0)
+            for o in bpy.data.objects:
+                if o.name == 'peak': o.hide_render = True   # looks like a pyramid: wrong outside Egypt
         elif SET == 'courtyard':
             t1, t2, wall = hexm('k_tile', '#b8543a'), hexm('k_tile2', '#a8482e'), hexm('k_wall', '#f2efe6', 0.8)
             for i in range(12):
@@ -199,7 +203,8 @@ def main(here):
             lines = c.get('lines')
             if m == 'talk': m = talk(t, 7) if (not lines or lines[0] <= t <= lines[1]) else 'smile'
             hybrid.pose(R, P); hybrid.hand(R, 'L', hands[0]); hybrid.hand(R, 'R', hands[1])
-            kw = dict(expr=c.get('expr', 'neutral'), blink=blink(t, (0.8 + i_off(cid), 2.9, 5.1)))
+            ex = c.get('expr', 'neutral'); ex = EXPR_ALIAS.get(ex, ex)
+            kw = dict(expr=ex, blink=blink(t, (0.8 + i_off(cid), 2.9, 5.1)))
             if m: kw['mouth'] = m
             if c.get('gaze'): kw['gaze'] = tuple(c['gaze'])
             hybrid.set_face(R, **kw)
@@ -209,7 +214,7 @@ def main(here):
 
     cam = bht.Cam()
     CAM = spec.get('cam', {'on': 'all', 'shot': 'medium', 'push': True})
-    DIST = {'wide': (4.4, 1.6, 0.95, 28), 'medium': (2.6, 1.4, 1.05, 30), 'close': (1.45, 1.35, 1.25, 32)}
+    DIST = {'wide': (4.4, 1.6, 0.95, 28), 'medium': (2.6, 1.4, 1.05, 30), 'close': (1.9, 1.45, 1.2, 32)}
     def camera(t):
         u = seg(t, 0, DUR)
         if 'from' in CAM:
