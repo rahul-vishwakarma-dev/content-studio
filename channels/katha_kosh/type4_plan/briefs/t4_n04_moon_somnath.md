@@ -40,7 +40,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **chandra** (to build): Chandra on the king rig: ivory skin, silver-blue cloth, thin crescent behind the crown, cool rim light instead of amber.
 - **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
-- **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
+- **queen** (ready): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 - **shiva** (to build): Shiva: ash-grey blue skin, tiger cloth, crescent, matted hair, snake as a quiet ornament, trident planted upright beside him. Large and dominant in frame.
 
 ## Animation

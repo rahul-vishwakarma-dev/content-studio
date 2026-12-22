@@ -45,7 +45,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **dhruva** (to build): Dhruva: the standing boy in princely ochre, then forest cloth.
 - **vishnu** (to build): Vishnu: deep blue-grey skin, ochre silk, four arms with conch, discus, mace and lotus in the correct hands, tall crown, still posture.
 - **king** (ready): Base king rig, standing and seated: lean build, dusty cream dhoti, antique gold crown, one shoulder cloth in muted olive. Two-bone arms, turnable head, kneel pose.
-- **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
+- **queen** (ready): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 
 ## Animation
 

@@ -38,7 +38,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 ## Characters
 
 - **aruna** (to build): Aruna: upper body from the king rig in dawn red, lower body fading into cloud, reins in both hands.
-- **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
+- **queen** (ready): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 - **surya** (to build): Surya on the king rig: copper skin, gold cloth, layered sun disc behind the head.
 - **horses** (to build): Four-horse team, side view, white or dawn-red, planted gallop and standing idle.
 

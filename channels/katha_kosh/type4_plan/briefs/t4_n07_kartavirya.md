@@ -41,7 +41,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 - **ravana** (to build): Ravana: broad build, dark bronze skin, one main face with four smaller faces each side as a fan, dark red cloth. Proud, not comic.
 - **kartavirya** (to build): Kartavirya Arjuna on the king rig with a fan of many painted arms behind the two working arms.
 - **sage** (ready): Base sage rig, standing, seated and walking: matted topknot, grey-white beard, bark-brown cloth, rudraksha beads, wooden staff.
-- **queen** (to build): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
+- **queen** (ready): Base standing woman rig built from devotee(): full-height sari, covered head option, walk and fold-hands poses.
 
 ## Animation
 

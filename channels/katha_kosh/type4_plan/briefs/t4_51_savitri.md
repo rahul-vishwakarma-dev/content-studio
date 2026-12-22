@@ -43,7 +43,7 @@ Softly painted layers, ink contour #2a1c13, aged paper, fine grain, soft vignett
 
 - **savitri** (to build): Savitri on the queen rig: marigold sari, red bangles, steady face.
 - **satyavan** (to build): Satyavan on the king rig without crown: bark cloth, axe laid flat on the ground.
-- **yama** (to build): Yama: large, dark olive-grey skin, muted red cloth, broad crown, noose coiled at the belt, mace planted on the ground. Grave, never monstrous.
+- **yama** (ready): Yama: large, dark olive-grey skin, muted red cloth, broad crown, noose coiled at the belt, mace planted on the ground. Grave, never monstrous.
 
 ## Animation
 
