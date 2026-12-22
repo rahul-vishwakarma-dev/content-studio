@@ -184,7 +184,7 @@ def spaced(st, plat):
     return all(abs((now - t).total_seconds()) >= gap * 3600 for t in ts)
 
 
-LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "10")))
+LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "20")))   # GitHub runs come up to ~14 h apart; 20 h gives every slot 2+ chances
 SCHEDULERS = ("zernio",)   # providers that can publish at an exact future time
 
 
