@@ -263,8 +263,8 @@ jobs:
         if: always()
         run: |
           if [ -n "$(git status --porcelain state assets/voice)" ]; then
-            git config user.name "katha-kosh-bot"
-            git config user.email "katha-kosh-bot@users.noreply.github.com"
+            git config user.name "content-studio-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             cp state/posted.json /tmp/mine.json
             rm -rf /tmp/voice; [ -d assets/voice ] && cp -r assets/voice /tmp/voice
             for i in 1 2 3 4 5; do

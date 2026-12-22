@@ -99,7 +99,7 @@ jobs:
       - name: Save new episodes
         run: |
           [ -n "$(git status --porcelain kabhi-socha/episodes)" ] || exit 0
-          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add kabhi-socha/episodes; git commit -qm "Kabhi Socha: new fact-checked topics"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
 
@@ -162,6 +162,6 @@ jobs:
         if: always()
         run: |
           [ -n "$(git status --porcelain kabhi-socha/state.json assets/voice)" ] || exit 0
-          git config user.name "katha-kosh-bot"; git config user.email "katha-kosh-bot@users.noreply.github.com"
+          git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add kabhi-socha/state.json assets/voice; git commit -qm "Kabhi Socha: ${{ steps.run.outputs.episode }}"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
