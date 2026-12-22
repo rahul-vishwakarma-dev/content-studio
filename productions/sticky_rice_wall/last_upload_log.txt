@@ -1,2 +1,2 @@
 already done, not posting again: buffer-scheduled:6b2791abcdca2b4c2a6e8951
-buffer status now: {'status': 'scheduled', 'dueAt': '2026-12-21T13:40:00.000Z', 'externalLink': None, 'error': None}
+buffer status now: {'status': 'sent', 'dueAt': '2026-12-21T13:40:00.000Z', 'externalLink': 'https://www.youtube.com/shorts/C2W4U1cgZWY', 'error': None}
