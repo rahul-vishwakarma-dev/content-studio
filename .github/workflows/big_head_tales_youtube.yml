@@ -1,0 +1,42 @@
+name: "Big Head Tales · 2 PM post straight to YouTube"
+run-name: "Big Head Tales YouTube · ${{ inputs.film }}"
+# Uploads one film to @bigheadtalestv with the YouTube Data API (free), optionally scheduled with publish_at,
+# then deletes its Buffer post so it is not posted twice. Needs secrets BHT_YT_REFRESH_TOKEN + YT_CLIENT_ID/SECRET.
+# Fails with "LOCKED PRIVATE" while Google's API audit for the project is pending (then use Upload-Post).
+on:
+  workflow_dispatch:
+    inputs:
+      film: { description: "Production folder under productions/ (its publish branch must exist)", required: true }
+      publish_at: { description: "UTC time to go public, e.g. 2026-12-23T08:30:00Z (empty = now)", default: "" }
+concurrency: { group: "big-head-tales-upload", cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
+      BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+      BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      FILM: ${{ inputs.film }}
+      AT: ${{ inputs.publish_at }}
+    steps:
+      - uses: actions/checkout@v4          # main: the current scripts
+      - uses: actions/checkout@v4          # the film's publish branch: its files
+        with: { ref: "publish/big-head-tales/${{ inputs.film }}", path: pub }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-api-python-client google-auth
+      - name: Upload
+        working-directory: pub
+        run: python ../channels/big_head_tales/yt_direct.py "$FILM" $AT
+      - name: Save to the branch
+        if: always()
+        working-directory: pub
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A "productions/$FILM"
+          git diff --cached --quiet || (git commit -qm "Big Head Tales: $FILM posted straight to YouTube [skip ci]" && git push -q origin "HEAD:publish/big-head-tales/$FILM")

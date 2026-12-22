@@ -123,3 +123,12 @@ bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/
   film to one Colab GPU (`channels/big_head_tales/colab_render.py`, studio/colab), frames come back as quality-95 JPEGs and
   are turned back into PNGs for the usual finish step. If Colab fails (no GPU, sign-in, a missing frame), the 16-runner
   GitHub matrix renders the film as before. Old film branches get main's `look.py` for the Colab run (GPU denoise).
+
+## 2 PM IST post straight to YouTube (since 22 Dec 2026)
+Big Head Tales posts twice a day: 7 PM IST through Buffer (one a day is Buffer's limit, not YouTube's) and 2 PM IST
+another way. Until the direct route works, the 2 PM post goes through Upload-Post (free plan: 10 uploads a month).
+Direct route: run "Big Head Tales · 2 PM post straight to YouTube" with the film and `publish_at` (e.g.
+`2026-12-23T08:30:00Z`). It needs secrets `BHT_YT_REFRESH_TOKEN` (Rahul signs in once as the Big Head Tales channel)
+and `YT_CLIENT_ID`/`YT_CLIENT_SECRET` (the Katha Kosh OAuth client; `BHT_YT_CLIENT_*` override). It refuses a token for
+any other channel, and fails with "LOCKED PRIVATE" while Google's free API audit for the project is pending.
+After an upload it deletes the film's Buffer post (cancel_post.py).

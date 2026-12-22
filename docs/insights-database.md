@@ -8,7 +8,8 @@ Every channel's numbers, one row per day. Claude reads it through the Supabase c
 | `post_growth` | how many views each post gained per day |
 | `account_growth` | followers and channel views per day, with the daily change |
 | `account_daily.raw` | Instagram/YouTube account analytics as received (daily reach, breakdowns) |
-| `yt_studio_daily`, `yt_studio_video`, `yt_studio_breakdown` | YouTube Studio numbers (engaged views, retention %, traffic source, country), copied from vidIQ by Claude, not by the workflow |
+| `yt_studio_daily`, `yt_studio_video`, `yt_studio_breakdown` | YouTube Studio numbers (engaged views, retention %, subscribers per video, traffic source, country, device, age/gender), read from Google by `tools/yt_studio.py`. The Katha Kosh rows with `as_of` 22 Dec 2026 were copied from vidIQ |
+| `yt_retention` | Second-by-second retention curve of each video (100 points) |
 
 `channel` is `katha-kosh`, `kabhi-socha` or `big-head-tales`. A `null` means "not available", never zero.
 
@@ -33,3 +34,12 @@ The workflow **Insights · all channels** runs after midnight IST, and once more
 - Missed days: run the workflow by hand with **backfill** ticked. It replays every snapshot in the git history; running it twice is harmless.
 - New channel: add it to `channels` in the database and to `CHANNELS` in `tools/yt_stats.py`.
 - Table changes are in `docs/sql/`; apply them before merging code that needs them.
+
+## Connecting a channel to Google (once per channel)
+
+`tools/yt_studio.py` needs `BHT_YT_CLIENT_ID` + `BHT_YT_CLIENT_SECRET` (a Google "Web application" client with the redirect URI
+`https://developers.google.com/oauthplayground`, used for every channel; the app must be **published**, or sign-ins end after 7 days) and one
+refresh token per channel: `BHT_YT_REFRESH_TOKEN` (also used for direct uploads, so it has the `youtube.upload` scope too),
+`KK_YT_STATS_REFRESH_TOKEN`, `KS_YT_STATS_REFRESH_TOKEN`. The channel owner makes them in Google's OAuth Playground with "Use your own OAuth
+credentials", scopes `yt-analytics.readonly` and `youtube.readonly`. All of them live in GitHub Secrets only.
+A channel without its secret is skipped; a token of the wrong channel is refused.
