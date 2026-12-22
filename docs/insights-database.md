@@ -19,16 +19,17 @@ where channel = 'big-head-tales' order by views desc;
 
 ## Where the numbers come from
 
-The workflow **Insights · all channels** runs after midnight IST and again around 2 PM IST.
+The workflow **Insights · all channels** runs after midnight IST, and once more between about 2:05 and 5:30 PM IST for YouTube watch time.
 
 | Channel | Source | Watch time |
 |---|---|---|
 | Katha Kosh Instagram | Zernio + Upload-Post | yes (average watch, skip rate) |
-| Katha Kosh YouTube | Zernio + Upload-Post | yes, from the 2 PM run |
-| Big Head Tales YouTube | Upload-Post (`tools/yt_stats.py`) | yes, from the 2 PM run |
+| Katha Kosh YouTube | Zernio + Upload-Post | partly, from the afternoon run |
+| Big Head Tales YouTube | Upload-Post (`tools/yt_stats.py`) | partly, from the afternoon run |
 | Kabhi Socha YouTube | public YouTube counts + Buffer | no: the channel is not signed in to an analytics service |
 
-- Upload-Post's YouTube Analytics quota refills at 08:00 UTC and is usually gone by the night run, hence the 2 PM run. A run without watch time never erases it (`keep_known` trigger).
+- Watch time is not guaranteed: on 22 Dec 2026 Upload-Post's quota ran out after about 30 videos.
+- Upload-Post's YouTube Analytics quota opens around 08:35 UTC and is usually gone by 14:00 UTC. GitHub starts scheduled runs hours late, so the workflow tries many times and only the first run inside 08:35-12:00 UTC does the work. YouTube itself publishes watch time 2-3 days late, so new videos have none at first. A run without watch time never erases it (`keep_known` trigger).
 - Missed days: run the workflow by hand with **backfill** ticked. It replays every snapshot in the git history; running it twice is harmless.
 - New channel: add it to `channels` in the database and to `CHANNELS` in `tools/yt_stats.py`.
 - Table changes are in `docs/sql/`; apply them before merging code that needs them.
