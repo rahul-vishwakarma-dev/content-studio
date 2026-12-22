@@ -1,0 +1,13 @@
+01   museum   4.57s  137f  To read Marie Curie's notebooks, you have to wear protective gear.
+02   lab      6.33s  190f  Over a century ago, she and her husband Pierre found two new elements: polonium and radium.
+03   lab      3.23s   97f  It was the start of a whole new science.
+04   lab      8.10s  243f  She won two Nobel Prizes, in physics and in chemistry. She's still the only person to win in two different sciences.
+05   lab      3.47s  104f  But nobody knew yet how dangerous radiation was.
+06   lab      4.30s  129f  She even carried tubes of radioactive material in her pockets.
+07   lab      5.43s  163f  She died in nineteen thirty-four, from an illness linked to all that radiation.
+08   museum   6.80s  204f  Her papers, and even her cookbooks, are still radioactive. They're kept in boxes lined with lead.
+09   museum   4.23s  127f  And they'll stay radioactive for well over a thousand years.
+10   museum   3.27s   98f  Follow for more stories like this.
+total 46.7s 1402 frames  (ESTIMATED: no voice yet)
+
+FAILED: 07
