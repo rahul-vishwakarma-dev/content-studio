@@ -36,12 +36,15 @@ def from_buffer():
 def from_zernio():
     from kk.zernio import _req
     key, out = os.environ["ZERNIO_API_KEY"], []
+    names = {}
     for a in _req("GET", "/accounts", key=key).get("accounts", []):
+        names[a["_id"]] = "Kabhi Socha" if "kabhi" in f"{a.get('username')} {a.get('displayName')}".lower() else "Katha Kosh"
         print("Zernio account:", a.get("platform"), a.get("username") or a.get("displayName"), "active:", a.get("isActive"))
     for p in _req("GET", "/posts?limit=60", key=key).get("posts", []):
         for x in p.get("platforms", []):
             note = x.get("errorMessage") or x.get("error") or x.get("platformPostUrl") or ""
-            out.append(row("Zernio", f"Katha Kosh ({x.get('platform')})", when(p.get("scheduledFor") or p.get("createdAt")),
+            acc = x.get("accountId"); acc = acc.get("_id") if isinstance(acc, dict) else acc
+            out.append(row("Zernio", f"{names.get(acc, 'Katha Kosh')} ({x.get('platform')})", when(p.get("scheduledFor") or p.get("createdAt")),
                            str(x.get("status") or p.get("status")), p.get("content"), str(note)[:200]))
     return out
 
