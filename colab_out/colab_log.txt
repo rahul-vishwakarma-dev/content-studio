@@ -1,0 +1,48 @@
+[colab] sending 1.4 MB
+Current balance: 0.00 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+[colab] no L4: [colab] Creating session 'gh-50963629611'...
+[colab] Backend rejected accelerator 'L4'. You may not have quota or entitlement for this accelerator on your account. Try a different one (e.g. --gpu T4) or omit --gpu/--tpu for a CPU runtime.
+[colab] rented T4
+Tesla T4, 15360 MiB, 580.82.07
+[setup] toon3d
+W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+[setup] took 21 s
+[look] rendering on GPU via OPTIX ['Tesla T4']
+FRAME 01 0 t 0.0
+[colab] no answer (1/8): no answer in 20 min
+FRAME 01 1 t 0.033
+FRAME 01 2 t 0.067
+FRAME 01 3 t 0.1
+FRAME 01 4 t 0.133
+FRAME 01 5 t 0.167
+FRAME 01 6 t 0.2
+FRAME 01 7 t 0.233
+FRAME 01 8 t 0.267
+FRAME 01 9 t 0.3
+FRAME 01 10 t 0.333
+FRAME 01 11 t 0.367
+FRAME 01 12 t 0.4
+FRAME 01 13 t 0.433
+FRAME 01 14 t 0.467
+FRAME 01 15 t 0.5
+FRAME 01 16 t 0.533
+FRAME 01 17 t 0.567
+FRAME 01 18 t 0.6
+FRAME 01 19 t 0.633
+FRAME 01 20 t 0.667
+FRAME 01 21 t 0.7
+FRAME 01 22 t 0.733
+FRAME 01 23 t 0.767
+FRAME 01 24 t 0.8
+FRAME 01 25 t 0.833
+FRAME 01 26 t 0.867
+FRAME 01 27 t 0.9
+FRAME 01 28 t 0.933
+FRAME 01 29 t 0.967
+[bench] GPU: 30 frames in 1275 s, scene build included
+[colab] VM released after 22.3 min
+Current balance: 0.00 compute units
+Usage rate: 1.32/hr
+Active assignments: 1
