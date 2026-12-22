@@ -2,7 +2,8 @@ name: "Big Head Tales · render on GitHub"
 run-name: "Big Head Tales render · ${{ inputs.film || github.event_name }}"
 # Renders READY films (branch film/<id>, last commit "READY: ...") on free GitHub runners, no Claude session needed:
 #   plan     picks the oldest READY film nobody is rendering, claims render/<id>, cuts it into frame ranges
-#   render   up to 16 parallel jobs (4 vCPU each, ~8-10 s a frame at SPP 4), frames passed on as artifacts
+#   colab    first choice: the whole film on one Colab GPU (studio/colab, quality-95 JPEG frames back)
+#   render   fallback if Colab fails: up to 16 parallel jobs (4 vCPU each, ~8-10 s a frame at SPP 4), frames passed on as artifacts
 #   finish   checks every frame, assembles, adds the thumbnail, takes the next free 7:00 PM IST slot (24 h apart,
 #            Buffer's 1 YouTube post a day), pushes publish/big-head-tales/<id> and starts the upload workflow.
 # A film that fails anywhere is tried again once its claim goes stale (2 h); after 2 failed tries it is put on HOLD
@@ -55,9 +56,59 @@ jobs:
       - if: steps.plan.outputs.film == ''
         run: echo "Nothing to render now."
 
-  render:
+  colab:
+    # First choice (Rahul, 22 Dec 2026): the whole film on one Colab GPU. If it fails, the GitHub runners render it.
     needs: plan
     if: needs.plan.outputs.film != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    concurrency: { group: "colab-gpu", cancel-in-progress: false }   # one Colab GPU at a time, shared with colab_gpu.yml
+    outputs:
+      ok: ${{ steps.colab.outputs.ok }}
+    env:
+      FILM: ${{ needs.plan.outputs.film }}
+      BHT_REPO: ${{ github.workspace }}
+      CTL: ${{ github.workspace }}/ctl
+      COLAB_SESSION: bht-${{ github.run_id }}
+      GOOGLE_APPLICATION_CREDENTIALS: /dev/shm/colab_adc.json
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.plan.outputs.sha }}" }
+      - uses: actions/checkout@v4
+        with: { path: ctl, ref: "${{ env.CTL_REF }}", sparse-checkout: "channels/big_head_tales\nstudio" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      - id: colab
+        name: Render on Colab
+        continue-on-error: true
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+        run: |
+          [ -n "$COLAB_ADC_JSON" ] || { echo "No COLAB_ADC_JSON secret: GitHub runners render"; exit 1; }
+          (umask 077; printf '%s' "$COLAB_ADC_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS")
+          pip install -q google-colab-cli==0.8.1 pillow==13.0.0
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          ( while sleep 2400; do python ctl/channels/big_head_tales/gh_render.py heartbeat "rendering on Colab"; done ) >/dev/null 2>&1 &
+          python ctl/channels/big_head_tales/colab_render.py
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Release the GPU (also after a cancel)
+        if: always()
+        run: |
+          [ -f "$GOOGLE_APPLICATION_CREDENTIALS" ] && colab --auth=adc stop -s "$COLAB_SESSION" || true
+          rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
+      - uses: actions/upload-artifact@v4
+        if: steps.colab.outputs.ok == 'true'
+        with:
+          name: frames-colab
+          path: out/toon3d/${{ needs.plan.outputs.film }}/frames
+          compression-level: 0
+          retention-days: 2
+
+  render:
+    needs: [plan, colab]
+    if: always() && needs.plan.outputs.film != '' && needs.colab.outputs.ok != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 340             # free runners stop a job at 6 h; the plan keeps jobs far below that
     strategy:
@@ -95,8 +146,8 @@ jobs:
           retention-days: 2
 
   finish:
-    needs: [plan, render]
-    if: needs.plan.outputs.film != ''
+    needs: [plan, colab, render]
+    if: always() && needs.plan.outputs.film != '' && (needs.colab.outputs.ok == 'true' || needs.render.result == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
