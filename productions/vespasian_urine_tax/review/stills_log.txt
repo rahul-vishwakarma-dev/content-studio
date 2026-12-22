@@ -1,0 +1,14 @@
+01   rome_street 3.70s  111f  Two thousand years ago, Rome had a tax on pee.
+02   rome_street 4.97s  149f  Romans used public urinals, and the urine was collected in big pots.
+03   rome_fullery 6.53s  196f  Why? Because urine contains ammonia, and laundries used it to clean and whiten wool togas.
+04   rome_fullery 4.50s  135f  Tanners used it on leather too. So urine was worth money.
+05   rome_palace 4.70s  141f  Around AD seventy, Emperor Vespasian put a tax on collecting it.
+06   rome_palace 4.47s  134f  His son Titus thought this was disgusting, and told him so.
+07   rome_palace 5.10s  153f  So Vespasian held up a coin from the tax, and asked if it smelled.
+08   rome_palace 1.53s   46f  Titus said no.
+09   rome_palace 3.60s  108f  Vespasian replied: and yet it comes from urine.
+10   rome_street 5.30s  159f  That moment gave us a saying people still use today: money doesn't smell.
+11   rome_street 3.37s  101f  Follow for more stories like this.
+total 44.5s 1334 frames  (ESTIMATED: no voice yet)
+
+all shots ok
