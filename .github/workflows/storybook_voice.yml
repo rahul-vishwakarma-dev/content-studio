@@ -1,0 +1,35 @@
+name: "Storybook · free stand-in voice"
+# Voices productions/<film>/script.json with the free engines only (Gemini, then Microsoft neural) and commits
+# voice/{voice.mp3,timing.json} back to the branch. Never uses ElevenLabs credits and never posts anything.
+on:
+  workflow_dispatch:
+    inputs:
+      production: { description: "Folder in productions/" , required: true }
+  push:
+    branches: ["claude/**"]
+    paths: ["productions/*/script.json"]
+permissions: { contents: write }
+concurrency: { group: "storybook-voice-${{ github.ref }}", cancel-in-progress: false }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      KK_TTS: "gemini,edge"
+      PRODUCTION: ${{ inputs.production }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q edge-tts requests numpy soundfile && (command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg))
+      - name: Voice
+        run: |
+          if [ -n "$PRODUCTION" ]; then LIST="productions/$PRODUCTION/script.json"; else LIST=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'productions/*/script.json'); fi
+          for f in $LIST; do python studio/storybook2d/voice.py "$(dirname "$f")"; done
+      - name: Save to the branch
+        run: |
+          git config user.name "storybook-bot"; git config user.email "actions@users.noreply.github.com"
+          git add productions/*/voice
+          git diff --cached --quiet || (git commit -qm "Storybook: stand-in voice" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")

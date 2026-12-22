@@ -83,8 +83,8 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 | Gate | Who | Needed by |
 |---|---|---|
 | 10 s sample, iteration 04, as the base look | Taken as accepted from Rahul's message of 22 Dec, open to correction | Done |
-| Hindi lettering test approved | Claude makes, Rahul approves | 25 Dec |
-| Voice, music and captions working in a Type 4 film | Claude | 26 Dec |
+| Hindi lettering: Noto Serif Devanagari Bold | Rahul chose it on 22 Dec | Done |
+| Voice, music and captions working in a Type 4 film | Claude, in the pilot film | Done |
 | ElevenLabs credits or a yes to the stand-in voice | Rahul | 26 Dec |
 | Pilot film approved | Rahul | 27 Dec, 21:00 |
 
@@ -110,8 +110,8 @@ If a gate slips, the Type 4 dates slide in the same order and the old look fills
 | Held | 108 | Repeats 93; replaced on 24 Dec, 09:00 by 50, file kept in `episodes/held/` |
 | Draft (parked) | 48 to 62 | Briefs revised, new dates proposed |
 | In production | The 10 s storybook sample | Separate thread, silent, never for publishing |
-| Awaiting approval | Hindi lettering, voice, every finished Type 4 film | Rahul |
-| Blocked | All full Type 4 films | Hindi lettering, audio route, voice |
+| Awaiting approval | Voice, every finished Type 4 film (pilot v1 delivered 22 Dec) | Rahul |
+| Blocked | All full Type 4 films | Voice choice, film approval |
 
 ## Changes to the queue
 

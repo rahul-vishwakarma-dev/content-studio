@@ -8,6 +8,7 @@ Hand-inked 2D cut-out storybook engine (Canvas 2D in headless Chromium). Separat
 | `nature.js` | Sky, clouds, hills, Peepal tree and leaves, ferns, grass |
 | `village.js` | House, wall, well, plinth, rangoli, shrine, bells |
 | `puppets.js` | `shani`, `devotee`, `boy`: drawn from a pose object |
+| `voice.py` / `mix.py` | `script.json` to a free stand-in voice with word times (runs in the "Storybook · free stand-in voice" workflow) / voice, light bed and soft effects to `voice/track.json` and `mix.m4a` |
 | `render.mjs` / `build.sh` | Frames in parallel / encode, contact sheet and FFprobe checks |
 
 **Output size lives in `render_config.js`** (1080 × 1920, 100%). `W` and `H` in `ink.js` are drawing coordinates, not pixels. Paper mottling, glow and blur layers are soft by nature and use smaller buffers; ink, leaves, type and grain are rasterised at full size. Every frame depends only on its number, so any frame can be rendered alone.
@@ -15,5 +16,6 @@ Hand-inked 2D cut-out storybook engine (Canvas 2D in headless Chromium). Separat
     node studio/storybook2d/render.mjs productions/shani_storybook_test /tmp/f --only 0,130,280   # stills
     bash studio/storybook2d/build.sh productions/shani_storybook_test out reference_style_10s_iteration_04
 
+Film with sound: `productions/t4_n01_pippalada_shani/` (cuts, captions and actions follow `voice/track.json`; Hindi captions use letter spacing 0).
 New film: copy `productions/shani_storybook_test/`, keep `index.html`, and write new shots and `CAPS` in `film.js`.
 On GitHub: the "Storybook · render sample (silent)" workflow.
