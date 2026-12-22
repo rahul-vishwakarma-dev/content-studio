@@ -13,7 +13,7 @@ cp studio/colab/jobs/benchmark_toon3d.json colab_job.json     # edit it
 git add colab_job.json && git commit -m "Colab job" && git push -u origin colab/<name>
 ```
 The workflow **Colab GPU · run a render job** starts. When it ends it commits `colab_out/` (outputs and
-`colab_log.txt`) to the same branch: `git pull` to read it. Delete the branch afterwards.
+`colab_log.txt`) to the same branch: read it there. Old `colab/` branches can be deleted on GitHub (threads can't delete branches).
 
 ## Job file
 | Field | Meaning |
@@ -26,6 +26,15 @@ The workflow **Colab GPU · run a render job** starts. When it ends it commits `
 | `outputs` | Files and folders to bring back |
 
 `look.use_gpu()` picks the GPU by itself, so film code needs no change.
+
+## Measured (22 Dec 2026, free T4, Mangalyaan shot 01, 1080x1920, SPP 4)
+| | Per frame |
+|---|---|
+| Before the fix in `look.use_gpu()` (denoise on Colab's 2-core CPU) | 41 s |
+| After (denoise on the GPU, scene kept between frames) | 1.9 s |
+
+Setup takes about 25 s. Same picture: SSIM 0.997 over the 30 encoded frames. This is a light space shot, so expect crowded sets to be slower.
+Two jobs with the old code were followed by a few minutes of "Active assignments: 1", which later cleared.
 
 ## Limits
 - Compute units are monthly. Every run logs the balance before and after.
