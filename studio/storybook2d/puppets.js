@@ -2,13 +2,13 @@
 import { INK, TAU, curve, poly, ell, shape, stroke, dots, along, limb, ik, at, rad, lerp } from './ink.js';
 
 const GOLD = '#d9b13f', GOLD2 = '#b98a2c', RED = '#b8392d';
-const pin = (c, x, y, r = 2.6) => shape(c, ell(x, y, r), { fill: '#cdb45a', lw: 1.5, shade: 0 });
+export const pin = (c, x, y, r = 2.6) => shape(c, ell(x, y, r), { fill: '#cdb45a', lw: 1.5, shade: 0 });
 const band = (c, a, b, w, col = GOLD) => { c.lineCap = 'butt'; c.strokeStyle = INK; c.lineWidth = w + 3; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
 /** Bracelet across a limb at parameter u. */
-const cuff = (c, a, b, r, u, w, col) => { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * r, ny = (b[0] - a[0]) / l * r; band(c, [x + nx, y + ny], [x - nx, y - ny], w, col); };
-const jewel = (c, x, y, r) => { shape(c, ell(x, y, r), { fill: '#e6cb78', lw: 1.7, shade: 0.4, edge: 4 }); dots(c, Array.from({ length: 10 }, (_, i) => [x + Math.cos(i / 10 * TAU) * r * 0.72, y + Math.sin(i / 10 * TAU) * r * 0.72]), r * 0.09, '#8a5a24'); shape(c, ell(x, y, r * 0.38), { fill: '#bf5a2c', lw: 1, shade: 0 }); shape(c, curve([[x, y + r + 1, 1], [x + r * 0.42, y + r * 2.1], [x - r * 0.42, y + r * 2.1]]), { fill: GOLD, lw: 1.4, shade: 0 }); };
+export const cuff = (c, a, b, r, u, w, col) => { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * r, ny = (b[0] - a[0]) / l * r; band(c, [x + nx, y + ny], [x - nx, y - ny], w, col); };
+export const jewel = (c, x, y, r) => { shape(c, ell(x, y, r), { fill: '#e6cb78', lw: 1.7, shade: 0.4, edge: 4 }); dots(c, Array.from({ length: 10 }, (_, i) => [x + Math.cos(i / 10 * TAU) * r * 0.72, y + Math.sin(i / 10 * TAU) * r * 0.72]), r * 0.09, '#8a5a24'); shape(c, ell(x, y, r * 0.38), { fill: '#bf5a2c', lw: 1, shade: 0 }); shape(c, curve([[x, y + r + 1, 1], [x + r * 0.42, y + r * 2.1], [x - r * 0.42, y + r * 2.1]]), { fill: GOLD, lw: 1.4, shade: 0 }); };
 /** Mitten hand: grip = fist, else fingers held together along `a`. */
-function hand(c, x, y, a, s, col, grip) {
+export function hand(c, x, y, a, s, col, grip) {
   at(c, x, y, a, k => {
     if (grip) { shape(k, curve([[-8, -8], [5, -10], [12, -3], [11, 7], [2, 11], [-8, 8]]), { fill: col, lw: 2.3, edge: 6 }); stroke(k, [[0, -3], [6, -4], [10, -2]], 1.3); stroke(k, [[-1, 2], [5, 1], [10, 3]], 1.3); }
     else { shape(k, curve([[-7, -7], [6, -8], [20, -5], [27, 0], [20, 5], [6, 8], [-7, 7]]), { fill: col, lw: 2.1, edge: 5 }); stroke(k, [[9, 0.5], [23, 0.5]], 1); shape(k, curve([[0, -6], [8, -12], [13, -10], [9, -4]]), { fill: col, lw: 1.7, shade: 0.2, edge: 3 }); }

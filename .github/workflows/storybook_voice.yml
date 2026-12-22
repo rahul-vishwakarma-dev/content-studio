@@ -1,5 +1,5 @@
 name: "Storybook · free stand-in voice"
-# Voices productions/<film>/script.json with the free engines only (Gemini, then Microsoft neural) and commits
+# Voices productions/<film>/script.json with the free engines only (Microsoft neural first: it reports exact word times; Gemini is the spare) and commits
 # voice/{voice.mp3,timing.json} back to the branch. Never uses ElevenLabs credits and never posts anything.
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 12
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      KK_TTS: "gemini,edge"
+      KK_TTS: "edge,gemini"
       PRODUCTION: ${{ inputs.production }}
     steps:
       - uses: actions/checkout@v4
