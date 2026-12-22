@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T13:32:55+00:00",
+ "at": "2026-12-22T13:37:11+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
@@ -80,7 +80,6 @@
      "comments": 0
     }
    ],
-   "watch_time_for": 0,
    "analytics": {
     "followers": 8,
     "reach": 0,
@@ -236,7 +235,7 @@
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
     "as_of": null,
-    "next_refresh_at": "2026-12-22T13:34:35.010632Z",
+    "next_refresh_at": "2026-12-22T13:47:13.675608Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
@@ -894,8 +893,7 @@
      "likes": 0,
      "comments": 1
     }
-   ],
-   "watch_time_for": 0
+   ]
   },
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
@@ -1245,8 +1243,7 @@
      "likes": 0,
      "comments": 0
     }
-   ],
-   "watch_time_for": 0
+   ]
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T13:32:26+00:00",
+ "at": "2026-12-22T13:35:33+00:00",
  "zernio": {
   "posts": {
    "overview": {
@@ -6453,8 +6453,8 @@
       "REEL": 11947
      },
      "follow_type": {
-      "FOLLOWER": 12,
-      "NON_FOLLOWER": 11947
+      "NON_FOLLOWER": 11947,
+      "FOLLOWER": 12
      }
     },
     "saves": {
@@ -6496,8 +6496,8 @@
     "profileViews": "Accounts Engaged"
    },
    "primary_impressions_field": "reach",
-   "as_of": "2026-12-22T13:24:32.194022Z",
-   "next_refresh_at": "2026-12-22T13:34:32.194022Z",
+   "as_of": "2026-12-22T13:35:37.994202Z",
+   "next_refresh_at": "2026-12-22T13:45:37.994202Z",
    "views_field": "views"
   },
   "youtube": {
@@ -6655,7 +6655,7 @@
    },
    "primary_impressions_field": "impressions",
    "missing_reason": "quota",
-   "next_refresh_at": "2026-12-22T13:34:32.194057Z",
+   "next_refresh_at": "2026-12-22T13:45:37.994222Z",
    "missing": {
     "reach": "not_supported",
     "saves": "not_supported",
