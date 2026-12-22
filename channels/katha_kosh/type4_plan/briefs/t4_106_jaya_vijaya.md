@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Video ID | `t4_106_jaya_vijaya` |
-| Target slot | Wed 23 Dec 2026, 09:00 IST (Instagram, YouTube, Telegram) |
+| Target slot | Fri 08 Jan 2027, 09:00 IST (Instagram, YouTube, Telegram) |
 | Video type | 4, illustrated 2D mythological storybook |
 | Status | Scheduled, not published (old look). Type 4 remake brief ready |
 | Existing episode | `106_jaya_vijaya` |

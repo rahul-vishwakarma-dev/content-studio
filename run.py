@@ -290,6 +290,8 @@ def main():
         work_list = [(e, m) for e, m in due_work(st) if e["id"] not in tried]
         if not work_list: break
         ep, platforms = work_list[0]; tried.add(ep["id"])
+        if not viraj_ready(ep, st):
+            print(f"::warning::{ep['id']}: no Viraj voice (needs a paid ElevenLabs plan), so it is not posted"); continue
         done, hard_fail = do_episode(ep, platforms, st, a)
         posted += len(done); failed += hard_fail
         if a.dry_run: break
@@ -307,7 +309,7 @@ def do_episode(ep, platforms, st, a):
     puppet = os.environ.get("KK_LOOK", "puppet") == "puppet" and not ep.get("prebuilt")
     if ep.get("prebuilt") and not a.stills:
         out = os.path.join(ROOT, ep["prebuilt"])
-    elif puppet and not a.dry_run and a.stills is None and stock_fetch(ep, work, out):
+    elif puppet and not a.dry_run and a.stills is None and stock_fetch(ep, work, out, None if st.get(ep["id"], {}).get("platforms") else "eleven"):
         print(f"Look: {look_name(ep)} (rendered ahead, from R2)")
     elif puppet:
         render_reel(ep, work, out)
@@ -484,9 +486,22 @@ def stock_files(work, out):
             "cover_landscape.jpg": os.path.join(work, "cover_landscape.jpg")}
 
 
-def stock_fetch(ep, work, out):
+def stock_fetch(ep, work, out, voice=None):
     from studio import stock
-    return stock.fetch(STOCK_CH, ep["id"], stock_key(ep), stock_files(work, out))
+    return stock.fetch(STOCK_CH, ep["id"], stock_key(ep), stock_files(work, out), voice)
+
+
+def viraj_ready(ep, st):
+    """Every post uses the Viraj voice, never a stand-in (Rahul, 22 Dec 2026). True when this reel has his take or can get one.
+    A reel already out on one platform goes to the others as it is."""
+    if st.get(ep["id"], {}).get("platforms") or ep.get("prebuilt"):
+        return True
+    if ep.get("storybook"):
+        p = os.path.join(ROOT, ep["storybook"], "voice", "timing.json")
+        return os.path.exists(p) and json.load(open(p, encoding="utf-8")).get("engine") == "eleven"
+    from studio import stock
+    m = stock.ready(STOCK_CH, ep["id"], stock_key(enrich(dict(ep))))
+    return bool(m and m.get("voice") == "eleven") or stock.paid_voice_ready("KK")
 
 
 def stock_run(max_new, budget_min):
@@ -512,16 +527,13 @@ def stock_run(max_new, budget_min):
             continue
         todo.append(enrich(e))
     ready = [e["id"] for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)]
-    # reels stocked with a stand-in voice are made again (one a run) once a paid ElevenLabs key is back
-    # (a storybook film carries its own finished voice, so it is left alone)
-    standin = [i for i in ready if not eps[i].get("storybook") and have[i].get("voice", "eleven") != "eleven"]
-    if standin and stock.paid_voice_ready("KK"):
-        print(f"ElevenLabs is usable again: remaking {standin[0]} with the real voice")
-        ready.remove(standin[0])
+    ready = [i for i in ready if have[i].get("voice") == "eleven"]   # a reel with a stand-in voice is never posted, so it is made again
     print(f"Katha Kosh stock: {len(ready)}/{len(todo)} upcoming reels ready (window {STOCK_DAYS:g} days)")
     made = 0
     for e in todo:
         if e["id"] in ready: continue
+        if not viraj_ready(e, st):
+            print(f"   {e['id']}: waits for the Viraj voice"); continue
         if made >= max_new or (time.time() - t0) / 60 > budget_min: break
         print(f"\n== stocking {e['id']} ({e['date']} {e.get('slot', 'pm')}) {e['title']}")
         work = os.path.join(ROOT, "build", e["id"]); os.makedirs(work, exist_ok=True)
@@ -531,14 +543,8 @@ def stock_run(max_new, budget_min):
         except Exception as ex:
             print(f"::warning::{e['id']}: could not stock it: {str(ex)[:300]}"); continue
         engine = json.load(open(os.path.join(work, "timing.json"))).get("engine")
-        # Voices a stocked reel may carry (KK_STOCK_VOICES). Default: any, because the free ElevenLabs keys can't use the
-        # Katha Kosh library voice (Dec 2026), so a post made at the slot would get the same stand-in voice anyway.
-        allowed = [x.strip() for x in os.environ.get("KK_STOCK_VOICES", "eleven,gemini,edge,kokoro").split(",") if x.strip()]
-        if engine not in allowed:
+        if engine != "eleven":
             print(f"::warning::{e['id']}: voice came from {engine}, not stocking it; stopping this run"); break
-        prev = have.get(e["id"])
-        if prev and prev.get("voice") == "eleven" and engine != "eleven":
-            print(f"   {e['id']}: keeping the stocked ElevenLabs version"); continue
         stock.put(STOCK_CH, e["id"], stock_key(e), stock_files(work, out), slot=slot_dt(e).isoformat(), title=e["title"], voice=engine)
         made += 1
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as gh:

@@ -11,9 +11,9 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 - 35 full briefs: 3 scheduled episodes, 1 held episode, 15 parked drafts, 16 new stories.
 - **Changed on 22 Dec:** Rahul asked for the new look from now on, not from 28 Dec. Every slot from 23 Dec, 7 PM is planned in Type 4.
 - 31 films are planned; 7 are finished: एक बच्चे ने शनिदेव को गिरा दिया, जब ऋषि पूरा समुद्र पी गए, जब एक राजा ने बच्चे को जन्म दिया, इंद्र का वज्र हड्डियों से बना था, जब पहाड़ उड़ा करते थे, यमराज ने एक बच्चे के सामने हाथ जोड़े, कुछ पल रुके, धरती पर युग बीत गए.
-- **Rule for a slot whose new film is not ready:** the old-look reel goes out, so no slot stays empty. Dates of films still to make are targets, not promises.
-- **Nothing in the new look is posted yet.** It waits for Rahul's choice of voice: a paid ElevenLabs plan for Viraj, or the free Hindi voice the finished films have now.
-- 26 later slots have no film yet and stay with the pipeline until new stories are written.
+- **Voice rule (Rahul, 22 Dec):** every post has the Viraj voice. A reel without it is not posted, so a slot stays empty until the ElevenLabs plan is paid. Dates of films still to make are targets, not promises.
+- **Nothing in the new look is posted yet.** The finished films wait for Viraj: Rahul chose the paid ElevenLabs Starter plan, and all keys were still on the free plan on 22 Dec, 08:11 UTC.
+- 24 later slots have no film yet and stay with the pipeline until new stories are written.
 
 ## Calendar
 
@@ -21,14 +21,14 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 |---|---|---|---|---|
 | Tue 22 Dec 2026 | 09:00 | `104_surpanakha_pati` | old look | Already published, untouched |
 | Tue 22 Dec 2026 | 19:00 | `105_abhimanyu_chandra` ([remake brief](briefs/t4_105_abhimanyu_chandra.md)) | old look (exception) | Scheduled, not published |
-| Wed 23 Dec 2026 | 09:00 | `106_jaya_vijaya` ([remake brief](briefs/t4_106_jaya_vijaya.md)) | old look (exception) | Scheduled, not published |
-| Wed 23 Dec 2026 | 19:00 | [एक बच्चे ने शनिदेव को गिरा दिया](briefs/t4_n01_pippalada_shani.md) | **Type 4** | **Film finished**, waits for the voice choice. Without a yes by 22 Dec, 23:00 IST the queued `107_ashtavakra` goes out |
-| Thu 24 Dec 2026 | 09:00 | [जब ऋषि पूरा समुद्र पी गए](briefs/t4_n09_agastya.md) | **Type 4** | **Film finished**, waits for the voice choice. Without a yes by 23 Dec, 13:00 IST the queued `50_ganga_avtaran` goes out |
-| Thu 24 Dec 2026 | 19:00 | [जब एक राजा ने बच्चे को जन्म दिया](briefs/t4_n03_mandhata.md) | **Type 4** | **Film finished**, waits for the voice choice |
-| Fri 25 Dec 2026 | 09:00 | [इंद्र का वज्र हड्डियों से बना था](briefs/t4_n16_dadhichi.md) | **Type 4** | **Film finished**, waits for the voice choice |
-| Fri 25 Dec 2026 | 19:00 | [जब पहाड़ उड़ा करते थे](briefs/t4_n05_mainaka.md) | **Type 4** | **Film finished**, waits for the voice choice |
-| Sat 26 Dec 2026 | 09:00 | [यमराज ने एक बच्चे के सामने हाथ जोड़े](briefs/t4_52_nachiketa.md) | **Type 4** | **Film finished**, waits for the voice choice |
-| Sat 26 Dec 2026 | 19:00 | [कुछ पल रुके, धरती पर युग बीत गए](briefs/t4_n02_kakudmi.md) | **Type 4** | **Film finished**, waits for the voice choice |
+| Wed 23 Dec 2026 | 09:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
+| Wed 23 Dec 2026 | 19:00 | [एक बच्चे ने शनिदेव को गिरा दिया](briefs/t4_n01_pippalada_shani.md) | **Type 4** | **Film finished**, waits for the Viraj voice |
+| Thu 24 Dec 2026 | 09:00 | [जब ऋषि पूरा समुद्र पी गए](briefs/t4_n09_agastya.md) | **Type 4** | **Film finished**, waits for the Viraj voice |
+| Thu 24 Dec 2026 | 19:00 | [जब एक राजा ने बच्चे को जन्म दिया](briefs/t4_n03_mandhata.md) | **Type 4** | **Film finished**, waits for the Viraj voice |
+| Fri 25 Dec 2026 | 09:00 | [इंद्र का वज्र हड्डियों से बना था](briefs/t4_n16_dadhichi.md) | **Type 4** | **Film finished**, waits for the Viraj voice |
+| Fri 25 Dec 2026 | 19:00 | [जब पहाड़ उड़ा करते थे](briefs/t4_n05_mainaka.md) | **Type 4** | **Film finished**, waits for the Viraj voice |
+| Sat 26 Dec 2026 | 09:00 | [यमराज ने एक बच्चे के सामने हाथ जोड़े](briefs/t4_52_nachiketa.md) | **Type 4** | **Film finished**, waits for the Viraj voice |
+| Sat 26 Dec 2026 | 19:00 | [कुछ पल रुके, धरती पर युग बीत गए](briefs/t4_n02_kakudmi.md) | **Type 4** | **Film finished**, waits for the Viraj voice |
 | Sun 27 Dec 2026 | 09:00 | [स्वर्ग का राजा अजगर कैसे बना?](briefs/t4_n10_nahusha.md) | **Type 4** | To make |
 | Sun 27 Dec 2026 | 19:00 | [एक मुक्का, और लंका का अंत तय हो गया](briefs/t4_57_lankini.md) | **Type 4** | To make, brief revised |
 | Mon 28 Dec 2026 | 09:00 | [लाखों गाय दान कीं, फिर भी छिपकली बना](briefs/t4_n06_nriga.md) | **Type 4** | To make |
@@ -52,10 +52,10 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 | Wed 06 Jan 2027 | 09:00 | [राम ने अपनी ही कहानी सुनी, अपने ही बेटों से](briefs/t4_55_luv_kush.md) | **Type 4** | To make, brief revised |
 | Wed 06 Jan 2027 | 19:00 | [राम के अभिषेक का जल कहाँ से आया?](briefs/t4_62_rajyabhishek.md) | **Type 4** | To make, brief revised |
 | Thu 07 Jan 2027 | 09:00 | [कर्ण के कवच का पिछला जन्म](briefs/t4_n08_sahasrakavacha.md) | **Type 4** | To make |
-| Thu 07 Jan 2027 | 19:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
-| Fri 08 Jan 2027 | 09:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
+| Thu 07 Jan 2027 | 19:00 | `107_ashtavakra` ([remake brief](briefs/t4_107_ashtavakra.md)) | old look (exception) | Scheduled, not published |
+| Fri 08 Jan 2027 | 09:00 | `106_jaya_vijaya` ([remake brief](briefs/t4_106_jaya_vijaya.md)) | old look (exception) | Scheduled, not published |
 | Fri 08 Jan 2027 | 19:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
-| Sat 09 Jan 2027 | 09:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
+| Sat 09 Jan 2027 | 09:00 | `50_ganga_avtaran` | old look (exception) | Scheduled, replaces `108_arjuna_s_second_son` |
 | Sat 09 Jan 2027 | 19:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
 | Sun 10 Jan 2027 | 09:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
 | Sun 10 Jan 2027 | 19:00 | Automatic pick by the pipeline | old look (exception) | Not chosen yet |
@@ -87,7 +87,7 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 | Base look, iteration 04 | Taken as accepted from Rahul's message of 22 Dec, open to correction | Done |
 | Hindi lettering: Noto Serif Devanagari Bold | Rahul chose it on 22 Dec | Done |
 | Voice, music and captions in a full film | Claude | Done in three films |
-| Voice for posting: paid plan for Viraj, or the free voice | Rahul | Open. All five saved ElevenLabs keys are on the free plan, which refuses Viraj (checked 22 Dec) |
+| Voice for posting: Viraj on the paid Starter plan | Rahul | Chosen, payment open. All five saved ElevenLabs keys are on the free plan, which refuses Viraj (checked 22 Dec) |
 
 ## How a finished film is queued
 
@@ -102,28 +102,28 @@ Format rules: `docs/video-types/katha-kosh-illustrated-2d.md` and [Notion](https
 | Step 1 | Script and facts locked, posted list checked for a repeat, voice made on the runner |
 | Step 2 | New characters and sets drawn in `studio/storybook2d/`, stills reviewed |
 | Step 3 | Full render, every shot reviewed, sound measured |
-| At least 21 hours before the slot | Episode file merged. Otherwise the old look keeps the slot |
+| At least 21 hours before the slot | Episode file merged. Otherwise the slot stays empty |
 
 ## Audit of upcoming content (22 Dec)
 
 | Class | Items | Action |
 |---|---|---|
 | Already published | 01 to 47 and 63 to 104 | Untouched |
-| Scheduled, not published | 105, 106, 107 | 105 and 106 keep their slots; 107 is the fallback on 23 Dec, 7 PM |
-| Held | 108 | Repeats 93; replaced by 50 (now the fallback on 24 Dec, 09:00), file kept in `episodes/held/` |
+| Scheduled, not published | 105, 106, 107 | 105 went to the scheduler before the voice rule; 107 and 106 moved to 7 and 8 Jan because they have no Viraj voice |
+| Held | 108 | Repeats 93; replaced by 50 (now on 9 Jan, 09:00), file kept in `episodes/held/` |
 | Draft (parked) | 48 to 62 | Briefs revised, new dates proposed |
 | In production | The 10 s storybook sample | Separate thread, silent, never for publishing |
-| Awaiting approval | Voice for the three finished Type 4 films | Rahul |
+| Awaiting approval | Payment of the ElevenLabs plan, for Viraj in the finished films | Rahul |
 
 ## Changes to the queue
 
 | Slot | Now | Was | Reason |
 |---|---|---|---|
-| Thu 24 Dec 2026, 09:00 | `50_ganga_avtaran` | `108_arjuna_s_second_son` | 108 tells the same story as 93_arjuna_was_killed, posted on 16 Dec (decided Tue 22 Dec 2026) |
+| Sat 09 Jan 2027, 09:00 | `50_ganga_avtaran` | `108_arjuna_s_second_son` | 108 tells the same story as 93_arjuna_was_killed, posted on 16 Dec; moved from 24 Dec because it has no Viraj voice yet (decided Tue 22 Dec 2026) |
 
 ## Known risks
 
-- `tools/kk_topics.py` can bring a parked episode back in the old look when a slot is within 36 hours and empty. Check `state/posted.json` before making any film from 48 to 62.
+- `tools/kk_topics.py` no longer brings parked episodes back into empty slots (22 Dec). Check `state/posted.json` before making any film from 48 to 62.
 - Films 48 to 62 use a new angle, so a remake is still a new video if the old one was posted.
 - 12 new rigs, 25 costume variants and 8 new sets are needed over the month.
 - The Sahasrakavacha film rests on folk tradition and has the weakest source.
