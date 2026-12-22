@@ -275,6 +275,14 @@
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "ashurbanipal_library",
+   "title": "The Fire That Saved a 2,600-Year-Old Library",
+   "story": "Nineveh burned in 612 BC; the fire partly baked Ashurbanipal's 30,000 clay tablets, helping them survive (Gilgamesh copies, British Museum).",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "set": "mesopotamia+museum",
+   "status": "in_prep"
   }
  ]
 }
