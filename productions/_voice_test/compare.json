@@ -1,0 +1,174 @@
+{
+ "full_film": {
+  "model": "gemini-3-flash-preview",
+  "result": [
+   {
+    "clip": "george_v3",
+    "native_accent": 10,
+    "calm_devotional": 9,
+    "wrong_words": [],
+    "note": "Excellent native pronunciation and a very soothing tone perfectly suited for mythology."
+   },
+   {
+    "clip": "brian_v3",
+    "native_accent": 10,
+    "calm_devotional": 9,
+    "wrong_words": [],
+    "note": "Deep, resonant, and calm voice that captures the devotional essence well."
+   },
+   {
+    "clip": "edge_free_microsoft",
+    "native_accent": 10,
+    "calm_devotional": 8,
+    "wrong_words": [],
+    "note": "Very clear and professional narration, though slightly more neutral than the top choices."
+   },
+   {
+    "clip": "george_multilingual_v2",
+    "native_accent": 7,
+    "calm_devotional": 6,
+    "wrong_words": [
+     "ऋषि",
+     "कालेय",
+     "ऋषियों"
+    ],
+    "note": "Consistently mispronounces 'Rishi' as 'Rashi' or 'Arshi', which breaks the devotional feel."
+   },
+   {
+    "clip": "brian_multilingual_v2",
+    "native_accent": 6,
+    "calm_devotional": 5,
+    "wrong_words": [
+     "ऋषि",
+     "कालेय",
+     "ऋषियों"
+    ],
+    "note": "Has a noticeable foreign accent on Sanskrit-derived words and lacks the required warmth."
+   }
+  ]
+ },
+ "short_v2": {
+  "model": "gemini-3-flash-preview",
+  "result": [
+   {
+    "clip": "daniel_multilingual_v2",
+    "native_accent": 10,
+    "calm_devotional": 10,
+    "wrong_words": [],
+    "note": "Excellent pacing and a very calm, suitable tone for devotional content."
+   },
+   {
+    "clip": "roger_multilingual_v2",
+    "native_accent": 9,
+    "calm_devotional": 9,
+    "wrong_words": [],
+    "note": "Deep, resonant voice that adds a sense of gravity to the story."
+   },
+   {
+    "clip": "george_multilingual_v2",
+    "native_accent": 10,
+    "calm_devotional": 8,
+    "wrong_words": [],
+    "note": "Very clear and natural pronunciation with a steady, professional pace."
+   },
+   {
+    "clip": "bill_multilingual_v2",
+    "native_accent": 9,
+    "calm_devotional": 8,
+    "wrong_words": [],
+    "note": "Clear delivery with a good balance of tone and speed."
+   },
+   {
+    "clip": "adam_multilingual_v2",
+    "native_accent": 9,
+    "calm_devotional": 7,
+    "wrong_words": [],
+    "note": "Good storytelling quality, though slightly less 'devotional' than the top choices."
+   },
+   {
+    "clip": "chris_multilingual_v2",
+    "native_accent": 9,
+    "calm_devotional": 6,
+    "wrong_words": [],
+    "note": "Natural accent but the delivery is a bit too quick for the intended theme."
+   },
+   {
+    "clip": "brian_multilingual_v2",
+    "native_accent": 8,
+    "calm_devotional": 6,
+    "wrong_words": [
+     "अगस्त्य"
+    ],
+    "note": "A bit too dramatic and the first word was slightly clipped at the end."
+   },
+   {
+    "clip": "eric_multilingual_v2",
+    "native_accent": 8,
+    "calm_devotional": 5,
+    "wrong_words": [],
+    "note": "The pace is a bit too fast for a calm mythological story."
+   }
+  ]
+ },
+ "short_v3": {
+  "model": "gemini-3-flash-preview",
+  "result": [
+   {
+    "clip": "bill_v3",
+    "native_accent": 10,
+    "calm_devotional": 10,
+    "wrong_words": [],
+    "note": "Deep, resonant voice perfectly suited for mythological storytelling."
+   },
+   {
+    "clip": "roger_v3",
+    "native_accent": 10,
+    "calm_devotional": 10,
+    "wrong_words": [],
+    "note": "Very calm and authoritative tone, ideal for devotional content."
+   },
+   {
+    "clip": "george_v3",
+    "native_accent": 10,
+    "calm_devotional": 9,
+    "wrong_words": [],
+    "note": "Natural native accent with a steady, pleasant pace."
+   },
+   {
+    "clip": "eric_v3",
+    "native_accent": 10,
+    "calm_devotional": 9,
+    "wrong_words": [],
+    "note": "Soft and gentle delivery that fits the calm requirement well."
+   },
+   {
+    "clip": "brian_v3",
+    "native_accent": 10,
+    "calm_devotional": 8,
+    "wrong_words": [],
+    "note": "Clear and professional, though slightly more formal than others."
+   },
+   {
+    "clip": "daniel_v3",
+    "native_accent": 10,
+    "calm_devotional": 8,
+    "wrong_words": [],
+    "note": "Good native flow, but a bit fast for a devotional setting."
+   },
+   {
+    "clip": "chris_v3",
+    "native_accent": 10,
+    "calm_devotional": 8,
+    "wrong_words": [],
+    "note": "Clear pronunciation but the tone is a bit casual for mythology."
+   },
+   {
+    "clip": "adam_v3",
+    "native_accent": 10,
+    "calm_devotional": 7,
+    "wrong_words": [],
+    "note": "Native accent is perfect, but the delivery is a bit too energetic."
+   }
+  ]
+ }
+}
