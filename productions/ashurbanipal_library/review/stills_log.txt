@@ -1,14 +1,14 @@
-01   burn     6.47s  194f  In 612 BC, enemies set fire to a great city, and that fire may have saved its library.
-02   city     4.63s  139f  The city was Nineveh, and its king, Ashurbanipal, could read.
-03   tablet   7.00s  210f  He loved collecting texts, and sent scribes across his empire to copy old writings onto clay tablets.
-04   shelves  4.93s  148f  More than thirty thousand tablets and pieces ended up in his palace.
-05   shelfburn 5.33s  160f  Then came the fire. Fire destroys paper and wood, but it bakes clay.
-06   shelfburn 6.33s  190f  Historians believe the flames partly baked the tablets, helping them survive under the ruins.
-07   dig      5.33s  160f  In 1849, about two thousand four hundred years later, they were dug up.
-08   museum   3.47s  104f  Most of them are now in the British Museum.
-09   museum   7.47s  224f  Among them are some of the best copies of the Epic of Gilgamesh, one of the oldest stories ever written.
-10   museum   4.13s  124f  The fire that destroyed a city helped save its library.
-11   museum   3.37s  101f  Follow for more stories like this.
-total 55.2s 1655 frames  (ESTIMATED: no voice yet)
+01   burn     7.17s  215f  In 612 BC, enemies set fire to a great city, and that fire may have saved its library.
+02   city     5.27s  158f  The city was Nineveh, and its king, Ashurbanipal, could read.
+03   tablet   6.90s  207f  He loved collecting texts, and sent scribes across his empire to copy old writings onto clay tablets.
+04   shelves  3.97s  119f  More than thirty thousand tablets and pieces ended up in his palace.
+05   shelfburn 5.90s  177f  Then came the fire. Fire destroys paper and wood, but it bakes clay.
+06   shelfburn 6.27s  188f  Historians believe the flames partly baked the tablets, helping them survive under the ruins.
+07   dig      5.70s  171f  In 1849, about two thousand four hundred years later, they were dug up.
+08   museum   3.03s   91f  Most of them are now in the British Museum.
+09   museum   6.67s  200f  Among them are some of the best copies of the Epic of Gilgamesh, one of the oldest stories ever written.
+10   museum   3.77s  113f  The fire that destroyed a city helped save its library.
+11   museum   3.20s   96f  Follow for more stories like this.
+total 54.5s 1636 frames
 
 all shots ok
