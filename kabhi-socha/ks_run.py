@@ -135,8 +135,6 @@ VOICES = {
 KS_MODEL = os.environ.get("KS_ELEVEN_MODEL", "eleven_turbo_v2_5")  # half the credits of multilingual v2
 
 
-<<<<<<< HEAD
-=======
 # The ElevenLabs plan is shared with Katha Kosh and Big Head Tales. Rendering ahead stops when Kabhi Socha has used this many
 # credits in 30 days (a Short takes about 180); a Short that is due to be posted still gets its voice.
 VOICE_BUDGET = float(os.environ.get("KS_VOICE_BUDGET", "8000"))
@@ -159,7 +157,6 @@ def voice_spent(days=30):
     return sum(x["credits"] for p in glob.glob(os.path.join(REPO, "assets", "voice", "ks_*", "credits.json")) for x in json.load(open(p)) if x["day"] >= since)
 
 
->>>>>>> origin/main
 def voice(e, work):
     """Whole script in ONE take, so tone and pitch stay the same from hook to CTA. Scene timings come from the word alignment."""
     import numpy as np, soundfile as sf
@@ -172,20 +169,14 @@ def voice(e, work):
     print("   voice:", e.get("mood", "curious"), tts.EL_VOICE, KS_MODEL)
     text = " ".join(says)
     tts.EL_TASK = "KS"
-<<<<<<< HEAD
-=======
     from studio.voice import eleven
     before = eleven.SPENT.get("KS", 0)
->>>>>>> origin/main
     try:   # no other voice ever stands in (Rahul, 22 Dec 2026): the Short waits, and a later run tries again
         mp3, b = tts._eleven_cached({"id": "ks_" + e["id"]}, 0, text, None, None, work, hook=False)
     except Exception as ex:
         print(f"::error::{e['id']}: no Viraj voice from ElevenLabs, so this Short waits: {str(ex)[:200]}"); raise
-<<<<<<< HEAD
-=======
     finally:
         if eleven.SPENT.get("KS", 0) > before: note_credits(e, eleven.SPENT["KS"] - before)
->>>>>>> origin/main
     wav = os.path.join(work, "v.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
     a, _ = sf.read(wav)
