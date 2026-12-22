@@ -8,7 +8,7 @@ mkdir -p "$OUT"
 node studio/storybook2d/render.mjs "$PROD" "$FR" --from 0 --to "$N"
 [ "$(ls "$FR" | wc -l)" = "$N" ] || { echo "missing frames"; exit 1; }
 ffmpeg -v error -y -framerate 30 -i "$FR/%04d.jpg" -an -vf "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p" \
-  -c:v libx264 -preset slow -crf 16 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart "$OUT/$NAME.mp4"
+  -c:v libx264 -preset slow -crf 18 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart "$OUT/$NAME.mp4"
 ffmpeg -v error -y -i "$OUT/$NAME.mp4" -vf "fps=2,scale=270:-1,tile=5x4:padding=6:color=0x15130f" -frames:v 1 -q:v 2 "$OUT/contact_sheet.jpg"
 ffprobe -v error -count_frames -show_entries format=filename,format_name,duration,size,bit_rate:stream=index,codec_type,codec_name,profile,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,nb_read_frames,duration,color_range,color_space,color_transfer,color_primaries "$OUT/$NAME.mp4" | sed "s#filename=.*/#filename=#" > "$OUT/render_metadata.txt"
 cat "$OUT/render_metadata.txt"

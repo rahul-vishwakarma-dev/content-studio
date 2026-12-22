@@ -1,6 +1,7 @@
 // storybook2d / ink — maths, seeded noise and hand-inked shape drawing on Canvas 2D.
-// All drawing is in "page units": the page is 512 x 910 units and is scaled to the output size.
-export const W = 512, H = 910, INK = '#2a1c13';
+// W and H are drawing coordinates (like a viewBox), NOT pixels. Pixels come from render_config.js. H follows the 9:16 output exactly.
+import { RENDER } from './render_config.js';
+export const W = 512, H = W * RENDER.resolution_y / RENDER.resolution_x, INK = '#2a1c13';
 export const TAU = Math.PI * 2;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
