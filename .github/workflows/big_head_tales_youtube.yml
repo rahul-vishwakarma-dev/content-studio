@@ -1,14 +1,16 @@
 name: "Big Head Tales · 2 PM post straight to YouTube"
-run-name: "Big Head Tales YouTube · ${{ inputs.film || 'verify' }}"
+run-name: "Big Head Tales YouTube · ${{ inputs.film || 'auto' }}"
 # Uploads one film to @bigheadtalestv with the YouTube Data API (free), optionally scheduled with publish_at,
 # then deletes its Buffer post so it is not posted twice. Needs secrets BHT_YT_REFRESH_TOKEN + YT_CLIENT_ID/SECRET.
 # Fails with "LOCKED PRIVATE" while Google's API audit for the project is pending (then use Upload-Post).
 on:
   schedule:
-    - cron: "45 8 * * *"        # 2:15 PM IST: is the scheduled 2 PM video really public? If not, post it via Upload-Post
+    - cron: "45 8 * * *"        # 2:15 PM IST: is the 2 PM video really public? (else Upload-Post), then fill tomorrow's 2 PM
+    - cron: "20 11 * * *"       # second try, in case GitHub skips one (it skipped 23 Dec 08:45)
+    - cron: "40 20 * * *"       # 2:10 AM IST: third try for tomorrow's 2 PM
   workflow_dispatch:
     inputs:
-      film: { description: "Production folder under productions/ (its publish branch must exist), or 'verify'", required: true }
+      film: { description: "Production folder under productions/ (its publish branch must exist), 'verify' or 'auto' (verify, then fill the next 2 PM slot from stock)", required: true }
       publish_at: { description: "UTC time to go public, e.g. 2026-12-23T08:30:00Z (empty = now)", default: "" }
 concurrency: { group: "big-head-tales-upload", cancel-in-progress: false }
 permissions: { contents: write }
@@ -24,27 +26,30 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
-      FILM: ${{ inputs.film || 'verify' }}
+      FILM: ${{ inputs.film || 'auto' }}
       AT: ${{ inputs.publish_at }}
     steps:
       - uses: actions/checkout@v4          # main: the current scripts
       - uses: actions/checkout@v4          # the film's publish branch: its files
-        if: env.FILM != 'verify'
+        if: env.FILM != 'verify' && env.FILM != 'auto'
         with: { ref: "publish/big-head-tales/${{ inputs.film }}", path: pub }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q google-api-python-client==2.187.0 google-auth==2.43.0 upload-post==2.14.0
       - name: Verify scheduled 2 PM posts (fall back to Upload-Post if YouTube kept one private)
-        if: env.FILM == 'verify'
+        if: env.FILM == 'verify' || env.FILM == 'auto'
         run: |
           git config --global user.name "animation-bot"; git config --global user.email "actions@users.noreply.github.com"
           python channels/big_head_tales/yt_direct.py verify
+      - name: Fill the next 2 PM slot from the stock (stocked film with the furthest evening slot)
+        if: env.FILM == 'auto'
+        run: python channels/big_head_tales/yt_direct.py auto
       - name: Upload
-        if: env.FILM != 'verify'
+        if: env.FILM != 'verify' && env.FILM != 'auto'
         working-directory: pub
         run: python ../channels/big_head_tales/yt_direct.py "$FILM" $AT
       - name: Save to the branch
-        if: always() && env.FILM != 'verify'
+        if: always() && env.FILM != 'verify' && env.FILM != 'auto'
         working-directory: pub
         run: |
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
