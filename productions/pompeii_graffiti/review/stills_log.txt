@@ -1,0 +1,13 @@
+01   rome_street 3.20s   96f  Ancient Romans scribbled on walls. A lot.
+02   rome_street 4.60s  138f  Over eleven thousand pieces of graffiti have been found in Pompeii.
+03   rome_street 5.27s  158f  Volcanic ash from Mount Vesuvius kept them safe for almost two thousand years.
+04   rome_street 6.50s  195f  One wall says: I admire you, wall, for not collapsing under so many writers' boring scribbles.
+05   rome_street 6.37s  191f  An angry customer wrote: Innkeeper, you sell us water, and keep the good wine for yourself!
+06   rome_street 5.30s  159f  There were election posters too. The late drinkers ask you to elect Vatia.
+07   rome_street 3.70s  111f  And another one: All the deadbeats ask for Vatia!
+08   rome_street 4.20s  126f  A tavern wall warns: If you're going to fight, get out!
+09   rome_street 4.27s  128f  Two thousand years later, people are still exactly the same.
+10   rome_street 3.30s   99f  Follow for more stories like this.
+total 43.7s 1311 frames  (ESTIMATED: no voice yet)
+
+all shots ok
