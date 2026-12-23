@@ -223,6 +223,8 @@ def due_work(st):
     now = now_ist(); out, backlog = [], []
     max_late = datetime.timedelta(days=float(os.environ.get("KK_MAX_LATE_DAYS", "3")))
     for ep in sorted(episodes().values(), key=slot_dt):
+        if not ep.get("storybook"):   # Rahul, 22 Dec 2026: only storybook-look films go out, on every platform
+            continue
         if slot_dt(ep) > now:
             if slot_dt(ep) - now <= LEAD:
                 have = set(st.get(ep["id"], {}).get("platforms", []))
