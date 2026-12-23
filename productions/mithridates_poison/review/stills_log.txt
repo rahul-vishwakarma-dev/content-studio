@@ -1,0 +1,13 @@
+01   rome_palace 4.93s  148f  One king was so scared of poison, he tried to become immune to it.
+02   rome_palace 5.27s  158f  He was Mithridates the Sixth, king of Pontus, and a big enemy of Rome.
+03   rome_palace 5.47s  164f  Ancient writers said he made a cure for every poison, and drank it regularly.
+04   rome_palace 4.03s  121f  It was said he swallowed tiny amounts of poison, too.
+05   rome_palace 4.70s  141f  The Roman writer Pliny said the recipe mixed over fifty ingredients.
+06   rome_palace 3.57s  107f  Legend says he tested poisons on prisoners first.
+07   rome_palace 5.57s  167f  Years later, cornered by Rome, he tried poison on himself. It didn't work.
+08   rome_palace 4.33s  130f  Today, building up resistance like this is called mithridatism.
+09   rome_palace 5.50s  165f  Did his antidote really work? Nobody knows. But the king became a word.
+10   rome_palace 3.33s  100f  Follow for more stories like this.
+total 43.7s 1311 frames  (ESTIMATED: no voice yet)
+
+all shots ok
