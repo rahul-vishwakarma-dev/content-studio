@@ -7,6 +7,6 @@ export const barrelLidRadius = (H = BARREL.height) => barrelRadius(H, H) * 0.85;
 
 /** YouTube banner: 2560x1440 is the TV picture, the middle 2560x423 the desktop strip, the middle 1546x423 what every phone shows (YouTube's 1235x338 at 2048x1152) */
 export const BANNER = { w: 2560, h: 1440 }, SAFE = { w: 1546, h: 423 }, ICON = 1600;
-export const CAPTAIN_AT: [number, number] = [1.3, 1.18], SAILOR_AT: [number, number] = [1.3, -1.13];
+export const CAPTAIN_AT: [number, number] = [1.3, 1.13], SAILOR_AT: [number, number] = [1.3, -1.13];
 export const BANNER_CAM = { pos: [5.05, 1.2, 0] as const, target: [1.3, 1.515, 0] as const, fov: 46 };
 export const ICON_CAM = { dist: 4, view: 1.02, up: 0.14 };   // metres; `view` = height of the picture at the head
