@@ -93,7 +93,7 @@ class Dots:
         self.o = [move(ball(r, (0, 0, -50), m, parent, seg=seg)) for _ in range(n)]; rn = random.Random(seed); self.r = [[rn.random() for _ in range(5)] for _ in range(n)]
     def put(self, i, p, k=1.0):
         o = self.o[i]
-        if p is None or k <= 0.01: o.location = (0, 0, -50); o.scale = (0.001,) * 3
+        if p is None or not isinstance(k, tuple) and k <= 0.01: o.location = (0, 0, -50); o.scale = (0.001,) * 3
         else: o.location = p; o.scale = (k,) * 3 if not isinstance(k, tuple) else k
     def __len__(self): return len(self.o)
 
