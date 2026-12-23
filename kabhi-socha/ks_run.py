@@ -111,12 +111,34 @@ def route(st, e, now=None):
     return out
 
 
+# Since 24 Dec 2026 every new Short is a 3D film (Rahul, 23 Dec 2026): productions/<id>/, made by the workflow "Kabhi Socha 3D · render",
+# which puts the finished film in R2. Its episode file holds "film": true and the title; photo episodes are parked in episodes_photo/.
+# plan.json: "order" = films in posting order, "slots" = [[from date, [times]], ...]. Every slot takes the next film that is
+# finished, so a film that is late never blocks the queue; a slot with no finished film stays empty.
+PLAN = os.path.join(ROOT, "plan.json")
+
+
+def next_slots(st, now):
+    """Open slots from now on, inside the time we may hand a film to the posting service."""
+    rules = sorted(json.load(open(PLAN, encoding="utf-8"))["slots"]); taken = {v.get("slot") for v in st.values() if isinstance(v, dict)}
+    for d in range(-1, 3):
+        day = (now + datetime.timedelta(days=d)).date().isoformat()
+        for hm in next((times for since, times in reversed(rules) if since <= day), []):
+            at = slot({"date": day, "time_ist": hm})
+            if at - LEAD <= now <= at + MAX_LATE and at.isoformat() not in taken: yield day, hm
+
+
 def due(st, now=None):
     now = now or datetime.datetime.now(IST)
-    for e in sorted(episodes().values(), key=slot):
-        if e["id"] not in st and slot(e) - LEAD <= now <= slot(e) + MAX_LATE:
-            if route(st, e, now): return e
-            print(f"   {e['id']} ({slot(e):%d %b %H:%M}): no service has room for this slot")
+    from studio import stock
+    eps = episodes(); left = [eps[i] for i in json.load(open(PLAN, encoding="utf-8"))["order"] if i in eps and i not in st]
+    for day, hm in next_slots(st, now):
+        e = next((x for x in left if stock.ready(STOCK_CH, x["id"], stock_key(x))), None)
+        if not e:
+            print(f"   {day} {hm}: no finished 3D film, this slot stays empty"); return None
+        e = {**e, "date": day, "time_ist": hm}
+        if route(st, e, now): return e
+        print(f"   {day} {hm}: no service has room for this slot")
     return None
 
 
@@ -372,6 +394,7 @@ STOCK_VERSION = "1"   # bump when ks_run's voice/image/mix code changes the pict
 
 
 def stock_key(e):
+    if e.get("film"): return "film:" + e["id"]   # the finished film in R2 is the only copy; a new render replaces it
     from studio import stock
     look = {k: e.get(k) for k in ("scenes", "cover", "cover_scene", "mood", "title")}
     return stock.key_of(look, STOCK_VERSION, KS_MODEL, stock.tree_key(REM, ["src"]))
@@ -388,9 +411,9 @@ def stock_run(max_new, budget_min):
     for ep_id, m in have.items():   # posted (kept 2 days as a fallback copy) or retired: free the space
         posted = st.get(ep_id, {}).get("posted_at")
         old = posted and datetime.datetime.fromisoformat(posted) < datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)
-        if ep_id not in eps or old:
+        if old or (ep_id not in eps and not str(m.get("key", "")).startswith("film:")):   # a 3D film can arrive before its episode file
             stock.delete(STOCK_CH, ep_id)
-    todo = [e for e in sorted(eps.values(), key=slot) if e["id"] not in st
+    todo = [e for e in sorted((x for x in eps.values() if not x.get("film")), key=slot) if e["id"] not in st
             and now + LEAD + datetime.timedelta(hours=1) < slot(e) <= now + datetime.timedelta(days=STOCK_DAYS)]
     ready = [e for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)
              and have[e["id"]].get("voice", "eleven") == "eleven"]   # one stocked with the old free voice is made again
@@ -417,16 +440,30 @@ def stock_run(max_new, budget_min):
     gh_out(made=made, ready=len(ready) + made, upcoming=len(todo))
 
 
+def cancel(st, ep_id):
+    """Take a scheduled Short back from Zernio before its slot, and forget it, so its slot is free again."""
+    from kk import zernio
+    v = st.get(ep_id) or sys.exit(f"{ep_id} is not in state.json")
+    kind, _, pid = v["url"].partition(":")
+    if kind != "zernio-scheduled": sys.exit(f"{ep_id}: only a Short still scheduled on Zernio can be taken back ({v['url'][:60]})")
+    key = os.environ["ZERNIO_API_KEY"]; r = zernio._req("GET", f"/posts/{pid}", key=key); p = r.get("post", r)
+    if str(p.get("status")).lower() != "scheduled": sys.exit(f"{ep_id}: Zernio says {p.get('status')}, nothing cancelled")
+    zernio._req("DELETE", f"/posts/{pid}", key=key)
+    del st[ep_id]; json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1); print("cancelled", ep_id, v["slot"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true"); ap.add_argument("--episode"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--stock", action="store_true", help="render upcoming Shorts ahead into R2")
     ap.add_argument("--stock-max", type=int, default=int(os.environ.get("KS_STOCK_PER_RUN", "1")))
     ap.add_argument("--stock-budget", type=float, default=float(os.environ.get("KS_STOCK_BUDGET_MIN", "70")))
+    ap.add_argument("--cancel", help="take back a Short that Zernio has scheduled but not published yet")
     a = ap.parse_args()
     if a.stock:
         return stock_run(a.stock_max, a.stock_budget)
     st = state()
+    if a.cancel: return cancel(st, a.cancel)
     if a.episode == "buffer-check":
         from kk import buffer
         for c in buffer.channels(): print("buffer channel:", c["service"], c.get("displayName") or c.get("name"), c["id"])
@@ -450,6 +487,8 @@ def main():
         gh_out(due="false", label="topic refill"); return
     reconcile(st)
     e = episodes()[a.episode] if a.episode else due(st)
+    if e and a.episode and e.get("film"):   # by hand: posted now
+        now = datetime.datetime.now(IST); e = {**e, "date": now.date().isoformat(), "time_ist": f"{now:%H:%M}"}
     if a.check:
         if e and a.episode and e["id"] in st and not a.dry_run:
             print(f"{e['id']} already posted: {st[e['id']].get('url')}"); e = None
@@ -464,6 +503,8 @@ def main():
     if not a.dry_run:
         from studio import stock   # rendered ahead by the stock workflow: just upload it
         stocked = stock.fetch(STOCK_CH, e["id"], stock_key(e), {"video.mp4": mp4, "cover.jpg": cover}, "eleven")
+    if not stocked and e.get("film"):
+        raise RuntimeError(f"{e['id']}: the 3D film is not in R2; render it with the workflow 'Kabhi Socha 3D · render'")
     if not stocked:
         make(e, work, mp4, cover)
     gh_out(video=mp4, cover=cover, episode=e["id"], scenes=os.path.join(work, "scenes"))
