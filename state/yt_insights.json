@@ -1,18 +1,36 @@
 {
- "at": "2026-12-22T23:31:56+00:00",
+ "at": "2026-12-23T23:30:16+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
-   "subscribers": 8,
-   "total_views": 8073,
-   "video_count": 9,
+   "subscribers": 9,
+   "total_views": 10417,
+   "video_count": 11,
    "videos": [
+    {
+     "id": "QMGzijB4XXE",
+     "title": "Romans Didn't Have Vomit Rooms. Here's What a Vomitorium Really Was #shorts",
+     "publishedAt": "2026-12-23T15:27:21Z",
+     "duration_s": 40,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "KalTWV0IDDk",
+     "title": "The Town That Couldn't Stop Dancing (1518) #shorts",
+     "publishedAt": "2026-12-23T14:05:03Z",
+     "duration_s": 47,
+     "views": 766,
+     "likes": 11,
+     "comments": 1
+    },
     {
      "id": "of_E-XxQ7V4",
      "title": "Ancient Rome Had Fast Food #shorts",
-     "publishedAt": "2026-12-22T14:35:20Z",
+     "publishedAt": "2026-12-23T08:30:30Z",
      "duration_s": 56,
-     "views": 1,
+     "views": 7,
      "likes": 0,
      "comments": 0
     },
@@ -21,7 +39,7 @@
      "title": "Napoleon Was Chased by Rabbits #shorts",
      "publishedAt": "2026-12-22T13:50:27Z",
      "duration_s": 31,
-     "views": 938,
+     "views": 963,
      "likes": 6,
      "comments": 0
     },
@@ -30,17 +48,17 @@
      "title": "The Oldest Customer Complaint Is 3,750 Years Old #shorts",
      "publishedAt": "2026-12-22T08:57:40Z",
      "duration_s": 69,
-     "views": 1241,
-     "likes": 18,
-     "comments": 1
+     "views": 1239,
+     "likes": 19,
+     "comments": 2
     },
     {
      "id": "C2W4U1cgZWY",
      "title": "Parts of the Great Wall Are Held Together With Rice #shorts",
      "publishedAt": "2026-12-21T13:40:34Z",
      "duration_s": 33,
-     "views": 947,
-     "likes": 13,
+     "views": 1033,
+     "likes": 16,
      "comments": 0
     },
     {
@@ -48,7 +66,7 @@
      "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley #shorts",
      "publishedAt": "2026-12-21T08:30:32Z",
      "duration_s": 57,
-     "views": 1404,
+     "views": 1426,
      "likes": 46,
      "comments": 2
     },
@@ -57,7 +75,7 @@
      "title": "Cleopatra Lived Closer to the iPhone Than to the Pyramids #shorts",
      "publishedAt": "2026-12-20T13:30:59Z",
      "duration_s": 34,
-     "views": 1345,
+     "views": 1346,
      "likes": 9,
      "comments": 0
     },
@@ -66,7 +84,7 @@
      "title": "This 1,600-Year-Old Iron Pillar Barely Rusts #shorts",
      "publishedAt": "2026-12-20T08:46:50Z",
      "duration_s": 34,
-     "views": 1205,
+     "views": 1213,
      "likes": 12,
      "comments": 0
     },
@@ -99,19 +117,15 @@
     }
    ],
    "analytics": {
-    "followers": 8,
+    "followers": 9,
     "reach": 0,
-    "impressions": 562,
-    "likes": 21,
+    "impressions": 5475,
+    "likes": 96,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "profileViews": 0,
     "reach_timeseries": [
-     {
-      "date": "2026-11-23",
-      "value": 0
-     },
      {
       "date": "2026-11-24",
       "value": 0
@@ -202,23 +216,23 @@
      },
      {
       "date": "2026-12-16",
-      "value": 0
+      "value": 563
      },
      {
       "date": "2026-12-17",
-      "value": 0
+      "value": 1151
      },
      {
       "date": "2026-12-18",
-      "value": 0
+      "value": 1202
      },
      {
       "date": "2026-12-19",
-      "value": 562
+      "value": 266
      },
      {
       "date": "2026-12-20",
-      "value": 0
+      "value": 2293
      },
      {
       "date": "2026-12-21",
@@ -227,12 +241,17 @@
      {
       "date": "2026-12-22",
       "value": 0
+     },
+     {
+      "date": "2026-12-23",
+      "value": 0
      }
     ],
-    "watch_time_minutes": 0,
-    "average_view_duration_seconds": 0,
+    "watch_time_minutes": 1553,
+    "average_view_duration_seconds": 17,
     "metric_type": "views",
-    "data_source": "snapshot_deltas",
+    "data_source": "youtube_analytics_last_read",
+    "as_of": "2026-12-23T10:10:23.032000Z",
     "stale": true,
     "stale_reason": "analytics_api_unavailable",
     "available_metrics": [
@@ -252,16 +271,11 @@
     },
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
-    "as_of": null,
-    "next_refresh_at": "2026-12-22T23:41:59.254126Z",
+    "next_refresh_at": "2026-12-23T23:40:18.861620Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
-     "profileViews": "not_supported",
-     "impressions": "quota",
-     "likes": "quota",
-     "comments": "quota",
-     "shares": "quota"
+     "profileViews": "not_supported"
     },
     "views_field": "impressions"
    }
@@ -269,9 +283,27 @@
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 47,
-   "total_views": 26591,
-   "video_count": 71,
+   "total_views": 26638,
+   "video_count": 73,
    "videos": [
+    {
+     "id": "On4PSNFyDNU",
+     "title": "This Sage Drank The Entire Ocean 😲 | ऋषि अगस्त्य #shorts",
+     "publishedAt": "2026-12-23T13:30:39Z",
+     "duration_s": 38,
+     "views": 1,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "lSltXHX0RQg",
+     "title": "A Child Made Shani Fall From The Sky 😲 | पिप्पलाद और शनिदेव #shorts",
+     "publishedAt": "2026-12-23T03:30:21Z",
+     "duration_s": 35,
+     "views": 3,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "-zXJiFyFrxU",
      "title": "Abhimanyu Was The Moon's Son 😲 | चंद्रपुत्र अभिमन्यु #shorts",
@@ -286,7 +318,7 @@
      "title": "Shiva Had A Daughter 😲 | शिव की बेटी #shorts",
      "publishedAt": "2026-12-22T10:26:09Z",
      "duration_s": 38,
-     "views": 1,
+     "views": 5,
      "likes": 0,
      "comments": 0
     },
@@ -295,7 +327,7 @@
      "title": "Ravan Killed His Sister's Husband 😲 | शूर्पणखा का पति #shorts",
      "publishedAt": "2026-12-22T03:30:09Z",
      "duration_s": 30,
-     "views": 4,
+     "views": 5,
      "likes": 0,
      "comments": 0
     },
@@ -313,8 +345,8 @@
      "title": "One Joke Ended Krishna's Clan 😲 | साम्ब का मूसल #shorts",
      "publishedAt": "2026-12-21T03:30:01Z",
      "duration_s": 32,
-     "views": 883,
-     "likes": 28,
+     "views": 912,
+     "likes": 30,
      "comments": 0
     },
     {
@@ -322,7 +354,7 @@
      "title": "He Cursed Every Woman 😲 | युधिष्ठिर का श्राप #shorts",
      "publishedAt": "2026-12-20T13:30:13Z",
      "duration_s": 29,
-     "views": 528,
+     "views": 531,
      "likes": 22,
      "comments": 1
     },
@@ -340,7 +372,7 @@
      "title": "He Gave His Life For Ayodhya 😲 | लक्ष्मण जी का अंत #shorts",
      "publishedAt": "2026-12-20T03:30:32Z",
      "duration_s": 36,
-     "views": 670,
+     "views": 671,
      "likes": 17,
      "comments": 0
     },
@@ -916,16 +948,34 @@
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
    "subscribers": 6,
-   "total_views": 6087,
-   "video_count": 38,
+   "total_views": 6306,
+   "video_count": 40,
    "videos": [
+    {
+     "id": "x3CSfOLSuDU",
+     "title": "मिर्च खाकर मुँह क्यों जलता है? 🌶️ #shorts",
+     "publishedAt": "2026-12-23T13:30:02Z",
+     "duration_s": 26,
+     "views": 9,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "y-xUl0YKVhc",
+     "title": "थ्री-पिन प्लग की ऊपर वाली पिन लंबी क्यों होती है? 🔌 #shorts",
+     "publishedAt": "2026-12-23T08:30:09Z",
+     "duration_s": 26,
+     "views": 453,
+     "likes": 5,
+     "comments": 0
+    },
     {
      "id": "4lr-YmjEHFY",
      "title": "सिक्के के नीचे स्टार या डॉट क्यों होता है? 🪙 #shorts",
      "publishedAt": "2026-12-22T13:30:19Z",
      "duration_s": 20,
-     "views": 147,
-     "likes": 0,
+     "views": 266,
+     "likes": 3,
      "comments": 0
     },
     {
@@ -942,7 +992,7 @@
      "title": "दुकान के अंडे खुले में क्यों रहते हैं? 🥚 #shorts",
      "publishedAt": "2026-12-20T08:08:12Z",
      "duration_s": 34,
-     "views": 13,
+     "views": 16,
      "likes": 0,
      "comments": 0
     },
@@ -951,7 +1001,7 @@
      "title": "गैस सिलेंडर के हैंडल में छेद क्यों होता है? 🤯 #shorts",
      "publishedAt": "2026-12-19T07:30:37Z",
      "duration_s": 22,
-     "views": 491,
+     "views": 506,
      "likes": 5,
      "comments": 0
     },
@@ -960,7 +1010,7 @@
      "title": "छत का पंखा हमेशा उल्टी दिशा में क्यों घूमता है? 🌀 #shorts",
      "publishedAt": "2026-12-18T07:30:27Z",
      "duration_s": 26,
-     "views": 116,
+     "views": 119,
      "likes": 2,
      "comments": 0
     },
@@ -969,7 +1019,7 @@
      "title": "स्टील की थाली पर ये डिजाइन क्यों? #shorts",
      "publishedAt": "2026-12-16T07:30:34Z",
      "duration_s": 24,
-     "views": 71,
+     "views": 75,
      "likes": 2,
      "comments": 0
     },
@@ -978,7 +1028,7 @@
      "title": "नुक्कड़ की चाय हमेशा कांच के गिलास में क्यों मिलती है? ☕ #shorts",
      "publishedAt": "2026-12-15T07:30:29Z",
      "duration_s": 27,
-     "views": 49,
+     "views": 51,
      "likes": 0,
      "comments": 0
     },
