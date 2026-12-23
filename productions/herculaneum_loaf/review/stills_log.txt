@@ -1,0 +1,13 @@
+01   rome_street 5.00s  150f  Almost two thousand years ago, a Roman baker made a loaf of bread.
+02   rome_street 5.03s  151f  It was baked just before Mount Vesuvius erupted, in seventy nine AD.
+03   rome_street 4.73s  142f  The volcano burned it to charcoal. And that's what saved it.
+04   museum   3.70s  111f  It was found at Herculaneum, in nineteen thirty.
+05   museum   5.90s  177f  And it still has the baker's stamp. Of Celer, slave of Quintus Granius Verus.
+06   rome_street 4.53s  136f  Loaves were marked like this before going to a shared bakery.
+07   rome_street 5.80s  174f  It was cut into wedges before baking, and tied with a string around its side.
+08   rome_street 4.53s  136f  In one find, eighty one loaves came out of a single oven.
+09   rome_street 4.83s  145f  And honestly? It looks a lot like bread you could buy today.
+10   rome_street 3.40s  102f  Follow for more stories like this.
+total 44.5s 1334 frames  (ESTIMATED: no voice yet)
+
+all shots ok
