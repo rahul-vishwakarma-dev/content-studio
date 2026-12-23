@@ -1,14 +1,14 @@
 name: "Kabhi Socha · YouTube Shorts"
 run-name: >-
   ${{ github.event_name == 'workflow_dispatch' && format('Kabhi Socha · manual · {0}{1}', inputs.cancel || inputs.episode, inputs.dry_run && ' (test)' || '') ||
-      github.event.schedule == '17,47 7-8 * * *' && 'Kabhi Socha · 2 PM Short' ||
-      github.event.schedule == '17,47 13-14 * * *' && 'Kabhi Socha · 7 PM Short' ||
+      github.event.schedule == '17,47 10-11 * * *' && 'Kabhi Socha · 5 PM Short' ||
+      github.event.schedule == '17,47 13-14 * * *' && 'Kabhi Socha · 8 PM Short' ||
       'Kabhi Socha · catch-up' }}
 
 on:
   schedule:
-    - cron: "17,47 7-8 * * *"    # 12:47-14:17 IST: the 2 PM Short
-    - cron: "17,47 13-14 * * *"  # 18:47-20:17 IST: the 7 PM Short
+    - cron: "17,47 10-11 * * *"    # 15:47-17:17 IST: the 5 PM Short
+    - cron: "17,47 13-14 * * *"  # 18:47-20:17 IST: the 8 PM Short
     - cron: "7 */4 * * *"        # every 4 h: catch-up if GitHub skipped a run
   workflow_dispatch:
     inputs:
