@@ -193,3 +193,43 @@ class Bolt:
         self.t.o.hide_render = not on
         if not on: return
         rn = random.Random(int(t * 30) // 2); a, b = Vector(a), Vector(b); self.t.set([tuple(a.lerp(b, i / n) + (Vector((rn.uniform(-1, 1), rn.uniform(-0.4, 0.4), rn.uniform(-1, 1))) * amp if 0 < i < n else Vector())) for i in range(n + 1)])
+
+
+def tint(m, a, b, k):
+    """Blend a material's colour from a to b (k = 0..1)."""
+    x, y = rgb(a), rgb(b); s = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); c = [lerp(p, q, clamp(k)) for p, q in zip(x[:3], y[:3])]; s.inputs['Base Color'].default_value = (*c, 1)
+
+def tyre(parent=None, color='#1B1C22', r=1.0, wide=0.62, rim=True, a0=0, a1=360, axis='Y'):
+    """Tyre with tread blocks and a steel rim. Turn .rotation_euler of the returned holder. a0..a1 cuts a wedge."""
+    e = empty((0, 0, 0), parent); M = mat(color, 0.55, coat=0.25); h = wide / 2
+    ring = [(r * 0.62, -h * 0.8), (r * 0.8, -h), (r * 0.94, -h * 0.92), (r * 0.98, -h * 0.7), (r * 0.98, h * 0.7), (r * 0.94, h * 0.92), (r * 0.8, h), (r * 0.62, h * 0.8), (r * 0.68, h * 0.62), (r * 0.8, h * 0.72), (r * 0.86, 0), (r * 0.8, -h * 0.72), (r * 0.68, -h * 0.62)]
+    g = empty((0, 0, 0), e); g.rotation_euler = AXIS[axis]; cut_lathe(ring, (0, 0, 0), M, mat('#3A3C48', 0.5), a0=a0, a1=a1 - (0.01 if a1 - a0 >= 360 else 0), parent=g)
+    for i in range(30):
+        a = math.radians(a0) + math.radians(a1 - a0) * (i + 0.5) / 30
+        for s in (-1, 0, 1): box((r * 0.07, r * 0.15, h * 0.5), (r * 1.0 * math.cos(a + 0.05 * s), r * 1.0 * math.sin(a + 0.05 * s), s * h * 0.62), M, r * 0.015, g, (0, 0, a))
+    if rim: S = steel('#DDE4EE', 0.25); lathe([(r * 0.62, -h * 0.75), (r * 0.64, -h * 0.7), (r * 0.6, -h * 0.4), (r * 0.6, h * 0.7)], (0, 0, 0), S, g); cyl(r * 0.16, h * 1.2, (0, 0, 0), S, g); [box((r * 0.46, r * 0.13, h * 0.5), (r * 0.36 * math.cos(q), r * 0.36 * math.sin(q), h * 0.2), S, r * 0.03, g, (0, 0, q)) for q in (2 * PI * i / 5 for i in range(5))]
+    return e, M
+
+class Quad:
+    """Toy animal standing on z = 0, body along X with the head at -X; the head looks at the camera. kind: cat, dog, cow."""
+    def __init__(self, parent=None, kind='cat', color='#F2902A', k=1.0, fur=0):
+        e = self.e = empty((0, 0, 0), parent); e.scale = (k,) * 3; self.kind = kind; M, L, K, W = mat(color, 0.55, coat=0.15), mat('#FFF3E0', 0.5), mat('#17120F', 0.3), mat('#FFFFFF', 0.2, coat=0.5); P = mat('#F28A9A', 0.4)
+        lathe([(0.001, -0.62), (0.2, -0.58), (0.31, -0.4), (0.3, 0.0), (0.33, 0.35), (0.22, 0.58), (0.001, 0.64)], (0, 0, 0.72), M, e, 'X'); self.legs = [Tube([(x, y, 0.65), (x, y, 0.35), (x, y, 0.08)], 0.085, M, e) for x in (-0.38, 0.4) for y in (-0.15, 0.17)]; self.x = [(x, y) for x in (-0.38, 0.4) for y in (-0.15, 0.17)]
+        self.feet = [move(ball(0.1, (x, y - 0.03, 0.07), K if kind == 'cow' else L, e, (1, 1.2, 0.7), 24)) for x, y in self.x]; self.tail = Tube([(0.6, 0, 0.85), (0.8, 0, 1.0), (0.9, 0, 1.3), (0.8, 0, 1.55)], 0.055 if kind != 'cow' else 0.03, M, e)
+        h = self.head = empty((-0.62, -0.12, 1.2), e); Tube([(-0.38, 0, 0.85), (-0.52, -0.04, 1.0), (-0.6, -0.06, 1.12)], 0.19, M, e); ball(0.32, (0, 0, 0), M, h, (1.08, 0.95, 0.95))
+        ey = '#7CF08A' if kind == 'cat' else '#FFFFFF'; self.glow = [mat(ey, 0.1, coat=1.0, emit=0.001) for _ in 'lr']; self.eyes = [move(ball(0.085, (s * 0.13, -0.255, 0.06), self.glow[i], h, (0.95, 0.6, 1.1), 28)) for i, s in enumerate((-1, 1))]; self.pupils = [move(ball(0.045, (s * 0.13, -0.302, 0.06), K, h, (0.45 if kind == 'cat' else 1, 0.5, 1.4 if kind == 'cat' else 1.1), 20)) for s in (-1, 1)]
+        for s in (-1, 1):
+            if kind == 'cat': o = lathe([(0.13, 0), (0.001, 0.26)], (s * 0.2, 0, 0.2), M, h, seg=20); o.rotation_euler = (0, s * 0.3, 0); o = lathe([(0.08, 0), (0.001, 0.18)], (s * 0.2, -0.06, 0.21), P, h, seg=20); o.rotation_euler = (0, s * 0.3, 0); [Tube([(s * 0.1, -0.3, -0.09 + 0.03 * j), (s * 0.42, -0.3, -0.14 + 0.08 * j)], 0.007, W, h) for j in range(3)]
+            elif kind == 'dog': ball(0.13, (s * 0.3, -0.02, 0.0), mat('#7A4420', 0.5), h, (0.6, 0.8, 1.7), 24)
+            else: ball(0.12, (s * 0.37, 0.02, 0.1), M, h, (1.4, 0.6, 0.7), 24); Tube([(s * 0.16, 0, 0.24), (s * 0.27, 0, 0.36), (s * 0.22, 0, 0.5)], 0.04, L, h)
+        big = {'cat': 0.7, 'dog': 1.05, 'cow': 1.35}[kind]; ball(0.15 * big, (0, -0.27, -0.12), P if kind == 'cow' else L, h, (1.25, 0.8 * big, 0.85), 28); ball(0.05 * big, (0, -0.28 - 0.12 * big * big, -0.05), P if kind != 'dog' else K, h, (1.3, 0.8, 0.9), 20)
+        if kind == 'cow': [ball(r_, p, K, e, (1, 0.35, 0.9), 24) for r_, p in ((0.17, (0.1, -0.24, 0.85)), (0.13, (0.42, -0.26, 0.68)), (0.12, (-0.25, -0.24, 0.62)))]
+        self.fur = []; rn = random.Random(4)
+        for i in range(fur):
+            a, x = rn.uniform(-0.5, PI + 0.5), rn.uniform(-0.55, 0.6); r_ = 0.3 * math.sqrt(max(0.05, 1 - (x / 0.68) ** 2)); d = Vector((x * 0.7, -math.cos(a), math.sin(a) + 0.15)).normalized(); o = move(lathe([(0.045, 0), (0.001, 0.3)], (x, -r_ * math.cos(a), 0.72 + r_ * math.sin(a)), M, e, seg=8)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('Z', 'Y'); self.fur.append(o)
+    def pose(self, t, walk=0.0, fluff=0.0, wag=0.0, look=(0, 0), glow=None):
+        for i, (o, f) in enumerate(zip(self.legs, self.feet)): x, y = self.x[i]; s = walk * 0.2 * math.sin(t * 10 + (0, PI, PI, 0)[i]); z = walk * 0.08 * max(0, math.cos(t * 10 + (0, PI, PI, 0)[i])); o.set([(x, y, 0.65), (x + s * 0.4, y, 0.35 + z), (x + s, y, 0.08 + z)]); f.location = (x + s, y - 0.03, 0.07 + z)
+        q = wag * 0.2 * math.sin(t * 14); self.tail.set([(0.6, 0, 0.85), (0.8, q, 1.0), (0.92, 2 * q, 1.28), (0.82, 3 * q, 1.55)], (0.055 if self.kind != 'cow' else 0.03) * (1 + 1.6 * fluff)); self.head.rotation_euler = (-look[1] * 0.4, 0, look[0] * 0.8); self.head.location.z = 1.2 + 0.025 * walk * math.sin(t * 20)
+        for i, o in enumerate(self.fur): o.scale = (0.6 + 0.5 * fluff, 0.6 + 0.5 * fluff, 0.12 + 1.0 * fluff)
+        if glow is not None:
+            for m in self.glow: next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = glow
