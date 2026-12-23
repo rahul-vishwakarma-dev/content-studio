@@ -50,5 +50,5 @@ class End(Shot):
     def pose(self, t):
         k = w(6, 'बिजली'); self.p.pose(0, 0, (0.55, 0.42), (0.5, -0.1), 0, 0, t, 0.8); h = self.p.e.location + 1.9 * self.p.hands[1].location; self.e.location = (h.x + 0.02, h.y - 0.18, h.z + 0.42 + 0.02 * math.sin(t * 3)); g = Vector(self.e.location); l = self.p.e.location + 1.9 * self.p.hands[0].location
         for i, b in enumerate(self.b1): b.set(l + Vector((0, -0.12, 0.05)), g + Vector((-0.3, -0.1, 0)), t + 0.1 * i, 0.12, 9, k <= t < k + 0.6 or (t % 1.3) < 0.25)
-        self.look(t, (self.a, (0.5, -6.4, 2.4), (0.15, 0, 1.9)), (self.b, (0, -5.4, 2.4), (0.1, 0, 2.0)))
+        self.look(t, (self.a, (0.5, -6.4, 2.4), (0.15, 0, 1.9)), (self.b, (0, -6.2, 2.4), (0.15, 0, 1.95)))
 F.play([Phone, Net, Wool, Thread, End])
