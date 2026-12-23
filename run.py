@@ -191,7 +191,7 @@ def spaced(st, plat):
 def public_link(ep, mp4):
     """A public https address of the reel, for services that fetch the video themselves."""
     try:
-        from studio import stock   # R2: the address stays valid until 2 days after the slot, so Buffer can fetch it any time
+        from studio import stock   # R2: the address stays valid until the reel is out everywhere, so Buffer can fetch it any time
         key = stock_key(ep); m = stock.ready(STOCK_CH, ep["id"], key)
         if not m and stock.can_write():
             files = {n: f for n, f in stock_files(os.path.join(ROOT, "build", ep["id"]), mp4).items() if os.path.exists(f)}
@@ -390,7 +390,7 @@ def do_episode(ep, platforms, st, a):
             if early and prov not in SCHEDULERS:
                 print(f"-- {plat}: {prov} can't schedule, will post after the slot"); continue
             try:
-                print(f"--> {plat} via {prov}")
+                print(f"--> {plat} via {prov}"); pid = None   # the service's post id: studio/bucket_clean.py asks it whether the post went out
                 if prov == "upload-post":
                     if not key: raise RuntimeError("UPLOAD_POST_API_KEY not set")
                     publish(ep, out, [plat], os.environ.get("UPLOAD_POST_USER", "default"), key,
@@ -399,11 +399,11 @@ def do_episode(ep, platforms, st, a):
                     if not os.environ.get("ZERNIO_API_KEY"): raise RuntimeError("ZERNIO_API_KEY not set")
                     from kk import zernio
                     # the tall 9:16 cover on YouTube too: it cuts a Short's thumbnail to the 9:16 middle, so a wide one loses its text
-                    zernio.publish(ep, out, plat, cap, cover=covers[0],
-                                   scheduled_for=slot_dt(ep) if early else None)
+                    pid = zernio.publish(ep, out, plat, cap, cover=covers[0],
+                                   scheduled_for=slot_dt(ep) if early else None).get("_id")
                 elif prov == "buffer" and plat == "instagram":   # Buffer's third free channel; leaves a Zernio seat for Kabhi Socha
                     from kk import buffer
-                    buffer.publish_instagram(public_link(ep, out), cap, channel="kath", due_at=slot_dt(ep) if early else None)
+                    pid = buffer.publish_instagram(public_link(ep, out), cap, channel="kath", due_at=slot_dt(ep) if early else None).split(":", 1)[1]
                 elif prov == "meta" and plat == "instagram":
                     from kk import meta
                     meta.publish(ep, out, cap)
@@ -425,7 +425,7 @@ def do_episode(ep, platforms, st, a):
                 rec = st.setdefault(ep["id"], {"platforms": []})
                 rec["platforms"] = sorted(set(rec.get("platforms", [])) | {plat})
                 at = slot_dt(ep).astimezone(datetime.timezone.utc) if early else datetime.datetime.now(datetime.timezone.utc)
-                rec.setdefault("log", []).append({"platform": plat, "provider": prov, "at": at.isoformat(), **({"scheduled": True} if early else {})})
+                rec.setdefault("log", []).append({"platform": plat, "provider": prov, "at": at.isoformat(), **({"scheduled": True} if early else {}), **({"id": pid} if pid else {})})
                 rec["posted_at"] = rec["log"][-1]["at"]
                 save_state(st)  # save after every success so nothing is double-posted
                 done.append(plat); ok = True; print(f"OK {plat} via {prov}")
@@ -538,7 +538,7 @@ def viraj_ready(ep, st):
 
 
 def stock_run(max_new, budget_min):
-    """Render upcoming reels ahead (soonest first) into R2, so the posting runs only upload. Drops posted ones."""
+    """Render upcoming reels ahead (soonest first) into R2, so the posting runs only upload. studio/bucket_clean.py drops posted ones."""
     import time
     from studio import stock
     if not stock.can_write():
@@ -548,10 +548,6 @@ def stock_run(max_new, budget_min):
     st, now, t0 = load_state(), now_ist(), time.time()
     have = {ep: m for (_, ep), m in stock.listing(STOCK_CH).items()}
     eps = episodes(); order = sorted(eps.values(), key=slot_dt)
-    for ep_id in have:   # slot passed 2+ days ago (kept as a fallback copy until then) or episode removed
-        e = eps.get(ep_id)
-        if not e or now - slot_dt(e) > datetime.timedelta(days=2):
-            stock.delete(STOCK_CH, ep_id)
     todo = []
     for e in order:
         if e.get("prebuilt") or e["id"] in st or not (now + LEAD + datetime.timedelta(hours=1) < slot_dt(e) <= now + datetime.timedelta(days=STOCK_DAYS)):

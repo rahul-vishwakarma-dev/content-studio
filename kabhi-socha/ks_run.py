@@ -401,18 +401,13 @@ def stock_key(e):
 
 
 def stock_run(max_new, budget_min):
-    """Render upcoming Shorts that aren't stocked yet (soonest first) and keep them in R2; drop posted ones."""
+    """Render upcoming Shorts that aren't stocked yet (soonest first) and keep them in R2. studio/bucket_clean.py drops posted ones."""
     from studio import stock
     if not stock.can_write():
         print("R2 not configured: nothing to stock"); return
     st, now, t0 = state(), datetime.datetime.now(IST), time.time()
     have = {ep: m for (_, ep), m in stock.listing(STOCK_CH).items()}
     eps = episodes()
-    for ep_id, m in have.items():   # posted (kept 2 days as a fallback copy) or retired: free the space
-        posted = st.get(ep_id, {}).get("posted_at")
-        old = posted and datetime.datetime.fromisoformat(posted) < datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)
-        if old or (ep_id not in eps and not str(m.get("key", "")).startswith("film:")):   # a 3D film can arrive before its episode file
-            stock.delete(STOCK_CH, ep_id)
     todo = [e for e in sorted((x for x in eps.values() if not x.get("film")), key=slot) if e["id"] not in st
             and now + LEAD + datetime.timedelta(hours=1) < slot(e) <= now + datetime.timedelta(days=STOCK_DAYS)]
     ready = [e for e in todo if have.get(e["id"], {}).get("key") == stock_key(e)
