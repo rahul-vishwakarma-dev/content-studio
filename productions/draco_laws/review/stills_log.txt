@@ -1,0 +1,13 @@
+01   greek_street 4.10s  123f  Ever called a rule draconian? Blame a man named Draco.
+02   greek_street 4.70s  141f  Around six twenty one BC, he gave Athens its first written laws.
+03   greek_street 5.60s  168f  Before that, laws were only spoken, and families settled things with blood feuds.
+04   greek_street 4.53s  136f  His laws were put up on wooden tablets, for everyone to read.
+05   greek_street 2.50s   75f  But the punishments were brutal.
+06   greek_street 4.03s  121f  Even stealing a cabbage could get you the death penalty.
+07   greek_street 5.47s  164f  Later writer Plutarch said Draco's code was written not in ink, but in blood.
+08   greek_street 6.00s  180f  Then a lawmaker named Solon threw out all of Draco's laws, except the ones on murder.
+09   greek_street 4.53s  136f  But Draco's name stuck. Today, draconian means extremely harsh.
+10   greek_street 3.30s   99f  Follow for more stories like this.
+total 41.8s 1253 frames  (ESTIMATED: no voice yet)
+
+all shots ok
