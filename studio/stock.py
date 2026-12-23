@@ -13,6 +13,8 @@ meta.json carries a "key": a hash of everything that changes the picture or soun
 A post uses a stocked video only when the key still matches, otherwise it renders as before. Nothing here is required:
 without the R2 settings every function returns "no stock" and the channels work exactly as they did.
 
+The bucket stays under LIMIT: every upload is checked first (make_room), and films leave once they are live (studio/bucket_clean.py).
+
 Writing (stock jobs) needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (+ boto3).
 Reading (post jobs) only needs R2_PUBLIC_BASE: files are fetched from the public bucket URL.
 
@@ -23,6 +25,7 @@ Reading (post jobs) only needs R2_PUBLIC_BASE: files are fetched from the public
 import datetime, glob, hashlib, json, os, sys
 
 BUCKET = os.environ.get("R2_BUCKET", "big-head-tales-videos")
+LIMIT = float(os.environ.get("R2_LIMIT_GB", "9.5")) * 1e9   # Cloudflare is free up to 10 GB; the rest is for uploads running at the same time
 CTYPES = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json"}
 
 CHANNELS = {"kk": "katha-kosh", "ks": "kabhi-socha", "bht": "big-head-tales"}
@@ -149,10 +152,22 @@ def _objects(c, pre):
         tok = r["NextContinuationToken"]
 
 
+def make_room(c, channel, ep_id, need):
+    """Before an upload of `need` bytes: when the bucket would pass LIMIT, the oldest published films go. Unpublished ones never do."""
+    used = sum(n for _, n in _objects(c, "")); over = used + need - LIMIT
+    if over <= 0: return
+    from studio import bucket_clean
+    print(f"   bucket: {used / 1e9:.2f} GB used, {need / 1e6:.0f} MB more would pass the {LIMIT / 1e9:g} GB limit")
+    if bucket_clean.free(over, spare=(channel, ep_id)) < over:
+        msg = f"R2 bucket is full: {ep_id} was not uploaded. Every film left is unpublished or could not be checked, so nothing more was removed."
+        print("::error::" + msg); raise RuntimeError(msg)
+
+
 def put(channel, ep_id, key, files, keep_old=False, **extra):
     """Upload files ({short name: local path}) under their full names, then meta.json. Returns the meta written.
     An earlier version of the same episode is removed, unless keep_old (a queued post may still point at it)."""
     c = _client(); p = prefix(channel, ep_id); sizes, names = {}, {}
+    make_room(c, channel, ep_id, sum(os.path.getsize(f) for f in files.values()))
     made = datetime.datetime.now(datetime.timezone.utc)
     for name, path in files.items():
         names[name] = file_name(channel, ep_id, name, made)
@@ -219,7 +234,7 @@ def show():
 
 def tidy():
     """Give old-style sets their full names. Posted or scheduled ones keep their address (a scheduler may still fetch it)
-    and are cleared by the normal clean-up two days after their slot."""
+    and are cleared by the normal clean-up once they are published."""
     c = _client()
     for (ch, ep), m in listing().items():
         old = m.pop("_dir")
