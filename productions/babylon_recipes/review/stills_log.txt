@@ -1,0 +1,14 @@
+01   meso_stall 5.07s  152f  The oldest recipes in the world aren't in a cookbook. They're on clay.
+02   meso_tablet 4.70s  141f  Three tablets from ancient Babylon date to around seventeen thirty BC.
+03   meso_tablet 3.43s  103f  The best preserved one lists twenty five stews.
+04   meso_stall 3.47s  104f  Twenty one with meat, and four vegetable stews.
+05   meso_stall 3.67s  110f  Cooks used lamb, leeks, garlic, and even blood.
+06   meso_stall 4.73s  142f  But the recipes often skip the exact amounts. Cook it to taste!
+07   lab      4.37s  131f  In 2018, a team from Yale and Harvard cooked some of them.
+08   lab      3.93s  118f  Two lamb stews, and a vegetable stew with beer bread.
+09   lab      5.93s  178f  One researcher said it boiled for a while, then suddenly turned into something delicious.
+10   meso_stall 3.63s  109f  Almost four thousand years later, dinner is served.
+11   meso_stall 3.30s   99f  Follow for more stories like this.
+total 42.9s 1288 frames  (ESTIMATED: no voice yet)
+
+all shots ok
