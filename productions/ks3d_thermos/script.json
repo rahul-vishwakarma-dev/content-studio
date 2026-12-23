@@ -1,0 +1,142 @@
+{
+ "id": "ks3d_thermos",
+ "title": "थर्मस के अंदर क्या है?",
+ "narrator": "energetic",
+ "segments": [
+  {
+   "text": "थर्मस में ऐसा क्या है, कि सुबह की चाय दोपहर तक गर्म रहती है?",
+   "key": [
+    "दोपहर",
+    "गर्म"
+   ]
+  },
+  {
+   "text": "ना बैटरी, ना आग। इसे बीच से काटकर देखो!",
+   "key": [
+    "काटकर"
+   ]
+  },
+  {
+   "text": "अंदर एक नहीं, दो दीवारें हैं, और उनके बीच से हवा निकाल दी गई है।",
+   "key": [
+    "दो",
+    "निकाल"
+   ]
+  },
+  {
+   "text": "हवा ही नहीं, तो गर्मी बाहर जाए कैसे?",
+   "key": [
+    "कैसे?"
+   ]
+  },
+  {
+   "text": "जो गर्मी किरण बनकर भागती है, उसे ये चमकीली परत वापस अंदर भेज देती है।",
+   "key": [
+    "चमकीली"
+   ]
+  },
+  {
+   "text": "फिर भी जो गर्मी निकलती है, वो ज़्यादातर ढक्कन के रास्ते।",
+   "key": [
+    "ढक्कन"
+   ]
+  },
+  {
+   "text": "इसे बनाने वाले ड्यूअर ने पेटेंट ही नहीं कराया, और नाम हो गया थर्मस कंपनी का। कभी सोचा था?",
+   "key": [
+    "नहीं",
+    "थर्मस",
+    "कभी",
+    "सोचा"
+   ]
+  }
+ ],
+ "sound": {
+  "gap": 0.16,
+  "tail": 1.6,
+  "music": "story",
+  "fx": [
+   {
+    "word": [
+     1,
+     7
+    ],
+    "kind": "clank"
+   },
+   {
+    "word": [
+     2,
+     11
+    ],
+    "kind": "whoosh"
+   },
+   {
+    "word": [
+     4,
+     10
+    ],
+    "kind": "bell"
+   },
+   {
+    "word": [
+     5,
+     8
+    ],
+    "kind": "whoosh"
+   },
+   {
+    "word": [
+     6,
+     13
+    ],
+    "kind": "land"
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Vacuum_flask (gap with air removed; silvered walls; most heat leaves through the neck; Dewar did not patent it and lost the court case to Thermos)"
+ ],
+ "thumb": {
+  "at": [
+   2,
+   2.2
+  ],
+  "text": [
+   "थर्मस",
+   "काट दिया!"
+  ]
+ },
+ "overlay": {
+  "replace": {},
+  "badges": [
+   {
+    "line": 2,
+    "word": 3,
+    "text": "दो दीवारें",
+    "sub": "DOUBLE WALL",
+    "color": "#3b4bd8"
+   },
+   {
+    "line": 2,
+    "word": 11,
+    "text": "बीच में हवा नहीं",
+    "sub": "VACUUM",
+    "color": "#FF5A36"
+   },
+   {
+    "line": 4,
+    "word": 8,
+    "text": "चमकीली परत",
+    "sub": "SILVERING",
+    "color": "#3b2a9a"
+   },
+   {
+    "line": 6,
+    "word": 3,
+    "text": "जेम्स ड्यूअर, 1892",
+    "color": "#18a058"
+   }
+  ],
+  "flashes": []
+ }
+}

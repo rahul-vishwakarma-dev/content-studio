@@ -1,0 +1,148 @@
+{
+ "id": "ks3d_kulfi",
+ "title": "कुल्फी मुँह में, दर्द माथे में!",
+ "narrator": "energetic",
+ "segments": [
+  {
+   "text": "कुल्फी मुँह में गई, तो दर्द माथे में क्यों हुआ?",
+   "key": [
+    "मुँह",
+    "माथे"
+   ]
+  },
+  {
+   "text": "माथे को तो कुछ हुआ ही नहीं!",
+   "key": [
+    "नहीं!"
+   ]
+  },
+  {
+   "text": "ठंड लगी मुँह की छत को। वहाँ खून की नसें पहले सिकुड़ीं, फिर तेज़ी से फूल गईं।",
+   "key": [
+    "छत",
+    "फूल"
+   ]
+  },
+  {
+   "text": "दर्द की खबर एक नस से दिमाग तक पहुँची।",
+   "key": [
+    "दिमाग"
+   ]
+  },
+  {
+   "text": "पर वही नस माथे की खबर भी लाती है, और दिमाग धोखा खा गया!",
+   "key": [
+    "माथे",
+    "धोखा"
+   ]
+  },
+  {
+   "text": "आराम चाहिए? तो जीभ को तालू पर दबा लो।",
+   "key": [
+    "जीभ"
+   ]
+  },
+  {
+   "text": "चोट कहीं, दर्द कहीं और। कभी सोचा था?",
+   "key": [
+    "कहीं",
+    "कभी",
+    "सोचा"
+   ]
+  }
+ ],
+ "sound": {
+  "gap": 0.16,
+  "tail": 1.6,
+  "music": "playful",
+  "fx": [
+   {
+    "word": [
+     0,
+     6
+    ],
+    "kind": "zap"
+   },
+   {
+    "word": [
+     2,
+     0
+    ],
+    "kind": "bell"
+   },
+   {
+    "word": [
+     2,
+     15
+    ],
+    "kind": "pop"
+   },
+   {
+    "word": [
+     3,
+     4
+    ],
+    "kind": "whoosh"
+   },
+   {
+    "word": [
+     4,
+     11
+    ],
+    "kind": "land"
+   },
+   {
+    "word": [
+     5,
+     7
+    ],
+    "kind": "pop"
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cold-stimulus_headache (cold on the palate; vessels constrict then swell; trigeminal nerve; brain reads it as the forehead; tongue on the palate)"
+ ],
+ "thumb": {
+  "at": [
+   0,
+   2.4
+  ],
+  "text": [
+   "खाई मुँह से",
+   "दर्द माथे में?"
+  ]
+ },
+ "overlay": {
+  "replace": {},
+  "badges": [
+   {
+    "line": 2,
+    "word": 4,
+    "text": "तालू पर ठंड",
+    "sub": "PALATE",
+    "color": "#3b4bd8"
+   },
+   {
+    "line": 3,
+    "word": 4,
+    "text": "चेहरे की नस",
+    "sub": "TRIGEMINAL NERVE",
+    "color": "#3b2a9a"
+   },
+   {
+    "line": 4,
+    "word": 11,
+    "text": "दिमाग को धोखा",
+    "color": "#FF5A36"
+   },
+   {
+    "line": 5,
+    "word": 3,
+    "text": "जीभ तालू पर",
+    "color": "#18a058"
+   }
+  ],
+  "flashes": []
+ }
+}

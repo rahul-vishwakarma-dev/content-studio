@@ -1,6 +1,6 @@
 // Puts the channel's captions, badges, brand pill, progress bar and follow card on rendered 3D frames.
 // node studio/cutaway3d/overlay.mjs <production> <frames in> <frames out> [thumb.jpg]
-// Reads voice/track.json and script.json ("overlay": badges, flashes, replace; "thumb": frame, text).
+// Reads voice/track.json and script.json ("overlay": badges, flashes [line, seconds] or [line, word, true], replace; "thumb": frame or at [line, seconds], text).
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), [prod, from, to, thumb] = process.argv.slice(2);
@@ -34,7 +34,7 @@ function page([TR, SC, FONTS, LOGO]) {
       at(x + m[i] / 2, 0, p, 0, () => { c.font = `${size(w)}px Dev`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.globalAlpha = on ? 1 : 0.45; shadow(18); stroke(w.w, 0, 0, w.hi ? YEL : '#fff', 22); }); x += m[i] + gap; }); });
   };
   const badge = (b, t) => {
-    const t0 = TR.lines[b.line].words[b.word][1] - 0.05, t1 = TR.cuts[b.line] + b.end; if (t < t0 || t > t1) return;
+    const t0 = TR.lines[b.line].words[b.word][1] - 0.05, t1 = b.end ? TR.cuts[b.line] + b.end : Math.min((TR.cuts[b.line + 1] ?? END) - 0.05, ...O.badges.filter(o => o.line === b.line && o.word > b.word).map(o => TR.lines[o.line].words[o.word][1] - 0.05)); if (t < t0 || t > t1) return;   // without `end` it stays until the next badge or the next line
     const k = spring(t - t0) * clamp((t1 - t) / 0.12); c.font = '66px Dev'; const w = c.measureText(b.text).width + 100;
     at(W / 2, 330, k * Math.min(1, 980 / w), (1 - k) * -0.12, () => { shadow(36, 16); pill(0, 0, w, b.sub ? 168 : 122, b.color, ['#fff', 6]); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = '66px Dev'; c.fillText(b.text, 0, b.sub ? 2 : 22);
       if (b.sub) { c.font = '30px Pop'; c.letterSpacing = '5px'; c.fillStyle = YEL; c.fillText(b.sub, 0, 54); c.letterSpacing = '0px'; } });
@@ -47,7 +47,7 @@ function page([TR, SC, FONTS, LOGO]) {
     for (const [y0, y1, a] of [[0, 420, 0.42], [H, 1180, 0.55]]) { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(8,10,28,${a})`); g.addColorStop(1, 'rgba(8,10,28,0)'); c.fillStyle = g; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); } };
   window.init = async () => { for (const [n, d] of FONTS) document.fonts.add(await new FontFace(n, `url(data:font/ttf;base64,${d})`).load()); logo = await load('data:image/png;base64,' + LOGO); };
   window.draw = async (src, f) => { base(await load(src)); const t = f / 30;
-    for (const [l, s] of O.flashes || []) { const d = t - TR.cuts[l] - s; if (d >= 0 && d < 0.14) { c.fillStyle = `rgba(255,250,225,${0.32 * (1 - d / 0.14)})`; c.fillRect(0, 0, W, H); } }
+    for (const [l, s, word] of O.flashes || []) { const d = t - (word ? TR.lines[l].words[s][1] : TR.cuts[l] + s); if (d >= 0 && d < 0.14) { c.fillStyle = `rgba(255,250,225,${0.32 * (1 - d / 0.14)})`; c.fillRect(0, 0, W, H); } }
     brand(); (O.badges || []).forEach(b => badge(b, t)); if (t < TR.lines.at(-1).end + 0.12) captions(t); follow(t); c.fillStyle = YEL; c.fillRect(0, 0, W * (f + 1) / TR.frames, 12); return cv.toDataURL('image/jpeg', 0.97); };
   window.thumb = async src => { base(await load(src)); const [a, b] = SC.thumb.text; brand(); c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     const line = (s, y, size, col) => { c.font = `${size}px Dev`; const k = Math.min(1, 1000 / c.measureText(s).width); at(W / 2, y, k, -0.03, () => { shadow(40, 14, 0.7); stroke(s, 0, 0, col, 34); }); }; line(a, 1330, 230, YEL); line(b, 1545, 200, '#fff'); return cv.toDataURL('image/jpeg', 0.95); };
@@ -56,7 +56,7 @@ const src = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(from, Str
 fs.mkdirSync(to, { recursive: true }); const queue = fs.readdirSync(from).filter(f => /^\d+\.jpg$/.test(f)).map(f => parseInt(f)).sort((a, b) => a - b), n = queue.length;
 await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async (_, i) => {
   const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox', '--disable-gpu'] }), p = await b.newPage(); await p.evaluate(page, [TR, SC, FONTS, LOGO]); await p.evaluate(() => init());
-  if (!i && thumb) save(thumb, await p.evaluate(s => window.thumb(s), src(SC.thumb.frame)));
+  if (!i && thumb) save(thumb, await p.evaluate(s => window.thumb(s), src(SC.thumb.frame ?? Math.round((TR.cuts[SC.thumb.at[0]] + SC.thumb.at[1]) * 30))));
   while (queue.length) { const f = queue.shift(); save(path.join(to, String(f).padStart(4, '0') + '.jpg'), await p.evaluate(([s, f]) => draw(s, f), [src(f), f])); }
   await b.close();
 }));

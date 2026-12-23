@@ -1,0 +1,142 @@
+{
+ "id": "ks3d_jugnu",
+ "title": "जुगनू के अंदर बल्ब?",
+ "narrator": "energetic",
+ "segments": [
+  {
+   "text": "ना बैटरी, ना तार, फिर जुगनू चमकता कैसे है?",
+   "key": [
+    "जुगनू",
+    "चमकता"
+   ]
+  },
+  {
+   "text": "उसके पेट के अंदर एक रसायन भरा है, नाम है लूसिफ़ेरिन।",
+   "key": [
+    "रसायन"
+   ]
+  },
+  {
+   "text": "नन्ही नलियों से ऑक्सीजन अंदर आती है, और दोनों मिलते ही रोशनी!",
+   "key": [
+    "ऑक्सीजन",
+    "रोशनी!"
+   ]
+  },
+  {
+   "text": "बल्ब गर्म हो जाता है, पर ये रोशनी ठंडी है।",
+   "key": [
+    "ठंडी"
+   ]
+  },
+  {
+   "text": "और हर चमक एक संदेश है। मैं यहाँ हूँ, साथी कहाँ है?",
+   "key": [
+    "संदेश"
+   ]
+  },
+  {
+   "text": "पर कुछ मादाएँ दूसरी जाति की चमक नकल करके नर को बुलाती हैं, और उसे खा जाती हैं!",
+   "key": [
+    "नकल",
+    "खा"
+   ]
+  },
+  {
+   "text": "प्यार का सिग्नल, या जाल? कभी सोचा था?",
+   "key": [
+    "जाल?",
+    "कभी",
+    "सोचा"
+   ]
+  }
+ ],
+ "sound": {
+  "gap": 0.16,
+  "tail": 1.6,
+  "music": "moon",
+  "fx": [
+   {
+    "word": [
+     0,
+     6
+    ],
+    "kind": "bell"
+   },
+   {
+    "word": [
+     1,
+     3
+    ],
+    "kind": "whoosh"
+   },
+   {
+    "word": [
+     2,
+     11
+    ],
+    "kind": "bell"
+   },
+   {
+    "word": [
+     4,
+     4
+    ],
+    "kind": "bell"
+   },
+   {
+    "word": [
+     5,
+     15
+    ],
+    "kind": "snap"
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Firefly (luciferin, luciferase, oxygen through a breathing tube; cold light; flashes to find a mate; Photuris females copy the signal and eat the males)"
+ ],
+ "thumb": {
+  "at": [
+   2,
+   3.4
+  ],
+  "text": [
+   "अंदर",
+   "बल्ब है?"
+  ]
+ },
+ "overlay": {
+  "replace": {},
+  "badges": [
+   {
+    "line": 1,
+    "word": 5,
+    "text": "लूसिफ़ेरिन",
+    "sub": "LUCIFERIN",
+    "color": "#18a058"
+   },
+   {
+    "line": 2,
+    "word": 3,
+    "text": "ऑक्सीजन",
+    "sub": "OXYGEN",
+    "color": "#3b4bd8"
+   },
+   {
+    "line": 3,
+    "word": 8,
+    "text": "ठंडी रोशनी",
+    "sub": "COLD LIGHT",
+    "color": "#0c8f8b"
+   },
+   {
+    "line": 5,
+    "word": 7,
+    "text": "नकली सिग्नल!",
+    "color": "#FF5A36"
+   }
+  ],
+  "flashes": []
+ }
+}

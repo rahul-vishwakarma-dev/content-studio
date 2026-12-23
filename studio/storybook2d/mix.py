@@ -113,6 +113,15 @@ def effect(kind, seed):
         return 0.16 * (n * 0.5 + 0.6 * np.sin(2 * np.pi * (1250 * t - 420 * t ** 2) + 2.2 * np.sin(2 * np.pi * 47 * t))) * np.minimum(1, t * 30) * np.clip((0.75 - t) / 0.3, 0, 1)
     if kind == "fall":      # wind rushing past
         x = np.convolve(swell(int(2.2 * SR), seed, 0.8), np.hanning(150) / 75, "same"); return 0.2 * x / np.abs(x).max()
+    if kind == "pop":       # a small round burst: popcorn, a bubble, something appearing
+        t = np.arange(int(0.22 * SR)) / SR; n = np.random.default_rng(seed).normal(size=len(t))
+        return 0.3 * np.sin(2 * np.pi * (520 * t - 900 * t ** 2)) * np.exp(-t * 32) + 0.12 * n * np.exp(-t * 160)
+    if kind == "zap":       # electric spark
+        t = np.arange(int(0.4 * SR)) / SR; r = np.random.default_rng(seed); n = r.normal(size=len(t))
+        return 0.3 * n * np.exp(-t * 11) * (np.sin(2 * np.pi * 61 * t + 3 * np.sin(2 * np.pi * 23 * t)) > 0.2) + 0.3 * n * np.exp(-t * 120)
+    if kind == "sizzle":    # heat, steam, something fizzing
+        x = np.random.default_rng(seed).normal(size=int(1.5 * SR)); x = np.diff(x, prepend=0); u = np.arange(len(x)) / len(x)
+        return 0.05 * x * np.minimum(1, u * 6) * (1 - u) ** 1.5
     raise ValueError(kind)
 
 
@@ -166,7 +175,8 @@ def main(prod):
     music *= db(loudest - level(music, talk)) * db(-PAUSE - (UNDER - PAUSE) * duck)
     effects = np.zeros(n)
     for k, fx in enumerate(sound["fx"]):
-        x, at = effect(fx["kind"], k + 1), max(0, int((cuts[fx["at"][0]] + fx["at"][1]) * SR))
+        when = lines[fx["word"][0]]["words"][fx["word"][1]][1] + fx.get("plus", 0) if "word" in fx else cuts[fx["at"][0]] + fx["at"][1]   # "word": [line, word] lands on that spoken word
+        x, at = effect(fx["kind"], k + 1), max(0, int(when * SR))
         x = x[:n - at] * db(min(0, loudest - FX - level(x)))
         effects[at:at + len(x)] += x
     fade = int(1.1 * SR)

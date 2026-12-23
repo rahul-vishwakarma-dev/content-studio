@@ -1,0 +1,151 @@
+{
+ "id": "ks3d_pencil",
+ "title": "पेंसिल में लेड है ही नहीं",
+ "narrator": "energetic",
+ "segments": [
+  {
+   "text": "बचपन से जिसे लेड कहते हो, उसमें लेड है ही नहीं!",
+   "key": [
+    "लेड",
+    "नहीं!"
+   ]
+  },
+  {
+   "text": "पेंसिल को काटकर देखो। अंदर है ग्रेफाइट और मिट्टी।",
+   "key": [
+    "ग्रेफाइट",
+    "मिट्टी।"
+   ]
+  },
+  {
+   "text": "ग्रेफाइट में कार्बन की परतें होती हैं, एक के ऊपर एक।",
+   "key": [
+    "परतें"
+   ]
+  },
+  {
+   "text": "लिखते समय ये परतें फिसलकर, कागज़ पर छूट जाती हैं।",
+   "key": [
+    "फिसलकर,",
+    "छूट"
+   ]
+  },
+  {
+   "text": "मिट्टी ज़्यादा, तो पेंसिल सख्त। ग्रेफाइट ज़्यादा, तो काली और नरम।",
+   "key": [
+    "सख्त।",
+    "काली"
+   ]
+  },
+  {
+   "text": "लोगों ने इसे सीसा, यानी लेड समझ लिया था, और वो गलत नाम आज तक चल रहा है!",
+   "key": [
+    "लेड",
+    "चल"
+   ]
+  },
+  {
+   "text": "सदियों पुरानी गलती, आपके बस्ते में। कभी सोचा था?",
+   "key": [
+    "गलती,",
+    "कभी",
+    "सोचा"
+   ]
+  }
+ ],
+ "sound": {
+  "gap": 0.16,
+  "tail": 1.6,
+  "music": "playful",
+  "fx": [
+   {
+    "word": [
+     0,
+     10
+    ],
+    "kind": "land"
+   },
+   {
+    "word": [
+     1,
+     2
+    ],
+    "kind": "snap"
+   },
+   {
+    "word": [
+     2,
+     4
+    ],
+    "kind": "whoosh"
+   },
+   {
+    "word": [
+     3,
+     4
+    ],
+    "kind": "leaves"
+   },
+   {
+    "word": [
+     5,
+     5
+    ],
+    "kind": "clank"
+   },
+   {
+    "word": [
+     6,
+     2
+    ],
+    "kind": "land"
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Pencil (graphite and clay core; graphite was taken for lead; more clay = harder)",
+  "https://en.wikipedia.org/wiki/Graphite (stacked layers of carbon that slide)"
+ ],
+ "thumb": {
+  "at": [
+   1,
+   1.9
+  ],
+  "text": [
+   "लेड",
+   "है ही नहीं!"
+  ]
+ },
+ "overlay": {
+  "replace": {},
+  "badges": [
+   {
+    "line": 1,
+    "word": 6,
+    "text": "ग्रेफाइट + मिट्टी",
+    "sub": "GRAPHITE + CLAY",
+    "color": "#3b4bd8"
+   },
+   {
+    "line": 2,
+    "word": 4,
+    "text": "कार्बन की परतें",
+    "sub": "CARBON LAYERS",
+    "color": "#3b2a9a"
+   },
+   {
+    "line": 4,
+    "word": 4,
+    "text": "H = सख्त",
+    "color": "#FF5A36"
+   },
+   {
+    "line": 4,
+    "word": 8,
+    "text": "B = काली",
+    "color": "#18a058"
+   }
+  ],
+  "flashes": []
+ }
+}
