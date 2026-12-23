@@ -44,5 +44,5 @@ export function dust(a: number): THREE.Group { const g = new THREE.Group(), q = 
     const m = new THREE.Mesh(geo, w), o = new THREE.Mesh(geo, ink); m.position.copy(p); o.position.copy(p); m.scale.setScalar(s); o.scale.setScalar(s + 0.018); g.add(m, o); } return g; }
 /** a peel that has landed on the captain's tricorn: the strips clear the turned-up brim and hang over it */
 export function peelOnHat(): THREE.Group { const g = new THREE.Group(), y = pm(YEL);
-  inked(g, [V(0, 0.1), V(0.0, 0.24), V(0.0, 0.4)], () => 0.075, () => 0.075, Z, y); const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 12), pm("#6B4423")); tip.position.set(0, 0.42, 0); g.add(tip);
-  for (const [az, r, drop] of [[0.35, 0.8, -0.2], [-0.75, 0.78, -0.12], [1.5, 0.72, -0.08], [-1.75, 0.72, -0.14], [3.1, 0.7, -0.05]]) strip(g, az, [[0.0, 0.1], [0.3, 0.17], [0.62, 0.16], [r, drop]], 0.17, y); return g; }
+  inked(g, [V(0, 0.1), V(0.0, 0.2), V(0.0, 0.31)], () => 0.075, () => 0.075, Z, y); const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 12), pm("#6B4423")); tip.position.set(0, 0.33, 0); g.add(tip);
+  for (const [az, r, drop] of [[0.3, 0.98, -0.32], [-0.6, 0.94, -0.26], [1.5, 0.74, -0.3], [-1.7, 0.74, -0.3], [3.1, 0.7, -0.05]]) strip(g, az, [[0.0, 0.1], [0.4, 0.15], [r * 0.88, 0.06], [r, drop]], 0.17, y); return g; }

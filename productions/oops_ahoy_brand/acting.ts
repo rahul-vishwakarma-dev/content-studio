@@ -10,8 +10,10 @@ function stand(at: [number, number], o: { turn: number; look: number; tilt: numb
     kneePoleR: dl(0.9, 0, 0.45), kneePoleL: dl(-0.25, 0, 1), handR: local(c, g, ...o.handR), handL: local(c, g, ...o.handL), elbowPoleR: dl(1, -0.3, -0.3), elbowPoleL: dl(-1, -0.3, -0.3) };
 }
 /** the captain has just felt something land on his hat */
-export const captain = stand(CAPTAIN_AT, { turn: CAM - 0.1, look: CAM - 0.12, tilt: 0.07, handR: [0.72, 1.0, 0.4], handL: [-0.72, 0.95, 0.4],
-  face: { eyes: "O", mouth: "o", brows: { ang: 0.2, height: 0.09 }, eyesY: 0.02 } });
+export const captain = stand(CAPTAIN_AT, { turn: CAM - 0.1, look: CAM - 0.12, tilt: 0.07, handR: [0.72, 1.0, 0.4], handL: [-0.5, 0.34, 0.14],
+  face: { eyes: "O", mouth: "o", brows: { ang: 0.2, height: 0.08 }, eyesY: 0.1, mouthScale: 1.5 } });
+/** the same moment for the icon: arms down, so only the head reads */
+export const captainIcon: Pose3 = { ...captain, handR: local(captain.hips, CAM - 0.1, 0.5, 0.3, 0.1) };
 /** the sailor holds up the evidence and laughs */
 export const sailor = stand(SAILOR_AT, { turn: CAM + 0.1, look: CAM + 0.12, tilt: 0.1, lean: [0, 0.04], handR: [0.3, 0.42, 0.42], handL: [-0.58, 1.08, 0.42], face: { ...SAILOR.face, mouthOpen: 1 } });
 export const CAST = { captain: { pose: captain, style: CAPTAIN.style }, sailor: { pose: sailor, style: SAILOR.style } };
