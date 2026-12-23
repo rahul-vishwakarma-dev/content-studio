@@ -102,6 +102,17 @@ def effect(kind, seed):
     if kind == "bell":
         t = np.arange(int(2.6 * SR)) / SR
         return 0.075 * sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((1318, 1, 1.7), (2640, 0.45, 2.8), (3960, 0.2, 4.2)))
+    if kind == "snap":      # a steel rope gives way: crack and a short metallic twang
+        t = np.arange(int(0.7 * SR)) / SR; n = np.random.default_rng(seed).normal(size=len(t))
+        return 0.5 * n * np.exp(-t * 70) + 0.16 * sum(np.sin(2 * np.pi * f * t * (1 - 0.12 * t)) * np.exp(-t * d) for f, d in ((410, 9), (905, 12), (1490, 16)))
+    if kind == "clank":     # heavy metal catch
+        t = np.arange(int(0.9 * SR)) / SR; n = np.random.default_rng(seed).normal(size=len(t))
+        return 0.3 * np.sin(2 * np.pi * 88 * t) * np.exp(-t * 13) + 0.22 * n * np.exp(-t * 90) + 0.1 * sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, d in ((523, 8), (1187, 11), (2093, 15)))
+    if kind == "brake":     # steel jaws dragging along a rail until it stops
+        t = np.arange(int(0.75 * SR)) / SR; n = np.random.default_rng(seed).normal(size=len(t)); n = np.convolve(n, np.hanning(16) / 8, "same")
+        return 0.16 * (n * 0.5 + 0.6 * np.sin(2 * np.pi * (1250 * t - 420 * t ** 2) + 2.2 * np.sin(2 * np.pi * 47 * t))) * np.minimum(1, t * 30) * np.clip((0.75 - t) / 0.3, 0, 1)
+    if kind == "fall":      # wind rushing past
+        x = np.convolve(swell(int(2.2 * SR), seed, 0.8), np.hanning(150) / 75, "same"); return 0.2 * x / np.abs(x).max()
     raise ValueError(kind)
 
 
