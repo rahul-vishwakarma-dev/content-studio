@@ -9,7 +9,7 @@ const b64 = f => fs.readFileSync(path.join(ROOT, f)).toString('base64'), fonts =
 const FONTS = [['Dev', b64(fonts + 'NotoSansDevanagari-Bold.ttf')], ['Pop', b64(fonts + 'Poppins-Bold.ttf')]], LOGO = b64('kabhi-socha/remotion/public/logo.png');
 
 function page([TR, SC, FONTS, LOGO]) {
-  const W = 1080, H = 1920, cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = W; cv.height = H;
+  const W = 1080, H = 1920, cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = W; cv.height = H;  c.imageSmoothingQuality = 'high';
   const YEL = '#FFC928', END = TR.frames / 30, O = SC.overlay || {}, clamp = x => Math.max(0, Math.min(1, x));
   const spring = (x, d = 11, f = 1.9) => x <= 0 ? 0 : 1 - Math.exp(-d * x) * Math.cos(2 * Math.PI * f * x);
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });

@@ -1,9 +1,9 @@
 name: "Kabhi Socha · YouTube Shorts"
 run-name: >-
-  ${{ github.event_name == 'workflow_dispatch' && format('Kabhi Socha · manual · {0}{1}', inputs.episode, inputs.dry_run && ' (test render)' || '') ||
+  ${{ github.event_name == 'workflow_dispatch' && format('Kabhi Socha · manual · {0}{1}', inputs.cancel || inputs.episode, inputs.dry_run && ' (test)' || '') ||
       github.event.schedule == '17,47 7-8 * * *' && 'Kabhi Socha · 2 PM Short' ||
       github.event.schedule == '17,47 13-14 * * *' && 'Kabhi Socha · 7 PM Short' ||
-      'Kabhi Socha · catch-up + topic refill' }}
+      'Kabhi Socha · catch-up' }}
 
 on:
   schedule:
@@ -12,36 +12,12 @@ on:
     - cron: "7 */4 * * *"        # every 4 h: catch-up if GitHub skipped a run
   workflow_dispatch:
     inputs:
+      cancel:
+        description: "Take back this scheduled Short (episode id), posts nothing"
+        default: ""
       episode:
-        description: "Episode (auto = today's)"
-        type: choice
+        description: "auto = the next free slot; a film id = post it NOW; or buffer-check, stats, buffer-test"
         default: auto
-        options:
-          - auto
-          - buffer-check
-          - stats
-          - buffer-test
-          - refill
-          - 02_pahad_dal
-          - 03_qr_fata
-          - 04_train_pahiye
-          - 05_note_500
-          - 06_petrol_pump
-          - 07_matka
-          - 08_car_sheesha
-          - 09_atm_pin
-          - 10_lift_network
-          - 11_plane_bijli
-          - 12_black_box
-          - 13_shahad
-          - 14_plane_khidki
-          - 15_pani_expiry
-          - 16_barf_machli
-          - 17_machis
-          - 18_pyaz_aansu
-          - 19_jeans_jeb
-          - 20_keyboard_fj
-          - 21_plane_shade
       dry_run:
         description: "Test render only (don't upload)"
         type: boolean
@@ -57,6 +33,7 @@ concurrency:
 jobs:
   check:
     name: Anything due?
+    if: ${{ !inputs.cancel }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -72,6 +49,7 @@ jobs:
           MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
           KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
           BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
+          R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # is the next 3D film finished?
         run: |
           pip install -q requests
           ARGS=""
@@ -79,28 +57,19 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 kabhi-socha/ks_run.py --check $ARGS
 
-  refill:
-    name: Refill topic queue (fact-checked)
-    if: github.event.schedule == '7 */4 * * *' || inputs.episode == 'refill'
+  cancel:
+    name: "Take back ${{ inputs.cancel }}"
+    if: inputs.cancel != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "${{ inputs.dry_run && github.ref_name || 'main' }}" }   # latest main (prevents double posts); a test run uses the branch it was started from
-      - name: Write + fact-check new episodes if under 30 days queued
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        with: { ref: main }
+      - env: { ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", EPISODE: "${{ inputs.cancel }}" }
         run: |
-          pip install -q requests
-          if [ "${{ inputs.dry_run }}" = "true" ]; then python3 -u kabhi-socha/auto_topics.py --dry --batch 2; exit 0; fi
-          python3 -u kabhi-socha/auto_topics.py --min-days 30 --batch 4   # 30 days queued so stock.yml can render a month ahead; small batches every 4 h: spreads free AI quota over the day
-      - name: Save new episodes
-        run: |
-          [ -n "$(git status --porcelain kabhi-socha/episodes)" ] || exit 0
+          python3 kabhi-socha/ks_run.py --cancel "$EPISODE"
           git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kabhi-socha/episodes; git commit -qm "Kabhi Socha: new fact-checked topics"
+          git add kabhi-socha/state.json; git commit -qm "Kabhi Socha: took back $EPISODE"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
 
   make:
@@ -110,38 +79,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      KEYS_ELEVENLABS: ELEVENLABS_API_KEY_2   # the key with the paid plan; no other key is used
-      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
-      ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
-      ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
-      ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
-      ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
-      ELEVENLABS_API_KEY_STORIES: ${{ secrets.ELEVENLABS_API_KEY_STORIES }}
-      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
       KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'zernio,buffer,bundle' }}
-      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # Shorts rendered ahead by stock.yml are posted from here
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # the finished 3D films (cutaway3d.yml) are posted from here
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ inputs.dry_run && github.ref_name || 'main' }}" }   # latest main (prevents double posts); a test render uses its own branch
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
-      - uses: actions/setup-node@v4
-        with: { node-version: "20", cache: npm, cache-dependency-path: kabhi-socha/remotion/package-lock.json }
-      - name: Install (ffmpeg, Python, Remotion)
-        run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q -r requirements.txt
-          cd kabhi-socha/remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
-      - name: Voice → photos → video → upload
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Take the finished film from R2 and hand it to the posting service
         id: run
         run: |
           ARGS=""
@@ -156,12 +107,11 @@ jobs:
           path: |
             ${{ steps.run.outputs.video }}
             ${{ steps.run.outputs.cover }}
-            ${{ steps.run.outputs.scenes }}
           retention-days: 14
-      - name: Save state + voice cache
+      - name: Save state
         if: always()
         run: |
-          [ -n "$(git status --porcelain kabhi-socha/state.json assets/voice)" ] || exit 0
+          [ -n "$(git status --porcelain kabhi-socha/state.json)" ] || exit 0
           git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kabhi-socha/state.json assets/voice; git commit -qm "Kabhi Socha: ${{ steps.run.outputs.episode }}"
+          git add kabhi-socha/state.json; git commit -qm "Kabhi Socha: ${{ steps.run.outputs.episode }}"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
