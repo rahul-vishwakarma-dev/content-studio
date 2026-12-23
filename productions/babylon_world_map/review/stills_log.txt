@@ -1,0 +1,14 @@
+01   museum   6.43s  193f  This little clay tablet is the oldest known map of the whole world, as people knew it.
+02   meso_tablet 5.43s  163f  It comes from Babylon, and it's more than twenty five hundred years old.
+03   meso_tablet 4.87s  146f  And the scribe wrote that he copied it from an even older map.
+04   meso_city 5.33s  160f  Through the middle runs the river Euphrates, with Babylon sitting on it.
+05   meso_city 6.13s  184f  Around all the land is a ring of water called the bitter river. The salt sea.
+06   meso_tablet 5.00s  150f  Beyond it are triangle shaped regions. Far off, mysterious lands.
+07   meso_tablet 5.40s  162f  The writing even names monsters, like the Anzu bird and a scorpion man.
+08   dig      4.83s  145f  It was dug up at the city of Sippar, in what is now Iraq.
+09   museum   3.83s  115f  The British Museum got it in eighteen eighty two.
+10   meso_city 5.47s  164f  The world was smaller back then. And Babylon was right near its heart.
+11   meso_city 3.43s  103f  Follow for more stories like this.
+total 52.9s 1586 frames  (ESTIMATED: no voice yet)
+
+all shots ok
