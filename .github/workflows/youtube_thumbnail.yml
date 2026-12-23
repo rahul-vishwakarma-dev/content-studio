@@ -1,0 +1,37 @@
+name: "Katha Kosh · replace YouTube thumbnail (by hand)"
+run-name: "Katha Kosh thumbnail · ${{ inputs.videos }}"
+# Puts the designed tall thumbnail on Shorts that are already live; the video itself is not touched.
+# The pictures YouTube serves afterwards are saved on the branch review/youtube-thumbnails.
+on:
+  workflow_dispatch:
+    inputs:
+      videos: { description: "episode=video id, separated by spaces (n01_pippalada_shani=lSltXHX0RQg)", required: true }
+permissions: { contents: write }
+concurrency: { group: youtube-thumbnail, cancel-in-progress: false }
+jobs:
+  thumbnail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      VIDEOS: ${{ inputs.videos }}
+      CHROME_PATH: /usr/bin/google-chrome
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock --prefix . playwright@1.56.1 && pip install -q pillow
+      - name: Draw the thumbnails
+        run: |
+          for v in $VIDEOS; do
+            ep="${v%%=*}"; prod=$(python3 -c "import json,sys; print(json.load(open(f'episodes/{sys.argv[1]}.json'))['storybook'])" "$ep")
+            node studio/storybook2d/render.mjs "$prod" "out/$ep" --thumb
+          done
+      - name: Put them on YouTube
+        run: python3 -u tools/yt_thumb.py out $VIDEOS
+        env:
+          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+          KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
+      - name: Save the check pictures
+        run: |
+          cd out && git init -q -b review && git add . && git -c user.name=content-studio -c user.email=actions@users.noreply.github.com commit -qm "What YouTube serves: $VIDEOS"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review:review/youtube-thumbnails

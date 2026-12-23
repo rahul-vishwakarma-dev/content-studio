@@ -396,7 +396,8 @@ def do_episode(ep, platforms, st, a):
                 elif prov == "zernio":
                     if not os.environ.get("ZERNIO_API_KEY"): raise RuntimeError("ZERNIO_API_KEY not set")
                     from kk import zernio
-                    zernio.publish(ep, out, plat, cap, cover=covers[0] if plat == "instagram" else covers[1],
+                    # the tall 9:16 cover on YouTube too: it cuts a Short's thumbnail to the 9:16 middle, so a wide one loses its text
+                    zernio.publish(ep, out, plat, cap, cover=covers[0],
                                    scheduled_for=slot_dt(ep) if early else None)
                 elif prov == "buffer" and plat == "instagram":   # Buffer's third free channel; leaves a Zernio seat for Kabhi Socha
                     from kk import buffer
