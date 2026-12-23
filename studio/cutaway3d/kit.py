@@ -217,11 +217,14 @@ def render_frame(shot, t, path, blur=True):
     sc = bpy.context.scene
     if blur:
         for o in MOVE: o.animation_data_clear()
-        for fr, dt in ((1, -0.5 / 30), (3, 0.5 / 30)):   # frame 2 is the picture; half the time between two frames blurs
-            shot.pose(t + dt)
-            for o in MOVE:
-                o.keyframe_insert('location', frame=fr); o.keyframe_insert('scale', frame=fr)
-                o.keyframe_insert('rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler', frame=fr)
+        way = lambda o: 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler'
+        def at(x): shot.pose(x); return [(o.location.copy(), o.scale.copy(), getattr(o, way(o)).copy()) for o in MOVE]
+        a, b, now = at(t - 0.5 / 30), at(t + 0.5 / 30), at(t)   # frame 2 is the picture; half the time between two frames blurs
+        for o, p, q, c in zip(MOVE, a, b, now):
+            if (p[0] - q[0]).length > 1.2: p = q = c              # a jump (camera cut, object brought in): no streak
+            for fr, v in ((1, p), (3, q)):
+                o.location, o.scale = v[0], v[1]; setattr(o, way(o), v[2])
+                for ch in ('location', 'scale', way(o)): o.keyframe_insert(ch, frame=fr)
         anims = {id(a): a for a in (o.animation_data.action for o in MOVE if o.animation_data)}.values()
         for a in anims:
             for lay in a.layers:
