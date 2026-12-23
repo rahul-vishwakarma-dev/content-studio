@@ -11,7 +11,7 @@ function stand(at: [number, number], o: { turn: number; look: number; tilt: numb
 }
 /** the captain has just felt something land on his hat */
 export const captain = stand(CAPTAIN_AT, { turn: CAM - 0.1, look: CAM - 0.12, tilt: 0.07, handR: [0.72, 1.0, 0.4], handL: [-0.5, 0.34, 0.14],
-  face: { eyes: "O", mouth: "o", brows: { ang: 0.2, height: 0.08 }, eyesY: 0.1, mouthScale: 1.5 } });
+  face: { eyes: "O", mouth: "o", brows: { ang: 0.2, height: 0.08 }, eyesY: -0.07, mouthScale: 1.5 } });
 /** the same moment for the icon: arms down, so only the head reads */
 export const captainIcon: Pose3 = { ...captain, handR: local(captain.hips, CAM - 0.1, 0.5, 0.3, 0.1) };
 /** the sailor holds up the evidence and laughs */

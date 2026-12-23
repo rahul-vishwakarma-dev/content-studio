@@ -45,4 +45,7 @@ export function dust(a: number): THREE.Group { const g = new THREE.Group(), q = 
 /** a peel that has landed on the captain's tricorn: the strips clear the turned-up brim and hang over it */
 export function peelOnHat(): THREE.Group { const g = new THREE.Group(), y = pm(YEL);
   inked(g, [V(0, 0.1), V(0.0, 0.2), V(0.0, 0.31)], () => 0.075, () => 0.075, Z, y); const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 12), pm("#6B4423")); tip.position.set(0, 0.33, 0); g.add(tip);
-  for (const [az, r, drop] of [[0.3, 0.98, -0.32], [-0.6, 0.94, -0.26], [1.5, 0.74, -0.3], [-1.7, 0.74, -0.3], [3.1, 0.7, -0.05]]) strip(g, az, [[0.0, 0.1], [0.4, 0.15], [r * 0.88, 0.06], [r, drop]], 0.17, y); return g; }
+  // two strips fall over the front of the brim (they must pass outside r = 1), the others lie down along the crown
+  for (const pts of [[-0.12, 0.45, 0.13, 0.98, 0.1, 1.2, -0.2, 1.16, -0.52], [0.75, 0.42, 0.1, 0.86, 0.02, 1.04, -0.22, 1.02, -0.46], [-1.35, 0.36, 0.06, 0.6, -0.1, 0.74, -0.25, 0.84, -0.36], [1.9, 0.36, 0.06, 0.6, -0.1, 0.74, -0.25, 0.84, -0.36]])
+    strip(g, pts[0], [[0.0, 0.1], [pts[1], pts[2]], [pts[3], pts[4]], [pts[5], pts[6]], [pts[7], pts[8]]], 0.19, y);
+  return g; }
