@@ -21,6 +21,7 @@
 | 3 | `film.py still <shot> <t>` with `SPP=8 PCT=25` | `film.py shot <shot> <f0> <f1>`, then `assemble.py` |
 | 4 | `node studio/storybook2d/render.mjs productions/<id> /tmp/f --only 0,130` | `bash studio/storybook2d/build.sh productions/<id> out <name> <frames>` |
 | 5 | `job.json` with `"mode": "stills"`, pushed to a `claude/**` branch | `job.json` with `"mode": "film"`, pushed; posts nothing |
+| 6 | `render.json` with `"mode": "stills"`, pushed to a `claude/**` branch | `render.json` with `"mode": "film"`, pushed; posts nothing |
 
 ## What can go public by accident
 | Action | Effect |
