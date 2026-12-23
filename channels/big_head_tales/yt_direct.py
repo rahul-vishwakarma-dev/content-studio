@@ -2,6 +2,7 @@
 
     python channels/big_head_tales/yt_direct.py <film> [publish_at_utc]
     python channels/big_head_tales/yt_direct.py verify        # (cron) check every scheduled direct upload whose time passed
+    python channels/big_head_tales/yt_direct.py auto          # (cron) fill the next 2 PM IST slot from the stock
 
 Run on the film's publish/big-head-tales/<film> branch (needs productions/<film>/publish.json with video_url).
 With publish_at (e.g. 2026-12-23T08:30:00Z) the video goes up private and YouTube makes it public at that time.
@@ -128,6 +129,75 @@ def verify():
         subprocess.run(f'cd {wt} && git add -A productions/{film} && git commit -qm "Big Head Tales: {film} 2 PM post checked [skip ci]" && git push -q origin HEAD:{br}', shell=True, check=True)
 
 
+SLOT_UTC = (8, 30)   # 2:00 PM IST
+
+
+def _publish_refs():
+    import subprocess
+    subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/publish/big-head-tales/*:refs/remotes/origin/publish/big-head-tales/*"], check=True)
+    out = subprocess.run(["git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/publish/big-head-tales"],
+                         capture_output=True, text=True).stdout.split()
+    return [(r.rsplit("/", 1)[1], r) for r in out]
+
+
+def _show(ref, path):
+    import subprocess
+    r = subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def pick(refs, slot):
+    """The film for a 2 PM slot: one already given this slot, else the stocked film whose evening slot is FURTHEST
+    away (so the near evening posts stay as they are, and the next rendered film fills the gap at the end).
+    Films already queued in Buffer are taken only if nothing is stocked; yt_direct then deletes their Buffer post."""
+    stocked, queued = [], []
+    for film, ref in refs:
+        yd = _show(ref, f"productions/{film}/youtube_direct.json")
+        if yd:
+            if yd.get("publish_at") == slot: return None, f"{film} already has this slot ({yd.get('url')})"
+            continue
+        spec = _show(ref, f"productions/{film}/publish.json") or {}
+        if spec.get("manual") or not spec.get("video_url") or not spec.get("due_at"): continue
+        due = datetime.datetime.fromisoformat(spec["due_at"].replace("Z", "+00:00"))
+        res = _show(ref, f"productions/{film}/publish_result.json")
+        if res and res.get("result"):
+            rdue = datetime.datetime.fromisoformat(res["due_at"].replace("Z", "+00:00"))
+            if rdue > datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3) and "buffer-scheduled:" in res["result"]:
+                queued.append((rdue, film, ref))
+        else:
+            stocked.append((due, film, ref))
+    for pool in (stocked, queued):
+        if pool:
+            due, film, ref = max(pool)
+            return (film, ref), f"{film} (was due {due.isoformat()} in the evening queue)"
+    return None, "NO FILM IN STOCK for this slot"
+
+
+def auto():
+    """Make sure the next 2 PM IST slot has a film scheduled straight on YouTube."""
+    import subprocess
+    now = datetime.datetime.now(datetime.timezone.utc)
+    t = now.replace(hour=SLOT_UTC[0], minute=SLOT_UTC[1], second=0, microsecond=0)
+    if t < now + datetime.timedelta(hours=1): t += datetime.timedelta(days=1)
+    slot = t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    choice, why = pick(_publish_refs(), slot)
+    print(f"2 PM slot {slot}: {why}")
+    if not choice:
+        if why.startswith("NO FILM"): raise SystemExit(why)
+        return
+    film, ref = choice
+    wt = f"/tmp/auto_{film}"
+    subprocess.run(["git", "worktree", "add", "-f", "--detach", wt, ref], check=True)
+    cwd = os.getcwd(); os.chdir(wt)
+    try:
+        main(film, slot)
+    finally:
+        os.chdir(cwd)
+        subprocess.run(f'cd {wt} && git add -A productions/{film} && (git diff --cached --quiet || git commit -qm "Big Head Tales: {film} scheduled for the 2 PM slot {slot} [skip ci]") '
+                       f'&& git push -q origin HEAD:refs/heads/publish/big-head-tales/{film}', shell=True, check=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "verify": verify()
+    elif sys.argv[1] == "auto": auto()
     else: main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

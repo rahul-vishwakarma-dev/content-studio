@@ -1,7 +1,7 @@
 # Production workflow
 
 ## The steps, for every format
-1. **Identify** the channel and the Video Type. Katha Kosh has two: ask which one if the brief does not say. Never guess from an old video.
+1. **Identify** the channel and the Video Type. In use: Katha Kosh 4, Kabhi Socha? 5, Big Head Tales 3. Never guess from an old video.
 2. **Read** the format page here and its Notion page, then the linked technical docs.
 3. **Research** the story and record sources. Check the queue for duplicates.
 4. **Script**, then a shot table: line, picture, action, camera, caption position.
@@ -20,6 +20,7 @@
 | 2 | `python kabhi-socha/ks_run.py --check` (due list only) | `python kabhi-socha/ks_run.py --episode <id> --dry-run` |
 | 3 | `film.py still <shot> <t>` with `SPP=8 PCT=25` | `film.py shot <shot> <f0> <f1>`, then `assemble.py` |
 | 4 | `node studio/storybook2d/render.mjs productions/<id> /tmp/f --only 0,130` | `bash studio/storybook2d/build.sh productions/<id> out <name> <frames>` |
+| 5 | `job.json` with `"mode": "stills"`, pushed to a `claude/**` branch | `job.json` with `"mode": "film"`, pushed; posts nothing |
 
 ## What can go public by accident
 | Action | Effect |
@@ -29,7 +30,9 @@
 | Commit starting `READY:` on a `film/<id>` branch | Renders and schedules a public post |
 | Pushing to `publish/big-head-tales/<id>` | Schedules a public post |
 
-Keep Type 4 plans out of `episodes/`: the pipeline would render them in the Type 1 look and post them.
+A Katha Kosh episode file needs the key `storybook`; the pipeline refuses to post one without it, so the old look can't go out. Keep unfinished plans out of `episodes/`.
+
+A Kabhi Socha? film is posted once its episode file and its name in `kabhi-socha/plan.json` are on `main`. Types 4 and 5 are rendered on GitHub only.
 
 ## Money and keys
 Use free tiers. Paid credits need Rahul's approval. API keys exist only in GitHub Secrets. Rahul does logins, legal steps and payments himself.

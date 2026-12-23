@@ -1,7 +1,7 @@
 # Type 1 · Katha Kosh: Original Video Format
 
-**Status: APPROVED (21 Nov 2026) and live.** The scheduled Katha Kosh posts still use this look. Rahul has chosen [Type 4](katha-kosh-illustrated-2d.md) as the direction for upcoming videos, so do not start new design work here. Keep this format working and keep its history.
-Notion: [01 — Katha Kosh: Original Video Format](https://app.notion.com/p/43e75ba8649e81a68408f3224de2b2f5). Last reviewed: 22 Dec 2026.
+**Status: RETIRED for new posts since 22 Dec 2026.** Every Katha Kosh post now uses [Type 4](katha-kosh-illustrated-2d.md), on every platform. Never send out a video in this old look, not even to fill an empty slot. This page stays as history.
+Notion: [01 — Katha Kosh: Original Video Format](https://app.notion.com/p/43e75ba8649e81a68408f3224de2b2f5). Last reviewed: 23 Dec 2026. The Notion page has a reference photo and video.
 
 ## 1. Format overview
 Flat 2D paper-puppet figures, drawn in code, on dark glowing backdrops, with Hindi narration and large Hindi captions. One rare mythological story in 25 to 35 seconds. Engine: Python plus Remotion (React) in `katha-puppet/`. It is not the storybook engine: no painted village, no ink-and-paper grade.
@@ -140,7 +140,7 @@ Limited set of figures and actions, flat backdrops, little facial acting. Instag
 | AI-painted backdrops without figures | EXPERIMENTAL |
 | AI deities, English captions, multi-part series | NOT APPROVED |
 | Parchment and violet-sky look | DEPRECATED |
-| Date when the live posts switch to Type 4 | UNKNOWN: Rahul decides |
+| This look for new posts | DEPRECATED (22 Dec 2026); replaced by Type 4 |
 
 ## 22. Reference videos and source links
 Published videos: [YouTube](https://www.youtube.com/@kathaakoshofficial/shorts) and [Instagram](https://www.instagram.com/kathakosh_official). Results: Instagram reels 700 to 1,400 views from 20 Nov to 1 Dec 2026, then 115 to 245. The rare batch of 18 to 21 Dec reached 370 to 1,030 on YouTube but only 129 to 231 on Instagram.
@@ -155,6 +155,6 @@ Published videos: [YouTube](https://www.youtube.com/@kathaakoshofficial/shorts) 
 | 21 Nov 2026 | Flat puppet look approved |
 | 10 Dec 2026 | Rare stories only, no series; YouTube gets both daily videos |
 | 17 Dec 2026 | Instagram once a day |
-| 22 Dec 2026 | Type 4 chosen as the new direction; this page written |
+| 22 Dec 2026 | Type 4 chosen as the new direction; this page written. The same evening Rahul moved every post to Type 4 |
 
-Last reviewed: **22 Dec 2026**.
+Last reviewed: **23 Dec 2026**.
