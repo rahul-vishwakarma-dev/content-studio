@@ -1,0 +1,14 @@
+01   rome_street 3.77s  113f  Every December, ancient Rome turned itself upside down.
+02   rome_street 5.50s  165f  The festival was called Saturnalia, and it started on the seventeenth of December.
+03   rome_street 3.93s  118f  By the first century BC, the party lasted seven days.
+04   rome_palace 4.67s  140f  And here's the wild part. Masters served dinner to their slaves.
+05   rome_street 5.67s  170f  Dice and gambling, normally frowned upon, were allowed for everyone. Even slaves.
+06   rome_street 6.73s  202f  People swapped the stiff toga for colourful dinner clothes, and wore the felt cap of a freed slave.
+07   rome_palace 5.33s  160f  A mock king was picked by lot, and everyone had to obey his silly orders.
+08   rome_street 4.60s  138f  Friends gave each other candles and little clay figures as presents.
+09   rome_street 2.90s   87f  The whole city shouted, Io Saturnalia!
+10   rome_street 4.07s  122f  No wonder the poet Catullus called it the best of days.
+11   rome_street 3.27s   98f  Follow for more stories like this.
+total 47.1s 1414 frames  (ESTIMATED: no voice yet)
+
+all shots ok
