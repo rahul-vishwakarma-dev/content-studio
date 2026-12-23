@@ -101,4 +101,6 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}   # a full bucket: ask which films are published before removing any
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: python studio/cutaway3d/to_r2.py "$FILM" "$RUNNER_TEMP/b"

@@ -3,20 +3,21 @@ run-name: "Render ahead · ${{ inputs.channel || 'scheduled' }}"
 # Renders upcoming episodes ahead of their slot on free GitHub runners (the repo is public) and keeps them in the R2 bucket
 # (stock/<channel>/<episode>/, names explained in studio/stock.py). The posting workflows (daily.yml, kabhi_socha.yml) use a stocked video when its key still
 # matches the episode, so a post only uploads; if nothing is stocked they render as before. See studio/stock.py.
-#   Kabhi Socha  3D films, rendered by cutaway3d.yml; this workflow only clears posted ones
+#   Clean-up     films of all three channels leave the bucket once they are confirmed live (studio/bucket_clean.py)
+#   Kabhi Socha  3D films, rendered by cutaway3d.yml
 #   Katha Kosh   KK_STOCK_DAYS (default 10) days ahead, 3 reels a run at most (storybook films, or scripts the nightly optimiser finished)
 # Voice is cached in assets/voice and committed, so a re-render never pays ElevenLabs twice. Keys: the shared pool (studio/keys.py).
 # Big Head Tales already renders ahead in big_head_tales_render.yml (READY films -> stocked publish branches).
 on:
   schedule:
-    - cron: "41 */2 * * *"   # every 2 h: top up both channels
+    - cron: "41 */2 * * *"   # every 2 h: clear published films, top up Katha Kosh
   workflow_dispatch:
     inputs:
       channel:
         description: "Channel to stock"
         type: choice
         default: both
-        options: [both, kabhi-socha, katha-kosh, list, tidy]
+        options: [both, clean, clean-preview, katha-kosh, list, tidy]   # clean-preview only says what clean would remove
       max:
         description: "Most videos to render this run (0 = default)"
         default: "0"
@@ -45,21 +46,26 @@ jobs:
           set -o pipefail
           python -u -m studio.stock list | tee -a "$GITHUB_STEP_SUMMARY"
 
-  kabhi-socha:   # its 3D films are rendered by cutaway3d.yml; here only posted ones are cleared after two days
-    name: Kabhi Socha clean-up
-    if: github.event_name == 'schedule' || inputs.channel == 'both' || inputs.channel == 'kabhi-socha'
+  clean:
+    name: Remove published films from the bucket
+    if: github.event_name == 'schedule' || inputs.channel == 'both' || inputs.channel == 'clean' || inputs.channel == 'clean-preview'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    concurrency: { group: stock-kabhi-socha, cancel-in-progress: false }
+    timeout-minutes: 15
+    concurrency: { group: bucket-clean, cancel-in-progress: false }
     env:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}   # both only read here: did the post go out?
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
-      - run: pip install -q requests boto3 && python -u kabhi-socha/ks_run.py --stock
+        with: { ref: "${{ inputs.channel == 'clean-preview' && github.ref_name || 'main' }}" }
+      - run: |
+          set -o pipefail
+          pip install -q requests boto3
+          python -u -m studio.bucket_clean ${{ inputs.channel == 'clean-preview' && '--dry-run' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
 
   katha-kosh:
     name: Katha Kosh stock
@@ -83,6 +89,8 @@ jobs:
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}   # a full bucket: ask which films are published before removing any
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       KK_STOCK_DAYS: ${{ vars.KK_STOCK_DAYS || '10' }}
     steps:
       - uses: actions/checkout@v4

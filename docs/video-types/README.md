@@ -1,6 +1,6 @@
 # Video Types
 
-Five independent video formats, three of them in use. Pick one, read its page, and never mix styles, characters, engines or lettering between them.
+Six independent video formats, three of them in use. Pick one, read its page, and never mix styles, characters, engines or lettering between them.
 
 **AI agents: start with [AI_AGENT_VIDEO_PRODUCTION_GUIDE.md](AI_AGENT_VIDEO_PRODUCTION_GUIDE.md).**
 
@@ -11,6 +11,7 @@ Five independent video formats, three of them in use. Pick one, read its page, a
 | 3 | [Big Head Tales 3D](big-head-tales-3d.md) | Big Head Tales | Big-headed cartoon people in a 3D world | `studio/toon3d/` (Blender) | English | Live |
 | 4 | [Katha Kosh: Illustrated 2D Storybook](katha-kosh-illustrated-2d.md) | Katha Kosh | Hand-inked, painted, lamp-lit storybook | `studio/storybook2d/` (Canvas) | Hindi | **Live**, every Katha Kosh post |
 | 5 | [Kabhi Socha: 3D Cutaway](kabhi-socha-3d-cutaway.md) | Kabhi Socha? | Glossy toy-like 3D that opens an object and shows the inside | `studio/cutaway3d/` (Blender) | Hindi | **Approved** 23 Dec 2026, every new Kabhi Socha? post |
+| 6 | [Cartoon Kit](cartoon-kit.md) | None yet | Flat 2D card characters in a painted 3D world, comedy | `.claude/skills/cartoon-shorts-kit/` (three.js in Remotion) | English (sample in Hindi) | Look liked by Rahul 23 Dec 2026; no channel, nothing posted |
 
 ## Shared pages
 | Page | Use |

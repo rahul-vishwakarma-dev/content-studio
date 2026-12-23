@@ -8,7 +8,7 @@ publish.py for the ones that are now due, committing publish_result.json back to
 import json, os, subprocess, sys, datetime as dt
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from channels.big_head_tales import r2, slots  # noqa: E402  (imported now: later checkouts of old branches lack it)
+from channels.big_head_tales import slots  # noqa: E402  (imported now: later checkouts of old branches lack it)
 
 def git(*a, check=True):
     return subprocess.run(["git", *a], text=True, capture_output=True, check=check).stdout.strip()
@@ -50,10 +50,6 @@ def main():
                             git("push", "-q", "origin", f"HEAD:refs/heads/publish/big-head-tales/{film}")
                             failed += 1  # makes the run red so the failure is visible in Actions
                         continue
-                    # posted 3+ days ago: free the R2 copy (YouTube has it now)
-                    due = dt.datetime.fromisoformat(res["due_at"].replace("Z", "+00:00"))
-                    if due < now - dt.timedelta(days=3):
-                        if r2.enabled(): r2.delete(film)
                     continue
             except Exception: pass
         try: due = json.loads(git("show", f"{ref}:{d}/publish.json")).get("due_at")
