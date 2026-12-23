@@ -77,7 +77,11 @@ def posts(service, platform, channel):
 
 def sent_at(service, platform, channel, t):
     """For posts recorded without an id: the one post on that account at that time must be out."""
-    near = [s for at, s, _ in posts(service, platform, channel) if abs(at - t) < dt.timedelta(minutes=10)]
+    try: listed = posts(service, platform, channel)
+    except RuntimeError as ex:   # Instagram moved from Zernio to Buffer on 22 Dec 2026; Buffer also lists the reels Zernio posted
+        if service != "zernio" or platform != "instagram" or "no connected" not in str(ex): raise
+        listed = posts("buffer", platform, channel)
+    near = [s for at, s, _ in listed if abs(at - t) < dt.timedelta(minutes=10)]
     if near != ["sent"]: raise Keep(f"{platform}: {service} says {', '.join(near) or 'nothing about this post'}")
 
 
