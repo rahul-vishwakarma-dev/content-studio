@@ -1,0 +1,14 @@
+01   egypt_village 6.97s  209f  More than four and a half thousand years ago, an Egyptian official had a very modern sounding job.
+02   egypt_village 5.73s  172f  His name was Hesy-Ra. He served King Djoser, the king of the Step Pyramid.
+03   egypt_village 2.70s   81f  He was a chief of the scribes.
+04   egypt_village 4.33s  130f  But one of his titles reads: Great one of the dentists.
+05   egypt_village 6.10s  183f  If that's right, he's the first person in Egyptian history officially called a dentist.
+06   egypt_village 5.17s  155f  Other experts read the same title as: Great one of the ivory cutters.
+07   egypt_village 3.67s  110f  So he may have been an artist, carving ivory.
+08   museum   5.47s  164f  We know him from beautiful carved cedar wood panels in his tomb at Saqqara.
+09   dig      4.27s  128f  French archaeologists found that tomb in eighteen sixty one.
+10   egypt_village 4.93s  148f  So the world's first dentist might really have been an ivory carver.
+11   egypt_village 3.40s  102f  Follow for more stories like this.
+total 49.4s 1483 frames  (ESTIMATED: no voice yet)
+
+all shots ok
