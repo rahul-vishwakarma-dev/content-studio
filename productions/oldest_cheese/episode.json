@@ -1,0 +1,486 @@
+{
+ "id": "oldest_cheese",
+ "channel": "Big Head Tales",
+ "title": "Archaeologists Found 3,200-Year-Old Cheese in a Tomb",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "dig",
+   "In an ancient Egyptian tomb, archaeologists found a lump of something white.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       0,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.5,
+       -0.45,
+       0
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "basket",
+      "at": [
+       -0.6,
+       -0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "egypt_village",
+   "The tomb belonged to Ptahmes, a mayor of Memphis, Egypt's ancient capital.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "p",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "dig",
+   "It was first dug up in eighteen eighty five, and then lost for over a century.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       0,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "dig",
+   "In 2013 and 2014, a team from Cairo University found it again.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       -0.4,
+       -0.3
+      ],
+      "rz": 20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "e",
+      "who": "visitor",
+      "at": [
+       0.5,
+       -0.2
+      ],
+      "rz": -20,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "dig",
+   "Inside a broken jar was a solid, whitish mass, with a cloth that may have covered it.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       -0.3,
+       -0.3
+      ],
+      "rz": 20,
+      "pose": "HOLD",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.4,
+       -0.45,
+       0
+      ],
+      "s": 1.3
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "lab",
+   "Scientists in Italy tested it.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "mouth": "talk",
+      "hold": "flask"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tray",
+      "at": [
+       0.5,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "lab",
+   "It still had milk proteins, from cows, and from sheep or goats.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "flask",
+      "at": [
+       0.5,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "08",
+   "lab",
+   "It was cheese. About thirty two hundred years old.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "museum",
+   "News reports called it the oldest cheese ever found.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "jar",
+     "s": 1.4
+    }
+   }
+  ],
+  [
+   "10",
+   "lab",
+   "The tests even hinted at a nasty germ inside. So, no tasting.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "lab",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "In an ancient Egyptian tomb, archaeologists found a lump of something white.",
+  "The tomb belonged to Ptahmes, a mayor of Memphis, Egypt's ancient capital.",
+  "It was first dug up in eighteen eighty five, and then lost for over a century.",
+  "In 2013 and 2014, a team from Cairo University found it again.",
+  "Inside a broken jar was a solid, whitish mass, with a cloth that may have covered it.",
+  "Scientists in Italy tested it.",
+  "It still had milk proteins, from cows, and from sheep or goats.",
+  "It was cheese. About thirty two hundred years old.",
+  "News reports called it the oldest cheese ever found.",
+  "The tests even hinted at a nasty germ inside. So, no tasting.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "tomb of Ptahmes, mayor of Memphis, Egypt's capital in 13th c BC",
+   "source": "smithsonianmag oldest-cheese",
+   "proof": "Ptahmes, mayor of Memphis"
+  },
+  {
+   "claim": "uncovered 1885, lost over a century, found again 2013-2014 by Cairo University",
+   "source": "smithsonianmag",
+   "proof": "first uncovered in 1885 ... found again between 2013 and 2014"
+  },
+  {
+   "claim": "broken jar, solid whitish mass, canvas fabric",
+   "source": "smithsonianmag",
+   "proof": "a solid, whitish mass and a canvas fabric"
+  },
+  {
+   "claim": "casein from cow milk and sheep or goat milk",
+   "source": "smithsonianmag",
+   "proof": "casein from cow milk and from either sheep or goat milk"
+  },
+  {
+   "claim": "about 3,200 years old",
+   "source": "smithsonianmag",
+   "proof": "entombed for about 3,200 years"
+  },
+  {
+   "claim": "possible bacteria, evidence ambiguous",
+   "source": "smithsonianmag",
+   "proof": "Brucella melitensis is a possible but more dubious match"
+  }
+ ],
+ "dropped": [
+  "'lost under the sand' (not in source)",
+  "naming the living lead scientist"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "PTAHMES",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "3,200 YEARS OLD",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "OLDEST CHEESE",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "08",
+    0.3,
+    "boom"
+   ],
+   [
+    "10",
+    0.4,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

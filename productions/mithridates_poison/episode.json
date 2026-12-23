@@ -1,0 +1,456 @@
+{
+ "id": "mithridates_poison",
+ "channel": "Big Head Tales",
+ "title": "The King Who Tried to Make Himself Poison-Proof",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_palace",
+   "One king was so scared of poison, he tried to become immune to it.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "rome_palace",
+   "He was Mithridates the Sixth, king of Pontus, and a big enemy of Rome.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "talk",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "rome_palace",
+   "Ancient writers said he made a cure for every poison, and drank it regularly.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "drink",
+      "expr": "happy",
+      "mouth": "smile",
+      "hold": "cup",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "rome_palace",
+   "It was said he swallowed tiny amounts of poison, too.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "mouth": "grin",
+      "hold": "flask",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "rome_palace",
+   "The Roman writer Pliny said the recipe mixed over fifty ingredients.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       -0.3,
+       0.2
+      ],
+      "rz": 20,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0.4,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "flask",
+      "at": [
+       0.3,
+       0.3,
+       0.75
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bowl",
+      "at": [
+       0.55,
+       0.3,
+       0.75
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "jar",
+      "at": [
+       0.9,
+       0.5,
+       0
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "rome_palace",
+   "Legend says he tested poisons on prisoners first.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       -0.4,
+       0.2
+      ],
+      "rz": 30,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk",
+      "robe": "#6a2a7a",
+      "crown": true
+     },
+     {
+      "id": "p",
+      "who": "eg_worker",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -30,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "rome_palace",
+   "Years later, cornered by Rome, he tried poison on himself. It didn't work.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "confused",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_palace",
+   "Today, building up resistance like this is called mithridatism.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "rome_palace",
+   "Did his antidote really work? Nobody knows. But the king became a word.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confident",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "rome_palace",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confident",
+      "robe": "#6a2a7a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "One king was so scared of poison, he tried to become immune to it.",
+  "He was Mithridates the Sixth, king of Pontus, and a big enemy of Rome.",
+  "Ancient writers said he made a cure for every poison, and drank it regularly.",
+  "It was said he swallowed tiny amounts of poison, too.",
+  "The Roman writer Pliny said the recipe mixed over fifty ingredients.",
+  "Legend says he tested poisons on prisoners first.",
+  "Years later, cornered by Rome, he tried poison on himself. It didn't work.",
+  "Today, building up resistance like this is called mithridatism.",
+  "Did his antidote really work? Nobody knows. But the king became a word.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "ancient authors: universal antidote taken regularly",
+   "source": "worldhistory.org/article/906",
+   "proof": "created and regularly ingested a universal antidote"
+  },
+  {
+   "claim": "said to take small amounts of poison",
+   "source": "worldhistory.org/article/906",
+   "proof": "consumed small amounts of arsenic and possibly venoms"
+  },
+  {
+   "claim": "Pliny: over 50 ingredients",
+   "source": "worldhistory.org/article/906",
+   "proof": "an amalgamation of over 50 different additives"
+  },
+  {
+   "claim": "legend: tested on prisoners",
+   "source": "worldhistory.org/article/906",
+   "proof": "using prisoners as his guinea pigs"
+  },
+  {
+   "claim": "63 BC poison failed",
+   "source": "worldhistory.org/article/906",
+   "proof": "attempted suicide by ingesting poison, but he failed to die"
+  },
+  {
+   "claim": "mithridatism named after him",
+   "source": "https://en.wikipedia.org/wiki/Mithridatism",
+   "proof": "Mithridatism ... named after Mithridates VI"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "MITHRIDATES VI",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "50+ INGREDIENTS",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "MITHRIDATISM",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "04",
+    0.3,
+    "drum"
+   ],
+   [
+    "07",
+    0.5,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

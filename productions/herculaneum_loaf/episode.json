@@ -1,0 +1,525 @@
+{
+ "id": "herculaneum_loaf",
+ "channel": "Big Head Tales",
+ "title": "A 2,000-Year-Old Loaf of Bread Still Has Its Baker's Stamp",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "warm"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_street",
+   "Almost two thousand years ago, a Roman baker made a loaf of bread.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "mouth": "smile",
+      "tunic": "#e0a83a",
+      "hold": "bread"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "bread",
+      "at": [
+       0.4,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.55,
+       -0.35,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "table",
+      "at": [
+       0.5,
+       0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "rome_street",
+   "It was baked just before Mount Vesuvius erupted, in seventy nine AD.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O",
+      "tunic": "#e0a83a"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "rome_street",
+   "The volcano burned it to charcoal. And that's what saved it.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "confused",
+      "tunic": "#e0a83a"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "museum",
+   "It was found at Herculaneum, in nineteen thirty.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "bread",
+     "s": 2.4,
+     "color": "#2a1c14"
+    }
+   }
+  ],
+  [
+   "05",
+   "museum",
+   "And it still has the baker's stamp. Of Celer, slave of Quintus Granius Verus.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "bread",
+     "s": 2.4,
+     "color": "#2a1c14"
+    }
+   }
+  ],
+  [
+   "06",
+   "rome_street",
+   "Loaves were marked like this before going to a shared bakery.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "HOLD",
+      "expr": "happy",
+      "mouth": "talk",
+      "tunic": "#3a7fc0",
+      "hold": "bread"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -30,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "smile",
+      "tunic": "#e0a83a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "rome_street",
+   "It was cut into wedges before baking, and tied with a string around its side.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "happy",
+      "mouth": "smile",
+      "tunic": "#e0a83a"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.45,
+       0.0
+      ],
+      "s": 0.8
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0,
+       -0.45,
+       0.62
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "08",
+   "rome_street",
+   "In one find, eighty one loaves came out of a single oven.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "surprised",
+      "mouth": "O",
+      "tunic": "#e0a83a"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "bread",
+      "at": [
+       -0.5,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       -0.35,
+       -0.4,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.4,
+       -0.35,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.55,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "basket",
+      "at": [
+       0.8,
+       0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "rome_street",
+   "And honestly? It looks a lot like bread you could buy today.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#e0a83a",
+      "hold": "bread"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "rome_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#e0a83a",
+      "hold": "bread"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Almost two thousand years ago, a Roman baker made a loaf of bread.",
+  "It was baked just before Mount Vesuvius erupted, in seventy nine AD.",
+  "The volcano burned it to charcoal. And that's what saved it.",
+  "It was found at Herculaneum, in nineteen thirty.",
+  "And it still has the baker's stamp. Of Celer, slave of Quintus Granius Verus.",
+  "Loaves were marked like this before going to a shared bakery.",
+  "It was cut into wedges before baking, and tied with a string around its side.",
+  "In one find, eighty one loaves came out of a single oven.",
+  "And honestly? It looks a lot like bread you could buy today.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "baked just before the eruption of Vesuvius 79 AD; carbonised",
+   "source": "https://en.wikipedia.org/wiki/Herculaneum_loaf",
+   "proof": "carbonised in the eruption ... just before the eruption of Mount Vesuvius in 79 AD"
+  },
+  {
+   "claim": "found 1930",
+   "source": "https://en.wikipedia.org/wiki/Herculaneum_loaf",
+   "proof": "discovered on the archaeological site in 1930"
+  },
+  {
+   "claim": "stamp: Of Celer, slave of Quintus Granius Verus",
+   "source": "https://en.wikipedia.org/wiki/Herculaneum_loaf",
+   "proof": "Of Celer, slave of [Quintus] Granius Verus"
+  },
+  {
+   "claim": "marked before communal bakery",
+   "source": "https://en.wikipedia.org/wiki/Herculaneum_loaf",
+   "proof": "marked in this manner before being ... taken into a communal bakery"
+  },
+  {
+   "claim": "incised into wedges, tied with string",
+   "source": "https://en.wikipedia.org/wiki/Herculaneum_loaf",
+   "proof": "incised before being baked by dividing it into wedges ... tied with a string around its side"
+  },
+  {
+   "claim": "81 loaves from a single oven",
+   "source": "https://en.wikipedia.org/wiki/Herculaneum_loaf",
+   "proof": "81 loaves of bread from a single oven"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "79 AD",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "04",
+    0.3,
+    "FOUND 1930",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.4,
+    "BAKER'S STAMP",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "81 LOAVES",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "02",
+    0.4,
+    "boom"
+   ],
+   [
+    "05",
+    0.4,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

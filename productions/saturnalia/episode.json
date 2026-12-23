@@ -1,0 +1,575 @@
+{
+ "id": "saturnalia",
+ "channel": "Big Head Tales",
+ "title": "Rome's Wildest Holiday Flipped Masters and Slaves",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_street",
+   "Every December, ancient Rome turned itself upside down.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#c0452f"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "rome_street",
+   "The festival was called Saturnalia, and it started on the seventeenth of December.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 20,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "mouth": "talk",
+      "tunic": "#c0452f"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.5,
+       0.1
+      ],
+      "rz": -20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "rome_street",
+   "By the first century BC, the party lasted seven days.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "rome_palace",
+   "And here's the wild part. Masters served dinner to their slaves.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "roman",
+      "at": [
+       -0.45,
+       0
+      ],
+      "rz": 40,
+      "pose": "HOLD",
+      "expr": "happy",
+      "mouth": "smile",
+      "hold": "bowl",
+      "toga": true
+     },
+     {
+      "id": "s",
+      "who": "roman",
+      "at": [
+       0.5,
+       0.1
+      ],
+      "rz": -40,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "grin",
+      "tunic": "#8a6a3a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0.1,
+       0.5,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.1,
+       0.5,
+       0.75
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "cup",
+      "at": [
+       0.3,
+       0.45,
+       0.75
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "rome_street",
+   "Dice and gambling, normally frowned upon, were allowed for everyone. Even slaves.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.45,
+       0
+      ],
+      "rz": 40,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#8a6a3a"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.45,
+       0
+      ],
+      "rz": -40,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O",
+      "tunic": "#c0452f"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "coin",
+      "at": [
+       0,
+       -0.1,
+       0
+      ],
+      "s": 1.4
+     },
+     {
+      "kind": "coin",
+      "at": [
+       0.15,
+       -0.2,
+       0
+      ],
+      "s": 1.4
+     },
+     {
+      "kind": "cup",
+      "at": [
+       -0.1,
+       -0.25,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "rome_street",
+   "People swapped the stiff toga for colourful dinner clothes, and wore the felt cap of a freed slave.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "smile",
+      "tunic": "#e0a83a"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "rome_palace",
+   "A mock king was picked by lot, and everyone had to obey his silly orders.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "mouth": "talk",
+      "tunic": "#8a6a3a",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_street",
+   "Friends gave each other candles and little clay figures as presents.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 40,
+      "pose": "HOLD",
+      "expr": "happy",
+      "mouth": "smile",
+      "hold": "cup",
+      "tunic": "#3a7fc0"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -40,
+      "pose": "CHEEKS",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#c0452f"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "rome_street",
+   "The whole city shouted, Io Saturnalia!",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.6,
+       0.2
+      ],
+      "rz": 20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#c0452f"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0.4
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#8a6a3a"
+     },
+     {
+      "id": "c",
+      "who": "roman",
+      "at": [
+       0.6,
+       0.2
+      ],
+      "rz": -20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "rome_street",
+   "No wonder the poet Catullus called it the best of days.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "mouth": "smile",
+      "toga": true,
+      "hold": "scroll"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "rome_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "mouth": "smile",
+      "toga": true,
+      "hold": "scroll"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Every December, ancient Rome turned itself upside down.",
+  "The festival was called Saturnalia, and it started on the seventeenth of December.",
+  "By the first century BC, the party lasted seven days.",
+  "And here's the wild part. Masters served dinner to their slaves.",
+  "Dice and gambling, normally frowned upon, were allowed for everyone. Even slaves.",
+  "People swapped the stiff toga for colourful dinner clothes, and wore the felt cap of a freed slave.",
+  "A mock king was picked by lot, and everyone had to obey his silly orders.",
+  "Friends gave each other candles and little clay figures as presents.",
+  "The whole city shouted, Io Saturnalia!",
+  "No wonder the poet Catullus called it the best of days.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "Saturnalia held 17 December, extended to 23 December, seven days",
+   "source": "https://en.wikipedia.org/wiki/Saturnalia",
+   "proof": "on 17 December ... until 23 December ... a total of seven days"
+  },
+  {
+   "claim": "masters served their slaves at table",
+   "source": "https://en.wikipedia.org/wiki/Saturnalia",
+   "proof": "masters provided table service for their slaves"
+  },
+  {
+   "claim": "gambling and dice allowed for all, even slaves",
+   "source": "https://en.wikipedia.org/wiki/Saturnalia",
+   "proof": "Gambling and dice-playing, normally prohibited or at least frowned upon, were permitted for all, even slaves"
+  },
+  {
+   "claim": "toga set aside for synthesis; pilleus worn",
+   "source": "https://en.wikipedia.org/wiki/Saturnalia",
+   "proof": "toga set aside in favor of the Greek synthesis ... donned the pilleus"
+  },
+  {
+   "claim": "mock king chosen by lot",
+   "source": "https://en.wikipedia.org/wiki/Saturnalia",
+   "proof": "Saturnalicius princeps appointed by lot"
+  },
+  {
+   "claim": "gifts candles and sigillaria; Io Saturnalia shout; Catullus best of days",
+   "source": "https://en.wikipedia.org/wiki/Saturnalia",
+   "proof": "sigillaria ... candles; io Saturnalia characteristic shout; Catullus called it the best of days"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "SATURNALIA",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "7 DAYS",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "04",
+    0.4,
+    "MASTERS SERVED SLAVES",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "IO SATURNALIA!",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "04",
+    0.3,
+    "drum"
+   ],
+   [
+    "07",
+    0.4,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

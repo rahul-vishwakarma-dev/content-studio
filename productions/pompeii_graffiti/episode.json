@@ -1,0 +1,499 @@
+{
+ "id": "pompeii_graffiti",
+ "channel": "Big Head Tales",
+ "title": "Pompeii's Walls Are Full of 2,000-Year-Old Graffiti",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_street",
+   "Ancient Romans scribbled on walls. A lot.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#c0452f",
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       0.6,
+       0.3,
+       0.5
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "rome_street",
+   "Over eleven thousand pieces of graffiti have been found in Pompeii.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       -0.6,
+       0.4,
+       0.4
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "sign",
+      "at": [
+       0.6,
+       0.4,
+       0.7
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "rome_street",
+   "Volcanic ash from Mount Vesuvius kept them safe for almost two thousand years.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.3,
+       0
+      ],
+      "rz": -20,
+      "pose": "THINK",
+      "expr": "confident"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "rome_street",
+   "One wall says: I admire you, wall, for not collapsing under so many writers' boring scribbles.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       0.6,
+       0.3,
+       0.5
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "rome_street",
+   "An angry customer wrote: Innkeeper, you sell us water, and keep the good wine for yourself!",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 40,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk",
+      "tunic": "#c0452f"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.45,
+       0.1
+      ],
+      "rz": -40,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "tunic": "#8a6a3a",
+      "hold": "cup"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "amphora",
+      "at": [
+       0.9,
+       0.5,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "rome_street",
+   "There were election posters too. The late drinkers ask you to elect Vatia.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "drink",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#e0a83a",
+      "hold": "cup"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "rome_street",
+   "And another one: All the deadbeats ask for Vatia!",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#8a6a3a"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_street",
+   "A tavern wall warns: If you're going to fight, get out!",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk",
+      "tunic": "#c0452f"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "rome_street",
+   "Two thousand years later, people are still exactly the same.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0.4,
+       0.1
+      ],
+      "rz": -20,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#c0452f"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "rome_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0.4,
+       0.1
+      ],
+      "rz": -20,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#c0452f"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Ancient Romans scribbled on walls. A lot.",
+  "Over eleven thousand pieces of graffiti have been found in Pompeii.",
+  "Volcanic ash from Mount Vesuvius kept them safe for almost two thousand years.",
+  "One wall says: I admire you, wall, for not collapsing under so many writers' boring scribbles.",
+  "An angry customer wrote: Innkeeper, you sell us water, and keep the good wine for yourself!",
+  "There were election posters too. The late drinkers ask you to elect Vatia.",
+  "And another one: All the deadbeats ask for Vatia!",
+  "A tavern wall warns: If you're going to fight, get out!",
+  "Two thousand years later, people are still exactly the same.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "over 11,000 graffiti at Pompeii",
+   "source": "https://en.wikipedia.org/wiki/Roman_graffiti",
+   "proof": "Over 11,000 graffiti samples have been uncovered in the excavations of Pompeii"
+  },
+  {
+   "claim": "wall joke",
+   "source": "worldhistory.org/article/467",
+   "proof": "I admire you, wall, for not having collapsed at having to carry the tedious scribblings of so many writers"
+  },
+  {
+   "claim": "innkeeper water/wine",
+   "source": "worldhistory.org/article/467",
+   "proof": "Selling us water and keeping the good wine for yourself!"
+  },
+  {
+   "claim": "late drinkers / deadbeats for Vatia",
+   "source": "worldhistory.org/article/467",
+   "proof": "The late drinkers ask you to elect Marcus Cerrinius Vatia ... All the deadbeats and Macerius ask for Vatia"
+  },
+  {
+   "claim": "tavern: If you're going to fight, get out",
+   "source": "worldhistory.org/article/467",
+   "proof": "If you're going to fight, get out!"
+  },
+  {
+   "claim": "Vesuvius AD 79 buried Pompeii",
+   "source": "https://en.wikipedia.org/wiki/Pompeii",
+   "proof": "buried under volcanic ash and pumice in the eruption of Mount Vesuvius in 79 AD"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "11,000+",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.4,
+    "WATERED WINE!",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.3,
+    "DEADBEATS FOR VATIA",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "04",
+    0.4,
+    "drum"
+   ],
+   [
+    "08",
+    0.3,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

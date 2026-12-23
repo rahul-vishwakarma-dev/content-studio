@@ -1,0 +1,563 @@
+{
+ "id": "babylon_recipes",
+ "channel": "Big Head Tales",
+ "title": "The World's Oldest Recipes Are Babylonian Stews",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "warm"
+ },
+ "beats": [
+  [
+   "01",
+   "meso_stall",
+   "The oldest recipes in the world aren't in a cookbook. They're on clay.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "talk",
+      "hold": "tablet"
+     }
+    ],
+    "cam": {
+     "on": "c",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "meso_tablet",
+   "Three tablets from ancient Babylon date to around seventeen thirty BC.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "smile",
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "meso_tablet",
+   "The best preserved one lists twenty five stews.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "surprised",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "meso_stall",
+   "Twenty one with meat, and four vegetable stews.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_worker",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "HOLD",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "grin",
+      "hold": "bowl"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "bowl",
+      "at": [
+       0.4,
+       -0.3,
+       0.0
+      ],
+      "s": 1.3
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.6,
+       -0.1,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "meso_stall",
+   "Cooks used lamb, leeks, garlic, and even blood.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "robe": "#2f5f9a",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "meso_stall",
+   "But the recipes often skip the exact amounts. Cook it to taste!",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_worker",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "robe": "#2f5f9a",
+      "mouth": "talk"
+     },
+     {
+      "id": "c",
+      "who": "eg_scribe",
+      "at": [
+       0.5,
+       0.1
+      ],
+      "rz": -20,
+      "pose": "FACEPALM",
+      "expr": "confused",
+      "robe": "#6a8a3a",
+      "fringe": false
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "lab",
+   "In 2018, a team from Yale and Harvard cooked some of them.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "HOLD",
+      "expr": "happy",
+      "mouth": "smile",
+      "hold": "bowl"
+     },
+     {
+      "id": "t",
+      "who": "scientist2",
+      "at": [
+       0.4,
+       0.1
+      ],
+      "rz": -20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       0.4,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bowl",
+      "at": [
+       0,
+       0.4,
+       0.75
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "08",
+   "lab",
+   "Two lamb stews, and a vegetable stew with beer bread.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "bowl",
+      "at": [
+       0.4,
+       -0.3,
+       0
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "bread",
+      "at": [
+       -0.4,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "lab",
+   "One researcher said it boiled for a while, then suddenly turned into something delicious.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "happy",
+      "mouth": "grin",
+      "hold": "cup"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "meso_stall",
+   "Almost four thousand years later, dinner is served.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_scribe",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin"
+     },
+     {
+      "id": "k",
+      "who": "eg_worker",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -30,
+      "pose": "HOLD",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "smile",
+      "hold": "bowl"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "meso_stall",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_scribe",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin"
+     },
+     {
+      "id": "k",
+      "who": "eg_worker",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -30,
+      "pose": "HOLD",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "smile",
+      "hold": "bowl"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "The oldest recipes in the world aren't in a cookbook. They're on clay.",
+  "Three tablets from ancient Babylon date to around seventeen thirty BC.",
+  "The best preserved one lists twenty five stews.",
+  "Twenty one with meat, and four vegetable stews.",
+  "Cooks used lamb, leeks, garlic, and even blood.",
+  "But the recipes often skip the exact amounts. Cook it to taste!",
+  "In 2018, a team from Yale and Harvard cooked some of them.",
+  "Two lamb stews, and a vegetable stew with beer bread.",
+  "One researcher said it boiled for a while, then suddenly turned into something delicious.",
+  "Almost four thousand years later, dinner is served.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "three tablets c. 1730 BCE, oldest recipes in the world",
+   "source": "https://en.wikipedia.org/wiki/Yale_culinary_tablets",
+   "proof": "Three of the tablets are dated to around 1730 BCE, making them the oldest recipes in the world"
+  },
+  {
+   "claim": "YBC 4644: 25 stews, 21 meat and 4 vegetable",
+   "source": "https://en.wikipedia.org/wiki/Yale_culinary_tablets",
+   "proof": "recipes for 25 stews; 21 meat and 4 vegetable stews"
+  },
+  {
+   "claim": "lamb, leek, garlic, blood",
+   "source": "https://en.wikipedia.org/wiki/Yale_culinary_tablets",
+   "proof": "Stew of lamb; garlic bound with blood; leek"
+  },
+  {
+   "claim": "no exact measurements",
+   "source": "news.yale.edu 2018",
+   "proof": "didn't always specify the exact measurements"
+  },
+  {
+   "claim": "2018 Yale-Harvard team cooked two lamb stews + vegetarian with beer bread; 'suddenly transformed itself into something delicious'",
+   "source": "news.yale.edu 2018",
+   "proof": "two lamb stews ... and a vegetarian recipe enriched with beer bread"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "1730 BC",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "25 STEWS",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.3,
+    "YALE + HARVARD",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "03",
+    0.3,
+    "drum"
+   ],
+   [
+    "05",
+    0.3,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
