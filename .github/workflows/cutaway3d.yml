@@ -1,0 +1,84 @@
+name: "Kabhi Socha 3D · render"
+# Renders a cutaway3d film (productions/ks3d_*) on GitHub runners. Never posts anything, uses no channel secrets.
+# Starts when productions/<film>/job.json changes on a claude/** branch, or by hand.
+#   {"mode": "stills", "frames": "5,50,300"}  small check pictures  -> branch render/<film>_stills (sheet.jpg)
+#   {"mode": "film"}                          the whole film        -> branch render/<film> (film.mp4, thumbnail.jpg, contact_sheet.jpg)
+#   {"mode": "finish", "from_run": 123}       new captions or sound on frames an earlier run rendered (kept 2 days), about 3 minutes
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["productions/ks3d_*/job.json"]
+  workflow_dispatch:
+    inputs:
+      production: { description: "Folder in productions/", required: true }
+permissions: { contents: write, actions: read }
+concurrency: { group: "cutaway3d-${{ github.ref }}", cancel-in-progress: true }
+env:
+  PRODUCTION: ${{ inputs.production }}
+  CHROME_PATH: /usr/bin/google-chrome
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  PIP: "bpy==5.3.1 numpy==2.5.5"
+  LIBS: "libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 ffmpeg"
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: { film: "${{ steps.p.outputs.film }}", mode: "${{ steps.p.outputs.mode }}", parts: "${{ steps.p.outputs.parts }}", from_run: "${{ steps.p.outputs.from_run }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: p
+        run: |
+          FILM="${PRODUCTION:-$(git diff --name-only HEAD~1 HEAD -- 'productions/ks3d_*/job.json' | head -1 | cut -d/ -f2)}"
+          [[ "$FILM" =~ ^[a-z0-9_]+$ ]] || { echo "bad film name"; exit 1; }
+          python3 - "$FILM" >> "$GITHUB_OUTPUT" <<'P'
+          import json, os, sys
+          f = sys.argv[1]; j = f"productions/{f}/job.json"; job = json.load(open(j)) if os.path.exists(j) and not os.environ["PRODUCTION"] else {"mode": "film"}
+          n = json.load(open(f"productions/{f}/voice/track.json"))["frames"]; k = 16
+          parts = [f"{n * i // k}-{n * (i + 1) // k - 1}" for i in range(k)] if job["mode"] == "film" else [job.get("frames", "")]
+          print(f"film={f}\nmode={job['mode']}\nparts={json.dumps(parts)}\nfrom_run={int(job.get('from_run', os.environ['GITHUB_RUN_ID']))}")
+          P
+  render:
+    needs: plan
+    if: needs.plan.outputs.mode != 'finish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJSON(needs.plan.outputs.parts) }}" } }
+    env: { FILM: "${{ needs.plan.outputs.film }}", MODE: "${{ needs.plan.outputs.mode }}", PART: "${{ matrix.part }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: .github/workflows/cutaway3d.yml }
+      - run: sudo apt-get update -q && sudo apt-get install -yq $LIBS >/dev/null && pip install -q $PIP
+      - run: |
+          set -o pipefail
+          if [ "$MODE" = film ]; then set -- 100 14; else set -- 50 8; fi
+          python "productions/$FILM/film.py" "$RUNNER_TEMP/f" "$PART" "$1" "$2" 2>&1 | grep -E "FRAME|Error|error|File " 
+      - if: env.MODE != 'film'
+        name: Sheet with captions to branch render/<film>_stills
+        run: |
+          npm install --no-save --no-package-lock --prefix . playwright@1.56.1 >/dev/null
+          node studio/cutaway3d/overlay.mjs "productions/$FILM" "$RUNNER_TEMP/f" "$RUNNER_TEMP/o"
+          mkdir "$RUNNER_TEMP/b" && cd "$RUNNER_TEMP/b" && git init -q -b out
+          ffmpeg -v error -y -pattern_type glob -i "$RUNNER_TEMP/o/*.jpg" -vf "scale=432:-1,tile=6x$(( ($(ls "$RUNNER_TEMP/o" | wc -l) + 5) / 6 )):padding=6" -frames:v 1 -q:v 3 sheet.jpg
+          git config user.name "render-bot"; git config user.email "actions@users.noreply.github.com"; git add -A && git commit -qm "Stills: $FILM"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/render/${FILM}_stills"
+      - if: env.MODE == 'film'
+        uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.part }}", path: "${{ runner.temp }}/f", compression-level: 0, retention-days: 2 }
+  finish:
+    needs: [plan, render]
+    if: ${{ !cancelled() && (needs.plan.outputs.mode == 'finish' || (needs.plan.outputs.mode == 'film' && needs.render.result == 'success')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env: { FILM: "${{ needs.plan.outputs.film }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", merge-multiple: true, path: "${{ runner.temp }}/f", run-id: "${{ needs.plan.outputs.from_run }}", github-token: "${{ github.token }}" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg >/dev/null && pip install -q numpy && npm install --no-save --no-package-lock --prefix . playwright@1.56.1 >/dev/null
+          bash studio/cutaway3d/finish.sh "productions/$FILM" "$RUNNER_TEMP/f" "$RUNNER_TEMP/b"
+      - name: Save to branch render/<film>
+        run: |
+          cd "$RUNNER_TEMP/b" && git init -q -b out && git config user.name "render-bot" && git config user.email "actions@users.noreply.github.com" && git add -A && git commit -qm "Render: $FILM"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/render/$FILM"

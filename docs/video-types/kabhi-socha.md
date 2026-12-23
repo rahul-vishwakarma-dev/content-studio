@@ -127,7 +127,8 @@ Two slots a day: 2 PM and 7 PM IST. Zernio posts both once Kabhi Socha's YouTube
 | Voice by mood, one take | APPROVED |
 | Free Edge voice when ElevenLabs is unavailable | APPROVED as a fallback |
 | Shake on impact | EXPERIMENTAL (built, switched off) |
-| 3D scenes, ElevenLabs pictures, re-uploaded clips | NOT APPROVED |
+| 3D cutaway films (section 25) | EXPERIMENTAL: one sample made, waiting for Rahul's decision |
+| ElevenLabs pictures, re-uploaded clips | NOT APPROVED |
 | 40 to 49 s edit, kick-drum music | DEPRECATED |
 | Instagram version | UNKNOWN |
 
@@ -145,5 +146,20 @@ Channel: [Shorts](https://www.youtube.com/@KabhiSochaOfficial/shorts). Best so f
 | 10 Dec 2026 | Indian daily-life topics preferred; near-duplicate titles skipped |
 | Dec 2026 | Free voice fallback; render-ahead stock |
 | 22 Dec 2026 | This page written |
+| 23 Dec 2026 | 3D cutaway sample added (section 25); live posts unchanged |
 
-Last reviewed: **22 Dec 2026**.
+## 25. Experimental: 3D cutaway
+A glossy, toy-like 3D scene opens an everyday object and shows what happens inside. Bold flat colours, round Indian toy people, camera and characters that really move. Nothing here is posted automatically.
+
+| Step | How |
+|---|---|
+| Script | `productions/ks3d_<topic>/script.json`: about 8 lines, 25 to 30 s, question first, complete ending. Example: `ks3d_lift_rassi` |
+| Voice | Workflow "Storybook · voice", voice `viraj`, narrator `energetic` |
+| Scenes | `film.py` in the same folder, built from `studio/cutaway3d/kit.py`; every picture depends only on its time, so frames render in any order |
+| Check pictures | `job.json` = `{"mode": "stills", "frames": "5,50,300"}`, push; sheet lands on branch `render/<film>_stills` |
+| Film | `{"mode": "film"}`, push; film, thumbnail and contact sheet land on branch `render/<film>` after about 75 minutes on 16 runners |
+| New captions or sound only | `{"mode": "finish", "from_run": <run id>}`, about 3 minutes, within 2 days of the render |
+
+Render only on GitHub, stills included. Keep captions off faces, one mechanism per shot, a label for every named part, and a fact source for every line.
+
+Last reviewed: **23 Dec 2026**.
