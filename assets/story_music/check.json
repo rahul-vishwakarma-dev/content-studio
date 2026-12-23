@@ -1,6 +1,16 @@
 {
  "calm": {
-  "error": "no listener answered"
+  "instruments": [
+   "piano",
+   "flute",
+   "synth pads"
+  ],
+  "mood": "peaceful",
+  "plucked_strings": false,
+  "vocals": false,
+  "shrill_or_harsh": false,
+  "distracting_under_speech": 2,
+  "note": "A serene and atmospheric track featuring a gentle piano rhythm and a soaring flute melody."
  },
  "sorrow": {
   "instruments": [
@@ -16,7 +26,17 @@
   "note": "A slow-building, suspenseful string arrangement with a mysterious and slightly ominous atmosphere."
  },
  "wonder": {
-  "error": "no listener answered"
+  "instruments": [
+   "synthesizer",
+   "ambient pads",
+   "drone"
+  ],
+  "mood": "meditative",
+  "plucked_strings": false,
+  "vocals": false,
+  "shrill_or_harsh": false,
+  "distracting_under_speech": 1,
+  "note": "A deep, atmospheric ambient track with evolving synth pads and a meditative feel."
  },
  "mystery": {
   "instruments": [
@@ -33,6 +53,17 @@
   "note": "A low-key, pulsing electronic track that builds a sense of mystery and anticipation."
  },
  "brave": {
-  "error": "no listener answered"
+  "instruments": [
+   "synth bass",
+   "drums",
+   "synth pads",
+   "percussion"
+  ],
+  "mood": "tense and suspenseful",
+  "plucked_strings": false,
+  "vocals": false,
+  "shrill_or_harsh": false,
+  "distracting_under_speech": 2,
+  "note": "A driving, suspenseful electronic track with a steady rhythm and atmospheric textures."
  }
 }
