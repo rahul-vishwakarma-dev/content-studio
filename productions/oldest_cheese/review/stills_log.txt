@@ -1,0 +1,14 @@
+01   dig      5.27s  158f  In an ancient Egyptian tomb, archaeologists found a lump of something white.
+02   egypt_village 5.30s  159f  The tomb belonged to Ptahmes, a mayor of Memphis, Egypt's ancient capital.
+03   dig      5.83s  175f  It was first dug up in eighteen eighty five, and then lost for over a century.
+04   dig      4.70s  141f  In 2013 and 2014, a team from Cairo University found it again.
+05   dig      6.37s  191f  Inside a broken jar was a solid, whitish mass, with a cloth that may have covered it.
+06   lab      2.43s   73f  Scientists in Italy tested it.
+07   lab      4.83s  145f  It still had milk proteins, from cows, and from sheep or goats.
+08   lab      4.00s  120f  It was cheese. About thirty two hundred years old.
+09   museum   3.83s  115f  News reports called it the oldest cheese ever found.
+10   lab      4.90s  147f  The tests even hinted at a nasty germ inside. So, no tasting.
+11   lab      3.33s  100f  Follow for more stories like this.
+total 47.5s 1425 frames  (ESTIMATED: no voice yet)
+
+all shots ok
