@@ -30,19 +30,19 @@
 9. Never report 1080p if the export is 512×910.
 10. Native resolution and FFprobe verification are mandatory.
 
-### Iteration 04 (PR #28, 22 Dec 2026), awaiting Rahul's review
+### Iteration 04 (PR #28, 22 Dec 2026), then used as the base of all full films
 - **Improved:** the devotee is alone at the cut, Shani enters at about 3.9 s and stops behind her at about 6.3 s; she offers the lamp and bows, he looks down and half raises a hand; his great shadow rises and withdraws; distant temple, palms and huts add depth; captions have stronger shade over leaves.
 - **Refined:** Shani's skin, cloth, bow, plume, moustache and face; the boy sits closer to the trunk.
 - **Kept:** Shani's scale, wording, lettering, clean cuts, vignette, no audio.
-- **Still untested:** a full-length film, voice, music and Hindi captions in this engine.
+- **Since then (22 and 23 Dec):** full films with Viraj's voice, fixed soft tunes and Hindi lettering are live; the first music mix was too loud and the threads looked like bars, both fixed.
 
 Details: [`CHANGES.md`](../../productions/shani_storybook_test/CHANGES.md).
 
 ## Type 1: Katha Kosh original
-Early illustrated look (Nov 2026, deprecated), then flat code-drawn puppets approved on 21 Nov 2026. Rejected on the way: AI deities, wooden rivets, English captions, satsang music, multi-part stories.
+Early illustrated look (Nov 2026, deprecated), then flat code-drawn puppets approved on 21 Nov 2026. Rejected on the way: AI deities, wooden rivets, English captions, satsang music, multi-part stories. Retired for new posts on 22 Dec 2026.
 
 ## Type 2: Kabhi Socha?
-A Three.js 3D test was rejected (slow, toy-like). The photoreal method was approved on 20 Nov 2026 at about 40 s, then shortened to about 25 to 30 s.
+A Three.js 3D test was rejected (slow, toy-like). The photoreal method was approved on 20 Nov 2026 at about 40 s, then shortened to about 25 to 30 s. On 23 Dec 2026 Rahul approved the 3D cutaway look instead ([Type 5](kabhi-socha-3d-cutaway.md)); it is a new engine, not the rejected Three.js test.
 
 ## Type 3: Big Head Tales
 Photoreal V3 was rejected; the stylised cartoon direction was approved on 14 Dec 2026; V6 hybrid carries the channel. Engine history: [`docs/toon3d/CHANGELOG.md`](../toon3d/CHANGELOG.md).

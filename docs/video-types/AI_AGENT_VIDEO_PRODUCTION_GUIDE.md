@@ -14,7 +14,7 @@ For any AI agent that makes a video for Katha Kosh, Kabhi Socha? or Big Head Tal
 | Narration and audio | Hindi voice, soft music |
 | Required output | MP4 for review, contact sheet |
 
-If a field is missing, use the default on the format page and say so. If a Katha Kosh brief does not name the Video Type, ask: Types 1 and 4 look completely different.
+If a field is missing, use the default on the format page and say so. If the brief does not name the Video Type: Katha Kosh is Type 4, Kabhi Socha? is Type 5, Big Head Tales is Type 3. Types 1 and 2 are retired.
 
 ## Procedure
 1. **Identify the channel.**
@@ -22,10 +22,11 @@ If a field is missing, use the default on the format page and say so. If a Katha
 
    | Channel | Type | Page | Notion page |
    |---|---|---|---|
-   | Katha Kosh, scheduled posts | 1 | [katha-kosh-original.md](katha-kosh-original.md) | [01](https://app.notion.com/p/43e75ba8649e81a68408f3224de2b2f5) |
-   | Kabhi Socha? | 2 | [kabhi-socha.md](kabhi-socha.md) | [02](https://app.notion.com/p/43e75ba8649e81ac98cad1ec08e8b59c) |
-   | Big Head Tales | 3 | [big-head-tales-3d.md](big-head-tales-3d.md) | [03](https://app.notion.com/p/43e75ba8649e81dca764ca5222c2eb53) |
-   | Katha Kosh, new direction | 4 | [katha-kosh-illustrated-2d.md](katha-kosh-illustrated-2d.md) | [04](https://app.notion.com/p/43e75ba8649e8134987bf96ab7a05f6e) |
+   | Katha Kosh, old look (retired) | 1 | [katha-kosh-original.md](katha-kosh-original.md) | [01](https://app.notion.com/p/43e75ba8649e81a68408f3224de2b2f5) |
+   | Kabhi Socha?, photo look (retired) | 2 | [kabhi-socha.md](kabhi-socha.md) | [02](https://app.notion.com/p/43e75ba8649e81ac98cad1ec08e8b59c) |
+   | **Big Head Tales** | 3 | [big-head-tales-3d.md](big-head-tales-3d.md) | [03](https://app.notion.com/p/43e75ba8649e81dca764ca5222c2eb53) |
+   | **Katha Kosh** | 4 | [katha-kosh-illustrated-2d.md](katha-kosh-illustrated-2d.md) | [04](https://app.notion.com/p/43e75ba8649e8134987bf96ab7a05f6e) |
+   | **Kabhi Socha?** | 5 | [kabhi-socha-3d-cutaway.md](kabhi-socha-3d-cutaway.md) | [05](https://app.notion.com/p/43f75ba8649e8143950ad602544d275f) |
 
 3. **Read that format's Notion page** completely.
 4. **Read its GitHub docs** and the code paths in section 23. If code and page disagree, trust the code and fix the page.
@@ -52,7 +53,7 @@ Commands and accident risks: [production-workflow.md](production-workflow.md). C
 Never put API keys in chat, code or docs.
 
 ## Prompt to start any video
-    Read docs/video-types/AI_AGENT_VIDEO_PRODUCTION_GUIDE.md and the page for Video Type [1-4].
+    Read docs/video-types/AI_AGENT_VIDEO_PRODUCTION_GUIDE.md and the page for Video Type [3, 4 or 5].
     Channel: [ ]  Topic: [ ]  Duration: [ ]  Language: [ ]  Aspect ratio: 9:16
     Narration/audio: [ ]  Output: [ ]
     Return first: sources, script, shot table, reused assets, missing assets, UNKNOWN items that affect this video.

@@ -1,7 +1,11 @@
 # Type 4 · Katha Kosh: Illustrated 2D Mythological Storybook Format
 
-**Status: direction APPROVED, production EXPERIMENTAL.** Rahul approved this look on 22 Dec 2026 as the standard for upcoming Katha Kosh videos. On the same day he asked for it on every post from now on. Three full films with sound exist (27 s each); posting waits only for his choice of voice.
-Notion: [04 — Katha Kosh: Illustrated 2D Mythological Storybook Format](https://app.notion.com/p/43e75ba8649e8134987bf96ab7a05f6e). Last reviewed: 22 Dec 2026 (iteration 04, which Rahul has not reviewed yet).
+**Status: APPROVED and LIVE.** Since 22 Dec 2026 every Katha Kosh post on every platform uses this look (Rahul's rule). Never post an old-look film. Two posts a day, 9 AM and 7 PM IST.
+Notion: [04 — Katha Kosh: Illustrated 2D Mythological Storybook Format](https://app.notion.com/p/43e75ba8649e8134987bf96ab7a05f6e). Last reviewed: 23 Dec 2026.
+
+![Reference: tall YouTube thumbnail](reference/type4_katha-kosh-storybook.jpg) ![Thread rule: thin black threads, never bars](reference/type4_threads.jpg)
+
+Reference film: branch [`render/t4_n01_pippalada_shani`](https://github.com/rahul-vishwakarma-dev/content-studio/tree/render/t4_n01_pippalada_shani) (`film.mp4`).
 
 Labels used here: **APPROVED**, **EXPERIMENTAL**, **NOT APPROVED**, **DEPRECATED**, **UNKNOWN** (needs validation).
 
@@ -11,7 +15,7 @@ Hand-inked 2D cut-out characters act inside softly painted, layered, lamp-lit sc
 It must never become photoreal 3D, generic low-poly, anime, flat PowerPoint-style slides, static PNGs over a background, or the Big Head Tales V6 2.5D/3D diorama. It is also not Type 1: do not reuse `katha-puppet/` characters, backdrops or framing.
 
 ## 2. Audience and purpose
-Hindi-speaking viewers of Katha Kosh (Instagram, YouTube Shorts, Telegram) who like rare stories from the Puranas, Ramayana and Mahabharata. Purpose: replace the current look, whose opening seconds lose about half the Instagram viewers, with a richer picture that earns the first two seconds. Whether it improves retention is **UNKNOWN** until a video is published.
+Hindi-speaking viewers of Katha Kosh (Instagram, YouTube Shorts, Telegram) who like rare stories from the Puranas, Ramayana and Mahabharata. Purpose: replace the old look, whose opening seconds lost about half the Instagram viewers. First sign, 23 Dec 2026: the Pippalada reel had 1,414 Instagram views in under 6 hours and 26.6% skipped it; old-look reels had 129 to 232 views and 41 to 50% skipped. The other new-look reel, posted late at night with loud music, had 397 views and 59.8% skipped. Two reels are too few to be sure, and YouTube shows no proof yet.
 
 ## 3. Visual reference and identity
 | Element | Rule | Status |
@@ -31,6 +35,7 @@ The reference is a 60 s reel by the creator maya_effects (512×910, 30 fps), sup
 - Traditional Indian costume and props, checked for the story. Ornament only where the figure needs it.
 - Proportions, colours and costume stay identical in every shot. Draw each figure once in `puppets.js` and pose it; never redraw it per shot.
 - Never generate a deity with AI.
+- Kings, sages, gods and villagers are dressed from one jointed figure: `figure()` and `LOOKS` in `cast.js`, with about 60 more looks in `play.js`. Animals are in `beasts.js` and `fauna.js`. The three below came first and set the style.
 
 | Character | Function | Main colours | Notes |
 |---|---|---|---|
@@ -89,15 +94,17 @@ One complete rare story per video. No multi-part series. The sample shows a patt
 | Reveal | A new location or a smaller figure in a wide frame |
 | Story, turn, pay-off | One picture per line, each answering the last question |
 
-Existing Katha Kosh script rules still apply: 45 to 66 Hindi words, about 25 to 35 s, facts checked. Full-length examples: `productions/t4_n01_pippalada_shani/`, `t4_n09_agastya/`, `t4_n03_mandhata/` (six lines, six shots, about 27 s).
+Script: 60 to 75 Hindi words in 6 or 7 lines, about 27 to 35 s, facts checked. The last line closes the story. One scene per line. Full-length examples: `productions/t4_n01_pippalada_shani/`, `t4_n09_agastya/`, `t4_n03_mandhata/`, `t4_n21_vatapi/` (six lines, six shots, about 27 s).
 
 ## 11. Typography
 Cinzel Bold (`fonts/Cinzel.ttf`), uppercase with small-cap feel, size 25 to 28 drawing units (about 53 to 59 px), letter spacing 0.055 em. Ivory rgb(250,243,226), key words muted turquoise rgb(122,208,197). Words brighten in turn. A soft dark veil sits behind the line; there is no caption box and no bouncing or flashing. Place text in empty sky or ground, never on a face.
 
-**Hindi text:** Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec 2026. Letter spacing must be 0, or the headline of the letters breaks.
+**Hindi text:** Noto Serif Devanagari Bold, chosen by Rahul on 22 Dec 2026. Letter spacing must be 0, or the headline of the letters breaks. Cinzel was only used in the first English sample.
+
+**Thumbnail:** one bright picture of the film with two short Hindi lines, first white, second yellow (`thumb` in `script.json`, drawn by `thumb.js`). YouTube gets the tall 9:16 version. The lines stay inside the 3:4 middle that Instagram shows in its grid.
 
 ## 12. Asset requirements
-Everything is drawn by code; there are no image files. Per film: characters in `puppets.js`, set parts in `village.js` and `nature.js`, shots and `CAPS` in the film's own `film.js`. Only three characters exist, so most stories need new puppets first.
+Everything is drawn by code; there are no image files. Per film: characters in `puppets.js`, set parts in `village.js` and `nature.js`, shots and `CAPS` in the film's own `film.js`. Look in `cast.js` and `play.js` before drawing a new figure.
 
 ## 13. Technical architecture
 | File | Role |
@@ -106,18 +113,23 @@ Everything is drawn by code; there are no image files. Per film: characters in `
 | `studio/storybook2d/ink.js` | Curves, contour, limbs, two-bone IK, seeded noise |
 | `studio/storybook2d/light.js` | Halo, diyas, glow, cast shadows, grade, captions |
 | `studio/storybook2d/nature.js`, `village.js` | Tree, leaves, sky, hills; house, wall, rangoli, distant temple, palms, huts, haze |
-| `studio/storybook2d/puppets.js` | The three characters |
+| `studio/storybook2d/play.js`, `filmkit.js` | The short way to write a film: one `scene()` per line; cuts and captions from the voice |
+| `studio/storybook2d/puppets.js`, `cast.js`, `beasts.js`, `fauna.js` | People, gods and animals |
+| `studio/storybook2d/ashram.js`, `sea.js`, `lanka.js`, `kuan.js`, `scene.js` | More places and small effects |
+| `studio/storybook2d/voice.py`, `mix.py`, `thumb.js` | Voice with word times, sound mix, thumbnail |
 | `studio/storybook2d/render.mjs`, `build.sh` | Frames in parallel; encode, contact sheet, FFprobe gate |
-| `productions/shani_storybook_test/film.js` | Shots, timing, captions |
+| `productions/t4_n21_vatapi/film.js` | Best example of a full film |
 
 `W = 512` in `ink.js` is a drawing coordinate, not the output width. Each frame depends only on its number, so any frame can be rendered alone.
 
 ## 14. Rendering and editing workflow
-    npm install --no-save --no-package-lock --prefix . playwright@1.56.1      # once, if Playwright is missing
-    node studio/storybook2d/render.mjs productions/shani_storybook_test /tmp/f --only 0,130,280
-    bash studio/storybook2d/build.sh productions/shani_storybook_test out reference_style_10s_iteration_04 300
+1. New folder `productions/<id>/` with `script.json` (lines, `narrator`, `thumb`, `sound.music`) and `index.html`.
+2. Workflow "Storybook · voice" with voice `viraj`. It commits the voice and its word times.
+3. Write `film.js` with `play.js`, one `scene()` per line. Check stills: hands over faces, heads out of frame and crowns behind captions are the usual faults.
+4. Workflow "Storybook · render films". The film lands on branch `render/<id>`.
+5. Episode file in `episodes/` with the key `storybook` and a free date and slot, merged more than 20 hours before the slot. `stock.yml` renders ahead and `daily.yml` schedules it.
 
-New film: copy `productions/t4_n03_mandhata/` to `productions/<id>/`, write `script.json`, get the voice, then write the shots in `film.js` with `filmkit.js`. Review stills, then the full film. On GitHub, run the workflow "Storybook · render sample (silent)" (`storybook_render.yml`); it never posts. 300 frames take about 1 minute in Claude's container and about 2 on a runner.
+Merging the dated episode file posts the film publicly. Render only on GitHub, stills included; never in Claude's cloud (Rahul, 22 Dec 2026).
 
 ## 15. Export specifications
 1080×1920, 100%, 30 fps, H.264 High, yuv420p, CRF 18, bt709 limited range, faststart. Verify the real file:
@@ -127,7 +139,7 @@ New film: copy `productions/t4_n03_mandhata/` to `productions/<id>/`, write `scr
 Never report 1080p for a 512×910 file. The reference is 512×910; every delivered sample was 1080×1920.
 
 ## 16. Audio workflow
-`script.json` goes to the workflow "Storybook · voice", which commits `voice/` with word times. `mix.py` adds the story's tune and soft effects to the standard below, and `build.sh` puts the sound in the film. Cuts, captions and actions follow the word times, so a new voice means a new review of the film. Viraj (ElevenLabs) needs a paid plan: free keys are refused (checked 22 Dec 2026). Do not spend ElevenLabs credits on tests without approval.
+`script.json` goes to the workflow "Storybook · voice", which commits `voice/` with word times. `mix.py` adds the story's tune and soft effects to the standard below, and `build.sh` puts the sound in the film. Cuts, captions and actions follow the word times, so a new voice means a new review of the film. The voice is Viraj on `ELEVENLABS_API_KEY_2`, never a stand-in; `narrator` picks the version by the story: `devotional`, `suspense`, `expressive` or `energetic`. About 320 credits a film.
 
 **Sound standard (Rahul, 22 Dec 2026).** Every word must be easy to follow, and music is never picked at random.
 
@@ -174,7 +186,8 @@ Never report 1080p for a 512×910 file. The reference is 512×910; every deliver
 - [ ] Facts, costume and props checked
 - [ ] Contact sheet **and** the encoded MP4 watched, not only stills
 - [ ] FFprobe: 1080×1920, 30 fps, h264, yuv420p, expected frame count
-- [ ] Rahul has approved before anything is posted
+- [ ] Threads thin and black; story ends clearly; music quiet under every word
+- [ ] Thumbnail readable at phone size
 
 Shared checks: [quality-control.md](quality-control.md).
 
@@ -194,7 +207,7 @@ Shared checks: [quality-control.md](quality-control.md).
 | App shows a soft copy | Compare with the original file. The low-resolution complaint was probably a compressed copy (a guess) |
 
 ## 20. Known technical limitations
-Three characters only. No audio, Hindi text, cover image, episode pipeline or posting. `run.py` cannot render this format. Motion so far was judged mainly from stills. Glow and paper layers use smaller buffers by design; ink, leaves, type and grain are full size.
+A figure, animal or place that does not exist yet has to be drawn in code first. Voice credits limit how many films can be made. Telegram takes 50 MB at most, so bigger films are shrunk for it. Glow and paper layers use smaller buffers by design; ink, leaves, type and grain are full size.
 
 ## 21. Approved versus experimental decisions
 | Decision | Status |
@@ -202,14 +215,15 @@ Three characters only. No audio, Hindi text, cover image, episode pipeline or po
 | Illustrated 2D storybook as the direction for upcoming Katha Kosh videos | APPROVED (22 Dec 2026) |
 | Shani Dev's iteration 03 scale | APPROVED |
 | Palette, lamp light, vignette, lettering style, clean cuts | APPROVED direction (Rahul asked to keep them) |
-| Iteration 04: costume and face, staged entrance, acting, looming shadow, village depth, boy's seat | EXPERIMENTAL, awaiting Rahul's review |
-| Publishing in this format from now on | Asked for by Rahul on 22 Dec 2026; waits for the choice of voice |
+| Iteration 04 look as the base of all films | In use since 22 Dec 2026 |
+| Every Katha Kosh post in this look, on every platform | APPROVED (Rahul, 22 Dec 2026) |
 | Reference's shots or lines in a published film | NOT APPROVED |
 | Cross-dissolves between shots | NOT APPROVED |
 | Radial or patterned tree, muscular ornamented Shani (iterations 01 and 02) | DEPRECATED |
 | Hindi lettering: Noto Serif Devanagari Bold | APPROVED (22 Dec 2026) |
-| Voice for posting (paid Viraj or the free voice) | OPEN |
-| Effect on retention | UNKNOWN |
+| Narrator Viraj, version by the story's mood | APPROVED (22 Dec 2026) |
+| Thin black puppet threads instead of bars | APPROVED (22 Dec 2026) |
+| Lasting effect on retention | UNKNOWN: first Instagram result is good, YouTube open |
 
 ## 22. Reference videos and source links
 In the project Library, `/mnt/project-files/katha-kosh/reference_style_test_10s/`: iteration 01 (`reference_style_10s_silent.mp4`), `iteration_02/`, `iteration_03/`, `iteration_04/` (video, contact sheet, `reference_vs_iteration_04.jpg`). Analysis: [`reference_analysis.md`](../../productions/shani_storybook_test/reference_analysis.md) and [`shot_plan.md`](../../productions/shani_storybook_test/shot_plan.md).
@@ -225,6 +239,7 @@ Full history: [iteration-history.md](iteration-history.md).
 | 01 | 22 Dec 2026 | Promising. Patterned leaves, ghosting, dim captions, child too large |
 | 02 | 22 Dec 2026 | Better tree and limp, clean cut. Shani too muscular and decorated |
 | 03 | 22 Dec 2026 | Plainer Shani, spreading tree, smaller boy, size gate. Direction and Shani's scale approved |
-| 04 | 22 Dec 2026 | Staged entrance, clearer acting, cast shadows, deeper village, refined costume and face. Awaiting review |
+| 04 | 22 Dec 2026 | Staged entrance, clearer acting, cast shadows, deeper village, refined costume and face. Base for all full films |
+| Live | 22 and 23 Dec 2026 | Viraj's voice, soft fixed tunes, Hindi lettering, thin threads, tall thumbnails; every post in this look |
 
-Last reviewed: **22 Dec 2026**.
+Last reviewed: **23 Dec 2026**.

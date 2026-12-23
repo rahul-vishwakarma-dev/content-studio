@@ -1,7 +1,9 @@
 # Type 3 · Big Head Tales: 3D Animation Format
 
 **Status: in production and live.** Rahul said on 22 Dec 2026 that the Big Head Tales videos are going well. One formality is open: the Notion Production Bible still lists the V6 grammar as awaiting approval.
-Notion: [03 — Big Head Tales: 3D Animation Format](https://app.notion.com/p/43e75ba8649e81dca764ca5222c2eb53). Last reviewed: 22 Dec 2026.
+Notion: [03 — Big Head Tales: 3D Animation Format](https://app.notion.com/p/43e75ba8649e81dca764ca5222c2eb53). Last reviewed: 23 Dec 2026.
+
+![Reference: thumbnail of the sticky rice film](reference/type3_big-head-tales.jpg)
 
 This page is the entry point. The deep manual is [`docs/toon3d/`](../toon3d/README.md); art approvals live in the Notion Production Bible. Do not copy them here.
 
@@ -82,7 +84,7 @@ Normal route: push the film as `film/<id>` with a commit starting `READY:`. `big
 ## 16. Audio workflow
 One voice take: ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`), sped up by about 1.08. Music is synthesised in code, lowered under the voice, with drum and clink hits on story beats. When voice credits run out, commit `VOICE-PENDING:`; a daily workflow records the voice later.
 
-**Open item:** the free ElevenLabs plan has no commercial licence. Rahul has to decide on a paid plan.
+Voices run on `ELEVENLABS_API_KEY_2`, a paid Starter plan since 22 Dec 2026, about 800 credits a film. Never use a stand-in voice.
 
 ## 17. Reusable production prompts
 **Script**
@@ -122,7 +124,7 @@ One voice take: ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`), sped up by about 1.08.
 More: [06-troubleshooting.md](../toon3d/06-troubleshooting.md).
 
 ## 20. Known technical limitations
-CPU rendering is slow, so check stills first. Mitt hands limit fine acting. Voice credits limit output (10,000 per month on the free plan). Buffer holds at most 10 queued posts. Google Colab GPU rendering is built but untested.
+CPU rendering is slow, so check stills first. Mitt hands limit fine acting. Voice credits limit output (the Starter plan is shared by all three channels). Buffer holds at most 10 queued posts. Google Colab GPU rendering is built but untested.
 
 ## 21. Approved versus experimental decisions
 | Decision | Status |
@@ -131,11 +133,11 @@ CPU rendering is slow, so check stills first. Mitt hands limit fine acting. Voic
 | V6 hybrid characters in 3D worlds | In production; Rahul is satisfied with the videos. Formal approval in the Bible is still open |
 | Petya's design | APPROVED, locked |
 | True stories, English, length as needed | APPROVED (16 and 17 Dec 2026) |
-| 7 PM IST daily, 24 hours apart | APPROVED |
+| Two posts a day, 2 PM and 7 PM IST | APPROVED (Rahul, 22 and 23 Dec 2026) |
 | Presets `mechanic`, `commander`, `engineer`, `villager`; Colab GPU | EXPERIMENTAL |
 | Photoreal V3 look | NOT APPROVED |
 | Freestyle and Grease Pencil outlines | DEPRECATED |
-| ElevenLabs commercial licence | UNKNOWN: needs Rahul |
+| ElevenLabs paid Starter plan | In use since 22 Dec 2026 |
 
 ## 22. Reference videos and source links
 [Channel Shorts](https://www.youtube.com/@BigHeadTalesTV/shorts), 590 to 1,409 views each (22 Dec 2026). Each finished film is kept on its `publish/big-head-tales/<id>` branch. First engine test: `productions/tiger_vs_tractor/`.

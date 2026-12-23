@@ -6,7 +6,7 @@ Checks for every format. Each format page adds its own list in section 18.
     ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,nb_read_frames,duration -of default=nw=1 video.mp4
     ffprobe -v error -select_streams a -show_entries stream=codec_name,sample_rate,channels -of default=nw=1 video.mp4
 
-| Field | All four types |
+| Field | All types |
 |---|---|
 | Size | 1080×1920 |
 | Frame rate | 30/1 |

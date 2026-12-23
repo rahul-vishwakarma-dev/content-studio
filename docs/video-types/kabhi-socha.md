@@ -1,7 +1,9 @@
 # Type 2 · Kabhi Socha: Video Production Format
 
-**Status: APPROVED and live.** The channel's exact name is **Kabhi Socha? (कभी सोचा?)**, with the question mark.
-Notion: [02 — Kabhi Socha: Video Production Format](https://app.notion.com/p/43e75ba8649e81ac98cad1ec08e8b59c). Last reviewed: 22 Dec 2026.
+**Status: RETIRED for new videos (Rahul, 23 Dec 2026).** Every new Kabhi Socha? post uses [Type 5](kabhi-socha-3d-cutaway.md); make no new videos in this photo look. The channel's exact name is **Kabhi Socha? (कभी सोचा?)**, with the question mark.
+Notion: [02 — Kabhi Socha: Video Production Format](https://app.notion.com/p/43e75ba8649e81ac98cad1ec08e8b59c). Last reviewed: 23 Dec 2026.
+
+![Reference: one frame](reference/type2_kabhi-socha-photo.jpg)
 
 ## 1. Format overview
 Hindi curiosity Shorts about everyday things. Each spoken line gets its own photorealistic picture, edited fast in Remotion with big word-by-word captions. About 25 to 30 seconds, answer within about 10. It is the only photoreal format in the studio: never use puppets, storybook art or big heads here.
@@ -127,7 +129,7 @@ Two slots a day: 2 PM and 7 PM IST. Zernio posts both once Kabhi Socha's YouTube
 | Voice by mood, one take | APPROVED |
 | Free Edge voice when ElevenLabs is unavailable | APPROVED as a fallback |
 | Shake on impact | EXPERIMENTAL (built, switched off) |
-| 3D cutaway films (section 25) | EXPERIMENTAL: one sample made, waiting for Rahul's decision |
+| This photo look for new videos | DEPRECATED (23 Dec 2026); replaced by [Type 5](kabhi-socha-3d-cutaway.md) |
 | ElevenLabs pictures, re-uploaded clips | NOT APPROVED |
 | 40 to 49 s edit, kick-drum music | DEPRECATED |
 | Instagram version | UNKNOWN |
@@ -146,20 +148,10 @@ Channel: [Shorts](https://www.youtube.com/@KabhiSochaOfficial/shorts). Best so f
 | 10 Dec 2026 | Indian daily-life topics preferred; near-duplicate titles skipped |
 | Dec 2026 | Free voice fallback; render-ahead stock |
 | 22 Dec 2026 | This page written |
-| 23 Dec 2026 | 3D cutaway sample added (section 25); live posts unchanged |
+| 23 Dec 2026 | 3D cutaway sample approved; it is now Type 5 and replaces this look |
 
-## 25. Experimental: 3D cutaway
-A glossy, toy-like 3D scene opens an everyday object and shows what happens inside. Bold flat colours, round Indian toy people, camera and characters that really move. Nothing here is posted automatically.
-
-| Step | How |
-|---|---|
-| Script | `productions/ks3d_<topic>/script.json`: about 8 lines, 25 to 30 s, question first, complete ending. Example: `ks3d_lift_rassi` |
-| Voice | Workflow "Storybook · voice", voice `viraj`, narrator `energetic` |
-| Scenes | `film.py` in the same folder, built from `studio/cutaway3d/kit.py`; every picture depends only on its time, so frames render in any order |
-| Check pictures | `job.json` = `{"mode": "stills", "frames": "5,50,300"}`, push; sheet lands on branch `render/<film>_stills` |
-| Film | `{"mode": "film"}`, push; film, thumbnail and contact sheet land on branch `render/<film>` after about 75 minutes on 16 runners |
-| New captions or sound only | `{"mode": "finish", "from_run": <run id>}`, about 3 minutes, within 2 days of the render |
-
-Render only on GitHub, stills included. Keep captions off faces, one mechanism per shot, a label for every named part, and a fact source for every line.
+## 25. 3D cutaway
+Moved to its own page: [kabhi-socha-3d-cutaway.md](kabhi-socha-3d-cutaway.md).
 
 Last reviewed: **23 Dec 2026**.
+

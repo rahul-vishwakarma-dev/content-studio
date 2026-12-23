@@ -29,7 +29,7 @@
 | Commit starting `READY:` on a `film/<id>` branch | Renders and schedules a public post |
 | Pushing to `publish/big-head-tales/<id>` | Schedules a public post |
 
-Keep Type 4 plans out of `episodes/`: the pipeline would render them in the Type 1 look and post them.
+A Katha Kosh episode file needs the key `storybook`; the pipeline refuses to post one without it, so the old look can't go out. Keep unfinished plans out of `episodes/`.
 
 ## Money and keys
 Use free tiers. Paid credits need Rahul's approval. API keys exist only in GitHub Secrets. Rahul does logins, legal steps and payments himself.
