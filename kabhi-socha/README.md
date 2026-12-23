@@ -1,4 +1,15 @@
-# Kabhi Socha? — Short production method (approved 20 Nov 2026)
+# Kabhi Socha?
+
+Hindi curiosity Shorts about everyday things. Every new post since 24 Dec 2026 is a **3D cutaway film** (approved by Rahul, 23 Dec 2026).
+
+- **Slots:** 5 PM and 8 PM IST, in `plan.json` with the film order. Each slot takes the next film that is ready in R2; if none is ready, the slot stays empty.
+- **Posting:** `.github/workflows` job "Kabhi Socha" runs every 4 hours, schedules films up to 20 h ahead on Zernio and records them in `state.json`.
+- **A new film:** add `episodes/ks3d_<name>.json` and `productions/ks3d_<name>/` (`script.json`, voice, `film.py`), then put `ks3d_<name>` in `plan.json`.
+- **Scenes:** `film.py` uses the shared kit `studio/cutaway3d/props.py` (people, animals, cars, fingers, arrows, bolts). Captions sit at 74% of the height and badges at 17%, so keep signs in the scene away from both.
+- **Render:** GitHub only. Workflow "Kabhi Socha 3D · render" with `mode=sheet` makes 14 small check stills; look at them, fix, then `mode=film` makes the film and thumbnail and stores them in R2. A film takes about 8 runner jobs of 20 to 60 minutes.
+- **How the look works:** `docs/video-types/kabhi-socha-3d-cutaway.md`.
+
+## Retired: the photo method (20 Nov to 23 Dec 2026)
 
 Hindi curiosity explainers on everyday things ("बिस्किट में छेद क्यों होते हैं?"). 40s, 1080x1920, 30fps.
 
