@@ -100,7 +100,7 @@ class Ropes(Lift):
         f = 0.75 * ease(t, one, one + 0.2) * (1 - ease(t, one + 0.7, one + 1.2)) + ease(t, all_, all_ + 0.1)
         for i, p in enumerate(self.people): p.pose(min(1, f), 0.3 * ease(d, 0.02, 0.3), (f * 0.8, f * 0.8), (0, 0.8), 0, 0, t + i)
         k = ease(t, CUT[1], CUT[2]); push = ease(t, CUT[2], all_)
-        aim(self.cam, (lerp(1.5, 0.75, k), lerp(-6.4, -5.7, k) + 0.7 * push, lerp(5.0, 4.4, k)), (0, 0.2, 2.45 - 0.35 * d)); self.light_at(2.2)
+        aim(self.cam, (lerp(1.5, 0.75, k), lerp(-6.4, -5.7, k) + 0.7 * push, lerp(5.0, 4.4, k)), (0, 0.2, 1.85 - 0.35 * d)); self.light_at(2.2)
 
 
 class Governor:
@@ -147,7 +147,7 @@ class Governor:
             b.location = (q[0], 0.1, q[1])
         fl = max(0, 1 - (t - L) * 5) if t >= L else 0; self.lock.scale = (fl * 1.6 + 1e-3,) * 3; q = ang - math.atan2(0.745, 0.90); self.lock.location = (1.16 * math.cos(q), -0.3, -1.16 * math.sin(q))
         k = ease(t, t0, t0 + 1.6); z = 0.05 * ring(t, L, 11, 7); push = out(t, L - 0.05, L + 0.25)
-        aim(self.cam, (lerp(2.4, 0.5, k), lerp(-8.6, -7.0, k) + 1.1 * push, lerp(0.2, 0.55, k) + z), (z, 0.1, lerp(-0.75, -0.28, k)))
+        aim(self.cam, (lerp(2.4, 0.5, k), lerp(-8.6, -7.0, k) + 0.45 * push, lerp(0.2, 0.55, k) + z), (z, 0.1, lerp(-0.75, -0.28, k)))
 
 
 class Jaws:
@@ -240,7 +240,7 @@ class Otis:
         for i in range(13):
             row = i % 2; x = -3.0 + i * 0.5 + rnd.uniform(-0.08, 0.08); st = rnd.choice(('bun', 'short', 'short')); hat = None if st == 'bun' else rnd.choice(('#15161F', '#3A2B5A', '#5A3420'))
             q = Person(None, x, -2.5 - 0.62 * row, 1.12, skin=rnd.choice(('#E2A980', '#C98A5B')), top=rnd.choice(('#2E7BEB', '#12B5B0', '#7A3FA0', '#E8368F', '#F2A33A')), style=st, hat=hat, yaw=PI); q.base.z = -0.8 - 0.12 * row; self.crowd.append(q)
-        self.cam = camera(50); area((-4, -7, 7), (0, 0, 1.5), 1250, 3.0, '#FFE8C4'); area((5, -4, 4), (0, 0, 2), 550, 2.0, '#8FB4FF'); area((0, -3.5, 7.5), (0.4, 0.4, 5.5), 110, 1.5, '#FFF0D8')
+        self.cam = camera(50); area((-4, -7, 7), (0, 0, 1.5), 1250, 3.0, '#FFE8C4'); area((5, -4, 4), (0, 0, 2), 550, 2.0, '#8FB4FF'); area((0, -3.5, 7.5), (0.4, 0.4, 5.5), 45, 1.5, '#FFF0D8')
     def pose(self, t):
         cut = word(6, 14) + 0.12; stop = cut + 0.16; d = max(0, t - cut); P = 0.5; z = P - 0.22 * clamp(d / 0.16) ** 2 + 0.05 * ring(t, stop, 7, 6); self.plat.location.z = z
         k = d * 4; top = z + 3.15
@@ -250,7 +250,7 @@ class Otis:
             f = min(1, d * 3.2); self.stump.set([(0, 0.5, top), (0.02, 0.5, top + 0.7 - 0.25 * f), (0.3 * f, 0.35, top + 1.6 - 1.0 * f), (0.75 * f, 0.1, top + 2.6 - 2.6 * f)])
         free = CUT[7] + 0.1; joy = ease(t, free, free + 0.4); o = self.otis; tip = ease(t, free + 0.25, free + 0.65)
         o.pose(0.12, 0.0, (0.45 + 0.2 * joy, lerp(0.35, 1.0, tip)), (0, 0.25 * (1 - joy)), 0.03 * ring(t, stop, 4, 5), 0.08 * joy * math.sin(t * 5), t, 0.5 + 0.5 * joy, -0.03 * ring(t, stop, 5, 6))
-        o.hat.location = vlerp((0, 0.01, 0.17), (0.42, -0.1, 0.42), tip); o.hat.rotation_euler = (0, 0.5 * tip, 0)
+        o.hat.location = vlerp((0, 0.01, 0.17), (0.58, -0.1, 0.2), tip); o.hat.rotation_euler = (0, -0.5 * tip, 0)
         sw = ease(t, cut - 0.75, cut - 0.3) * (1 - clamp((t - cut + 0.14) / 0.14)); done = ease(t, cut - 0.14, cut)
         self.man.pose(0.1, 0, (0.55 + 0.42 * sw - 0.1 * done, 0.2), (-0.9, 0), -0.08 * done, 0, t)
         hand = self.man.base + 1.2 * self.man.hands[0].location; self.axe.location = hand; self.axe.rotation_euler = (0, lerp(-0.5, 0.75, sw) - 0.75 * done, 0)
