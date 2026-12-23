@@ -24,7 +24,7 @@ studio/                    shared, channel-agnostic library (never imports a cha
   assets/                  shared fonts, music beds, SFX (small files only)
 productions/               one folder per animated film on toon3d (_template = start here)    ✅
 docs/                      long-lived bibles (docs/toon3d = film engine: use, architecture, scaling;   ✅
-                           docs/video-types = the five video formats + AI agent guide)
+                           docs/video-types = the six video formats + AI agent guide)
 channels/
   stories/                 English 2.5D Shorts (pilot)                             ✅
   katha_kosh/              ← kk/ channel logic + katha-puppet/ + run.py            ⏳ phase 4
