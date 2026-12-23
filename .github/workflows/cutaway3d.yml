@@ -2,7 +2,7 @@ name: "Kabhi Socha 3D · render"
 run-name: "Kabhi Socha 3D · ${{ inputs.films || 'from a push' }}"
 # Renders cutaway3d films (productions/ks3d_*) on GitHub runners. Posts nothing: a finished film goes to the R2 bucket, where the
 # workflow "Kabhi Socha · YouTube Shorts" takes it for the next free slot (kabhi-socha/plan.json).
-# By hand: films = folder names separated by spaces, rendered from the branch the run is started on.
+# By hand: films = folder names separated by spaces, rendered from the branch the run is started on; mode sheet only makes check pictures.
 # Or by changing productions/<film>/job.json on a claude/** branch (several films in one push are fine):
 #   {"mode": "stills", "frames": "5,50,300"}  small check pictures  -> branch render/<film>_stills (sheet.jpg)
 #   {"mode": "film"}                          the whole film        -> branch render/<film> (film.mp4, thumbnail.jpg, contact_sheet.jpg) and R2
@@ -14,6 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       films: { description: "Folders in productions/, separated by spaces", required: true }
+      mode: { description: "film = the whole film to R2; sheet = two small pictures per spoken line, to check the scenes", type: choice, options: [film, sheet], default: film }
 permissions: { contents: write, actions: read }
 env:
   CHROME_PATH: /usr/bin/google-chrome
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - id: p
-        env: { FILMS: "${{ inputs.films }}" }
+        env: { FILMS: "${{ inputs.films }}", MODE: "${{ inputs.mode }}" }
         run: |
           [ -n "$FILMS" ] && export BY_HAND=1 || FILMS=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'productions/ks3d_*/job.json' | cut -d/ -f2)
           python3 - $FILMS >> "$GITHUB_OUTPUT" <<'P'
@@ -36,7 +37,7 @@ jobs:
           parts, films, k = [], [], 8
           for f in sys.argv[1:]:
               if not re.fullmatch(r"ks3d_[a-z0-9_]+", f): sys.exit("bad film name")
-              job = {"mode": "film"} if os.environ.get("BY_HAND") else json.load(open(f"productions/{f}/job.json"))
+              job = {"mode": "stills", "frames": "sheet"} if os.environ.get("MODE") == "sheet" else {"mode": "film"} if os.environ.get("BY_HAND") else json.load(open(f"productions/{f}/job.json"))
               m = job["mode"]
               if m == "stills":
                   parts.append({"film": f, "mode": m, "part": job["frames"]})

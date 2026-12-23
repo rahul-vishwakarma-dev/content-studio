@@ -61,6 +61,7 @@ def mat(color, rough=0.35, metal=0.0, coat=0.35, emit=0.0, alpha=1.0, glass=Fals
     m = bpy.data.materials.new('m'); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Base Color'].default_value = rgb(color); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
     b.inputs['Coat Weight'].default_value = coat; b.inputs['Coat Roughness'].default_value = 0.12
+    if emit > 1.6 and max(rgb(color)[:3]) - min(rgb(color)[:3]) > 0.45: emit = 1.6      # stronger light turns a strong colour into pastel
     if emit: b.inputs['Emission Color'].default_value = rgb(color); b.inputs['Emission Strength'].default_value = emit
     if alpha < 1: b.inputs['Alpha'].default_value = alpha
     if glass: b.inputs['Transmission Weight'].default_value = 1.0
@@ -217,11 +218,14 @@ def render_frame(shot, t, path, blur=True):
     sc = bpy.context.scene
     if blur:
         for o in MOVE: o.animation_data_clear()
-        for fr, dt in ((1, -0.5 / 30), (3, 0.5 / 30)):   # frame 2 is the picture; half the time between two frames blurs
-            shot.pose(t + dt)
-            for o in MOVE:
-                o.keyframe_insert('location', frame=fr); o.keyframe_insert('scale', frame=fr)
-                o.keyframe_insert('rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler', frame=fr)
+        way = lambda o: 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler'
+        def at(x): shot.pose(x); return [(o.location.copy(), o.scale.copy(), getattr(o, way(o)).copy()) for o in MOVE]
+        a, b, now = at(t - 0.5 / 30), at(t + 0.5 / 30), at(t)   # frame 2 is the picture; half the time between two frames blurs
+        for o, p, q, c in zip(MOVE, a, b, now):
+            if (p[0] - q[0]).length > 1.2: p = q = c              # a jump (camera cut, object brought in): no streak
+            for fr, v in ((1, p), (3, q)):
+                o.location, o.scale = v[0], v[1]; setattr(o, way(o), v[2])
+                for ch in ('location', 'scale', way(o)): o.keyframe_insert(ch, frame=fr)
         anims = {id(a): a for a in (o.animation_data.action for o in MOVE if o.animation_data)}.values()
         for a in anims:
             for lay in a.layers:
