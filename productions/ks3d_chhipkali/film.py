@@ -36,8 +36,8 @@ class Foot(Shot):
         self.h = [Tube([(0, 0, 0), (0, 0, 0.1)], 0.012, mat('#FFF9E0', 0.4, emit=0.5)) for _ in range(90)]; rn = random.Random(5); self.hp = [(rn.uniform(-0.3, 0.3), 0.95 + (i % 9) * 0.14 - 0.6, rn.uniform(-0.04, 0.04)) for i in range(90)]; self.glue = [move(o) for o in (text('GLUE', 0.45, (0, 0, 0), mat('#FFFFFF', 0.4, emit=0.8)),)]; self.x = [move(box((2.2, 0.12, 0.2), (0, 0, 0), mat('#FF2A3A', 0.3, emit=1.2), 0.04)) for _ in (0, 1)]
         self.cam = camera(50); studio((0, 0, 0.5), 0.9)
     def pose(self, t):
-        c = self.F.cut; g = w(1, 'गोंद'); k = spring(t, g, 2.4, 7) * (t < c[2]); self.glue[0].location = (0, -1.1, -0.95); show(self.glue[0], k)
-        for o, s in zip(self.x, (-1, 1)): o.location = (0, -1.25, -0.95); o.rotation_euler = (0, s * 0.35, 0); show(o, spring(t, g + 0.35, 2.4, 7) * (t < c[2]))
+        c = self.F.cut; g = w(1, 'गोंद'); k = spring(t, g, 2.4, 7) * (t < c[2]); self.glue[0].location = (0, -1.5, 0.15); show(self.glue[0], k)
+        for o, s in zip(self.x, (-1, 1)): o.location = (0, -1.65, 0.15); o.rotation_euler = (0, s * 0.35, 0); show(o, spring(t, g + 0.35, 2.4, 7) * (t < c[2]))
         for i, (h, (x, z, y)) in enumerate(zip(self.h, self.hp)): L = 0.28 * ease(t, c[2] - 0.2, c[2] + 0.4); h.set([(x, -0.1, z + y), (x + 0.02, -0.1 - L * 0.7, z + y - 0.02), (x + 0.05 * math.sin(i), -0.1 - L, z + y + 0.05)])
         self.look(t, (c[1], (0.5, -8.2, 0.9), (0, 0, 0.45)), (g + 0.5, (0.1, -7.0, 0.6), (0, 0, 0.4)), (c[2], (0.1, -6.8, 0.7), (0, 0, 0.45)), (self.b, (0.75, -2.0, 1.55), (0.02, 0, 0.95)))
 

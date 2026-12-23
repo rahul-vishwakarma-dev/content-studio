@@ -11,7 +11,7 @@ class Shoe(Shot):
         for x, z, a in ((-0.36, 0.72, 0.5), (0.0, 0.93, 0.62)): h = empty((x + 0.1, 0.0, z), e); h.rotation_euler = (0, a - 0.95, 0); g = empty((0, 0.3, 0.05), h); box((0.26, 0.95, 0.07), (0, -0.42, 0.02), mat('#FFC928', 0.4, coat=0.5), 0.03, g); box((0.2, 0.4, 0.03), (0, -0.66, -0.03), mat('#3A3F55', 0.95, coat=0), 0.01, g); self.sl.append(g)
         self.d = Quad(None, 'dog', FUR, 1.25); self.cam = camera(50); studio((0, 0, 1.2), 1)
     def pose(self, t):
-        k = w(0, 'कुत्ते'); [setattr(g, 'rotation_euler', (-1.5 * (0.5 - 0.5 * math.cos((t + 0.25 * i) * 3.6)) * (t < k), 0, 0)) for i, g in enumerate(self.sl)]; u = spring(t, k - 0.1, 1.8, 6) if t > k - 0.1 else 0; self.d.e.location = (1.0, 1.4, lerp(-3.2, 0.75, min(1.1, u))); self.d.pose(t, 0, 0, 1, (0, 0.1)); self.look(t, (0, (-0.6, -4.8, 2.6), (0, -0.4, 0.95)), (k - 0.2, (-0.2, -4.6, 2.2), (0, -0.4, 1.0)), (k + 0.3, (0, -7.2, 2.4), (0, 0, 1.5)), (self.b, (0.2, -6.4, 2.3), (0, 0, 1.5)))
+        k = w(0, 'कुत्ते'); [setattr(g, 'rotation_euler', (-1.5 * (0.5 - 0.5 * math.cos((t + 0.25 * i) * 3.6)) * (t < k), 0, 0)) for i, g in enumerate(self.sl)]; u = spring(t, k - 0.1, 1.8, 6) if t > k - 0.1 else 0; self.d.e.location = (1.0, 1.4, lerp(-3.2, 0.75, min(1.1, u))); self.d.pose(t, 0, 0, 1, (0, 0.1)); self.look(t, (0, (-0.6, -6.2, 2.8), (0, -0.4, 0.95)), (k - 0.2, (-0.2, -4.6, 2.2), (0, -0.4, 1.0)), (k + 0.3, (0, -7.2, 2.4), (0, 0, 1.5)), (self.b, (0.2, -6.4, 2.3), (0, 0, 1.5)))
 
 def burr(parent=None, r=0.3, n=60, hook=0.12):
     e = empty((0, 0, 0), parent); M = mat('#6E8A2A', 0.55, coat=0.3); H = mat('#C9A24A', 0.45, coat=0.4); ball(r, (0, 0, 0), M, e, seg=30)

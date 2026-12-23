@@ -53,7 +53,7 @@ class Count(Shot):
     def pose(self, t):
         g, d, k = w(5, 'गिनो'), w(5, 'भाग'), w(5, 'मिल'); z = self.a + 0.15; on = 0 <= t - z < 0.4; self.b1.set((-1.4, 2.95, 3.8), (-1.6, 2.95, 2.2), t, 0.15, 8, on); self.l.data.energy = 200 * (t > z) * math.exp(-4 * max(0, t - z)) + 0.01; e = w(5, 'तीन') - 0.15; s = z + 0.35; i0 = int(clamp((t - s) / (e - s)) * 5.999) if s < t < e else -1
         for i, o in enumerate(self.n): show(o, spring(t, s + (e - s) * i / 6, 3, 7) if i == i0 else 0)
-        show(self.q[0], spring(t, e, 2.4, 6) if t > e else 0); show(self.q[1], 1.1 * spring(t, k - 0.35, 2.4, 6) if t > k - 0.35 else 0); b = max(0, math.sin((t - s) * 6 * PI / (e - s) * 1.0)) if s < t < e else 0; j = ease(t, k - 0.3, k); self.p.pose(0, 0.08 * abs(math.sin(t * 8)) * j, (0.12 + 0.6 * j, 0.55 + 0.15 * b), (0.1, 0.5), 0, 0, t, 0.3 + 0.7 * j); self.look(t, (self.a, (0.4, -7.4, 2.6), (0, 0, 2.2)), (self.b, (0, -6.6, 2.6), (0, 0, 2.3)))
+        show(self.q[0], spring(t, e, 2.4, 6) if t > e else 0); show(self.q[1], 1.1 * spring(t, k - 0.35, 2.4, 6) if t > k - 0.35 else 0); b = max(0, math.sin((t - s) * 6 * PI / (e - s) * 1.0)) if s < t < e else 0; j = ease(t, k - 0.3, k); self.p.pose(0, 0.08 * abs(math.sin(t * 8)) * j, (0.12 + 0.6 * j, 0.55 + 0.15 * b), (0.1, 0.5), 0, 0, t, 0.3 + 0.7 * j); self.look(t, (self.a, (0.4, -7.4, 2.6), (0, 0, 2.2)), (self.b, (0, -7.4, 2.8), (0, 0, 2.75)))
 
 class Last(Storm): lines = (6, 6)
 F.play([Storm, Channel, Race, Count, Last])

@@ -35,8 +35,8 @@ function page([TR, SC, FONTS, LOGO]) {
   };
   const badge = (b, t) => {
     const t0 = TR.lines[b.line].words[b.word][1] - 0.05, t1 = b.end ? TR.cuts[b.line] + b.end : Math.min((TR.cuts[b.line + 1] ?? END) - 0.05, ...O.badges.filter(o => o.line === b.line && o.word > b.word).map(o => TR.lines[o.line].words[o.word][1] - 0.05)); if (t < t0 || t > t1) return;   // without `end` it stays until the next badge or the next line
-    const k = spring(t - t0) * clamp((t1 - t) / 0.12); c.font = '66px Dev'; const w = c.measureText(b.text).width + 100;
-    at(W / 2, 330, k * Math.min(1, 980 / w), (1 - k) * -0.12, () => { shadow(36, 16); pill(0, 0, w, b.sub ? 168 : 122, b.color, ['#fff', 6]); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = '66px Dev'; c.fillText(b.text, 0, b.sub ? 2 : 22);
+    const k = spring(t - t0) * clamp((t1 - t) / 0.12); c.font = '66px Dev, Pop'; let w = c.measureText(b.text).width + 100; if (b.sub) { c.font = '30px Pop'; c.letterSpacing = '5px'; w = Math.max(w, c.measureText(b.sub).width + 90); c.letterSpacing = '0px'; c.font = '66px Dev, Pop'; }
+    at(W / 2, 330, k * Math.min(1, 980 / w), (1 - k) * -0.12, () => { shadow(36, 16); pill(0, 0, w, b.sub ? 168 : 122, b.color, ['#fff', 6]); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = '66px Dev, Pop'; c.fillText(b.text, 0, b.sub ? 2 : 22);
       if (b.sub) { c.font = '30px Pop'; c.letterSpacing = '5px'; c.fillStyle = YEL; c.fillText(b.sub, 0, 54); c.letterSpacing = '0px'; } });
   };
   const brand = () => { c.font = '40px Dev'; const w = c.measureText('कभी सोचा').width + 116; pill(W / 2, 172, w, 72, 'rgba(11,15,34,.72)', ['rgba(255,255,255,.55)', 2]); c.beginPath(); c.arc(W / 2 - w / 2 + 40, 172, 25, 0, 7); c.fillStyle = YEL; c.fill();

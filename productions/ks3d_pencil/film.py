@@ -6,7 +6,7 @@ F = Film(__file__); w = F.w
 def pencil(parent=None, L=5.0, color='#FFC21A', core='#2B2D38', cut=False, r=0.42, cr=0.15):
     """Pencil along Z, tip at the origin, eraser on top. cut removes the front half of the wood."""
     e = empty((0, 0, 0), parent); W, P, G = mat('#F0C48A', 0.6), mat(color, 0.3, coat=0.7), mat(core, 0.35, 0.3, 0.3); a1 = 180 if cut else 359.99; kw = dict(a1=a1, parent=e, seg=6 if not cut else 24)
-    cut_lathe([(cr, 0.55), (r * 0.95, 1.35), (r * 0.95, L), (cr, L)], (0, 0, 0), W, mat('#FFDDAA', 0.6), **{**kw, 'seg': 40}); cut_lathe([(r * 0.95, 1.3), (r, 1.42), (r, L), (r * 0.95, L)], (0, 0, 0), P, P, **kw); lathe([(0.02, 0), (cr, 0.55), (cr, L)], (0, 0, 0), G, e, seg=28)
+    cut_lathe([(cr, 0.55), (r * 0.82, 1.25), (r * 0.82, L), (cr, L)], (0, 0, 0), W, mat('#FFDDAA', 0.6), **{**kw, 'seg': 40}); cut_lathe([(r * 0.8, 1.15), (r, 1.42), (r, L), (r * 0.8, L)], (0, 0, 0), P, P, **kw); lathe([(0.02, 0), (cr, 0.55), (cr, L)], (0, 0, 0), G, e, seg=28)
     lathe([(r * 1.03, L), (r * 1.08, L + 0.05), (r * 1.03, L + 0.12), (r * 1.08, L + 0.2), (r * 1.03, L + 0.42)], (0, 0, 0), steel(), e); lathe([(r * 0.98, L + 0.42), (r * 0.98, L + 0.8), (r * 0.7, L + 0.95)], (0, 0, 0), mat('#FF7AA8', 0.6), e); return e
 class Name(Shot):
     lines = (0, 0)
@@ -18,7 +18,7 @@ class Name(Shot):
 class Inside(Shot):
     lines = (1, 1)
     def __init__(self):
-        reset('#F2721E', '#7A1F3A', 0.6); self.a_ = pencil(None, 5.0); self.c = pencil(None, 5.0, cut=True); self.w = empty(); W, P = mat('#F0C48A', 0.6), mat('#FFC21A', 0.3, coat=0.7); cut_lathe([(0.15, 0.55), (0.4, 1.35), (0.4, 5.0), (0.15, 5.0)], (0, 0, 0), W, W, a0=180, a1=360, parent=self.w); cut_lathe([(0.4, 1.3), (0.42, 1.42), (0.42, 5.0), (0.4, 5.0)], (0, 0, 0), P, P, a0=180, a1=360, parent=self.w, seg=6); self.g = Dots(60, 0.05, mat('#50546A', 0.25, 0.5, 0.5)); self.cl = Dots(45, 0.05, mat('#E8A070', 0.7, coat=0)); self.cam = camera(50); studio((0, 0, 0.4), 1.05)
+        reset('#F2721E', '#7A1F3A', 0.6); self.a_ = pencil(None, 5.0); self.c = pencil(None, 5.0, cut=True); self.w = empty(); W, P = mat('#F0C48A', 0.6), mat('#FFC21A', 0.3, coat=0.7); cut_lathe([(0.15, 0.55), (0.34, 1.25), (0.34, 5.0), (0.15, 5.0)], (0, 0, 0), W, W, a0=180, a1=360, parent=self.w); cut_lathe([(0.34, 1.15), (0.42, 1.42), (0.42, 5.0), (0.34, 5.0)], (0, 0, 0), P, P, a0=180, a1=360, parent=self.w, seg=6); self.g = Dots(60, 0.05, mat('#50546A', 0.25, 0.5, 0.5)); self.cl = Dots(45, 0.05, mat('#E8A070', 0.7, coat=0)); self.cam = camera(50); studio((0, 0, 0.4), 1.05)
     def pose(self, t):
         k = w(1, 'काटकर'); g = w(1, 'ग्रेफाइट'); m = w(1, 'मिट्टी'); u = ease(t, k, k + 0.5); R = (0, 0.5, 0); on = t >= k
         for o, z in ((self.a_, not on), (self.c, on), (self.w, on)): o.location = (-1.25, 0, -1.9) if z else (0, 0, -60); o.rotation_euler = R; o.scale = (1.1,) * 3

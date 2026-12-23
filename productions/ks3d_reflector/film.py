@@ -36,8 +36,8 @@ class Stud(Shot):
         for o, s in zip(self.wip, (-1, 1)): o.location = (s * 1.32, 0.0, -0.32); show(o, 1 if c[4] - 0.05 <= t < c[5] else 0)
         shine = ease(t, out_ - 0.2, out_ + 0.1) * (t < c[4]) + clean * (t >= wp); [show(e, 0.01 + shine * (1 + 0.1 * math.sin(t * 12))) for e in self.eye]
         for i, a in enumerate(self.ray): s = -1; z = 0.05 * (i % 2); k = clamp((t - inn) / 0.6) if i < 2 else clamp((t - out_ + 0.25) / 0.5); on = c[3] <= t < c[4]; p = [(-3.4, -0.45, 0.65 + z), (-1.2, -0.42, 0.24 + z), (-0.2, -0.42, 0.14 + z)]; q = [(-0.2, -0.45, 0.10 + z), (-1.2, -0.45, 0.10 + z), (-3.4, -0.48, 0.42 + z)]; a.set(p if i < 2 else q, k if on else 0)
-        last = t >= c[5]; self.p.e.scale = (1.7,) * 3 if last else (0.001,) * 3; self.p.pose(0, 0, (0.85, 0.85), (0, -0.2), 0, 0.05 * math.sin(t * 3), t, 1)
-        if last: self.r.location = (0, -0.25, 1.95); self.r.scale = (0.5,) * 3; self.p.base = Vector((0, 0.7, -0.35)); [show(e, 1.2) for e in self.eye]
+        last = t >= c[5]; self.p.e.scale = (1.7,) * 3 if last else (0.001,) * 3; self.p.pose(0, 0, (0.4, 0.4), (0, -0.1), 0, 0.05 * math.sin(t * 3), t, 1)
+        if last: self.r.location = (0, -0.25, 0.95); self.r.scale = (0.5,) * 3; self.p.base = Vector((0, 0.7, -0.35)); [show(e, 1.2) for e in self.eye]
         self.look(t, (c[2], (1.4, -8.6, 2.6), (0, 0, 0)), (ct + 0.4, (0.3, -6.4, 1.0), (0, 0, -0.05)), (m, (-0.4, -4.6, 0.7), (-0.3, 0, 0.05)), (c[3], (-0.5, -5.4, 0.7), (-0.5, 0, 0.1)), (c[4], (-0.6, -5.9, 0.7), (-0.6, 0, 0.1)), (c[4], (0.4, -9.4, 1.6), (0, 0, 0.75)), (wp, (0.1, -7.6, 1.2), (0, 0, 0.4)), (c[5], (0, -5.6, 0.9), (0, 0, 0.1)), (c[5], (0.4, -7.0, 2.2), (0, 0.5, 1.2)), (self.b, (0, -6.2, 2.0), (0, 0.5, 1.25)), shake=0.7 * dn)
 
 class Again(Road): lines = (6, 6)

@@ -66,7 +66,7 @@ class Painter(Shot):
         n = w(5, 'नाम'); g = w(5, 'ताज'); u = ease(t, n, n + 0.6); d = ease(t, g - 0.4, g); s = clamp(t - self.a, 0, 0.3) / 0.3; self.p.pose(0, 0, (0.15, 0.62 * (1 - u) * s + 0.1), (0.6 * (1 - u), 0.5 * u + 0.1), 0, 0, t, 0.7); h = 2.2 * self.p.hands[1].location; z = lerp(3.7, 3.28, d) + 0.1 * abs(ring(t, g, 3, 5))
         P = Vector((h.x + 0.12, h.y - 0.1, h.z + 0.45)).lerp(Vector((0, 0.02, z + 0.24)), u); r = (0.9 * (1 - u) + PI * u, 0, 1.2 * t)
         for o, on in ((self.c.e, t < n + 0.3), (self.k.e, t >= n + 0.3)): o.location = P if on else (0, 0, -40); o.rotation_euler = r; o.scale = (lerp(0.36, 0.44, u),) * 3
-        self.look(t, (self.a, (0.4, -5.6, 2.8), (0.2, 0, 2.35)), (n, (0.2, -5.2, 2.8), (0.15, 0, 2.4)), (self.b, (0, -4.4, 2.8), (0, 0, 2.75)))
+        self.look(t, (self.a, (0.4, -5.6, 2.8), (0.2, 0, 2.35)), (n, (0.2, -5.2, 2.8), (0.15, 0, 2.4)), (self.b, (0, -5.4, 2.9), (0, 0, 2.95)))
 
 class Row(Shot):
     lines = (6, 6)
