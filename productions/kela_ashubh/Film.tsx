@@ -28,8 +28,8 @@ const Inner: React.FC = () => {
   const env: Env = { cam: [c.x, c.y, c.z], light: [k.x, k.y, k.z], shadow: e.character.shadow, shadowStrength: e.character.shadowStrength, shadowLength: e.character.shadowLength };
   useLayoutEffect(() => {
     const cs = CAST.map((x) => buildCharacter(x.pose(F), x.style, env)), all: THREE.Object3D[] = [...cs], cap = cs[0].userData.joints as Joints, sail = cs[1].userData.joints as Joints;
-    if (F < B.toss + 1) {   // the banana stands in his right hand, its curve in the picture plane
-      const b = F < B.cutC ? banana() : peeled(left(F)); b.position.copy(sail.handR); b.rotation.set(0, Math.PI / 2, 0); b.rotateZ(F < B.cutC ? 0.1 + 0.05 * Math.sin(F * 0.35) : 0.12); b.scale.setScalar(F < B.cutC ? 1.12 : 1); all.push(b); }
+    if (F < B.toss + 1) {   // the banana stands in his left hand, its curve in the picture plane
+      const b = F < B.cutC ? banana() : peeled(left(F)); b.position.copy(sail.handL); b.rotation.set(0, F < B.cutC ? Math.PI / 2 : -Math.PI / 2, 0); b.rotateZ(F < B.cutC ? 0.1 + 0.05 * Math.sin(F * 0.35) : 0.12); b.scale.setScalar(F < B.cutC ? 1.12 : 1); all.push(b); }
     const pl = peelAt(F); if (pl) { const o = peel(); o.position.set(...pl.p); o.rotation.set(pl.air ? pl.spin : 0, 0.3, pl.air ? pl.spin * 0.4 : 0); all.push(o); }
     const a = F - B.impact; if (a > 0) { const d = dust(a); d.position.set(cap.spine(0).p.x, 0, cap.spine(0).p.z); all.push(d); }
     if (a > 6 && F < B.say + 6) { const st = stars(a, Math.min(1, (a - 6) / 5) * Math.min(1, (B.say + 6 - F) / 5)); st.position.copy(cap.head).add(new THREE.Vector3(0, 0.95, 0)); all.push(st); }
@@ -39,9 +39,10 @@ const Inner: React.FC = () => {
   return null;
 };
 
-/** Hindi captions: up to four words at a time, the spoken word in yellow; the crash gets its own word */
+/** Hindi captions: a phrase at a time, the spoken word in yellow; the crash gets its own word */
 type Cue = { t: string; f0: number; f1: number };
-const CHUNKS: Cue[][] = LINES.flatMap((l) => { const n = Math.ceil(l.length / 4), out: Cue[][] = []; for (let i = 0; i < n; i++) out.push(l.slice(Math.round((i * l.length) / n), Math.round(((i + 1) * l.length) / n))); return out; });
+const ENDS = [[3, 7, 10], [2, 4], [3, 6, 8], [1, 4, 5]];   // caption breaks, by sense
+const CHUNKS: Cue[][] = LINES.flatMap((l, i) => ENDS[i].map((e, j) => l.slice(j ? ENDS[i][j - 1] : 0, e)));
 const Captions: React.FC = () => {
   const F = useCurrentFrame(), [h] = useState(() => delayRender("caption font"));
   useEffect(() => { const f = new FontFace("Hindi", `url(${staticFile("fonts/NotoSerifDevanagari-Variable.ttf")})`, { weight: "100 900" }); f.load().then((x) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(x); continueRender(h); }); }, [h]);
@@ -49,7 +50,7 @@ const Captions: React.FC = () => {
   const base: React.CSSProperties = { fontFamily: "Hindi", fontWeight: 900, WebkitTextStroke: "14px #1a1010", paintOrder: "stroke", display: "inline-block" };
   if (a >= 0 && a < 24) return <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 430 }}><span style={{ ...base, fontSize: 170, color: "#ff4b2e", transform: `rotate(-6deg) scale(${a < 3 ? 0.6 + 0.2 * a : 1.06 - 0.002 * a})` }}>धड़ाम!</span></AbsoluteFill>;
   if (i < 0) return null;
-  return <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 430 }}><div style={{ maxWidth: 960, textAlign: "center", fontSize: 92, lineHeight: 1.35 }}>
+  return <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 430 }}><div style={{ maxWidth: 960, textAlign: "center", fontSize: i === CHUNKS.length - 1 ? 150 : 92, lineHeight: 1.35 }}>
     {CHUNKS[i].map((w, j) => <span key={j} style={{ ...base, color: F >= w.f0 && F < w.f1 + 2 ? "#ffd23a" : "#ffffff", margin: "0 12px" }}>{w.t}</span>)}</div></AbsoluteFill>;
 };
 export const Film: React.FC<{ captions?: boolean }> = ({ captions = true }) => (

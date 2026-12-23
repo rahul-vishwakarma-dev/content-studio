@@ -25,7 +25,7 @@ const breathe = (f: number, p = 0) => 0.012 * Math.sin(f * 0.13 + p);
 const FROM = D2(CAP_FROM), PEEL = D2(PEEL_AT), HEAD = Math.atan2(PEEL[0] - FROM[0], PEEL[1] - FROM[1]), DIST = Math.hypot(PEEL[0] - FROM[0], PEEL[1] - FROM[1]);
 export const STEPS = 3;
 export const CAP_WALK: StepPlan = { f0: B.walk, origin: FROM, heading: HEAD, L: (DIST - 0.14) / (STEPS - 1), width: 0.17, steps: STEPS, height: 1.21, drop: 0.16 };
-const ANGRY: Face = { eyes: "moon", lid: 0.55, mouth: "teeth", brows: { ang: -0.42, height: -0.02 }, eyesY: 0.03 };
+const ANGRY: Face = { eyes: "moon", lid: 0.55, mouth: "line", brows: { ang: -0.42, height: -0.02 }, eyesY: 0.03 };
 const SHOCK: Face = { eyes: "O", mouth: "o", brows: { ang: 0.2, height: 0.09 }, eyesY: 0.02 };
 const SIT_Y = 0.37;
 export function captainPose(f: number): Pose3 {
@@ -33,7 +33,7 @@ export function captainPose(f: number): Pose3 {
     const see = ramp(f, B.notice - 2, B.notice + 6), a = ramp(f, B.point - 8, B.point), s = ramp(f, B.point, B.point + 4), r = ramp(f, B.cutC, B.cutC + 10), shout = f >= B.cutB - 4 && f < B.cutC;
     let face: Face = f < B.notice - 4 ? CAPTAIN.face : faceChange(CAPTAIN.face, SHOCK, clamp((f - B.notice + 4) / 9));
     if (f >= B.cutB - 4) face = ANGRY;
-    face = speaking({ ...face, blink: blinkAt(f, [22, B.cutC + 20, B.cutC + 60]) }, f, shout ? LINES[1].slice(2) : []);
+    face = speaking({ ...face, blink: blinkAt(f, [22, B.cutC + 20, B.cutC + 60]) }, f, shout ? LINES[1].slice(1) : []);
     const rest: V3 = [0.56, 0.36, 0.12], back: V3 = [0.42, 0.95, -0.25], out: V3 = [1.02, 1.12, 0.45];
     const pop = shout ? 0.05 * Math.sin(Math.PI * clamp((f - B.point) / 8)) : 0;
     return stance({ at: FROM, turn: CAM - 0.2, weight: -1, lean: [0.12 * s * (1 - r), 0.1 * s * (1 - r)], bend: [0, 0.03],
@@ -53,9 +53,9 @@ export function captainPose(f: number): Pose3 {
   const f0R = local([hips[0], 0.05, hips[2]], HEAD, 0.17, 0, 0.35), start = 1 - ramp(t, 0, 4), fR = foot(1), fL = foot(-1);
   const talkK = ramp(f, B.say - 7, B.say), shake = Math.sin(f * 0.9) * 0.05 * talkK;
   let face: Face = a < 0 ? SHOCK : a < 14 ? { eyes: "chevron", mouth: "wavy", brows: { ang: 0.2, height: 0.03 }, eyesY: 0.02 } : { eyes: "ring", mouth: "wavy", brows: { ang: 0.18, height: 0.05 }, eyesY: 0.02 };
-  if (f >= B.say - 3) face = speaking({ ...ANGRY, mouth: "teeth" }, f, LINES[3]);
+  if (f >= B.say - 3) face = speaking(ANGRY, f, LINES[3]);
   const air = (sd: 1 | -1): V3 => local(hips, g, 0.8 * sd, 1.35 + 0.25 * flail * sd, 0.15), rest = (sd: 1 | -1): V3 => local(hips, g, 0.62 * sd, -SIT_Y + 0.1, -0.12);
-  const finger = local(hips, g, 0.62, 1.72 + shake, 0.3), hatUp = clamp(t / (N + 12));
+  const finger = local(hips, g, 1.0, 1.42 + shake, 0.4), hatUp = clamp(t / (N + 12));
   return { hips, turn: g, lean: [-Math.sin(g) * tip, -Math.cos(g) * tip], bend: [0.05 * sit, 0], footR: { ...fR, p: mix3(fR.p, f0R, start) }, footL: { ...fL, p: mix3(fL.p, local([hips[0], 0.05, hips[2]], HEAD, -0.17, 0, -0.1), start) },
     kneePoleR: dl(g, 0.3, 1, 0.3), kneePoleL: dl(g, -0.3, 1, 0.3), handR: mix3(mix3(air(1), rest(1), sit), finger, talkK), handL: mix3(air(-1), rest(-1), sit), elbowPoleR: dl(g, 1, -0.4, -0.2), elbowPoleL: dl(g, -1, 0.1, -0.6),
     head: { turn: mix(CAM, CAM - 0.55, talkK), tilt: a > 0 ? 0.12 * Math.sin(a * 0.35) * (1 - talkK) + 0.04 * Math.sin(f * 0.8) * talkK : 0, hatY: 4.6 * hatUp * (1 - hatUp), hatTilt: 0.32 * ramp(t, 4, N + 12) }, face };
@@ -64,6 +64,7 @@ export function captainPose(f: number): Pose3 {
 // ---------- the sailor and his banana ----------
 const S = D2(SAILOR_AT);
 const HAPPY = SAILOR.face, CHEW: Face = { eyes: "arc", mouth: "smile", brows: { ang: 0.1, height: 0.03 }, eyesY: 0.02 };
+/** worked out for a right-handed sailor, then mirrored at the end: the banana hand is his LEFT one, so the banana sits between the two faces */
 export function sailorPose(f: number): Pose3 {
   const eating = f >= B.cutC && f < B.toss - 8, after = f >= B.contact;
   let handR: V3 = [0.72, 1.36 + 0.03 * Math.sin(f * 0.35), 0.42], handL: V3 = [-0.52, 0.36, 0.14], face: Face = HAPPY, tilt = 0.06 * Math.sin(f * 0.16), turn = CAM + 0.1, dy = 0, look = CAM - 0.1, lean: [number, number] = [0, 0.05];
@@ -81,14 +82,14 @@ export function sailorPose(f: number): Pose3 {
     const up = ramp(t, 2, 8); handR = mix3(mix3([0.56, 0.34, 0.12], [0.62, 1.2, 0.3], up), [0.95, 0.78, 0.35], sh); handL = mix3(mix3([-0.56, 0.34, 0.12], [-0.62, 1.2, 0.3], up), [-0.95, 0.78, 0.35], sh);
     lean = [-0.05 * up, 0.12 * up * (1 - sh)]; tilt = 0.1 * sh; if (sh > 0) look = mix(CAM + 0.6, CAM, sh);
   }
-  return stance({ at: S, turn, weight: 1, dy, lean, bend: [0, 0.02], head: { turn: look, tilt, dy: breathe(f, 1) + (eating && f % 6 < 3 ? -0.012 : 0) }, handR, handL, face: { ...face, blink: Math.max(face.blink ?? 0, blinkAt(f, [44, B.cutC + 48])) } });
+  return stance({ at: S, turn, weight: 1, dy, lean, bend: [0, 0.02], head: { turn: look, tilt, dy: breathe(f, 1) + (eating && f % 6 < 3 ? -0.012 : 0) }, handR: [-handL[0], handL[1], handL[2]], handL: [-handR[0], handR[1], handR[2]], face: { ...face, blink: Math.max(face.blink ?? 0, blinkAt(f, [44, B.cutC + 48])) } });
 }
 /** how much flesh is left (1 → 0 in three bites) */
 export const left = (f: number) => 1 - B.bites.filter((b) => f >= b).length / 3;
 /** the thrown peel: a ballistic arc from the hand to its mark on the deck, with 2 turns; then it lies still until the boot sends it off */
 export function peelAt(f: number): { p: V3; spin: number; air: boolean } | null {
   if (f < B.toss + 1) return null;
-  const rel = sailorPose(B.toss + 1).handR, to: V3 = [PEEL[0], 0.05, PEEL[1]], q = clamp((f - B.toss - 1) / (B.land - B.toss - 1));
+  const rel = sailorPose(B.toss + 1).handL, to: V3 = [PEEL[0], 0.05, PEEL[1]], q = clamp((f - B.toss - 1) / (B.land - B.toss - 1));
   if (f >= B.contact) { const t = (f - B.contact) / 24, k = clamp(t); return { p: [PEEL[0] + 0.9 * k, 0.05 + 3.2 * k * (1 - k), PEEL[1] - 1.5 * k], spin: 9 * k, air: k < 1 }; }
   return { p: [mix(rel[0], to[0], q), mix(rel[1], to[1], q) + 3.0 * q * (1 - q), mix(rel[2], to[2], q)], spin: 4 * Math.PI * (1 - q), air: q < 1 };
 }

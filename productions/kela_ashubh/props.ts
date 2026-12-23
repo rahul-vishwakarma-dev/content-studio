@@ -15,7 +15,7 @@ function sweep(pts: THREE.Vector3[], a: (t: number) => number, b: (t: number) =>
 }
 const INKW = 0.034;
 const inked = (g: THREE.Group, pts: THREE.Vector3[], a: (t: number) => number, b: (t: number) => number, side: THREE.Vector3, mat: THREE.Material, t0 = 0, t1 = 1) =>
-  g.add(new THREE.Mesh(sweep(pts, a, b, side, t0, t1), mat), new THREE.Mesh(sweep(pts, (t) => a(t) + INKW, (t) => b(t) + INKW, side, Math.max(0, t0 - 0.02), Math.min(1, t1 + 0.02)), inkMat(INK, THREE.DoubleSide === undefined ? THREE.BackSide : THREE.BackSide)));
+  g.add(new THREE.Mesh(sweep(pts, a, b, side, t0, t1), mat), new THREE.Mesh(sweep(pts, (t) => a(t) + INKW, (t) => b(t) + INKW, side, Math.max(0, t0 - 0.02), Math.min(1, t1 + 0.02)), inkMat(INK, THREE.BackSide)));
 const YEL = "#FFD21A", CURVE = [V(0, -0.14), V(-0.03, 0.12), V(0.01, 0.42), V(0.13, 0.7), V(0.31, 0.93)], Z = V(0, 0, 1);
 const fat = (t: number) => 0.03 + 0.125 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, 0.06 + t * 0.9))), 0.55);
 export function banana(): THREE.Group {
@@ -40,5 +40,5 @@ export function stars(t: number, k: number): THREE.Group { const g = new THREE.G
   const geo = new THREE.ShapeGeometry(sh), gold = inkMat("#FFC928", THREE.DoubleSide), ink = inkMat(INK, THREE.DoubleSide);
   for (let i = 0; i < 5; i++) { const a = t * 0.16 + (i / 5) * 2 * Math.PI, s = new THREE.Group(), m = new THREE.Mesh(geo, gold), o = new THREE.Mesh(geo, ink); o.scale.setScalar(1.45); o.position.z = -0.01; s.add(m, o); s.position.set(0.25 * Math.cos(a), 0.05 * Math.sin(a * 2), 0.78 * Math.sin(a)); s.rotation.y = Math.PI / 2; s.scale.setScalar(k); g.add(s); } return g; }
 export function dust(a: number): THREE.Group { const g = new THREE.Group(), q = a / 16; if (q <= 0 || q >= 1) return g; const w = pm("#FFF6E6", [0.86, 0.8, 0.86]), ink = inkMat(INK, THREE.BackSide), geo = new THREE.SphereGeometry(1, 16, 12);
-  for (let i = 0; i < 9; i++) { const h = (i / 9) * 2 * Math.PI + 0.3, r = 0.45 + 0.85 * Math.sqrt(q), s = 0.2 * Math.sin(Math.PI * Math.pow(q, 0.6)) * (0.75 + 0.4 * ((i * 7) % 5) / 5); const p = V(r * Math.cos(h), 0.12 + 0.3 * q, r * Math.sin(h));
-    const m = new THREE.Mesh(geo, w), o = new THREE.Mesh(geo, ink); m.position.copy(p); o.position.copy(p); m.scale.setScalar(s); o.scale.setScalar(s + 0.03); g.add(m, o); } return g; }
+  for (let i = 0; i < 16; i++) { const h = (i / 16) * 2 * Math.PI + 0.3, r = 0.45 + 0.85 * Math.sqrt(q), s = 0.15 * Math.sin(Math.PI * Math.pow(q, 0.6)) * (0.75 + 0.4 * ((i * 7) % 5) / 5); const p = V(r * Math.cos(h), 0.08 + (0.12 + 0.16 * (i % 3)) * q, r * Math.sin(h));
+    const m = new THREE.Mesh(geo, w), o = new THREE.Mesh(geo, ink); m.position.copy(p); o.position.copy(p); m.scale.setScalar(s); o.scale.setScalar(s + 0.018); g.add(m, o); } return g; }

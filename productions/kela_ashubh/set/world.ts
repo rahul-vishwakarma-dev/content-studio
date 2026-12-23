@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { staticFile } from "remotion";
 import { Sea } from "../../../kit/sea";
 import { inkOutline, INK } from "../../../kit/ink";
+import { paintedWood } from "../../../kit/painted_wood";
 import { texBase, texturesReady } from "../../../kit/materials";
 import { Ropes, ropeMat, ropeTime } from "../../../kit/rope";
 import { applySiteLight, type Lamp } from "../../../kit/character/paint";
@@ -28,6 +29,9 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   const C = ship.deck;
   const barrel = deckBarrel(); barrel.position.set(BARREL.at[0], 0, BARREL.at[1]); barrel.rotation.y = 0.4; C.add(barrel);
   const small = deckBarrel(0.75, "#b97a38"); small.position.set(-0.1, 0, -1.72); small.rotation.y = -2.0; C.add(small);
+  // the example never looks aft; this film does: a painted stern wall and rail inside the transom
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.5, 4.4), paintedWood({ base: SLOOP.bulwarkIn, metres: 1.5, box: true, vertical: true, width: 0.19, len: 0, nails: false })); wall.position.set(-6.7, 0.55, 0); C.add(wall);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 4.5), paintedWood({ base: SLOOP.rail, metres: 1.5 })); cap.position.set(-6.68, 1.33, 0); C.add(cap);
   const R = new Ropes(); R.coil([1.75, 0, 1.45], 0.34, 6, 0.02); R.coil([-2.2, 0, 1.0], 0.36, 6, 0.018); C.add(R.mesh(ropeMat("#c9a46a")));
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = true; });
   // ink line on the set: thick up close, thin far away (kit/ink.ts)
