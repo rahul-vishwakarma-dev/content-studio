@@ -1,0 +1,21 @@
+{
+  "id": "kela_ashubh",
+  "channel": "sample (not for posting)",
+  "title": "जहाज़ पर केला क्यों मना है?",
+  "script": [
+    "नाविक मानते हैं, जहाज़ पर केला लाना अशुभ होता है!",
+    "कप्तान चिल्लाया... फेंको इसे!",
+    "उसने केला खाया, और छिलका वहीं फेंक दिया।",
+    "देखा? बोला था ना... अशुभ!"
+  ],
+  "voice": {
+    "voice_ids": ["pHG3exaXQt8bmTWbaVOs"],
+    "voice_names": ["Viraj - Viral Ad & Content Voice"],
+    "model": "eleven_multilingual_v2",
+    "settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.4, "use_speaker_boost": true, "speed": 1.05},
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {"claim": "Sailors and fishermen have an old superstition that a banana on a boat is bad luck", "source": "https://www.snopes.com/fact-check/banana-ban/ ; https://people.howstuffworks.com/fishing-superstition.htm"}
+  ]
+}
