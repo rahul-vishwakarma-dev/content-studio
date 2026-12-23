@@ -31,3 +31,11 @@ Five independent video formats, three of them in use. Pick one, read its page, a
 Reference pictures are in [`reference/`](reference/). Each Notion page also has a reference video (files up to 5 MB, uploaded from a public link).
 
 Notion holds the same pages in Content Studio, under [**Video Types**](https://app.notion.com/p/43e75ba8649e81a9b015c18be3555008). When a rule changes, update the Notion page and the file here together. If they differ, Rahul's newest decision wins; for commands and paths, the code wins.
+
+## Experimental: cartoon-shorts-kit (2D card characters in a painted 3D world)
+
+Status: EXPERIMENTAL, one sample made on 23 Dec 2026, not a channel format yet.
+
+- Skill: `.claude/skills/cartoon-shorts-kit/` (third-party, MIT, github.com/WinkLore/cartoon-shorts-kit at 168c535). Do not edit it; copy the pattern of the sample.
+- Sample film: `productions/kela_ashubh/` (script, acting, camera, props, sound, checks).
+- Render: change `productions/<film>/render.json` on a `claude/` branch and push. Workflow "Cartoon kit · film (never posts)" makes the voice, stills or the film on GitHub runners and commits the result to `out/`. Remove `out/` from git before merging.
