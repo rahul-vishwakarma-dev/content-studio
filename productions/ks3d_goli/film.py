@@ -55,6 +55,6 @@ class Safe(Shot):
     def pose(self, t):
         g, b, d = w(5, 'हमारे'), w(5, 'बच्चों'), w(5, 'दूर'); u = ease(t, b, d + 0.3); s = self.p.e; self.m.pose(0.25 * (t < b), 0, (0.2, lerp(0.3, 0.95, ease(t, b - 0.3, d))), (-0.5 * (t < b), 0.6 * u), 0, 0.1 * math.sin(t * 9) * (g < t < b), t, 0.8 * (t > d)); self.p.pose(0, 0, (0.15, lerp(0.55, 0.75, u)), (0.7, 0.3 + 0.6 * u), 0, 0, t, 0.0 if t > b else 0.8); h = self.m.e.location + 1.95 * self.m.hands[1].location; st = Vector((0.15, -0.55, 0.95)); en = Vector((-0.75, 2.2, 3.72)); self.j.location = st.lerp(en, u) + Vector((0, -0.9 * math.sin(PI * u), 0.5 * math.sin(PI * u)))
         for i, o in enumerate(self.w): p = Vector(self.j.location) + Vector((0.2 * (i - 1), -0.1, 0.95)); o.set([p + Vector((0.08 * math.sin(t * 5 + k * 1.6 + i), 0, 0.2 * k)) for k in range(4)]); o.o.hide_render = u > 0.05
-        self.look(t, (self.a, (0.3, -6.6, 1.9), (0.1, 0, 1.6)), (b, (0.2, -7.0, 2.2), (0.1, 0, 1.8)), (self.b, (0, -7.8, 2.6), (0.15, 0, 2.4)))
+        self.look(t, (self.a, (0.3, -6.6, 1.9), (0.1, 0, 1.6)), (b, (0.2, -7.0, 2.2), (0.1, 0, 1.8)), (self.b, (0, -8.0, 2.7), (0.1, 0, 2.75)))
 class Gone(Cupboard): lines = (6, 6)
 F.play([Cupboard, Crystal, Moth, Safe, Gone])
