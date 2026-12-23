@@ -91,6 +91,7 @@ One folder `productions/ks3d_<topic>/`: `script.json`, `film.py`, `job.json`, an
 | `studio/storybook2d/mix.py`, `assets/story_music/` | Shared sound standard and tunes |
 | `productions/ks3d_lift_rassi/` | The approved example; copy it for a new film |
 | `.github/workflows/cutaway3d.yml` | "Kabhi Socha 3D · render" |
+| `kabhi-socha/plan.json`, `kabhi-socha/ks_run.py` | Posting slots and order; posting |
 | `.github/workflows/storybook_voice.yml` | "Storybook · voice" |
 
 A film is a list of shots. Each shot builds its scene once and is posed for any time `t`, so frames render in any order on many machines.
@@ -103,9 +104,10 @@ Building blocks in `kit.py`: `box`, `prism`, `lathe`, `cyl`, `ball`, `Tube` (rop
 3. Write `film.py`: one class per shot, with `a` and `b` as start and end.
 4. Set `job.json` to `{"mode": "stills", "frames": "5,50,300"}` and push to a `claude/**` branch. Choose the cut points and the key actions. The sheet lands on branch `render/<film>_stills`.
 5. Fix what is wrong. Then set `{"mode": "film"}` and push once. Film, thumbnail and contact sheet land on branch `render/<film>`.
-6. New captions or sound only: `{"mode": "finish", "from_run": RUN_ID}`, about 3 minutes, within 2 days of the render.
+6. New captions or sound only: `{"mode": "finish", "from_run": RUN_ID}`, about 3 minutes, within 3 days of the render.
+7. To post it: an episode file `kabhi-socha/episodes/<film>.json` with `"film": true`, title, tags and description (copy `ks3d_lift_rassi.json`), and the film's name in `order` in `kabhi-socha/plan.json`. **Once both are on `main`, it is posted publicly in the next free slot.** A slot with no finished film stays empty.
 
-Render only on GitHub, stills included (Rahul's rule). The render workflow never posts anything. The sample's 813 frames took about 75 minutes on 16 runners. Time follows the scene, not the length: simple scenes 22 to 33 s a frame, the long lift shaft 63 to 85 s.
+Render only on GitHub, stills included (Rahul's rule). The render workflow itself posts nothing: it puts the finished film on its branch and in the R2 bucket. The sample's 813 frames took about 75 minutes on 16 runners. Time follows the scene, not the length: simple scenes 22 to 33 s a frame, the long lift shaft 63 to 85 s.
 
 ## 15. Export specifications
 1080×1920, 30 fps, H.264 High, yuv420p, CRF 18, bt709, AAC audio, faststart. Cycles, 12 samples with denoising. `finish.sh` stops if the size, frame count or audio is wrong. The sample measured 1080×1920, 30 fps, 813 frames, 27.1 s, h264 and aac.
@@ -170,7 +172,7 @@ Every topic needs its own objects written in code, which is the main work. The t
 | Effect on reach | UNKNOWN until films are live |
 
 ## 22. Reference videos and source links
-Sample "लिफ्ट की रस्सी टूट जाए तो?": project Library `kabhi-socha/3d-sample/`, and branch `render/ks3d_lift_rassi`. The Notion page holds a smaller 720p copy, because the workspace accepts files up to 5 MB.
+Sample "लिफ्ट की रस्सी टूट जाए तो?": project Library, folder `kabhi-socha/3d-sample/`, and branch `render/ks3d_lift_rassi`. The Notion page holds a smaller 720p copy, because the workspace accepts files up to 5 MB.
 
 ## 23. GitHub source paths
 [`studio/cutaway3d/`](../../studio/cutaway3d/), [`productions/ks3d_lift_rassi/`](../../productions/ks3d_lift_rassi/), [`cutaway3d.yml`](../../.github/workflows/cutaway3d.yml), PR #78.
