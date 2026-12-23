@@ -1,0 +1,30 @@
+"""Kabhi Socha? 3D: what is in the hump: fat, how it empties, the big drink, the water saving nose."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../studio/cutaway3d'))
+from props import *
+F = Film(__file__); w = F.w
+
+CAMEL = '#D9A25C'
+class Camel(Shot):
+    lines = (0, 6)
+    def __init__(self):
+        reset('#FFB84D', '#F2622E', 0.65); box((40, 30, 0.4), (0, 8, -0.2), mat('#F2C46A', 0.8, coat=0), 0); [ball(5, (x, y, -3.4), mat('#E8AE50', 0.8, coat=0), None, (2.2, 1, 1)) for x, y in ((-7, 12), (6, 14))]; ball(1.0, (-2.6, 14, 6.6), mat('#FFF3C0', 0.4, emit=3)); C, D = mat(CAMEL, 0.6, coat=0.1), mat('#A86E30', 0.6)
+        ball(1.25, (0, 0, 2.6), C, None, (1.45, 0.8, 0.85)); self.leg = [Tube([(x, y, 2.4), (x * 1.02, y, 1.3), (x, y, 0.15)], 0.2, C) for x in (-1.15, 1.2) for y in (-0.5, 0.5)]; [ball(0.27, (x, y - 0.05, 0.12), D, None, (1.2, 1.2, 0.5)) for x in (-1.15, 1.2) for y in (-0.5, 0.5)]
+        self.neck = Tube([(0, 0, 0)] * 5, 0.36, C); h = self.head = empty(); ball(0.45, (0, 0, 0), C, h, (1.1, 0.85, 0.9)); ball(0.33, (-0.5, 0, -0.14), C, h, (1.35, 0.9, 0.8)); [ball(0.1, (0.28, s * 0.3, 0.38), D, h, (0.7, 0.6, 1.4)) for s in (-1, 1)]; [ball(0.1, (-0.15, s * 0.33, 0.14), mat('#FFFFFF', 0.2), h) for s in (-1, 1)]; [ball(0.055, (-0.19, s * 0.41, 0.14), mat('#14100E', 0.1), h) for s in (-1, 1)]; Tube([(-0.9, -0.2, -0.26), (-0.6, -0.31, -0.3), (-0.3, -0.3, -0.22)], 0.025, mat('#7A3F20', 0.5), h); ball(0.05, (-0.88, -0.16, -0.05), mat('#7A3F20', 0.5), h)
+        Tube([(1.75, 0, 2.7), (2.1, 0, 2.3), (2.15, 0, 1.6)], 0.07, D); HUMP = dome(1.0, 90, 180); hp = self.hump = empty((0.05, 0, 3.2)); ring = [(0.0, -0.3), (1.02, -0.3), (0.98, 0.1), (0.82, 0.6), (0.5, 1.0), (0.2, 1.17), (0.0, 1.2)]
+        cut_lathe(ring, (0, 0, 0), C, C, parent=hp, a0=0, a1=180); self.fat = move(cut_lathe([(r * 0.88, z * 0.92) for r, z in ring], (0, -0.02, 0), mat('#FFE9A8', 0.4), mat('#FFE9A8', 0.35, coat=0.6), parent=hp)); rn = random.Random(2)
+        for i in range(40): a, r = rn.uniform(0, PI), rn.uniform(0, 0.8); x, z = r * math.cos(a), r * math.sin(a) * 1.1 - 0.12; ball(rn.uniform(0.09, 0.15), (x * (1 - 0.25 * max(0, z)), -0.03, z), mat('#FFF6D0', 0.3, coat=0.7), self.fat, (1, 0.5, 1), 14)
+        self.cap = cut_lathe(ring, (0, 0, 0), C, C, parent=hp, a0=180, a1=360); move(self.cap); self.drop = empty(); W = mat('#2EA8FF', 0.06, coat=1.0); lathe(smooth_pts([(0.0, -0.4), (0.33, -0.22), (0.36, 0.05), (0.15, 0.45), (0.0, 0.75)], 5), (0, 0, 0), W, self.drop); self.x = [move(box((1.7, 0.12, 0.2), (0, 0, 0), mat('#FF2A3A', 0.3, emit=1.0), 0.04, self.drop, (0, s * 0.75, 0))) for s in (-1, 1)]; [setattr(o.location, 'y', -0.5) for o in self.x]
+        self.en = Dots(20, 0.09, mat('#FF8A1E', 0.3, emit=3), seg=12); T = steel('#B9C4D0'); self.tr = empty(); box((2.2, 1.3, 0.12), (0, 0, 0.1), T, 0.03, self.tr); [box((0.1, 1.3, 1.0), (s * 1.08, 0, 0.55), T, 0.03, self.tr) for s in (-1, 1)]; box((2.2, 0.1, 1.0), (0, 0.62, 0.55), T, 0.03, self.tr); self.wat = move(box((2.06, 1.18, 1.0), (0, -0.02, 0.5), W, 0.02, self.tr)); self.vap = Dots(22, 0.075, mat('#4FC3FF', 0.15, coat=1, emit=0.5), seg=12)
+        self.tif = empty(); [cyl(0.55, 0.34, (0, 0, 0.36 * i), steel('#E9EEF5', 0.15), self.tif, bevel=0.05) for i in range(3)]; Tube([(-0.62, 0, 0), (-0.62, 0, 1.0), (0, 0, 1.25), (0.62, 0, 1.0), (0.62, 0, 0)], 0.05, mat(CORAL, 0.3), self.tif, False); self.cam = camera(50); area((-5, -8, 9), (0, 0, 2.5), 1900, 3.5, '#FFF0D8'); area((7, -4, 5), (0, 0, 2.5), 700, 3, '#FFB080')
+    def pose(self, t):
+        c = self.F.cut; no, cu, fl, dr, br = w(0, 'नहीं'), w(1, 'काटकर'), w(3, 'लुढ़क'), c[4], c[5]; far = (0, 0, -40)
+        o = ease(t, cu, cu + 0.5) * (1 - ease(t, dr - 0.1, dr)); self.cap.location = (0, -2.5 * o, 1.6 * o); show(self.cap, 1 - o); use = ease(t, c[2], fl) * (t < dr); lean = ease(t, fl - 0.1, fl + 0.4) * (t < dr); self.hump.scale = (1 - 0.18 * use, 1, 1 - 0.38 * use); self.hump.rotation_euler = (0, 0.75 * lean + 0.06 * ring(t, fl + 0.3, 2, 4), 0); self.fat.scale = (1 - 0.35 * use,) * 3
+        self.drop.location = (0.05, -1.45, 3.75) if t < c[1] else far; show(self.drop, spring(t, w(0, 'पानी') - 0.3, 2, 6)); [show(q, spring(t, no - 0.05, 2.4, 7)) for q in self.x]
+        for i in range(20): q = (t * 0.8 + i / 20) % 1; a = i * 2.4; self.en.put(i, (0.05 + (0.3 + 1.6 * q) * math.cos(a), -1.05, 3.3 - 1.1 * q + 0.25 * math.sin(a)) if c[2] < t < dr else None, 1.1 * math.sin(PI * q))
+        dn = ease(t, dr, dr + 0.35) * (1 - ease(t, br - 0.15, br)); hd = vlerp((-2.55, 0, 4.55), (-3.0, 0, 1.45), dn); hd.z += 0.05 * math.sin(t * 2) + 0.05 * dn * math.sin(t * 16); self.head.location = hd; self.head.rotation_euler = (0, -0.75 * dn, 0); self.neck.set([(-1.2, 0, 2.7), (-1.9, 0, lerp(2.5, 2.35, dn)), (-2.4, 0, lerp(3.0, 2.35, dn)), (lerp(-2.5, -2.75, dn), 0, lerp(3.8, 2.1, dn)), tuple(hd + Vector((0.12, 0, 0)))])
+        lv = 1 - 0.85 * ease(t, dr + 0.5, br - 0.3); self.tr.location = (-3.35, 0, 0) if dr - 0.05 <= t < br else far; self.wat.scale = (1, 1, max(0.05, lv)); self.wat.location = (0, -0.02, 0.12 + 0.45 * lv)
+        for i in range(22): q = (t * 0.55 + i / 22) % 1; r = self.vap.r[i]; k = 1 - abs(2 * q - 1); u = 1 if q < 0.5 else -1; self.vap.put(i, (hd.x - 0.85 - 1.3 * k, -0.45 - 0.1 * r[0], hd.z - 0.12 + u * 0.28 * math.sin(PI * k) + 0.25 * (r[1] - 0.5) * k) if br < t < c[6] else None, 1.3 * (0.4 + 0.6 * k))
+        self.tif.location = (0.05, -0.0, 4.55) if t > w(6, 'टिफिन') - 0.1 else far; show(self.tif, spring(t, w(6, 'टिफिन') - 0.1, 2.2, 6))
+        self.look(t, (0, (1.0, -13.5, 3.8), (-0.5, 0, 2.9)), (c[1], (0.3, -9.5, 3.8), (-0.1, 0, 3.1)), (cu + 0.6, (0.3, -5.8, 4.0), (0.05, 0, 3.45)), (c[3], (0.5, -6.4, 4.0), (0.05, 0, 3.4)), (dr, (0.2, -6.8, 3.9), (0.1, 0, 3.3)), (dr + 0.05, (-2.2, -8.5, 2.6), (-2.6, 0, 1.6)), (br, (-2.6, -7.8, 2.4), (-2.7, 0, 1.7)), (br + 0.05, (-3.3, -6.4, 4.7), (-3.0, 0, 4.3)), (c[6], (-3.4, -5.6, 4.6), (-3.2, 0, 4.3)), (c[6] + 0.05, (0.6, -12.5, 4.0), (-0.4, 0, 3.1)), (self.b, (0.1, -11.5, 3.9), (-0.4, 0, 3.2)))
+
+F.play([Camel])
