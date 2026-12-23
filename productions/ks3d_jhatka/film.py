@@ -6,7 +6,7 @@ F = Film(__file__); w = F.w
 def minus(parent=None):
     e = empty((0, 0, -50), parent); ball(0.1, (0, 0, 0), mat('#2EA8FF', 0.2, coat=0.9, emit=0.9), e, seg=18); box((0.1, 0.03, 0.028), (0, -0.1, 0), mat('#FFFFFF', 0.3, emit=2), 0.006, e); return e
 class Door(Shot):
-    lines = (0, 1)
+    lines, wide = (0, 1), 1.4
     def __init__(self):
         reset('#7A3FA0', '#24104A', 0.5); room('#6A3FB8', '#D8502E', 0, 2.2); box((2.3, 0.2, 4.7), (1.35, 1.95, 2.35), mat('#F2A33A', 0.4, coat=0.5), 0.04); [box((1.5, 0.08, 1.5), (1.35, 1.83, z), mat('#E08A20', 0.4, coat=0.5), 0.06) for z in (1.15, 3.35)]; cyl(0.2, 0.08, (0.52, 1.8, 2.2), steel(), axis='Y'); self.knob = (0.52, 1.5, 2.2); ball(0.2, self.knob, mat('#FFD23A', 0.12, 1.0, 0.0)); cyl(0.07, 0.3, (0.52, 1.7, 2.2), steel(), axis='Y')
         self.p = Person(None, -0.75, 0.9, 1.95, top='#E8368F', style='plait', hair='#17120F'); self.b1 = [Bolt(0.035), Bolt(0.02), Bolt(0.02)]; self.fl = bulb_light((0.3, 1.2, 2.2), 1, '#A8D0FF', 0.2); self.ch = [minus() for _ in range(18)]; self.hr = [Tube([(0, 0, 0)] * 3, 0.018, mat('#17120F', 0.4), self.p.head) for _ in range(14)]; self.cam = camera(50); studio((0, 0, 2), 0.8)
@@ -40,7 +40,7 @@ class Carpet(Shot):
         self.look(t, (c[2], (0.5, -6.4, 1.9), (0, 0, 1.0)), (c[2] + 2, (0.1, -5.6, 1.6), (0, 0, 1.15)), (c[3], (-0.3, -6.0, 1.8), (0, 0, 1.6)), (self.b, (-0.2, -6.6, 2.0), (0, 0, 1.8)))
 
 class Spark(Shot):
-    lines = (4, 5)
+    lines, wide = (4, 5), 1.4
     def __init__(self):
         reset('#1A2A80', '#070A24', 0.35); box((14, 0.4, 14), (0, 2.6, 0), mat('#C4601E', 0.5, coat=0.4), 0); ball(1.0, (-1.55, 0.2, 0), mat('#FFD23A', 0.1, 1.0, 0.0)); cyl(0.35, 2.2, (-1.55, 1.4, 0), steel(), axis='Y'); self.f = Finger(None, 1.05); self.ch = [minus() for _ in range(26)]; rn = random.Random(7); self.rn = [[rn.random() for _ in range(3)] for _ in range(26)]; self.b1 = [Bolt(0.05), Bolt(0.028), Bolt(0.028), Bolt(0.02, '#FFFFFF')]; self.l = bulb_light((-0.2, -0.6, 0.1), 1, '#A8D0FF', 0.15); self.cam = camera(50); studio((0, 0, 0), 0.55)
     def pose(self, t):

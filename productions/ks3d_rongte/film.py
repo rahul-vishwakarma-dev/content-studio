@@ -6,11 +6,11 @@ F = Film(__file__); w = F.w
 class Fright(Shot):
     lines = (0, 0)
     def __init__(self):
-        reset('#1F3FA8', '#0A0F33', 0.3); room('#24409A', '#3A2A6A', 0, 3, '#5A6FC8'); self.p = Person(None, 0, 0, 2.1, skin='#D99A6B', top='#FFC928', style='short'); self.h = [Tube([(0, 0, 0)] * 3, 0.016, mat('#17120F', 0.4), self.p.head) for _ in range(26)]; self.g = empty((0, 2.7, 0)); K = mat('#0B1030', 0.9, coat=0); slab([(-1.3, 0), (-1.5, 1.8), (-1.0, 3.4), (0, 4.1), (1.0, 3.4), (1.5, 1.8), (1.3, 0)], 0.1, (0, 0, 0), K, 0.02, self.g); [ball(0.2, (s * 0.42, -0.08, 3.1), mat('#FF3A2A', 0.3, emit=1.6), self.g, (1.3, 0.3, 0.8)) for s in (-1, 1)]; [slab([(s * 1.2, 1.8), (s * 1.9, 2.8), (s * 1.6, 3.6), (s * 2.1, 3.9), (s * 2.4, 2.7), (s * 1.5, 1.2)], 0.1, (0, 0, 0), K, 0.02, self.g) for s in (-1, 1)]; self.cam = camera(50); studio((0, 0, 1.8), 0.7); area((0, -4, 1), (0, 0, 2.4), 160, 2, '#8FB4FF')
+        reset('#1F3FA8', '#0A0F33', 0.3); room('#24409A', '#3A2A6A', 0, 3, '#5A6FC8'); self.p = Person(None, 0, 0, 2.1, skin='#D99A6B', top='#FFC928', style='short'); self.h = [Tube([(0, 0, 0)] * 3, 0.013, mat('#17120F', 0.4), self.p.head) for _ in range(26)]; self.g = empty((0, 2.7, 0)); K = mat('#0B1030', 0.9, coat=0); slab([(-1.3, 0), (-1.5, 1.8), (-1.0, 3.4), (0, 4.1), (1.0, 3.4), (1.5, 1.8), (1.3, 0)], 0.1, (0, 0, 0), K, 0.02, self.g); [ball(0.2, (s * 0.42, -0.08, 3.1), mat('#FF3A2A', 0.3, emit=1.6), self.g, (1.3, 0.3, 0.8)) for s in (-1, 1)]; [slab([(s * 1.2, 1.8), (s * 1.9, 2.8), (s * 1.6, 3.6), (s * 2.1, 3.9), (s * 2.4, 2.7), (s * 1.5, 1.2)], 0.1, (0, 0, 0), K, 0.02, self.g) for s in (-1, 1)]; self.cam = camera(50); studio((0, 0, 1.8), 0.7); area((0, -4, 1), (0, 0, 2.4), 160, 2, '#8FB4FF')
     def pose(self, t):
         k = w(0, 'डर'); r = w(0, 'रोंगटे'); f = ease(t, k, k + 0.25); q = ease(t, r - 0.2, r + 0.1); self.p.pose(f, 0.1 * abs(ring(t, k, 3, 4)), (0.1 + 0.55 * f, 0.1 + 0.55 * f), (0.3 * math.sin(t * 3), 0.2), 0.02 * math.sin(t * 40) * f, 0, t); s = ease(t, 0, 0.5); self.g.location = (0, 2.7, -4.2 * (1 - s)); self.g.scale = (1.0 + 0.1 * math.sin(t * 2),) * 3
-        for i, o in enumerate(self.h): a = (i / 25 - 0.5) * 2.7; L = 0.05 + 0.3 * q * (1 + 0.3 * (i % 3)); o.set([(0.21 * math.sin(a), 0.02 - 0.05 * (i % 2), 0.21 * math.cos(a)), ((0.23 + L * 0.5) * math.sin(a), 0.02 - 0.05 * (i % 2), (0.23 + L * 0.5) * math.cos(a)), ((0.23 + L) * math.sin(a) + 0.012 * math.sin(t * 35 + i), 0.02 - 0.05 * (i % 2), (0.23 + L) * math.cos(a))])
-        self.look(t, (0, (0.5, -5.6, 2.5), (0, 0, 2.1)), (r, (0.1, -4.4, 2.6), (0, 0, 2.3)), (self.b, (0.35, -2.6, 1.7), (0.5, 0, 1.9)), shake=0.5 * f)
+        for i, o in enumerate(self.h): a = (i / 25 - 0.5) * 2.7; L = 0.09 + 0.34 * q * (1 + 0.3 * (i % 3)); o.set([(0.21 * math.sin(a), 0.02 - 0.05 * (i % 2), 0.21 * math.cos(a)), ((0.23 + L * 0.5) * math.sin(a), 0.02 - 0.05 * (i % 2), (0.23 + L * 0.5) * math.cos(a)), ((0.23 + L) * math.sin(a) + 0.012 * math.sin(t * 35 + i), 0.02 - 0.05 * (i % 2), (0.23 + L) * math.cos(a))])
+        self.look(t, (0, (0.5, -5.6, 2.5), (0, 0, 2.1)), (r, (0.1, -4.4, 2.6), (0, 0, 2.3)), (self.b, (0.2, -4.0, 2.5), (0.05, 0, 2.35)), shake=0.5 * f)
 
 class Root(Shot):
     lines = (1, 2)
@@ -30,7 +30,7 @@ class Root(Shot):
         n = w(1, 'त्वचा'); self.look(t, (self.a, (0.3, -9.0, 2.6), (0, -0.8, 0.6)), (w(1, 'हर'), (0.1, -6.6, 0.6), (0, -0.8, -0.2)), (m, (0.25, -3.9, -0.3), (0.12, -0.8, -0.62)), (c, (0.2, -4.0, -0.2), (0.12, -0.8, -0.55)), (s, (0.1, -5.2, 0.3), (0.05, -0.8, 0.05)), (self.b, (-0.1, -5.6, 0.5), (0.05, -0.8, 0.2)), shake=0.8 * math.exp(-4 * max(0, t - s)) * (t > s))
 
 class Cat(Shot):
-    lines = (3, 4)
+    lines, wide = (3, 4), 1.4
     def __init__(self):
         reset('#7A3FA0', '#24104A', 0.6); room('#6A4FC8', '#D8502E', 0, 3.4); self.c = Quad(None, 'cat', '#F2902A', 1.45, fur=170); self.d = Quad(None, 'dog', '#8A5A34', 1.25); self.sn = Dots(50, 0.05, mat('#FFFFFF', 0.4, emit=0.6)); self.ht = Dots(26, 0.07, mat('#FF8A2A', 0.3, emit=1.6)); self.cam = camera(50); studio((0, 0, 1.2), 1)
     def pose(self, t):

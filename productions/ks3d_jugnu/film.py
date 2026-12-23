@@ -28,7 +28,7 @@ class Night(Shot):
         self.look(t, (0, (0.8, -7.4, 2.9), (0, 0, 2.5)), (self.b, (0.2, -4.6, 2.7), (0.1, 0, 2.6)))
 
 class Inside(Shot):
-    lines = (1, 3)
+    lines, wide = (1, 3), 1.25
     def __init__(self):
         reset('#12806A', '#06263A', 0.5); self.b_ = Bug(None, True); s = self.s = empty((0.55, 0, 0)); D = mat('#5A3A2A', 0.3, coat=0.8); ring_ = smooth_pts([(0.0, -1.1), (0.55, -0.95), (0.95, -0.35), (0.98, 0.3), (0.7, 0.95), (0.0, 1.2)], 5); shell(ring_, 0.1, (1.0, 0, -0.1), D, mat('#FFB84D', 0.4), parent=s, scale=(1.25, 1, 1)); self.core = [move(cut_lathe([(r * 0.88, z * 0.89) for r, z in ring_], (1.0, 0.01, -0.1), m, m, parent=s, scale=(1.25, 1, 1))) for m in (mat('#5A6A2A', 0.5), mat('#B8F03A', 0.4, emit=1.8))]
         self.lu = Dots(26, 0.085, mat('#E8FF7A', 0.2, coat=0.8, emit=0.9), s, seg=14); self.o2 = Dots(20, 0.07, mat('#4FC3FF', 0.2, coat=0.8, emit=1.6), s, seg=12); T = mat('#CFE9F5', 0.3, coat=0.6); self.tubes = [[(-0.1 + 0.55 * i, -0.12, -1.75), (0.1 + 0.55 * i, -0.12, -0.95), (0.3 + 0.45 * i, -0.12, -0.35), (0.35 + 0.45 * i, -0.12, 0.25)] for i in range(4)]; [Tube(p, 0.05, T, s) for p in self.tubes]; self.fl = Dots(18, 0.06, mat('#F6FFB0', 0.2, emit=12), s, seg=10); self.l = bulb_light((1.5, -1.2, 0), 1, '#C8FF4A', 0.4)
@@ -43,7 +43,7 @@ class Inside(Shot):
         self.look(t, (c[1], (0.4, -8.4, 0.6), (0.2, 0, 0)), (w(1, 'रसायन'), (1.4, -5.2, 0.3), (1.35, 0, -0.1)), (c[2], (1.5, -4.6, 0.2), (1.45, 0, -0.15)), (li, (1.5, -5.0, 0.1), (1.45, 0, -0.35)), (c[3], (1.5, -5.4, 0.3), (1.45, 0, -0.1)), (c[3] + 0.5, (1.1, -7.4, 1.0), (1.0, 0, 0.9)), (self.b, (1.2, -7.0, 0.9), (1.05, 0, 0.8)))
 
 class Signal(Shot):
-    lines = (4, 6)
+    lines, wide = (4, 6), 1.5
     def __init__(self):
         reset('#3A1F7A', '#0A0620', 0.4); grass(); self.m, self.f = Bug(), Bug(); self.f.e.scale = (1.25,) * 3; self.ho = [move(o) for o in (Tube([(-0.0, 0, 0), (0, 0, 0.001)], 0.01, mat(CORAL)).o,)]; R = mat('#FF3A6A', 0.25, coat=0.9, emit=0.6); h = self.h = empty(); [ball(0.24, (s * 0.17, 0, 0.12), R, h) for s in (-1, 1)]; o = box((0.42, 0.3, 0.42), (0, 0, 0), R, 0.09, h); o.rotation_euler = (0, PI / 4, 0); self.wv = [move(hoop((0, 0, 0), mat('#C8FF4A', 0.3, emit=3), None, 'Y')) for _ in range(3)]; T = mat('#FFFFFF', 0.3); self.jaw = [empty() for _ in (0, 1)]; [Tube([(0, 0, 0), (-0.3, 0, s * 0.22), (-0.62, 0, s * 0.05)], 0.06, T, q) for q, s in zip(self.jaw, (1, -1))]
         self.l = [bulb_light((0, 0, 0), 50, '#C8FF4A', 0.3) for _ in (0, 1)]; self.cam = camera(50); studio((0, 0, 2), 0.45)

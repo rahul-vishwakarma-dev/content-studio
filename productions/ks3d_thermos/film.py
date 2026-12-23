@@ -52,11 +52,11 @@ class Cut(Shot):
 class Dewar(Shot):
     lines = (6, 6)
     def __init__(self):
-        reset('#3C2A9A', '#1A1145', 0.5); room('#3B2A9A', '#5A3420', 0, 3, '#8F7BE8'); table(1.0, '#C47A3A', -0.6); self.p = Person(None, 0, 1.6, 1.75, skin='#E2A980', top='#F4F7FA', legs='#3A3F55', hair='#D8D8DE', style='beard')
+        reset('#3C2A9A', '#1A1145', 0.5); room('#3B2A9A', '#5A3420', 0, 3, '#8F7BE8'); table(1.0, '#C47A3A', -0.6); self.p = Person(None, -0.3, 1.6, 1.75, skin='#E2A980', top='#F4F7FA', legs='#3A3F55', hair='#D8D8DE', style='beard')
         for i, (x, col, h) in enumerate(((-1.45, '#2EA8FF', 0.8), (-1.0, '#21B35B', 0.55), (1.45, '#E8368F', 0.7))): lathe([(0.0, 0), (0.24, 0), (0.24, 0.12), (0.1, h * 0.7), (0.1, h), (0.12, h)], (x, -0.3, 1.0), mat(col, 0.12, coat=1.0), None)
-        self.f, _ = flask(); self.f.scale = (0.33,) * 3; self.f.location = (0.55, -0.8, 1.67); self.sign = empty((0, -1.0, 3.75)); box((2.9, 0.16, 0.8), (0, 0, 0), mat('#E0202A', 0.3, coat=0.8), 0.12, self.sign); text('THERMOS', 0.5, (0, -0.1, 0), mat('#FFFFFF', 0.3, emit=0.6), self.sign); self.cam = camera(50); studio((0, 0, 2.2), 1.0)
+        self.f, _ = flask(); self.f.scale = (0.33,) * 3; self.f.location = (1.0, -0.8, 1.67); self.sign = empty((0, -1.0, 3.75)); box((2.9, 0.16, 0.8), (0, 0, 0), mat('#E0202A', 0.3, coat=0.8), 0.12, self.sign); text('THERMOS', 0.5, (0, -0.1, 0), mat('#FFFFFF', 0.3, emit=0.6), self.sign); self.cam = camera(50); studio((0, 0, 2.2), 1.0)
     def pose(self, t):
         n, th = w(6, 'नहीं'), w(6, 'थर्मस'); sad = ease(t, n, n + 0.3); self.p.pose(0.1 + 0.4 * ease(t, th, th + 0.3), 0, (0.2, 0.5 + 0.2 * math.sin(t * 5) * (1 - sad)), (0.4 * (1 - sad), 0.6 * ease(t, th, th + 0.3)), 0, 0.12 * sad * math.sin(t * 7) * (t < th), t, 1 - sad)
-        k = spring(t, th, 2.2, 6); show(self.sign, k); self.sign.location = (0, -1.0, 3.95 + 0.4 * (1 - min(1, k))); self.f.rotation_euler = (0, 0, t); self.look(t, (self.a, (0.5, -8.0, 2.8), (0.1, 0, 2.2)), (th, (0.1, -7.0, 2.6), (0.05, 0, 2.3)), (self.b, (0, -7.8, 2.8), (0, 0, 2.6)))
+        k = spring(t, th, 2.2, 6); show(self.sign, k); self.sign.location = (0, -0.4, 3.35 + 0.4 * (1 - min(1, k))); self.f.rotation_euler = (0, 0, t); self.look(t, (self.a, (0.5, -8.0, 2.8), (0.1, 0, 2.2)), (th, (0.1, -7.0, 2.6), (0.05, 0, 2.3)), (self.b, (0, -7.8, 2.8), (0, 0, 2.6)))
 
 F.play([Morning, Cut, Dewar])

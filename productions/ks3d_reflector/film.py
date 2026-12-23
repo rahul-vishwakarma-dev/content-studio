@@ -7,17 +7,17 @@ def beam(parent=None, n=1): return Tube([(0, 0, 0), (0, 0, 0.1)], 0.05, mat('#FF
 class Road(Shot):
     lines = (0, 1)
     def __init__(self):
-        reset('#1A2458', '#05070F', 0.16); box((9, 90, 0.2), (0, 40, -0.1), mat('#23283A', 0.75, coat=0.1), 0); [box((40, 90, 0.18), (s * 24.4, 40, -0.16), mat('#123A2A', 0.9, coat=0), 0) for s in (-1, 1)]; [box((0.16, 90, 0.02), (s * 4.0, 40, 0.012), mat('#F4F7FA', 0.5), 0) for s in (-1, 1)]; [box((0.16, 2.2, 0.02), (0, 1.5 + 5 * i, 0.012), mat('#F4F7FA', 0.5), 0) for i in range(16)]
+        reset('#1A2458', '#05070F', 0.3); box((9, 90, 0.2), (0, 40, -0.1), mat('#23283A', 0.75, coat=0.1), 0); [box((40, 90, 0.18), (s * 24.4, 40, -0.3), mat('#123A2A', 0.9, coat=0), 0) for s in (-1, 1)]; [box((0.16, 90, 0.02), (s * 4.0, 40, 0.012), mat('#F4F7FA', 0.5), 0) for s in (-1, 1)]; [box((0.16, 2.2, 0.02), (0, 1.5 + 5 * i, 0.012), mat('#F4F7FA', 0.5), 0) for i in range(16)]
         self.s = []
         for i in range(16):
-            e = empty((0, 4.1 + 5 * i, 0)); box((0.5, 0.5, 0.09), (0, 0, 0.04), mat('#5A6478', 0.4, 0.6), 0.03, e); box((0.3, 0.3, 0.12), (0, 0, 0.12), mat('#F4F7FA', 0.5), 0.04, e); g = move(empty((0, -0.16, 0.13), e)); [ball(0.055, (s * 0.075, 0, 0), mat('#FFF3B0', 0.2, emit=22), g, seg=12) for s in (-1, 1)]; self.s.append(g)
-        self.moon = ball(1.4, (-5, 70, 21), mat('#FFF8E0', 0.4, emit=2)); self.l = [area((x, -6, 1.6), (x * 0.4, 14, 0), 900, 0.6, '#FFE9B8') for x in (-1.0, 1.0)]; [move(o) for o in self.l]; self.bulb = empty(); B = mat('#FFF2C0', 0.1, coat=1, emit=1.6); ball(0.42, (0, 0, 0.3), B, self.bulb); cyl(0.2, 0.36, (0, 0, -0.2), steel(), self.bulb); self.x = [move(box((1.5, 0.1, 0.16), (0, -0.5, 0.15), mat('#FF2A3A', 0.3, emit=1.5), 0.03, self.bulb, (0, s * 0.78, 0))) for s in (-1, 1)]; self.cam = camera(50)
+            e = empty((0, 4.1 + 5 * i, 0)); box((0.5, 0.5, 0.09), (0, 0, 0.04), mat('#5A6478', 0.4, 0.6), 0.03, e); box((0.3, 0.3, 0.12), (0, 0, 0.12), mat('#F4F7FA', 0.5), 0.04, e); g = move(empty((0, -0.16, 0.13), e)); [ball(0.075, (s * 0.085, 0, 0), mat('#FFF7D0', 0.2, emit=22), g, seg=12) for s in (-1, 1)]; self.s.append(g)
+        self.moon = ball(1.4, (-5, 70, 21), mat('#FFF8E0', 0.4, emit=2)); self.l = [area((x, -6, 1.6), (x * 0.4, 14, 0), 900, 0.6, '#FFE9B8') for x in (-1.0, 1.0)]; [move(o) for o in self.l]; self.bulb = empty(); B = mat('#FFF2C0', 0.1, coat=1, emit=1.6); ball(0.42, (0, 0, 0.3), B, self.bulb); cyl(0.2, 0.36, (0, 0, -0.2), steel(), self.bulb); self.x = [move(box((1.5, 0.1, 0.3), (0, -0.5, 0.15), mat('#FF2A3A', 0.3, emit=1.5), 0.03, self.bulb, (0, s * 0.78, 0))) for s in (-1, 1)]; self.cam = camera(50)
     def pose(self, t):
         z = 5.5 * t if t < self.F.cut[1] or self.lines[0] else 5.5 * self.F.cut[1] + 1.2 * (t - self.F.cut[1]); q = w(0, 'बल्ब'); y = z % 5.0
-        for i, g in enumerate(self.s): show(g, clamp(1.6 - 0.055 * (5 * i + 4 - y)) * (0.92 + 0.08 * math.sin(t * 9 + i)) * (1.25))
-        k = spring(t, q, 2.2, 6) if self.lines[0] == 0 else 0; self.bulb.location = (0, y + 1.6, 2.5); show(self.bulb, k); [show(o, spring(t, self.F.cut[1] + 0.25, 2.4, 7)) for o in self.x]
+        for i, g in enumerate(self.s): show(g, clamp(1.6 - 0.055 * (5 * i + 4 - y)) * (0.92 + 0.08 * math.sin(t * 9 + i)) * 1.5)
+        k = spring(t, q, 2.2, 6) if self.lines[0] == 0 else 0; self.bulb.location = (0.1, y + 1.6, 1.95); show(self.bulb, k); [show(o, spring(t, self.F.cut[1] + 0.25, 2.4, 7)) for o in self.x]
         for l, x in zip(self.l, (-1, 1)): aim(l, (x, y - 6.0, 1.6), (x * 0.4, y + 14, 0))
-        aim(self.cam, (0.75, y - 4.2, 1.55), (0.05, y + 4.0, 0.85))
+        aim(self.cam, (0.75, y - 3.6, 2.3), (0.05, y + 4.0, 0.35))
 
 class Stud(Shot):
     lines = (2, 5)

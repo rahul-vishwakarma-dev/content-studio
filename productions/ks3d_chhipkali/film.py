@@ -18,7 +18,7 @@ class Gecko:
         for i, (x, s, l, f) in enumerate(self.leg): ph = t * 14 + (0 if (x > 0) == (s > 0) else PI); dx = 0.3 * math.sin(ph) * run; up = 0.18 * max(0, math.cos(ph)) * run; p = (x * 1.15 + dx, s * 0.95, up); f.location = p; l.set([(x * 0.8, s * 0.25, 0.42), (x * 1.05 + dx * 0.4, s * 0.62, 0.5), (p[0], p[1], up + 0.08)])
 
 class Ceiling(Shot):
-    lines = (0, 0)
+    lines, wide = (0, 0), 1.55
     def __init__(self):
         reset('#12B5B0', '#0A4A6E', 0.6); box((24, 12, 0.3), (0, 2, 4.15), mat('#FFF3DC', 0.55), 0); box((24, 0.2, 12), (0, 4.5, -2), mat('#FF8A5A', 0.6), 0); box((24, 0.2, 0.4), (0, 4.3, 3.8), mat('#FFFFFF', 0.5), 0.04); self.g = Gecko(); self.g.e.rotation_euler = (PI, 0, 0); self.f = empty((1.9, 2, 2.3)); cyl(0.05, 1.8, (0, 0, 0.9), steel(), self.f); cyl(0.3, 0.25, (0, 0, 0), mat('#7A3F20', 0.4), self.f); self.bl = empty((0, 0, 0), self.f); [box((1.5, 0.3, 0.05), (0.95 * math.cos(a), 0.95 * math.sin(a), 0), mat('#8A4B22', 0.4), 0.03, self.bl, (0, 0, a)) for a in (0, PI * 2 / 3, PI * 4 / 3)]
         self.cam = camera(50); studio((0, 0, 1), 1.0); area((0, -4, -2), (0, 0, 4), 350, 4)

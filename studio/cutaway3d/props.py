@@ -28,7 +28,7 @@ class Film:
             render_frame(now, t, os.path.abspath(f'{out_}/{f:04d}.jpg'), blur); print('FRAME', f, S.__name__, f'{time.time() - t0:.1f}s', flush=True)
 
 class Shot:
-    lines, wide = (0, 0), 1.15      # wide: every camera distance times this
+    lines, wide = (0, 0), 1.25      # wide: every camera distance times this
     def look(self, t, *keys, shake=0.0, low=0.045):
         """Camera through keys (second, position, target), eased. `low` lifts the subject above the captions."""
         k = [q for q in keys if q[0] <= t]; i = max(0, len(k) - 1); a = keys[i]; b = keys[min(i + 1, len(keys) - 1)]
@@ -207,7 +207,7 @@ def tyre(parent=None, color='#1B1C22', r=1.0, wide=0.62, rim=True, a0=0, a1=360,
     for i in range(30):
         a = math.radians(a0) + math.radians(a1 - a0) * (i + 0.5) / 30
         for s in (-1, 0, 1): box((r * 0.07, r * 0.15, h * 0.5), (r * 1.0 * math.cos(a + 0.05 * s), r * 1.0 * math.sin(a + 0.05 * s), s * h * 0.62), M, r * 0.015, g, (0, 0, a))
-    if rim: S = steel('#DDE4EE', 0.25); lathe([(r * 0.62, -h * 0.75), (r * 0.64, -h * 0.7), (r * 0.6, -h * 0.4), (r * 0.6, h * 0.7)], (0, 0, 0), S, g); cyl(r * 0.16, h * 1.2, (0, 0, 0), S, g); [box((r * 0.46, r * 0.13, h * 0.5), (r * 0.36 * math.cos(q), r * 0.36 * math.sin(q), h * 0.2), S, r * 0.03, g, (0, 0, q)) for q in (2 * PI * i / 5 for i in range(5))]
+    if rim: S = steel('#DDE4EE', 0.25); cut_lathe([(r * 0.62, -h * 0.75), (r * 0.65, -h * 0.7), (r * 0.63, h * 0.7), (r * 0.57, h * 0.7), (r * 0.57, -h * 0.5)], (0, 0, 0), S, S, a1=359.99, parent=g); cyl(r * 0.58, 0.03, (0, 0, h * 0.5), mat('#3A3C48', 0.5), g); cyl(r * 0.16, h * 1.2, (0, 0, 0), S, g); [box((r * 0.46, r * 0.13, h * 0.5), (r * 0.36 * math.cos(q), r * 0.36 * math.sin(q), h * 0.2), S, r * 0.03, g, (0, 0, q)) for q in (2 * PI * i / 5 for i in range(5))]
     return e, M
 
 class Quad:

@@ -17,7 +17,7 @@ class Man(Shot):
         self.look(t, (self.a, (0.5, -5.8, 2.9), (0, 0, 2.3)), (q if not end else self.b, (0, -4.6, 2.8), (0, 0, 2.45)), (self.b + 0.01, (0.1, -4.2, 2.8), (0, 0, 2.5)), shake=0.5 * f)
 
 class Inside(Shot):
-    lines = (2, 5)
+    lines, wide = (2, 5), 1.25
     def __init__(self):
         reset('#3C2A9A', '#140C3A', 0.6); self.B = Bust(None, False); self.k = kulfi(None, 0.55); self.v = [Tube([(0, 0, 0)] * 4, 0.03, mat('#FF2A3A', 0.3, coat=0.7, emit=0.5)) for _ in range(3)]; self.ice = Dots(16, 0.05, mat('#9FEFFF', 0.1, coat=1, emit=1.8), seg=10); N = mat('#FFE23A', 0.3, emit=1.4); self.n1 = [(-0.45, -0.24, -0.14), (-0.1, -0.24, -0.06), (0.25, -0.24, -0.05), (0.42, -0.26, 0.15), (0.3, -0.28, 0.4)]; self.n2 = [(-0.72, -0.24, 0.62), (-0.35, -0.26, 0.42), (0.1, -0.26, 0.12), (0.36, -0.26, 0.1), (0.3, -0.28, 0.4)]; Tube(self.n1, 0.03, N); self.t2 = Tube(self.n2, 0.03, N)
         self.sig = Dots(8, 0.075, mat('#FF5A1F', 0.3, emit=6)); self.sg2 = Dots(6, 0.075, mat('#FF2A3A', 0.3, emit=6)); self.fh = [move(hoop((-0.78, -0.3, 0.6), mat('#FF2A3A', 0.3, emit=4), None, 'Y')) for _ in range(3)]; self.cam = camera(50); studio((0, 0, 0), 0.9)
@@ -34,5 +34,5 @@ class Inside(Shot):
         s = 1 + 0.04 * math.sin(t * 10) * (t > w(3, 'दिमाग')) + 0.12 * ring(t, fo, 3, 4); self.B.brain.scale = (s, 1, s); k = ease(t, tg - 0.3, tg); self.B.tongue.set([(-0.02, -0.16, -0.52), (-0.25, -0.18, lerp(-0.40, -0.32, k)), (-0.45, -0.18, lerp(-0.40, -0.2, k)), (-0.62, -0.18, lerp(-0.42, -0.23, k))]); self.B.pupil.location.z = 0.18 + 0.04 * (t > c[4])
         self.look(t, (c[2], (-0.4, -6.2, 0.2), (-0.25, 0, 0.0)), (sq, (-0.4, -3.4, 0.0), (-0.42, 0, -0.12)), (c[3], (-0.35, -3.2, 0.0), (-0.38, 0, -0.1)), (c[3] + 0.8, (0, -4.6, 0.3), (-0.05, 0, 0.1)), (c[4], (-0.1, -4.6, 0.3), (-0.1, 0, 0.12)), (fo, (-0.3, -4.2, 0.4), (-0.25, 0, 0.25)), (c[5], (-0.3, -4.6, 0.3), (-0.2, 0, 0.12)), (tg, (-0.4, -3.4, 0.0), (-0.35, 0, -0.15)), (self.b, (-0.35, -3.8, 0.1), (-0.3, 0, -0.05)))
 
-class End(Man): lines = (6, 6)
+class End(Man): lines, wide = (6, 6), 1.5
 F.play([Man, Inside, End])

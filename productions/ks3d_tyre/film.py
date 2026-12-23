@@ -8,11 +8,11 @@ class Milk(Shot):
     lines = (0, 0)
     def __init__(self):
         reset('#1FA36B', '#0B3F45', 0.65); room('#25B07A', '#8A5A2E', 0, 5, '#1FA36B'); T = mat('#8A5A34', 0.8, coat=0); cyl(0.62, 9, (-1.05, 1.2, 3), T); [Tube([(-1.05 - 0.6 * math.cos(a), 1.2 - 0.6 * math.sin(a), 2.95 - 0.45 * (a / PI)) for a in (PI * j / 10 for j in range(11))], 0.035, mat('#F6E3C0', 0.5)) for _ in 'a']
-        lathe([(0.001, 0), (0.3, 0), (0.42, 0.5), (0.38, 0.5), (0.28, 0.06), (0.001, 0.05)], (-0.95, 0.15, 1.35), mat('#FFC928', 0.3, coat=0.7)); self.milk = move(cyl(0.36, 0.05, (-0.95, 0.15, 1.6), mat(W, 0.15, coat=1))); self.dr = Tube([(0, 0, 0)] * 3, 0.05, mat(W, 0.1, coat=1)); self.d = Dots(7, 0.07, mat(W, 0.1, coat=1))
+        lathe([(0.001, 0), (0.3, 0), (0.42, 0.5), (0.38, 0.5), (0.28, 0.06), (0.001, 0.05)], (-0.95, 0.15, 1.35), mat('#FFC928', 0.3, coat=0.7)); self.milk = move(cyl(0.31, 0.05, (-0.95, 0.15, 1.6), mat(W, 0.15, coat=1))); self.dr = Tube([(0, 0, 0)] * 3, 0.05, mat(W, 0.1, coat=1)); self.d = Dots(7, 0.07, mat(W, 0.1, coat=1))
         self.y, _ = tyre(None, B, 0.95); self.cam = camera(50); studio((0, 0, 1.6), 1)
     def pose(self, t):
-        k = w(0, 'काला'); z = lerp(5.5, 1.0, clamp((t - k + 0.45) / 0.45) ** 2); b = 0.25 * abs(ring(t, k, 3, 5)) if t > k else 0; self.y.location = (0.75, -0.7, z + b); self.y.rotation_euler = (0, 0.4 * (t - k), -0.35); self.y.scale = (1, 1, 1 - 0.12 * ring(t, k, 4, 6))
-        self.dr.set([(-0.98, 0.55, 2.5), (-0.95, 0.3, 2.35), (-0.95, 0.15, 2.15)]); self.milk.location.z = 1.5 + 0.28 * ease(t, 0, 3)
+        k = w(0, 'काला'); z = lerp(5.5, 1.0, clamp((t - k + 0.45) / 0.45) ** 2); b = 0.25 * abs(ring(t, k, 3, 5)) if t > k else 0; self.y.location = (0.6, -0.7, z + b); self.y.rotation_euler = (0, 0.4 * (t - k), -0.35); self.y.scale = (1, 1, 1 - 0.12 * ring(t, k, 4, 6))
+        self.dr.set([(-0.98, 0.55, 2.5), (-0.95, 0.3, 2.35), (-0.95, 0.15, 2.15)]); self.milk.location.z = 1.55 + 0.2 * ease(t, 0, 3)
         for i in range(7): q = (t * 1.5 + i / 7) % 1; self.d.put(i, (-0.95, 0.15, 2.15 - 0.6 * q * q), 1)
         self.look(t, (0, (-0.6, -4.2, 2.6), (-0.8, 0.2, 1.95)), (k - 0.6, (-0.3, -5.2, 2.6), (-0.5, 0, 1.85)), (k, (0.1, -6.6, 2.4), (0, 0, 1.5)), (self.b, (0.3, -5.8, 2.1), (0.1, 0, 1.4)), shake=1.3 * math.exp(-5 * max(0, t - k)) * (t > k))
 
@@ -71,8 +71,8 @@ class Share(Shot):
     def pose(self, t):
         k = w(5, 'सत्तर'); m = w(5, 'टायरों')
         for i, e in enumerate(self.o):
-            x0, z0 = -1.35 + 0.675 * (i % 5), 0.62 * (i // 5) + 0.0; q = ease(t, k + i * 0.1, k + 0.7 + i * 0.1) if i < 7 else 0; x1, z1 = (-0.62 + 0.62 * (i % 3), 0.64 * (i // 3)) if i < 6 else (0, 1.28); e.location = (x0 if i < 7 else x0 * 1.0, lerp(0.6, -0.3, q), z0 + 1.2 * math.sin(PI * q) * 0.6); u = ease(t, m - 0.2 + i * 0.05, m + 0.35 + i * 0.05) if i < 7 else 0; e.location = Vector(e.location).lerp(Vector((0, 0.2, 2.6)), u); show(e, spring(t, self.a + i * 0.06, 2.4, 7) * (1 - 0.95 * u))
-        self.y.location = (0, 0.3, 2.7); show(self.y, spring(t, m + 0.2, 2.0, 5)); self.y.rotation_euler = (0, 1.5 * (t - m), -0.3); self.s.location = (0, -0.4, 1.9 if t < m else 1.35); show(self.s, spring(t, k, 2.4, 7))
+            x0, z0 = -1.35 + 0.675 * (i % 5), 0.62 * (i // 5) + 0.0; q = ease(t, k + i * 0.1, k + 0.7 + i * 0.1) if i < 7 else 0; x1, z1 = (-0.62 + 0.62 * (i % 3), 0.64 * (i // 3)) if i < 6 else (0, 1.28); e.location = (x0 if i < 7 else x0 * 1.0, lerp(0.6, -0.3, q), z0 + 1.2 * math.sin(PI * q) * 0.6); u = ease(t, m - 0.2 + i * 0.05, m + 0.35 + i * 0.05) if i < 7 else 0; e.location = Vector(e.location).lerp(Vector((0, 0.2, 2.1)), u); show(e, spring(t, self.a + i * 0.06, 2.4, 7) * (1 - 0.95 * u))
+        self.y.location = (0, 0.3, 2.15); show(self.y, spring(t, m + 0.2, 2.0, 5)); self.y.rotation_euler = (0, 1.5 * (t - m), -0.3); self.s.location = (0, -0.4, 1.95 if t < m else 0.75); show(self.s, spring(t, k, 2.4, 7))
         self.look(t, (self.a, (0.4, -7.6, 2.4), (0, 0, 1.2)), (m, (0, -7.2, 2.3), (0, 0, 1.5)), (self.b, (-0.2, -6.8, 2.2), (0, 0, 1.85)))
 
 class End(Shot):
