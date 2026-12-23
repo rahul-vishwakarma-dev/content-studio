@@ -2,6 +2,7 @@
 # bash studio/cartoon_kit/finish.sh <film> <frames dir>: a contact sheet of the stills, or the finished film with its sound.
 set -euo pipefail
 P="productions/$1"; F=$2; O="$P/out"; mkdir -p "$O"; N=$(ls "$F" | wc -l)
+[ "$(jq -r .mode "$P/render.json")" != art ] || { cp "$F"/*.png "$O/"; exit; }
 if [ "$(jq -r .mode "$P/render.json")" = stills ]; then
   ffmpeg -v error -y -pattern_type glob -i "$F/*.jpg" -vf "scale=360:-1,tile=6x$(((N + 5) / 6)):padding=6" -frames:v 1 -q:v 3 "$O/stills.jpg"; exit
 fi
