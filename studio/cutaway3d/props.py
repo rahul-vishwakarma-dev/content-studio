@@ -28,11 +28,11 @@ class Film:
             render_frame(now, t, os.path.abspath(f'{out_}/{f:04d}.jpg'), blur); print('FRAME', f, S.__name__, f'{time.time() - t0:.1f}s', flush=True)
 
 class Shot:
-    lines = (0, 0)
+    lines, wide = (0, 0), 1.15      # wide: every camera distance times this
     def look(self, t, *keys, shake=0.0, low=0.045):
         """Camera through keys (second, position, target), eased. `low` lifts the subject above the captions."""
         k = [q for q in keys if q[0] <= t]; i = max(0, len(k) - 1); a = keys[i]; b = keys[min(i + 1, len(keys) - 1)]
-        u = ease(t, a[0], b[0]) if b[0] > a[0] else 0; p, q = vlerp(a[1], b[1], u), vlerp(a[2], b[2], u)
+        u = ease(t, a[0], b[0]) if b[0] > a[0] else 0; p, q = vlerp(a[1], b[1], u), vlerp(a[2], b[2], u); p = q + (p - q) * self.wide
         d = (p - q).length; q.z -= low * d; p.z -= low * d * 0.5; s = shake * d * 0.012
         aim(self.cam, p + Vector((s * math.sin(t * 61), 0, s * math.sin(t * 47))), q)
 
@@ -69,6 +69,10 @@ def shell(outer, thick, loc, m, m_cut, **k):
     for i, (r, z) in enumerate(outer):
         a, b = outer[max(0, i - 1)], outer[min(len(outer) - 1, i + 1)]; dx, dz = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dz) or 1; inner.append((max(0, r - thick * dz / l), z + thick * dx / l))
     return cut_lathe(list(outer) + inner[::-1], loc, m, m_cut, **k)
+def hoop(loc, m, parent=None, axis='Z', r=1.0, th=0.04, seg=56):
+    """Thin ring (a shock wave, a rim)."""
+    v = [((r + th * math.cos(b)) * math.cos(a), (r + th * math.cos(b)) * math.sin(a), th * math.sin(b)) for i in range(seg) for a in (2 * PI * i / seg,) for b in (0, PI / 3, 2 * PI / 3, PI, 4 * PI / 3, 5 * PI / 3)]
+    o = _mesh_(v, [(i * 6 + j, (i + 1) % seg * 6 + j, (i + 1) % seg * 6 + (j + 1) % 6, i * 6 + (j + 1) % 6) for i in range(seg) for j in range(6)], m, loc, parent); o.rotation_euler = AXIS[axis]; return o
 def dome(r, a=0, b=180, n=24):
     """Half circle outline (radius, height) from bottom to top."""
     return [(r * math.sin(math.radians(a + (b - a) * i / n)), -r * math.cos(math.radians(a + (b - a) * i / n))) for i in range(n + 1)]

@@ -8,7 +8,7 @@ def kulfi(parent=None, k=1.0):
 class Man(Shot):
     lines = (0, 1)
     def __init__(self):
-        reset('#12B5B0', '#0A5A7A', 0.65); room('#19C2BC', '#FFC928', 0, 3); self.p = Person(None, 0, 0, 2.2, top='#E8368F', style='short'); self.k = kulfi(None, 0.62); self.r = [move(lathe([(0.95, -0.03), (1, -0.05), (1.05, 0), (1, 0.05)], (0, 0, 0), mat('#FF2A3A', 0.3, emit=3), None, 'Y')) for _ in range(3)]; self.b1 = [Bolt(0.03, '#FFE23A') for _ in range(4)]; self.cam = camera(50); studio((0, 0, 2.4), 1)
+        reset('#12B5B0', '#0A5A7A', 0.65); room('#19C2BC', '#FFC928', 0, 3); self.p = Person(None, 0, 0, 2.2, top='#E8368F', style='short'); self.k = kulfi(None, 0.62); self.r = [move(hoop((0, 0, 0), mat('#FF2A3A', 0.3, emit=3), None, 'Y')) for _ in range(3)]; self.b1 = [Bolt(0.03, '#FFE23A') for _ in range(4)]; self.cam = camera(50); studio((0, 0, 2.4), 1)
     def pose(self, t):
         q = w(0, 'माथे'); end = self.lines[0] > 1; a = ease(t, 0.1, 0.9) if not end else 0; f = ease(t, q - 0.1, q + 0.15) if not end else 0.0; self.p.pose(0.95 * f, 0.04 * f * math.sin(t * 40), (0.15 + 0.85 * f, lerp(0.35, 0.62, a) if not end else 0.7), (0, -0.4 * (1 - f)), 0, 0.12 * f * math.sin(t * 11), t, 1 if end else 0); h = self.p.e.location + 2.2 * self.p.hands[1].location
         self.k.location = vlerp(h + Vector((0, -0.2, 0.6)), (0.12, -0.95, 2.35), a * (1 - f) if not end else 0); self.k.rotation_euler = (0.5 * a * (1 - f), -0.3 * a * (1 - f), 0); hd = 2.2 * 1.36
@@ -20,7 +20,7 @@ class Inside(Shot):
     lines = (2, 5)
     def __init__(self):
         reset('#3C2A9A', '#140C3A', 0.6); self.B = Bust(None, False); self.k = kulfi(None, 0.55); self.v = [Tube([(0, 0, 0)] * 4, 0.03, mat('#FF2A3A', 0.3, coat=0.7, emit=0.5)) for _ in range(3)]; self.ice = Dots(16, 0.05, mat('#9FEFFF', 0.1, coat=1, emit=1.8), seg=10); N = mat('#FFE23A', 0.3, emit=1.4); self.n1 = [(-0.45, -0.24, -0.14), (-0.1, -0.24, -0.06), (0.25, -0.24, -0.05), (0.42, -0.26, 0.15), (0.3, -0.28, 0.4)]; self.n2 = [(-0.72, -0.24, 0.62), (-0.35, -0.26, 0.42), (0.1, -0.26, 0.12), (0.36, -0.26, 0.1), (0.3, -0.28, 0.4)]; Tube(self.n1, 0.03, N); self.t2 = Tube(self.n2, 0.03, N)
-        self.sig = Dots(8, 0.075, mat('#FF5A1F', 0.3, emit=6)); self.sg2 = Dots(6, 0.075, mat('#FF2A3A', 0.3, emit=6)); self.fh = [move(lathe([(0.95, -0.04), (1, -0.06), (1.05, 0), (1, 0.06)], (-0.78, -0.3, 0.6), mat('#FF2A3A', 0.3, emit=4), None, 'Y')) for _ in range(3)]; self.cam = camera(50); studio((0, 0, 0), 0.9)
+        self.sig = Dots(8, 0.075, mat('#FF5A1F', 0.3, emit=6)); self.sg2 = Dots(6, 0.075, mat('#FF2A3A', 0.3, emit=6)); self.fh = [move(hoop((-0.78, -0.3, 0.6), mat('#FF2A3A', 0.3, emit=4), None, 'Y')) for _ in range(3)]; self.cam = camera(50); studio((0, 0, 0), 0.9)
     def pose(self, t):
         c = self.F.cut; cold, sq, sw, ne, fo, tg = w(2, 'ठंड'), w(2, 'सिकुड़ीं'), w(2, 'फूल'), w(3, 'नस'), w(4, 'धोखा'), w(5, 'दबा'); kin = ease(t, c[2] - 0.1, c[2] + 0.4) * (1 - ease(t, c[3], c[3] + 0.5)); self.k.location = (lerp(-2.6, -0.98, kin), -0.3, lerp(-0.6, -0.3, kin)); self.k.rotation_euler = (0, 1.25, 0)
         r = 0.045 - 0.028 * ease(t, sq - 0.2, sq + 0.2) + 0.075 * ease(t, sw - 0.1, sw + 0.25) - 0.05 * ease(t, tg, tg + 0.8); r *= 1 + 0.12 * math.sin(t * 14) * (t > sw)

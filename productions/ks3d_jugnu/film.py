@@ -7,7 +7,7 @@ class Bug:
     """Side view, head to the left, about 3 long. Lantern = the last three rings."""
     def __init__(self, parent=None, half=False):
         e = self.e = empty((0, 0, 0), parent); K, R, B = mat('#2A2230', 0.3, coat=0.8), mat('#FF7A3A', 0.3, coat=0.7), mat('#5A3A2A', 0.3, coat=0.8); ball(0.32, (-1.25, 0, 0.0), K, e); [ball(0.16, (-1.35, s * 0.22, 0.08), mat('#19151F', 0.08, coat=1), e) for s in (-1, 1)]; [ball(0.045, (-1.42, s * 0.36, 0.14), mat('#FFFFFF', 0.2, emit=1), e) for s in (-1, 1)]; ball(0.45, (-0.82, 0, 0.12), R, e, (0.9, 1, 0.8)); [Tube([(-1.45, s * 0.12, 0.2), (-1.75, s * 0.25, 0.55), (-2.1, s * 0.35, 0.6)], 0.035, K, e) for s in (-1, 1)]
-        ball(0.5, (-0.1, 0, 0.05), B, e, (1.4, 0.95, 0.85)); self.glow = mat('#C8FF4A', 0.3, emit=5.0); self.lan = []
+        ball(0.5, (-0.1, 0, 0.05), B, e, (1.4, 0.95, 0.85)); self.glow = mat('#C8FF4A', 0.3, emit=5.0); self.lan, self.dark = [], []
         if not half:
             for i in range(3): o = move(ball(0.42 - 0.06 * i, (0.55 + 0.32 * i, 0, -0.05 - 0.05 * i), self.glow, e, (0.62, 1, 1))); self.lan.append(o)
             self.dark = [move(ball(0.425 - 0.06 * i, (0.55 + 0.32 * i, 0, -0.05 - 0.05 * i), mat('#8A8F4A', 0.4), e, (0.62, 1, 1))) for i in range(3)]
@@ -45,7 +45,7 @@ class Inside(Shot):
 class Signal(Shot):
     lines = (4, 6)
     def __init__(self):
-        reset('#3A1F7A', '#0A0620', 0.4); grass(); self.m, self.f = Bug(), Bug(); self.f.e.scale = (1.25,) * 3; self.ho = [move(o) for o in (Tube([(-0.0, 0, 0), (0, 0, 0.001)], 0.01, mat(CORAL)).o,)]; R = mat('#FF3A6A', 0.25, coat=0.9, emit=0.6); h = self.h = empty(); [ball(0.24, (s * 0.17, 0, 0.12), R, h) for s in (-1, 1)]; o = box((0.42, 0.3, 0.42), (0, 0, 0), R, 0.09, h); o.rotation_euler = (0, PI / 4, 0); self.wv = [move(lathe([(0.96, -0.02), (1, -0.035), (1.04, 0), (1, 0.035)], (0, 0, 0), mat('#C8FF4A', 0.3, emit=3), None, 'Y')) for _ in range(3)]; T = mat('#FFFFFF', 0.3); self.jaw = [empty() for _ in (0, 1)]; [Tube([(0, 0, 0), (-0.3, 0, s * 0.22), (-0.62, 0, s * 0.05)], 0.06, T, q) for q, s in zip(self.jaw, (1, -1))]
+        reset('#3A1F7A', '#0A0620', 0.4); grass(); self.m, self.f = Bug(), Bug(); self.f.e.scale = (1.25,) * 3; self.ho = [move(o) for o in (Tube([(-0.0, 0, 0), (0, 0, 0.001)], 0.01, mat(CORAL)).o,)]; R = mat('#FF3A6A', 0.25, coat=0.9, emit=0.6); h = self.h = empty(); [ball(0.24, (s * 0.17, 0, 0.12), R, h) for s in (-1, 1)]; o = box((0.42, 0.3, 0.42), (0, 0, 0), R, 0.09, h); o.rotation_euler = (0, PI / 4, 0); self.wv = [move(hoop((0, 0, 0), mat('#C8FF4A', 0.3, emit=3), None, 'Y')) for _ in range(3)]; T = mat('#FFFFFF', 0.3); self.jaw = [empty() for _ in (0, 1)]; [Tube([(0, 0, 0), (-0.3, 0, s * 0.22), (-0.62, 0, s * 0.05)], 0.06, T, q) for q, s in zip(self.jaw, (1, -1))]
         self.l = [bulb_light((0, 0, 0), 50, '#C8FF4A', 0.3) for _ in (0, 1)]; self.cam = camera(50); studio((0, 0, 2), 0.45)
     def pose(self, t):
         c = self.F.cut; cp, eat = w(5, 'नकल'), w(5, 'खा'); far = (0, 0, -40); m, f = self.m.e, self.f.e; bl = t % 0.8 < 0.42; two = t >= c[5]; k = ease(t, cp + 0.3, eat - 0.1); gone = ease(t, eat, eat + 0.12)

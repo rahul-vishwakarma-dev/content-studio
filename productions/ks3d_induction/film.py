@@ -9,7 +9,7 @@ def pot(col='#C9D2DC', parent=None, half=True, metal=True):
     for s in (-1, 1): Tube([(s * 1.44, 0.1, 1.2), (s * 1.8, 0.1, 1.25), (s * 1.8, 0.1, 0.9), (s * 1.44, 0.1, 0.9)], 0.07, mat('#20263F', 0.4), e)
     return e
 class Stove(Shot):
-    lines = (0, 6)
+    lines, wide = (0, 6), 1.3
     def __init__(self):
         reset('#FF8A3D', '#B21E52', 0.6); box((14, 8, 0.4), (0, 1, -1.75), mat('#C47A3A', 0.45, coat=0.4), 0.05)
         b = self.body = empty(); K = mat('#20263F', 0.35, coat=0.5); box((4.4, 3.4, 0.2), (0, 0.2, -1.4), K, 0.08, b); [box((0.16, 3.4, 0.75), (s * 2.12, 0.2, -1.0), K, 0.05, b) for s in (-1, 1)]; box((4.4, 0.16, 0.75), (0, 1.85, -1.0), K, 0.05, b); self.lip = box((4.4, 0.14, 0.75), (0, -1.45, -1.0), K, 0.05); move(self.lip); self.led = move(ball(0.07, (1.4, -1.54, -1.0), mat('#FF3A2A', 0.3, emit=6)))
@@ -18,7 +18,7 @@ class Stove(Shot):
         cyl(1.65, 0.1, (0, 0, -0.14), mat('#2B3150', 0.5), co)
         self.p, self.cu = pot(), pot('#F07A3A'); W = mat('#2EA8FF', 0.06, coat=1.0); self.wa = cut_lathe([(0.0, 0.17), (1.34, 0.17), (1.34, 1.15), (0.0, 1.15)], (0, 0.02, 0), W, W, parent=self.p); self.wb = cut_lathe([(0.0, 0.17), (1.34, 0.17), (1.34, 1.15), (0.0, 1.15)], (0, 0.02, 0), W, W, parent=self.cu)
         self.bub = Dots(38, 0.07, mat('#EAF7FF', 0.1, coat=1, emit=0.5), seg=12); self.st = Steam(14, 0.18); self.sp = Dots(28, 0.05, mat('#7FE0FF', 0.3, emit=6), seg=10); self.hot = move(cut_lathe([(0.0, 0.01), (1.36, 0.01), (1.36, 0.15), (0.0, 0.15)], (0, -0.012, 0), mat('#FF5A1F', 0.4, emit=3.5), mat('#FF5A1F', 0.4, emit=3.5), a1=180))
-        self.fld = [Tube([(0, 0, 0)] * 5, 0.028, mat('#A78BFF', 0.3, emit=5)) for _ in range(6)]; self.ed = [Tube([(0, 0, 0)] * 14, 0.035, mat('#FFE23A', 0.3, emit=6)) for _ in range(4)]
+        self.fld = [Tube([(0, 0, 0)] * 5, 0.028, mat('#8A5CFF', 0.3, emit=1.6)) for _ in range(6)]; self.ed = [Tube([(0, 0, 0)] * 14, 0.035, mat('#FFE23A', 0.3, emit=6)) for _ in range(4)]
         m = self.mag = empty(); R = mat('#E0202A', 0.25, coat=0.9); Tube([(-0.42, 0, 0.35), (-0.42, 0, -0.35), (0.0, 0, -0.95), (0.42, 0, -0.35), (0.42, 0, 0.35)], 0.17, R, m); [cyl(0.175, 0.3, (s * 0.42, 0, 0.42), steel('#F4F7FA', 0.2), m) for s in (-1, 1)]
         self.cam = camera(50); studio((0, 0, 0.3), 0.9)
     def pose(self, t):

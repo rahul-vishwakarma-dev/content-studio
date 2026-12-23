@@ -23,10 +23,10 @@ class Pan(Shot):
     def pose(self, t):
         p = w(0, 'फटता'); q = clamp(t / p); sh = 0.09 * q * q; d = max(0, t - p)
         self.k.location = (sh * math.sin(t * 83), 0, 0.95 + abs(sh * math.sin(t * 71))); self.k.rotation_euler = (0, 0.25 * math.sin(t * 9) * q, 0); show(self.k, (1 + 0.12 * q ** 3) if d == 0 else 0)
-        self.f.location = (0, -0.3 * d, 1.2 + 2.6 * d - 3.4 * d * d if d < 0.76 else 1.2); show(self.f, 1.75 * spring(t, p, 3, 9)); self.f.rotation_euler = (0.5 * d, 2.2 * min(d, 0.76), 0)
+        self.f.location = (0, -0.3 * d, 1.2 + 2.6 * d - 3.4 * d * d if d < 0.76 else 1.2); show(self.f, 1.15 * spring(t, p, 3, 9)); self.f.rotation_euler = (0.5 * d, 2.2 * min(d, 0.76), 0)
         for i, (o, (x, y)) in enumerate(zip(self.others, self.pos)): o.location = (x + 0.04 * q * math.sin(t * 60 + i), y, 0.5 + 0.05 * q * abs(math.sin(t * 47 + i * 2))); o.rotation_euler = (1.3, 0.3, i * 1.3)
         for i in range(16): r = self.oil.r[i]; z = (t * (1.4 + r[2]) + r[3]) % 1; self.oil.put(i, (5 * r[0] - 2.5, 2.4 * r[1] - 0.2, 0.05 + 1.5 * z * (1 - z) * q), q)
-        self.look(t, (0, (0.6, -6.4, 2.9), (0, 0, 1.05)), (p, (0.2, -4.9, 2.1), (0, 0, 1.0)), (p + 0.5, (0, -7.2, 2.6), (0, 0, 1.6)), shake=1.2 * (d > 0) * math.exp(-5 * d))
+        self.look(t, (0, (0.6, -6.4, 2.9), (0, 0, 1.05)), (p, (0.2, -4.9, 2.1), (0, 0, 1.0)), (p + 0.5, (0, -7.6, 2.6), (0, 0, 1.6)), shake=1.2 * (d > 0) * math.exp(-5 * d))
 
 class Inside(Shot):
     lines = (1, 3)
@@ -49,9 +49,9 @@ class Inside(Shot):
             if d: a = r[2] * 6.28; self.s.put(i, (3.5 * d * math.cos(a) * (0.5 + r[1]), -0.3 - 2 * d, 3.5 * d * math.sin(a) * (0.5 + r[1])), 1.4 * (1 - d * 1.6))
             else: self.s.put(i, (R * x, -0.12, z2), on * (1 + 0.4 * hot))
         for e, s in zip(self.h, (1, -1)): e.location = (s * 3.4 * d, -0.4 * d, 0.8 * d - 3 * d * d); e.rotation_euler = (0, s * 3 * d, 0); show(e, 1 - ease(d, 0.5, 0.8))
-        gone = ease(t, boom, boom + 0.25); show(self.st, 1 + 0.5 * gone if gone < 1 else 0); show(self.f, 0 if not d else 0.8 + 0.75 * ease(t, boom, foam) + 0.45 * spring(t, foam, 2.4, 6)); self.f.rotation_euler = (0.3 * d, 0.7 * d, 0); self.f.location = (0, 0.1, 0)
+        gone = ease(t, boom, boom + 0.25); show(self.st, 1 + 0.5 * gone if gone < 1 else 0); show(self.f, 0 if not d else 0.7 + 0.45 * ease(t, boom, foam) + 0.3 * spring(t, foam, 2.4, 6)); self.f.rotation_euler = (0.3 * d, 0.7 * d, 0); self.f.location = (0, 0.1, 0)
         for i in range(10): r = self.bits.r[i]; a = i * 0.63; self.bits.put(i, (4 * d * math.cos(a), -0.5, 4 * d * math.sin(a) - 2 * d * d) if d else None, (1, 0.3, 1.1) if d < 1 else 0)
-        self.look(t, (c[1], (0.9, -4.7, 1.0), (0, 0, 0)), (c[1] + 1.2, (0.2, -4.0, 0.25), (0, 0, 0)), (c[2], (0, -3.7, 0.1), (0, 0, 0)), (boom, (0, -3.5, 0.1), (0, 0, 0)), (boom + 0.35, (0, -5.8, 0.4), (0, 0, 0)), (c[4], (0.3, -5.2, 0.3), (0, 0, 0)), shake=1.5 * math.exp(-5 * d) * (d > 0) + 0.25 * pr)
+        self.look(t, (c[1], (0.9, -4.7, 1.0), (0, 0, 0)), (c[1] + 1.2, (0.2, -4.0, 0.25), (0, 0, 0)), (c[2], (0, -4.1, 0.1), (0, 0, 0)), (boom, (0, -4.0, 0.1), (0, 0, 0)), (boom + 0.35, (0, -6.6, 0.4), (0, 0, 0)), (c[4], (0.3, -6.4, 0.3), (0, 0, 0)), shake=1.5 * math.exp(-5 * d) * (d > 0) + 0.25 * pr)
 
 class Big(Shot):
     lines = (4, 6)
@@ -69,8 +69,8 @@ class Big(Shot):
         for i, o in enumerate(self.p):
             ang, r = i * 2.4, 1.1 * math.sqrt((i % 15) / 15); z = 1.15 + 0.42 * (i // 15) + 0.25 * (1.1 - r) + 0.1 * rn.random(); d = max(0, t - c[6] - i * 0.05); y0 = 5.5
             o.location = (r * math.cos(ang), 0.3 + r * math.sin(ang), max(z, y0 - 9 * d * d) + 0.25 * abs(math.sin(d * 8)) * math.exp(-3 * d) * (d > 0.68)) if e else (0, 0, -9); o.rotation_euler = (i + 2 * min(d, 0.7), i * 2.0, 0)
-        if a: self.look(t, (c[4], (0, -6.2, 1.7), (0, 0, 0.9)), (c[5], (0.2, -5.5, 1.5), (0.1, 0, 0.95)))
-        elif b: self.look(t, (c[5], (-0.6, -6.6, 2.4), (0, 0, 0.4)), (c[6], (0.2, -5.0, 1.6), (0, 0, 0.45)))
-        else: self.look(t, (c[6], (0, -8.4, 3.2), (0, 0.3, 1.2)), (self.b, (0.3, -7.0, 2.7), (0, 0.3, 1.15)))
+        if a: self.look(t, (c[4], (0, -7.6, 1.9), (0, 0, 1.0)), (c[5], (0.2, -7.0, 1.7), (0.05, 0, 1.05)))
+        elif b: self.look(t, (c[5], (-0.6, -6.6, 2.4), (0, 0, 0.4)), (c[6], (0.2, -5.6, 1.8), (0, 0, 0.4)))
+        else: self.look(t, (c[6], (0, -9.4, 3.6), (0, 0.3, 1.3)), (self.b, (0.3, -8.4, 3.2), (0, 0.3, 1.3)))
 
 F.play([Pan, Inside, Big])

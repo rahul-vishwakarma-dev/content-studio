@@ -61,6 +61,7 @@ def mat(color, rough=0.35, metal=0.0, coat=0.35, emit=0.0, alpha=1.0, glass=Fals
     m = bpy.data.materials.new('m'); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Base Color'].default_value = rgb(color); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
     b.inputs['Coat Weight'].default_value = coat; b.inputs['Coat Roughness'].default_value = 0.12
+    if emit > 1.6 and max(rgb(color)[:3]) - min(rgb(color)[:3]) > 0.45: emit = 1.6      # stronger light turns a strong colour into pastel
     if emit: b.inputs['Emission Color'].default_value = rgb(color); b.inputs['Emission Strength'].default_value = emit
     if alpha < 1: b.inputs['Alpha'].default_value = alpha
     if glass: b.inputs['Transmission Weight'].default_value = 1.0

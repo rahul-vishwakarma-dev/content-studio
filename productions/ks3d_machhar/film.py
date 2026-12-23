@@ -29,7 +29,7 @@ class Hook(Shot):
         p = w(0, 'छह'); k = spring(t, p - 0.08, 2.4, 6); e = self.m.e; e.location = (0.75, 0, 3.0 + 0.08 * math.sin(t * 7)); self.m.pose(t, 1); e.rotation_euler = (0, 0.06 * math.sin(t * 5), -0.25)
         self.m.sheath.set([(-0.15, 0, -0.1), (-0.3 + 0.55 * k, 0, -0.8), (-0.32 + 1.0 * k, 0, -1.25 - 0.35 * (1 - k))])
         for i, n in enumerate(self.n): s = (i - 2.5) * 0.21 * k; n.set([(-0.17, 0, -0.1), (-0.3 + s * 0.35, 0, -0.75), (-0.32 + s * 1.25, -0.05, -1.65 - 0.12 * k)])
-        self.look(t, (0, (0.5, -7.2, 2.6), (0.1, 0, 2.6)), (p, (-0.2, -5.2, 2.2), (-0.1, 0, 2.35)), (self.b, (-0.3, -4.7, 2.0), (-0.1, 0, 2.2)))
+        self.look(t, (0, (0.9, -8.6, 2.6), (0.65, 0, 2.4)), (p, (0.3, -6.6, 2.2), (0.35, 0, 2.2)), (self.b, (0.2, -6.0, 2.0), (0.3, 0, 2.1)))
 
 class Smell(Shot):
     lines = (1, 1)
@@ -37,17 +37,17 @@ class Smell(Shot):
         reset('#26308F', '#080B2A', 0.32); room('#2A3A9E', '#3A2A7A', 0, 3.2, '#5A6BE0'); box((5.2, 2.4, 0.6), (1.2, 0.8, 0.5), mat('#7A3FA0', 0.6), 0.2); ball(0.62, (0.3, 0.2, 1.05), mat(CREAM, 0.6), None, (1.4, 1, 0.45)); box((3.4, 2.2, 0.55), (2.6, 0.8, 0.95), mat('#12B5B0', 0.65), 0.25)
         self.p = Person(None, 0.45, 0.1, 1.45, top='#12B5B0'); self.p.e.rotation_euler = (0, PI / 2, 0); self.g = Dots(26, 0.13, mat('#9FE8FF', 0.6, coat=0, emit=0.9, alpha=0.55)); self.m = Mosquito(); self.moon = area((-4, -3, 6), (0, 0, 1), 300, 2.5, '#9FC0FF'); area((3, -6, 3), (0, 0, 1), 160, 3, '#FFD0A0'); self.cam = camera(50)
     def pose(self, t):
-        p = self.p; p.pose(0, 0, (0, 0), (0, 0), 0, 0, 0.5); p.e.location = (2.2, 0.1, 1.4); p.e.rotation_euler = (0, -PI / 2, 0); a, b = self.a, self.b; k = ease(t, a, b)
+        p = self.p; p.pose(0, 0, (0, 0), (0, 0), 0, 0, 0.5); p.e.location = (2.2, 0.1, 1.4); p.e.rotation_euler = (0, -PI / 2, 0); a, b = self.a, self.b; k = ease(t, a, b); [setattr(o, 'scale', (1.1, 0.5, 0.12)) for o in p.eyes]; [setattr(o, 'scale', (0.001,) * 3) for o in p.pupils]
         for i in range(26): r = self.g.r[i]; q = (t * 0.4 + i / 26) % 1; self.g.put(i, (0.15 - 2.2 * q + 0.2 * math.sin(6 * q + i), -0.6 - 0.8 * q, 1.45 + 2.0 * q + 0.35 * (r[0] - 0.5)), (0.5 + 1.3 * q) * math.sin(PI * min(1, q * 1.1)))
         e = self.m.e; x = lerp(-3.4, -0.6, k); e.location = (x, -0.9, 3.9 - 1.1 * k + 0.18 * math.sin(t * 6)); e.scale = (0.5,) * 3; e.rotation_euler = (0, 0.25, PI + 0.3); self.m.pose(t, 1)
-        self.look(t, (a, (0.2, -8.6, 2.8), (-0.4, 0, 2.2)), (b, (-0.2, -7.0, 2.5), (-0.1, 0, 2.15)))
+        self.look(t, (a, (0.5, -10.0, 3.2), (0.2, 0, 2.3)), (b, (0.3, -8.4, 2.8), (0.35, 0, 2.15)))
 
 class Bite(Shot):
     lines = (2, 4)
     def __init__(self):
         reset('#2C56D8', '#0D1540', 0.55); Skin(6, 1.6); self.m = Mosquito(); self.m.e.scale = (1.15,) * 3; self.sheath = Tube([(0, 0, 0)] * 4, 0.08, mat('#2A2F4A', 0.35, coat=0.6)); self.m.sheath.o.hide_render = True
         self.n = [Tube([(0, 0, 0)] * 3, 0.036, mat(c, 0.25, coat=0.8, emit=0.35)) for c in COL]; self.s = Dots(34, 0.06, mat('#7ED957', 0.15, coat=1, emit=0.7), seg=12); self.b_ = Dots(16, 0.05, mat('#FF2A3A', 0.2, coat=1, emit=0.3), seg=12)
-        self.bump = move(ball(0.7, (0, 0, 0), mat('#FF6A5A', 0.4, coat=0.4))); self.wave = [move(lathe([(0.96, -0.02), (1.0, -0.03), (1.04, 0.0), (1.0, 0.03)], (0, -0.86, -0.5), mat('#FF3A2A', 0.4, emit=2.0), None, 'Y')) for _ in range(3)]; self.cam = camera(50); studio((0, 0, 0), 0.8)
+        self.bump = move(ball(0.7, (0, 0, 0), mat('#FF6A5A', 0.4, coat=0.4))); self.wave = [move(hoop((0, -0.86, -0.5), mat('#FF3A2A', 0.4, emit=2.0), None, 'Y')) for _ in range(3)]; self.cam = camera(50); studio((0, 0, 0), 0.8)
     def pose(self, t):
         c = self.F.cut; land, down, sal, itch = c[2] + 0.35, w(2, 'उतरती') - 0.3, w(3, 'लार'), w(4, 'खुजली'); y = -0.86; dn = ease(t, down, down + 0.8); fly = 1 - ease(t, land - 0.1, land); up = ease(t, c[4] + 0.1, c[4] + 0.9); dn *= 1 - ease(t, c[4], c[4] + 0.25)
         e = self.m.e; e.location = (0.95 + 2.5 * up, y + 0.1, 2.12 + 1.4 * (1 - ease(t, self.a, land)) + 3.5 * up - 0.22 * dn); e.rotation_euler = (0, 0.12, 0); self.m.pose(t, max(fly, up), ease(t, w(3, 'खून'), c[4]))
@@ -61,7 +61,7 @@ class Bite(Shot):
         for i in range(16): q = (t * 1.3 + i / 16) % 1; on = dn > 0.95 and t > w(3, 'खून') - 0.3; self.b_.put(i, (hx + 0.02 - 0.04 * (1 - q), y - 0.1, lerp(-1.75, hz, q)) if on else None, 1)
         k = spring(t, itch - 0.15, 2, 5); self.bump.location = (0.05, 0, -0.1); self.bump.scale = (1.35, 1.0, 0.02 + 0.55 * max(0, k))
         for i, o in enumerate(self.wave): q = ((t - itch) * 0.9 + i / 3) % 1; o.scale = (0.3 + 1.5 * q,) * 3 if t > itch else (0.001,) * 3; o.location = (0.05, -0.88, -0.75)
-        self.look(t, (c[2], (0.6, -8.2, 2.0), (0.2, 0, 1.3)), (down, (0.2, -6.6, 1.1), (0.1, 0, 0.35)), (down + 1, (0, -5.2, -0.2), (0.05, 0, -0.5)), (c[4], (0, -4.9, -0.5), (0.05, 0, -0.75)), (c[4] + 0.6, (0, -5.8, 0.4), (0.05, 0, -0.2)), shake=0.4 * math.exp(-3 * max(0, t - itch)) * (t > itch))
+        self.look(t, (c[2], (0.9, -9.4, 2.2), (0.6, 0, 1.3)), (down, (0.2, -6.6, 1.1), (0.1, 0, 0.35)), (down + 1, (0, -5.2, -0.2), (0.05, 0, -0.5)), (c[4], (0, -4.9, -0.5), (0.05, 0, -0.75)), (c[4] + 0.6, (0, -5.8, 0.4), (0.05, 0, -0.2)), shake=0.4 * math.exp(-3 * max(0, t - itch)) * (t > itch))
 
 class Female(Shot):
     lines = (5, 6)
@@ -77,7 +77,7 @@ class Female(Shot):
         f, m = self.f.e, self.m.e; f.scale = m.scale = (0.78,) * 3; f.location = ((0.1 - 1.0 * k) if not last else -0.2, -0.2, 2.25 + 0.1 * math.sin(t * 6)); f.rotation_euler = (0, 0, 0.0); self.f.pose(t, 1, 1)
         m.location = (lerp(4, 0.95 + 0.72, k), 0.0, 2.9 + 0.05 * math.sin(t * 7)) if not last else (9, 0, 0); self.m.pose(t, 1, 0); self.fl.location = (lerp(4, 1.05, k), 0, 0) if not last else (9, 0, 0)
         for i, o in enumerate(self.eggs): q = max(0, t - eg - i * 0.04); o.location = (-0.75 + 0.17 * (i % 7) - 0.0, -0.6 + 0.17 * (i // 7), max(0.17, 2 - 6 * q * q)) if q > 0 else (0, 0, -9)
-        if last: s = t - c[6]; self.look(t, (c[6], (0.4, -5.6, 2.3), (-0.1, 0, 2.05)), (self.b, (-0.5, -4.2, 2.0), (-0.3, 0, 1.95)))
-        else: self.look(t, (c[5], (0, -6.8, 2.2), (0, 0, 1.45)), (n, (0, -6.4, 2.0), (-0.1, 0, 1.4)), (n + 0.6, (0.1, -7.6, 2.3), (0.1, 0, 1.6)))
+        if last: s = t - c[6]; self.look(t, (c[6], (0.6, -7.0, 2.3), (0.15, 0, 2.0)), (self.b, (0, -6.0, 2.0), (0.1, 0, 1.95)))
+        else: self.look(t, (c[5], (0, -6.8, 2.2), (0.2, 0, 1.5)), (n, (0.1, -7.0, 2.0), (0.2, 0, 1.5)), (n + 0.6, (0.3, -10.4, 2.8), (0.45, 0, 1.75)))
 
 F.play([Hook, Smell, Bite, Female])
