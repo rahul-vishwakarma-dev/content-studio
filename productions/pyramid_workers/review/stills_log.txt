@@ -1,0 +1,14 @@
+01   egypt_village 6.23s  187f  Who built the pyramids? The archaeologists who dug up the builders' graves say: not slaves.
+02   dig      4.67s  140f  Near the pyramids of Giza, they found a cemetery for the workers.
+03   dig      2.17s   65f  About six hundred skeletons.
+04   egypt_village 3.00s   90f  Some had injuries that had been treated.
+05   egypt_village 4.67s  140f  One worker had surgery on his leg, and lived fourteen more years.
+06   egypt_village 3.03s   91f  Bakeries nearby fed this army of workers.
+07   egypt_village 3.67s  110f  Work gangs even had names, like Friends of Khufu.
+08   egypt_village 3.77s  113f  And one gang called itself the Drunkards of Menkaure.
+09   egypt_village 3.33s  100f  Crews seem to have come and gone in shifts.
+10   egypt_village 6.13s  184f  Experts think twenty to thirty thousand people built them. Skilled, fed, and cared for.
+11   egypt_village 3.27s   98f  Follow for more stories like this.
+total 40.6s 1219 frames  (ESTIMATED: no voice yet)
+
+all shots ok
