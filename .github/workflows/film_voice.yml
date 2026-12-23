@@ -1,0 +1,27 @@
+name: "Film voice (one time)"
+# One voiceover on ELEVENLABS_API_KEY_2. This repo is public, so the script and the audio travel encrypted.
+on: { push: { branches: ["claude/film-voice"], paths: [".github/workflows/film_voice.yml"] } }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q --break-system-packages requests
+      - name: Wait for the script
+        run: |
+          git config user.name "film-voice-bot"; git config user.email "actions@users.noreply.github.com"
+          openssl genrsa -out /tmp/run.pem 3072 2>/dev/null; openssl rsa -in /tmp/run.pem -pubout -out run.pub 2>/dev/null
+          git add run.pub; git commit -qm "Key for this run"; git push -q origin HEAD:claude/film-voice
+          for i in $(seq 60); do git pull -q origin claude/film-voice; [ -f lines.enc ] && break; sleep 5; done
+          openssl pkeyutl -decrypt -inkey /tmp/run.pem -pkeyopt rsa_padding_mode:oaep -in lines.key -out /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass file:/tmp/k -in lines.enc -out lines.json
+      - name: Speak
+        env: { ELEVENLABS_API_KEY_2: "${{ secrets.ELEVENLABS_API_KEY_2 }}" }
+        run: python3 speak.py
+      - name: Send back
+        run: |
+          openssl rand -hex 32 > /tmp/k2; tar cf - voice | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k2 -out voice.enc
+          openssl pkeyutl -encrypt -pubin -inkey me.pub -pkeyopt rsa_padding_mode:oaep -in /tmp/k2 -out voice.key
+          git add voice.enc voice.key; git commit -qm "Encrypted voice"; git push -q origin HEAD:claude/film-voice
