@@ -48,7 +48,7 @@ function page([TR, SC, FONTS, LOGO]) {
   window.init = async () => { for (const [n, d] of FONTS) document.fonts.add(await new FontFace(n, `url(data:font/ttf;base64,${d})`).load()); logo = await load('data:image/png;base64,' + LOGO); };
   window.draw = async (src, f) => { base(await load(src)); const t = f / 30;
     for (const [l, s] of O.flashes || []) { const d = t - TR.cuts[l] - s; if (d >= 0 && d < 0.14) { c.fillStyle = `rgba(255,250,225,${0.32 * (1 - d / 0.14)})`; c.fillRect(0, 0, W, H); } }
-    brand(); (O.badges || []).forEach(b => badge(b, t)); captions(t); follow(t); c.fillStyle = YEL; c.fillRect(0, 0, W * (f + 1) / TR.frames, 12); return cv.toDataURL('image/jpeg', 0.97); };
+    brand(); (O.badges || []).forEach(b => badge(b, t)); if (t < TR.lines.at(-1).end + 0.12) captions(t); follow(t); c.fillStyle = YEL; c.fillRect(0, 0, W * (f + 1) / TR.frames, 12); return cv.toDataURL('image/jpeg', 0.97); };
   window.thumb = async src => { base(await load(src)); const [a, b] = SC.thumb.text; brand(); c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     const line = (s, y, size, col) => { c.font = `${size}px Dev`; const k = Math.min(1, 1000 / c.measureText(s).width); at(W / 2, y, k, -0.03, () => { shadow(40, 14, 0.7); stroke(s, 0, 0, col, 34); }); }; line(a, 1330, 230, YEL); line(b, 1545, 200, '#fff'); return cv.toDataURL('image/jpeg', 0.95); };
 }

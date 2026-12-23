@@ -3,6 +3,7 @@ name: "Kabhi Socha 3D · render"
 # Starts when productions/<film>/job.json changes on a claude/** branch, or by hand.
 #   {"mode": "stills", "frames": "5,50,300"}  small check pictures  -> branch render/<film>_stills (sheet.jpg)
 #   {"mode": "film"}                          the whole film        -> branch render/<film> (film.mp4, thumbnail.jpg, contact_sheet.jpg)
+#   {"mode": "finish", "from_run": 123}       new captions or sound on frames an earlier run rendered (kept 2 days), about 3 minutes
 on:
   push:
     branches: ["claude/**"]
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       production: { description: "Folder in productions/", required: true }
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
 concurrency: { group: "cutaway3d-${{ github.ref }}", cancel-in-progress: true }
 env:
   PRODUCTION: ${{ inputs.production }}
@@ -21,7 +22,7 @@ env:
 jobs:
   plan:
     runs-on: ubuntu-24.04
-    outputs: { film: "${{ steps.p.outputs.film }}", mode: "${{ steps.p.outputs.mode }}", parts: "${{ steps.p.outputs.parts }}" }
+    outputs: { film: "${{ steps.p.outputs.film }}", mode: "${{ steps.p.outputs.mode }}", parts: "${{ steps.p.outputs.parts }}", from_run: "${{ steps.p.outputs.from_run }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -33,11 +34,12 @@ jobs:
           import json, os, sys
           f = sys.argv[1]; j = f"productions/{f}/job.json"; job = json.load(open(j)) if os.path.exists(j) and not os.environ["PRODUCTION"] else {"mode": "film"}
           n = json.load(open(f"productions/{f}/voice/track.json"))["frames"]; k = 16
-          parts = [f"{n * i // k}-{n * (i + 1) // k - 1}" for i in range(k)] if job["mode"] == "film" else [job["frames"]]
-          print(f"film={f}\nmode={job['mode']}\nparts={json.dumps(parts)}")
+          parts = [f"{n * i // k}-{n * (i + 1) // k - 1}" for i in range(k)] if job["mode"] == "film" else [job.get("frames", "")]
+          print(f"film={f}\nmode={job['mode']}\nparts={json.dumps(parts)}\nfrom_run={int(job.get('from_run', os.environ['GITHUB_RUN_ID']))}")
           P
   render:
     needs: plan
+    if: needs.plan.outputs.mode != 'finish'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy: { fail-fast: false, matrix: { part: "${{ fromJSON(needs.plan.outputs.parts) }}" } }
@@ -65,14 +67,14 @@ jobs:
         with: { name: "frames-${{ matrix.part }}", path: "${{ runner.temp }}/f", compression-level: 0, retention-days: 2 }
   finish:
     needs: [plan, render]
-    if: needs.plan.outputs.mode == 'film'
+    if: ${{ !cancelled() && (needs.plan.outputs.mode == 'finish' || (needs.plan.outputs.mode == 'film' && needs.render.result == 'success')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env: { FILM: "${{ needs.plan.outputs.film }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { pattern: "frames-*", merge-multiple: true, path: "${{ runner.temp }}/f" }
+        with: { pattern: "frames-*", merge-multiple: true, path: "${{ runner.temp }}/f", run-id: "${{ needs.plan.outputs.from_run }}", github-token: "${{ github.token }}" }
       - run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg >/dev/null && pip install -q numpy && npm install --no-save --no-package-lock --prefix . playwright@1.56.1 >/dev/null
           bash studio/cutaway3d/finish.sh "productions/$FILM" "$RUNNER_TEMP/f" "$RUNNER_TEMP/b"
