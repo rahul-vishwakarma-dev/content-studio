@@ -3,17 +3,35 @@
   [
    "2026-12-24",
    [
-    "14:00"
-   ]
-  ],
-  [
-   "2026-12-25",
-   [
-    "19:00"
+    "17:00",
+    "20:00"
    ]
   ]
  ],
  "order": [
-  "ks3d_lift_rassi"
+  "ks3d_lift_rassi",
+  "ks3d_popcorn",
+  "ks3d_machhar",
+  "ks3d_thermos",
+  "ks3d_hichki",
+  "ks3d_induction",
+  "ks3d_chhipkali",
+  "ks3d_jhatka",
+  "ks3d_oont",
+  "ks3d_microwave",
+  "ks3d_reflector",
+  "ks3d_kulfi",
+  "ks3d_jugnu",
+  "ks3d_tyre",
+  "ks3d_rongte",
+  "ks3d_dhakkan",
+  "ks3d_billi",
+  "ks3d_velcro",
+  "ks3d_garaj",
+  "ks3d_touch",
+  "ks3d_chaand",
+  "ks3d_pencil",
+  "ks3d_ambulance",
+  "ks3d_goli"
  ]
 }

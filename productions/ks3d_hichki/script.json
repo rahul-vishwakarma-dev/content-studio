@@ -1,0 +1,148 @@
+{
+ "id": "ks3d_hichki",
+ "title": "हिचकी की हिक कहाँ से आती है?",
+ "narrator": "energetic",
+ "segments": [
+  {
+   "text": "हिचकी आई, यानी कोई याद कर रहा है? अंदर देखो, वजह कुछ और है!",
+   "key": [
+    "याद",
+    "अंदर"
+   ]
+  },
+  {
+   "text": "फेफड़ों के नीचे साँस वाली ये बड़ी मांसपेशी, अचानक झटके से सिकुड़ती है।",
+   "key": [
+    "मांसपेशी,",
+    "झटके"
+   ]
+  },
+  {
+   "text": "हवा तेज़ी से अंदर भागती है।",
+   "key": [
+    "अंदर"
+   ]
+  },
+  {
+   "text": "और गले का दरवाज़ा, सिर्फ़ पैंतीस मिलीसेकंड में बंद!",
+   "key": [
+    "दरवाज़ा,",
+    "बंद!"
+   ]
+  },
+  {
+   "text": "उसी के बंद होने की आवाज़ है, हिक!",
+   "key": [
+    "हिक!"
+   ]
+  },
+  {
+   "text": "एक आदमी को तो अड़सठ साल तक हिचकी आती रही।",
+   "key": [
+    "अड़सठ"
+   ]
+  },
+  {
+   "text": "और बच्चे माँ के पेट में भी हिचकी लेते हैं। कभी सोचा था?",
+   "key": [
+    "पेट",
+    "कभी",
+    "सोचा"
+   ]
+  }
+ ],
+ "sound": {
+  "gap": 0.16,
+  "tail": 1.6,
+  "music": "playful",
+  "fx": [
+   {
+    "word": [
+     0,
+     0
+    ],
+    "kind": "pop"
+   },
+   {
+    "word": [
+     1,
+     9
+    ],
+    "kind": "land"
+   },
+   {
+    "word": [
+     2,
+     3
+    ],
+    "kind": "whoosh"
+   },
+   {
+    "word": [
+     3,
+     8
+    ],
+    "kind": "clank"
+   },
+   {
+    "word": [
+     4,
+     7
+    ],
+    "kind": "pop"
+   },
+   {
+    "word": [
+     6,
+     4
+    ],
+    "kind": "bell"
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Hiccup (diaphragm contracts; glottis closes in about 35 milliseconds, which makes the hic; Charles Osborne 68 years; seen in utero)"
+ ],
+ "thumb": {
+  "at": [
+   3,
+   2.6
+  ],
+  "text": [
+   "हिक!",
+   "आवाज़ कहाँ से?"
+  ]
+ },
+ "overlay": {
+  "replace": {},
+  "badges": [
+   {
+    "line": 1,
+    "word": 7,
+    "text": "डायाफ्राम",
+    "sub": "DIAPHRAGM",
+    "color": "#FF5A36"
+   },
+   {
+    "line": 3,
+    "word": 3,
+    "text": "गले का दरवाज़ा",
+    "sub": "GLOTTIS",
+    "color": "#3b2a9a"
+   },
+   {
+    "line": 3,
+    "word": 5,
+    "text": "35 मिलीसेकंड!",
+    "color": "#3b4bd8"
+   },
+   {
+    "line": 5,
+    "word": 4,
+    "text": "68 साल, 1922 से 1990",
+    "color": "#18a058"
+   }
+  ],
+  "flashes": []
+ }
+}

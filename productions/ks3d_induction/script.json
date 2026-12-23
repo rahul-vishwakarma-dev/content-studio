@@ -1,0 +1,148 @@
+{
+ "id": "ks3d_induction",
+ "title": "इंडक्शन में आग कहाँ है?",
+ "narrator": "energetic",
+ "segments": [
+  {
+   "text": "इंडक्शन पर आग है ही नहीं, फिर पानी उबलता कैसे है?",
+   "key": [
+    "नहीं,",
+    "उबलता"
+   ]
+  },
+  {
+   "text": "इसे खोलो, तो अंदर मिलेगी तांबे की एक गोल कुंडली।",
+   "key": [
+    "तांबे"
+   ]
+  },
+  {
+   "text": "इसमें बिजली एक सेकंड में हज़ारों बार दिशा बदलती है।",
+   "key": [
+    "हज़ारों"
+   ]
+  },
+  {
+   "text": "इससे बर्तन के तले में बिजली के भंवर दौड़ते हैं, और बर्तन खुद गर्म हो जाता है!",
+   "key": [
+    "भंवर",
+    "खुद"
+   ]
+  },
+  {
+   "text": "इसीलिए तांबे या एल्युमिनियम का बर्तन, आम इंडक्शन पर ठंडा ही रह जाता है।",
+   "key": [
+    "ठंडा"
+   ]
+  },
+  {
+   "text": "पहचान आसान है। तले पर चुंबक चिपका, तो बर्तन चलेगा!",
+   "key": [
+    "चुंबक"
+   ]
+  },
+  {
+   "text": "यानी बर्तन ही चूल्हा है। कभी सोचा था?",
+   "key": [
+    "चूल्हा",
+    "कभी",
+    "सोचा"
+   ]
+  }
+ ],
+ "sound": {
+  "gap": 0.16,
+  "tail": 1.6,
+  "music": "mystery",
+  "fx": [
+   {
+    "word": [
+     0,
+     8
+    ],
+    "kind": "sizzle"
+   },
+   {
+    "word": [
+     1,
+     1
+    ],
+    "kind": "whoosh"
+   },
+   {
+    "word": [
+     2,
+     5
+    ],
+    "kind": "zap"
+   },
+   {
+    "word": [
+     3,
+     7
+    ],
+    "kind": "zap"
+   },
+   {
+    "word": [
+     3,
+     13
+    ],
+    "kind": "sizzle"
+   },
+   {
+    "word": [
+     5,
+     6
+    ],
+    "kind": "clank"
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Induction_cooking (copper coil, 25 to 50 kHz, eddy currents heat the pot itself; copper and aluminium do not work on ordinary tops; magnet test)"
+ ],
+ "thumb": {
+  "at": [
+   3,
+   3.2
+  ],
+  "text": [
+   "आग",
+   "है ही नहीं!"
+  ]
+ },
+ "overlay": {
+  "replace": {},
+  "badges": [
+   {
+    "line": 1,
+    "word": 5,
+    "text": "तांबे की कुंडली",
+    "sub": "COPPER COIL",
+    "color": "#FF5A36"
+   },
+   {
+    "line": 2,
+    "word": 5,
+    "text": "1 सेकंड में 25,000+ बार",
+    "color": "#3b4bd8"
+   },
+   {
+    "line": 3,
+    "word": 7,
+    "text": "बिजली के भंवर",
+    "sub": "EDDY CURRENTS",
+    "color": "#3b2a9a"
+   },
+   {
+    "line": 5,
+    "word": 5,
+    "text": "चुंबक टेस्ट",
+    "sub": "MAGNET TEST",
+    "color": "#18a058"
+   }
+  ],
+  "flashes": []
+ }
+}
