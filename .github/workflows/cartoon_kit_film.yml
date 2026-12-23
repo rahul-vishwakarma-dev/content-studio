@@ -74,7 +74,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: "frames-*", path: frames, merge-multiple: true, run-id: "${{ needs.plan.outputs.run || github.run_id }}", github-token: "${{ github.token }}" }
-      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - if: needs.plan.outputs.mode != 'art'   # pictures need no ffmpeg, and its install can take minutes
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
       - run: bash studio/cartoon_kit/finish.sh "$FILM" frames
       - run: |
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
