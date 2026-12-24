@@ -4,7 +4,7 @@ Naming in the bucket (R2_BUCKET, default big-head-tales-videos), the same for ev
   stock/<channel>/<episode>/<channel>__<episode>__made-<YYYYMMDD-HHMM>ist.mp4           the video
   stock/<channel>/<episode>/<channel>__<episode>__made-<YYYYMMDD-HHMM>ist__thumb*.jpg   its thumbnails
   stock/<channel>/<episode>/meta.json    title, post slot, made time, voice; written LAST, so its presence means the set is complete
-<channel> is katha-kosh, kabhi-socha or big-head-tales; <episode> is the episode id and names the topic (n09_agastya).
+<channel> is katha-kosh, kabhi-socha, big-head-tales or oops-ahoy; <episode> is the episode id and names the topic (n09_agastya).
 The post slot lives in meta.json, not in the name, because a post can be moved after the video was made.
 Callers keep short names (video.mp4, cover.jpg ...); meta.json's "names" maps them to the files above.
 Sets made before 22 Dec 2026 use stock/kk|ks/<episode>/video.mp4; they are still read, and `tidy` renames them.
@@ -28,7 +28,7 @@ BUCKET = os.environ.get("R2_BUCKET", "big-head-tales-videos")
 LIMIT = float(os.environ.get("R2_LIMIT_GB", "9.5")) * 1e9   # Cloudflare is free up to 10 GB; the rest is for uploads running at the same time
 CTYPES = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json"}
 
-CHANNELS = {"kk": "katha-kosh", "ks": "kabhi-socha", "bht": "big-head-tales"}
+CHANNELS = {"kk": "katha-kosh", "ks": "kabhi-socha", "bht": "big-head-tales", "oa": "oops-ahoy"}
 SUFFIX = {"video.mp4": ".mp4", "cover.jpg": "__thumb.jpg", "thumbnail.jpg": "__thumb.jpg",
           "cover_vertical.jpg": "__thumb-vertical.jpg", "cover_landscape.jpg": "__thumb-landscape.jpg"}
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))

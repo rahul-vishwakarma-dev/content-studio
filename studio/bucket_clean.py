@@ -6,6 +6,7 @@
   Katha Kosh      YouTube, Instagram and Telegram (the ones its slot gets), each one published
   Kabhi Socha     YouTube
   Big Head Tales  YouTube
+  Oops Ahoy       YouTube
 A film that is waiting, scheduled, failed, cancelled, parked, made again after its post, or that cannot be checked stays, and the
 report says why. Posting services fetch the file at post time, so removal also waits an hour after the post.
 
@@ -140,7 +141,15 @@ def big_head_tales(film, m):
     return max(same)
 
 
-CHECKS = {"kk": katha_kosh, "ks": kabhi_socha, "bht": big_head_tales}
+def oops_ahoy(film, m):
+    v = json.load(open(os.path.join(ROOT, "channels", "oops_ahoy", "posted.json"), encoding="utf-8")).get(film)
+    if not v: raise Keep("not posted yet")
+    if when(v["publish_at"]) > dt.datetime.now(UTC): raise Keep("scheduled")
+    if not is_public(v["url"]): raise Keep("YouTube does not show it publicly")
+    return when(v["publish_at"])
+
+
+CHECKS = {"kk": katha_kosh, "ks": kabhi_socha, "bht": big_head_tales, "oa": oops_ahoy}
 
 
 def sets(c):
