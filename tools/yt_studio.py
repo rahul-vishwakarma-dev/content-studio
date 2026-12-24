@@ -16,6 +16,7 @@ CHANNELS = {   # slug: (channel id, secret with the refresh token)
     "big-head-tales": ("UCNGVk6ECF4cTVN47_NAYmCw", "BHT_YT_REFRESH_TOKEN"),
     "kabhi-socha": ("UCwVPnnUMcs6--SWZMs6dfMA", "KS_YT_STATS_REFRESH_TOKEN"),
     "katha-kosh": ("UCJwexYUro-u_mJOxN5OLxcw", "KK_YT_STATS_REFRESH_TOKEN"),
+    "oops-ahoy": ("UC8cVSxYY60hWQCiqZS_zXyw", "OA_YT_REFRESH_TOKEN"),
 }
 SINCE = "2026-11-01"   # before our first channel started
 CURVES = 60

@@ -4,7 +4,7 @@ run-name: "YouTube · delete ${{ inputs.video }} (${{ inputs.channel }})"
 on:
   workflow_dispatch:
     inputs:
-      channel: { description: "Channel", type: choice, options: [katha-kosh, kabhi-socha, big-head-tales], required: true }
+      channel: { description: "Channel", type: choice, options: [katha-kosh, kabhi-socha, big-head-tales, oops-ahoy], required: true }
       video: { description: "YouTube video id", required: true }
       title: { description: "A part of its title, as a check", required: true }
 permissions: { contents: read }
@@ -24,3 +24,4 @@ jobs:
           BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
           KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
           KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
+          OA_YT_REFRESH_TOKEN: ${{ secrets.OA_YT_REFRESH_TOKEN }}
