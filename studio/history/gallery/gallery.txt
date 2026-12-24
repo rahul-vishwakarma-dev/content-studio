@@ -1,0 +1,32 @@
+== hk_gallery | Gallery
+why: x
+src: x
+tags: x
+n | Place number 1 of the gallery. | set giza:day; cam two; pharaoh L angry point; youngpharaoh R happy think ; + chariot x=0.75 z=-1.6
+n | Place number 2 of the gallery. | set nile:dusk; cam all; equeen L happy armsUp; eprince R sad strut r=sword; cgeneral BL sad; cwoman BR grin; + elephant x=-0.75 z=-0.8
+n | Place number 3 of the gallery. | set etown:day; cam wide; epriest L shock think; eworker R suspicious slump ; khan BL terror; rider BR suspicious; + lion x=0.75 z=-1.6
+n | Place number 4 of the gallery. | set etemple:day; cam low; eguard L smug hipsHands; mummy R angry hipsHands up=qm; + camelbig x=-0.75 z=-0.8
+n | Place number 5 of the gallery. | set palace:night; cam two; caesar L sad shrug; emperor R smug point ; + snake x=0.75 z=-1.6
+n | Place number 6 of the gallery. | set tomb:fire; cam all; senator L terror seesIt; roman R grin brace ; peasant BL nervous; peasantw BR angry; + crocodile x=-0.75 z=-0.8
+n | Place number 7 of the gallery. | set cell:fire; cam wide; legionary L grin slump; centurion R laugh shrug r=sword; viking BL laugh; viking2 BR happy; + eagle x=0.75 z=-1.6
+n | Place number 8 of the gallery. | set rome:day; cam low; rlady L suspicious brace; gladiator R shock armsUp ; + standard x=-0.75 z=-0.8
+n | Place number 9 of the gallery. | set rstreet:day; cam two; greek L nervous pockets; philosopher R terror pockets ; + galley x=0.75 z=-1.6
+n | Place number 10 of the gallery. | set villa:day; cam all; hoplite L laugh strut; alexander R nervous seesIt ; gent BL shock; lady BR sad; + longship x=-0.75 z=-0.8
+n | Place number 11 of the gallery. | set arena:day; cam wide; persianking L angry point; persian R happy think up=qm; inventor BL smug; digger BR terror; + rowboat x=0.75 z=-1.6
+n | Place number 12 of the gallery. | set rcamp:dawn; cam low; sultan L happy armsUp; musashi R sad strut r=sword; + catapult x=-0.75 z=-0.8
+n | Place number 13 of the gallery. | set steppe:day; cam two; kojiro L shock think; samurai R suspicious slump ; + siegetower x=0.75 z=-1.6
+n | Place number 14 of the gallery. | set jcastle:day; cam all; samurai2 L smug hipsHands; shogun R angry hipsHands ; aztec BL grin; conquistador BR nervous; + trojan x=-0.75 z=-0.8
+n | Place number 15 of the gallery. | set jroom:day; cam wide; jlady L sad shrug; ninja R smug point ; girl BL suspicious; boy BR laugh; + wall x=0.75 z=-1.6
+n | Place number 16 of the gallery. | set jstreet:night; cam low; monk L terror seesIt; cemperor R grin brace ; + gate x=-0.75 z=-0.8
+n | Place number 17 of the gallery. | set shore:dusk; cam two; cgeneral L grin slump; cwoman R laugh shrug r=sword; + secretdoor x=0.75 z=-1.6
+n | Place number 18 of the gallery. | set deck:storm; cam all; khan L suspicious brace; rider R shock armsUp up=qm; eprince BL angry; epriest BR shock; + capstone x=-0.75 z=-0.8
+n | Place number 19 of the gallery. | set greece:day; cam wide; king L nervous pockets; queen R terror pockets ; eworker BL happy; eguard BR smug; + sphinx x=0.75 z=-1.6
+n | Place number 20 of the gallery. | set castle:day; cam low; knight L laugh strut; knight2 R nervous seesIt ; + obelisk x=-0.75 z=-0.8
+n | Place number 21 of the gallery. | set village:dusk; cam two; peasant L angry point; peasantw R happy think ; + statueseated x=0.75 z=-1.6
+n | Place number 22 of the gallery. | set hall:day; cam all; viking L happy armsUp; viking2 R sad strut r=sword; roman BL sad; legionary BR grin; + bust x=-0.75 z=-0.8
+n | Place number 23 of the gallery. | set salon:day; cam wide; pope L shock think; friar R suspicious slump ; centurion BL terror; rlady BR suspicious; + mechanism x=0.75 z=-1.6
+n | Place number 24 of the gallery. | set china:day; cam low; captain L smug hipsHands; sailor R angry hipsHands ; + sarcophagus x=-0.75 z=-0.8
+n | Place number 25 of the gallery. | set snow:day; cam two; gent L sad shrug; lady R smug point up=qm; + dagger x=0.75 z=-1.6
+n | Place number 26 of the gallery. | set forest:day; cam all; inventor L terror seesIt; digger R grin brace ; alexander BL nervous; persianking BR angry; + katana x=-0.75 z=-0.8
+n | Place number 27 of the gallery. | set field:night; cam wide; scientist L grin slump; scientist2 R laugh shrug r=sword; persian BL laugh; sultan BR happy; + longsword x=0.75 z=-1.6
+n | Place number 28 of the gallery. | set deck:day; cam low; elizabethan L suspicious brace; tudorqueen R shock armsUp ; + oarsword x=-0.75 z=-0.8
