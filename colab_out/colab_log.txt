@@ -1,7 +1,26 @@
-[colab] sending 2.8 MB
-Current balance: 0.00 compute units
-Usage rate: 0.00/hr
-Active assignments: 0
-[colab] no T4: [colab] Creating session 'gh-51615617778'...
-[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
-Colab gave none of the requested GPUs: T4
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+What a film needs:
+  OK       Python       3.12.3
+  OK       Compiler     clang++
+  OK       Graphics     llvmpipe (LLVM 20.1.2, 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5
+  OK       FFmpeg       writes the video files
+  OK       Disk         94 GB free, a film needs well under 1 GB
+
+Ready. Next: short.py new <template> <name>
+
+[time] graphics ready after 46 s
+Traceback (most recent call last):
+  File "/home/runner/work/content-studio/content-studio/kit_job/layout.py", line 3, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+FAILED at line 35: python3 layout.py
