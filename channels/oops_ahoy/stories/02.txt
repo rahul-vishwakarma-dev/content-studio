@@ -44,8 +44,8 @@ n | It's 1912. Shizo Kanakuri goes from Japan to Sweden, for the Olympics. It ta
 n | He's already tired. And race day is burning hot. | cam mid:runner; in field; hr red; - ; runner C slump tired; + sun x=.4 z=-.45 y=1.75 s=.5 pop@-1
 n | He runs, and runs. And then, he can't. | cam all; hr day; - ; runner C jump tired; runner@-3 faint ouch
 n | He stumbles into a garden. A family is having a party! | cam all; - ; gent LL startle shock; runner C slump tired; lady RR startle shock; + table x=-.2 z=.3 s=1.1
-n | They give him orange juice. And he stays there, for an hour. | cam two; - ; runner L eat happy r=juice; lady R offerL happy r=juice
-n | Then he's so ashamed, that he goes home. And tells nobody. | cam mid:runner; in beach; - ; runner C whisperL sad
+n | They give him orange juice. And he stays for an hour. | cam two; - ; runner L eat happy r=juice; lady R offerL happy r=juice
+n | He's so ashamed, he goes home. And tells nobody. | cam mid:runner; in beach; - ; runner C whisperL sad
 n | So in Sweden, he's a missing person. For fifty years! | cam two; in town; - ; guard L shrug curious; + missing x=1 z=-.42 y=.5 s=1.6 pop@4
 n | Then they find him! And in 1967, they invite him back, to finish his race. | cam two; in room; - ; oldrunner L both shock r=letter; oldrunner@-6 jump grin r=letter
 n | He's seventy five years old. And he runs across the line. | cam all; in town; - ; oldrunner C jump grin; lady LL clap grin; gent RR clap grin; + finish x=-.4 z=0 s=1.4; ! tada@-1

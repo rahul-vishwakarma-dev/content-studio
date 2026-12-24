@@ -132,4 +132,4 @@ jobs:
           if [ "$MODE" = sheet ]; then for f in $FILMS; do [ -d "frames/$f" ] || continue; N=$(ls "frames/$f" | wc -l); ffmpeg -v error -y -i "frames/$f/%04d.jpg" -vf "scale=240:-1,tile=9x$(((N + 8) / 9)):padding=4" -frames:v 1 -q:v 4 "$O/$f.jpg"; done
           else cp film.mp4 "$O/$FILMS.mp4"; fi
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
-          git add -f $O && git commit -qm "Oops Ahoy: $MODE" && git push -q origin "HEAD:${{ github.ref_name }}"
+          git add -f $O && git commit -qm "Oops Ahoy: $MODE" && { for i in 1 2 3 4 5; do git push -q origin "HEAD:${{ github.ref_name }}" && exit 0; git pull -q --rebase origin "${{ github.ref_name }}"; sleep 5; done; exit 1; }
