@@ -92,7 +92,7 @@ jobs:
         with: { name: "frames-${{ matrix.job }}", path: frames, retention-days: 2 }
   finish:
     needs: [voice, render]
-    if: ${{ !cancelled() && needs.voice.outputs.films != '' && (needs.render.result == 'success' || needs.voice.outputs.mode == 'sheet') }}
+    if: ${{ !cancelled() && needs.voice.result == 'success' && needs.voice.outputs.films != '' && (needs.render.result == 'success' || needs.voice.outputs.mode == 'sheet') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions: { contents: write }
