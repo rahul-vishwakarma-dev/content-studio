@@ -1,0 +1,105 @@
+{
+ "at": "2026-12-24T23:41:00Z",
+ "keys": {
+  "ELEVENLABS_API_KEY": {
+   "tier": "free",
+   "status": "free",
+   "used": 5658,
+   "limit": 10000,
+   "left": 4342,
+   "resets": "2027-01-19",
+   "can_extend": false,
+   "voices": {
+    "Katha Kosh · Viraj Devotional": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Energetic": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Suspense": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Viral Ad": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Viraj Expressive (fallback)": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Big Head Tales · Adam (premade)": "ok"
+   }
+  },
+  "ELEVENLABS_API_KEY_2": {
+   "tier": "starter",
+   "status": "active",
+   "used": 21126,
+   "limit": 33219,
+   "left": 12093,
+   "resets": "2027-01-22",
+   "can_extend": false,
+   "voices": {
+    "Katha Kosh · Viraj Devotional": "ok",
+    "Kabhi Socha · Viraj Energetic": "ok",
+    "Kabhi Socha · Viraj Suspense": "ok",
+    "Kabhi Socha · Viraj Viral Ad": "ok",
+    "Viraj Expressive (fallback)": "ok",
+    "Big Head Tales · Adam (premade)": "ok"
+   }
+  },
+  "ELEVENLABS_API_KEY_3": {
+   "tier": "free",
+   "status": "free",
+   "used": 10,
+   "limit": 10000,
+   "left": 9990,
+   "resets": "2027-01-19",
+   "can_extend": false,
+   "voices": {
+    "Katha Kosh · Viraj Devotional": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Energetic": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Suspense": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Viral Ad": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Viraj Expressive (fallback)": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Big Head Tales · Adam (premade)": "ok"
+   }
+  },
+  "ELEVENLABS_API_KEY_4": {
+   "tier": "free",
+   "status": "free",
+   "used": 10,
+   "limit": 10000,
+   "left": 9990,
+   "resets": "2027-01-19",
+   "can_extend": false,
+   "voices": {
+    "Katha Kosh · Viraj Devotional": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Energetic": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Suspense": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Viral Ad": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Viraj Expressive (fallback)": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Big Head Tales · Adam (premade)": "ok"
+   }
+  },
+  "ELEVENLABS_API_KEY_5": {
+   "tier": "free",
+   "status": "free",
+   "used": 10,
+   "limit": 10000,
+   "left": 9990,
+   "resets": "2027-01-19",
+   "can_extend": false,
+   "voices": {
+    "Katha Kosh · Viraj Devotional": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Energetic": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Suspense": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Kabhi Socha · Viraj Viral Ad": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Viraj Expressive (fallback)": "refused (402 payment_required: Free users cannot use library voices via the API. Please upgrade your subscription to use )",
+    "Big Head Tales · Adam (premade)": "ok"
+   }
+  }
+ },
+ "pool": {
+  "Katha Kosh · Viraj Devotional": "ok via ELEVENLABS_API_KEY_2",
+  "Kabhi Socha · Viraj Energetic": "ok via ELEVENLABS_API_KEY_2",
+  "Kabhi Socha · Viraj Suspense": "ok via ELEVENLABS_API_KEY_2",
+  "Kabhi Socha · Viraj Viral Ad": "ok via ELEVENLABS_API_KEY_2",
+  "Viraj Expressive (fallback)": "ok via ELEVENLABS_API_KEY_2",
+  "Big Head Tales · Adam (premade)": "ok via ELEVENLABS_API_KEY"
+ },
+ "pool_order": [
+  "ELEVENLABS_API_KEY",
+  "ELEVENLABS_API_KEY_2",
+  "ELEVENLABS_API_KEY_3",
+  "ELEVENLABS_API_KEY_4",
+  "ELEVENLABS_API_KEY_5"
+ ]
+}
