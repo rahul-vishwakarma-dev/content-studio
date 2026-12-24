@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       job: { description: "Job file", default: studio/colab/jobs/benchmark_toon3d.json }
+      key: { description: "Opens colab_payload.enc, if the branch has one", default: "" }
 permissions: { contents: write }
 concurrency: { group: "colab-gpu", cancel-in-progress: false }   # one GPU at a time
 jobs:
@@ -25,6 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install -q google-colab-cli==0.8.1
+      - name: Unpack the private payload
+        if: github.event_name == 'workflow_dispatch'
+        run: |   # read from the event file, so the key never shows in the log
+          [ -f colab_payload.enc ] || exit 0
+          (umask 077; jq -r '.inputs.key' "$GITHUB_EVENT_PATH" > /dev/shm/k)
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass file:/dev/shm/k -in colab_payload.enc | tar xz; rm -f /dev/shm/k
       - name: Google sign-in
         env:
           COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
@@ -48,7 +55,7 @@ jobs:
         if: always()
         with: { name: colab-out, path: colab_out/, retention-days: 7, if-no-files-found: ignore }
       - name: Commit the results to the job branch
-        if: always() && github.event_name == 'push'
+        if: always() && github.ref_name != 'main'
         run: |
           find colab_out -size +95M -print -delete      # GitHub refuses files over 100 MB; the artifact has them
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"

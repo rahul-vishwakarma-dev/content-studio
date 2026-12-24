@@ -1,0 +1,2 @@
+{ "about": "5-second cartoon test with an OpenGL cartoon engine (private payload)", "gpu": ["T4"], "max_minutes": 15, "setup": "none",
+  "include": ["kit_job"], "commands": ["bash kit_job/run.sh"], "outputs": ["kit_job/result"] }
