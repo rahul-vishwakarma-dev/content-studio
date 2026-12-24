@@ -119,6 +119,13 @@ jobs:
           ffmpeg -v error -i film.mp4 -vf "blackdetect=d=0.3:pix_th=0.08" -f null - 2>&1 | grep black_start && { echo "::error::black frames"; exit 1; } || true
       - if: env.MODE != 'sheet'
         run: pip install -q boto3 requests && python channels/oops_ahoy/post.py stash "$FILMS" film.mp4 thumbnail.jpg
+      - if: env.MODE == 'stock'   # the next free slot, 2 a day; oops_ahoy_post.yml hands it to YouTube when it is near
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && python studio/oops_ahoy/make.py queue "$FILMS"
+            git diff --quiet && exit 0; git commit -qam "Oops Ahoy: slot for $FILMS" && git push -q origin HEAD:main && exit 0; sleep 7
+          done; exit 1
       - if: env.MODE != 'stock'
         run: |
           O=channels/oops_ahoy/sheets; mkdir -p $O

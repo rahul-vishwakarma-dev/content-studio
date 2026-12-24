@@ -4,6 +4,9 @@ const SH: [number, number, number] = [0.82, 0.78, 0.94];
 const BASE = { stripeA: "#E54826", stripeB: "#F9F0E7", bandana: "#E13525", dots: "#FBEDE6", skin: "#FFF3E3", skinShade: SH };
 const COAT = (c: string, inner: string, sash: string, btn = "#F2B92E"): Style3["clothes"] => [{ t: "plain", color: c }, { t: "open", s0: 0.46, s1: 1.28, a0: 0.1, a1: 0.32, inner }, { t: "buttons", ang: 0.5, s0: 0.62, s1: 0.94, n: 3, r: 0.045, color: btn }, { t: "buttons", ang: -0.5, s0: 0.62, s1: 0.94, n: 3, r: 0.045, color: btn }, { t: "band", s0: 0.28, s1: 0.46, color: sash }];
 export type Who = { style: Style3; hat?: string; color: string };
+type C3 = Style3["clothes"][number];
+const plain = (color: string): C3 => ({ t: "plain", color }), belt = (color: string): C3 => ({ t: "band", s0: 0.28, s1: 0.42, color }), shirt = (inner: string): C3 => ({ t: "open", s0: 0.46, s1: 1.28, a0: 0.1, a1: 0.32, inner });
+const M = (color: string, clothes: C3[], o: Partial<Style3> = {}, hat?: string): Who => ({ color, hat, style: { ...BASE, hat: null, clothes, ...o } });
 export const CAST: Record<string, Who> = {
   captain: { color: "#ff9a3a", style: { ...BASE, width: 1.16, size: 1.06, clothes: COAT("#A3223A", "#F8EEDF", "#1E8F72"), hat: { t: "tricorn", color: "#5A1530", trim: "#F2B92E" }, hair: { color: "#2B2024", theta: 0.75 }, mark: { t: "mustache" } } },
   sailor: { color: "#5fe0e6", style: { ...BASE, stripeA: "#0E97A0", stripeB: "#F7F0E8", bandana: "#F0662A", dots: "#FFF6E2", earring: { side: 1 } } },
@@ -22,6 +25,27 @@ export const CAST: Record<string, Who> = {
   skipper: { color: "#ffc07a", hat: "cap", style: { ...BASE, width: 1.12, size: 1.04, clothes: COAT("#27406E", "#F4EEE2", "#1C2C4E"), hat: null, hair: { color: "#5A3A28", theta: 0.75 }, mark: { t: "mustache" } } },
   girl: { color: "#ffb0c8", style: { ...BASE, size: 0.66, width: 1.0, clothes: [{ t: "plain", color: "#E86A8A" }, { t: "band", s0: 0.42, s1: 0.54, color: "#FFF3E3" }], hat: null, hair: { color: "#8A5230", theta: 0.74 }, ponytail: { color: "#8A5230", band: "#FFF3E3", az: 2.4 } } },
   mermaid: { color: "#ffa8dc", style: { ...BASE, skin: "#FFE4D0", width: 0.86, clothes: [{ t: "plain", color: "#2FB59A" }, { t: "band", s0: 0.66, s1: 1.28, color: "#FFE4D0" }, { t: "band", s0: 0.72, s1: 0.92, color: "#B45CC8" }], hat: null, hair: { color: "#E85A9A", theta: 0.72 }, ponytail: { color: "#E85A9A", band: "#F6D24A", az: 2.3, length: 1.2 } } },
+  // ---------- the history films: M(colour of the captions, clothes, more). Everyday people of any century; `hat` = a picture ----------
+  brown: M("#ffc890", [plain("#7A5236"), shirt("#F4E3B4"), belt("#4A2E20")], { skin: "#8A5A3E", skinShade: [0.74, 0.68, 0.8], hair: { color: "#1E1618", theta: 0.6 } }),
+  gent: M("#cfd6ff", COAT("#2E3450", "#F8EEDF", "#6A2A3A"), { hair: { color: "#6A4A34", theta: 0.74 }, mark: { t: "mustache" } }, "tophat"),
+  gent2: M("#ffe0b0", COAT("#5A4632", "#F8EEDF", "#2E6A5A"), { hair: { color: "#C8A060", theta: 0.76 } }),
+  cooper: M("#d8d8e8", [plain("#22222E"), shirt("#FFFFFF"), { t: "band", s0: 0.0, s1: 0.1, color: "#16161E" }], { hair: { color: "#1C1A20", theta: 0.72 } }, "shades"),
+  steward: M("#8fd0ff", [plain("#2F6FC0"), belt("#FFF3E3"), { t: "buttons", ang: 0, s0: 0.6, s1: 1.0, n: 2, r: 0.045, color: "#F2C53D" }], { width: 0.92, hair: { color: "#8A4A2A", theta: 0.78 }, ponytail: { color: "#8A4A2A", band: "#FFF3E3", az: 2.4 } }, "pillbox"),
+  officer: M("#c8e08a", COAT("#6E7A4A", "#E8DEB8", "#7A4A2A"), { width: 1.05, hair: { color: "#4A3426", theta: 0.72 } }, "armycap"),
+  hiker: M("#ff9a8a", [plain("#C8402E"), belt("#5A3A26"), { t: "buttons", ang: 0, s0: 0.5, s1: 1.1, n: 3, r: 0.05, color: "#FFF3E3" }], { width: 1.08 }, "bobble"),
+  hiker2: M("#a8f0b0", [plain("#E0A030"), belt("#5A3A26")], { width: 1.0, hair: { color: "#4A2E20", theta: 0.8 }, ponytail: { color: "#4A2E20", band: "#C8402E", az: 2.4 } }, "bobblegreen"),
+  farmer: M("#ffd890", [{ t: "stripes", a: "#C8483A", b: "#F8E8D8" }, { t: "panel", s0: 0, s1: 0.8, a: 0.9, color: "#3B68A8" }, { t: "buttons", ang: 0.45, s0: 0.72, s1: 0.8, n: 1, r: 0.06, color: "#F2C53D" }, { t: "buttons", ang: -0.45, s0: 0.72, s1: 0.8, n: 1, r: 0.06, color: "#F2C53D" }], { width: 1.12, hat: { t: "straw", color: "#E8C878", band: "#8A4A2A" }, hair: { color: "#B5723A", theta: 0.78 } }),
+  wife: M("#ffb8c8", [plain("#C8607A"), { t: "panel", s0: 0, s1: 0.86, a: 0.9, color: "#FFF6E4" }], { hair: { color: "#5A3422", theta: 0.74 }, ponytail: { color: "#5A3422", band: "#FFF3E3", az: 2.5 } }),
+  prof: M("#d8f0c0", [plain("#8A6A42"), shirt("#FFF6E4"), belt("#5A3A26")], { hair: { color: "#C8C4BC", theta: 0.66 }, mark: { t: "mustache" } }, "specs"),
+  coder: M("#c0e8ff", [plain("#4A7A9A"), { t: "band", s0: 0.98, s1: 1.09, color: "#FFF6E4" }, belt("#2E4A5E")], { width: 0.94, hair: { color: "#C87A3A", theta: 0.78 }, ponytail: { color: "#C87A3A", band: "#FFF3E3", az: 2.4 } }, "specs"),
+  pope: M("#ffe08a", [plain("#FBF4E6"), { t: "open", s0: 0, s1: 1.28, a0: 0.16, a1: 0.42, inner: "#C8303A" }, belt("#F2C53D")], { width: 1.1, hair: { color: "#6A4A34", theta: 0.7 } }, "mitre"),
+  deadpope: M("#c8e0c0", [plain("#E8DCC0"), { t: "open", s0: 0, s1: 1.28, a0: 0.16, a1: 0.42, inner: "#8A3A4A" }, belt("#C8A03A")], { skin: "#A8C0A0", skinShade: [0.74, 0.76, 0.84], width: 1.02, hairs: 3 }, "mitre"),
+  thief: M("#ffe07a", [plain("#F4F0E6"), { t: "open", s0: 0.7, s1: 1.28, a0: 0.12, a1: 0.3, inner: "#6A7A9A" }, belt("#C8C0B0")], { hair: { color: "#1E181C", theta: 0.72 }, mark: { t: "mustache" } }),
+  guard: M("#9ab8ff", COAT("#2F4A86", "#2F4A86", "#C8303A"), { width: 1.1, hair: { color: "#7A5236", theta: 0.76 }, mark: { t: "mustache" } }, "kepi"),
+  worker: M("#ffc07a", [plain("#5E8AA8"), { t: "panel", s0: 0, s1: 0.86, a: 0.95, color: "#3E6480" }], { width: 1.1, hair: { color: "#C8622A", theta: 0.7 } }),
+  governor: M("#ffd8a0", [plain("#5A3A2A"), { t: "band", s0: 0.94, s1: 1.1, color: "#FFFFFF" }, { t: "buttons", ang: 0, s0: 0.45, s1: 0.9, n: 4, r: 0.04, color: "#F2C53D" }, belt("#2E1E1A")], { hair: { color: "#A8743E", theta: 0.76 }, mark: { t: "mustache" } }, "buckle"),
+  painter: M("#ffb08a", [{ t: "stripes", a: "#2E4A8A", b: "#FFFFFF" }], { width: 1.0, hair: { color: "#1C181C", theta: 0.6 } }),
+  boy: M("#a8e8ff", [{ t: "stripes", a: "#3B9AC4", b: "#FFF6E4" }], { size: 0.66, hair: { color: "#E0A040", theta: 0.66, amp: 0.08, spikes: 12 } }),
 };
 const over = (w: string, o: Partial<Style3>): Style3 => ({ ...CAST[w].style, ...o });
 /** wear=<name> */

@@ -2,7 +2,7 @@
     python studio/oops_ahoy/make.py film <id> <work dir>    film.json + episode.json (for studio/cartoon_kit/kokoro_voice.py)
     python studio/oops_ahoy/make.py list                    every story id in file order
     python studio/oops_ahoy/make.py next                    the first story that is neither in the bucket nor handed to YouTube (empty = all done)
-    python studio/oops_ahoy/make.py queue [n]               gives the first n stories (all) that have no slot yet the next free slots in films.json: 19:00 and 01:00 UTC
+    python studio/oops_ahoy/make.py queue <id>              gives a film that is in the bucket the next free slot in films.json (19:00 and 01:00 UTC)
 A story in the text files:
     == <id> | <title on YouTube>
     why: <description line>            src: <links>            tags: <a, b>
@@ -12,7 +12,9 @@ import datetime as dt, glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 # free Kokoro voices (Apache 2.0): the narrator and the captain were approved by Rahul on 24 Dec 2026
 VOICES = {"n": "am_fenrir", "captain": "bm_fable", "sailor": "am_puck", "cook": "bm_george", "old": "bm_lewis", "mate": "am_michael", "redhead": "af_heart", "lady": "bf_emma", "priest": "bm_daniel",
-          "neptune": "am_onyx", "devil": "am_onyx", "witch": "bf_lily", "ghost": "am_echo", "davy": "am_onyx", "imp": "am_puck", "mermaid": "af_bella", "skipper": "bm_fable", "girl": "af_bella"}
+          "neptune": "am_onyx", "devil": "am_onyx", "witch": "bf_lily", "ghost": "am_echo", "davy": "am_onyx", "imp": "am_puck", "mermaid": "af_bella", "skipper": "bm_fable", "girl": "af_bella",
+          "brown": "am_michael", "gent": "bm_george", "gent2": "bm_lewis", "cooper": "am_onyx", "steward": "af_bella", "officer": "am_michael", "hiker": "am_puck", "hiker2": "af_heart", "farmer": "am_puck", "wife": "af_heart",
+          "prof": "bm_lewis", "coder": "bf_emma", "pope": "bm_george", "deadpope": "am_echo", "thief": "am_puck", "guard": "bm_daniel", "worker": "am_michael", "governor": "bm_fable", "boy": "am_puck", "painter": "am_puck"}
 SPEED = {"n": 1.08, "neptune": 0.95, "davy": 0.92, "ghost": 0.92, "imp": 1.12}
 
 
@@ -59,10 +61,11 @@ def waiting():
 SLOTS = (1, 19)   # UTC: evening in New York, evening in London (research of 24 Dec 2026)
 
 
-def queue(n=999):
+def queue(i):
     p = os.path.join(ROOT, "channels/oops_ahoy/films.json"); films = json.load(open(p, encoding="utf-8")); utc = dt.timezone.utc
     t = max([dt.datetime.now(utc) + dt.timedelta(hours=6)] + [dt.datetime.fromisoformat(f["publish_at"].replace("Z", "+00:00")) for f in films.values()])
-    for i, s in [(i, s) for i, s in stories().items() if i not in films][:n]:
+    s = stories()[i]
+    if i not in films:
         t = min(x for d in (0, 1, 2) for h in SLOTS if (x := t.replace(hour=h, minute=0, second=0, microsecond=0) + dt.timedelta(days=d)) > t)
         films[i] = {"publish_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "title": s["title"], "tags": [x.strip() for x in s["tags"].split(",")],
                     "description": f"{s['why']}\n\nSource: {s['src'].replace(' ', ' , ')}\n\nOops Ahoy: history's strangest true stories and mysteries, told as cartoons.\n#shorts #history #mystery"}
@@ -73,5 +76,5 @@ def queue(n=999):
 if __name__ == "__main__":
     if sys.argv[1] == "list": print("\n".join(stories()))
     elif sys.argv[1] == "next": print(waiting())
-    elif sys.argv[1] == "queue": queue(*map(int, sys.argv[2:3]))
+    elif sys.argv[1] == "queue": queue(sys.argv[2])
     else: film(sys.argv[2], sys.argv[3])
