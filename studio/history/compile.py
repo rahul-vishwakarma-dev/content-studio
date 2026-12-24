@@ -126,6 +126,7 @@ def film(i, out):
 
 MOOD = {"angry": "angry", "mean": "angry", "stern": "angry", "happy": "happy", "laugh": "happy", "grin": "happy", "cheerful": "happy", "smug": "happy", "terror": "shout", "panic": "shout", "shock": "shout"}
 HAND = {"r": (.36, 1.10, .14), "l": (-.36, 1.10, .14), "up": (.42, 1.62, .14)}
+SIDE = .335   # half the width of the frame at distance 1
 D = .56   # the size unit of the pictures: one head
 
 
@@ -145,6 +146,9 @@ def scene(i, out):
         name, _, extra = cam.partition("+"); name, _, who = name.partition(":"); y, d, ly, fov, creep = CAMS[name]; cx = cz = 0.0
         if who: cx, cz = (float(state[who]["x"]), float(state[who]["z"])) if who in state else (float(who), 0.0); y, ly = [v * (state[who]["h"] if who in state else 1) for v in (y, ly)]
         elif len(live) == 1 and name in ("mid", "close"): cx, cz = float(state[live[0]]["x"]), float(state[live[0]]["z"])
+        props = [picture(p) for k in range(k0, k1) for p in s["lines"][k]["props"]]; props = [(p, v, 1.24 * pics[p][0] * D * v["s"] * .42) for p, v, a in props if v["z"] > -.35 and abs(v["x"]) < 1.2 and not {q for q, _ in a} & {"outL", "outR"}]   # the frame opens until every near picture is in it
+        cx += max(-.16, min(.16, sum(v["x"] - cx for _, v, _ in props) / len(props) * .4)) if props and (who or len(live) == 1) else 0
+        need = max([(abs(v["x"] - cx) + hw) / SIDE + v["z"] - cz for _, v, hw in props] or [0]) / .84; d = max(d, min(need, d * 1.3)); room = lambda v, hw: max(0.0, (.84 * d + cz - v["z"]) * SIDE - hw)
         if "out" in extra: creep = -creep
         if "fast" in extra: creep *= 3
         P("S", f"s{c:02d}", t0, t1, pl, tm, float((c * 7 + len(i)) % 13), cx + .05 * (-1) ** c, float(y), d + cz + (.35 if creep < 0 else 0), cx, float(ly), cz, float(fov), creep)
@@ -179,7 +183,7 @@ def scene(i, out):
             if any(x in ("jump", "startle") for x in ts): key(a, t + .16, .16, "pop=0")
             h = q["h"]
             for x in ts:
-                if x in ("fall", "fallL", "lie", "lieL"): m = -1 if x.endswith("L") else 1; P("O", ids[a], t, .4 if x[0] == "f" else 0.0, m * .25, -.62 * h, float(m * 86))
+                if x in ("fall", "fallL", "lie", "lieL"): m = -1 if x.endswith("L") else 1; P("O", ids[a], t, .4 if x[0] == "f" else 0.0, m * .05, -.62 * h, float(m * 86))
                 elif x == "float": P("O", ids[a], t, .8, 0.0, .28, 0.0)
                 elif x == "rise": P("O", ids[a], t, .7, 0.0, .9, 0.0)
                 elif x in ("vanish", "appear"): P("V", ids[a], t, int(x == "appear"))
@@ -212,10 +216,8 @@ def scene(i, out):
             if z["off"] is not None: P("M", z["off"], 0.0, "hide")
         for k in range(k0, k1):
             for p in s["lines"][k]["props"]:
-                v = {"x": 0, "y": 0, "z": .3, "s": 1}; anim = []
-                for x in p[1:]:
-                    if "=" in x: v[x[0]] = float(x[2:])
-                    elif x != "flip": anim.append(word(x))
+                _, v, anim = picture(p)
+                if v["z"] > -.35 and abs(v["x"]) < 1.2: q = room(v, 1.24 * pics[p[0]][0] * D * v["s"] * .42); v["x"] = max(cx - q, min(cx + q, v["x"]))
                 card(P, pics, p[0], (v["x"], v["y"], v["z"]), v["s"], "flip" in p, v["y"] == 0, used); t = at(k, 0); born = False
                 for a, w in anim:
                     u = at(k, w) if w else t
@@ -253,6 +255,12 @@ def take(q, ts):
         elif t[:5] == "look=": q["look"] = t[5:]
         elif t[:2] == "h=": q["h"] = float(t[2:])
         elif t[:5] in ("tilt=", "lean="): q[t[:4]] = int(t[5:])
+def picture(p):
+    v = {"x": 0.0, "y": 0.0, "z": .3, "s": 1.0}; anim = []
+    for x in p[1:]:
+        if "=" in x: v[x[0]] = float(x[2:])
+        elif x != "flip": anim.append(word(x))
+    return p[0], v, anim
 def card(P, pics, n, at, s, flip, shadow, used):
     h, gx, gy, _ = pics[n]; used.add(n); H = 1.24 * h * D * s; P("P", n, float(H), float(H), (gx + 12) / 124, (gy + 12) / 124, *[float(v) for v in at], int(flip), int(shadow))
 

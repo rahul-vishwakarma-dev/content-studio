@@ -55,7 +55,7 @@ sailor | am_puck | skin #e6bb92; body 56 60 62 184 #f3ead6; tunic #f3ead6 #2f4a7
 gent | bm_george | skin #f0c9a0; body 57 63 68 190 #3a4a5a; coat #3a4a5a #23303c #b98f5e; hat tophat #23202c #8a2a34; moustache #5a3a26
 lady | bf_emma | skin #f6dcc0; body 47 52 74 206 #7a5a9a; gown #7a5a9a #f0e4c8 #f7f1e4; hair bun #7a4a2a; cheeks; earrings
 inventor | bm_lewis | skin #f0cda6; body 55 61 66 188 #6b5a44; coat #6b5a44 #4a3c2c #f3ead6; hair wild #d8d4cc; glasses; moustache #d8d4cc
-digger | am_michael | skin #f0c9a0; body 57 62 66 188 #c9a86a; coat #c9a86a #a8885a #f3ead6; belt #5a3a26 #e8b23c; hat straw #e2c07a; moustache #5a3a26
+digger | am_michael | skin #f0c9a0; body 57 62 66 188 #c9a86a; coat #c9a86a #a8885a #f3ead6; belt #5a3a26 #e8b23c; hat explorer #c9a86a #6b4a30; moustache #5a3a26
 scientist | af_bella | skin #f0cda6; body 50 55 64 194 #f4f6fa; coat #f4f6fa #dfe5ee #5fa8b8; hair bob #5a3a26; glasses
 scientist2 | am_michael | skin #a87048; body 57 62 65 190 #f4f6fa; coat #f4f6fa #dfe5ee #d98a2a; hair short #241c22; glasses
 elizabethan | bm_daniel | skin #f0cda6; body 58 63 64 188 #3a3350; coat #3a3350 #8a2a34 #8a2a34; ruff #f7f4ec; hair short #5a3a26; beard #5a3a26
