@@ -1,5 +1,4 @@
 # Oops Ahoy history films, in posting order (goes on from the file before). Format: studio/history/compile.py.
-# DRAFT
 
 == hk_live_forever | He Wanted To Live Forever. It May Have Killed Him.
 why: Qin Shi Huang, first emperor of China, sent Xu Fu to sea with hundreds of young people to find the elixir of life; they never came back. He died in 210 BC, aged 49. One theory is that mercury pills poisoned him. His minister hid the death with carts of rotten fish. Mercury levels near his unopened tomb are about 100 times normal.
@@ -10,15 +9,15 @@ thumb: LIVE FOREVER? @ 0.4
 n | The first emperor of China wanted to live forever. So he took pills. They were poison. | set china:day; cam low; cemperor C smug hipsHands look=cam; + mercurydrop x=.45 y=1.4 z=.3 s=.7 pop@-4; cemperor@-1 shock
 n | He had everything. An army, a giant wall, all of China. Only one thing scared him. | set china:day; cam low; cemperor C smug hipsHands; + army x=-.4 z=-1.6 s=1.2 rise@3; cemperor@-1 nervous; ! ding@-1
 n | Death. | cam close:cemperor; cemperor C terror look=cam; ! dark@0; ! bell@0
-n | A magician told him, there is an island where nobody dies. | set palace:night; cam two; cemperor L shock seesIt; monk R grin point; + island x=.03 y=1.6 z=.2 s=.7 pop@6
+n | A magician told him, there is an island where nobody dies. | set china:night; cam two; cemperor L shock seesIt; monk R grin point; + island x=.03 y=1.75 z=-.6 s=.45 pop@6
 n | So he gave him ships, gold, and hundreds of young people. They sailed away. And never came back. | set shore:day; cam wide; cemperor L happy wave; + boatjp x=.3 z=-.9 s=1.3 outR@11; ! gale@-1; cemperor@-1 suspicious
 n | Some people say they found Japan, and just stayed there. | set shore:dusk; cam two; monk L laugh sitFloor; cwoman R happy relaxed; + sun x=.5 y=2 z=-1 s=.7
-n | The emperor couldn't wait. His doctors gave him a shiny silver medicine. Mercury. | set palace:day; cam two; cemperor L happy point; monk R nervous relaxed r=mercurydrop; ! ding@-1
+n | The emperor couldn't wait. His doctors gave him a shiny silver medicine. Mercury. | set china:day; cam two; cemperor L happy point; monk R nervous relaxed r=mercurydrop; ! ding@-1
 n | He died at forty nine. | cam mid; cemperor C dazed wobbly; cemperor@-1 lie asleep; ! dark@-1
 n | His ministers were so scared of a rebellion, that they told nobody. They kept bringing him dinner. | set field:day; cam two; minister L nervous relaxed l=soup; minister2 R nervous glance; + carriage x=.1 z=-1 s=1.1
 n | But it was summer. And he started to smell. So they put carts of rotten fish next to him. | cam two; minister L wince tuck; minister2 R wince tuck; + carriage x=.1 z=-1 s=1.1; + fish x=-.1 y=.7 z=.4 s=.7 pop@-4; + fish x=.25 y=.6 z=.42 s=.7 pop@-3
 n | Today, his tomb is still closed. Old books say there are rivers of mercury inside. And tests show, the soil there is full of it. | set field:dusk; cam two; scientist L terror point; scientist2 R shock seesIt; + pyramidgreen x=.05 z=-1.6 s=1.4
-n | He is lying in the same poison that he hoped would save him. | set tomb:fire; cam mid; cemperor C asleep relaxed; ! dark@-1
+n | He is lying in the same poison that he hoped would save him. | set crypt:fire; cam mid; cemperor C asleep relaxed; ! dark@-1
 
 == hk_dodecahedron | Nobody Knows What This Roman Thing Is
 why: About 130 hollow bronze Roman dodecahedra (2nd to 4th century) have been found in northern Europe, none in Roman Italy. No ancient text or picture mentions them. More than fifty explanations have been published. One in excellent condition was dug up at Norton Disney, England, in 2023.
@@ -48,7 +47,7 @@ n | His name was Ramses. And he marched to war to take one city. | set desert:da
 n | On the road, he met two men. | cam two; pharaoh L suspicious hipsHands; rider R nervous shrug; persian BR nervous
 rider | The enemy? Oh, very far away! | cam mid:rider; rider C grin shrug; rider@-1 nervous
 n | Ramses believed them. He put up his tents and relaxed. | set rcamp:day; cam two; pharaoh L content sitFloor; eguard R content relaxed; + goblet x=-.2 y=.7 z=.3 s=.5 pop@6
-n | It was a trap. The enemy was hiding right behind the city. With thousands of chariots. | set castle:day; cam wide; khan L grin point; + army x=0 z=-1.3 s=1.4 rise@4; + chariot x=.8 z=-.6 s=1 inR@-1; ! rumble@8; ! shake@-1
+n | It was a trap. The enemy was hiding right behind the city. With thousands of chariots. | set etown:day; cam wide; khan L grin point; + army x=0 z=-1.3 s=1.4 rise@4; + chariot x=.8 z=-.6 s=1 inR@-1; ! rumble@8; ! shake@-1
 n | His soldiers ran. The great pharaoh was almost caught. | set desert:day; cam two; eguard L terror >offL; pharaoh C panic armsUp; + arrow x=.6 y=1.4 z=.2 s=1 inR@6; pharaoh@-1 jump
 n | At the last second, his other troops arrived and saved him. Nobody won. | cam all; pharaoh C dazed slump; eguard L tired slump; khan R tired slump; + shield x=.1 z=.3 s=.5 pop@4
 n | Then Ramses went home, and carved this on every temple. | set etemple:day; cam two; pharaoh L grin point; eworker R nervous relaxed r=hammer; ! clap@6; ! clap@8
@@ -104,16 +103,16 @@ music: mystery
 thumb: STOLEN BODY @ 0.5
 cast: ptolemy | am_onyx | skin #e0b083; body 60 63 65 188 #2f6fae; muscle #c98a3a #e8b23c #2f6fae; cape #2f6fae #e8b23c; hair curls #5a3a26
 n | Someone stole the body of Alexander the Great. And today, nobody can find it. | set desert:night; cam two; ptolemy L suspicious strut; + glasscoffin x=.45 z=-.2 s=1.2 outR@4; ptolemy@-1 grin look=cam; ! whoosh@4
-n | He conquered half the world. And he died at thirty two. | set palace:night; cam low; alexander C smug hipsHands r=sword; alexander@-3 dazed wobbly; alexander@-1 lie asleep
-n | His generals built him a coffin of gold, on a cart so heavy that sixty four mules had to pull it. | set desert:day; cam wide; hoplite L sad strut; + sarcophagus x=.2 z=-.5 s=1.2; + horse x=.95 z=-.4 s=1 pop@-4; + horse x=-.5 z=-1 s=1 pop@-3
-n | They were taking him home, to Greece. | cam two; hoplite L content point; greek R sad relaxed; + arrowgreece x=0 y=1.6 z=.2 s=.9 pop@-1
+n | He conquered half the world. And he died at thirty two. | set court:night; cam low; alexander C smug hipsHands r=sword; alexander@-3 dazed wobbly; alexander@-1 lie asleep
+n | His generals built him a coffin of gold, on a cart so heavy that sixty four mules had to pull it. | set desert:day; cam wide; hoplite L sad strut; + funeralcart x=.2 z=-.5 s=1.1; + horse x=.95 z=-.4 s=1 pop@-4; + horse x=-.5 z=-1 s=1 pop@-3
+n | They were taking him home, to Greece. | cam two; hoplite L content point; greek R sad relaxed; + mapgreece x=0 y=1.6 z=.2 s=.9 pop@-1
 n | But one general had a plan. Whoever has the body, looks like the real king. | cam mid:ptolemy; ptolemy C smug think look=cam; + crown x=.42 y=1.7 z=.2 s=.6 pop@-1
-n | So Ptolemy stopped the cart on the road, and took it to Egypt. | set desert:dusk; cam all; ptolemy L grin point; hoplite R shock armsUp; + sarcophagus x=0 z=-.4 s=1 outL@4; ! whoosh@4
+n | So Ptolemy stopped the cart on the road, and took it to Egypt. | set desert:dusk; cam all; ptolemy L grin point; hoplite R shock armsUp; + funeralcart x=0 z=-.7 s=1 outL@4; ! whoosh@4
 n | There, he put Alexander on show. Later, a king melted the gold coffin for cash. He got a glass one instead. | set etemple:day; cam two; eprince L grin hipsHands; + sarcophagus x=.45 z=-.3 s=1 hide@12; + glasscoffin x=.45 z=-.3 s=1.1 pop@-3; + goldcoinpile x=-.1 z=.3 s=.7 pop@12
 n | For hundreds of years, everyone came to see him. Even the first Roman emperor. | cam two; caesar L sad seesIt; + glasscoffin x=.45 z=-.3 s=1.2; + flowers x=.1 y=.3 z=.3 s=.7 pop@-1
 n | And then, around sixteen hundred years ago, he was just gone. | cam two; roman L shock seesIt; + glasscoffin x=.45 z=-.3 s=1.2 hide@-1; ! poof@-1 x=.45 y=.8 z=0; roman@-1 startle
 n | People have searched for his tomb more than one hundred and forty times. | set desert:day; cam all; digger L tired slump r=shovel; scientist2 R tired shrug; + pit x=0 z=.3 s=.9 pop@5
-n | He conquered the world. And we lost him. | set tomb:night; cam close:alexander; alexander C sad shrug look=cam; ! dark@-1
+n | He conquered the world. And we lost him. | set crypt:night; cam close:alexander; alexander C sad shrug look=cam; ! dark@-1
 
 == hk_toilet_disaster | The Worst Meeting In History
 why: On 26 July 1184 King Henry VI held a meeting in Erfurt, Germany, to end a quarrel between a count and an archbishop. The rotten floor gave way, and the crowd fell through to the cesspit below. About 60 people died. The king and the archbishop sat in a stone window alcove and were brought down with ladders.
@@ -126,7 +125,7 @@ n | This was the worst meeting in history. Sixty people died. In a toilet. | set
 n | Eleven eighty four, Germany. A count and an archbishop would not stop fighting. | set castle:day; cam two; knight L angry armsUp; pope R angry armsUp; ! bang@-1
 n | So the king said, enough. Everybody come here, and talk. He was eighteen. | set hall:day; cam mid:henry; henry C stern point look=cam; henry@-1 nervous
 n | Everyone important came. Dukes, knights, priests. They all squeezed into one room, upstairs. | cam all; knight L content; knight2 R content; king BL content; friar BR content; + crowd x=0 z=-2.4 s=1.2; ! steps@3
-n | Nobody checked the floor. It was old wood. And it was rotten. | cam mid; carpenter C nervous seesIt look=down; ! crack@-3; ! crack@-1
+n | Nobody checked the floor. It was old wood. And it was rotten. | cam mid; peasant C nervous seesIt look=down; ! crack@-3; ! crack@-1
 n | And under the floor, was the castle's toilet pit. | set cell:fire; cam mid; + dung x=0 z=0 s=1.8 rise@-1; ! splash@-1; ! dark@0
 n | Crack. | set hall:day; cam all; knight L shock look=down; knight2 R shock look=down; henry B shock; ! crack@0; ! shake@0
 n | The whole room went down. Through one floor. Then through the next. Then, splash. | cam all; knight L panic armsUp; knight2 R panic armsUp; knight@3 vanish; knight2@4 vanish; + pit x=0 z=.1 s=1.6 pop@3; ! rumble@3; ! smash@7; ! splash@-1; ! shake@3
@@ -144,7 +143,7 @@ thumb: PIGS VS ELEPHANTS @ 1.6
 n | How do you stop an army of elephants? With a pig. | set greece:day; cam two; hoplite L terror seesIt; + elephant x=.5 z=-.9 s=1; + pig x=.05 z=.4 s=.8 pop@-1; ! oink@-1
 n | Two thousand years ago, elephants were like tanks. They stepped on everything. | set field:day; cam wide; + elephant x=-.2 z=-.7 s=1.3 inL@3; hoplite R terror duck; ! shake@-1; ! rumble@5
 n | A king brought a whole herd of them, to a small Greek town. | set greece:day; cam wide; persianking2 L grin point; + elephant x=.6 z=-1 s=1.1 rise@5; + elephant x=-.3 z=-1.6 s=1 rise@6; ! rumble@5
-n | The people inside panicked. Arrows didn't work. Spears didn't work. | set etown:day; cam two; greek L panic armsUp; hoplite R panic brace r=spearlong; + nope x=0 y=1.7 z=.3 s=.6 pop@-1
+n | The people inside panicked. Arrows didn't work. Spears didn't work. | set greece:day; cam two; greek L panic armsUp; hoplite R panic brace r=spearlong; + nope x=0 y=1.7 z=.3 s=.6 pop@-1
 n | Then somebody remembered a strange fact. Elephants hate the sound of screaming pigs. | cam two; philosopher L notice point; greek R shock seesIt; + pig x=0 z=.3 s=.8 pop@-1; ! oink@-1; ! squeak@-1
 n | So they covered some pigs in oil. And this part is horrible. They set them on fire. | cam two; greek L wince brace r=torchstick; hoplite R wince look=cam; + pig x=0 z=.3 s=.9; ! fire@-1 x=0 y=.5 z=.35
 n | The pigs ran, screaming, straight at the elephants. | set field:day; cam wide; + flamepig x=0 z=.2 s=1 inL@2; + flamepig x=-.6 z=0 s=.9 inL@3; + elephant x=.8 z=-1 s=1.2 shake@5; ! squeak@3; ! oink@4
@@ -229,7 +228,7 @@ n | They found dust in the glass. Gold and silver dust. | cam mid:scientist2; sc
 n | But so small, that a thousand pieces would fit across one grain of salt. | cam two; scientist L terror seesIt; scientist2 R shock point; + saltpile x=.03 y=1.0 z=.35 s=.7 pop@-1
 n | Today we call that nanotechnology. We thought we invented it. | cam mid:scientist; scientist C smug hipsHands; scientist@-1 dazed slump; ! ding@4
 n | So how did the Romans do it? Maybe a secret recipe. Or maybe, one very lucky accident. | set rstreet:day; cam two; roman L happy armsUp; roman2 R nervous shrug; + jarwine x=0 y=.9 z=.3 s=.8 pop@4; ! poof@-1 x=0 y=1.3 z=.3
-n | We don't know. The recipe died with them. | set tomb:fire; cam mid; + skeleton x=0 z=.0 s=1; + cupgreen x=.4 y=.6 z=.3 s=.9; ! dark@-1
+n | We don't know. The recipe died with them. | set crypt:fire; cam mid; + skeleton x=0 z=.0 s=1; + cupgreen x=.4 y=.6 z=.3 s=.9; ! dark@-1
 n | A cup that changes color. Built by people who had no idea how clever they were. | set villa:night; cam table; + cupgreen x=0 y=1.05 z=.2 s=1.8; + cupred x=0 y=1.05 z=.22 s=1.8 pop@4; ! star@-1 x=.4 y=1.4 z=.6
 
 == hk_timur_curse | They Opened His Tomb. Two Days Later, War.
@@ -240,17 +239,17 @@ music: mystery
 thumb: DO NOT OPEN @ 0.5
 cast: timur | am_onyx | skin #c98f5f; body 62 67 72 192 #2f6f8a; robe #2f6f8a #e8b23c #f3ead6; obi #e8b23c #7a4a2a; hat crown; beard #8a3a1c 1.2; scar
 cast: gerasimov | bm_daniel | skin #f0c9a0; body 57 62 65 188 #6b7a8a; coat #6b7a8a #4a5a6a #f3ead6; hair short #5a4a3a; glasses; moustache #5a4a3a
-n | The warning said, do not open this tomb. They opened it. Two days later, war began. | set tomb:fire; cam two; gerasimov L nervous brace; oldman R terror armsUp; + sarcophagus x=0 z=-.7 s=1; ! dark@-1; ! thunder@-1; ! shake@-1
+n | The warning said, do not open this tomb. They opened it. Two days later, war began. | set crypt:fire; cam two; gerasimov L nervous brace; oldman R terror armsUp; + stonecoffin x=0 z=-.7 s=1; ! dark@-1; ! thunder@-1; ! shake@-1
 n | Inside was Timur. One of the most terrifying men who ever lived. | set steppe:storm; cam low; timur C angry hipsHands look=cam; ! bolt@3; + army x=0 z=-1.6 s=1.3
 n | He conquered from Turkey to India. Whole cities were gone after he passed. | set steppe:fire; cam low; timur C mean brace r=sword; ! fire@3 x=-.8 y=1 z=-1; ! fire@5 x=.8 y=1 z=-1
 n | Five hundred years later, in June of nineteen forty one, scientists came to study his bones. | set desert:day; cam two; gerasimov L happy point; scientist2 R content hipsHands; + calendar x=.02 y=1.7 z=.2 s=.7 pop@8
 n | People say, some old men came running with a book. | cam two; oldman L panic armsUp r=book; gerasimov R suspicious hipsHands
 oldman | Open it, and war will come! | cam close:oldman; oldman C terror point look=cam; ! dark@-1
-n | They laughed, and lifted the stone. | set tomb:fire; cam two; gerasimov L laugh brace; scientist2 R laugh brace; + skeleton x=.05 z=-.1 s=.8 rise@3; ! rumble@3
-n | Two days after that, Germany attacked the Soviet Union. With three million soldiers. | set field:dawn; cam wide; gerasimov C terror armsUp; + tank x=.5 z=-.9 s=1.2 inR@5; ! thunder@5; ! shake@5
+n | They laughed, and lifted the stone. | set crypt:fire; cam two; gerasimov L laugh brace; scientist2 R laugh brace; + skeleton x=.05 z=-.1 s=.8 rise@3; ! rumble@3
+n | Two days after that, Germany attacked the Soviet Union. With three million soldiers. | set field:dawn; cam wide; gerasimov C terror armsUp; + wartank x=.5 z=-.9 s=1.2 inR@5; ! thunder@5; ! shake@5
 n | So, was it a curse? Well. An attack like that takes months to plan. | set salon:day; cam mid:scientist; scientist C content shrug look=cam; + calendar x=.42 y=1.4 z=.3 s=.7 pop@-3
 n | And people who knew the scientist say, the book story was made up. | cam mid:scientist; scientist C think look=cam; + nope x=.42 y=1.6 z=.3 s=.6 pop@-1
-n | But here's a fun detail. The next year, they put him back in his grave. | set tomb:fire; cam two; gerasimov L nervous relaxed; scientist2 R nervous relaxed; + sarcophagus x=.03 z=-.5 s=1 drop@-4
+n | But here's a fun detail. The next year, they put him back in his grave. | set crypt:fire; cam two; gerasimov L nervous relaxed; scientist2 R nervous relaxed; + stonecoffin x=.03 z=-.5 s=1 drop@-4
 n | And a few weeks later, they won the biggest battle of the war. | set snow:day; cam low; soldier C happy armsUp; timur BR wink float; ! star@-1 x=-.35 y=1.8 z=.5
 
 == hk_whip_the_sea | The King Who Punished The Ocean
@@ -260,7 +259,7 @@ tags: xerxes, persia, ancient greece, weird history, 300
 music: comic
 thumb: BAD OCEAN! @ 0.4
 n | A king got so angry at the ocean, that he had it whipped. | set shore:day; cam two; persianking L angry point; persian R nervous brace r=whip; + wave x=.6 y=.1 z=.3 s=0.47 bob@0; ! clap@-1
-n | This was Xerxes, king of Persia. The most powerful man alive. | set palace:day; cam low; persianking C smug hipsHands look=cam; + goldpile x=.6 z=-.4 s=.9 pop@5
+n | This was Xerxes, king of Persia. The most powerful man alive. | set court:day; cam low; persianking C smug hipsHands look=cam; + goldpile x=.6 z=-.4 s=.9 pop@5
 n | He wanted to attack Greece. But there was water in the way. | set shore:day; cam two; persianking L stern point; persian R shrug nervous; + mapgreece x=0 y=1.6 z=.2 s=.9 pop@4
 n | So his engineers built a bridge, more than a kilometre long. | cam wide; persian L happy hipsHands; inventor2 R happy armsUp; + shipbridge x=.1 z=-1 s=1.4 rise@4; ! ding@-1
 n | Then a storm came. And ate it. | set shore:storm; cam wide; persian L terror brace; inventor2 R terror duck; + shipbridge x=.1 z=-1 s=1.4 tip@5; ! bolt@3; ! shake@5; ! smash@5
@@ -320,7 +319,7 @@ music: comic
 thumb: WAR ON THE SEA @ 0.4
 cast: caligula | am_puck | skin #f0cda6; body 52 55 60 188 #7a2a5a; muscle #d9a63a #fff0c0 #7a2a5a; cape #7a2a5a #e8b23c; hair short #c98a4a; hat laurel #e8b23c
 n | A Roman emperor once sent his army to fight the sea. | set shore:day; cam low; caligula C angry point; + wave x=.5 y=.1 z=.3 s=0.54 rise@-1; ! splash@-1; legionary BL nervous brace r=spearlong
-n | His name was Caligula. And he wanted to be a great hero. | set palace:day; cam low; caligula C smug hipsHands look=cam; + crown x=.45 y=1.7 z=.3 s=.6 pop@4
+n | His name was Caligula. And he wanted to be a great hero. | set villa:day; cam low; caligula C smug hipsHands look=cam; + crown x=.45 y=1.7 z=.3 s=.6 pop@4
 n | So he marched thousands of soldiers across Europe, to conquer Britain. | set field:day; cam wide; caligula L happy strut; centurion R tired strut; + army x=0 z=-1.4 s=1.4; ! rumble@3
 n | They reached the beach. They lined up. Catapults ready. Swords out. | set shore:day; cam all; legionary L angry brace r=sword; centurion R angry brace r=sword; + catapult x=0 z=-1 s=1; caligula B stern hipsHands
 n | Everybody waited for the order. | cam mid:centurion; centurion C nervous glance; centurion@-1 sweat
