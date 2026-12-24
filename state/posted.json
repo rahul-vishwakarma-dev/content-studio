@@ -20,10 +20,10 @@
    "telegram": 49
   },
   "2026-12": {
-   "zernio": 82,
-   "telegram": 44,
+   "zernio": 83,
+   "telegram": 45,
    "upload-post": 2,
-   "buffer": 9
+   "buffer": 10
   }
  },
  "03_hanuman_bhookh": {
@@ -2282,6 +2282,7 @@
  "n03_mandhata": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2296,9 +2297,14 @@
     "provider": "zernio",
     "at": "2026-12-24T03:30:00+00:00",
     "scheduled": true
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-24T10:34:23.428615+00:00"
    }
   ],
-  "posted_at": "2026-12-24T03:30:00+00:00"
+  "posted_at": "2026-12-24T10:34:23.428615+00:00"
  },
  "n16_dadhichi": {
   "platforms": [
@@ -2322,5 +2328,28 @@
    }
   ],
   "posted_at": "2026-12-24T13:30:00+00:00"
+ },
+ "n05_mainaka": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "buffer",
+    "at": "2026-12-25T03:30:00+00:00",
+    "scheduled": true,
+    "id": "6b2cf538f3f624c49fd55ff9"
+   },
+   {
+    "platform": "youtube",
+    "provider": "zernio",
+    "at": "2026-12-25T03:30:00+00:00",
+    "scheduled": true,
+    "id": "6b2cf53d9427dffa4f204874"
+   }
+  ],
+  "posted_at": "2026-12-25T03:30:00+00:00"
  }
 }
