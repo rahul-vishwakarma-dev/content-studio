@@ -23,6 +23,7 @@ n | The ship never exploded. She just sailed away, without them. | cam wide+out;
 why: In 1849 Henry Brown, enslaved in Richmond, Virginia, had himself shipped to abolitionists in Philadelphia in a wooden box marked "This side up". The trip took 27 hours, and part of it he spent upside down. He became known as Henry Box Brown.
 src: https://en.wikipedia.org/wiki/Henry_Box_Brown
 tags: henry box brown, history, true story, escape, freedom
+music: warm
 n | This man mailed himself to freedom. In a box. | cam all; in town:red; hr day; brown C bothUp grin; + openbox x=1.5 z=0 s=1
 n | It's 1849. Henry Brown is enslaved in Virginia. | cam mid:brown; - ; brown C slump sad
 n | His wife and children were sold, and sent far away. | cam wide; - ; brown R slump sad; + wagon x=-2.5 z=.5 s=2 outL@2; wife offL vanish
@@ -42,6 +43,7 @@ n | He was free. And soon, the whole world knew him as Henry Box Brown. | cam al
 why: On 24 November 1971 a man calling himself Dan Cooper hijacked a plane, collected $200,000 and parachuted into the night over the north-west of the USA. In 1980 a boy found some of the money by the Columbia River. Nobody knows who the man was; the FBI stopped its active search in 2016.
 src: https://en.wikipedia.org/wiki/D._B._Cooper
 tags: db cooper, unsolved mystery, true crime, history, hijacking
+music: mystery
 n | This man robbed a plane, jumped out, and was never seen again. | cam mid:cooper; in sky; hr gloom; cooper C holdL smirk l=moneybag; cooper@5 flyR shock l=moneybag
 n | It's 1971. A quiet man in a black suit gives the stewardess a note. | cam two; in plane; hr day; cooper L offerR flat l=note; steward R hips happy
 n | She thinks he's flirting. So she doesn't read it. | cam mid:steward; steward C finger smirk r=note
@@ -59,6 +61,7 @@ n | But the man? Nobody ever found him. We don't even know his real name. | cam 
 why: On 26 September 1983 Soviet officer Stanislav Petrov was told by his computer that five American missiles were on their way. He judged it a false alarm, and he was right: the satellites had been fooled by sunlight on clouds.
 src: https://en.wikipedia.org/wiki/Stanislav_Petrov https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident
 tags: stanislav petrov, cold war, history, true story, nuclear
+music: mystery
 n | This man had a few minutes to decide if the world would end. | cam mid:officer; in cell:bunker; hr red; officer C freeze scared; ! ding@0
 n | It's 1983. Stanislav Petrov works in a secret Soviet bunker. | cam two; hr day; officer L holdL flat l=cup; + screen x=.8 z=-.5 y=.35 s=1.2
 n | His job is to watch for American missiles. | cam mid:officer; - ; officer C hips tired; + missile1 x=.8 z=-.55 y=.6 s=1 pop@-1
@@ -76,6 +79,7 @@ n | One tired man stayed calm. And everyone else just slept through it. | cam al
 why: In February 1959 nine hikers died in the northern Ural mountains after cutting their way out of their tent at night. In 2021 two Swiss researchers showed that a small, delayed slab of snow could explain it. Many people are still not convinced, and the cause is officially disputed.
 src: https://en.wikipedia.org/wiki/Dyatlov_Pass_incident
 tags: dyatlov pass, unsolved mystery, history, russia, true story
+music: mystery
 n | Nine hikers cut their own tent open, and went out into the snow. Without shoes. | cam all; in snow; hr gloom; hiker L sneak scared; hiker2 R sneak scared; + tentcut x=-.6 z=0 s=1.2; ! wind
 n | It's 1959, in the frozen mountains of Russia. | cam wide; hr day; - ; hiker L wave grin; hiker2 R wave happy; + tent x=-1 z=1.2 s=1.3
 n | Weeks later, searchers find the tent. It was cut from the inside. | cam all; - ; officer LL pointR shock; guard RR lookL shock; + tentcut x=.6 z=0 s=1
@@ -108,6 +112,7 @@ n | But his town still throws him a party. Every single year. | cam all+out; in 
 why: The Voynich manuscript is about 600 years old, about 240 pages long and written in an unknown script. Codebreakers and computers have all failed to read it. It is kept at Yale University's Beinecke Library, which has put every page online.
 src: https://en.wikipedia.org/wiki/Voynich_manuscript
 tags: voynich manuscript, unsolved mystery, history, secret code, books
+music: curious
 n | Nobody on Earth can read this book. | cam deck; in room:dark; hr day; prof B panic shock; + strangetext x=1.4 z=0 y=.12 s=1.6
 n | It's six hundred years old, and full of strange drawings. | cam mid:prof; - ; prof C both curious r=strangebook
 n | Plants that don't exist. Little people, in green pools. | cam deck; prof B lookDown shock; + plantblue x=1.2 z=.5 s=1 pop@0; + plantred x=1.2 z=-.5 s=1 pop@1; + pool x=1.5 z=0 y=0 s=1.05 pop@4
@@ -142,6 +147,7 @@ n | Then Rome made a new rule. No more trials for dead people. | cam two+out; - 
 why: In December 1900 the three keepers of the Flannan Isles lighthouse in Scotland disappeared. The official report says a very large sea swept them away. That the third man ran out to warn the others is a theory; nobody saw it happen.
 src: https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse
 tags: flannan isles, lighthouse, unsolved mystery, history, scotland
+music: mystery
 n | Three men looked after this lighthouse. One day, all three were gone. | cam wide; in beach:rock; hr day; old L wave happy; skipper C hips proud; mate R wave happy; old@-1 vanish; skipper@-1 vanish; mate@-1 vanish; ! poof:.55@-1; ! poof:0@-1; ! poof:-.55@-1
 n | It's December, 1900. A passing ship sees something wrong. The light is out. | cam wide; hr storm; skipper offR vanish; ! thunder
 n | When help arrives, nobody comes out to meet them. | cam two; hr day; gent2 L wave curious; worker R lookL curious
@@ -174,6 +180,7 @@ n | And the Mona Lisa? The theft helped make her the most famous painting in the
 why: In 1587 more than 100 English settlers came to Roanoke Island. When their governor John White came back in 1590 they were gone, and the word CROATOAN was cut into a post. Croatoan was the name of a nearby island. Nobody has proved what became of them.
 src: https://en.wikipedia.org/wiki/Roanoke_Colony
 tags: roanoke, croatoan, lost colony, unsolved mystery, history
+music: mystery
 n | More than a hundred people lived here. They vanished, and left one word. | cam all; in forest; hr day; governor R startle shock; + croatoan x=.9 z=.35 s=1; ! sting@-1
 n | It's 1587. English families build a village on an island in America. | cam all; - ; farmer LL tug happy r=hammer; wife C wave happy; worker RR both happy; + cabin x=-1.6 z=.9 s=1; + palisade x=-1.8 z=-.9 s=1
 n | But food is running out. So their leader, John White, sails home for help. | cam two; in beach; - ; governor L wave sad; wife R both sad r=baby; + galleon x=-5 z=-.9 y=.3 s=1.5
@@ -191,6 +198,7 @@ n | He never saw them again. Maybe they were just one island away. | cam two+out
 why: Wojtek was a bear adopted by Polish soldiers in Iran in 1942. To take him on a troop ship they enlisted him as a private in the 22nd Artillery Supply Company. Soldiers said he carried ammunition at Monte Cassino; how much he really carried is debated. He lived in Edinburgh Zoo until 1963.
 src: https://en.wikipedia.org/wiki/Wojtek_(bear)
 tags: wojtek, bear soldier, world war 2, history, animals
+music: warm
 n | This bear was a real soldier. With a rank, and a number. | cam all; in desert; hr day; soldier LL salute proud; soldier2 RR salute proud; + soldierbear x=1 z=0 s=1
 n | It's 1942. In Iran, some Polish soldiers buy a hungry baby bear. | cam two; - ; soldier L both happy r=milk; soldier2 R lookL happy; + cub x=.2 z=-.05 s=1.1
 n | They call him Wojtek. And he grows, and grows. | cam all; - ; soldier LL startle shock; soldier2 RR startle shock; + beerbear x=1 z=0 s=.55 grow@4
@@ -207,6 +215,7 @@ n | And his old friends kept visiting him, for the rest of his life. | cam all+o
 why: On 15 August 1977 the Big Ear radio telescope in Ohio recorded a strong signal for 72 seconds. Astronomer Jerry Ehman circled it and wrote "Wow!". It has never been heard again and no explanation has been confirmed.
 src: https://en.wikipedia.org/wiki/Wow!_signal
 tags: wow signal, aliens, space mystery, unsolved mystery, astronomy
+music: curious
 n | In 1977, something in space called us. For seventy two seconds. | cam all; in field; hr night; prof L startle shock; + dish x=.4 z=-.35 s=1.1; + beam x=.2 z=-.6 y=2.6 s=1; ! ding@0
 n | A big radio telescope in Ohio listens to the stars, night after night. | cam two; - ; prof L lookUp curious; + dish x=.3 z=-.5 s=1
 n | And it hears nothing. Only noise. | cam mid:prof; in room:dark; gap .2; - ; prof C sleep asleep over=zzz
@@ -241,6 +250,7 @@ n | He died in Venezuela, as a hero. With a big military funeral. | cam deck; in
 why: Two writers of the 12th and 13th centuries tell of a green-skinned boy and girl who appeared in the English village of Woolpit. Nobody knows what is true in it. One idea: lost foreign children whose skin was greenish from a hunger illness.
 src: https://en.wikipedia.org/wiki/Green_children_of_Woolpit
 tags: green children of woolpit, medieval mystery, legend, history, unexplained
+music: mystery
 n | Two children came out of nowhere. And their skin was green. | cam two; in field; hr day; greengirl L freeze scared; greenboy R shiver scared; ! sting@-1
 n | It's an old story from England. | cam wide; - ; greengirl offR vanish; + cabin x=-2 z=1.1 s=1.1; + cabin x=-3 z=-.9 s=1.1; + church x=-14 z=0 y=0 s=1.2
 n | Almost nine hundred years ago, villagers find a boy and a girl next to a deep pit. | cam all; - ; farmer LL startle shock; greengirl C shiver scared; greenboy R shiver scared; + pit x=0 z=.1 y=.1 s=1.2
@@ -258,6 +268,7 @@ n | That illness is real. The rest? Nobody knows. | cam two+out; in field; hr ni
 why: On 24 December 1971 lightning broke up LANSA Flight 508 over Peru. Juliane Koepcke, 17, fell about 3,000 metres strapped to her seat, survived, and spent 11 days in the rainforest before lumberjacks found her. She became a biologist and went back to the same forest.
 src: https://en.wikipedia.org/wiki/Juliane_Koepcke https://en.wikipedia.org/wiki/LANSA_Flight_508
 tags: juliane koepcke, survival story, rainforest, true story, history
+music: epic
 n | This girl fell three kilometers, out of the sky. And she lived. | cam all; in sky; hr day; juliane C panic scream; + seat x=.8 z=0 y=.2 s=1.2 shake@0; ! wind
 n | It's Christmas Eve, 1971. Juliane is seventeen, and flying over Peru. | cam two; in plane; - ; juliane L wave happy; wife R idle happy
 n | Then lightning hits the plane. And it breaks apart in the air. | cam wide; in sky; hr storm; - ; juliane offR vanish; + jetbig x=1 z=0 y=1.7 s=1.1 gone@3; + brokenjet x=1 z=0 y=1.7 s=1.5 pop@4 shake@4; ! bolt@3; ! thunder@3
@@ -276,6 +287,7 @@ n | And later, she went back. As a scientist, to study that same jungle. | cam t
 why: On 30 June 1908 something exploded over Siberia and flattened about 2,150 square kilometres of forest. No crater was found. The leading explanation is an asteroid about 50 to 60 metres wide that blew up 5 to 10 km above the ground.
 src: https://en.wikipedia.org/wiki/Tunguska_event
 tags: tunguska event, asteroid, siberia, space mystery, history
+music: epic
 n | One morning, the sky exploded. And nobody knew why. | cam all; in forest; hr day; farmer L startle shock; + flash x=-3 z=-.6 y=2 s=1.5 grow@0; ! bang@0
 n | It's 1908, in Siberia. A man on his porch sees the sky split in two. It's full of fire. | cam two; - ; old L lookUp shock; + cabin x=-.6 z=.7 s=.9; + fireball x=.6 z=-.4 y=1.6 s=.9 near@9
 n | He feels so hot, he wants to tear his shirt off. And then. | cam close:old; hr red; old C panic scream
@@ -293,6 +305,7 @@ n | Imagine if it had been a city. | cam all+out; in town; hr red; gap .3; - ; g
 why: On 15 January 1919 a tank with 2.3 million gallons of molasses burst in Boston. The wave moved at about 35 miles an hour; 21 people died and about 150 were hurt. The company had painted the tank brown to hide its leaks, and a court made it pay.
 src: https://en.wikipedia.org/wiki/Great_Molasses_Flood
 tags: great molasses flood, boston, weird history, disaster, true story
+music: curious
 n | A giant wave of syrup destroyed this street. Really. | cam all; in town:red; hr day; worker L panic scream; wife R panic scream; + goowave x=-1.4 z=.2 s=1 rise@0; ! bigblow@2
 n | It's 1919, in Boston. This tank is full of molasses. Thick, dark syrup. | cam all; - ; worker L pointR happy; + tank x=-.6 z=-.4 s=1.1
 n | It's been leaking for years. People even take some home. | cam all; - ; girl L both grin r=bucket; + tankleak x=-.6 z=-.4 s=1.1; + goo x=.2 z=-.3 y=.12 s=1
@@ -309,6 +322,7 @@ n | And on hot days, people say, the street smelled sweet for years. | cam two+o
 why: A man arrested in 1669 as "Eustache Dauger" was held in French prisons for 34 years, until his death in 1703. When he was moved his face was covered with a mask of black velvet; the iron mask is a legend. A minister called him "only a valet". Who he was is still not known.
 src: https://en.wikipedia.org/wiki/Man_in_the_Iron_Mask
 tags: man in the iron mask, louis xiv, unsolved mystery, history, france
+music: mystery
 n | This man was in prison for thirty four years. And nobody was allowed to see his face. | cam mid:prisoner; in cell; hr gloom; prisoner C hips flat on=ironmask
 n | It's 1669, in France. The king's soldiers arrest a man, and lock him up. | cam all; in town; hr day; - ; guard LL pointR angry; prisoner C freeze shock; guard2 RR pointL angry
 n | The jailer gets a strange order. If this man says too much, kill him. | cam two; in cell; - ; jailer L both shock r=sealedletter; prisoner R idle scared
@@ -326,6 +340,7 @@ n | Whatever it was, he took it with him. | cam mid:prisoner+out; in cell; hr gl
 why: In 1943 British intelligence dressed the body of Glyndwr Michael, a homeless man, as "Major William Martin" with false letters, and let the sea carry him to Spain. The Germans believed the letters and sent troops to Greece instead of Sicily.
 src: https://en.wikipedia.org/wiki/Operation_Mincemeat
 tags: operation mincemeat, world war 2, spies, history, true story
+music: curious
 n | This dead man helped to win a war. And he wasn't even a soldier. | cam mid:major; in room:grey; hr day; major C salute asleep; ! sting@-1
 n | It's 1943. The Allies want to land in Sicily. But the enemy expects it. | cam two; - ; skipper L pointR scared; coder R think curious; + arrowgreece x=1 z=0 y=1.45 s=.9 pop@4
 n | So British spies need a really good lie. | cam close:skipper; - ; skipper C whisperL sly
@@ -344,6 +359,7 @@ n | And today, his real name is on the grave. Glyndwr Michael. | cam deck+out; i
 why: On 18 March 1990 two men dressed as police officers took 13 works from the Isabella Stewart Gardner Museum in Boston, worth about 500 million dollars. Nothing has been found. The museum offers 10 million dollars for them, and the empty frames still hang on its walls.
 src: https://en.wikipedia.org/wiki/Isabella_Stewart_Gardner_Museum_theft
 tags: gardner museum heist, art theft, unsolved mystery, true crime, boston
+music: mystery
 n | Two policemen knocked on a museum door. Then half a billion dollars was gone. | cam two; in town:red; hr night; fakecop L pointR sly; fakecop2 R hips sly; ! knock@2
 n | It's 1990, in Boston. Half past one at night. | cam wide; - ; fakecop C idle flat; fakecop2 L idle flat
 fakecop | Police! Open the door. | cam close:fakecop; gap .2; fakecop C scold angry; ! knock@0

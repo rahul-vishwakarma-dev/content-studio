@@ -5,7 +5,7 @@
     python studio/oops_ahoy/make.py queue <id>              gives a film that is in the bucket the next free slot in films.json (19:00 and 01:00 UTC)
 A story in the text files:
     == <id> | <title on YouTube>
-    why: <description line>            src: <links>            tags: <a, b>
+    why: <description line>            src: <links>            tags: <a, b>            music: comic (default) curious mystery warm sad epic
     n | text | cam two; hr day; captain L hips angry r=banana; sailor@3 panic shock; + banana z=.4 drop@2; ! bolt@-1; gap .4
 `n` is the narrator, any other name is a character of cast.ts. "+" adds a picture prop, "-" clears them, "!" is an effect. The words are explained in script.ts."""
 import datetime as dt, glob, json, os, sys
@@ -15,9 +15,10 @@ VOICES = {"n": "am_fenrir", "captain": "bm_fable", "sailor": "am_puck", "cook": 
           "neptune": "am_onyx", "devil": "am_onyx", "witch": "bf_lily", "ghost": "am_echo", "davy": "am_onyx", "imp": "am_puck", "mermaid": "af_bella", "skipper": "bm_fable", "girl": "af_bella",
           "brown": "am_michael", "gent": "bm_george", "gent2": "bm_lewis", "cooper": "am_onyx", "steward": "af_bella", "officer": "am_michael", "hiker": "am_puck", "hiker2": "af_heart", "farmer": "am_puck", "wife": "af_heart",
           "prof": "bm_lewis", "coder": "bf_emma", "pope": "bm_george", "deadpope": "am_echo", "thief": "am_puck", "guard": "bm_daniel", "worker": "am_michael", "governor": "bm_fable", "boy": "am_puck", "painter": "am_puck", "soldier": "am_puck", "soldier2": "am_michael", "conman": "bm_fable", "greenboy": "am_puck", "greengirl": "af_bella", "greenwoman": "bf_emma", "juliane": "af_heart",
-          "logger": "am_michael", "boss": "bm_george", "prisoner": "am_echo", "king": "bm_george", "major": "am_echo", "german": "bm_daniel", "fakecop": "am_michael", "fakecop2": "am_onyx", "judge": "bm_daniel", "guard2": "am_puck", "jailer": "bm_lewis", "german2": "am_puck", "guard3": "am_puck", "oldlady": "bf_lily"}
+          "logger": "am_michael", "boss": "bm_george", "prisoner": "am_echo", "king": "bm_george", "major": "am_echo", "german": "bm_daniel", "fakecop": "am_michael", "fakecop2": "am_onyx", "judge": "bm_daniel", "guard2": "am_puck", "jailer": "bm_lewis", "german2": "am_puck", "guard3": "am_puck", "oldlady": "bf_lily", "signal": "bm_lewis", "agatha": "bf_emma", "husband": "bm_george", "lover": "bf_lily", "runner": "am_puck", "oldrunner": "am_michael",
+          "yamaguchi": "am_michael", "yamaold": "am_michael", "jboss": "am_onyx", "persian": "am_puck", "persian2": "am_onyx", "persianking": "bm_george", "rebel": "am_michael", "ranger": "am_puck", "gi": "am_puck", "gi2": "am_michael", "doyle": "bm_george", "trapper": "am_michael", "jwife": "af_heart", "persian3": "am_michael", "oldgi": "bm_lewis", "digger": "am_michael", "young": "am_puck"}
 # how the model should say names it does not know (Kokoro's American sound letters: A = ay, I = eye, O = oh, W = ow, Y = oy)
-NAMES = {"Wojtek": "vˈYtɛk", "Poyais": "pOjˈIs", "Tunguska": "tʊŋɡˈuskə", "Juliane": "jˌuliˈɑnə", "Dyatlov": "djˈɑtlɔf", "Voynich": "vˈYnɪʧ", "Peruggia": "pɛɹˈuʤə", "Glyndwr": "ɡlˈɪndʊɹ", "Louvre": "lˈuvɹə", "Croatoan": "kɹˌOətˈOən", "Roanoke": "ɹˈOənˌOk", "Tiber": "tˈIbəɹ"}
+NAMES = {"Shizo": "ʃˈizO", "Kanakuri": "kˌɑnəkˈuɹi", "Baychimo": "bˈAʧˌimO", "Tsutomu": "tsˈutOmˌu", "Yamaguchi": "jˌɑməɡˈuʧi", "Nagasaki": "nˌɑɡəsˈɑki", "Hiroshima": "hˌɪɹəʃˈimə", "Wojtek": "vˈYtɛk", "Poyais": "pOjˈIs", "Tunguska": "tʊŋɡˈuskə", "Juliane": "jˌuliˈɑnə", "Dyatlov": "djˈɑtlɔf", "Voynich": "vˈYnɪʧ", "Peruggia": "pɛɹˈuʤə", "Glyndwr": "ɡlˈɪndʊɹ", "Louvre": "lˈuvɹə", "Croatoan": "kɹˌOətˈOən", "Roanoke": "ɹˈOənˌOk", "Tiber": "tˈIbəɹ"}
 SPEED = {"n": 1.08, "neptune": 0.95, "davy": 0.92, "ghost": 0.92, "imp": 1.12}
 
 
@@ -30,8 +31,8 @@ def stories():
             if not s or s.startswith("#"): continue
             if s.startswith("=="):
                 i, title = [x.strip() for x in s[2:].split("|", 1)]
-                assert i not in out, f"{i} twice"; cur = out[i] = {"id": i, "title": title, "lines": [], "why": "", "src": "", "tags": ""}; continue
-            if s.split(":", 1)[0] in ("why", "src", "tags"): k, v = s.split(":", 1); cur[k] = v.strip(); continue
+                assert i not in out, f"{i} twice"; cur = out[i] = {"id": i, "title": title, "lines": [], "why": "", "src": "", "tags": "", "music": "comic"}; continue
+            if s.split(":", 1)[0] in ("why", "src", "tags", "music"): k, v = s.split(":", 1); cur[k] = v.strip(); continue
             parts = [x.strip() for x in s.split("|")]; assert len(parts) in (2, 3), f"{f}:{no}: {s}"
             l = {"who": parts[0], "text": parts[1]}
             for seg in (parts[2].split(";") if len(parts) == 3 else []):

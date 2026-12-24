@@ -1,0 +1,176 @@
+# Oops Ahoy, the approved list, films 22 to 41 (same format as 01.txt).
+
+== oa_jack_baboon | This Baboon Worked For The Railway
+why: In the 1880s a baboon called Jack worked the signals at Uitenhage, South Africa, for James Wide, a signalman who had lost both legs. The railway tested him, hired him and paid him 20 cents a day and half a bottle of beer a week. It is said that he made no mistake in nine years.
+src: https://en.wikipedia.org/wiki/Jack_(baboon)
+tags: jack the baboon, funny history, animals, railway, true story
+n | This baboon had a real job on the railway. And he never made a mistake. | cam all; in rail; hr day; signal LL hips proud; + baboonlever x=1 z=-.1 s=1.2 bob
+n | It's the 1880s, in South Africa. James works the train signals. But he's lost both his legs. | cam deck; - ; signal B idle sad; + trolley x=1.1 z=0 y=.12 s=1.35
+n | So he buys a baboon, named Jack. | cam two; - ; signal L bow happy; + baboon x=1 z=-.45 y=.1 s=1.1 pop@-1
+n | First, Jack pushes his wheelchair. | cam deck; - ; signal B idle grin; + trolley x=1.1 z=0 y=.12 s=1.35 bob; + baboon x=.9 z=.55 y=.1 s=1 hop@0
+n | Then, he learns the signals. When a train whistles, Jack pulls the right lever! | cam all; - ; signal L clap grin; + semaphore x=-1 z=-.75 s=1 gone@-1; + semaphoregreen x=-1 z=-.75 s=1 at@-1; + baboonlever x=1 z=-.25 s=1.1; ! bigblow@5; ! ding@-1
+n | Then somebody sees it. A monkey is running the railway! | cam mid:lady; - ; lady C panic scream; ! sting@-1
+n | So the bosses come, to test him. Whistle, after whistle, after whistle. | cam all; - ; boss LL scold angry; + baboonlever x=1 z=-.2 s=1.2 hop@4; ! bigblow@6; ! ding@-1
+n | Jack gets every single one right. | cam mid:boss; - ; boss C startle shock; + tick x=1.2 z=-.42 y=1.2 s=1 pop@-1
+n | So they hire him. For twenty cents a day, and half a bottle of beer a week. | cam deck; - ; boss BL offerR happy l=coin; + baboonbeer x=1 z=-.2 s=1.15 bob
+n | He worked for nine years. And people say, he never made one mistake. | cam all; hr dawn; - ; signal L hips proud; + baboonlever x=1 z=-.25 s=1.1; + goldmedal x=1.3 z=-.25 y=1.25 s=.8 pop@-1
+n | Not even on a Monday. | cam two+out; gap .3; signal L laugh grin; - ; + baboonbeer x=1 z=-.45 y=.05 s=1.1; ! tada@-1
+
+== oa_agatha | The Mystery Writer Who Vanished
+why: On 3 December 1926 the novelist Agatha Christie disappeared for 11 days. She was found in a hotel in Harrogate under the surname of her husband's lover. Her family said she had lost her memory. She hardly ever spoke about it.
+src: https://en.wikipedia.org/wiki/Disappearance_of_Agatha_Christie
+tags: agatha christie, missing person, unsolved mystery, true crime, history
+music: mystery
+n | The queen of mystery books disappeared. And nobody could solve it. | cam all; in room:green; hr day; agatha C hold happy r=book; agatha@-6 vanish; ! poof:0@-6
+n | It's 1926. Agatha Christie's husband tells her that he loves another woman. | cam two; - ; husband L shrug flat; agatha R freeze shock; + brokenheart x=1.1 z=0 y=1.5 s=1 pop@-1
+n | That night, she gets in her car, and drives away. | cam wide; in forest; hr night; - ; agatha offR vanish; + oldcar x=1 z=.2 y=.1 s=1.5 outR@5; + lightcone x=1 z=-.6 y=.75 s=1.2 outR@5
+n | In the morning, they find the car. The lights are still on. But Agatha is gone. | cam all; hr dawn; - ; guard LL startle shock; + oldcar x=.6 z=.1 y=.1 s=1.3; + lightcone x=.6 z=-.45 y=.65 s=1
+n | Thousands of people search for her. | cam all; in field; hr day; - ; farmer LL lookL curious; guard C lookDown curious r=spyglass; lady RR lookR curious
+n | Even the man who invented Sherlock Holmes! He gives her glove to a psychic. | cam two; in room:dark; - ; doyle L offerR curious l=glove; witch R both shock; + crystal x=1.3 z=-.1 y=.3 s=1 pop@-1
+n | Eleven days later, she's found. In a nice hotel! | cam wide; in town; - ; agatha C wave happy; + hotel x=-.6 z=-.2 s=1.5; ! ding@-1
+n | And she'd signed in with a strange name. | cam deck; in room:red; - ; agatha B whisperL sly; + guestbook x=1.4 z=0 y=.08 s=1.4 
+n | The last name of the other woman. | cam two; - ; lover L startle shock; agatha R hips smirk; ! sting@-1
+n | Her family said she had lost her memory. | cam mid:agatha; - ; agatha C shrug flat over=q
+n | Was it that? Or a broken heart? Or, the perfect revenge? | cam close:agatha; hr gloom; agatha C think sad; agatha@-3 think sly
+n | She never explained it. The queen of mystery kept this one for herself. | cam deck+out; hr day; gap .25; - ; agatha B hold smirk r=book
+
+== oa_kanakuri | He Finished A Marathon After 54 Years
+why: Shizo Kanakuri collapsed from the heat in the 1912 Olympic marathon in Stockholm, recovered at a garden party and went home without telling anyone. In 1967 Sweden invited him back to finish. His time: 54 years, 8 months, 6 days, 5 hours, 32 minutes and 20.3 seconds.
+src: https://en.wikipedia.org/wiki/Shizo_Kanakuri
+tags: shizo kanakuri, olympics, marathon, funny history, true story
+music: warm
+n | This man ran a marathon. And it took him fifty four years. | cam all; in field; hr day; runner C jump happy; runner@-5 vanish; oldrunner@-5 C jump grin; ! poof:0@-5
+n | It's 1912. Shizo Kanakuri goes from Japan to Sweden, for the Olympics. It takes eighteen days! | cam two; in rail; - ; runner L wave tired; + train x=-.4 z=-.45 y=.1 s=1.2 bob
+n | He's already tired. And race day is burning hot. | cam mid:runner; in field; hr red; - ; runner C slump tired; + sun x=.4 z=-.45 y=1.75 s=.5 pop@-1
+n | He runs, and runs. And then, he can't. | cam all; hr day; - ; runner C jump tired; runner@-3 faint ouch
+n | He stumbles into a garden. A family is having a party! | cam all; - ; gent LL startle shock; runner C slump tired; lady RR startle shock; + table x=-.2 z=.3 s=1.1
+n | They give him orange juice. And he stays there, for an hour. | cam two; - ; runner L eat happy r=juice; lady R offerL happy r=juice
+n | Then he's so ashamed, that he goes home. And tells nobody. | cam mid:runner; in beach; - ; runner C whisperL sad
+n | So in Sweden, he's a missing person. For fifty years! | cam two; in town; - ; guard L shrug curious; + missing x=1 z=-.42 y=.5 s=1.6 pop@4
+n | Then they find him! And in 1967, they invite him back, to finish his race. | cam two; in room; - ; oldrunner L both shock r=letter; oldrunner@-6 jump grin r=letter
+n | He's seventy five years old. And he runs across the line. | cam all; in town; - ; oldrunner C jump grin; lady LL clap grin; gent RR clap grin; + finish x=-.4 z=0 s=1.4; ! tada@-1
+n | His time? Fifty four years, eight months, six days, five hours. | cam two; - ; oldrunner L hips proud; + stopwatch x=1 z=-.42 y=.6 s=1.5 ring@2
+oldrunner | It was a long trip. I got married, and had six children, and ten grandchildren. | cam mid:oldrunner+out; gap .3; - ; oldrunner C finger happy; oldrunner@-3 laugh grin
+
+== oa_baychimo | This Ship Sailed 38 Years With Nobody On Board
+why: The steamer Baychimo was abandoned in the ice off Alaska in 1931. She did not sink: people saw her drifting, and several times climbed aboard, until 1969. A search that Alaska began in 2006 has not found her.
+src: https://en.wikipedia.org/wiki/SS_Baychimo
+tags: baychimo, ghost ship, arctic, unsolved mystery, history
+music: mystery
+n | This ship sailed for thirty eight years. With nobody on board. | cam wide; in beach:ice; hr gloom; skipper offR vanish; + furship x=-2 z=.8 y=.1 s=1.5 bob
+n | It's 1931, near Alaska. The Baychimo is full of furs. And she gets stuck in the ice. | cam all; in snow; hr day; - ; skipper LL panic shock; + furship x=-2.4 z=-.3 y=.1 s=1.1; + icebreak x=-1 z=-.5 y=.1 s=1.5
+n | Most of the crew fly home. But fifteen men stay in a hut, to guard her. | cam all; - ; hiker LL shiver scared; hiker2 R shiver scared; + woodhut x=-.8 z=.1 s=1.2
+n | Then comes a terrible storm. And in the morning, the ship is gone. | cam mid:hiker; hr storm; - ; hiker C shiver scared; hiker@-3 startle shock
+n | They think she sank. But no! A hunter has seen her, far away. | cam two; hr day; - ; trapper L pointR shock; hiker R startle shock; + furship x=-6 z=-1.4 y=.5 s=1
+n | So they save the best furs, and leave the ship to die. | cam two; - ; hiker L both tired r=furs; hiker2 R both tired l=furs
+n | But she doesn't die. | cam wide; in beach:ice; hr storm; gap .3; - ; skipper offR vanish; + furship x=-2 z=.4 y=.1 s=1.6 sway; ! wind
+n | Winter after winter, people see her drifting by. All alone. | cam two; in beach:ice; hr dawn; - ; trapper L wave shock; + furship x=-5 z=-1.2 y=.3 s=1.3 bob
+n | Some even climb aboard. But the ice always takes her away again. | cam all; hr day; - ; trapper L lookR sad; hiker2 LL lookR sad; + furship x=-3 z=-.7 y=.2 s=1.2 outR@-6
+n | In 1969, she's seen for the last time. Frozen in the ice. | cam wide; in snow; hr gloom; - ; skipper offR vanish; + furship x=-3 z=.2 y=.1 s=1.8; + icebreak x=-1 z=.4 y=.1 s=2.2
+n | People still looked for her. And found nothing. | cam mid:skipper; hr day; - ; skipper C lookL curious r=spyglass; skipper@-1 shrug sad
+n | So maybe she's at the bottom of the sea. Or maybe, she's still out there. | cam wide+out; in beach:ice; hr night; gap .3; - ; skipper offR vanish; + furship x=-4 z=0 y=.2 s=1.6 bob; ! sad
+
+== oa_yamaguchi | He Survived Two Atomic Bombs
+why: Tsutomu Yamaguchi was in Hiroshima on 6 August 1945 and back home in Nagasaki on 9 August. He is the only person whom Japan has officially recognised as a survivor of both bombs. He died in 2010, aged 93, after years of speaking against nuclear weapons.
+src: https://en.wikipedia.org/wiki/Tsutomu_Yamaguchi
+tags: tsutomu yamaguchi, hiroshima, nagasaki, history, true story
+music: sad
+n | This man survived two atomic bombs. In three days. | cam mid:yamaguchi; in town:grey; hr day; yamaguchi C hips sad on=bandage
+n | It's August, 1945. Tsutomu Yamaguchi is in Hiroshima, on a work trip. | cam all; - ; yamaguchi C hold happy r=traincase
+n | He's on his way to work, when a white light fills the sky. | cam mid:yamaguchi; yamaguchi C lookUp curious; yamaguchi@-4 crouch shock; + bigsun x=-6 z=-1.6 y=4 s=1 pop@-5 grow@-5
+n | He's three kilometers away. He's badly burned. But he's alive. | cam mid:yamaguchi; hr red; gap .4; - ; yamaguchi C slump ouch; yamaguchi@-1 slump sad on=bandage
+n | So he does what anyone would do. He goes home. | cam two; in rail; hr dawn; - ; yamaguchi L slump sad on=bandage; + train x=-.4 z=-.45 y=.1 s=1.2
+n | And home, is Nagasaki. | cam close:yamaguchi; gap .3; - ; yamaguchi C lookUp sad on=bandage
+n | Three days after the first bomb, he goes to work, covered in bandages. | cam two; in room:grey; hr day; - ; yamaguchi L slump sad on=bandage; jboss R startle shock
+n | He tells his boss: one bomb destroyed a whole city. The boss can't believe it. | cam two; yamaguchi L finger sad; jboss R scoldR curious
+n | And right then, the same white light fills the window. | cam all; gap .2; - ; yamaguchi LL crouch scared on=bandage; jboss RR lookL shock; + bigsun x=-2.6 z=.85 y=1.6 s=.5 pop@-6 grow@-6
+n | He lives again. And so does his wife. | cam two; in field; hr dawn; gap .4; - ; yamaguchi L slump tired on=bandage; jwife R pray happy
+n | He lived to be ninety three. And he used those years to tell the world one thing. | cam mid:yamaold; hr day; - ; yamaold C finger flat
+n | Never again. | cam two+out; gap .3; - ; yamaold L pray sad; + dove x=1 z=-.4 y=1.35 s=1.1 bob
+
+== oa_lost_army | 50,000 Soldiers Vanished In The Desert
+why: The Greek writer Herodotus says that around 525 BC an army of 50,000 sent by the Persian king Cambyses was buried by a sandstorm in Egypt's desert. It has never been found. In 2015 Egyptologist Olaf Kaper argued that a rebel, Petubastis III, defeated it.
+src: https://en.wikipedia.org/wiki/Lost_Army_of_Cambyses
+tags: lost army, ancient egypt, persia, unsolved mystery, history
+music: epic
+n | Fifty thousand soldiers walked into this desert. Not one came out. | cam all; in desert; hr day; persian LL hips proud r=spear; persian2 C hips proud r=spear; persian3 RR hips proud r=spear; persian@-4 vanish; persian2@-4 vanish; persian3@-4 vanish; ! poof:1@-4; ! poof:0@-4; ! poof:-1@-4
+n | It's about twenty five hundred years ago. The king of Persia has just taken Egypt. | cam mid:persianking; in hall:gold; - ; persianking C hips proud
+n | He sends an army to attack a temple. Far away, across the sand. | cam all; in desert; - ; persianking LL pointR angry; + temple x=-4 z=-.6 y=.2 s=1
+n | They march for days. Sand, and more sand. | cam two; hr red; - ; persian L jump tired r=spear; persian2 R jump tired r=spear
+n | Then, an old story says, they sit down for breakfast. | cam deck; hr dawn; - ; persian BL kneel happy; persian2 BR kneel happy; + breakfast x=1.4 z=0 y=.05 s=1.4
+n | And a giant wind comes. And the desert buries them all. | cam all+fast; hr red; gap .25; - ; persian L panic scream; persian2 R panic scream; + sandstorm x=-2 z=0 s=1 rise@1 near@4; ! gale@1; ! shake@-1
+n | People have searched, and searched. Nobody has found them. | cam mid:prof; hr day; - ; prof C lookL curious r=spyglass; prof@-3 shrug sad
+n | So here's a new idea. What if there was no storm? | cam close:prof; gap .2; - ; prof C whisperL curious
+n | Because there was a rebel king, hiding in that desert. | cam mid:rebel; hr red; - ; rebel C hips sly; ! sting@-1
+n | Maybe, his men were waiting. And the big army lost. | cam two; - ; rebel L punchR furious; persian R faint ouch; ! bang@-1
+n | That's embarrassing, for a big empire. So the next king tells everyone: it was the wind. | cam two; in hall:gold; hr day; - ; persianking L whisperR sly; persian2 R salute scared
+n | So they were lost in the sand. Or, lost in a lie. | cam wide+out; in desert; hr night; gap .3; - ; persian offR vanish; + spear x=1 z=.3 s=.7; + spear x=.6 z=-.2 s=.7; ! sad
+
+== oa_roy_sullivan | Lightning Hit This Man Seven Times
+why: Roy Sullivan, a park ranger in Virginia, was struck by lightning seven times between 1942 and 1977 and survived each time. Guinness World Records lists him as the person struck most often.
+src: https://en.wikipedia.org/wiki/Roy_Sullivan
+tags: roy sullivan, lightning, world record, funny history, true story
+n | Lightning hit this man seven times. And he lived, every time. | cam all; in forest; hr storm; ranger C startle scream on=hairfire; + zap x=.6 z=.1 y=1.2 s=1.3; ! bolt@0
+n | Roy Sullivan is a park ranger, in Virginia. He loves his job. | cam mid:ranger; hr day; - ; ranger C hips proud
+n | In 1942, lightning hits his leg. It leaves a hole in his shoe. | cam deck; hr storm; - ; ranger B startle shock; + holeshoe x=1.4 z=0 s=1.5 pop@3; ! bolt@2
+n | Then it hits him in his truck. There go his eyebrows. | cam mid:ranger; - ; ranger C startle shock on=bandage; ! bolt@2
+n | Then, in front of his house. He's just standing there! | cam all; in town; - ; ranger C idle happy; ranger@3 startle scream; ! bolt@3; + zap x=.6 z=0 y=1.2 s=1.2 pop@3 out@6
+n | Then it finds him inside a building. His hair's on fire! | cam mid:ranger; in room; - ; ranger C panic scream on=hairfire; ! bolt@3
+n | So now, he carries a can of water in his truck. Good idea. Because his hair's on fire again. | cam mid:ranger; in forest; hr day; - ; ranger C holdUp proud r=jerrycan; ranger@-8 panic scream r=jerrycan on=hairfire; ! bolt@-8
+n | Number six. | cam close:ranger+fast; hr storm; gap .2; - ; ranger C slump tired on=hairfire; ! bolt@0
+n | Then he goes fishing. Number seven! And when it's over, there's a bear. | cam two; in beach; - ; ranger L holdUp happy r=rod; ranger@3 startle scream on=hairfire; + angrybear x=.8 z=-.5 s=1 rise@-1; ! bolt@3; ! growl@-1
+n | He hits the bear with a stick, and goes home. | cam two; hr day; - ; ranger L punchL furious r=stick; + angrybear x=.8 z=-.5 s=1 outR@4; ! bang@3
+n | After that, people start to walk away from Roy, when they see clouds. | cam all; in town; hr gloom; - ; lady LL >offL scared; ranger C shrug sad; gent RR >offR scared; + stormcloud x=.6 z=0 y=1.9 s=.7
+n | He's still the world record. And honestly, he can keep it. | cam two+out; hr day; gap .25; - ; ranger L hips proud on=bandage; + record x=1 z=-.42 y=.55 s=1.5 pop@4; ! tada@4
+
+== oa_meat_shower | The Day It Rained Meat
+why: On 3 March 1876 pieces of meat fell from the sky near Olympia Springs, Kentucky, for several minutes. Samples turned out to be lung, muscle and cartilage. The most accepted explanation is that vultures flying overhead threw it up. One sample still exists in a jar.
+src: https://en.wikipedia.org/wiki/Kentucky_meat_shower
+tags: kentucky meat shower, weird history, funny history, unexplained, true story
+n | One day, it rained meat. From a clear blue sky. | cam all; in field; hr day; wife C startle shock; + meat x=1 z=.6 y=.1 s=1.3 drop@0; + meat x=1.2 z=-.5 y=.1 s=1.3 drop@2; + meat x=.6 z=.2 y=2.4 s=1.1 drop@4
+n | It's 1876, in Kentucky. Mrs. Crouch is making soap, in front of her house. | cam all; - ; wife L stir happy; + cauldron x=1.2 z=.1 y=.15 s=1.3; + cabin x=-1.6 z=-.6 s=1.2
+n | Plop. Something falls down, next to her. | cam deck; - ; wife B lookDown curious; + meat x=1.4 z=-.2 y=.1 s=1.7 drop@0; ! plop@0
+n | Plop. Plop. Plop. It's meat! Fresh, red pieces of meat. | cam all; - ; wife C panic scream; + meat x=1 z=.7 y=.1 s=1.2 drop@0; + meat x=1.2 z=.3 y=.1 s=1.2 drop@1; + meat x=1 z=-.45 y=.1 s=1.2 drop@2; + meat x=1.2 z=-.75 y=.1 s=1.2 drop@3
+n | Is it a sign from God? Is it a curse? | cam two; - ; priest L pray scared; wife R panic scared over=q
+n | Then two men do a very strange thing. They taste it. | cam two; - ; farmer L eat curious r=meat; worker R eat curious r=meat; ! munch@-1
+n | They think it's lamb. Or maybe, deer. | cam two; farmer L think happy; worker R shrug happy
+n | But scientists look closer. It's pieces of lung. And muscle. | cam deck; in room:blue; - ; prof BL startle shock; + jar x=1.2 z=-.15 y=.05 s=1.6
+n | So where did it come from? Look up. | cam close:prof; gap .2; - ; prof C pointUp curious
+n | Vultures. When they get scared, they throw up, to fly away faster. | cam all; in sky; - ; prof offR vanish; + vulture x=1 z=.5 y=1.7 s=.9 bob; + vulture x=.6 z=-.45 y=2.2 s=.9 bob; + vulture x=1.2 z=-.1 y=1.0 s=.9 bob; + meat x=1.2 z=.3 y=.6 s=.7 fallover@5; + meat x=1.2 z=-.5 y=.8 s=.7 fallover@7
+n | That's still the best answer that we have. | cam mid:prof; in room:blue; - ; prof C shrug happy
+n | Which means, that those two men ate vulture vomit. | cam two+out; in field; gap .35; - ; farmer L freeze ouch; worker R sink ouch; ! sour@-1
+
+== oa_ghost_army | This Tank Is A Balloon
+why: The 23rd Headquarters Special Troops, the "Ghost Army", was a US unit of about 1,100 men in World War II. With inflatable tanks, recorded sounds and fake radio messages it carried out more than 20 deceptions. It stayed secret until 1996.
+src: https://en.wikipedia.org/wiki/Ghost_Army
+tags: ghost army, world war 2, secret history, inflatable tank, true story
+music: curious
+n | This tank can't hurt anybody. Because it's a balloon. | cam all; in field; hr day; gi LL bothUp grin; + airtank x=.8 z=-.1 y=.35 s=1.3 bob; ! squeak@-1
+n | It's 1944. The American army has a secret team. Artists. Designers. Sound engineers. | cam all; - ; gi LL holdUp happy r=brush; gi2 C salute proud; painter R holdUp grin l=radio
+n | Eleven hundred men. And their weapon, is tricks. | cam close:gi2; - ; gi2 C whisperL sly
+n | They blow up rubber tanks. Rubber trucks. Even rubber planes! | cam all; - ; gi LL jump grin; + pump x=1.2 z=.4 y=.15 s=1; + flattank x=.7 z=-.3 y=.3 s=1 out@3; + airtank x=.7 z=-.35 y=.3 s=1 pop@3; + airplane2 x=.4 z=0 y=1.9 s=1.1 pop@-1
+n | They play the sound of a giant army. So loud, you can hear it twenty four kilometers away. | cam two; hr night; - ; gi L bothUp grin; + speaker x=.9 z=-.45 y=.15 s=1.6 shake@4; ! thunder@4
+n | And they send fake radio messages. | cam deck; hr day; - ; gi2 BL whisperR sly; + radio x=1.2 z=-.2 y=.1 s=1.6 shake@2
+n | So the enemy thinks: there's a huge army here! | cam two; in forest; - ; german L panic scream r=spyglass; german2 R panic scream
+n | And while they get ready, the real army goes somewhere else. | cam all; in field; - ; gi LL sneak sly; gi2 C sneak sly; soldier RR sneak sly
+n | The ghost army does it more than twenty times. | cam two; - ; gi L laugh grin; + airtank x=.8 z=-.45 y=.3 s=1 hop@0
+n | And nobody is allowed to know. It's a secret, for fifty years. | cam mid:oldgi; in room; - ; oldgi C whisperL sly; + topsecret x=1.2 z=-.42 y=.6 s=1 pop@7
+n | They fought a war with paint, sound, and balloons. And it worked. | cam all+out; in field; gap .25; - ; gi L salute grin; gi2 R salute grin; + goldmedal x=1.1 z=0 y=1.65 s=1 pop@-1; + airtank x=-.6 z=0 y=.2 s=1.3; ! tada@-1
+
+== oa_oak_island | They've Been Digging Here For 200 Years
+why: People have dug for treasure on Oak Island in Nova Scotia since about 1795. The pit keeps filling with water, six people have died and nothing proven has been found. Some scientists think that the pit is a natural sinkhole.
+src: https://en.wikipedia.org/wiki/Oak_Island_mystery
+tags: oak island, treasure hunt, money pit, unsolved mystery, history
+music: mystery
+n | People have been digging here for more than two hundred years. And the hole always wins. | cam deck; in forest; hr day; digger B startle shock r=shovel; + hole x=1.4 z=0 y=.1 s=1.5
+n | It's 1795, in Canada. The story says, a young man finds a strange dip in the ground, on Oak Island. | cam deck; - ; young B lookDown curious; + footprints x=1.4 z=0 y=.05 s=1.2; + hole x=1.4 z=0 y=.1 s=.7
+n | He digs with his friends. They find flat stones. | cam all; - ; young L tug grin r=shovel; digger R tug grin r=shovel; + flatstones x=1.5 z=0 y=.2 s=1.1 rise@-2
+n | Then wood. Then more wood! | cam deck; - ; young BL jump grin; digger BR jump grin; + logs x=1.4 z=0 y=.05 s=1 rise@1; + logs x=1.3 z=0 y=.35 s=1 rise@-1
+n | It has to be pirate treasure! | cam mid:young; - ; young C panic grin; + jolly x=.6 z=-.42 y=.5 s=1.2 pop@-1
+n | They go deeper, and deeper. And then, the sea comes in. | cam deck+fast; hr gloom; gap .2; - ; young B panic scream; + waterhole x=1.4 z=0 y=.1 s=1.6; ! splash@-1
+n | New people come. With new machines. And every time, water. | cam all; hr day; - ; digger LL hips proud; boss R pointL proud; + drill x=0 z=0 s=1; + waterhole x=1.4 z=0 y=.25 s=1.1 pop@-1; ! splash@-1
+n | Six people have died there. | cam mid:digger; hr gloom; - ; digger C slump sad; + wreath x=1.2 z=-.42 y=.2 s=.9
+n | And an old legend says: only when seven are dead, the treasure will be found. | cam close:old; hr night; - ; old C whisperL scared; ! sting@-1
+n | But here's the thing. Nobody has ever found it. | cam two; hr day; gap .2; - ; prof L shrug happy; digger R slump sad
+n | Maybe it's just a natural hole. And the sea runs in, through the rock. | cam deck; - ; prof BL pointR happy; + waterhole x=1.4 z=-.15 y=.1 s=1.4
+n | They're still digging, today. So far, the only treasure, is the TV show. | cam two+out; in room; gap .25; - ; digger L eat grin r=mug; + tv x=.9 z=-.45 y=.1 s=1.7 pop@-2; ! tada@-1
