@@ -1,4 +1,4 @@
-[colab] sending 0.8 MB
+[colab] sending 0.9 MB
 Current balance: 0.00 compute units
 Usage rate: 0.00/hr
 Active assignments: 0
@@ -6,7 +6,6 @@ Active assignments: 0
 Tesla T4, 15360 MiB, 580.82.07
 [setup] none
 [setup] took 0 s
-W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
 NVIDIA EGL: /usr/lib64-nvidia/libEGL_nvidia.so.0
 == libraries: /usr/lib/x86_64-linux-gnu:/tmp/nvlibs
 
@@ -19,21 +18,33 @@ What a film needs:
 
 Ready. Next: short.py new <template> <name>
 
-[time] installed after 43 s
+[time] graphics ready after 51 s
+max am_puck {'seconds': 8.4, 'pitch_hz': 129, 'pitch_range_st': 8.8, 'word_error': 0.071, 'heard': 'Hey, a taxi, I have no idea, nope not falling for that again, oh'}
+ivy af_heart {'seconds': 7.2, 'pitch_hz': 237, 'pitch_range_st': 8.6, 'word_error': 0.0, 'heard': 'Hiya, hi Gus, hey wait, but you dropped your wallet'}
+n am_fenrir {'seconds': 13.4, 'pitch_hz': 139, 'pitch_range_st': 13.8, 'word_error': 0.079, 'heard': 'One wave is about to cost this man $50.  The girl waves so he waves back.  She was waving at Gus.  Now his hand is stuck in the air so he panics.  And a taxi actually stops.'}
+leo am_onyx {'seconds': 4.0, 'pitch_hz': 79, 'pitch_range_st': 8.5, 'word_error': 0.333, 'heard': "Where to? That's $50, buddy."}
+film 32.63 s
+stroll     0.00 to   3.23
+hello      3.23 to   4.37
+me         4.37 to   7.70
+gus        7.70 to  11.07
+stuck     11.07 to  15.70
+stop      15.70 to  18.60
+cab       18.60 to  21.33
+wait      21.33 to  22.77
+nope      22.77 to  24.93
+wallet    24.93 to  26.97
+pay       26.97 to  30.13
+oh        30.13 to  32.63
+[time] voice ready after 176 s
 Building the engine. This happens once and takes a minute or two.
-Built wrong_wave in 89 s.
-wrong_wave is ready.
-[time] built after 132 s
-wrong_wave: full size 1080 x 1920, 30 frames a second
-  hello           1.30 s of film, rendered in 20 s
-  me              1.30 s of film, rendered in 21 s
-  gus             2.40 s of film, rendered in 29 s
-Voice 5.00 s, film 5.00 s.
-5.00 s, 5.2 MB
-/content/job/repo/kit_job/out/wrong_wave/wrong_wave.mp4
-[time] film took 71 s
-/content/job/repo/kit_job/out/wrong_wave/wrong_wave_sheet.jpg
-[colab] VM released after 3.7 min
+Built wrong_wave_story in 93 s.
+wrong_wave_story is ready.
+[time] built after 269 s
+76 pictures, times are seconds inside the shot.
+/content/job/repo/kit_job/out/wrong_wave_story/stills/sheet_film.jpg
+[time] all done after 313 s
+[colab] VM released after 5.6 min
 [colab] No active sessions found on server.
 Current balance: 0.00 compute units
 Usage rate: 1.32/hr

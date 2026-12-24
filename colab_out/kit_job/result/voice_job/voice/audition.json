@@ -1,0 +1,30 @@
+{
+ "max/am_puck": {
+  "seconds": 8.4,
+  "pitch_hz": 129,
+  "pitch_range_st": 8.8,
+  "word_error": 0.071,
+  "heard": "Hey, a taxi, I have no idea, nope not falling for that again, oh"
+ },
+ "ivy/af_heart": {
+  "seconds": 7.2,
+  "pitch_hz": 237,
+  "pitch_range_st": 8.6,
+  "word_error": 0.0,
+  "heard": "Hiya, hi Gus, hey wait, but you dropped your wallet"
+ },
+ "n/am_fenrir": {
+  "seconds": 13.4,
+  "pitch_hz": 139,
+  "pitch_range_st": 13.8,
+  "word_error": 0.079,
+  "heard": "One wave is about to cost this man $50.  The girl waves so he waves back.  She was waving at Gus.  Now his hand is stuck in the air so he panics.  And a taxi actually stops."
+ },
+ "leo/am_onyx": {
+  "seconds": 4.0,
+  "pitch_hz": 79,
+  "pitch_range_st": 8.5,
+  "word_error": 0.333,
+  "heard": "Where to? That's $50, buddy."
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "id": "wrong_wave_story",
+ "lines": [
+  {
+   "who": "n",
+   "text": "One wave is about to cost this man fifty dollars."
+  },
+  {
+   "who": "ivy",
+   "text": "Hiya!"
+  },
+  {
+   "who": "n",
+   "text": "A girl waves. So he waves back."
+  },
+  {
+   "who": "max",
+   "text": "Hey!"
+  },
+  {
+   "who": "ivy",
+   "text": "Hi, Gus!"
+  },
+  {
+   "who": "n",
+   "text": "She was waving at Gus."
+  },
+  {
+   "who": "n",
+   "text": "Now his hand is stuck in the air. So he panics."
+  },
+  {
+   "who": "max",
+   "text": "Uh... taxi!"
+  },
+  {
+   "who": "n",
+   "text": "And a taxi actually stops."
+  },
+  {
+   "who": "leo",
+   "text": "Where to?"
+  },
+  {
+   "who": "max",
+   "text": "I have no idea."
+  },
+  {
+   "who": "ivy",
+   "text": "Hey! Wait!"
+  },
+  {
+   "who": "max",
+   "text": "Nope! Not falling for that again."
+  },
+  {
+   "who": "ivy",
+   "text": "But, you dropped your wallet!"
+  },
+  {
+   "who": "leo",
+   "text": "That's fifty dollars, buddy."
+  },
+  {
+   "who": "max",
+   "text": "Oh."
+  }
+ ],
+ "voice": {
+  "n": "am_fenrir",
+  "max": "am_puck",
+  "ivy": "af_heart",
+  "leo": "am_onyx",
+  "speed": {
+   "n": 1.08,
+   "max": 1.05,
+   "ivy": 1.05,
+   "leo": 1.05
+  },
+  "names": {}
+ }
+}
