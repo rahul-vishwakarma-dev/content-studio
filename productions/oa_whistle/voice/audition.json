@@ -1,0 +1,79 @@
+{
+ "narrator/af_heart": {
+  "seconds": 36.4,
+  "pitch_hz": 204,
+  "pitch_range_st": 9.2,
+  "word_error": 0.0,
+  "heard": "He whistled on a ship, and his captain froze.  You see, sailors believed a whistle could wake the wind.  But this ship hadn't moved in three days.  So the captain leans in.  He whistles, and one tiny breeze tickles the captain's hat.  The captain takes the biggest breath of his life and blows.  Nothing.  Then the sky goes black.  The wind takes his hat, then his dignity, then the whole captain.  But sailors did make one exception,  the cook, because if he was whistling,  he wasn't eating your dinner.  So why did he stop?"
+ },
+ "narrator/af_bella": {
+  "seconds": 39.1,
+  "pitch_hz": 203,
+  "pitch_range_st": 7.3,
+  "word_error": 0.0,
+  "heard": "He whistled on a ship, and his captain froze.  You see, sailors believed a whistle could wake the wind.  But this ship hadn't moved in three days.  So the captain leans in.  He whistles, and one tiny breeze tickles the captain's hat.  The captain takes the biggest breath of his life, and blows.  Nothing.  Then the sky goes black.  The wind takes his hat, then his dignity, then the whole captain.  But sailors did make one exception, the cook.  Because if he was whistling, he wasn't eating your dinner.  So why did he stop?"
+ },
+ "narrator/am_michael": {
+  "seconds": 40.6,
+  "pitch_hz": 113,
+  "pitch_range_st": 16.3,
+  "word_error": 0.0,
+  "heard": "He whistled on a ship, and his captain froze.  You see, sailors believed a whistle could wake the wind.  But this ship hadn't moved in three days.  So the captain leans in.  He whistles, and one tiny breeze tickles the captain's hat.  The captain takes the biggest breath of his life and blows.  Nothing.  Then the sky goes black.  The wind takes his hat, then his dignity, then the whole captain.  But sailors did make one exception, the cook.  Because if he was whistling, he wasn't eating your dinner.  So why did he stop?"
+ },
+ "narrator/am_fenrir": {
+  "seconds": 34.6,
+  "pitch_hz": 141,
+  "pitch_range_st": 13.9,
+  "word_error": 0.0,
+  "heard": "He whistled on a ship and his captain froze. You see, sailors believed a whistle could wake the  wind. But this ship hadn't moved in three days. So the captain leans in. He whistles and one tiny  breeze tickles the captain's hat. The captain takes the biggest breath of his life and blows.  Nothing. Then the sky goes black. The wind takes his hat then his dignity then the whole captain.  But sailors did make one exception, the cook. Because if he was whistling,  he wasn't eating your dinner. So why did he stop?"
+ },
+ "narrator/am_puck": {
+  "seconds": 34.7,
+  "pitch_hz": 120,
+  "pitch_range_st": 9.9,
+  "word_error": 0.0,
+  "heard": "He whistled on a ship and his captain froze. You see, sailors believed a whistle could wake the  wind. But this ship hadn't moved in three days. So the captain leans in. He whistles and one tiny  breeze tickles the captain's hat. The captain takes the biggest breath of his life and blows.  Nothing. Then the sky goes black. The wind takes his hat, then his dignity, then the whole captain.  But sailors did make one exception, the cook. Because if he was whistling,  he wasn't eating your dinner. So why did he stop?"
+ },
+ "narrator/bm_george": {
+  "seconds": 42.0,
+  "pitch_hz": 144,
+  "pitch_range_st": 16.0,
+  "word_error": 0.0,
+  "heard": "He whistled on a ship and his captain froze.  You see, sailors believed a whistle could wake the wind.  But this ship hadn't moved in three days.  So the captain leans in.  He whistles and one tiny breeze tickles the captain's hat.  The captain takes the biggest breath of his life and blows.  Nothing.  Then the sky goes black.  The wind takes his hat, then his dignity, then the whole captain.  But sailors did make one exception, the cook.  Because if he was whistling, he wasn't eating your dinner.  So why did he stop?"
+ },
+ "captain/bm_george": {
+  "seconds": 4.5,
+  "pitch_hz": 149,
+  "pitch_range_st": 16.8,
+  "word_error": 0.0,
+  "heard": "Do it again.  Pathetic, watch me."
+ },
+ "captain/bm_lewis": {
+  "seconds": 4.5,
+  "pitch_hz": 77,
+  "pitch_range_st": 4.4,
+  "word_error": 0.0,
+  "heard": "Do it again  Pathetic watch me"
+ },
+ "captain/bm_fable": {
+  "seconds": 4.4,
+  "pitch_hz": 76,
+  "pitch_range_st": 18.0,
+  "word_error": 0.0,
+  "heard": "Do it again.  Pathetic watch me."
+ },
+ "captain/am_onyx": {
+  "seconds": 4.0,
+  "pitch_hz": 86,
+  "pitch_range_st": 12.0,
+  "word_error": 0.0,
+  "heard": "Do it again.  Pathetic watch me."
+ },
+ "captain/am_fenrir": {
+  "seconds": 3.6,
+  "pitch_hz": 164,
+  "pitch_range_st": 14.6,
+  "word_error": 0.0,
+  "heard": "Do it again.  Pathetic watch me."
+ }
+}
