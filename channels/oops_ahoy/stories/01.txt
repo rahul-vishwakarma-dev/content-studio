@@ -275,7 +275,7 @@ n | Then lightning hits the plane. And it breaks apart in the air. | cam wide; i
 n | Juliane falls. Still strapped into her seat. | cam all; hr gloom; - ; juliane C panic scream; + seat x=.8 z=0 y=.3 s=1.1 shake@0; ! wind; ! whoosh
 n | The next morning, she wakes up. She's in the jungle. Alone. | cam mid:juliane; in jungle; hr dawn; gap .4; - ; juliane C lookL scared on=bandage
 n | Her collarbone is broken. But she's alive! Maybe the seats and the thick trees slowed her fall. | cam all; hr day; - ; juliane L think curious on=bandage; + seat x=.4 z=-.45 s=1 
-n | She finds a stream, and follows it. Because water leads to people. | cam deck; - ; juliane B sneak curious on=bandage; + stream x=1.4 z=0 y=0 s=1.6
+n | She finds a stream, and follows it. Because water leads to people. | cam deck; - ; juliane B sneak curious on=bandage; + river x=1.4 z=0 y=.25 s=1.25
 n | For days, she walks and swims. Hungry, and hurt. | cam mid:juliane; hr storm; - ; juliane C slump tired on=bandage; ! wind
 n | After nine days, she finds an empty hut. | cam all; hr day; - ; juliane L sleep tired on=bandage; + hut x=-.6 z=-.4 s=1.1
 n | She waits. And then, voices! | cam close:juliane+fast; gap .3; - ; juliane C lookR shock on=bandage; ! sting@-1

@@ -18,7 +18,7 @@ import { WIDTH, HEIGHT, D_SCALE, m2D } from "./layout";
 import { compile, type Film as FilmData, type Timeline, type W as Word } from "./script";
 import FILM from "./film.json";
 import TIME from "./timeline.json";
-const GLASSES = ["specs", "shades", "velvetmask", "ironmask"];   // worn on the face, in front of the nose
+const GLASSES = ["specs", "shades", "velvetmask", "ironmask", "maxmask"];   // worn on the face, in front of the nose
 export const C = compile(FILM as FilmData, TIME as unknown as Timeline);
 if (C.errors.length) throw new Error(C.errors.join("\n"));
 
@@ -63,7 +63,11 @@ const Inner: React.FC<{ F: number }> = ({ F }) => {
       const base: Style3 = st.key.wear ? WEAR[st.key.wear] : CAST[id].style, ch = buildCharacter(st.pose, { ...base, width: (base.width ?? 1) * st.girth }, env), j = ch.userData.joints as Joints, g = new THREE.Group(); g.add(ch); cs.push(ch);
       const d = c.clone().sub(j.head), n = d.length(), dir = d.normalize(), kc = 1 - 0.42 / n, z = base.size ?? 1;
       const crown = (u: number) => j.head.clone().addScaledVector(dir, 0.42).addScaledVector(j.headAxis, u * kc * z), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), j.headAxis);
-      const wearing = (name: string, u: number) => { const h = new THREE.Group(); h.add(card(name, z)); h.quaternion.copy(q); put(h, crown(u).addScaledVector(dir, GLASSES.includes(name) ? 0.4 : 0.1), g); };
+      const wearing = (name: string, u: number) => {
+        const h = new THREE.Group(), on = GLASSES.includes(name), near = 1 - 1.05 / n; h.quaternion.copy(q);
+        if (on) { h.add(card(name, z * near)); put(h, j.head.clone().addScaledVector(dir, 1.05).addScaledVector(j.headAxis, (name.endsWith("mask") ? 0.02 : 0.1) * near * z), g); }   // over the eyes, clear of the round face
+        else { h.add(card(name, z)); put(h, crown(u).addScaledVector(dir, 0.1), g); }
+      };
       if (CAST[id].hat && !st.key.wear && st.key.on !== "bald") wearing(CAST[id].hat!, 0.26);
       if (st.key.on && st.key.on !== "bald") wearing(st.key.on, st.key.on === "bandage" ? 0.24 : CAST[id].hat || base.hat ? 0.62 : 0.34);
       if (st.key.over && shot.cam.startsWith("close")) put(card(st.key.over, 0.7, 0.08 * Math.sin(F * 0.2)), crown(0.5).addScaledVector(dir, 0.45).add(new THREE.Vector3(0, 0.05 * Math.sin(F * 0.25), -0.56 * z)), g);   // beside the head: above it would be out of the frame
