@@ -244,7 +244,7 @@
   "provider": "zernio"
  },
  "ks3d_popcorn": {
-  "url": "zernio-scheduled:6b2c65afdba162a65bf81692",
+  "url": "https://www.youtube.com/shorts/5JmL-xABNHY",
   "slot": "2026-12-24T20:00:00+05:30",
   "at": "2026-12-24T20:00+05:30",
   "posted_at": "2026-12-24T00:22:08+00:00",
@@ -255,6 +255,13 @@
   "slot": "2026-12-24T11:00:00+05:30",
   "at": "2026-12-24T11:00+05:30",
   "posted_at": "2026-12-24T05:30:28+00:00",
+  "provider": "zernio"
+ },
+ "ks3d_machhar": {
+  "url": "zernio-scheduled:6b2d31b0c09416d8b485f7db",
+  "slot": "2026-12-25T14:00:00+05:30",
+  "at": "2026-12-25T14:00+05:30",
+  "posted_at": "2026-12-24T14:52:33+00:00",
   "provider": "zernio"
  }
 }
