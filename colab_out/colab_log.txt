@@ -1,4 +1,4 @@
-[colab] sending 0.9 MB
+[colab] sending 5.6 MB
 Current balance: 0.00 compute units
 Usage rate: 0.00/hr
 Active assignments: 0
@@ -18,11 +18,7 @@ What a film needs:
 
 Ready. Next: short.py new <template> <name>
 
-[time] graphics ready after 51 s
-max am_puck {'seconds': 8.4, 'pitch_hz': 129, 'pitch_range_st': 8.8, 'word_error': 0.071, 'heard': 'Hey, a taxi, I have no idea, nope not falling for that again, oh'}
-ivy af_heart {'seconds': 7.2, 'pitch_hz': 237, 'pitch_range_st': 8.6, 'word_error': 0.0, 'heard': 'Hiya, hi Gus, hey wait, but you dropped your wallet'}
-n am_fenrir {'seconds': 13.4, 'pitch_hz': 139, 'pitch_range_st': 13.8, 'word_error': 0.079, 'heard': 'One wave is about to cost this man $50.  The girl waves so he waves back.  She was waving at Gus.  Now his hand is stuck in the air so he panics.  And a taxi actually stops.'}
-leo am_onyx {'seconds': 4.0, 'pitch_hz': 79, 'pitch_range_st': 8.5, 'word_error': 0.333, 'heard': "Where to? That's $50, buddy."}
+[time] graphics ready after 48 s
 film 32.63 s
 stroll     0.00 to   3.23
 hello      3.23 to   4.37
@@ -36,16 +32,16 @@ nope      22.77 to  24.93
 wallet    24.93 to  26.97
 pay       26.97 to  30.13
 oh        30.13 to  32.63
-[time] voice ready after 176 s
+[time] voice ready after 52 s
 Building the engine. This happens once and takes a minute or two.
-Built wrong_wave_story in 93 s.
+Built wrong_wave_story in 91 s.
 wrong_wave_story is ready.
-[time] built after 269 s
+[time] built after 143 s
 76 pictures, times are seconds inside the shot.
 /content/job/repo/kit_job/out/wrong_wave_story/stills/sheet_film.jpg
-[time] all done after 313 s
-[colab] VM released after 5.6 min
+[time] all done after 188 s
+[colab] VM released after 3.6 min
 [colab] No active sessions found on server.
 Current balance: 0.00 compute units
-Usage rate: 1.32/hr
-Active assignments: 1
+Usage rate: 0.00/hr
+Active assignments: 0
