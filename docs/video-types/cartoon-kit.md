@@ -1,6 +1,8 @@
 # Type 6 · Cartoon Kit: 2D Characters in a Painted 3D World
 
-**Status: LOOK LIKED BY RAHUL (23 Dec 2026), saved as a type to reuse. No channel uses it yet and nothing has been posted.** New films in this style are in **English**, for a world audience. The sample is in Hindi.
+**Status: IN USE by Oops Ahoy (English, approved by Rahul 24 Dec 2026), two films a day.** The sample below is in Hindi; every film for the channel is in English, with the free Kokoro voice.
+
+**How Oops Ahoy films are made:** one text file holds the script and the shot list (`channels/oops_ahoy/stories/*.txt`, in posting order), the engine is `studio/oops_ahoy/`, and GitHub makes, schedules and uploads them (`oops_ahoy_render.yml`, `oops_ahoy_post.yml`). Stories below a line `# DRAFT` are never made automatically. Each story: hook in the first two seconds, one problem, a clear ending, 40 to 50 s, facts checked, legends called legends.
 Notion: [06 — Cartoon Kit: 2D Characters in a Painted 3D World](https://app.notion.com/p/43f75ba8649e81c08d58d1f215faff36). Last reviewed: 23 Dec 2026.
 
 ![Reference: first frame of the sample film](reference/type6_cartoon-kit.jpg)
@@ -13,7 +15,7 @@ Flat, ink-outlined cartoon characters act inside a detailed 3D world that is pai
 It is not Big Head Tales (solid 3D people, Blender) and not the Katha Kosh storybook (flat painted 2D world). Do not mix them.
 
 ## 2. Audience and purpose
-A world audience on Shorts and Reels, in English. Best for funny "did you know" stories: superstitions, odd history, silly rules, everyday science. Not for Katha Kosh: the stick arms and legs look wrong in serious stories. How well it holds viewers is **UNKNOWN**, because nothing has been published.
+A world audience on Shorts and Reels, in English. Best for funny "did you know" stories: superstitions, odd history, silly rules, everyday science. Not for Katha Kosh: the stick arms and legs look wrong in serious stories. How well it holds viewers is **UNKNOWN**, because the first film goes public on 24 Dec 2026.
 
 ## 3. Visual reference and identity
 - White, almost round heads with thick dark ink, small black eyes, brows that do the acting, and dark ball hands.
@@ -38,7 +40,7 @@ Sizes are in **D**, the width of the head. Full sheet: `references/character_she
 A character is a flat card with a 3D skeleton under it. It turns only around the vertical axis and is never a solid 3D puppet. The cast is data only: `cast.ts` (style and resting face). The sample has a captain (maroon coat, green sash, tricorn hat, moustache) and a young sailor (teal stripes, orange polka-dot bandana, earring).
 
 ## 5. Environment rules
-- **Only a ship set exists today.** Every new place (street, kitchen, castle) must be coded first. Plan for that.
+- Places that exist: ship, snow, town, hall, room, cell, desert, jungle, forest, field, beach, plane, sky, rail (`studio/oops_ahoy/set/places.ts`). A new place must be coded first.
 - Build with the kit's parts: `Builder`, `paintedWood`, `Ropes`, `cloth`, `inkOutline`, `Sea`.
 - Dress what the camera sees, with 4 or 5 depth layers and at least two moving things in a shot.
 - Floors are never plain. Repeated parts vary a little in colour, turn and size.
