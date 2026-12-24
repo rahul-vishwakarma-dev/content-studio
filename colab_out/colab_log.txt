@@ -8,21 +8,33 @@ Tesla T4, 15360 MiB, 580.82.07
 [setup] took 0 s
 W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
 NVIDIA EGL: /usr/lib64-nvidia/libEGL_nvidia.so.0
+== libraries: /usr/lib/x86_64-linux-gnu:/tmp/nvlibs
 
 What a film needs:
   OK       Python       3.13.18
-  MISSING  Compiler     clang++ cannot build the engine's test program. Install: sudo apt install clang libegl-dev libopengl-dev zlib1g-dev
-                         It said: /usr/bin/ld: /lib/x86_64-linux-gnu/libOpenGL.so: undefined reference to `_glapi_tls_Current'
-  ...      Graphics     is checked once the compiler works
+  OK       Compiler     /tmp/cxx
+  OK       Graphics     Tesla T4/PCIe/SSE2, OpenGL 4.1.0 NVIDIA 580.82.07
   OK       FFmpeg       writes the video files
   OK       Disk         120 GB free, a film needs well under 1 GB
 
-Install what is missing, then run the check again.
+Ready. Next: short.py new <template> <name>
 
-FAILED at line 11: tee result/check.txt
-[colab] VM released after 1.1 min
+[time] installed after 43 s
+Building the engine. This happens once and takes a minute or two.
+Built wrong_wave in 89 s.
+wrong_wave is ready.
+[time] built after 132 s
+wrong_wave: full size 1080 x 1920, 30 frames a second
+  hello           1.30 s of film, rendered in 20 s
+  me              1.30 s of film, rendered in 21 s
+  gus             2.40 s of film, rendered in 29 s
+Voice 5.00 s, film 5.00 s.
+5.00 s, 5.2 MB
+/content/job/repo/kit_job/out/wrong_wave/wrong_wave.mp4
+[time] film took 71 s
+/content/job/repo/kit_job/out/wrong_wave/wrong_wave_sheet.jpg
+[colab] VM released after 3.7 min
 [colab] No active sessions found on server.
 Current balance: 0.00 compute units
-Usage rate: 0.00/hr
-Active assignments: 0
-the job failed on Colab (exit 1), see the log above
+Usage rate: 1.32/hr
+Active assignments: 1
