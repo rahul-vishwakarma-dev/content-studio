@@ -18,7 +18,7 @@ What a film needs:
 
 Ready. Next: short.py new <template> <name>
 
-[time] graphics ready after 48 s
+[time] graphics ready after 49 s
 film 32.63 s
 stroll     0.00 to   3.23
 hello      3.23 to   4.37
@@ -32,16 +32,32 @@ nope      22.77 to  24.93
 wallet    24.93 to  26.97
 pay       26.97 to  30.13
 oh        30.13 to  32.63
-[time] voice ready after 52 s
+[time] voice ready after 53 s
 Building the engine. This happens once and takes a minute or two.
-Built wrong_wave_story in 91 s.
+Built wrong_wave_story in 97 s.
 wrong_wave_story is ready.
-[time] built after 143 s
-76 pictures, times are seconds inside the shot.
-/content/job/repo/kit_job/out/wrong_wave_story/stills/sheet_film.jpg
-[time] all done after 188 s
-[colab] VM released after 3.6 min
+[time] built after 149 s
+wrong_wave_story: full size 1080 x 1920, 30 frames a second
+  stroll          3.23 s of film, rendered in 36 s
+  hello           1.13 s of film, rendered in 17 s
+  me              3.33 s of film, rendered in 45 s
+  gus             3.37 s of film, rendered in 40 s
+  stuck           4.63 s of film, rendered in 66 s
+  stop            2.90 s of film, rendered in 42 s
+  cab             2.73 s of film, rendered in 53 s
+  wait            1.43 s of film, rendered in 19 s
+  nope            2.17 s of film, rendered in 37 s
+  wallet          2.03 s of film, rendered in 26 s
+  pay             3.17 s of film, rendered in 59 s
+  oh              2.50 s of film, rendered in 44 s
+Voice 32.63 s, film 32.63 s.
+32.63 s, 35.7 MB
+/content/job/repo/kit_job/out/wrong_wave_story/wrong_wave_story.mp4
+[time] film took 488 s
+/content/job/repo/kit_job/out/wrong_wave_story/wrong_wave_story_sheet.jpg
+[time] all done after 649 s
+[colab] VM released after 11.1 min
 [colab] No active sessions found on server.
 Current balance: 0.00 compute units
-Usage rate: 0.00/hr
-Active assignments: 0
+Usage rate: 1.32/hr
+Active assignments: 1
