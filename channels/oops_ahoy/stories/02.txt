@@ -1,5 +1,4 @@
 # Oops Ahoy, the approved list, films 22 to 41 (same format as 01.txt).
-# DRAFT
 
 == oa_jack_baboon | This Baboon Worked For The Railway
 why: In the 1880s a baboon called Jack worked the signals at Uitenhage, South Africa, for James Wide, a signalman who had lost both legs. The railway tested him, hired him and paid him 20 cents a day and half a bottle of beer a week. It is said that he made no mistake in nine years.
