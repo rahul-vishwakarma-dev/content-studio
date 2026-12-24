@@ -1,0 +1,402 @@
+# Oops Ahoy history films, in posting order (goes on from the file before). Format: studio/history/compile.py.
+# DRAFT
+
+== hk_onoda | He Fought World War Two Until 1974
+why: Lieutenant Hiroo Onoda was sent to Lubang in the Philippines in December 1944 and ordered never to surrender. He thought leaflets about the end of the war were a trick. In those years he and his men killed up to 30 islanders. Norio Suzuki found him in February 1974, and his old commander, Major Taniguchi, came to give the order to stop on 9 March 1974.
+src: https://en.wikipedia.org/wiki/Hiroo_Onoda
+tags: hiroo onoda, world war 2, japan history, jungle, true story
+music: curious
+thumb: THE WAR IS OVER @ 3.5
+cast: onoda | am_onyx | skin #d8a474; body 54 58 60 188 #7a7a4a; coat #7a7a4a #5a5a34 #a8a86a; belt #3a2820 #e8b23c; hat cap #6b6b3a; brow #241c22
+cast: suzuki | am_puck | skin #f0cfa8; body 52 56 60 190 #d8643a; tunic #d8643a #f7f1e4; belt #3a2820 #b98f5e; trousers #3a5a8a; hair wild #241c22; glasses
+cast: taniguchi | bm_lewis | skin #e6b88e; body 55 60 64 186 #5a6a7a; coat #5a6a7a #3a4a5a #f3ead6; hair short #b8b4ac; glasses; wrinkles
+n | World War Two ended in nineteen forty five. Nobody told this man. | set forest:day; cam mid:onoda; onoda C suspicious brace look=cam; + leafbush x=-.3 z=.4 s=.9; ! ding@-1
+n | Hiroo Onoda was a Japanese soldier, sent to a small island in the Philippines. | set shore:day; cam two; taniguchi L stern point; onoda R stern hipsHands
+taniguchi | Never surrender. We will come back for you. | cam close:taniguchi; taniguchi C stern look=cam
+n | Months later, the war was over. Planes dropped papers saying, go home. | set forest:day; cam mid; onoda C suspicious look=up; + note x=.35 y=1.7 z=.3 s=.6 drop@6; + note x=-.4 y=1.4 z=.3 s=.6 drop@8
+n | He read them. And decided, it's a trick. | cam close:onoda; onoda C think; onoda@-1 smug; ! ding@-1
+n | So he hid in the jungle. One year. Five years. Ten years. | set forest:night; cam mid; onoda C stern sitFloor; + calendar x=.4 y=1.5 z=.3 s=.7 pop@6; onoda@7 tired; onoda@-1 dazed; ! ding@6; ! ding@8; ! ding@-1
+n | They dropped letters from his own family. He thought, wow, the enemy is good at this. | cam mid:onoda; onoda C suspicious think; + letter x=.42 y=1.3 z=.3 s=.7 pop@1
+n | It wasn't funny for the islanders. He stole their food, and killed up to thirty people. For him, they were the enemy. | set village:night; cam two; peasant L terror brace; peasantw R terror hugLow; ! dark@6; ! bang@-7
+n | In nineteen seventy four, a young traveler went looking for him. He wanted to find Onoda, a panda, and the Yeti. In that order. | set forest:day; cam mid:suzuki; suzuki C happy strut; + panda x=.42 y=.9 z=.3 s=.8 pop@-7; suzuki@-1 laugh look=cam
+n | He found him in four days. But Onoda said, I need an order from my commander. | cam two; suzuki L shock armsUp; onoda R stern hipsHands; ! ding@4
+n | So they found the commander. He flew to the jungle, and read the order out loud. | cam two; taniguchi L stern relaxed r=papers; onoda R stern hipsHands; onoda@-1 shock
+n | The war is over. Twenty nine years late, he put down his gun, and cried. | cam mid:onoda; onoda C sad slump look=cam; ! dark@-1
+
+== hk_troy | He Found Troy. Then He Dug Right Through It.
+why: Heinrich Schliemann, a rich businessman, dug at Hisarlik in Turkey from 1870 and showed that Troy was a real place with nine cities on top of each other. He cut a huge trench and destroyed layers above. The gold he called Priam's Treasure is about a thousand years older than the Troy of the Trojan War. He smuggled it out; it is now in Moscow.
+src: https://en.wikipedia.org/wiki/Heinrich_Schliemann
+tags: troy, trojan war, schliemann, archaeology, true story
+music: curious
+thumb: OOPS @ 6.4
+cast: schliemann | bm_daniel | skin #f0c9a0; body 54 58 62 188 #3a4a5a; coat #3a4a5a #23303c #c9a86a; hat tophat #23202c #5a3a26; glasses; moustache #8a7a6a
+n | This man found the lost city of Troy. And then, he destroyed it. | set field:day; cam two; schliemann L happy armsUp r=shovel; + bust x=.45 z=-.3 s=.8; + bustbroken x=.45 z=-.28 s=.8 pop@-1; ! smash@-1; schliemann@-1 shock
+n | Everyone knew the story. The Greeks, the hero, the wooden horse. | set greece:day; cam wide; hoplite L stern brace r=spearlong; greek R content; + trojan x=.1 z=-1.1 s=1.2 pop@-1
+n | But professors said, it's a fairy tale. There was no Troy. | set salon:day; cam two; gent L laugh shrug; inventor R laugh hipsHands; + book x=0 y=1.1 z=.3 s=.8 pop@3
+schliemann | I will find it. | cam close:schliemann; schliemann C stern look=cam; ! ding@-1
+n | He was no expert. He was just very rich, and very stubborn. | cam mid:schliemann; schliemann C smug hipsHands; + moneybag x=.42 y=1.1 z=.3 s=.8 pop@-5
+n | He picked a hill in Turkey, and told his workers, dig. Fast. | set field:day; cam all; schliemann L angry point; peasant R tired brace r=shovel; worker2 BR tired brace r=shovel; ! rumble@-1
+n | And he was right! There were walls. There was a city. Actually, there were nine, stacked like a cake. | cam two; schliemann L laugh armsUp; peasant R shock seesIt; + layers x=.05 z=-.4 s=1.3 rise@8; + wall x=0 z=-1.5 s=1.2 rise@6
+n | At the bottom, he found gold. He shouted, this belonged to the king of Troy! | cam two; schliemann L laugh point; + goldpile x=.45 z=.1 s=.9 pop@5; ! star@5 x=.4 y=1.3 z=.6
+n | But he had dug too deep. That gold was a thousand years older than the war. | cam mid:scientist; scientist C wince shrug look=cam; + layers x=.45 y=.6 z=.2 s=.7 pop@3
+n | And the real Troy? It was near the top. He had smashed right through it, and thrown it away. | cam two; schliemann L dazed slump; scientist2 R angry point; + rubble x=.05 z=.3 s=.9 pop@8; ! smash@8
+n | He looked for Troy his whole life. And he shoveled it into a bucket. | cam close:schliemann; schliemann C sad look=cam; + bucket x=.42 y=.9 z=.35 s=.8 pop@-1; ! clap@-1
+
+== hk_gold_room | Fill This Room With Gold, And You Can Go
+why: Francisco Pizarro captured the Inca ruler Atahualpa at Cajamarca on 16 November 1532 with under 200 men. Atahualpa offered to fill a room about 6.7 by 5.2 metres with gold to a height of 2.4 metres, and twice with silver. The gold came, but the Spanish put him on trial and killed him in 1533. A story says that gold still on the road was hidden; it has never been found.
+src: https://en.wikipedia.org/wiki/Atahualpa
+tags: atahualpa, inca empire, pizarro, lost treasure, true story
+music: epic
+thumb: A ROOM OF GOLD @ 0.5
+cast: inca | bm_george | skin #b5774a; body 58 62 64 190 #d8432f; tunic #d8432f #f2bd3a; cape #2f6fae #e8b23c; collar #e8b23c #d8432f #2f9a7a; hat feathers; earrings
+n | A king was in prison. And he said, let me go, and I'll fill this room with gold. | set cell:fire; cam two; inca L stern point; conquistador R shock seesIt; + goldpile x=.02 z=-.6 s=1.2 rise@-1; ! ding@-1
+n | He was Atahualpa. The ruler of the Inca. Ten million people obeyed him. | set field:day; cam low; inca C smug hipsHands look=cam; + army x=0 z=-1.5 s=1.4
+n | In fifteen thirty two, some strangers came. With beards, horses, and guns. Not even two hundred men. | set field:day; cam two; conquistador L grin relaxed; conquistador2 R grin relaxed; + horse x=.05 z=-1 s=1
+n | They invited him to dinner. He came with thousands of people. Almost no weapons. | set village:dusk; cam two; conquistador L content point; inca R content relaxed; + soup x=0 y=1.1 z=.3 s=.6 pop@3
+n | It was a trap. | cam mid:conquistador; conquistador C mean look=cam r=sword; ! dark@0; ! thunder@-1; ! shake@-1
+n | Now he was a prisoner. But he noticed something. These men loved gold. They really loved it. | set cell:fire; cam two; inca L think suspicious; conquistador R happy hug; + goldbar x=.42 y=1.2 z=.4 s=.6 pop@-1
+n | So he raised his hand, as high as he could. I'll fill it, up to here. | cam mid:inca; inca C stern armsUp; + arrowsign x=.4 y=1.8 z=.2 s=.5 pop@-1
+n | And from the whole empire, gold came. Cups, statues, walls from temples. Day after day. | cam two; conquistador L laugh armsUp; inca R stern hipsHands; + goldpile x=0 z=-.5 s=1.3 rise@6; + goldcoinpile x=.4 z=.3 s=.7 drop@7; ! ding@7; ! ding@9
+n | He kept his promise. Six tons. | cam mid:inca; inca C content look=cam; + goldpile x=.4 z=-.3 s=1; ! ding@-1
+n | They didn't. They killed him anyway. | cam two; conquistador L grin shrug; inca R shock slump; ! dark@-1; inca@-1 vanish
+n | And people say, that day, hundreds of tons more were still on the road. When the carriers heard the news, they hid it in the mountains. | set snow:dusk; cam wide; eprince3 L angry strut; + goldbar x=.1 z=-.2 s=.8 outR@-1; ! gale@-1
+n | Treasure hunters have searched for almost five hundred years. Nobody has found it. | set forest:day; cam two; digger C tired slump r=shovel; + pit x=.45 z=.2 s=.7; ! dark@-1
+
+== hk_akhenaten | This Pharaoh Fired Every God
+why: Akhenaten closed the old cults in the 14th century BC in favour of the Aten, the sun disc, and built a new capital, Akhetaten (Amarna), around his fifth year. It was abandoned a few years after his death. His son Tutankhaten became Tutankhamun and restored the old gods. Later kings called Akhenaten "that criminal" and left him off the king lists.
+src: https://en.wikipedia.org/wiki/Akhenaten
+tags: akhenaten, amarna, ancient egypt, king tut, history mystery
+music: epic
+thumb: HE FIRED THE GODS @ 0.4
+cast: akhenaten | bm_fable | skin #c58a58; body 50 52 68 196 #c58a58; bare #c58a58; kilt #f7f1e0 #e8b23c; collar #e8b23c #c8322c #2a6fb0; hat nemes #e8b23c #8a5a2a; goldbeard; liner; h 1.06
+n | This pharaoh fired every god in Egypt. All of them. In one go. | set etemple:day; cam two; akhenaten L angry point look=cam; epriest R shock armsUp; akhenaten@-3 smug
+n | Egyptians had hundreds of gods. A cat god. A crocodile god. A god for everything. | cam all; eworker L happy; epriest R content; + catmummy x=-.1 y=1.5 z=.2 s=.7 pop@6; + crocodile x=.25 y=.2 z=.4 s=.6 pop@9
+n | But King Akhenaten loved only one. The sun. | set giza:day; cam low; akhenaten C happy armsUp look=up; + bigsun x=.3 y=2.4 z=-1.2 s=1 rise@-1; ! star@-1 x=.3 y=2.2 z=0
+akhenaten | Close the temples! | set etemple:day; cam close:akhenaten; akhenaten C angry point look=cam; ! shake@-1
+n | Thousands of priests lost their jobs. And they were furious. | cam two; epriest L angry brace; epriest@-1 jump; eworker R shock slump
+n | Then he built a brand new city, in the middle of the empty desert. And moved everyone there. | set desert:day; cam wide; akhenaten L smug point; eworker R tired slump; + temple x=.25 z=-1.8 s=1.4 rise@4; ! rumble@4
+n | It lasted about fifteen years. Then he died. | set palace:night; cam mid; akhenaten C tired slump; akhenaten@-1 lie asleep; ! dark@-1
+n | Everybody packed up and left. The city turned to sand. | set desert:dusk; cam wide; eworker L relieved >offL; epriest R happy >offR; + bustbroken x=0 z=-.4 s=.9; ! gale@6
+n | His son brought the old gods back. You know that son. He was King Tut. | set palace:day; cam two; youngpharaoh L happy hipsHands look=cam; epriest R laugh armsUp; youngpharaoh@-1 wink
+n | Later kings even refused to say his name. In their records, he was just, that criminal. | set etemple:day; cam two; pharaoh L angry point; epriest R stern relaxed r=papyrus; + nope x=.1 y=1.6 z=.3 s=.7 pop@6
+n | He fired all the gods. In the end, they fired him. | cam close:akhenaten; akhenaten C sad slump look=cam; + crown x=.3 y=1.9 z=.3 s=.7 throwR@5
+
+== hk_singing_floor | The Floor That Catches Ninjas
+why: In Nijo Castle in Kyoto the corridor floors chirp when you walk on them, because nails rub against metal clamps under the boards. They are called nightingale floors. The popular story says they were made to warn of assassins. The castle's own sign says the sound probably came with age and wear.
+src: https://en.wikipedia.org/wiki/Nightingale_floor
+tags: ninja, nijo castle, samurai, japan history, history mystery
+music: mystery
+thumb: DON'T STEP HERE @ 0.6
+n | This castle has a floor that catches ninjas. Listen. | set jroom:night; cam two; ninja C suspicious stepIn; ninja@-1 shock; ! squeak@-1; ! dark@0
+n | It's in Kyoto, in Japan. Four hundred years ago, the most powerful man in the country slept here. | set jcastle:day; cam low; shogun C smug hipsHands look=cam
+n | And a lot of people wanted him dead. | set jstreet:night; cam all; ninja L mean think; samurai R mean point; kojiro B mean hipsHands; ! dark@-1
+n | He had guards. He had walls. But ninjas are silent. | set jcastle:night; cam wide; samurai L stern brace r=spearlong; ninja R suspicious >LL; + wall x=.9 z=-1.2 s=1; ! breeze@-1
+n | The floor isn't. Step on it, and it sings, like a little bird. | set jroom:night; cam two; ninja C nervous strut; + bird2 x=.5 y=1.7 z=.2 s=.6 pop@-1; ! squeak@7; ! squeak@-1
+n | You can walk on your toes. It sings. You can crawl. It sings. | cam two; ninja C nervous stepIn; ninja@5 startle; ninja@8 duck; ninja@-1 panic; ! squeak@5; ! squeak@-1
+ninja | Seriously? | cam close:ninja; ninja C tired look=cam
+n | The trick is under the wood. When a board moves, metal clamps rub on nails. Chirp, chirp. | cam mid; carpenter C content point; + clampnail x=.4 y=1.0 z=.3 s=1 pop@8; ! squeak@-2; ! squeak@-1
+n | So was it really an alarm against killers? | set jcastle:day; cam mid:scientist; scientist C think suspicious look=cam; + qm x=.42 y=1.7 z=.2 s=.6 pop@-1
+n | That's the famous story. But the sign in the castle today says something else. It's probably, just old nails. | cam two; scientist L shrug content; samurai2 R shock slump; ! ding@-1
+n | Genius, or bad carpentry? You decide. | set jroom:day; cam two; shogun L smug hipsHands; carpenter R nervous shrug
+n | Either way, you're not getting a midnight snack. | set jroom:night; cam two; samurai2 C suspicious stepIn; + riceball x=.5 y=1.0 z=.3 s=.7 bob@0; samurai2@-1 shock jump; ! squeak@-1
+
+== hk_commodus | The Emperor Who Fought As A Gladiator. And Cheated.
+why: Emperor Commodus (ruled AD 180 to 192) fought in the arena; opponents always gave in to him. Cassius Dio, who was there, says he cut off an ostrich's head, waved it at the senators, and they chewed laurel leaves to hide their laughter. He renamed Rome and the months after himself. He was strangled by his wrestling partner Narcissus on 31 December 192.
+src: https://en.wikipedia.org/wiki/Commodus
+tags: commodus, gladiator, roman empire, colosseum, true story
+music: comic
+thumb: HE CHEATED @ 0.5
+cast: commodus | am_onyx | skin #ecc49a; body 62 64 64 188 #ecc49a; bare #ecc49a; kilt #7a2a5a #e8b23c; belt #7a4a2a #e8b23c; fur #d9a24a; hair curls #d9a63a; hat laurel #e8b23c; beard #d9a63a
+n | This Roman emperor loved to fight as a gladiator. And he never lost. Because he cheated. | set arena:day; cam low; commodus C laugh armsUp r=sword; commodus@-1 wink look=cam
+n | His name was Commodus. He thought he was the hero Hercules. So he walked around with a lion skin and a club. | set palace:day; cam low; commodus C smug hipsHands r=club; senator BR nervous shrug; + lion x=-.7 z=-.8 s=.9 pop@13
+n | In the arena, every gladiator knew the rule. If you fight the emperor, you lose. | set arena:day; cam two; commodus L angry brace r=sword; gladiator R nervous brace; gladiator@-1 fallL; ! bang@-1
+n | Sometimes his opponents got swords that weren't even sharp. | cam mid:gladiator; gladiator C shock seesIt r=woodsword; gladiator@-1 sad slump
+n | One day, he cut the head off an ostrich, and walked over to the senators. | cam two; commodus L grin strut r=sword l=ostrichhead; senator R terror brace; senator2 BR terror brace
+n | He held it up. He smiled. You're next. | cam close:commodus; commodus C grin look=cam l=ostrichhead; ! dark@-1
+n | They were terrified. And also, it was so silly that they started to laugh. | cam two; senator L terror tuck; senator2 R wince tuck; senator@-3 laugh; senator2@-1 laugh
+n | If he saw that, they were dead. So one of them pulled leaves off his crown, and chewed them, to hide it. | cam mid:senator2; senator2 C nervous tuck; + laurel x=.3 y=1.55 z=.4 s=.5 pop@13; ! munch@-5; ! munch@-3
+n | Then Commodus changed the name of Rome. To his own name. And all twelve months too. | set rome:day; cam low; commodus C laugh point look=cam; + calendar x=.5 y=1.6 z=.2 s=.9 pop@-3; roman BL shock
+n | Finally, his own people had enough. They poisoned him. He threw it up. | set palace:night; cam two; rlady L nervous relaxed; commodus R wince wobbly l=goblet; commodus@-3 dazed sweat; ! splash@-1
+n | So they sent in his wrestling coach. | cam two; gladiator L stern hipsHands; commodus R shock brace; ! dark@-1
+n | This time, nobody let him win. | set arena:dusk; cam mid; + helmetgreek x=0 z=.2 s=1.1; + laurel x=.45 z=.3 s=.6 drop@3; ! gale@0
+
+== hk_lost_ships | Everyone Asked Where The Ships Were. Nobody Asked The Locals.
+why: In 1845 John Franklin left England with HMS Erebus and HMS Terror and 129 men to find a way through the Arctic. All died. In 1854 Inuit told John Rae what they had seen, and in England they were called liars. Erebus was found in 2014 where Inuit accounts pointed, Terror in 2016 in Terror Bay after a tip from Inuk crewman Sammy Kogvik.
+src: https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition https://www.theguardian.com/world/2016/sep/12/hms-terror-wreck-found-arctic-nearly-170-years-northwest-passage-attempt
+tags: franklin expedition, hms terror, arctic, shipwreck, history mystery
+music: mystery
+thumb: LOST FOR 170 YEARS @ 0.3
+cast: inuk | am_michael | skin #c98f5f; body 58 63 68 188 #8a6a4a; robe #8a6a4a #f4efe4 #f4efe4; obi #5a3a26 #e8b23c; fur #f4efe4; hat furhat #8a6a4a #f4efe4
+n | Two huge ships vanished in the ice. One hundred and twenty nine men. It took nearly one hundred and seventy years to find them. | set snow:day; cam wide; captain C nervous brace; + galleon x=.3 z=-1.4 s=1.4 hide@4; ! gale@2; captain@6 vanish; ! poof@4 x=.3 y=1 z=-1
+n | In eighteen forty five, they left England, to find a way through the Arctic. They had food for three years. | set deck:day; cam two; captain L smug point; sailor R happy hipsHands; + spyglass x=.02 y=1.4 z=.3 s=.7 pop@4
+n | Then the sea froze. And it did not melt. Not that summer. Not the next. | set snow:night; cam two; captain L sad hugLow; sailor R sad hugLow; + icesheet x=0 z=.2 s=1.2 rise@3; ! crack@3; ! gale@-1
+n | So they left the ships, and started to walk. Nobody came home. | set snow:storm; cam wide; captain L tired strut; sailor R tired strut; captain@-2 vanish; sailor@-1 vanish; ! dark@-1
+n | England sent ship after ship to look for them. They found nothing. | set snow:day; cam two; captain2 L shrug sad; gent R think sad; + spyglass x=0 y=1.4 z=.3 s=.7 pop@3
+n | But some people had seen everything. The Inuit. They live there. | set snow:day; cam low; inuk C content hipsHands look=cam; ! ding@-1
+inuk | The ship sank over there. | cam mid:inuk; inuk C stern point
+n | They told everyone. They told it to their children, for a hundred and fifty years. In England, people said, they're lying. | set salon:day; cam two; gent L laugh shrug; lady R suspicious hipsHands; + nope x=0 y=1.7 z=.3 s=.6 pop@-1
+n | In twenty fourteen, somebody finally listened. They looked where the old stories said. | set snow:day; cam two; scientist L notice point; inuk R content relaxed; + atlasmap x=0 y=1.6 z=.2 s=.7 pop@-1
+n | And there was the first ship. Sitting on the bottom. Exactly there. | set shore:night; cam mid; + sinking x=.05 z=-.4 s=0.88; scientist BL shock seesIt; ! ding@-1
+n | The second one was called the Terror. They found it two years later. In a place called, Terror Bay. | set snow:day; cam two; scientist L shock slump; inuk R laugh hipsHands look=cam; + atlasmap x=0 y=1.6 z=.2 s=.7 pop@-1
+n | Sometimes, you just have to ask. | cam close:inuk; inuk C smug look=cam; inuk@-1 wink
+
+== hk_tyre | He Built A Road Through The Sea
+why: In 332 BC the island city of Tyre refused Alexander the Great. He built a causeway about 1 km long out to it. Tyre burned his towers with a fire ship. He gathered about 220 ships and took the city after about seven months. Sand gathered along the causeway, and Tyre is joined to the land to this day.
+src: https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)
+tags: alexander the great, siege of tyre, ancient history, war, true story
+music: epic
+thumb: NO BRIDGE? NO PROBLEM @ 5.4
+cast: tyrian | bm_fable | skin #c98f5f; body 58 65 72 192 #8a2a6a; robe #8a2a6a #e8b23c #f3ead6; obi #e8b23c #c8322c; hat turban #f4efe4 #8a2a6a; beard #241c22 1.3
+n | They laughed at Alexander the Great. Because they lived on an island, and he had no ships. | set shore:day; cam two; tyrian L laugh hipsHands; alexander R stern hipsHands; + wave x=0 y=0 z=.45 s=0.43 bob@0
+n | The city was called Tyre. Its walls were huge, and it stood in the middle of the sea. | set shore:day; cam wide; tyrian C smug hipsHands; + wall x=0 z=-1.3 s=1.8 rise@6; ! rumble@6
+n | Alexander asked nicely. They killed his messengers, and threw them in the water. | cam two; alexander L content relaxed; tyrian R angry point; ! splash@-1; alexander@-1 shock
+alexander | Fine. I'll walk. | cam close:alexander; alexander C angry look=cam; ! ding@-1
+n | And he told his army to fill the sea with rocks. | set shore:day; cam all; alexander L stern point; hoplite R shock seesIt; greek BR shrug; + rock x=.1 y=.2 z=.4 s=.7 drop@-1; ! splash@-1
+n | Stone by stone, they built a road, one kilometre long, right through the ocean. | cam wide; hoplite L tired strut r=rock; greek R tired strut r=rock; + causeway x=.1 z=-.5 s=1.6 rise@6; ! rumble@6
+n | The people of Tyre stopped laughing. | cam close:tyrian; tyrian C laugh look=cam; tyrian@-2 nervous; tyrian@-1 shock
+n | They filled an old ship with oil, set it on fire, and pushed it into his towers. | set shore:night; cam wide; hoplite L terror armsUp; + galley x=-.1 z=-.6 s=1 inR@4; ! fire@7 x=0 y=1 z=-.4; + siegetower x=-.8 z=-1 s=1.1 tip@-1; ! shake@-1
+n | Everything burned. So Alexander just started again. Wider this time. | set shore:dawn; cam low; alexander C stern point; + causeway x=.2 z=-1 s=1.8 rise@-3; ! rumble@-3
+n | He borrowed two hundred ships too. And after seven months, he walked in. | set shore:day; cam wide; alexander L smug strut r=sword; tyrian R terror armsUp; + galley x=.4 z=-1.5 s=1.1 inR@3; ! bang@-1
+n | Here's the crazy part. His road is still there. Sand covered it. Tyre is not an island anymore. | set shore:day; cam two; scientist L shock point; + causeway x=.2 z=-.6 s=1.6; scientist@-1 laugh
+n | He didn't just win a war. He changed the map. | cam close:alexander; alexander C smug wink look=cam; ! star@-1 x=.4 y=1.8 z=.6
+
+== hk_giraffe | China Got A Giraffe. They Thought It Was A Unicorn.
+why: Admiral Zheng He led seven giant voyages between 1405 and 1433; the first had 317 ships and almost 28,000 men. A giraffe that reached the court was taken for a qilin, a holy animal that appears when a ruler is good. After 1433 the voyages stopped, and many records were lost.
+src: https://en.wikipedia.org/wiki/Zheng_He
+tags: zheng he, china history, giraffe, qilin, true story
+music: comic
+thumb: IS THAT A UNICORN? @ 0.5
+cast: zhenghe | am_onyx | skin #e0b083; body 63 66 70 194 #b5392c; robe #b5392c #e8b23c #f7f1e4; obi #23202c #e8b23c; hat mian #23202c #b5392c; h 1.08
+n | Six hundred years ago, China got a giraffe. And everyone thought it was a unicorn. | set china:day; cam two; cemperor L shock armsUp; + giraffe x=.5 z=-.3 s=1.2 pop@7; ! ding@-1
+n | It came with this man. Zheng He. He had the biggest fleet the world had ever seen. | set shore:day; cam low; zhenghe C smug hipsHands look=cam; + galleon x=.2 z=-1.8 s=1.4
+n | Three hundred ships. Twenty eight thousand sailors. Columbus, later, had three. | set shore:day; cam wide; zhenghe L smug hipsHands; captain R sad slump; + galleon x=-.4 z=-1.7 s=1.2 pop@0; + galleon x=.5 z=-2.1 s=1.2 pop@3; + rowboat x=.8 z=.2 s=.7 pop@-1; ! ding@-1
+n | He sailed to India, to Arabia, all the way to Africa. | set deck:day; cam mid:zhenghe; zhenghe C happy point; + atlasmap x=.42 y=1.6 z=.3 s=.8 pop@3
+n | And one king gave him a present. It was very tall. | set desert:day; cam two; zhenghe L happy relaxed; persian R smug point; + giraffe x=.15 z=-.9 s=1.3 rise@-1; zhenghe@-1 shock look=up
+zhenghe | How do I get this on a ship? | cam close:zhenghe; zhenghe C nervous look=up; ! ding@-1
+n | Somehow, he did. And in China, people fell on their knees. | set china:day; cam all; cwoman L shock sitFloor; peasantc R shock sitFloor; + giraffe x=.05 z=-.6 s=1.3 bob@0
+n | They had old stories about a holy animal. With hooves, a horn, and spots. It only shows up when the king is perfect. | cam mid:monk; monk C happy point; + qilin x=.42 y=1.2 z=.3 s=1 pop@7
+n | The emperor said, how nice of you to notice. | set palace:day; cam low; cemperor C smug hipsHands look=cam; cemperor@-1 wink
+n | He had it painted. You can still see that picture today. | set palace:day; cam two; painter L stern relaxed r=brush; cemperor R smug hipsHands; + giraffepic x=.03 y=1.5 z=.1 s=1 pop@3
+n | A few years later, a new emperor stopped the trips. Too expensive. The ships were left to rot. | set shore:dusk; cam wide; zhenghe C sad slump; + galleon x=.3 z=-1.6 s=1.3 tip@-1; ! crack@-1
+n | China could have found the whole world. It stopped, after one giraffe. | set china:dusk; cam mid; + giraffe x=.1 z=-.2 s=1 bob@0; ! star@-1 x=-.2 y=1.8 z=.5
+
+== hk_cat_shields | They Lost A War Because Of Cats
+why: Persia beat Egypt at Pelusium in 525 BC and took the country. The story that Cambyses put cats and other sacred animals in front of his army comes from Polyaenus, who wrote about 700 years later; Herodotus does not mention it, so it may be a legend.
+src: https://en.wikipedia.org/wiki/Battle_of_Pelusium
+tags: ancient egypt, cats, persia, cambyses, weird history
+music: comic
+thumb: DEFEATED BY CATS @ 0.4
+n | Egypt once lost a war because of cats. At least, that's the story. | set desert:day; cam two; eguard L terror brace r=spearlong; + cat x=.35 z=.3 s=1.2 pop@7; + cat x=.8 z=.1 s=1.1 pop@7; eguard@7 startle
+n | In Egypt, cats were holy. If you hurt one, you were in huge trouble. | set etemple:day; cam two; epriest L stern point; eworker R nervous slump; + catmummy x=.05 y=0 z=.2 s=1 pop@3; epriest@8 angry
+n | The king of Persia wanted to conquer Egypt. And he knew this. | set rcamp:day; cam two; persianking L think smug; persian R content relaxed; + cat x=.05 y=1.5 z=.2 s=.7 pop@-1; persianking@-1 grin
+n | So he told his soldiers to bring animals. Lots of cats. | cam mid:persianking; persianking C laugh point; + cat x=-.45 y=.9 z=.35 s=.7 pop@8; + gingercat x=.45 y=.9 z=.35 s=.7 pop@9; ! meow@9
+n | On the day of the battle, the Persians marched forward, holding them up like shields. | set desert:day; cam all; persian L smug brace up=cat; persianking R grin strut up=gingercat; + army x=0 z=-1.6 s=1.2; ! meow@-1
+n | The Egyptian archers pulled back their bows. | cam two; eguard L angry brace r=bow; eguard2 R angry brace r=bow
+eguard | Is that a kitty? | cam close:eguard; eguard C shock look=R; ! meow@-1
+n | Nobody dared to shoot. | cam two; eguard L nervous slump; eguard2 R panic shrug; ! ding@-1
+n | And Egypt lost. Persia took the whole country. | set palace:day; cam low; persianking C laugh hipsHands; + crown x=.45 y=1.6 z=.3 s=.7 pop@2; eguard BL sad slump
+n | Now, the battle was real. The cat story was written down hundreds of years later, so it could be a legend. | set salon:day; cam mid:scientist; scientist C think look=cam; + book x=.42 y=1.2 z=.3 s=.8 pop@6; scientist@-1 shrug
+n | But honestly, would you shoot? | set desert:day; cam table; + cat x=0 y=1.05 z=.2 s=1.6 bob@0; ! meow@-1
+
+== hk_fake_funeral | The Viking Who Attended His Own Funeral
+why: Medieval writers, starting with Dudo of Saint-Quentin around 1000, tell that the Viking chief Hastein wanted to plunder Rome, reached the Italian town of Luna by mistake, and got in by pretending to be dead. The raid of about 860 is plausible, but the story of the coffin is much debated and may be a tall tale.
+src: https://en.wikipedia.org/wiki/Hastein
+tags: vikings, hastein, trojan horse, rome, viking history
+music: comic
+thumb: HE'S NOT DEAD @ 5.4
+cast: hastein | am_onyx | skin #f0c9a0; body 65 69 70 190 #7a2a24; tunic #7a2a24 #d9a63a; belt #3a2820 #e8b23c; fur #5a4030; hat norse #c9a03a #d9a63a; beard #d98a3a 1.5
+n | A Viking went to his own funeral. And then, he got up. | set hall:day; cam two; friar L sad relaxed; + coffin x=.4 z=.1 s=1.1; hastein .4,-.2 grin rise; + bang2 x=.4 y=1.9 z=.4 s=.5 pop@-1; friar@-1 terror jump; ! shake@-1
+n | His name was Hastein. And he had one dream. To rob Rome. The richest city in the world. | set deck:day; cam low; hastein C laugh hipsHands look=cam; + goldpile x=.5 z=.2 s=.7 pop@-1
+n | He sailed for months. And finally, he saw it. White walls. Church bells. | set shore:day; cam wide; hastein L happy point; viking2 R happy armsUp; + wall x=.4 z=-1.6 s=1.6; ! bell@-1
+n | But the walls were huge. And the gates were closed. | set castle:day; cam two; hastein L think stern; viking2 R sad slump; + gate x=.1 z=-1 s=1.3; ! bang@-1
+hastein | I've got it. I'm dying. | cam close:hastein; hastein C grin look=cam; ! ding@-1
+n | So his men knocked. Our poor chief is very sick. He wants to become a Christian, before he dies. | cam two; viking2 L sad relaxed; pope R notice think; ! knock@3; ! knock@4
+n | The priests were so happy. They let him in, and gave him a bath. | set hall:day; cam two; pope L happy armsUp; hastein R wince relaxed; ! splash@-1
+n | The next day, his men came back crying. He's dead! Please, let us bury him in your church. | set castle:day; cam two; viking2 L sad armsUp; pope R sad relaxed; + coffin x=.03 z=.3 s=.9 pop@6
+n | The whole town came. Everyone was sad. The priest began to pray. | set hall:day; cam all; pope C sad relaxed; peasantw L sad; viking2 R sad; + coffin x=0 z=.35 s=1; ! bell@-1
+n | And the lid flew off. | cam mid; hastein C laugh rise r=sword; + coffin x=0 z=.4 s=1.1; + lid x=0 y=1.2 z=.45 s=.9 throwR@3; ! bang@3; ! flash@3; ! shake@3
+n | They took everything. And Hastein said, today, I have robbed Rome! | set castle:fire; cam low; hastein C laugh armsUp r=sword; + goldpile x=.6 z=.1 s=.7; ! fire@2 x=-.8 y=1.2 z=-1
+n | Then somebody told him. This isn't Rome. It's a little town, called Luna. | cam two; friar L nervous shrug; hastein R shock slump; ! ding@-1
+n | It's an old story, so maybe a tall one. But imagine his face. | set shore:dusk; cam close:hastein; hastein C dazed look=cam
+
+== hk_fire_brigade | Rome's Fire Brigade Would Let Your House Burn
+why: Marcus Licinius Crassus became the richest man in Rome. Plutarch says he bought burning houses, and the houses next to them, cheaply, and had about 500 trained slaves who were builders. The offer to put out the fire only after a sale is how the story is told today. He died at Carrhae in 53 BC; the tale of molten gold poured in his mouth comes from Cassius Dio.
+src: https://en.wikipedia.org/wiki/Marcus_Licinius_Crassus
+tags: crassus, roman empire, richest man, ancient rome, dark history
+music: comic
+thumb: PAY OR BURN @ 0.6
+cast: crassus | bm_daniel | skin #ecc49a; body 58 65 72 188 #f7f1e4; tunic #f7f1e4 #a8323a; toga #f7f1e4 #2f7f55; hair short #8a8078; wrinkles
+n | In ancient Rome, the fire brigade came to your burning house. And did nothing. | set rstreet:fire; cam two; roman L panic armsUp; crassus R content hipsHands; ! fire@0 x=-.2 y=1.2 z=-.8; ! fire@0 x=.4 y=1.6 z=-1; crassus@-1 smug look=cam
+n | Because it belonged to one man. Crassus. The richest man in Rome. | set rome:day; cam low; crassus C smug hipsHands look=cam; + goldpile x=.6 z=-.2 s=.8 pop@-2; ! ding@-1
+n | Rome was crowded, and built of wood. It was always on fire. | set rstreet:night; cam wide; roman L panic >R; rlady R panic >L; ! fire@6 x=-.6 y=1 z=-1; ! fire@8 x=.6 y=1.4 z=-1; ! fire
+n | So Crassus trained five hundred men. And when smoke went up, they ran. | cam two; roman2 L stern strut r=bucket; worker2 R stern strut r=ladder; ! whoosh@-1
+roman | Thank the gods! Help me! | cam mid:roman; roman C relieved armsUp; ! fire@0 x=-.5 y=1 z=-.8
+crassus | Sure. First, sell me the house. | cam close:crassus; crassus C grin look=cam; + coin x=.42 y=1.3 z=.3 s=.6 pop@3; ! ding@3
+n | The price was tiny. But every minute, the fire got bigger. And the offer got smaller. | set rstreet:fire; cam two; roman L shock brace; crassus R content shrug; ! fire@7 x=0 y=1.4 z=-.7; + coins x=.05 y=1.2 z=.3 s=.7 pop@2 hide@-2; + coin x=.05 y=1.2 z=.3 s=.5 pop@-2
+n | Say yes, and his men put out the fire. Say no, and they watched it burn. | cam two; roman L sad slump; crassus R happy point; + deed x=.03 y=1.4 z=.3 s=.8 pop@1; ! poof@6 x=-.3 y=1 z=-.5
+n | People say that's how he came to own half of Rome. | set rome:day; cam low; crassus C laugh armsUp; + moneybag x=-.5 z=.2 s=.7 pop@6; + moneybag x=.5 z=.2 s=.7 pop@8
+n | But he wanted glory too. So he started a war far away. And lost everything. | set desert:day; cam two; crassus L terror brace; persian R angry brace r=bow; + arrow x=.1 y=1.4 z=.3 s=1 inR@-3; crassus@-1 fall
+n | There's a story that his enemies poured hot gold down his throat. Here. Still thirsty? | set rcamp:night; cam two; persianking L grin point; persian R laugh relaxed; + goblet x=0 y=1.1 z=.3 s=.8 pop@9; ! fire@9 x=0 y=1.5 z=.2; ! dark@-1
+
+== hk_okehazama | 3,000 Men Attacked 25,000. In A Thunderstorm.
+why: In June 1560 Imagawa Yoshimoto marched with about 25,000 men into Oda Nobunaga's land. Nobunaga had about 2,000 to 3,000. He put up many flags at a temple as a decoy and attacked under cover of a thunderstorm. Yoshimoto thought the noise was his own men and was killed. Legend has coloured some of the details.
+src: https://en.wikipedia.org/wiki/Battle_of_Okehazama
+tags: oda nobunaga, samurai, japan history, battle, true story
+music: epic
+thumb: 3,000 VS 25,000 @ 0.3
+cast: nobunaga | bm_george | skin #e6b88e; body 60 64 66 190 #7a2430; scales #7a2430 #e8b23c; obi #23202c #e8b23c; hair chonmage; moustache; brow #241c22
+cast: imagawa | bm_fable | skin #f7e6d4; body 64 72 80 188 #6a3a7a; robe #6a3a7a #e8b23c #f7f1e4; obi #e8b23c #b5392c; hat eboshi #23202c; cheeks; round
+n | Three thousand samurai against twenty five thousand. And the small army won, in one afternoon. | set field:day; cam wide; nobunaga L stern brace r=katana; imagawa R laugh hipsHands; + army x=.9 z=-1.3 s=1.5 rise@4; ! rumble@4
+n | A great lord was marching to the capital. Only one small province was in his way. | set field:day; cam wide; imagawa C smug strut; + army x=0 z=-1.4 s=1.5; ! steps@3
+n | It belonged to a young man called Nobunaga. Everyone told him, hide in your castle. | set jroom:night; cam all; nobunaga C stern hipsHands; samurai L nervous point; samurai2 R panic armsUp
+n | Instead, he danced. Then he put on his armor, and rode out. | cam mid:nobunaga; nobunaga C content strut; nobunaga@2 happy armsUp; nobunaga@-1 stern brace r=katana; ! bell@2
+n | First, a trick. He covered a temple with flags, so it looked full of soldiers. | set jcastle:day; cam wide; samurai2 L grin strut; + flagsmany x=.1 z=-1 s=1.6 rise@6; ! whoosh@6
+n | The big army was already celebrating. Food, wine, singing. | set forest:day; cam two; imagawa L laugh sitFloor l=goblet; samurai R laugh relaxed; + riceball x=.05 y=.7 z=.4 s=.6 pop@6
+n | Then the sky exploded. Rain so hard, nobody could see. | set forest:storm; cam two; imagawa L wince duck; samurai R wince duck; ! bolt@3; ! shake@3; ! gale@4
+n | And in that rain, three thousand men walked right up to the camp. | set forest:storm; cam low; nobunaga C mean brace r=katana look=cam; samurai2 BL angry brace r=spearlong; + army x=.3 z=-1.6 s=1.1 rise@5
+n | The great lord heard shouting. He thought his own men were drunk. | cam mid:imagawa; imagawa C suspicious look=cam; imagawa@-1 angry
+imagawa | Keep it down out there! | cam close:imagawa; imagawa C angry point look=cam
+n | Those were not his men. | cam two; imagawa L shock slump; nobunaga R mean brace r=katana; ! dark@-1; ! clap@-1
+n | His army ran home without him. And the young man nobody believed in, went on to rule half of Japan. | set jcastle:day; cam low; nobunaga C smug hipsHands look=cam; ! star@-1 x=.4 y=1.8 z=.5
+
+== hk_goat_cache | A Lost Goat Found Fifty Mummies
+why: The Royal Cache (tomb DB320) near Deir el-Bahari held more than 50 kings, queens and other royals. Ahmed Abd el-Rassul said he found it, around 1871, when a goat fell down a shaft. The family sold pieces until a quarrel in 1881. Priests of the 21st Dynasty had hidden the mummies there from robbers. Emile Brugsch emptied it in 48 hours.
+src: https://en.wikipedia.org/wiki/Royal_Cache
+tags: ancient egypt, mummies, ramesses ii, treasure, true story
+music: curious
+thumb: 50 HIDDEN MUMMIES @ 0.6
+cast: ahmed | am_michael | skin #a86f42; body 56 61 66 196 #8fb0c0; robe #8fb0c0 #5a7a8a #f3ead6; obi #5a7a8a #e8b23c; hat turban #f4efe4 #c9b48a; beard #241c22
+cast: brother | am_puck | skin #a86f42; body 54 58 64 190 #c98a5a; robe #c98a5a #7a4a2a #f3ead6; obi #7a4a2a #e8b23c; hat turban #f4efe4 #c8322c; moustache
+n | A goat fell down a hole. And found fifty dead kings and queens. | set desert:day; cam two; ahmed L shock seesIt; + pit x=.4 z=.1 s=.9; + goat x=.45 y=0.1 z=.15 s=1 bob@0 drop@1 hide@5; ! boing@2
+n | At least, that's the story its owner told. He climbed down after it. | cam two; ahmed L nervous point; + pit x=.4 z=.1 s=.9; + rope3 x=.4 y=.6 z=.2 s=.9 pop@8
+n | And there, in the dark, were coffins. Piles of them. | set tomb:fire; cam all; ahmed C terror brace; + coffin x=-.8 z=-.6 s=1.1; + sarcophagus x=.85 z=-.6 s=.8 pop@4; + sarcophagus x=.45 z=-1 s=.8 pop@6; + sarcophagus x=-.35 z=-1.1 s=.8 pop@8; ahmed@6 startle
+n | Ramses the Great was in there. The most famous pharaoh of all. | cam two; ahmed L shock seesIt; mummy R smug relaxed look=cam; + crown x=.56 y=1.95 z=.2 s=.7 pop@2
+n | So did he tell the world? No. He told his brothers. | set etown:night; cam two; ahmed L suspicious point; brother R grin seesIt; ahmed@5 smug
+n | For ten years, they quietly sold the treasure, piece by piece. | cam two; brother L grin strut r=papyrus; gent R notice think l=moneybag; ! ding@-1
+n | Until they had a fight about money. And one brother talked. | set etown:day; cam two; ahmed L angry point; brother R angry armsUp; + moneybag x=0 y=1.1 z=.3 s=.7 pop@6 shake@7; brother@-1 smug
+n | Officials rushed in and emptied the whole tomb in just two days. | set tomb:fire; cam wide; digger L panic strut; ahmed R sad slump; + sarcophagus x=.1 z=-.6 s=.9 outL@5; ! whoosh@5
+n | But why were fifty royals in one hole? Because thieves kept robbing their tombs. | cam two; epriest L nervous think; mummy R sad slump; + qm x=0 y=1.7 z=.2 s=.6 pop@7; epriest@9 angry
+n | So long ago, priests had moved them all, in secret, to keep them safe. | set desert:night; cam all; epriest L suspicious strut; eguard R suspicious strut; + sarcophagus x=0 z=-.3 s=.9 sway@0
+n | It worked for almost three thousand years. Then came the goat. | set desert:day; cam mid; + goat x=0 z=.2 s=1.3 bob@0; ahmed BR shrug; ! star@-1 x=.4 y=1.4 z=.6
+
+== hk_templars | Why Friday The 13th Was The Worst Day For These Knights
+why: On Friday 13 October 1307 King Philip IV of France, deep in debt, had the Knights Templar arrested all over France under sealed orders sent a month before. Grand Master Jacques de Molay was burned on 18 March 1314. A later legend says he called the king and pope to join him within a year; both did die in 1314. The link with unlucky Friday the 13th is a modern idea.
+src: https://en.wikipedia.org/wiki/Trials_of_the_Knights_Templar https://en.wikipedia.org/wiki/Jacques_de_Molay
+tags: knights templar, friday the 13th, medieval, curse, true story
+music: mystery
+thumb: FRIDAY THE 13TH @ 0.4
+cast: molay | bm_lewis | skin #ecc49a; body 60 64 67 192 #a7adbb; mail #a7adbb; tabard #f4efe4 #c8322c; cape #f4efe4 #c8322c; belt #5a3a26 #e8b23c; hair short #d8d4cc; beard #d8d4cc 1.4
+cast: philip | bm_fable | skin #f0cda6; body 56 61 66 194 #2f4a9a; tunic #2f4a9a #e8b23c; cape #2f4a9a #e8b23c; fur #f4efe4; hat crown; hair long #c98a4a
+n | The richest knights in the world were destroyed in one morning. On Friday the thirteenth. | set castle:dawn; cam two; molay L shock brace; knight R shock brace; + calendar x=0 y=1.8 z=.2 s=.8 pop@-1; ! bell@-1; ! dark@-1
+n | They were the Templars. Monks with swords. | set castle:day; cam low; molay C stern hipsHands look=cam r=sword; ! ding@-1
+n | They protected travelers. And they kept their money safe. They were basically the first big bank. | cam two; molay L content relaxed; peasant R happy relaxed; + moneybag x=.03 y=1.2 z=.3 s=.7 pop@6; ! ding@-1
+n | Even the king of France borrowed from them. A lot. | set hall:day; cam two; philip L nervous grin; molay R stern point; + iou x=0 y=1.4 z=.3 s=.8 pop@-1
+n | And he had a problem. He couldn't pay it back. | cam mid:philip; philip C nervous sweat look=cam; philip@-1 think; philip@4 suspicious
+n | So he sent secret letters to every town in France. Do not open, until the day. | cam mid; philip C mean relaxed; + sealedletter x=.4 y=1.3 z=.3 s=.8 pop@4; ! dark@-1
+n | Friday, October thirteenth, thirteen oh seven. At sunrise, they opened them. All at once. | set castle:dawn; cam two; soldierm L shock relaxed r=papers; knight2 R stern brace; ! bell@0
+n | Arrest every Templar. | cam close:knight2; knight2 C stern look=cam; ! bang@-1; ! shake@-1
+n | Their leader spent seven years in prison. Then the king had him burned. | set cell:fire; cam mid; molay C sad slump; ! fire@-1 x=-.3 y=.6 z=.3; ! fire@-1 x=.3 y=.6 z=.3
+n | There's a legend, that from the fire, he shouted at the king and the pope. | set village:night; cam low; molay C angry point look=cam; ! fire@0 x=-.4 y=.6 z=.2; ! fire@0 x=.4 y=.6 z=.2
+molay | I will see you both within a year! | cam close:molay; molay C angry look=cam; ! bolt@-1; ! shake@-1
+n | Before the year was over, both of them were dead. | set hall:night; cam two; philip L dazed wobbly; pope R dazed wobbly; philip@-2 vanish; pope@-1 vanish; ! bell@-1
+n | And their gold? When the king's men opened the treasure room, people say, it was empty. | set cell:night; cam two; knight2 C shock seesIt l=lantern; + chest x=.45 z=.1 s=1; ! breeze@-1; ! dark@-1
+
+== hk_croesus | The Prophecy Was True. He Just Heard It Wrong.
+why: Herodotus tells that Croesus, the very rich king of Lydia, asked the oracle of Delphi whether to attack Persia, and heard that he would destroy a great empire. He attacked Cyrus around 547 BC and lost his own. Modern historians think the prophecy, and the rain that put out his pyre, are probably legend.
+src: https://en.wikipedia.org/wiki/Croesus
+tags: croesus, oracle of delphi, ancient greece, persia, prophecy
+music: mystery
+thumb: BAD ADVICE @ 0.4
+cast: croesus | bm_fable | skin #e0b083; body 60 67 74 194 #e0a92a; robe #e0a92a #b5392c #f7f1e4; obi #b5392c #f2bd3a; hat crown; beard #5a3a26
+cast: oracle | bf_emma | skin #f0cda6; body 47 51 66 202 #f7f1e4; gown #f7f1e4 #7a5a9a #f7f1e4; hat veil #7a5a9a #e8b23c; liner
+n | A king asked, should I start a war? The answer was true. And it destroyed him. | set greece:day; cam two; croesus L smug hipsHands; oracle R stern point; ! dark@-1; croesus@-1 shock
+n | He was Croesus. The richest man in the world. | set palace:day; cam low; croesus C laugh armsUp; + goldpile x=-.7 z=-.2 s=1 pop@3; + goldpile x=.7 z=-.2 s=1 pop@4; ! ding@4
+n | But next door, Persia was growing. Bigger and bigger. | set palace:day; cam two; croesus L nervous seesIt; persianking R smug hipsHands; persianking@-1 rise
+n | So he sent gold to Delphi. There, a priestess sat over a crack in the ground, and told the future. | set greece:night; cam two; oracle C dazed sitFloor; + goldpile x=.6 z=.1 s=.6 pop@4; ! poof@-3 x=0 y=.4 z=.4; ! light@-1 x=0 y=1 z=.5
+croesus | Should I attack Persia? | cam close:croesus; croesus C think look=cam
+oracle | If you do, you will destroy a great empire. | cam close:oracle; oracle C stern look=cam; ! bell@-1; ! dark@-1
+n | He was so happy! He gave everyone gold, and marched to war. | set field:day; cam wide; croesus C laugh strut r=sword; + army x=0 z=-1.4 s=1.4; + goldcoinpile x=.6 z=.2 s=.7 pop@6; ! rumble@-1
+n | And he lost. Badly. | set field:storm; cam two; croesus C dazed slump; + bustbroken x=.6 z=-.2 s=.7; ! bolt@2; ! shake@2
+n | Persia took his city, his gold, his crown. Everything. | set palace:night; cam two; persianking L grin point; croesus R sad slump; + goldpile x=.02 z=-.4 s=.9 outL@4
+n | He sent a message back. You lied to me! | set greece:day; cam two; croesus L angry point; oracle R content relaxed; ! shake@-1
+oracle | You did destroy a great empire. Yours. | cam close:oracle; oracle C smug look=cam; ! ding@-1; oracle@-1 wink
+n | The Greeks loved this story. If the answer sounds perfect, ask one more question. | set greece:dusk; cam mid:philosopher; philosopher C content point look=cam; + qm x=.42 y=1.7 z=.2 s=.6 pop@-1
+
+== hk_two_walls | Caesar Was Surrounded On Both Sides. On Purpose.
+why: At Alesia in 52 BC Julius Caesar walled in Vercingetorix's army with about 11 Roman miles of works, then built a second line of about 14 miles facing out against the relief army. It took about a month. Ancient numbers for the Gauls are probably too high. Caesar won, and Vercingetorix gave himself up.
+src: https://en.wikipedia.org/wiki/Battle_of_Alesia
+tags: julius caesar, alesia, vercingetorix, roman army, true story
+music: epic
+thumb: TRAPPED ON PURPOSE @ 0.5
+cast: vercing | am_onyx | skin #f0c9a0; body 62 65 66 192 #3f7a4a; tunic #3f7a4a #d9a63a; belt #5a3a26 #e8b23c; trousers #7a4a2a; cape #8a3a2c #e8b23c; hair long #d98a3a; moustache #d98a3a
+n | Julius Caesar once locked himself between two enemy armies. On purpose. | set castle:day; cam low; caesar C smug hipsHands look=cam; + wall x=-.9 z=-.5 s=1 rise@3; + wall x=.9 z=-.5 s=1 rise@5; ! bang@3; ! bang@5
+n | He was chasing a rebel king. The king ran into a town on top of a hill, with eighty thousand men. | set castle:day; cam wide; vercing C angry point; + army x=0 z=-1.4 s=1.3 rise@-3; ! rumble@-3
+n | Caesar didn't attack. He told his soldiers, build a wall. All the way around. | set rcamp:day; cam all; caesar L stern point; legionary R shock seesIt; centurion BR nervous; + wall x=.1 z=-1.5 s=1.4 rise@9
+n | Eleven miles of wall. Now nobody could get out, and nobody could bring food in. | set castle:day; cam wide; vercing L angry brace; + wall x=.5 z=-.4 s=1.3 rise@2; + soup x=.1 y=1.6 z=.3 s=.6 pop@-3; + cross2 x=.1 y=1.6 z=.34 s=.6 pop@-1
+n | But one rider had escaped. And he came back with a giant army to save his king. | set field:day; cam wide; rider L angry point; + horse x=-.5 z=-.4 s=1; + army x=.3 z=-1.3 s=1.5 rise@8; ! rumble@8; ! shake@-1
+legionary | Uh, sir? They're behind us. | set rcamp:day; cam two; legionary L terror point; caesar R content hipsHands; caesar@-1 smug
+n | So Caesar built a second wall. This time, facing out. | cam low; caesar C stern point; + wall x=-.9 z=-.6 s=1.1; + wall x=.9 z=-.6 s=1.1 rise@4; ! bang@4
+n | Fourteen more miles. With towers, ditches, and hidden spikes. | cam two; centurion L grin point; legionary R tired slump r=shovel; + spikes x=.05 z=.25 s=.9 rise@-1; + siegetower x=0 z=-1.3 s=1 rise@4
+n | Then both armies attacked at once. The Romans fought in the middle, like meat in a sandwich. | cam all; legionary L panic brace r=sword; centurion R angry brace r=sword; caesar B angry point; ! shake@3; + sandwich x=0 y=1.8 z=.3 s=.7 pop@-1
+n | And they won. | cam low; caesar C laugh armsUp; ! flash@2; ! star@2 x=.4 y=1.8 z=.6
+n | The next day, the king rode out, and threw his weapons at Caesar's feet. | set rcamp:dusk; cam two; vercing L sad slump; caesar R stern hipsHands; + longsword x=.05 y=.6 z=.3 s=.7 drop@9; ! clap@9
+n | How do you beat two armies? With two walls. | cam close:caesar; caesar C smug look=cam; caesar@-1 wink; ! ding@-1
+
+== hk_library_cave | A Cigarette Found A Library Hidden For 900 Years
+why: On 25 June 1900 Wang Yuanlu, a caretaker of the Mogao caves at Dunhuang, China, noticed smoke drifting to a crack in a wall. Behind it was a small room with up to 50,000 documents, sealed in the 11th century. It held the Diamond Sutra of 868, the oldest dated printed book. Nobody knows why it was sealed. He sold thousands of pages to Aurel Stein for 130 pounds.
+src: https://en.wikipedia.org/wiki/Mogao_Caves
+tags: dunhuang, mogao caves, silk road, china history, history mystery
+music: curious
+thumb: BEHIND THE WALL @ 2.4
+cast: wang | bm_lewis | skin #e6b88e; body 54 61 68 196 #4a6a8a; robe #4a6a8a #2a3a4a #f3ead6; obi #2a3a4a #b98f5e; hat eboshi #2a3a4a; moustache; wrinkles
+n | A puff of smoke found one of the greatest treasures in the world. | set tomb:fire; cam mid; wang C surprised seesIt; + smokering x=.35 y=1.5 z=.3 s=.8 pop@2; ! ding@-1
+n | In the year nineteen hundred, a poor monk lived in some old caves, in the Chinese desert. | set desert:day; cam two; wang C content relaxed; + tunnel x=.6 z=-.9 s=1.5
+n | One day, somebody was smoking next to a painted wall. And the smoke did something strange. It went into the wall. | set tomb:fire; cam two; wang L suspicious seesIt; peasantc R content relaxed; + smokering x=.1 y=1.6 z=.2 s=.7 outR@-1; wang@-1 shock
+wang | There's something behind it. | cam close:wang; wang C notice look=cam; ! dark@-1
+n | He knocked. It sounded hollow. So he broke it open. | cam two; wang C angry brace r=hammer; + brokenwall x=.55 z=-.5 s=1.2 pop@-1; ! knock@1; ! knock@3; ! smash@-1; ! shake@-1
+n | Behind it was a tiny room. And it was full, from the floor to the ceiling, with books. | cam two; wang L shock armsUp; + scrollpile x=.35 z=-.4 s=1.4 rise@8; + scrollpile x=.75 z=-.8 s=1.4 rise@-1
+n | Fifty thousand of them. Nobody had touched them for nine hundred years. | cam mid:wang; wang C shock seesIt r=scroll2; ! breeze@-1
+n | There were prayers, songs, shopping lists, even a letter to say sorry for getting drunk. | cam mid; scientist C laugh think; + letter x=.4 y=1.3 z=.3 s=.7 pop@-9; ! ding@-1
+n | And the oldest printed book with a date, in the whole world. | cam mid; scientist C shock seesIt; + scroll x=.4 y=1.2 z=.3 s=1 pop@4; ! star@4 x=.4 y=1.4 z=.5
+n | Who closed that room? And why? To save the books from an army? Nobody knows. | set tomb:night; cam two; monk L suspicious brace; + wall x=.7 z=-.6 s=.8 rise@2; + qm x=0 y=1.8 z=.2 s=.6 pop@-1
+n | The monk asked the government for help. They didn't care. So he sold thousands of pages to a British explorer. | set desert:day; cam two; wang L sad shrug; digger R grin hipsHands; + scrollpile x=.05 z=.2 s=.8 outR@-1; + coins x=-.2 y=1.0 z=.4 s=.5 pop@-6
+n | For one hundred and thirty pounds. The best deal in history. | set salon:day; cam mid:digger; digger C laugh hipsHands look=cam; + moneybag x=.42 y=1.2 z=.3 s=.6 pop@4; wang BR shock slump
+
+== hk_sphinx_dream | The Sphinx Made Him A Deal
+why: The Dream Stele stands between the paws of the Great Sphinx. In it Thutmose IV (about 1401 BC) says that as a prince he fell asleep in its shadow and the Sphinx promised him the throne if he cleared the sand. Some historians, such as Selim Hassan, think he was not first in line and used the story to justify taking power; this is debated.
+src: https://en.wikipedia.org/wiki/Dream_Stele
+tags: great sphinx, ancient egypt, thutmose, giza, history mystery
+music: mystery
+thumb: THE SPHINX SPOKE @ 0.5
+n | A prince fell asleep next to the Sphinx. And the Sphinx talked to him. | set giza:day; cam two; eprince L asleep sitFloor; + sphinx x=.5 z=-.7 s=1.3; eprince@9 shock jump
+n | His name was Thutmose. He was out hunting, and it was very hot. | set desert:day; cam two; eprince C tired strut r=bow; eprince@-1 sweat slump; + bigsun x=.6 y=2.3 z=-1 s=.7
+n | Only the Sphinx's head was sticking out of the sand. So he lay down in its shadow. | set giza:day; cam two; eprince L relieved sitFloor; + pharaoh x=.5 z=-.6 s=2; eprince@-3 asleep
+n | And in his dream, the Sphinx made him an offer. | set giza:night; cam two; eprince L surprised seesIt look=R; + sphinx x=.5 z=-.7 s=1.3 bob@0; ! light@4 x=.5 y=1.5 z=0
+sphinxvoice | Dig me out, and I will make you king. | cam low; sphinxvoice offR; eprince L shock armsUp; + sphinx x=.45 z=-.6 s=1.5 shake@0; + crown x=-.1 y=1.9 z=.3 s=.7 pop@-1
+n | He woke up, and ordered everyone to dig. | set giza:day; cam all; eprince L angry point; eworker R tired brace r=shovel; eguard BR tired brace r=shovel; ! shake@-1
+n | And he really did become king! | set palace:day; cam low; eprince C laugh hipsHands; + crown x=0 y=2.0 z=.2 s=.7 drop@4; ! star@-1 x=.4 y=1.8 z=.6
+n | How do we know? He carved the whole story in stone, between the Sphinx's paws. It's still there today. | set giza:day; cam two; eprince L smug point; + tabletclay x=.35 z=-.1 s=1.8 pop@10
+n | But some historians smell something fishy. | set salon:day; cam mid:scientist2; scientist2 C suspicious think look=cam; + fish x=.42 y=1.4 z=.3 s=.7 pop@-1
+n | He may not have been next in line. So how do you explain stealing a throne? | cam two; scientist2 L shrug suspicious; scientist R think notice; + throne x=0 z=-.7 s=1 pop@-1
+n | Easy. The Sphinx told me to. | set giza:dusk; cam close:eprince; eprince C grin look=cam; eprince@-1 wink; ! ding@-1
+
+== hk_lioness | She Painted Her Ships Black And Hunted The King
+why: Jeanne de Clisson's husband Olivier was beheaded in Paris on 2 August 1343. She sold her lands, raised men and attacked French ships for years. Later tradition says that her ships were black with red sails and that she left one or two survivors to tell the king. She escaped, married again and died in 1359. The colourful details are not well documented.
+src: https://en.wikipedia.org/wiki/Jeanne_de_Clisson
+tags: jeanne de clisson, pirates, france, revenge, women in history
+music: epic
+thumb: BLACK SHIPS @ 4.2
+cast: jeanne | bf_emma | skin #f6dcc0; body 49 54 66 200 #7a2430; gown #7a2430 #e8b23c #f7f1e4; belt #3a2820 #e8b23c; cape #23202c #7a2430; hair long #8a3a1c
+cast: frking | bm_fable | skin #f0cda6; body 56 62 68 192 #2f4a9a; tunic #2f4a9a #e8b23c; cape #2f4a9a #e8b23c; fur #f4efe4; hat crown; hair curls #c98a4a
+n | The king killed her husband. So she bought three warships, and became his nightmare. | set shore:night; cam low; jeanne C stern hipsHands look=cam r=sword; + blackship x=.3 z=-1.6 s=1.3 rise@8; ! dark@0; ! bolt@-1
+n | France, thirteen forty three. Jeanne was a rich lady, with a big castle and five children. | set castle:day; cam two; jeanne L happy hug; boy R happy hug
+n | The king thought her husband was a traitor. He invited him to a party. And cut off his head. | set hall:day; cam two; frking L grin point; knight R shock brace; knight@-1 vanish; ! clap@-1; ! dark@-1
+jeanne | I will never forgive this. | cam close:jeanne; jeanne C angry look=cam; ! shake@-1
+n | She sold everything. The castle, the land, the jewels. And she bought ships. | set village:day; cam two; jeanne L stern relaxed l=moneybag; captain R shock seesIt; + deed x=.03 y=1.4 z=.3 s=.7 pop@2; ! ding@2
+n | The story says, she painted them black. And made the sails red as blood. | set shore:dusk; cam mid; jeanne L stern hipsHands; + blackship x=.3 z=-.9 s=1.3 pop@5; ! rumble@-1
+n | For years, she hunted the king's ships. If she caught you, there was no mercy. | set deck:storm; cam two; jeanne L angry brace r=sword; sailor R terror armsUp; ! bolt@4; ! clap@-1
+n | But she always let one man live. | cam mid:sailor; sailor C terror brace look=cam; ! ding@-1
+jeanne | Tell your king who did this. | cam close:jeanne; jeanne C mean look=cam
+n | People called her, the Lioness. | set deck:day; cam low; jeanne C smug hipsHands look=cam; + lion x=.6 z=-.7 s=.9 pop@-1; ! growl@-1
+n | Then the king died. In his bed. She never got him. | set hall:night; cam two; frking C asleep sitFloor; ! bell@2; ! dark@-1
+n | And Jeanne? She was never caught. She fell in love, married an English knight, and moved back to a castle by the sea. | set castle:dusk; cam two; jeanne L happy hug; knight2 R happy hug; + heart x=0 y=1.8 z=.2 s=.6 pop@-1; ! star@-1 x=-.35 y=1.8 z=.5

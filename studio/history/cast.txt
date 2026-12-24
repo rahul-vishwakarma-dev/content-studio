@@ -65,3 +65,29 @@ conquistador | bm_daniel | skin #e6bb92; body 60 63 64 188 #8a3a2c; plate #b9bec
 girl | af_bella | skin #f0c9a0; body 46 52 60 170 #d98a5a; gown #d98a5a #f0e4c8 #f7f1e4; hair braids #6b4226; cheeks; h .82
 boy | am_puck | skin #e6b88e; body 47 51 55 168 #8aa05a; tunic #8aa05a #6b4a36; belt #5a3a26 #b98f5e; hair short #5a3a26; h .82
 soldier | am_michael | skin #f0c9a0; body 58 62 65 188 #6b7a54; coat #6b7a54 #55633f #a8a86a; belt #5a3a26 #e8b23c; hat cap #55633f
+# Second people of a kind, for crowds and pairs
+boyking | am_puck | skin #cf9562; body 45 48 52 166 #cf9562; bare #cf9562; kilt #f7f1e0 #c8322c; collar #c8322c #e8b23c #2a6fb0; hair short #241c22; hat band #f2bd3a #2460b8; liner; h .78
+eguard2 | am_puck | skin #b97f4e; body 58 60 60 188 #b97f4e; bare #b97f4e; kilt #e9dcc0 #c8322c; belt #7a4a2a #e8b23c; collar #2a6fb0 #e8b23c #a83a24; hair short #241c22; liner
+senator2 | bm_daniel | skin #e6b88e; body 59 67 73 186 #f7f1e4; tunic #f7f1e4 #7a2a5a; toga #f7f1e4 #7a2a5a; hair short #5a4a3a; hat laurel #6f9a3a; round
+roman2 | am_echo | skin #d8a476; body 53 57 60 188 #5a7a8a; tunic #5a7a8a #3a4a5a; belt #5a3a26 #e8b23c; hair curls #4a3224
+caesar2 | am_onyx | skin #d8a476; body 60 63 64 190 #b5392c; muscle #c98a3a #e8b23c #8a2a24; cape #7a2a24 #e8b23c; hair curls #3a2820; beard #3a2820
+captain2 | am_onyx | skin #d8a476; body 60 64 66 188 #3f5a6a; tunic #3f5a6a #e8b23c; belt #3a2820 #e8b23c; hat band #e8b23c #7a2a5a; hair short #3a2820; beard #3a2820
+persianking2 | bm_fable | skin #e0b083; body 60 64 68 190 #3f6a54; muscle #c98a3a #e8b23c #3f6a54; cape #3f6a54 #e8b23c; hat crown; hair curls #8a5a34
+inventor2 | am_michael | skin #d8a476; body 53 58 64 188 #d9b04a; robe #d9b04a #7a4a2a #f3ead6; obi #7a4a2a #e8b23c; hat band #7a4a2a #e8b23c; hair short #3a2820; beard #3a2820
+worker2 | am_echo | skin #c98f5f; body 57 61 63 186 #a8885a; tunic #a8885a #6b4a36; belt #3a2820 #b98f5e; hair short #241c22; moustache #241c22
+kojiro2 | am_puck | skin #e6b88e; body 57 61 64 188 #4a5a8a; robe #4a5a8a #23304f #f3ead6; obi #23304f #e8b23c; hair chonmage
+carpenter | am_michael | skin #e6b88e; body 54 58 62 186 #6b7a54; robe #6b7a54 #3f4a30 #f3ead6; obi #3f4a30 #b98f5e; hat band #f4efe4 #f4efe4; hair short #241c22
+minister | bm_daniel | skin #f0cfa0; body 54 60 68 198 #3a5a8a; robe #3a5a8a #23304f #f3ead6; obi #23304f #e8b23c; hat eboshi #23202c; moustache; beard #241c22
+minister2 | bm_lewis | skin #f0cfa0; body 60 68 76 196 #6a3a7a; robe #6a3a7a #3a2044 #f3ead6; obi #3a2044 #e8b23c; hat eboshi #23202c; wrinkles
+painter | bm_daniel | skin #f0cfa0; body 52 57 64 196 #8a8a9a; robe #8a8a9a #4a4a5a #f3ead6; obi #4a4a5a #e8b23c; hair chonmage; beard #6a6a74
+peasantc | am_puck | skin #e6b88e; body 54 59 63 186 #8a7a5a; robe #8a7a5a #5a4a3a #f3ead6; obi #5a4a3a #b98f5e; hat straw #e2c07a; moustache
+oldman | bm_lewis | skin #c98f5f; body 53 59 66 198 #7a8a6a; robe #7a8a6a #4a5a3a #f3ead6; obi #4a5a3a #e8b23c; hat turban #f4efe4 #7a8a6a; beard #eae6dc 1.7; wrinkles
+rider2 | am_onyx | skin #d9a474; body 61 65 68 188 #4a5a3a; robe #4a5a3a #b98f5e #f3ead6; obi #7a2a24 #e8b23c; hat furhat #3a2820 #b5392c; beard #241c22
+elizabethan2 | bm_lewis | skin #f0cda6; body 59 66 70 188 #4a3a2a; coat #4a3a2a #8a6a3a #d9c7a0; ruff #f7f4ec; hair short #d8d4cc; beard #d8d4cc; wrinkles
+conquistador2 | am_puck | skin #e6bb92; body 56 60 62 188 #4a5a3a; plate #b9bec9 #e8b23c; hat norse #b9bec9 #e8b23c; moustache #5a3a26
+eprince3 | am_puck | skin #b5774a; body 55 59 61 186 #2f6fae; tunic #2f6fae #f2bd3a; collar #e8b23c #d8432f #2f9a7a; hat band #d8432f #f2bd3a; hair long #241c22
+gypsy | bf_emma | skin #d8a476; body 49 54 68 200 #7a2a5a; gown #7a2a5a #e8b23c #f7f1e4; sash #e8b23c; hat veil #b5392c #e8b23c; earrings; liner
+soldierm | am_puck | skin #f0c9a0; body 57 61 64 188 #2f4a8a; mail #a7adbb; tabard #2f4a8a #f2bd3a; belt #5a3a26 #e8b23c; hat norse #aeb4c2 #2f4a8a
+tudorking | bm_george | skin #f0cda6; body 63 72 78 192 #7a2430; coat #7a2430 #e8b23c #f7f1e4; ruff #f7f4ec; fur #f4efe4; hat crown; beard #c9742a
+bobby2 | am_michael | skin #f0c9a0; body 56 60 63 190 #23304a; coat #23304a #c3c8d4 #23304a; belt #141c24 #c3c8d4; hat cap #23304a
+sphinxvoice | am_onyx | skin #d8a868; body 60 64 66 190 #d8a868; robe #d8a868 #b98a4a #f3ead6; hat nemes #e8b23c #2a6fb0

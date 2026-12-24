@@ -17,12 +17,12 @@ on:
     branches: ["claude/**"]
     paths: ["channels/oops_ahoy/history/render.json"]
 permissions: { contents: read }
-concurrency: { group: "oops-ahoy-history-${{ github.event_name == 'push' && github.ref || 'main' }}", cancel-in-progress: false }
+concurrency: { group: "oops-ahoy-history-${{ github.event_name == 'push' && github.run_id || 'main' }}", cancel-in-progress: false }
 env: { EGL_PLATFORM: surfaceless, LIBGL_ALWAYS_SOFTWARE: "1", GALLIUM_DRIVER: llvmpipe }
 jobs:
   voice:   # script, voice, sound, pictures and the engine itself
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     outputs: { films: "${{ steps.p.outputs.films }}", mode: "${{ steps.p.outputs.mode }}", jobs: "${{ steps.p.outputs.jobs }}", lanes: "${{ steps.p.outputs.lanes }}" }
     steps:
       - uses: actions/checkout@v4

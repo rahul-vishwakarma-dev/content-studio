@@ -1,1 +1,21 @@
-{"mode":"film","films":["hk_screaming_mummy"],"take":3}
+{
+ "mode": "sheet",
+ "films": [
+  "hk_stone_heist",
+  "hk_space_dagger",
+  "hk_yasuke",
+  "hk_rome_auction",
+  "hk_beast",
+  "hk_musashi_oar",
+  "hk_tut_curse",
+  "hk_haunted_house",
+  "hk_iceman",
+  "hk_47_ronin",
+  "hk_nero_boat",
+  "hk_window_war",
+  "hk_cleopatra_tomb",
+  "hk_ninth_legion",
+  "hk_khutulun"
+ ],
+ "take": 1
+}

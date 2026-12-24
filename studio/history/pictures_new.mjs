@@ -1,5 +1,6 @@
 // History films · the picture props that the older Oops Ahoy films did not have. Same format: [height in heads, grip x, grip y, SVG on 100 x 100]. Prints them as JSON.
 import { p, c, e, r, l, t, g, NS, dot } from "./draw.mjs";
+import { MORE } from "./pictures_more.mjs";
 const INK = "#321D26", GOLD = "#F2C53D", WOOD = "#B9793F", RED = "#D8403A", STEEL = "#D5DCE8", PAP = "#F0DDB0", W = "#FFF8EC", BLUE = "#2F6FB5";
 const ankh = (x, y, s, k) => g(`translate(${x} ${y}) scale(${s})`, `<ellipse cx="0" cy="-10" rx="7" ry="10" fill="none" stroke="${k}" stroke-width="5"/>` + l("M0 0V24M-11 5H11", 5, k));
 const eye = (k) => l("M8 48C26 24 66 22 92 44", 8, k) + l("M8 50C30 66 68 66 90 48", 6, k) + c(50, 46, 12, k, NS) + l("M44 62L38 88M62 62C66 80 76 88 86 78", 7, k) + l("M12 28C34 10 68 10 92 26", 7, k);
@@ -76,4 +77,4 @@ export const NEW = {
   goldcoinpile: [1.0, 50, 96, [[20, 84], [50, 84], [80, 84], [35, 66], [65, 66], [50, 48]].map(([x, y]) => e(x, y, 17, 11, GOLD) + e(x, y, 9, 5, "#FFE48A", 0, NS)).join("")], tax: [.9, 50, 60, r(8, 14, 84, 76, W, 3) + t(50, 56, 34, "TAX", RED) + l("M22 72H78", 4)], swordstone: [2.0, 50, 98, p("M50 2L55 10V56H45V10Z", STEEL) + p("M12 98C8 70 30 54 50 56C72 54 92 70 88 98Z", "#9A98A0")],
   helmetgreek: [.95, 50, 96, p("M20 96V44C20 14 80 14 80 44V96L58 84V56H70V46H54V84L46 84V46H30V56H42V84Z", "#C98A3A") + p("M50 20C30 -6 80 -14 98 40C88 26 72 14 50 20Z", RED)], tabletclay: [1.0, 50, 60, r(10, 6, 80, 88, "#C99A66", 14) + [20, 34, 48, 62, 76].map((y, i) => l(`M22 ${y}l8 -4M${36 + i} ${y}l8 3M52 ${y}l8 -4M${66 - i} ${y}l8 3`, 4, "#7A5030")).join("")],
 };
-if (process.argv[1]?.endsWith("pictures_new.mjs")) console.log(JSON.stringify(NEW));
+if (process.argv[1]?.endsWith("pictures_new.mjs")) console.log(JSON.stringify({ ...NEW, ...MORE }));
