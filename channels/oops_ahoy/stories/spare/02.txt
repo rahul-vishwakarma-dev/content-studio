@@ -1,0 +1,444 @@
+# batch 2: more beliefs of the sea
+
+== oa_rename | He Renamed His Boat. The Sea Noticed.
+why: Renaming a boat was bad luck. The sea god was said to keep a ledger of every ship's name, so the old name had to be removed in a ceremony first.
+src: https://nmmc.co.uk/?p=12754 https://en.wikipedia.org/wiki/Sailors%27_superstitions
+tags: renaming a boat, poseidon, sailors, superstition
+n | He changed his boat's name, and a sea god came to complain. | cam two; hr day; captain R holdUp proud r=signnew; captain@-3 startle shock; neptune L rise furious; neptune@-1 hips furious
+n | Sailors said the god of the sea keeps a big book. | cam mid:neptune; hr gloom; neptune C both proud r=book
+n | In it is the name of every ship on the water. | cam wide; neptune C both proud r=book
+n | So if you change the name, you're trying to trick him. | cam close:neptune; hr day; neptune C hips angry
+n | The captain says he's sorry. | cam two; captain R kneel sad; neptune L hips angry
+n | First, he must erase the old name. | cam mid:captain; captain C scrub tired r=signold; captain@-1 holdUp happy r=blanksign
+n | Then he must pour good wine into the sea. | cam two; captain R offerL sad r=wine; neptune L idle curious
+n | Neptune likes this part. | cam mid:neptune; neptune C hold grin r=wine; ! spark:neptune
+n | He opens the book. He takes his pen. | cam two; captain R idle happy; neptune L both proud r=book l=quill
+neptune | So. The new name? | cam close:neptune; neptune C both curious r=book
+captain | Kevin. | cam close:captain; gap .3; captain C hips proud r=signnew
+n | Neptune thinks about it for a long time. | cam two; captain R idle happy; neptune L think flat
+n | Then he sinks the boat. | cam wide+out; hr storm; gap .4; neptune C bothUp furious r=trident; captain R panic scream; ! bolt@-1
+
+== oa_wind_knots | He Bought The Wind In A Rope
+why: Sailors bought ropes with three knots from Finnish wizards. The first knot held a mild wind, the second a strong wind, the third a gale.
+src: https://en.wikipedia.org/wiki/Sailors%27_superstitions
+tags: wind knots, witches, finland, sailors
+n | He bought a rope with a storm inside. Guess what he did. | cam two; hr day; witch L offerR sly r=rope3; captain R jump grin; captain@-3 offerL grin r=rope3
+n | Sailors really did pay wizards for ropes like this. | cam mid:witch; witch C holdUp proud r=rope3; witch@-2 hold grin r=moneybag
+n | Three knots, three winds. | cam deck; - ; witch BL idle sly; + rope3 z=0 s=2.4 y=.35 bob
+n | Open the first knot, and you get a gentle breeze. | cam two; - ; hr calm; captain R both happy r=rope3; sailor L idle curious; ! breeze@-1; captain@-1 hips happy r=rope1
+n | Open the second, and you get a strong wind. | cam two; captain R both proud r=rope1; sailor L jump grin; ! wind@-2
+n | The third knot? Never, ever touch it. | cam mid:witch; hr gloom; witch C finger scared; ! bolt@-1
+n | The ship is flying. Everyone is happy. | cam wide; hr day; ! wind; captain C pointL grin; sailor L jump grin
+n | But the captain has one knot left. And he paid for it. | cam mid:captain; captain C both sly r=rope1
+sailor | Don't. | cam close:sailor; gap .3; sailor C freeze scared
+n | He opens it. | cam close:captain; gap .35; captain C both happy r=rope1; captain@-1 both curious r=rope0
+n | Nothing happens. | cam two; gap .7; captain R shrug curious r=rope0; sailor L freeze scared
+n | Oh. There it is. | cam mast; hr storm; gap .7; captain MAST cling scream; sailor BL panic scream; ! bolt@-1
+
+== oa_imp | If You Can See Him, You're Sinking
+why: The Klabautermann is a helpful ship's spirit of the Baltic and North Sea. He is invisible, and only the crew of a doomed ship ever sees him.
+src: https://en.wikipedia.org/wiki/Klabautermann https://en.wikipedia.org/wiki/Sailors%27_superstitions
+tags: klabautermann, ship spirit, folklore, sailors
+n | This tiny man fixes your ship. But if you see him, run. | cam two; hr day; imp L punchR happy r=hammer; captain R idle curious; captain@-1 panic scream
+n | German sailors called him the Klabautermann. | cam mid:imp; imp C hips proud r=hammer
+n | He lives on the ship, and nobody can see him. | cam mid:imp; imp C dance grin; ! poof:0@-1; imp@-1 flyL happy
+n | At night he works. He fixes holes. He finds lost tools. | cam deck; hr night; imp B punchR happy r=hammer; + crate z=.35 s=.9
+n | So every morning, the crew finds everything perfect. | cam two; - ; hr dawn; captain R clap grin; sailor L jump grin; ! spark
+n | They leave him a little gift. | cam deck; captain BR idle happy; + bun z=0 s=1.6; + soup z=.35 s=1.2
+n | But there's one terrible rule. | cam mid:old; - ; hr gloom; old C finger scared
+n | You only see him when your ship is about to sink. | cam two; hr day; old L finger scared; captain R shiver scared; ! bolt@-1
+n | One day, the captain feels a tap on his leg. | cam mid:captain; captain C hips happy; captain@-3 lookDown curious
+imp | Hello! | cam mid:imp+fast; gap .35; imp C wave grin
+n | They stare at each other. | cam two; gap .3; imp L wave grin; captain R freeze shock
+imp | So. Can you swim? | cam mid:imp; gap .4; imp C shrug smirk; hr storm
+
+== oa_rats | When The Rats Leave, You Should Too
+why: Rats were thought to sense disaster, so rats leaving a ship meant it was going to sink.
+src: https://www.ybw.com/features/sailing-superstitions-13-things-never-done-at-sea-43670
+tags: rats, sinking ship, sailors, omen
+n | The rats are leaving his ship. That's not good news. | cam two; hr day; bg harbour; captain R pointDown happy; sailor L freeze shock; + rat x=1.7 z=.3 s=1 walkL@0; + rat x=1.65 z=-.1 s=1 walkL@2; + bag x=1.68 z=-.18 s=.25 walkL@2
+n | Sailors believed rats know when a ship will sink. | cam deck; - ; sailor B freeze scared; + rat z=0 s=1.9 hop; + excl z=0 y=.65 s=.7 pop@2
+n | If they leave, you leave. | cam two; - ; bg none; sailor L pointL scared; captain R lookL flat
+n | But the captain is delighted. | cam mid:captain; captain C dance grin
+captain | Finally! No more rats! | cam mid:captain; captain bothUp grin
+n | Next, the cat leaves. | cam two; captain R idle happy; sailor L lookDown shock; + gingercat x=1.6 z=0 s=1.2 walkL@1
+n | Then the cook. With all the food. | cam two; - ; captain R idle curious; cook C both happy r=roast; cook@-3 >offL both happy r=roast
+n | The captain is not worried. More space for him! | cam mid:captain; captain C hips proud
+n | Then he hears a small sound. | cam close:captain; gap .3; captain C lookDown curious; ! plop@-1
+n | Water. | cam deck; gap .5; captain B freeze shock; + splash z=0 s=1.5 pop@0; + splash z=.4 s=1 pop@0
+n | The rats are on the beach, enjoying the show. | cam two; - ; hr dawn; bg island; + rat x=1.6 z=.42 s=1.4 hop; + rat x=1.6 z=0 s=1.4 hop@1; + rat x=1.6 z=-.42 s=1.4 hop@2; + umbrella x=1.2 z=.1 s=1.5; mate offL idle happy
+n | One of them saved him a seat. | + sleepbag x=1.75 z=0 s=.6; mate@-1 idle happy; captain BR idle sad on=seaweed
+
+== oa_loaf | He Turned The Bread Over. Ship Sunk.
+why: Turning a cut loaf upside down was unlucky: the loaf stood for a ship, and the ship would turn over too.
+src: https://www.maritimemuseum.co.nz/collections/top-20-sailing-superstitions
+tags: bread, superstition, sailors, ship
+n | He put the bread upside down, and the whole table screamed. | cam all; hr day; sailor C hold happy r=breadflip; captain R panic scream; cook L panic scream; sailor@-1 freeze curious r=breadflip
+n | Look at it. It's shaped like a boat. | cam deck; sailor B idle curious; + breadflip z=0 s=2.4 bob
+n | Turn the loaf over, and a ship at sea turns over too. | cam deck; - ; sailor B idle shock; + bigship z=0 y=.05 s=.28 tip@-3; ! splash:0@-1
+n | The sailor laughs. It's just bread! | cam mid:sailor; - ; sailor C laugh grin
+n | He flips it up. He flips it down. | cam close:sailor; sailor C holdUp happy r=bread; sailor@-2 holdUp grin r=breadflip
+n | Outside, something strange is happening. | cam mid:captain; captain C lookR shock
+n | Bread up. Ship up. | cam wide; captain C idle curious; sailor L holdUp happy r=bread
+n | Bread down. | cam wide; hr storm; gap .3; captain C panic scream; sailor L holdUp grin r=breadflip; + sinking x=-9 z=4 y=0 s=2 rise@0; ! shake@0
+captain | Give me the bread! | cam two+fast; hr day; captain R scold furious; sailor L hold scared r=breadflip
+n | There's only one safe thing to do. | cam mid:captain; captain C both sly r=bread
+n | He ate it. | gap .3; captain eat grin r=bread; captain@-1 hips proud
+n | The ship is safe. But it's a little shorter now. | cam wide; hr dawn; gap .4; captain C laugh grin; sailor L shrug curious
+
+== oa_tea_knife | Never Stir Your Tea With This
+why: Stirring tea with a knife or fork was said to stir up bad luck and trouble.
+src: https://www.maritimemuseum.co.nz/collections/top-20-sailing-superstitions https://nmmc.co.uk/?p=12754
+tags: tea, knife, stir up strife, sailors
+n | He stirred his tea with a knife, and the sea started to spin. | cam two; hr day; sailor L stir happy r=knife l=cup; captain R idle happy; captain@6 freeze shock; ! shake@-1
+n | On a ship, a knife in your tea meant trouble. | cam close:sailor; sailor C stir curious r=knife l=cup; ! bolt@-1; hr gloom
+n | You stir the cup, and you stir up a storm. | cam wide; hr storm; sailor L stir curious r=knife l=cup; captain R panic scream
+n | So the captain shouts, use a spoon! | cam two; captain R holdUp furious r=spoon; sailor L freeze scared r=knife l=cup
+n | But there is only one spoon. | cam mid:cook; hr day; cook C hold proud r=spoon
+n | And it belongs to the cook. | cook hips smirk r=spoon
+n | He tries his finger. | cam mid:sailor; sailor C stir curious l=cup; sailor@-1 startle ouch
+n | He tries a fork. The storm comes back. | cam two; hr storm; sailor L stir scared r=fork l=cup; captain R panic scream; ! bolt@-1
+n | He tries drinking it without sugar. | cam close:sailor; hr day; sailor C hold curious r=cup; sailor@-2 freeze ouch r=cup
+n | That's worse. | sailor hold sad r=cup; gap .4
+n | So he takes the knife again. | cam mid:sailor; gap .3; sailor C stir sly r=knife l=cup
+n | Best tea of his life. Worst weather. | cam all; hr storm; sailor C hold grin r=cup; captain R cling scream MAST; cook L panic scream; ! bolt@-1
+
+== oa_flatfeet | They Checked His Feet Before Sailing
+why: Flat footed people were thought unlucky, and sailors avoided meeting one before boarding.
+src: https://www.maritimemuseum.co.nz/collections/top-20-sailing-superstitions https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: flat feet, sailors, superstition, funny
+n | He lost his job because of his feet. | cam two; hr day; bg harbour; sailor L idle happy; captain R pointDown furious; sailor@-1 lookDown shock
+n | Flat feet, sailors said, were very bad luck. | cam deck; sailor B lookDown sad; + footprint z=.2 s=1.6; + nope z=.2 y=.1 s=1.2 pop@-1
+n | If you met a man with flat feet before a trip, your trip was doomed. | cam mid:captain; - ; captain C shiver scared; + sinking x=-9 z=0 y=.4 s=1.4 rise@-1
+n | So the captain checks everybody. | cam all; - ; captain C kneel angry; mate L idle happy; cook R idle happy
+n | A nice curved foot? Welcome aboard! | cam deck; bg harbour; captain BR clap grin; + arched z=.1 s=1.8; + tick z=-.2 y=.4 s=1 pop@-1
+n | A flat one? Go home. | cam two; - ; captain R pointL furious; sailor L slump sad
+n | The sailor walks away. It rains. | cam mid:sailor; hr storm; sailor C slump sad
+n | He sits and watches the ship leave. | cam two; hr gloom; sailor FL slump sad; + bigship x=-14 y=0 z=-1 s=1.4 walkR
+n | Then he sees the captain's footprints. | cam deck; - ; hr day; sailor B lookDown curious; + footprint z=.28 s=1.2; + footprint z=-.02 y=.05 s=1.2; + footprint z=-.32 y=.1 s=1.2
+n | Flat. Completely flat. | cam close:sailor+fast; gap .3; sailor C freeze shock; sailor@-1 hips sly
+n | The ship came back very quickly. | cam wide+out; hr red; captain C panic scream
+n | It has a new captain now. | cam two; hr dawn; gap .3; sailor L hips proud on=crown; captain R slump sad wear=nohat
+
+== oa_coin | Why There's Money Under The Mast
+why: Shipbuilders put a coin under the mast for luck. The custom is still kept by many yards and navies.
+src: https://en.wikipedia.org/wiki/Mast_stepping https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: mast stepping, coin, shipbuilding, luck
+n | There's a coin hidden under this mast. Never take it. | cam mid:old; hr day; old C pointUp scared r=coin; old@-3 finger scared
+n | When a ship was built, they put a coin under the mast. For luck. | cam deck; old B kneel happy; + coin z=0 s=2.2 drop@6; ! spark
+n | Some say it pays for the crew's last trip, if the ship goes down. | cam two; - ; hr night; ghost L float sad; davy R offerL sly r=coin
+n | Builders still do it today. Even the navy. | cam mid:mate; hr day; mate C salute proud r=coin
+n | But the sailor needs money for lunch. | cam mid:sailor; sailor C shrug sad; sailor@-1 think sly
+n | He digs. He pulls. He gets it! | cam two; sailor L tug angry; sailor@-2 holdUp grin r=coin; captain R sleep asleep over=zzz
+n | One coin. He's rich! | cam close:sailor; sailor C hold grin r=coin; ! spark
+n | Then he hears a crack. | cam sky; gap .4; sailor L lookUp shock r=coin; captain R lookUp shock; ! knock@-1
+n | The mast falls that way. | cam all; sailor C panic scream r=coin; captain R flyR scream; ! shake@-1
+n | He puts the coin back. Quickly. | cam deck; sailor B kneel scared; + coin z=0 s=1.6 pop@4
+n | Nobody saw anything. | cam mid:sailor; gap .3; sailor C lookL whistling
+n | Except the captain. | cam two; gap .4; sailor L whistling hips; captain R hips furious on=bump; sailor@-1 freeze shock
+
+== oa_wine_deck | He Poured Good Wine On The Floor
+why: Pouring wine on the deck brought luck on a long voyage. It was an offering to the gods.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: wine, gods, sailors, voyage
+n | He poured his best wine on the floor, and everyone clapped. | cam all; hr day; captain C pointDown proud r=wine; sailor L clap grin; cook R clap grin; ! splash:0@4
+n | It was a gift for the gods. | cam mid:neptune; hr gloom; neptune C hold grin r=glass; ! spark
+n | A little wine on the deck, and the long trip would go well. | cam wide; hr day; captain C idle happy
+n | So the captain pours one glass. | cam mid:captain; captain C hold proud r=glass; ! plop@-1
+n | The sea goes smooth. | cam two; hr calm; captain R hips proud; sailor L idle curious; ! spark
+n | He pours another. Dolphins come! | cam two; - ; captain R hold grin r=wine; sailor L jump grin; + dolphin x=-7.5 y=1.0 z=.7 s=1.5 hop; + dolphin x=-7.6 y=.8 z=-.8 s=1.5 hop@2
+n | He pours the whole barrel. | cam two; - ; captain R bothUp grin r=wine l=wine; sailor L freeze shock; ! splash:0@-1
+n | And now Neptune is a bit too happy. | cam mid:neptune; hr day; neptune C dance grin r=wine l=glass
+n | He sings. He dances. | cam all; neptune C dance grin r=wine; captain R idle shock; sailor L idle shock; ! tune
+n | He falls asleep. On the ship. | cam all; neptune C faint asleep; captain R startle shock; sailor L startle shock; ! shake@2
+n | The ship can't move now. | cam wide; hr red; neptune C sleep asleep over=zzz; captain R hips angry
+n | Next time, one glass. | cam mid:captain; hr dawn; gap .4; captain C holdUp tired r=glass
+
+== oa_stones | Don't Throw That Stone In The Sea
+why: Throwing stones into the sea was disrespectful, and was said to bring storms and big waves.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions https://www.thecollector.com/nautical-superstitions/
+tags: throwing stones, sea, storm, superstition
+n | He threw one small stone in the sea. The sea threw it back. | cam two; hr day; sailor L throwL happy; captain R idle flat; + stone x=1.5 z=-1.9 y=1.3 s=1 inR@-3; sailor@-1 startle shock
+n | For sailors, throwing stones into the water was very rude. | cam mid:captain; - ; captain C finger angry
+n | You make a small splash. The sea makes a big one. | cam wide; hr gloom; captain C pointL scared; + wave x=-5 z=5 y=0 s=2.2 rise@-3
+n | The sailor thinks this is fun. | cam mid:sailor; - ; hr day; sailor C hold grin r=stone
+n | He throws a bigger stone. | cam two; sailor L throwL grin; captain R facepalm tired
+n | A bigger stone comes back. | cam two; sailor L idle happy; captain R idle flat; + stone x=1.5 z=-.3 y=1.2 s=2.6 inR@0; ! bang@-1; sailor@-1 faintL ouch on=stars
+n | So he finds the biggest stone he can. | cam mid:sailor; - ; sailor C bothUp angry r=stone on=bandage
+captain | Sailor. Please. No. | cam close:captain; captain C pray scared
+n | He throws it. | cam two+fast; gap .3; sailor L throwL furious on=bandage; captain R panic scream; ! splash:.5@-1
+n | Silence. | cam two; gap .8; sailor L hips curious on=bandage; captain R shiver scared
+n | Then an island goes up. | cam sky; gap .4; hr storm; sailor L lookUp shock on=bandage; captain R lookUp shock; + island x=-3 z=0 y=2.6 s=.9 bob
+n | They live there now. | cam two; - ; hr dawn; gap .5; bg island; sailor L hips happy; captain R hips furious; + rocks x=-2.5 z=1.2 s=.6
+
+== oa_priest | Why No Captain Wanted A Priest
+why: Priests on board were unlucky. They wore black, and they led funerals.
+src: https://www.ybw.com/features/sailing-superstitions-13-things-never-done-at-sea-43670 https://nmmc.co.uk/?p=12754
+tags: priest, sailors, jonah, superstition
+n | A kind priest steps aboard, and the crew starts to cry. | cam all; hr day; bg harbour; priest C wave happy r=book; captain R panic scream; sailor L panic scream
+n | He wears black. And his other job is funerals. | cam mid:priest; priest C hold happy r=book; + tombstone x=-1 z=.8 s=1.6 rise@-1
+n | So for sailors, a priest on board meant somebody would need one. | cam two; - ; bg none; hr gloom; sailor L shiver scared; captain R shiver scared; ! bolt@-1
+n | They called people like that a Jonah. A bad luck passenger. | cam mid:old; hr day; old C finger scared
+n | The priest only wants to help. | cam mid:priest; priest C shrug sad
+n | He blesses the ship. The sail falls down. | cam two; priest L bothUp happy r=cross; captain R idle happy; captain@-1 crouch ouch; ! thud@-1
+n | He blesses the soup. The cook gets sick. | cam two; priest L holdUp happy r=cross; cook R both happy r=soup; cook@-1 faint ouch
+n | He blesses the sailor. | cam two; priest L holdUp happy r=cross; sailor R freeze scared
+sailor | No thank you! | cam mid:sailor+fast; sailor C flyR scream; ! splash:sailor@-1
+n | But then a real storm comes. | cam all; hr storm; priest C idle curious r=book; captain R panic scream; cook L panic scream; ! bolt@-1
+n | And suddenly, everyone is very religious. | cam all; priest C holdUp proud r=cross on=halo; captain R kneel scared; cook L kneel scared; sailor BL kneel scared on=seaweed
+n | He's allowed to stay. In a pink coat. | cam mid:priest; hr dawn; gap .4; priest C hips proud on=bonnet r=flowers
+
+== oa_flowers | The Worst Gift You Can Give A Sailor
+why: Flowers on board were unlucky, because they could be made into a funeral wreath.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: flowers, love story, sailors, superstition
+n | She gave him flowers. He threw them at a shark. | cam two; hr day; bg harbour; lady L offerR happy r=flowers; captain R idle happy; captain@4 throwR scream; lady@-1 freeze shock
+n | He loves her. But flowers on a ship mean death. | cam mid:captain; captain C shiver scared over=heart; + wreath x=-1 z=.8 y=.5 s=2.2 pop@-1
+n | Sailors said flowers on board would soon be used for a funeral. | cam two; - ; hr gloom; ghost L float sad r=flowers; priest R both sad r=book
+n | She doesn't know that. | cam mid:lady; hr day; bg harbour; lady C hips angry
+n | So she brings more flowers. | cam two; lady L offerR happy r=flowers; captain R freeze scared
+n | He throws them away too. | captain throwR scream; lady@-1 slump sad; lady@2 freeze shock r=0
+n | Her heart is broken. | cam close:lady; lady C slump sad over=brokenheart
+n | So he learns to say it another way. | cam mid:captain; captain C think curious; captain@-1 pointUp grin
+n | He gives her a fish. | cam two; gap .3; captain R offerL happy r=orangefish; lady L idle curious
+n | She looks at the fish. She looks at him. | cam close:lady; gap .3; lady C lookDown flat; lady@-2 lookR flat
+n | And she puts it in a vase. | cam two; gap .3; lady L hold grin r=orangefish; captain R jump grin; + bucket x=1.6 z=.3 s=1
+n | It smells terrible. They're very happy. | cam all; hr dawn; bg none; lady L idle happy over=heart; captain R idle happy over=heart; + bucket x=1.6 z=0 s=1; + orangefish x=1.5 z=0 y=.55 s=1.1 r=-70 bob
+
+== oa_swallow | Why Sailors Loved This Little Bird
+why: Swallows always find their way home, and seeing one meant land was near. That is why sailors had them tattooed.
+src: https://nmmc.co.uk/?p=12754 https://en.wikipedia.org/wiki/Swallow_tattoo
+tags: swallow tattoo, sailors, birds, home
+n | He's been lost for forty days. Then this tiny bird saves him. | cam mid:sailor; hr day; sailor C slump sad; sailor@-3 jump grin; + swallow x=1.4 z=-.4 y=1.5 s=1.3 inR@-3 bob
+n | It's a swallow. | cam close:sailor; - ; sailor C idle happy; + swallow x=1.3 z=-.32 y=1.2 s=1.0 bob
+n | Swallows stay close to land. So if you see one, home is near. | cam two; - ; captain R pointUp grin; sailor L jump grin; + swallow x=1.2 z=0 y=1.9 s=1.2 circle; ! spark
+n | And every year, they find their way back. | cam wide; - ; captain C idle happy; + swallow x=8 z=3 y=4 s=4 flyby
+n | That's why sailors got them as tattoos. A promise to come home. | cam mid:mate; - ; mate C hips proud; + swallow x=1.7 z=.0 y=.55 s=.6 pop@7
+n | So the captain follows the bird. | cam mid:captain; - ; hr day; captain C pointL proud; + swallow x=1.4 z=.5 y=1.6 s=1 bob; + wheel x=1.6 z=-.1 y=.3 s=.7
+n | Left. Right. Left again. | cam two; - ; captain R pointL happy; sailor L pointL happy; captain@1 pointR happy; sailor@1 pointR happy; captain@2 pointL curious; sailor@2 pointL curious
+n | Three days later, they arrive. | cam all; hr dawn; captain C bothUp grin; sailor L jump grin; cook R jump grin
+n | It's a very nice home. | cam two; bg island; gap .3; captain R hips curious; sailor L idle curious
+n | For a swallow. | cam mid:captain; gap .4; captain C freeze flat; + swallow x=1.3 z=.42 y=1.5 s=1 bob; + swallow x=1.3 z=-.42 y=1.6 s=1 flip bob; + egg x=1.6 z=.1 y=.1 s=1
+n | At least the bird is happy. | cam wide+out; - ; hr red; captain C facepalm tired; sailor L shrug smirk
+
+== oa_dolphin | If Dolphins Follow You, Smile
+why: Dolphins swimming with a ship were a sign of good luck and protection.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: dolphins, good luck, sharks, sailors
+n | A fin is coming at the ship. Now guess, dolphin or shark? | cam two; hr day; sailor L freeze scared; captain R freeze scared; + fin x=-7.4 z=0 y=1.05 s=1.2 swim; + q x=1.5 z=0 y=1.5 s=1 pop@-1
+n | If it's a dolphin, you're lucky. | cam mid:sailor; - ; sailor C jump grin; + dolphin x=-7.4 y=1.2 z=.5 s=1.8 hop; ! spark
+n | Sailors said dolphins protect a ship and bring it home. | cam wide; - ; sailor C wave happy; + dolphin x=10 y=-.8 z=5 s=3.4 hop; + dolphin x=8 y=-.8 z=6.5 s=3 hop@4
+n | If it's a shark, someone will die. | cam mid:captain; - ; hr gloom; captain C shiver scared; ! bolt@-1; + shark x=-7.4 z=.8 y=.6 s=1.6 rise@3
+n | So the crew looks closer. | cam two; - ; hr day; captain R holdUp curious r=spyglass; sailor L leanL curious
+n | The fin comes near. Nearer. | cam mid:captain; captain C freeze scared; + fin x=-7.2 z=.9 y=1.05 s=1.2 near
+n | It jumps on the ship! | cam all+fast; captain R panic scream; cook L panic scream; ! shake@-1; ! splash:0@1
+n | It's the sailor. | cam mid:sailor; - ; gap .3; sailor C hips grin on=fin
+n | He thought it would be funny. | sailor laugh grin on=fin
+n | The captain is not laughing. | cam close:captain; gap .3; captain C hips furious
+n | The dolphins are. | cam two; captain R hips furious; + dolphin x=-7.4 z=.6 y=1.2 s=1.6 hop; + dolphin x=-7.4 z=-.5 y=1.1 s=1.6 hop@1
+n | And now the sailor swims home. | cam wide; - ; hr dawn; gap .3; captain C hips proud; + fin x=12 z=6 y=-1 s=2.4 swim; ! splash@-1
+
+== oa_shark | A Shark Is Following Your Ship. Uh Oh.
+why: A shark that kept following a ship was a sign that somebody on board would soon die.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions https://nmmc.co.uk/?p=12754
+tags: shark, omen, sailors, superstition
+n | A shark followed this ship for a week. The crew picked who would die. | cam all; hr day; captain R pointL scared; cook L pointR scared; sailor C freeze scared; + fin x=-7.4 z=.6 y=1.05 s=1.2 swim
+n | Sailors believed a shark can smell death. | cam deck; - ; hr gloom; sailor B shiver scared; + shark z=0 s=1.0 rise@3; ! bolt@-1
+n | If it stays behind your ship, somebody will not wake up. | cam mid:old; - ; old C finger scared; old@-3 faint asleep
+n | So who is it? | cam all; hr day; captain C lookL curious; sailor L lookR scared; cook R lookL scared
+n | The old man coughs. Everybody looks at him. | cam two; old L sneeze ouch; captain R freeze shock; sailor offR idle flat; captain@-3 leanL curious
+old | I'm fine! | cam mid:old; old C hips furious
+n | They measure him anyway. | cam two; old L hips angry; sailor R scrub sly r=rope0
+n | On the seventh night, the shark comes close. | cam mast; hr night; captain BR freeze scared; sailor BL freeze scared; + shark x=-1.2 z=0 y=0 s=1.0 rise@-1; ! shake@-1
+n | It opens its mouth. | cam close:captain; - ; gap .3; captain C shiver scream
+n | And the cook throws it a sausage. | cam two; cook L throwR happy; + shark x=.6 z=-.6 y=0 s=.9
+n | He's been feeding it all week. | cam mid:cook; - ; hr day; cook C shrug grin; + drumstick x=1.5 z=.5 y=.6 s=1
+n | Its name is Susan. | cam two; hr dawn; gap .4; cook L clap grin; + shark x=1.2 z=-.55 y=0 s=.8 bob; + heart x=1.3 z=-.55 y=1.0 s=.9 pop@-1
+
+== oa_elmo | The Blue Fire That Doesn't Burn
+why: St. Elmo's fire is a real blue glow on masts in stormy air. It could be a good sign, but if it glowed around one man's head, he would die within a day.
+src: https://nmmc.co.uk/?p=12754 https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: st elmo's fire, storm, science, sailors
+n | His head is on fire. And it doesn't hurt at all. | cam mid:sailor; hr storm; sailor C idle happy on=elmo; sailor@-1 shrug grin on=elmo
+n | This blue light is real. It's called Saint Elmo's fire. | cam mast; captain BR pointUp shock; sailor BL lookUp shock; + elmo x=-.75 z=0 y=2.0 s=2.4 bob
+n | In a storm, electricity makes the mast glow. | cam mast; + elmo x=-.75 z=.0 y=2.9 s=1.6 bob; ! bolt@3
+n | Most sailors loved it. Their saint was watching. | cam two; - ; captain R pray happy; cook L pray happy; + elmo x=-.6 z=0 y=1.75 s=1.4 bob; ! spark
+n | But if it shines on your head... | cam close:sailor; - ; gap .3; sailor C idle happy on=elmo; sailor@-1 idle curious on=elmo
+n | You'll be dead by tomorrow. | cam two; old L finger scared; sailor R freeze shock on=elmo; ! bolt@-1
+n | He blows on it. He hits it. It stays. | cam mid:sailor; sailor C panic scream on=elmo; sailor@4 facepalm ouch on=elmo
+n | So he says goodbye to everyone. | cam all; sailor C wave sad on=elmo; captain R slump sad; cook L slump sad
+n | He gives away his money. | cam two; sailor L offerR sad r=moneybag on=elmo; captain R idle curious; captain@-1 hold grin r=moneybag; sailor@-1 slump sad r=0 on=elmo
+n | Morning comes. | cam mid:sailor; hr dawn; gap .5; sailor C sleep asleep
+n | He's alive! | sailor jump grin; ! spark
+n | He'd like his money back. | cam two; gap .3; sailor L offerR happy; captain R lookR whistling
+
+== oa_pig_tattoo | Why Sailors Tattooed A Pig On Their Foot
+why: Sailors tattooed a pig and a rooster on their feet against drowning. Pigs and hens travelled in wooden crates, and the crates often floated ashore after a wreck.
+src: https://nmmc.co.uk/?p=12754 https://en.wikipedia.org/wiki/Sailors%27_superstitions
+tags: pig and rooster tattoo, sailors, tattoo meaning, history
+n | He has a pig on his foot, so he can never drown. | cam mid:sailor; hr day; sailor C hips proud; + pigtattoo x=1.7 z=0 y=.25 s=1.2 pop@2; ! splash@-1
+n | Sailors really did this. A pig on one foot, a rooster on the other. | cam deck; - ; sailor B hips proud; + pigtattoo z=.28 s=1.3 pop@6; + cocktattoo z=-.28 s=1.3 pop@-2
+n | But why? Pigs can't swim. | cam mid:pig; - ; captain R think curious over=q; sailor L shrug curious
+n | On ships, pigs and hens lived in wooden boxes. | cam deck; captain BR idle flat; + crate z=.3 s=1; + pig z=.3 y=.4 s=.8; + crate z=-.35 s=1; + rooster z=-.35 y=.4 s=.8
+n | When a ship sank, the boxes floated. | cam wide; - ; hr storm; captain C panic scream; + crate x=11 z=6 y=-1 s=3 bob; + pig x=11 z=6 y=.2 s=2.4 bob; ! splash
+n | So on the beach, people found a wreck, and one very calm pig. | cam two; - ; hr dawn; bg island; mate L startle shock; + crate x=1.5 z=-.5 s=1.1; + pig x=1.55 z=-.5 y=.48 s=1 
+n | The sailor wants the same luck. | cam mid:sailor; - ; bg none; hr day; sailor C jump grin; + pigtattoo x=1.7 z=-.35 y=.1 s=.8
+n | His ship sinks. He isn't worried. | cam wide; - ; hr storm; sailor C hips proud; captain R panic scream; ! bolt@2
+n | He jumps in. | cam two; gap .3; sailor L flyL happy; captain R panic scream; ! splash@-1
+n | And he sinks like a stone. | cam mid:sailor; hr night; sailor C sink shock
+n | The tattoo artist drew a cow. | cam two; hr dawn; gap .5; old L shrug curious r=needle; sailor R hips furious on=seaweed; + pig x=1.6 z=-.05 y=.1 s=.5
+
+== oa_holdfast | Two Words On His Hands Save His Life
+why: Sailors tattooed HOLD FAST across their fingers so their grip on the ropes would never fail.
+src: https://en.wikipedia.org/wiki/Sailors%27_superstitions
+tags: hold fast tattoo, sailors, meaning, pirates
+n | Two words on his hands stop him from falling. | cam mast; hr storm; sailor MAST cling scared; + holdfast x=1.4 z=.25 y=.5 s=1.3 pop@0
+n | Hold fast. One letter on every finger. | cam mid:mate; - ; hr day; mate C bothUp proud; + holdfast x=1.7 z=0 y=.5 s=1.2 pop@0
+n | Sailors climbed high ropes in terrible storms. One slip, and it's over. | cam mast; - ; hr storm; mate BL pointUp scared; sailor MAST cling scream; ! bolt@-1
+n | So they wrote it on their hands, and the hands obeyed. | cam two; hr day; mate L finger proud; sailor R idle curious; ! spark:mate
+n | This sailor wants it too. | cam mid:sailor; sailor C jump grin
+n | But the artist can't spell. | cam two; old L scrub happy r=needle; sailor R offerL happy
+n | Now his hands say something else. | cam close:sailor; gap .2; sailor C both curious; sailor@-1 both shock
+n | Hold fish. | cam deck; gap .4; sailor B freeze shock; + fish z=.22 y=.25 s=2.2 pop@-1; ! sad@-1
+n | The storm arrives. He grabs the rope. | cam mast; - ; hr storm; captain BR panic scream; sailor MAST cling scream
+n | His hands let go. | gap .3; sailor flyR scream; ! shake@-1
+n | He lands in the sea, and grabs a fish. | cam mid:sailor; - ; sailor C holdUp shock r=fish on=seaweed; ! splash@3
+n | Then another. And another. | cam two; hr dawn; sailor L bothUp grin r=fish l=orangefish on=seaweed; captain R idle curious
+n | He's the best fisherman they ever had. | cam all; gap .3; sailor C bothUp grin r=netfull; captain R clap grin; cook L clap grin; ! spark
+
+== oa_caul | This Baby Was Born With A Lucky Hat
+why: A caul is a thin membrane that sometimes covers a newborn's head. It was said to protect against drowning, and sailors paid well for one. Dickens wrote about a sale in David Copperfield.
+src: https://www.thecollector.com/nautical-superstitions/ https://www.maritimemuseum.co.nz/collections/top-20-sailing-superstitions
+tags: caul, david copperfield, birth, sailors
+n | This captain paid a fortune for something a baby was wearing. | cam two; hr day; bg harbour; lady L offerR happy r=caul; captain R offerL grin r=moneybag
+n | It's called a caul. A thin skin that covers a baby's head. | cam mid:lady; lady C both happy r=caul
+n | It's rare. And completely harmless. | cam close:lady; lady C whisperL happy; ! spark
+n | Sailors said, carry one, and you can never drown. | cam mid:captain; bg none; captain C hips proud on=caul; ! splash@-1
+n | People even sold them in newspapers. | cam two; mate L holdUp proud r=letter; sailor R idle curious
+n | So now the captain is not afraid of anything. | cam mid:captain; captain C hips proud wear=nohat on=caul
+n | He dances in a storm. | cam two; hr storm; captain R dance grin wear=nohat on=caul; sailor L panic scream; ! bolt@-1
+n | He laughs at a shark. | cam two; captain R laugh grin wear=nohat on=caul; + shark x=.8 z=.55 s=.9 rise@0
+n | He jumps in the sea! | cam all; - ; captain C flyL grin wear=nohat on=caul; sailor R panic scream; cook L panic scream; ! splash@-1
+n | And it's true. He doesn't drown. | cam mid:captain; hr day; gap .4; captain C float happy wear=nohat on=caul; ! spark
+n | Because the water is this deep. | cam deck; gap .3; captain B idle flat wear=nohat on=caul; + splash z=0 s=.6 pop@0; + orangefish z=.35 y=.1 s=1 bob
+n | They'd been on the beach all day. | cam all; - ; hr dawn; bg island; captain C hips proud wear=nohat on=caul; sailor L facepalm tired; cook R shrug smirk
+
+== oa_bucket | He Lost A Bucket. Everyone Went Silent.
+why: Losing a bucket or a mop overboard was a sign of bad luck.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: bucket, sailors, bad luck, chores
+n | He dropped a bucket in the sea, and nobody would talk to him. | cam all; hr day; sailor C freeze shock; captain R hips furious; cook L hips furious; + bucket x=1.6 z=.3 y=.9 s=1 blowL@2; ! splash@4
+n | Losing a bucket or a mop overboard was very bad luck. | cam mid:old; - ; old C finger scared; ! bolt@-1; hr gloom
+n | Why? Without a bucket, you can't put out a fire. Or empty a leaking ship. | cam deck; hr day; captain BR panic scream; + lantern z=.3 s=1.4 y=.7 shake; + splash z=-.25 s=1 pop@-3
+n | So the captain gives an order. | cam mid:captain; - ; captain C pointL furious
+captain | Get it back! | cam close:captain; captain C scold furious
+n | He throws the mop to catch the bucket. | cam two; sailor L throwL scared; captain R hips angry; + mop x=1.5 z=.4 y=1.2 s=1 blowL@3; ! splash@-1
+n | Now they've lost a mop. | gap .3; sailor freeze scared; captain facepalm tired
+n | He throws a rope to catch the mop. | cam two; - ; sailor L throwL scared; captain R panic shock; + rope0 x=1.5 z=.4 y=1.2 s=2 blowL@3
+n | Now they've lost a rope. | cam close:captain; captain C hips furious
+n | The captain throws the sailor. | cam two; gap .3; captain R punchL furious; sailor L flyL scream; ! splash@-1
+n | And guess who comes back? | cam mid:sailor; hr dawn; gap .4; sailor C bothUp grin r=mop l=bucket on=seaweed; ! spark
+n | Now it's lucky to lose a sailor. | cam all; captain C hips sly; sailor L hold curious r=mop; cook R idle scared
+
+== oa_glass_ring | Stop That Glass Before Someone Drowns
+why: If a glass was made to ring, it had to be silenced at once, or there would be a shipwreck.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: glass ringing, shipwreck, sailors, dinner
+n | Every time this glass rings, a sailor drowns. | cam deck; hr day; captain B freeze shock; + glass z=0 s=2.4 ring; ! glassring; ! splash@-1
+n | That's what sailors believed. A ringing glass meant a shipwreck. | cam two; - ; captain R shiver scared; sailor L idle curious r=glass; + sinking x=-9 z=0 y=.3 s=1.6 rise@-1
+n | But if you stop the sound in time, everyone is saved. | cam deck; - ; captain B kneel scared; + glass z=0 s=2; + hand z=0 y=.35 s=1.6 drop@3; ! spark
+n | Tonight, the captain has a big dinner. | cam all; - ; hr night; captain C hold proud r=glass; lady L hold happy r=glass; cook R both happy r=roast
+n | Cheers! Ding! | cam two; captain R offerL grin r=glass; lady L offerR grin r=glass; ! glassring@-1
+n | He grabs the glass. Safe! | cam mid:captain; captain C startle shock r=glass; captain@-1 both tired r=glass
+n | The cook drops a spoon. Ding! | cam mid:cook; cook C facepalm shock r=spoon; ! glassring@-1
+n | He jumps on it. Safe! | cam two; captain R jump scream; cook L freeze shock; ! thud@-1
+n | Then the lady starts to sing. | cam mid:lady; lady C bothUp grin; ! glassring@-1
+n | Forty glasses. All at once. | cam all; gap .2; captain C panic scream; lady L bothUp grin; cook R crouch ouch; + glass x=1.7 z=.5 s=1 ring; + glass x=1.7 z=0 s=1 ring; + glass x=1.7 z=-.5 s=1 ring; ! glassring; ! glassring@-1
+n | Smash! | cam deck; - ; gap .3; captain B freeze shock; + broken z=.3 s=1.6 pop@0; + broken z=-.3 s=1.6 pop@0; ! smash
+n | From now on, they drink from boots. | cam two; hr dawn; gap .4; captain R hold tired r=bucket; lady L hold angry r=bucket
+
+== oa_deadcoat | Never Wear A Dead Man's Coat
+why: Wearing the clothes of a dead sailor on the same voyage would bring bad luck to the whole ship.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: ghost story, sailors, coat, superstition
+n | He's wearing a dead man's coat. And the dead man wants it back. | cam two; hr night; sailor R hips proud wear=deadcoat; ghost L rise furious; ghost@-3 spook furious; sailor@-1 startle shock wear=deadcoat
+n | On a ship, you must never wear a dead sailor's clothes. | cam mid:old; hr gloom; old C finger scared; ! bolt@-1
+n | Not on the same trip. Or bad luck hits the whole crew. | cam all; hr storm; old C panic scream; captain R panic scream; cook L panic scream; ! bolt@-1
+n | But it's a really nice coat. | cam mid:sailor; hr day; sailor C hips proud wear=deadcoat; ! spark
+n | The first night, the soup turns green. | cam two; hr night; cook L both shock r=soup; sailor R shrug smirk wear=deadcoat
+n | The second night, his bed is wet. | cam mid:sailor; sailor C freeze shock wear=deadcoat; ! splash
+n | The third night, the ghost sits down next to him. | cam two; ghost L float sad; sailor R freeze scared wear=deadcoat
+ghost | It's cold down there. | cam close:ghost; gap .3; ghost C shiver sad
+n | The sailor feels terrible. | cam close:sailor; sailor C slump sad wear=deadcoat
+n | He gives back the coat. | cam two; gap .3; sailor R offerL sad; ghost L hips happy; ! spark:ghost
+n | And a hat. And a hot tea. | ghost hold grin r=cup on=beanie; sailor idle happy
+n | The ghost never left. He does the dishes now. | cam all; hr dawn; gap .4; ghost C scrub happy r=mop on=beanie; captain R hips proud; sailor L idle happy
+
+== oa_leftfoot | He Used The Wrong Foot
+why: Stepping aboard with the left foot first was said to bring disaster on the voyage.
+src: https://www.cruiserswiki.org/wiki/Sea_Superstitions
+tags: left foot, sailors, boarding, superstition
+n | One wrong step, and his ship is cursed. | cam two; hr day; bg harbour; captain R startle shock; sailor offL idle happy; sailor@-3 >L idle happy; ! bolt@-1
+n | He got on the ship with his left foot first. | cam deck; captain B pointDown furious; + footprint z=0 s=2 pop@-3; + nope z=0 y=.1 s=1.6 pop@-1
+n | Sailors said, right foot first, or disaster will follow. | cam mid:captain; - ; captain C finger angry; captain@-2 shiver scared
+n | So he goes back, and tries again. | cam two; captain R pointL angry; sailor L slump tired; sailor@-3 >offL slump tired
+n | Left foot. | sailor@0 >L idle happy; gap .5; captain@-1 facepalm tired
+captain | Again! | cam mid:captain+fast; captain C pointL furious
+n | Left foot. | cam two; gap .3; captain R hips angry; sailor L jump happy; ! sour@-1
+captain | Again! | cam close:captain+fast; captain C scold furious
+n | It's dark now. The other ships have left. | cam two; hr night; captain R hips tired; sailor L slump tired; + bigship x=-16 z=-1 y=0 s=1.4 walkR
+n | Finally, the captain draws a big letter R on his foot. | cam deck; - ; captain B kneel tired; + footprint z=0 s=1.8; + quill z=-.2 y=.4 s=1.6 bob
+n | Right foot! He did it! | cam all; hr dawn; sailor C jump grin; captain R clap grin; cook L clap grin; ! spark
+n | And everyone runs aboard to celebrate. | cam all; sailor C dance grin; captain R dance grin; cook L dance grin
+n | Left foot first. | cam close:captain; gap .5; captain C freeze shock; ! bolt@-1; hr storm
+
+== oa_count_fish | Never Count Your Fish At Sea
+why: Fishermen would not count their catch while still at sea, or they would catch no more that day.
+src: https://www.ybw.com/features/sailing-superstitions-13-things-never-done-at-sea-43670
+tags: fishing, counting fish, greed, superstition
+n | He counted his fish out loud. Then they all left. | cam two; hr day; captain R pointDown grin; sailor L idle shock; + fish x=1.6 z=.25 s=1.4 hop; + orangefish x=1.6 z=-.1 s=1.4 hop@2; + fish x=1.5 z=-.4 s=1.4 hop@3
+n | Old fishermen had one strict rule. Never count the catch at sea. | cam mid:old; - ; old C finger angry; + nope x=1.6 z=-.45 y=1.1 s=.9 pop@-1
+n | Count them, and you won't catch one more. | cam two; old L finger scared; captain R lookL flat; ! sad@-1
+n | On land it's fine. At sea, it's greedy. | cam mid:old; old C pointL happy; old@-1 scold angry
+n | But the captain can't stop himself. | cam close:captain; captain C whisperL sly
+captain | One. Two. Three! | cam mid:captain; captain pointDown grin; + fish x=1.7 z=.3 s=1.2 pop@0; + orangefish x=1.7 z=0 s=1.2 pop@1; + fish x=1.7 z=-.3 s=1.2 pop@2
+n | One fish opens its eyes. | cam deck; - ; gap .3; captain BR idle curious; + orangefish z=0 s=2.4 shake@-1
+n | It jumps. They all jump! | cam two; - ; captain R panic scream; sailor L panic scream; + fish x=1.5 z=.3 y=.3 s=1.3 up@1; + orangefish x=1.6 z=0 y=.3 s=1.3 up@2; + fish x=1.5 z=-.3 y=.3 s=1.3 up@-1; ! splash@-1
+n | Zero fish. | cam mid:captain; - ; gap .4; captain C slump sad r=net
+n | So he learned. The next day he catches fifty. | cam two; hr dawn; captain R both grin r=netfull; sailor L jump grin
+n | And he doesn't say a word. | cam close:captain; captain C hips proud
+sailor | Wow! Fifty fish! | cam two+fast; gap .3; sailor L pointR grin; captain R hips proud; captain@-1 throwL furious; ! splash@-1
+
+== oa_hatcross | A Hot Cross Bun Can Save Your Ship
+why: In English folklore a hot cross bun carried on a voyage protected the ship from wrecking, and one hung in the kitchen protected it from fire. The bun was replaced once a year.
+src: https://en.wikipedia.org/wiki/Sailors%27_superstitions https://en.wikipedia.org/wiki/Hot_cross_bun
+tags: hot cross bun, folklore, england, sailors
+n | One old bun is protecting this whole ship. And he's hungry. | cam two; hr day; sailor L leanR sly; captain R holdUp proud r=bun; sailor@-1 idle grin
+n | In England, people said a hot cross bun stops shipwrecks. | cam mid:captain; captain C both proud r=bun on=halo
+n | One in the kitchen stops fires too. | cam deck; cook B idle happy; + bun z=0 y=.75 s=1.8 sway; + lantern z=.4 s=1
+n | You hang it up, and you leave it there. For a whole year. | cam two; - ; cook L pointR happy; captain R salute proud; + bun x=.9 z=0 y=1.75 s=1.4 sway
+n | By then, it's as hard as a rock. | cam mid:cook; - ; cook C punchR ouch; + bun x=1.5 z=-.62 y=.6 s=1.2; ! knock@-1
+n | But at midnight, the sailor is so hungry. | cam mid:sailor; hr night; sailor C sneak sly
+n | One little bite. | cam close:sailor; gap .3; sailor C eat happy r=bun; ! munch@-1
+n | Crack. | gap .4; sailor freeze ouch r=bun; ! knock
+n | That was his tooth. | cam two; sailor L facepalm ouch; captain R idle shock
+n | And now the ship has hit a rock. | cam wide; hr storm; captain C panic scream; sailor L panic scream; + rocks x=9 z=2 y=-1 s=1.2 rise@4; ! shake@-1; ! bang@-1
+n | But the bun is fine. | cam deck; - ; hr day; gap .4; sailor B hips sad on=bandage; + bun z=0 s=2.2; ! spark:0
+n | So they use it to plug the hole. | cam all; hr dawn; captain C bothUp grin; sailor L hips sad on=bandage; cook R clap grin; + bun x=1.7 z=0 s=1.3 drop@3; + tick x=1.6 z=-.0 y=.4 s=.7 pop@-1
+
+== oa_manta | Something Is Holding The Anchor
+why: Manta rays were called devilfish. Sailors feared they could grab the anchor and drag a whole ship down.
+src: https://nmmc.co.uk/?p=12754
+tags: manta ray, devilfish, sea monsters, sailors
+n | The anchor won't come up. Because something is holding it. | cam two; hr day; captain R tug angry; sailor L tug angry; captain@-3 freeze shock; sailor@-1 freeze shock
+n | Sailors called it the devilfish. | cam sky; hr gloom; gap .2; captain R lookUp scared; sailor L lookUp scared; + ray x=-2 z=0 y=1.6 s=1.8 bob; ! growl@-1
+n | They said it grabs your anchor, and pulls the whole ship under. | cam wide; - ; captain C panic scream; sailor L panic scream; + ray x=8 z=4 y=-.6 s=4 bob; ! bolt@-1; hr storm
+n | So they pull harder. | cam two; - ; hr day; captain R tug furious; sailor L tug furious
+n | It pulls back. | captain dragR scream; sailor startle shock; ! shake@-1
+n | They pull all night. | cam two; hr night; captain R tug tired; sailor L sleep asleep over=zzz
+n | In the morning, two eyes come up. | cam deck; hr dawn; gap .3; captain B freeze scared; + ray z=0 y=-.1 s=1.5 rise@-3
+n | It's a manta ray. They eat tiny plankton. They're gentle. | cam mid:mate; - ; hr day; mate C hold happy r=book; + heart x=1.5 z=-.42 y=1.2 s=.8 pop@-1
+n | It just wanted to play. | cam two; - ; captain R idle curious; + ray x=1.2 z=.55 y=.8 s=1 sway; + anchor x=1.4 z=.55 y=.75 s=.7 sway
+n | So the captain throws the anchor again. | cam mid:captain; - ; captain C throwL grin
+n | And it brings it back. | cam two; captain R clap grin; + ray x=1.3 z=.5 y=.8 s=1.1 rise@2 bob; + anchor x=1.5 z=.5 y=.7 s=.8 rise@2
+n | Good fish. | cam close:captain; - ; hr dawn; gap .4; captain C kneel grin over=heart

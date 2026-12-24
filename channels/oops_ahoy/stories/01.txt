@@ -1,0 +1,20 @@
+# Oops Ahoy: true stories and mysteries. The 60 films Rahul approved on 24 Dec 2026, in posting order. Format: studio/oops_ahoy/make.py.
+# Facts come from the pages in `src`; what is only a guess or a legend is said to be one.
+
+== oa_mary_celeste | The Ship Where Everyone Vanished
+why: In December 1872 the Mary Celeste was found drifting near the Azores with food, belongings and cargo on board, but none of the 10 people. Nobody knows for sure what happened. One theory: fumes from 1,701 barrels of alcohol made the captain fear an explosion.
+src: https://en.wikipedia.org/wiki/Mary_Celeste
+tags: mary celeste, ghost ship, unsolved mystery, history, true story
+n | Ten people were on this ship. Then, nobody. | cam all; hr day; skipper C hips proud; lady L wave happy; sailor R idle happy; girl F jump grin; skipper@-1 vanish; lady@-1 vanish; sailor@-1 vanish; girl@-1 vanish; ! poof:0@-1; ! poof:.55@-1; ! poof:-.55@-1
+n | It's 1872. The Mary Celeste is drifting, all alone. | cam wide; hr gloom; skipper offR vanish
+n | Another crew finds her, and climbs aboard. | cam two; hr day; old L sneak curious; mate R sneak scared
+old | Hello? | cam close:old; gap .3; old C whisperL curious
+n | No answer. But the food is still there. | cam deck; gap .4; old BL idle curious; mate BR idle shock; + roast z=.3 s=1.3; + bread z=-.1 s=1.2; + cup z=-.45 s=1.2
+n | Their clothes, their money, everything. So it wasn't pirates. | cam deck; mate B shrug curious; + chest z=.25 s=1.2; + moneybag z=-.3 s=1.3; + nope z=.25 y=.35 s=1.1 pop@-1
+n | Only one thing is missing. The lifeboat. | cam mid:mate; - ; mate C pointL shock
+n | So why would you leave a perfectly good ship? | cam two; old L think curious over=q; mate R shrug curious
+n | Here's the best clue. She was carrying seventeen hundred barrels of alcohol. | cam deck; mate B idle shock; + barrel z=.42 s=.85 drop@0; + barrel z=0 s=.85 drop@2; + barrel z=-.42 s=.85 drop@4
+n | Maybe some leaked. Maybe the captain smelled it, and thought the ship would explode. | cam two; - ; hr day; skipper R idle happy; skipper@4 lookDown curious; skipper@-1 panic scream; + barrel x=1 z=.6 s=1; + fumes x=1.05 z=.6 y=.75 s=.8 bob; ! shake@-1
+n | So he put everyone in the little boat, just to wait. | cam all; - ; skipper R pointL scared; lady L panic scared; girl F idle scared; sailor BL panic scared
+n | And then, the wind came. | cam wide; hr storm; gap .3; skipper offR vanish; + boatpeople x=6 z=5.2 y=-1.3 s=1.7 bob; ! wind
+n | The ship never exploded. She just sailed away, without them. | cam wide+out; hr red; gap .4; skipper offR vanish; + boatpeople x=6 z=5.2 y=-1.3 s=1.7 bob outR@4

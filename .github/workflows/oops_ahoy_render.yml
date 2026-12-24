@@ -1,0 +1,128 @@
+name: "Oops Ahoy · make films"
+run-name: "Oops Ahoy · ${{ github.event_name == 'schedule' && 'next film' || inputs.film || 'from render.json' }}"
+# A story (channels/oops_ahoy/stories/*.txt) becomes a finished film in the bucket, with the free Kokoro voice (no key, no credits) and the engine in studio/oops_ahoy.
+#   schedule   the next story that is not in the bucket yet; nothing to do = a few seconds
+#   by hand    film = a story id (made again even if it is in the bucket)
+#   push of channels/oops_ahoy/render.json on a claude/ branch (tests, commits the result to the branch):
+#              {"mode": "sheet", "films": ["oa_salt", ...]}   sheets/<film>.jpg, about two frames a line   |   {"mode": "film", "films": ["oa_salt"]}   sheets/<film>.mp4, and the bucket
+# Posting is another workflow (oops_ahoy_post.yml). Only 8 render jobs at once: the other channels share the runners.
+on:
+  schedule:
+    - cron: "11 1-23/2 * * *"
+  workflow_dispatch:
+    inputs:
+      film: { description: "Story id (empty = the next one)", default: "" }
+  push:
+    branches: ["claude/**"]
+    paths: ["channels/oops_ahoy/render.json"]
+permissions: { contents: read }
+concurrency: { group: "oops-ahoy-render-${{ github.event_name == 'push' && github.ref || 'main' }}", cancel-in-progress: false }
+jobs:
+  voice:   # script, voice, sound and checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs: { films: "${{ steps.p.outputs.films }}", mode: "${{ steps.p.outputs.mode }}", jobs: "${{ steps.p.outputs.jobs }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: p
+        env: { FILM: "${{ inputs.film }}", R2_PUBLIC_BASE: "${{ vars.R2_PUBLIC_BASE }}", EV: "${{ github.event_name }}" }
+        run: |
+          pip install -q requests; J=channels/oops_ahoy/render.json
+          if [ "$EV" = push ]; then MODE=$(jq -r .mode $J); FILMS=$(jq -r '.films | join(" ")' $J); else MODE=stock; FILMS=${FILM:-$(python studio/oops_ahoy/make.py next)}; fi
+          if [ "$MODE" = sheet ]; then JOBS=$(jq -c '.films' $J); else JOBS='[0,1,2,3,4,5,6,7]'; fi
+          { echo "films=$FILMS"; echo "mode=$MODE"; echo "jobs=$JOBS"; } | tee -a "$GITHUB_OUTPUT"
+      - if: steps.p.outputs.films != ''
+        uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: .claude/skills/cartoon-shorts-kit/package-lock.json }
+      - if: steps.p.outputs.films != ''
+        run: |
+          command -v ffmpeg && command -v espeak-ng || (sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg)
+          pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu   # pinned: newer versions dropped what the English word reader needs
+          pip install -q "kokoro>=0.9.4" soundfile librosa faster-whisper scipy
+      - if: steps.p.outputs.films != ''
+        env: { FILMS: "${{ steps.p.outputs.films }}" }
+        run: |
+          FAIL=""
+          for f in $FILMS; do
+            python studio/oops_ahoy/make.py film $f work/$f
+            python studio/cartoon_kit/kokoro_voice.py work/$f > voice.log 2>&1 || { tail -30 voice.log; exit 1; }
+            jq -r --arg f $f 'to_entries[] | select(.value.word_error > 0.12) | "::warning::\($f) \(.key): \(.value.word_error) of the words misheard: \(.value.heard)"' work/$f/voice/audition.json
+            python studio/oops_ahoy/sound.py work/$f .claude/skills/cartoon-shorts-kit > sound.log 2>&1 || { tail -30 sound.log; exit 1; }
+            grep -iE "^frames|LUFS|FAIL" sound.log || true
+            bash studio/oops_ahoy/kit.sh work/$f "$RUNNER_TEMP/kit" 2>&1 | tail -4 || FAIL="$FAIL $f"
+            rm -rf work/$f/audio work/$f/voice/lines
+          done
+          [ -z "$FAIL" ] || { echo "::error::checks failed:$FAIL"; exit 1; }
+      - if: steps.p.outputs.films != ''
+        uses: actions/upload-artifact@v4
+        with: { name: work, path: work, retention-days: 2 }
+  render:
+    needs: voice
+    if: needs.voice.outputs.films != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: { job: "${{ fromJSON(needs.voice.outputs.jobs) }}" }
+    env: { MODE: "${{ needs.voice.outputs.mode }}", FILMS: "${{ needs.voice.outputs.films }}", JOB: "${{ matrix.job }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: .claude/skills/cartoon-shorts-kit/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work }
+      - run: |
+          F=$FILMS; [ "$MODE" != sheet ] || F=$JOB
+          K="$RUNNER_TEMP/kit"; bash studio/oops_ahoy/kit.sh "work/$F" "$K" | tail -2; mkdir -p "$PWD/frames"; OUT="$PWD/frames"; cd "$K"; npx remotion browser ensure > /dev/null
+          npx remotion bundle shorts/oops/index.tsx --out-dir=bundle --log=error; GL="--gl=swangle --timeout=240000 --log=error --image-format=jpeg --concurrency=2 --sequence"; S0=$(date +%s)
+          if [ "$MODE" = sheet ]; then
+            npx remotion render bundle Sheet seq $GL --scale=0.35 --jpeg-quality=88; mkdir -p "$OUT/$F"; i=0
+            for p in $(ls seq | sort -V); do cp "seq/$p" "$OUT/$F/$(printf %04d $i).jpg"; i=$((i + 1)); done
+          else   # each job starts 4 frames early and drops them: the first frames of a browser tab can come out with another light
+            N=$(jq -r .frames shorts/oops/timeline.json); A=$((N * JOB / 8)); Z=$((N * (JOB + 1) / 8 - 1)); E=$((A > 4 ? A - 4 : 0)); i=0
+            npx remotion render bundle Film seq $GL --frames="$E-$Z" --jpeg-quality=94
+            for p in $(ls seq | sort -V); do n=$((E + i)); i=$((i + 1)); [ "$n" -lt "$A" ] || cp "seq/$p" "$OUT/$(printf %04d "$n").jpg"; done
+          fi
+          echo "rendered in $(($(date +%s) - S0)) s"
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.job }}", path: frames, retention-days: 2 }
+  finish:
+    needs: [voice, render]
+    if: ${{ !cancelled() && needs.voice.result == 'success' && needs.voice.outputs.films != '' && (needs.render.result == 'success' || needs.voice.outputs.mode == 'sheet') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: write }
+    env:
+      MODE: ${{ needs.voice.outputs.mode }}
+      FILMS: ${{ needs.voice.outputs.films }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true }
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - if: env.MODE != 'sheet'
+        run: |
+          W="work/$FILMS"; N=$(jq -r .frames "$W/timeline.json"); [ "$(ls frames | wc -l)" = "$N" ] || { echo "::error::$(ls frames | wc -l) of $N frames"; exit 1; }
+          ffmpeg -v error -y -framerate 30 -i frames/%04d.jpg -i "$W/mix.m4a" -map 0:v -map 1:a -c:a copy -vf "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p" \
+            -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -shortest -movflags +faststart film.mp4
+          cp frames/0000.jpg thumbnail.jpg; ls -la film.mp4 thumbnail.jpg
+          ffmpeg -v error -i film.mp4 -vf "blackdetect=d=0.3:pix_th=0.08" -f null - 2>&1 | grep black_start && { echo "::error::black frames"; exit 1; } || true
+      - if: env.MODE != 'sheet'
+        run: pip install -q boto3 requests && python channels/oops_ahoy/post.py stash "$FILMS" film.mp4 thumbnail.jpg
+      - if: env.MODE != 'stock'
+        run: |
+          O=channels/oops_ahoy/sheets; mkdir -p $O
+          if [ "$MODE" = sheet ]; then for f in $FILMS; do [ -d "frames/$f" ] || continue; N=$(ls "frames/$f" | wc -l); ffmpeg -v error -y -i "frames/$f/%04d.jpg" -vf "scale=240:-1,tile=9x$(((N + 8) / 9)):padding=4" -frames:v 1 -q:v 4 "$O/$f.jpg"; done
+          else cp film.mp4 "$O/$FILMS.mp4"; fi
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f $O && git commit -qm "Oops Ahoy: $MODE" && git push -q origin "HEAD:${{ github.ref_name }}"

@@ -41,6 +41,7 @@ for who, voices in cast.items():
             sf.write(f"{V_OUT}/lines/{voice}/{i:02d}.flac", y, SR); words.setdefault(voice, {})[str(i)] = ws; take += [y, np.zeros(int(.25 * SR), np.float32)]
         y = np.concatenate(take); f0 = librosa.pyin(y, fmin=60, fmax=420, sr=SR)[0]; f0 = f0[~np.isnan(f0)]
         sf.write("/tmp/a.wav", y, SR); heard = " ".join(s.text for s in asr.transcribe(librosa.resample(y, orig_sr=SR, target_sr=16000).astype(np.float32), language="en")[0]); want = " ".join(l["text"] for l in ep["lines"] if l["who"] == who)
+        f0 = f0 if len(f0) else np.array([1.0])   # a one-word line can be too short to measure
         report[f"{who}/{voice}"] = {"seconds": round(len(y) / SR, 1), "pitch_hz": round(float(np.median(f0))), "pitch_range_st": round(float(12 * np.log2(np.percentile(f0, 95) / np.percentile(f0, 5))), 1), "word_error": round(wer(norm(want), norm(heard)), 3), "heard": heard.strip()}
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/a.wav", "-b:a", "96k", f"{V_OUT}/audition_{who}_{voice}.mp3"], check=True)
         print(who, voice, report[f"{who}/{voice}"], flush=True)
