@@ -5,7 +5,7 @@ import json, os, subprocess, sys, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); KIT, MUSIC = sys.argv[1:3]; SR = 48000; FPS = 30
 ep = json.load(open(f"{H}/episode.json")); words = json.load(open(f"{H}/voice/lines/words.json")); V = ep["voice"]
-GAP = [.30, .16, .22, .20, .10, .34, .28, .26, 1.45, .75, .30, 1.15, .14, 1.0]; TAIL = 2.0
+GAP = [.25, .14, .18, .18, .10, .30, .26, .22, 1.35, .7, .28, 1.05, .12, .95]; TAIL = 2.0
 def load(p): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",p,"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout, np.float32).astype(float)
 out, t, tl = [], 0.0, []
 for k, l in enumerate(ep["lines"]):
