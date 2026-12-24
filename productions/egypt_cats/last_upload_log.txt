@@ -1,1 +1,2 @@
-STOCKED: due 2026-12-30T15:10:00Z is more than 6 days away, kept on this branch for now
+public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/stock/big-head-tales/egypt_cats/big-head-tales__egypt_cats__made-20261224-0148ist.mp4
+result: buffer-scheduled:6b2da1b29b795f9a8dce7dda
