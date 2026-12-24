@@ -249,5 +249,12 @@
   "at": "2026-12-24T17:00+05:30",
   "posted_at": "2026-12-23T18:57:10+00:00",
   "provider": "zernio"
+ },
+ "ks3d_popcorn": {
+  "url": "zernio-scheduled:6b2c65afdba162a65bf81692",
+  "slot": "2026-12-24T20:00:00+05:30",
+  "at": "2026-12-24T20:00+05:30",
+  "posted_at": "2026-12-24T00:22:08+00:00",
+  "provider": "zernio"
  }
 }
