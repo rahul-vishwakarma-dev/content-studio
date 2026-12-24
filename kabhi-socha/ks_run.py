@@ -58,10 +58,10 @@ def reconcile(st):
 
 
 # ---------------------------------------------------------------- which service posts which slot
-# Two Shorts a day (5 PM and 8 PM IST since 24 Dec 2026: own numbers + Buffer study) on free plans:
+# Two Shorts a day (2 PM and 8 PM IST since 25 Dec 2026, times in plan.json: Rahul wants one afternoon and one evening slot) on free plans:
 #   Zernio          no post cap: carries both Shorts once Kabhi Socha's YouTube is one of its 2 free accounts.
-#   Buffer          5 PM only: 1 YouTube post per channel per 24 h; one exactly 24 h later can already fail (21 Dec 2026),
-#                   so posts stay 24 h 10 min apart: 5:00, 5:10, 5:20 ... up to BUFFER_DRIFT late.
+#   Buffer          2 PM only: 1 YouTube post per channel per 24 h; one exactly 24 h later can already fail (21 Dec 2026),
+#                   so posts stay 24 h 10 min apart: 2:00, 2:10, 2:20 ... up to BUFFER_DRIFT late.
 #   bundle.social   20 posts per calendar month (UTC), but it refused YouTube on the Free plan on 16 Dec 2026: last resort.
 # When none can take a slot, the Short waits and the refill job moves it to the end of the queue.
 BUFFER_GAP = datetime.timedelta(hours=24, minutes=10)
@@ -105,7 +105,7 @@ def route(st, e, now=None):
     for p in [x.strip() for x in os.environ.get("KS_PROVIDERS", "zernio,buffer,bundle").split(",") if x.strip()]:
         t = None
         if p == "zernio" and zernio_open(): t = want
-        elif p == "buffer" and slot(e).hour < 18: t = buffer_time(st, want)   # an 8 PM post would push out the next 5 PM one
+        elif p == "buffer" and slot(e).hour < 18: t = buffer_time(st, want)   # an 8 PM post would push out the next 2 PM one
         elif p == "bundle" and bundle_open(st): t = want
         if t: out.append((p, t))
     return out

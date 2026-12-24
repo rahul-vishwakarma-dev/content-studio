@@ -2,7 +2,7 @@
 
 Hindi curiosity Shorts about everyday things. Every new post since 24 Dec 2026 is a **3D cutaway film** (approved by Rahul, 23 Dec 2026).
 
-- **Slots:** 5 PM and 8 PM IST, in `plan.json` with the film order. Each slot takes the next film that is ready in R2; if none is ready, the slot stays empty.
+- **Slots:** 2 PM and 8 PM IST since 25 Dec 2026, in `plan.json` with the film order. Each slot takes the next film that is ready in R2; if none is ready, the slot stays empty.
 - **Posting:** `.github/workflows` job "Kabhi Socha" runs every 4 hours, schedules films up to 20 h ahead on Zernio and records them in `state.json`.
 - **A new film:** add `episodes/ks3d_<name>.json` and `productions/ks3d_<name>/` (`script.json`, voice, `film.py`), then put `ks3d_<name>` in `plan.json`.
 - **Scenes:** `film.py` uses the shared kit `studio/cutaway3d/props.py` (people, animals, cars, fingers, arrows, bolts). Captions sit at 74% of the height and badges at 17%, so keep signs in the scene away from both.
