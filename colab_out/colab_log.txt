@@ -1,0 +1,15 @@
+[colab] sending 0.8 MB
+Current balance: 0.00 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+[colab] rented T4
+Tesla T4, 15360 MiB, 580.82.07
+[setup] none
+[setup] took 0 s
+W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+[colab] VM released after 0.9 min
+[colab] No active sessions found on server.
+Current balance: 0.00 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+the job failed on Colab (exit 1), see the log above
