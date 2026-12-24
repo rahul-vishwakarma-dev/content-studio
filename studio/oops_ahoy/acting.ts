@@ -76,6 +76,7 @@ export const ACTIONS: Record<string, (t: number, p: number) => Ask> = {
   flyL: (t) => { const a = 0.28 * t + 0.03 * t * t; return { R: [0.6, 1.9, 0.2], L: [-0.6, 1.9, 0.2], shift: [0, 0.09 * t + 0.25 * up(t), a], roll: 0.12 * t, free: true }; },
   dragR: (t) => ({ R: [0.95, 1.5, 0.3], L: [0.5, 1.6, 0.4], lean: [0, 0.5 * up(t)], shift: [0, 0, -0.012 * t * t], free: true }),
   sleep: (t) => ({ R: [0.3, 0.42, 0.5], L: [-0.3, 0.42, 0.5], lean: [0.05, 0.1], head: { tilt: 0.2 + 0.03 * S(t * 0.12), dy: 0.02 * S(t * 0.12) } }),
+  vanish: () => ({ R: RR, L: RL }),   // not there any more (put a poof on the same word)
   cling: () => ({ R: RR, L: RL }),   // on the mast: its own pose below
 };
 const B = (ang: number, height: number) => ({ ang, height });
@@ -94,7 +95,7 @@ export type State = { pose: Pose3; girth: number; key: Key; at: [number, number]
 /** the whole pose of one character at frame f, or null when its track has not begun */
 export function stateAt(track: Key[], f: number, phase: number, words: W[], talking: boolean): State | null {
   let i = -1; for (let j = 0; j < track.length; j++) if (track[j].f <= f) i = j; if (i < 0) return null;
-  const k = track[i], prev = !k.cut && i > 0 ? track[i - 1] : null, q = prev ? ramp(f, k.f - 1, k.f + 6) : 1, A = askAt(k, f, phase), P = prev ? askAt(prev, f, phase) : A;
+  const k = track[i]; if (k.act === "vanish" && (k.cut || f - k.f > 2)) return null; const prev = !k.cut && i > 0 ? track[i - 1] : null, q = prev ? ramp(f, k.f - 1, k.f + 6) : 1, A = askAt(k, f, phase), P = prev ? askAt(prev, f, phase) : A;
   let at = k.at, step = 0, dir = 0;
   if (k.walk && prev) { const d = Math.hypot(k.at[0] - prev.at[0], k.at[1] - prev.at[1]), n = Math.max(1, d / WALK), u = clamp((f - k.f) / n); at = [mix(prev.at[0], k.at[0], u), mix(prev.at[1], k.at[1], u)]; if (u < 1) { step = f - k.f; dir = Math.sign(k.at[1] - prev.at[1]); } }
   if (k.act === "cling") return { pose: cling(f, k), girth: 1, key: k, at, gone: false, roll: 0 };

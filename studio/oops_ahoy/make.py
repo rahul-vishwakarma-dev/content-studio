@@ -11,7 +11,7 @@ import glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 # free Kokoro voices (Apache 2.0): the narrator and the captain were approved by Rahul on 24 Dec 2026
 VOICES = {"n": "am_fenrir", "captain": "bm_fable", "sailor": "am_puck", "cook": "bm_george", "old": "bm_lewis", "mate": "am_michael", "redhead": "af_heart", "lady": "bf_emma", "priest": "bm_daniel",
-          "neptune": "am_onyx", "devil": "am_onyx", "witch": "bf_lily", "ghost": "am_echo", "davy": "am_onyx", "imp": "am_puck", "mermaid": "af_bella"}
+          "neptune": "am_onyx", "devil": "am_onyx", "witch": "bf_lily", "ghost": "am_echo", "davy": "am_onyx", "imp": "am_puck", "mermaid": "af_bella", "skipper": "bm_fable", "girl": "af_bella"}
 SPEED = {"n": 1.08, "neptune": 0.95, "davy": 0.92, "ghost": 0.92, "imp": 1.12}
 
 

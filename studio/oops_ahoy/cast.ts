@@ -19,6 +19,8 @@ export const CAST: Record<string, Who> = {
   ghost: { color: "#c8f4ff", style: { ...BASE, stripeA: "#7FB4C8", stripeB: "#D8F0F4", skin: "#D4F2F6", skinShade: [0.78, 0.86, 0.98], bandana: "#5E94AC", dots: "#D8F0F4" } },
   davy: { color: "#7fe0c0", hat: "seaweed", style: { ...BASE, skin: "#7FC4B0", skinShade: [0.68, 0.78, 0.86], width: 1.2, size: 1.14, clothes: COAT("#1F4650", "#A8D8C8", "#6A4A2A", "#C8E8B0"), hat: { t: "tricorn", color: "#17323A", trim: "#7FC4B0" }, mark: { t: "mustache" } } },
   imp: { color: "#ffd36a", style: { ...BASE, skin: "#F2C79A", size: 0.62, width: 1.2, clothes: [{ t: "plain", color: "#F2C53D" }, { t: "band", s0: 0.35, s1: 0.5, color: "#7A4326" }], hat: null, hair: { color: "#E07A2C", theta: 0.6, amp: 0.12, spikes: 12 }, mark: { t: "mustache" } } },
+  skipper: { color: "#ffc07a", hat: "cap", style: { ...BASE, width: 1.12, size: 1.04, clothes: COAT("#27406E", "#F4EEE2", "#1C2C4E"), hat: null, hair: { color: "#5A3A28", theta: 0.75 }, mark: { t: "mustache" } } },
+  girl: { color: "#ffb0c8", style: { ...BASE, size: 0.66, width: 1.0, clothes: [{ t: "plain", color: "#E86A8A" }, { t: "band", s0: 0.42, s1: 0.54, color: "#FFF3E3" }], hat: null, hair: { color: "#8A5230", theta: 0.74 }, ponytail: { color: "#8A5230", band: "#FFF3E3", az: 2.4 } } },
   mermaid: { color: "#ffa8dc", style: { ...BASE, skin: "#FFE4D0", width: 0.86, clothes: [{ t: "plain", color: "#2FB59A" }, { t: "band", s0: 0.66, s1: 1.28, color: "#FFE4D0" }, { t: "band", s0: 0.72, s1: 0.92, color: "#B45CC8" }], hat: null, hair: { color: "#E85A9A", theta: 0.72 }, ponytail: { color: "#E85A9A", band: "#F6D24A", az: 2.3, length: 1.2 } } },
 };
 const over = (w: string, o: Partial<Style3>): Style3 => ({ ...CAST[w].style, ...o });
