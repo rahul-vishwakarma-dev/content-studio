@@ -1,37 +1,37 @@
 {
- "n/am_puck": {
-  "seconds": 19.3,
-  "pitch_hz": 122,
-  "pitch_range_st": 10.5,
-  "word_error": 0.017,
-  "heard": "In this town, every lie makes you taller. Nobody has seen our mayor's face since the election.  But me, I have never told a lie, so I'm the shortest man in town.  Even taxis don't see me. And one day, Ivy asked me a question.  And I panicked. And in this town, that is how you say I love you."
- },
  "max/am_puck": {
-  "seconds": 3.3,
-  "pitch_hz": 130,
-  "pitch_range_st": 7.7,
-  "word_error": 0.167,
-  "heard": "Doxy.  Me no, not at all."
+  "seconds": 3.5,
+  "pitch_hz": 133,
+  "pitch_range_st": 7.4,
+  "word_error": 0.143,
+  "heard": "Hey, Toxie.  Me no, not at all."
+ },
+ "gus/am_fenrir": {
+  "seconds": 2.2,
+  "pitch_hz": 154,
+  "pitch_range_st": 16.4,
+  "word_error": 0.2,
+  "heard": "I'm only 30 years old."
  },
  "ivy/af_heart": {
   "seconds": 6.6,
-  "pitch_hz": 211,
-  "pitch_range_st": 8.1,
+  "pitch_hz": 210,
+  "pitch_range_st": 7.9,
   "word_error": 0.0,
   "heard": "I love your new haircut.  Max, do you like me?  Oh, well, I don't like you either."
  },
  "leo/am_onyx": {
   "seconds": 2.4,
-  "pitch_hz": 84,
-  "pitch_range_st": 11.1,
+  "pitch_hz": 85,
+  "pitch_range_st": 11.3,
   "word_error": 0.0,
   "heard": "I'm five minutes away."
  },
- "gus/am_fenrir": {
-  "seconds": 2.2,
-  "pitch_hz": 153,
-  "pitch_range_st": 16.4,
-  "word_error": 0.2,
-  "heard": "I'm only 30 years old."
+ "n/am_puck": {
+  "seconds": 19.3,
+  "pitch_hz": 122,
+  "pitch_range_st": 10.4,
+  "word_error": 0.017,
+  "heard": "In this town, every lie makes you taller. Nobody has seen our mayor's face since the election.  But me, I have never told a lie, so I'm the shortest man in town.  Even taxis don't see me. And one day, Ivy asked me a question.  And I panicked. And in this town, that is how you say I love you."
  }
 }

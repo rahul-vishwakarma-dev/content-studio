@@ -18,34 +18,34 @@ What a film needs:
 
 Ready. Next: short.py new <template> <name>
 
-[time] graphics ready after 49 s
-n am_puck {'seconds': 19.3, 'pitch_hz': 122, 'pitch_range_st': 10.5, 'word_error': 0.017, 'heard': "In this town, every lie makes you taller. Nobody has seen our mayor's face since the election.  But me, I have never told a lie, so I'm the shortest man in town.  Even taxis don't see me. And one day, Ivy asked me a question.  And I panicked. And in this town, that is how you say I love you."}
-max am_puck {'seconds': 3.3, 'pitch_hz': 130, 'pitch_range_st': 7.7, 'word_error': 0.167, 'heard': 'Doxy.  Me no, not at all.'}
-ivy af_heart {'seconds': 6.6, 'pitch_hz': 211, 'pitch_range_st': 8.1, 'word_error': 0.0, 'heard': "I love your new haircut.  Max, do you like me?  Oh, well, I don't like you either."}
-leo am_onyx {'seconds': 2.4, 'pitch_hz': 84, 'pitch_range_st': 11.1, 'word_error': 0.0, 'heard': "I'm five minutes away."}
-gus am_fenrir {'seconds': 2.2, 'pitch_hz': 153, 'pitch_range_st': 16.4, 'word_error': 0.2, 'heard': "I'm only 30 years old."}
-film 38.40 s
+[time] graphics ready after 50 s
+max am_puck {'seconds': 3.5, 'pitch_hz': 133, 'pitch_range_st': 7.4, 'word_error': 0.143, 'heard': 'Hey, Toxie.  Me no, not at all.'}
+gus am_fenrir {'seconds': 2.2, 'pitch_hz': 154, 'pitch_range_st': 16.4, 'word_error': 0.2, 'heard': "I'm only 30 years old."}
+ivy af_heart {'seconds': 6.6, 'pitch_hz': 210, 'pitch_range_st': 7.9, 'word_error': 0.0, 'heard': "I love your new haircut.  Max, do you like me?  Oh, well, I don't like you either."}
+leo am_onyx {'seconds': 2.4, 'pitch_hz': 85, 'pitch_range_st': 11.3, 'word_error': 0.0, 'heard': "I'm five minutes away."}
+n am_puck {'seconds': 19.3, 'pitch_hz': 122, 'pitch_range_st': 10.4, 'word_error': 0.017, 'heard': "In this town, every lie makes you taller. Nobody has seen our mayor's face since the election.  But me, I have never told a lie, so I'm the shortest man in town.  Even taxis don't see me. And one day, Ivy asked me a question.  And I panicked. And in this town, that is how you say I love you."}
+film 38.67 s
 rule       0.00 to   2.93
 gus        2.93 to   5.50
 ivy        5.50 to   7.97
 leo        7.97 to  10.60
 mayor     10.60 to  13.70
 small     13.70 to  17.83
-taxi      17.83 to  21.27
-ask       21.27 to  23.73
-question  23.73 to  25.60
-panic     25.60 to  27.10
-no        27.10 to  30.97
-either    30.97 to  33.90
-love      33.90 to  38.40
-[time] voice ready after 183 s
+taxi      17.83 to  21.50
+ask       21.50 to  23.97
+question  23.97 to  25.83
+panic     25.83 to  27.33
+no        27.33 to  31.20
+either    31.20 to  34.13
+love      34.13 to  38.67
+[time] voice ready after 188 s
 Building the engine. This happens once and takes a minute or two.
-Built tall_town in 95 s.
+Built tall_town in 97 s.
 tall_town is ready.
-[time] built after 278 s
+[time] built after 285 s
 90 pictures, times are seconds inside the shot.
 /content/job/repo/kit_job/out/tall_town/stills/sheet_film.jpg
-[time] all done after 322 s
+[time] all done after 330 s
 [colab] VM released after 5.8 min
 [colab] No active sessions found on server.
 Current balance: 0.00 compute units
