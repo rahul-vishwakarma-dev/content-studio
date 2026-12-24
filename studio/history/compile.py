@@ -16,8 +16,8 @@ POSES = set("armsUp brace cling duck flyBack handOnHip hipsHands hug hugLow pock
 DOES = set("jump startle fall fallL lie lieL vanish appear float sweat shake calm rise".split())
 SLOT = {"L": (-.56, 0), "C": (0, 0), "R": (.56, 0), "LL": (-1.0, 0), "RR": (1.0, 0), "BL": (-.6, -1.1), "B": (0, -1.2), "BR": (.6, -1.1), "FL": (-.62, .45), "FR": (.62, .45), "offL": (-2.7, 0), "offR": (2.7, 0)}
 CAMS = {"wide": (1.5, 5.6, 1.75, 62, .16), "all": (1.45, 4.2, 1.34, 62, .14), "two": (1.4, 3.25, 1.27, 62, .12), "mid": (1.4, 2.55, 1.30, 61, .12), "close": (1.47, 1.85, 1.38, 60, .10), "low": (.45, 3.3, 1.5, 64, .12), "high": (3.3, 3.9, .75, 62, .12), "table": (1.75, 2.0, .95, 58, .08)}
-PLACES = set("giza desert nile etown etemple palace tomb cell rome forum rstreet villa arena rcamp steppe jcastle jroom jstreet shore deck greece castle village hall salon china snow field forest".split())
-TIMES = {"day", "dusk", "dawn", "night", "storm", "fire"}; INDOOR = {"tomb", "cell", "hall", "jroom", "villa", "salon", "etemple", "palace"}
+PLACES = set("crypt court giza desert nile etown etemple palace tomb cell rome forum rstreet villa arena rcamp steppe jcastle jroom jstreet shore deck greece castle village hall salon china snow field forest".split())
+TIMES = {"day", "dusk", "dawn", "night", "storm", "fire"}; INDOOR = {"crypt", "court", "tomb", "cell", "hall", "jroom", "villa", "salon", "etemple", "palace"}
 FX = {"star", "flash", "shake", "dark", "poof", "fire", "torch", "light", "bolt"}
 ANIMS = {"pop", "drop", "rise", "inL", "inR", "outL", "outR", "bob", "sway", "shake", "beat", "spin", "tip", "tipL", "throwL", "throwR", "show", "hide", "grow", "up"}
 SOUNDS = set("whoosh pop boing plop thud thunder flyoff slideup munch sting splash poof bang spark ding bell glassring smash caw meow oink squeak knock clap stir steps crack rumble fire breeze gale growl squeak".split())

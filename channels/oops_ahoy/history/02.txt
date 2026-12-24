@@ -1,5 +1,4 @@
 # Oops Ahoy history films, in posting order (goes on from the file before). Format: studio/history/compile.py.
-# DRAFT
 
 == hk_stone_heist | Four Students Stole The King's Stone On Christmas
 why: On Christmas Day 1950 four Scottish students, Ian Hamilton, Gavin Vernon, Kay Matheson and Alan Stuart, took the Stone of Scone from Westminster Abbey. England had taken it from Scotland in 1296, and kings were crowned over it. It weighs about 152 kg and broke in two. In April 1951 it was left in Arbroath Abbey. Nobody was charged. It went back to Scotland for good in 1996.
@@ -69,7 +68,7 @@ music: comic
 thumb: ROME: SOLD! @ 0.7
 cast: julianus | bm_daniel | skin #ecc49a; body 60 68 76 194 #f7f1e4; tunic #f7f1e4 #7a2a5a; toga #f7f1e4 #7a2a5a; hair curls #5a4a3a; beard #5a4a3a; cheeks
 n | The Roman Empire was once sold at an auction. Yes. The whole empire. | set rome:day; cam two; centurion L grin armsUp; julianus R happy armsUp; + soldsign x=.02 y=1.75 z=.3 s=.9 pop@6; ! bang@6
-n | It started with murder. The emperor's own guards killed him. | set palace:night; cam two; centurion L angry point; emperor R terror brace; emperor@-3 lie; ! dark@-1
+n | It started with murder. The emperor's own guards killed him. | set villa:night; cam two; centurion L angry point; emperor R terror brace; emperor@-3 lie; ! dark@-1
 n | But then the guards had a funny idea. Let's sell his job. | set rcamp:day; cam all; centurion L grin think; legionary R laugh hipsHands; + crown x=.05 y=1.75 z=.3 s=.7 pop@-1; ! ding@-1
 n | Two rich men showed up, and started shouting prices. | cam all; senator L angry armsUp; julianus R angry armsUp; centurion B laugh hipsHands
 senator | Twenty thousand for every soldier! | cam close:senator; senator C angry point; + moneybag x=.42 y=1.3 z=.3 s=.7 pop@0
@@ -77,7 +76,7 @@ julianus | Twenty five thousand! | cam close:julianus; julianus C laugh armsUp l
 n | Sold! To the man in the back. His name was Didius Julianus. | set rcamp:day; cam low; julianus C happy armsUp; centurion BL laugh; legionary BR laugh; ! bang@0; + crown x=0 y=2.05 z=.2 s=.7 drop@1; ! star@1 x=.4 y=1.8 z=.6
 n | But the people of Rome hated him. They threw stones at him in the street. | set rstreet:day; cam two; julianus C terror duck; roman BL angry armsUp; rlady BR angry point; + rock x=.3 y=1.6 z=.3 s=.35 inR@7; + rock x=-.3 y=1.5 z=.3 s=.35 inL@9
 n | And far away, a real general heard the news, and started marching. | set rcamp:dawn; cam low; caesar2 C angry point; + army x=0 z=-1.5 s=1.3; ! rumble@-1
-n | The guards ran away. The emperor sat alone in his palace. | set palace:night; cam wide; julianus C sad slump; + throne x=0 z=-.6 s=1.1; ! dark@0
+n | The guards ran away. The emperor sat alone in his palace. | set villa:night; cam wide; julianus C sad slump; + throne x=0 z=-.6 s=1.1; ! dark@0
 n | A soldier walked in. And his last words were, but what have I done wrong? | cam two; julianus L sad shrug; legionary R stern brace r=sword
 n | He paid a fortune for an empire. He got sixty six days. | cam mid; julianus C dazed slump look=cam; + crown x=0 y=2.0 z=.2 s=.7 throwR@6; ! smash@7
 
@@ -176,7 +175,7 @@ n | A dead body. They called the police. They thought it was a lost climber. | c
 n | He was older than the pyramids. | set giza:day; cam low; otzi C smug hipsHands look=cam; pharaoh BR shock; ! ding@-1
 n | They named him Otzi. For ten years, everyone thought he froze to death. | set salon:day; cam two; scientist L content point; scientist2 R think content; + snowflake x=0 y=1.7 z=.2 s=.7 pop@-1
 n | Then someone looked at an X-ray. There was an arrow in his back. | cam mid:scientist; scientist C shock seesIt; + xrayarrow x=.4 y=1.2 z=.3 s=.9 pop@5; ! bang@-1; ! shake@-1
-n | So let's play detective. His hand had a deep cut. He had been in a fight, a day or two before. | set forest:day; cam two; otzi L angry brace r=dagger; viking2 R angry brace; otzi@9 wince; ! clap@9
+n | So let's play detective. His hand had a deep cut. He had been in a fight, a day or two before. | set forest:day; cam two; otzi L angry brace r=knifebloodless; viking2 R angry brace; otzi@9 wince; ! clap@9
 n | His stomach was full. Goat, deer, and bread. So he wasn't running. He felt safe. | set snow:dusk; cam two; otzi C content sitFloor r=drumstick; + bonfire x=.5 z=.1 s=.8; ! munch@-1
 n | And someone came, from behind. | set snow:night; cam wide; otzi L content relaxed; + arrow x=.3 y=1.2 z=.1 s=.9 inR@-1; otzi@-1 shock; ! whoosh@-1; ! dark@0
 n | The killer didn't rob him. His copper axe was still there. And that was worth a fortune. | cam mid; + axecopper x=0 y=.4 z=.2 s=1.3; ! star@-1 x=.2 y=1.2 z=.5
@@ -214,9 +213,9 @@ thumb: A BOAT TO KILL MOM @ 0.4
 cast: agrippina | bf_emma | skin #f0cda6; body 48 53 68 200 #7a2a5a; gown #7a2a5a #e8b23c #f7f1e4; sash #e8b23c; hair curls #6b3a22; hat diadem #f2bd3a #7a2a5a; earrings; wrinkles
 cast: nero | am_puck | skin #ecc49a; body 60 68 74 184 #7a2a5a; tunic #7a2a5a #e8b23c; toga #8a2f66 #e8b23c; hair curls #c98a4a; hat laurel #e8b23c; cheeks
 n | Emperor Nero built a boat with one special feature. It was designed to kill his mother. | set shore:dusk; cam two; nero L smug point; agrippina R content relaxed; + galley x=.4 z=-1.4 s=1.1; nero@-1 grin look=cam
-n | She had made him emperor. But she never stopped telling him what to do. | set palace:day; cam two; agrippina L angry point; nero R wince slump; ! shake@-1
+n | She had made him emperor. But she never stopped telling him what to do. | set villa:day; cam two; agrippina L angry point; nero R wince slump; ! shake@-1
 nero | Enough, mother. | cam close:nero; nero C angry look=cam
-n | He couldn't just murder her. People would talk. It had to look like an accident. | set palace:night; cam two; nero L think suspicious; captain2 R nervous think; + galley x=.05 y=1.5 z=.2 s=.35 pop@-1; captain2@-1 shock
+n | He couldn't just murder her. People would talk. It had to look like an accident. | set villa:night; cam two; nero L think suspicious; captain2 R nervous think; + galley x=.05 y=1.5 z=.2 s=.35 pop@-1; captain2@-1 shock
 n | So he hugged her, kissed her goodbye, and put her on the boat. | set shore:night; cam two; nero L happy hugLow; agrippina R happy hugLow; + heart x=0 y=1.8 z=.2 s=.5 pop@2; nero@-3 suspicious glance
 n | Out at sea, the heavy roof crashed down. | set deck:night; cam two; agrippina L panic duck; rlady R terror duck; + roofslab x=0 y=1.7 z=0 s=1.4 drop@5; ! smash@6; ! shake@6
 n | It killed a servant. But her couch was so strong, it saved her. | cam two; agrippina L dazed sitFloor; rlady R shock seesIt; + roofslab x=0 y=1.15 z=0 s=1.4
@@ -224,7 +223,7 @@ n | Her friend fell in the water and screamed, help, I am the emperor's mother! 
 n | Big mistake. The sailors beat her to death with their oars. | cam two; sailor L angry brace r=oar; captain2 R angry brace r=oar; ! dark@-1; ! bang@5
 n | And the real mother? She said nothing. She quietly swam to the shore. | set shore:night; cam mid:agrippina; agrippina C suspicious look=cam; ! splash@8; + wave x=0 y=-.1 z=.45 s=0.54 bob@0
 n | So Nero gave up on accidents. He sent soldiers to her house. | set villa:night; cam all; legionary L stern brace r=sword; centurion R stern point; agrippina B stern hipsHands; ! knock@-1
-n | One boat, one perfect plan. And his mom could swim. | set palace:night; cam mid:nero; nero C dazed slump look=cam; + galley x=.4 y=1.4 z=.3 s=.35 tip@4; ! ding@-1
+n | One boat, one perfect plan. And his mom could swim. | set villa:night; cam mid:nero; nero C dazed slump look=cam; + galley x=.4 y=1.4 z=.3 s=.35 tip@4; ! ding@-1
 
 == hk_window_war | They Threw Three Men Out Of A Window. 30 Years Of War.
 why: On 23 May 1618 angry Protestant nobles in Prague threw two royal governors and their secretary Philip Fabricius from a high castle window. All three lived. Catholics said angels caught them; a later joke said it was a dung heap. The quarrel grew into the Thirty Years' War. Fabricius was later made Baron von Hohenfall, "of Highfall".
@@ -252,7 +251,7 @@ src: https://en.wikipedia.org/wiki/Tomb_of_Antony_and_Cleopatra
 tags: cleopatra, mark antony, ancient egypt, lost tomb, history mystery
 music: mystery
 thumb: WHERE IS SHE? @ 0.5
-cast: martinez | af_bella | skin #c98f5f; body 50 55 62 190 #d9c08a; coat #d9c08a #a8885a #f3ead6; belt #5a3a26 #e8b23c; hair long #2a1c1a; hat straw #e2c07a
+cast: martinez | af_bella | skin #c98f5f; body 50 55 62 190 #d9c08a; coat #d9c08a #a8885a #f3ead6; belt #5a3a26 #e8b23c; hair long #2a1c1a; hat explorer #e2c07a #6b4a30
 n | Cleopatra is the most famous queen in history. And we have no idea where she is. | set palace:night; cam low; equeen C smug hipsHands look=cam; equeen@-3 vanish; ! poof@-3 x=0 y=1.2 z=.2
 n | Two thousand years ago, she and her love, Mark Antony, lost a war against Rome. | set palace:dusk; cam two; equeen L sad slump; centurion R sad slump; + standard x=.05 z=-1 s=1 rise@-1
 n | They both died. And the Romans let them be buried together. | set tomb:fire; cam two; equeen L asleep relaxed; centurion R asleep relaxed; + heart x=0 y=1.6 z=.2 s=.7 pop@6
@@ -342,7 +341,7 @@ n | It got cold. The birds went silent. Day turned into night. | set field:night
 lydian | Are the gods angry? | cam close:lydian; lydian C terror look=cam
 mede | Drop the sword. Drop it! | cam close:mede; mede C panic look=cam; ! clap@3
 n | They stopped right there. No winner. No loser. Just, peace. | set field:dawn; cam two; lydian L nervous shrug; mede R nervous shrug; + sword x=-.2 y=.1 z=.4 s=.7 drop@3; + sword x=.2 y=.1 z=.4 s=.7 drop@5; + dove x=0 y=1.8 z=.2 s=.7 pop@-1
-n | And to make sure, one king's daughter married the other king's son. | set palace:day; cam two; rlady L happy hug; persian R happy hug; + heart x=0 y=1.8 z=.2 s=.7 pop@-1; ! bell@-1
+n | And to make sure, one king's daughter married the other king's son. | set court:day; cam two; rlady L happy hug; persian R happy hug; + heart x=0 y=1.8 z=.2 s=.7 pop@-1; ! bell@-1
 n | It was just the moon, passing by. | set field:day; cam wide; lydian L relieved look=up; mede R laugh look=up; + bigsun x=0 y=2.3 z=-1 s=1 pop@-1
 n | The only war ever stopped, by a shadow. | cam two; lydian L happy hug; mede R happy hug; ! star@-1 x=.4 y=1.8 z=.6
 
@@ -377,7 +376,7 @@ n | He was only about twenty five. Not famous yet. The pirates wanted twenty bag
 ycaesar | Twenty? I am worth fifty! | cam close:ycaesar; ycaesar C angry point look=cam; ! ding@-1
 n | The pirates looked at each other. Um. Okay. | cam two; pirate L shock look=R; pirate2 R shrug surprised look=L
 n | So his friends went to get the money. And Caesar stayed on the island for thirty eight days. | set shore:day; cam two; ycaesar L content sitFloor; pirate R suspicious hipsHands; + calendar x=.05 y=1.6 z=.2 s=.8 pop@-3
-n | He acted like he was the boss. When he wanted to sleep, he told them to be quiet. | set tomb:night; cam two; ycaesar L angry point; pirate R nervous slump; pirate2 BR nervous tuck; ! dark@-1
+n | He acted like he was the boss. When he wanted to sleep, he told them to be quiet. | set cell:night; cam two; ycaesar L angry point; pirate R nervous slump; pirate2 BR nervous tuck; ! dark@-1
 n | He read them his poems. If they didn't clap, he called them idiots. | set shore:dusk; cam all; ycaesar L happy strut r=scroll2; pirate R tired slump; pirate2 BR asleep slump; ycaesar@-1 angry point
 n | And he told them, when I'm free, I'll come back and kill you all. | cam mid:ycaesar; ycaesar C content look=cam; ycaesar@-1 wink
 n | They laughed and laughed. What a funny guy. | cam two; pirate L laugh hipsHands; pirate2 R laugh armsUp
@@ -405,4 +404,4 @@ n | They still didn't come. And the lawyer said, of course not. Look at the road
 chass | It's full of cats. | cam close:chass; chass C stern look=cam; ! meow@-1
 n | If a man is in danger on the way to court, he may stay at home. That's the law. | cam two; judge L nervous think; chass R smug point; + cat x=.03 z=.4 s=.9 pop@-1; judge@-1 shock
 n | The judge couldn't answer. He put the case off. And we never hear about it again. | cam two; judge L dazed slump; chass R laugh hipsHands; ! knock@6
-n | The lawyer became famous. The rats, went home. And had dinner. | set field:dusk; cam mid; + rat x=-.15 z=.2 s=1.2; + bread x=.3 y=.1 z=.3 s=.8 pop@-1; ! munch@-1
+n | The lawyer became famous. The rats, went home. And had dinner. | set field:dusk; cam mid; + rat x=-.15 y=.35 z=.2 s=1.2; + bread x=.3 y=.45 z=.3 s=.8 pop@-1; ! munch@-1
