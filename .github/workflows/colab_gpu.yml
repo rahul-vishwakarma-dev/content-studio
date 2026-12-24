@@ -11,8 +11,9 @@ on:
     inputs:
       job: { description: "Job file", default: studio/colab/jobs/benchmark_toon3d.json }
       key: { description: "Opens colab_payload.enc, if the branch has one", default: "" }
+      where: { description: "colab, or github = draw on this runner's processor (slow, when Colab has no free GPU)", default: colab }
 permissions: { contents: write }
-concurrency: { group: "colab-gpu", cancel-in-progress: false }   # one GPU at a time
+concurrency: { group: "${{ inputs.where == 'github' && 'render-lane-11' || 'colab-gpu' }}", cancel-in-progress: false }   # one GPU at a time
 jobs:
   render:
     runs-on: ubuntu-24.04
@@ -32,19 +33,27 @@ jobs:
           [ -f colab_payload.enc ] || exit 0
           (umask 077; jq -r '.inputs.key' "$GITHUB_EVENT_PATH" > /dev/shm/k)
           openssl enc -d -aes-256-cbc -pbkdf2 -pass file:/dev/shm/k -in colab_payload.enc | tar xz; rm -f /dev/shm/k
+      - name: Render on this runner
+        if: inputs.where == 'github'
+        run: |
+          set -o pipefail; mkdir -p "$RUNNER_TEMP/log" colab_out/kit_job
+          sudo env SOFT=1 MODE="$(jq -r .env.MODE "$JOB")" HOME=/root bash kit_job/run.sh 2>&1 | tee "$RUNNER_TEMP/log/colab_log.txt"
+          cp -r kit_job/result colab_out/kit_job/
       - name: Google sign-in
+        if: inputs.where != 'github'
         env:
           COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
         run: |
           [ -n "$COLAB_ADC_JSON" ] || { echo "::error::Add the secret COLAB_ADC_JSON first, see studio/colab/README.md"; exit 1; }
           (umask 077; printf '%s' "$COLAB_ADC_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS")
       - name: Render on Colab
+        if: inputs.where != 'github'
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/log"
           python -u studio/colab/run_job.py "$JOB" 2>&1 | tee "$RUNNER_TEMP/log/colab_log.txt"
       - name: Release the GPU (also after a cancel)
-        if: always()
+        if: always() && inputs.where != 'github'
         run: |
           colab --auth=adc stop -s "$COLAB_SESSION" || true   # already released after a normal run
           rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
