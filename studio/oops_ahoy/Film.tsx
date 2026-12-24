@@ -13,6 +13,7 @@ import { stateAt } from "./acting";
 import { PICS, svgOf } from "./pictures";
 import { note, bolt, ball } from "./props";
 import { view, mood, propAt } from "./stage";
+import { INSIDE } from "./set/places";
 import { WIDTH, HEIGHT, D_SCALE, m2D } from "./layout";
 import { compile, type Film as FilmData, type Timeline, type W as Word } from "./script";
 import FILM from "./film.json";
@@ -44,8 +45,8 @@ const Inner: React.FC<{ F: number }> = ({ F }) => {
   const shot = C.shots.filter((s) => s.f0 <= F).pop()!, md = mood(C, F), line = C.lines.find((l) => F >= l.words[0].f0 && F < l.words[l.words.length - 1].f1);
   const live = shot.cast.map((id) => ({ id, st: stateAt(C.tracks[id], F, hash(id) * 0.37, line?.words ?? [], line?.who === id) })).filter((x) => x.st && !x.st.gone) as { id: string; st: NonNullable<ReturnType<typeof stateAt>> }[];
   const where = (who: string): [number, number, number] => { const x = live.find((l) => l.id === who); return x ? [x.st.at[0], x.st.at[1], CAST[who].style.size ?? 1] : [1, 0, 1]; };
-  W.float(F, md.swell);
-  const s = view(shot, F, where, C.fx), M = W.ship.deck.matrixWorld, cp = new THREE.Vector3(...s.pos).applyMatrix4(M), tp = new THREE.Vector3(...s.target).applyMatrix4(M);
+  W.float(F, md.swell); const base = W.go(shot.place);
+  const s = view(shot, F, where, C.fx), M = base.matrixWorld, cp = new THREE.Vector3(...s.pos).applyMatrix4(M), tp = new THREE.Vector3(...s.target).applyMatrix4(M);
   const fwd = tp.clone().sub(cp).normalize(), up = new THREE.Vector3(0, 1, 0).applyAxisAngle(fwd, THREE.MathUtils.degToRad(s.roll));
   cam.position.copy(cp); cam.up.copy(up); cam.lookAt(tp); cam.fov = s.fov; cam.near = 0.05; cam.far = 2500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   W.foamOn.v = md.swell > 0.3; const e = W.update(F, cam, md.mix);
@@ -56,7 +57,7 @@ const Inner: React.FC<{ F: number }> = ({ F }) => {
     if (!ready) return;
     const tint = new THREE.Color("#ffffff").lerp(new THREE.Color("#a9b6d6"), e.night); Object.values(MATS).forEach((m) => m.color.copy(tint));
     const all: THREE.Object3D[] = [], cs: THREE.Object3D[] = [], own: THREE.Object3D[] = [], put = (o: THREE.Object3D, p: THREE.Vector3 | [number, number, number], to?: THREE.Object3D) => { if (Array.isArray(p)) o.position.set(...p); else o.position.copy(p); (to ?? { add: (x: THREE.Object3D) => all.push(x) }).add(o); return o; };
-    if (shot.bg) { const far = shot.bg === "harbour" ? 3 : 2; put(card(shot.bg, far), [m2D(-34), m2D(-0.6), 0]); }
+    if (shot.bg && shot.place === "ship") { const far = shot.bg === "harbour" ? 3 : 2; put(card(shot.bg, far), [m2D(-34), m2D(-0.6), 0]); }
     for (const { id, st } of live) {
       const base: Style3 = st.key.wear ? WEAR[st.key.wear] : CAST[id].style, ch = buildCharacter(st.pose, { ...base, width: (base.width ?? 1) * st.girth }, env), j = ch.userData.joints as Joints, g = new THREE.Group(); g.add(ch); cs.push(ch);
       const d = c.clone().sub(j.head), n = d.length(), dir = d.normalize(), kc = 1 - 0.42 / n, z = base.size ?? 1;
@@ -85,9 +86,10 @@ const Inner: React.FC<{ F: number }> = ({ F }) => {
 const rnd = (i: number, j: number) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
 const Over: React.FC<{ F: number }> = ({ F }) => {
   const md = mood(C, F), out: React.ReactNode[] = []; let flash = 0, bang = -1;
-  if (md.rain) for (let i = 0; i < 70; i++) { const p = (F * 0.09 + rnd(i, 1)) % 1, x = -300 + 1500 * rnd(i, 2) + 460 * p, y = -200 + 2300 * p; out.push(<line key={`r${i}`} x1={x} y1={y} x2={x + 26} y2={y + 120} stroke="#e4eefc" strokeOpacity={0.5} strokeWidth={3 + 2 * rnd(i, 3)} strokeLinecap="round" />); }
+  const roof = INSIDE.includes((C.shots.filter((s) => s.f0 <= F).pop()?.place ?? "ship").split(":")[0]);
+  if (md.rain && !roof) for (let i = 0; i < 70; i++) { const p = (F * 0.09 + rnd(i, 1)) % 1, x = -300 + 1500 * rnd(i, 2) + 460 * p, y = -200 + 2300 * p; out.push(<line key={`r${i}`} x1={x} y1={y} x2={x + 26} y2={y + 120} stroke="#e4eefc" strokeOpacity={0.5} strokeWidth={3 + 2 * rnd(i, 3)} strokeLinecap="round" />); }
   const windy = C.fx.some((x) => x.k === "wind" && F >= x.f && F < x.f + 45);
-  if (md.rain || windy) for (let i = 0; i < 9; i++) { const p = (F * 0.055 + rnd(i, 4)) % 1, y = 140 + 190 * i + 40 * Math.sin(i), x = -700 + 2300 * p, l = 420 + 260 * rnd(i, 5); out.push(<path key={`w${i}`} d={`M ${x} ${y} q ${l * 0.3} -46 ${l * 0.55} 0 t ${l * 0.45} 0`} fill="none" stroke="#ffffff" strokeOpacity={0.75} strokeWidth={8} strokeLinecap="round" />); }
+  if ((md.rain && !roof) || windy) for (let i = 0; i < 9; i++) { const p = (F * 0.055 + rnd(i, 4)) % 1, y = 140 + 190 * i + 40 * Math.sin(i), x = -700 + 2300 * p, l = 420 + 260 * rnd(i, 5); out.push(<path key={`w${i}`} d={`M ${x} ${y} q ${l * 0.3} -46 ${l * 0.55} 0 t ${l * 0.45} 0`} fill="none" stroke="#ffffff" strokeOpacity={0.75} strokeWidth={8} strokeLinecap="round" />); }
   for (const x of C.fx) { const t = F - x.f; if (t < 0) continue;
     if (x.k === "breeze" && t < 26) { const d = "M -80 560 C 200 480 380 640 560 600 C 760 560 760 400 640 400 C 540 400 540 560 700 580 C 860 600 980 520 1180 540"; for (const [col, w] of [["#1a101055", 20], ["#ffffff", 11]] as const) out.push(<path key={`b${x.f}${w}`} d={d} pathLength={1} fill="none" stroke={col} strokeWidth={w} strokeLinecap="round" strokeDasharray="0.34 2" strokeDashoffset={0.36 - 1.4 * (t / 26)} />); }
     if (x.k === "bolt" && t < 5) flash = Math.max(flash, [0.8, 0.35, 0.1, 0.45, 0.2][t]); if (x.k === "flash" && t < 6) flash = Math.max(flash, 0.9 - t * 0.16); if (x.k === "bang" && t < 8) bang = t; }

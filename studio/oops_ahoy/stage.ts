@@ -1,6 +1,7 @@
 // Oops Ahoy engine · camera, light and picture-prop movement as pure functions of the frame. Metres.
 import { WIDTH, HEIGHT, m2D } from "./layout";
 import type { Compiled, Prop, Shot, Fx } from "./script";
+import { INSIDE } from "./set/places";
 import type { Hour } from "./set/lights";
 export { WIDTH, HEIGHT };
 export const cl = (x: number) => Math.min(1, Math.max(0, x)), sm = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
@@ -12,7 +13,9 @@ export function view(s: Shot, F: number, where: (who: string) => [number, number
   const [name, ...mods] = s.cam.split("+"), [kind, arg = ""] = name.split(":"), raw = cl((F - s.f0) / Math.max(1, s.f1 - s.f0)), fast = mods.includes("fast");
   let k = fast ? sm((F - s.f0) / 14) : raw * 0.75 + 0.25 * sm(raw); if (mods.includes("out")) k = 1 - k;
   const w = arg && isNaN(Number(arg)) ? where(arg) : ([1, Number(arg) || 0, 1] as [number, number, number]), h = w[2]; let v: View;
-  if (kind === "wide") v = { pos: l3([21, 2.8, 11], [18, 2.6, 9], k), target: [2, 4.0, 0], fov: 60, roll: 0 };
+  const inside = INSIDE.includes(s.place.split(":")[0]);
+  if (kind === "wide" && s.place !== "ship") v = inside ? { pos: l3([8.6, 2.3, 0], [7.6, 2.0, 0], k), target: [0, 1.5, 0], fov: 50, roll: 0 } : { pos: l3([12, 2.5, 4], [9.5, 2.2, 3], k), target: [0, 1.7, 0], fov: 52, roll: 0 };
+  else if (kind === "wide") v = { pos: l3([21, 2.8, 11], [18, 2.6, 9], k), target: [2, 4.0, 0], fov: 60, roll: 0 };
   else if (kind === "all") v = { pos: l3([5.95, 1.4, 0], [5.35, 1.35, 0], k), target: [1, 1.08, 0], fov: 50, roll: 0 };
   else if (kind === "mid") v = { pos: l3([w[0] + 3.0, 1.05 * h, w[1]], [w[0] + (fast ? 1.9 : 2.5), 1.12 * h, w[1]], k), target: [w[0], 1.06 * h, w[1]], fov: 50, roll: 0 };
   else if (kind === "close") v = { pos: l3([w[0] + 2.1, 1.25 * h, w[1]], [w[0] + (fast ? 1.45 : 1.75), 1.25 * h, w[1]], k), target: [w[0], 1.18 * h, w[1]], fov: 50, roll: 0 };

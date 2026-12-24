@@ -2,12 +2,13 @@
     python studio/oops_ahoy/make.py film <id> <work dir>    film.json + episode.json (for studio/cartoon_kit/kokoro_voice.py)
     python studio/oops_ahoy/make.py list                    every story id in file order
     python studio/oops_ahoy/make.py next                    the first story that is neither in the bucket nor handed to YouTube (empty = all done)
+    python studio/oops_ahoy/make.py queue [n]               gives the first n stories (all) that have no slot yet the next free slots in films.json: 19:00 and 01:00 UTC
 A story in the text files:
     == <id> | <title on YouTube>
     why: <description line>            src: <links>            tags: <a, b>
     n | text | cam two; hr day; captain L hips angry r=banana; sailor@3 panic shock; + banana z=.4 drop@2; ! bolt@-1; gap .4
 `n` is the narrator, any other name is a character of cast.ts. "+" adds a picture prop, "-" clears them, "!" is an effect. The words are explained in script.ts."""
-import glob, json, os, sys
+import datetime as dt, glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 # free Kokoro voices (Apache 2.0): the narrator and the captain were approved by Rahul on 24 Dec 2026
 VOICES = {"n": "am_fenrir", "captain": "bm_fable", "sailor": "am_puck", "cook": "bm_george", "old": "bm_lewis", "mate": "am_michael", "redhead": "af_heart", "lady": "bf_emma", "priest": "bm_daniel",
@@ -32,7 +33,7 @@ def stories():
                 seg = seg.strip()
                 if not seg: continue
                 a, _, b = seg.partition(" "); b = b.strip()
-                if a in ("cam", "hr", "bg"): l[a] = "" if b == "none" else b
+                if a in ("cam", "hr", "bg", "in"): l[a] = "" if b == "none" else b
                 elif a == "gap": l["gap"] = float(b)
                 elif a == "+": l.setdefault("set", []).append(b)
                 elif a == "-": l.setdefault("set", []).insert(0, "-")
@@ -55,7 +56,22 @@ def waiting():
     return next((i for i in stories() if i not in posted and not stock.meta("oa", i)), "")
 
 
+SLOTS = (1, 19)   # UTC: evening in New York, evening in London (research of 24 Dec 2026)
+
+
+def queue(n=999):
+    p = os.path.join(ROOT, "channels/oops_ahoy/films.json"); films = json.load(open(p, encoding="utf-8")); utc = dt.timezone.utc
+    t = max([dt.datetime.now(utc) + dt.timedelta(hours=6)] + [dt.datetime.fromisoformat(f["publish_at"].replace("Z", "+00:00")) for f in films.values()])
+    for i, s in [(i, s) for i, s in stories().items() if i not in films][:n]:
+        t = min(x for d in (0, 1, 2) for h in SLOTS if (x := t.replace(hour=h, minute=0, second=0, microsecond=0) + dt.timedelta(days=d)) > t)
+        films[i] = {"publish_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "title": s["title"], "tags": [x.strip() for x in s["tags"].split(",")],
+                    "description": f"{s['why']}\n\nSource: {s['src'].replace(' ', ' , ')}\n\nOops Ahoy: history's strangest true stories and mysteries, told as cartoons.\n#shorts #history #mystery"}
+        print(films[i]["publish_at"], i)
+    json.dump(films, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "list": print("\n".join(stories()))
     elif sys.argv[1] == "next": print(waiting())
+    elif sys.argv[1] == "queue": queue(*map(int, sys.argv[2:3]))
     else: film(sys.argv[2], sys.argv[3])

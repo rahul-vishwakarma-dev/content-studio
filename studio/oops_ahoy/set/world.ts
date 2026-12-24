@@ -12,6 +12,7 @@ import { Ropes, ropeMat, ropeTime } from "../../../kit/rope";
 import { applySiteLight, type Lamp } from "../../../kit/character/paint";
 import { mountLights, skyUrls, type Hour, type Lights } from "./lights";
 import { buildShip, SLOOP } from "./ship";
+import { buildPlace, type Place } from "./places";
 import { deckBarrel } from "./props";
 import { BARREL, D_SCALE } from "../layout";
 
@@ -46,8 +47,12 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
     return { a: [a.x, a.z] as [number, number], b: [b.x, b.z] as [number, number], r: SLOOP.beam * 0.42 }; };
   const nightOf = (h: HourMix) => (h.a === "night" ? 1 - (h.k ?? 0) : 0) + (h.b === "night" ? (h.k ?? 0) : 0);
 
+  const places = new Map<string, Place>();
+  /** builds a place (once) and moves everybody there; "ship" is the deck */
+  const go = (name: string) => { places.forEach((p, n) => { p.g.visible = n === name; }); if (name !== "ship" && !places.has(name)) { const p = buildPlace(name); places.set(name, p); root.add(p.g); }
+    const p = places.get(name); ship.g.visible = !p; sea.mesh.visible = !p || p.sea; const to = p ? p.g : C; if (chars.parent !== to) to.add(chars); root.updateMatrixWorld(true); return to; };
   const foamOn = { v: true };
-  return { foamOn, root, L, sea, ship, chars, barrel,
+  return { foamOn, go, root, L, sea, ship, chars, barrel,
     load: async () => { await L.load(skyUrls(staticFile)); await texturesReady(); },
     /** 1) the ship rides the waves at frame F (call it BEFORE placing a camera that is mounted on the ship) */
     float: (F: number, swell = 1) => {
@@ -59,7 +64,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
     update: (F: number, cam: THREE.PerspectiveCamera, h: HourMix) => {
       const t = 3 + F / 30, e = L.blend(h.a, h.b ?? h.a, h.k ?? 0), kN = nightOf(h);
       L.light.fit(cam, 26, 14); scene.userData.camera = cam;
-      sea.foam = foamOn.v ? [hullFoam()] : [];
+      sea.foam = foamOn.v && ship.g.visible ? [hullFoam()] : [];
       sea.update(t, cam, { ...e.sea, sun: e.sun, sunCol: e.sunCol });
       ship.update(t, e.sun, e.sunCol, cam); ropeTime.value = t;
       ship.lanterns.forEach((l) => l.light(kN));
