@@ -249,5 +249,12 @@
   "at": "2026-12-24T20:00+05:30",
   "posted_at": "2026-12-24T00:22:08+00:00",
   "provider": "zernio"
+ },
+ "ks3d_lift_rassi": {
+  "url": "https://www.youtube.com/watch?v=tMWEAwXOklY",
+  "slot": "2026-12-24T11:00:00+05:30",
+  "at": "2026-12-24T11:00+05:30",
+  "posted_at": "2026-12-24T05:30:28+00:00",
+  "provider": "zernio"
  }
 }
