@@ -1,21 +1,21 @@
 {
  "mode": "sheet",
  "films": [
-  "hk_stone_heist",
-  "hk_space_dagger",
-  "hk_yasuke",
-  "hk_rome_auction",
-  "hk_beast",
-  "hk_musashi_oar",
-  "hk_tut_curse",
-  "hk_haunted_house",
-  "hk_iceman",
-  "hk_47_ronin",
-  "hk_nero_boat",
-  "hk_window_war",
-  "hk_cleopatra_tomb",
-  "hk_ninth_legion",
-  "hk_khutulun"
+  "hk_king_carpark",
+  "hk_eclipse_battle",
+  "hk_sunken_city",
+  "hk_caesar_pirates",
+  "hk_rat_lawyer",
+  "hk_live_forever",
+  "hk_dodecahedron",
+  "hk_kadesh",
+  "hk_pied_piper",
+  "hk_kamikaze",
+  "hk_alexander_body",
+  "hk_toilet_disaster",
+  "hk_fire_pigs",
+  "hk_empty_fort",
+  "hk_hatshepsut"
  ],
  "take": 1
 }
