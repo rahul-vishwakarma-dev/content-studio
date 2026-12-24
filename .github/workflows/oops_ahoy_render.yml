@@ -5,7 +5,7 @@ run-name: "Oops Ahoy · ${{ github.event_name == 'schedule' && 'next film' || in
 #   by hand    film = a story id (made again even if it is in the bucket)
 #   push of channels/oops_ahoy/render.json on a claude/ branch (tests, commits the result to the branch):
 #              {"mode": "sheet", "films": ["oa_salt", ...]}   sheets/<film>.jpg, about two frames a line   |   {"mode": "film", "films": ["oa_salt"]}   sheets/<film>.mp4, and the bucket
-# Posting is another workflow (oops_ahoy_post.yml). Only 8 render jobs at once: the other channels share the runners.
+# Posting is another workflow (oops_ahoy_post.yml). Render jobs wait for one of the 12 render lanes that all channels share.
 on:
   schedule:
     - cron: "11 1-23/2 * * *"
@@ -21,7 +21,7 @@ jobs:
   voice:   # script, voice, sound and checks
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    outputs: { films: "${{ steps.p.outputs.films }}", mode: "${{ steps.p.outputs.mode }}", jobs: "${{ steps.p.outputs.jobs }}" }
+    outputs: { films: "${{ steps.p.outputs.films }}", mode: "${{ steps.p.outputs.mode }}", jobs: "${{ steps.p.outputs.jobs }}", lanes: "${{ steps.p.outputs.lanes }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +32,7 @@ jobs:
           pip install -q requests; J=channels/oops_ahoy/render.json
           if [ "$EV" = push ]; then MODE=$(jq -r .mode $J); FILMS=$(jq -r '.films | join(" ")' $J); else MODE=stock; FILMS=${FILM:-$(python studio/oops_ahoy/make.py next)}; fi
           if [ "$MODE" = sheet ]; then JOBS=$(jq -c '.films' $J); else JOBS='[0,1,2,3,4,5,6,7]'; fi
-          { echo "films=$FILMS"; echo "mode=$MODE"; echo "jobs=$JOBS"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "films=$FILMS"; echo "mode=$MODE"; echo "jobs=$JOBS"; echo "lanes=$(jq -nc '[range(0; 256) | (. + 4) % 12]')"; } | tee -a "$GITHUB_OUTPUT"
       - if: steps.p.outputs.films != ''
         uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: .claude/skills/cartoon-shorts-kit/package-lock.json }
@@ -63,6 +63,8 @@ jobs:
     if: needs.voice.outputs.films != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    # Shared with every heavy render of all channels: 12 lanes, first come first served, so 8 of the 20 runners stay free for posting.
+    concurrency: { group: "render-lane-${{ fromJSON(needs.voice.outputs.lanes)[strategy.job-index] }}", queue: max }
     strategy:
       fail-fast: false
       max-parallel: 8
