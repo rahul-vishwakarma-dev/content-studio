@@ -263,5 +263,12 @@
   "at": "2026-12-25T14:00+05:30",
   "posted_at": "2026-12-24T14:52:33+00:00",
   "provider": "zernio"
+ },
+ "ks3d_thermos": {
+  "url": "zernio-scheduled:6b2d6704a160167ca59ac9b8",
+  "slot": "2026-12-25T20:00:00+05:30",
+  "at": "2026-12-25T20:00+05:30",
+  "posted_at": "2026-12-24T18:40:06+00:00",
+  "provider": "zernio"
  }
 }
