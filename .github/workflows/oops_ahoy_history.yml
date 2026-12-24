@@ -1,0 +1,136 @@
+name: "Oops Ahoy · make history films"
+run-name: "Oops Ahoy history · ${{ github.event_name == 'schedule' && 'next film' || inputs.film || 'from render.json' }}"
+# A story (channels/oops_ahoy/history/*.txt) becomes a finished film in the bucket: free Kokoro voice, C++ cartoon engine (studio/history) drawn by the processor (Mesa), no key, no credits.
+#   schedule   the next story that is not in the bucket yet; nothing to do = a few seconds
+#   by hand    film = a story id. now = true: public as soon as it is uploaded instead of the next free slot
+#   push of channels/oops_ahoy/history/render.json on a claude/ branch (tests, results are committed to the branch):
+#              {"mode": "sheet", "films": ["hk_x", ...]}   sheets/<film>.jpg, two pictures a line   |   {"mode": "film", "films": ["hk_x"]}   sheets/<film>.mp4 and .jpg, and the bucket
+# Posting is another workflow (oops_ahoy_post.yml). Render jobs wait for one of the 12 render lanes that all channels share.
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      film: { description: "Story id (empty = the next one)", default: "" }
+      now: { description: "Public right away", type: boolean, default: false }
+  push:
+    branches: ["claude/**"]
+    paths: ["channels/oops_ahoy/history/render.json"]
+permissions: { contents: read }
+concurrency: { group: "oops-ahoy-history-${{ github.event_name == 'push' && github.run_id || 'main' }}", cancel-in-progress: false }
+env: { EGL_PLATFORM: surfaceless, LIBGL_ALWAYS_SOFTWARE: "1", GALLIUM_DRIVER: llvmpipe }
+jobs:
+  voice:   # script, voice, sound, pictures and the engine itself
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: { films: "${{ steps.p.outputs.films }}", mode: "${{ steps.p.outputs.mode }}", jobs: "${{ steps.p.outputs.jobs }}", lanes: "${{ steps.p.outputs.lanes }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: p
+        env: { FILM: "${{ inputs.film }}", NOW: "${{ inputs.now }}", R2_PUBLIC_BASE: "${{ vars.R2_PUBLIC_BASE }}", EV: "${{ github.event_name }}" }
+        run: |
+          pip install -q requests; J=channels/oops_ahoy/history/render.json
+          if [ "$EV" = push ]; then MODE=$(jq -r .mode $J); FILMS=$(jq -r '.films | join(" ")' $J); else MODE=stock; FILMS=${FILM:-$(python studio/history/compile.py next)}; fi
+          if [ "$MODE" = sheet ]; then JOBS=$(jq -c '.films' $J); else JOBS='[0,1,2,3,4,5,6,7]'; fi
+          { echo "films=$FILMS"; echo "mode=$MODE"; echo "jobs=$JOBS"; echo "lanes=$(jq -nc --arg m "$MODE$NOW" 'if $m == "film" or $m == "stocktrue" then [range(0; 8) | "oops-now-\(. % 4)"] else [range(0; 256) | "render-lane-\((. + 4) % 11)"] end')"; } | tee -a "$GITHUB_OUTPUT"
+      - if: steps.p.outputs.films != ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg clang libegl-dev libopengl-dev zlib1g-dev > /dev/null
+          pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu   # pinned: newer versions dropped what the English word reader needs
+          pip install -q "kokoro>=0.9.4" soundfile librosa faster-whisper scipy resvg-py pillow
+      - if: steps.p.outputs.films != ''
+        run: |
+          mkdir -p work/bin o; ls studio/history/engine/src/*/*.cpp studio/history/engine/src/history.cpp | xargs -P4 -I{} sh -c 'clang++ -std=c++20 -O2 -w -I studio/history/engine/src -c {} -o o/$(basename {}).o'
+          clang++ o/*.o -lEGL -lOpenGL -lz -lpthread -o work/bin/engine
+      - if: steps.p.outputs.films != ''
+        env: { FILMS: "${{ steps.p.outputs.films }}" }
+        run: |
+          for f in $FILMS; do
+            case $f in hk_gallery*) export HK_STORIES=$PWD/studio/history/gallery;; *) unset HK_STORIES; python studio/history/compile.py check;; esac
+            python studio/history/compile.py film $f work/$f
+            python studio/cartoon_kit/kokoro_voice.py work/$f > voice.log 2>&1 || { tail -30 voice.log; exit 1; }
+            jq -r --arg f $f 'to_entries[] | select(.value.word_error > 0.12) | "::warning::\($f) \(.key): \(.value.word_error) of the words misheard: \(.value.heard)"' work/$f/voice/audition.json
+            python studio/oops_ahoy/sound.py work/$f .claude/skills/cartoon-shorts-kit > sound.log 2>&1 || { tail -30 sound.log; exit 1; }
+            grep -iE "^frames|LUFS|FAIL" sound.log || true
+            python studio/history/compile.py scene $f work/$f; rm -rf work/$f/audio work/$f/voice/lines
+          done
+      - if: steps.p.outputs.films != ''
+        uses: actions/upload-artifact@v4
+        with: { name: history-work, path: work, retention-days: 2 }
+  render:
+    needs: voice
+    if: needs.voice.outputs.films != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    # Shared with every heavy render of all channels: 12 lanes, first come first served, so 8 of the 20 runners stay free for posting. Lane 11 is left out: colab_gpu.yml can hold it for hours. A film wanted right now has 4 lanes of its own.
+    concurrency: { group: "${{ fromJSON(needs.voice.outputs.lanes)[strategy.job-index] }}", queue: max }
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: { job: "${{ fromJSON(needs.voice.outputs.jobs) }}" }
+    env: { MODE: "${{ needs.voice.outputs.mode }}", FILMS: "${{ needs.voice.outputs.films }}", JOB: "${{ matrix.job }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: history-work, path: work }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg libegl1 libopengl0 libgl1-mesa-dri libegl-mesa0 > /dev/null
+          F=$FILMS; [ "$MODE" != sheet ] || F=$JOB; W=$PWD/work/$F; export RK_ROOT=$PWD/studio/history/engine HK_FILM=$W/film.txt HK_CAST=$W/cast.txt HK_PICS=$W/pics; chmod +x work/bin/engine; E=$PWD/work/bin/engine; mkdir -p "$PWD/frames"; OUT=$PWD/frames; cd "$RK_ROOT"; S0=$(date +%s)
+          if [ "$MODE" = sheet ]; then
+            mkdir -p "$OUT/$F"; $E still history "$(jq -r '[.[] | . / 30 + 0.0001] | map(tostring) | join(",")' $W/sheet.json)" "$OUT/$F/%04d.png" --half
+          else
+            N=$(jq -r .frames $W/timeline.json); A=$((N * JOB / 8)); Z=$((N * (JOB + 1) / 8)); T() { python3 -c "print($1/30)"; }
+            $E video history "$OUT/part$JOB.mp4" --from "$(T $A)" --to "$(T $Z)" --crf 15; echo "$((Z - A))" > "$OUT/part$JOB.txt"
+            [ "$JOB" != 0 ] || $E still history "$(jq -r .t $W/thumb.json)" "$OUT/thumb.png"
+          fi
+          echo "rendered in $(($(date +%s) - S0)) s"; ls -la "$OUT" | head
+      - uses: actions/upload-artifact@v4
+        with: { name: "history-frames-${{ matrix.job }}", path: frames, retention-days: 2 }
+  finish:
+    needs: [voice, render]
+    if: ${{ !cancelled() && needs.voice.result == 'success' && needs.voice.outputs.films != '' && (needs.render.result == 'success' || needs.voice.outputs.mode == 'sheet') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: write, actions: write }
+    env:
+      MODE: ${{ needs.voice.outputs.mode }}
+      FILMS: ${{ needs.voice.outputs.films }}
+      NOW: ${{ inputs.now && 'now' || '' }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: history-work, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "history-frames-*", path: frames, merge-multiple: true }
+      - run: command -v ffmpeg > /dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg > /dev/null); pip install -q pillow boto3 requests
+      - if: env.MODE != 'sheet'
+        run: |
+          W="work/$FILMS"; N=$(jq -r .frames "$W/timeline.json"); for i in 0 1 2 3 4 5 6 7; do echo "file part$i.mp4"; done > frames/list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i frames/list.txt -i "$W/mix.m4a" -map 0:v -map 1:a -c:a copy -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -r 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -shortest -movflags +faststart film.mp4
+          GOT=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 film.mp4 | tr -d ,); echo "$GOT of $N frames"; [ $((N - GOT)) -le 3 ] && [ $((GOT - N)) -le 1 ] || { echo "::error::wrong length"; exit 1; }
+          python studio/history/compile.py thumb "$W" "$(ls frames/thumb*.png | head -1)" thumbnail.jpg; ls -la film.mp4 thumbnail.jpg
+          ffmpeg -v error -i film.mp4 -vf "blackdetect=d=0.3:pix_th=0.05" -f null - 2>&1 | grep black_start && { echo "::error::black frames"; exit 1; } || true
+      - if: env.MODE != 'sheet'
+        run: python channels/oops_ahoy/post.py stash "$FILMS" film.mp4 thumbnail.jpg
+      - if: env.MODE == 'stock'   # the next free slot, 2 a day; oops_ahoy_post.yml hands it to YouTube when it is near
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && python studio/history/compile.py queue "$FILMS" $NOW
+            { git diff --quiet || { git commit -qam "Oops Ahoy: slot for $FILMS" && git push -q origin HEAD:main; }; } && { [ -z "$NOW" ] || gh workflow run oops_ahoy_post.yml --ref main; exit 0; }; sleep 7
+          done; exit 1
+      - if: env.MODE != 'stock'
+        run: |
+          O=channels/oops_ahoy/history/sheets; mkdir -p $O
+          if [ "$MODE" = sheet ]; then for f in $FILMS; do [ -d "frames/$f" ] || continue; ffmpeg -v error -y -framerate 1 -i "frames/$f/%04d.png" -vf "scale=300:-1,tile=8x$((($(ls "frames/$f" | wc -l) + 7) / 8)):padding=4" -frames:v 1 -q:v 3 "$O/$f.jpg"; done
+          else cp film.mp4 "$O/$FILMS.mp4"; cp thumbnail.jpg "$O/$FILMS.jpg"; fi
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f $O && git commit -qm "Oops Ahoy history: $MODE" && { for i in 1 2 3 4 5; do git push -q origin "HEAD:${{ github.ref_name }}" && exit 0; git pull -q --rebase -X theirs origin "${{ github.ref_name }}"; sleep 5; done; exit 1; }

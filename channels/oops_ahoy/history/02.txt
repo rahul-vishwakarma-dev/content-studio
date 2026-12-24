@@ -1,0 +1,408 @@
+# Oops Ahoy history films, in posting order (goes on from the file before). Format: studio/history/compile.py.
+# DRAFT
+
+== hk_stone_heist | Four Students Stole The King's Stone On Christmas
+why: On Christmas Day 1950 four Scottish students, Ian Hamilton, Gavin Vernon, Kay Matheson and Alan Stuart, took the Stone of Scone from Westminster Abbey. England had taken it from Scotland in 1296, and kings were crowned over it. It weighs about 152 kg and broke in two. In April 1951 it was left in Arbroath Abbey. Nobody was charged. It went back to Scotland for good in 1996.
+src: https://en.wikipedia.org/wiki/Stone_of_Scone
+tags: stone of scone, christmas, scotland, heist, true story
+music: comic
+thumb: CHRISTMAS HEIST @ 0.6
+cast: ian | am_michael | skin #f0c9a0; body 54 58 62 190 #2f5a4a; coat #2f5a4a #1f3a30 #f3ead6; hair short #8a4a24; belt #3a2820 #b98f5e
+cast: kay | af_heart | skin #f6dcc0; body 48 53 62 194 #a8323a; coat #a8323a #7a2430 #f3ead6; hair long #c9742a; cheeks
+cast: bobby | bm_george | skin #f0c9a0; body 60 65 66 190 #23304a; coat #23304a #c3c8d4 #23304a; belt #141c24 #c3c8d4; hat cap #23304a; moustache #5a3a26
+n | On Christmas night, four students broke into a church. And stole a rock. | set hall:night; cam two; ian L nervous brace; kay R nervous brace; + scone x=.05 z=.25 s=1; ! dark@0; ! crack@-1
+n | But this was not a normal rock. For centuries, every king of Scotland had been crowned on it. | set castle:day; cam low; king C smug hipsHands; + scone x=0 z=.45 s=1 pop@4; ! bell@-1
+n | Then England took it. And put it under their own throne. For six hundred and fifty years. | set hall:day; cam two; tudorking L laugh hipsHands; peasant R angry hipsHands; + throne x=0 z=-.7 s=1; + scone x=0 z=-.3 s=.8 pop@2
+ian | We are bringing it home. | set village:night; cam close:ian; ian C stern look=cam
+n | So on Christmas, nineteen fifty, they drove to London, and forced open a door. | set village:night; cam two; ian L stern brace r=crowbar; kay R nervous glance; + oldcar x=.05 z=-1 s=1; ! crack@-1
+n | They pulled the stone. It fell. And it broke, in two. | set hall:night; cam two; ian L angry brace; kay R panic armsUp; + scone x=0 z=.25 s=1 shake@1; + sconebroken x=0 z=.27 s=1 pop@-2; ! bang@-2; ! shake@-2; ian@-1 shock
+n | Outside, a policeman walked up to the car. So two of them started kissing. | set village:night; cam all; ian L nervous hug; kay C nervous hug; bobby R suspicious hipsHands; + heart x=-.25 y=1.9 z=.2 s=.6 pop@-1
+n | He told them, it's very late, and gave them a cigarette. Merry Christmas. | cam two; bobby L content point; ian R nervous relaxed; ! ding@-1
+n | In the morning, all of England went crazy. For the first time in four hundred years, they closed the border. | set village:day; cam two; bobby L panic armsUp; bobby2 R panic strut; ! bell@6; ! rumble@-1
+n | The students hid the stone in a field. Then drove it to Scotland, sitting on it, under a coat. | set field:night; cam two; ian L suspicious relaxed r=shovel; kay R suspicious relaxed; + scone x=0 z=.3 s=.8 up@0
+n | Months later, they left it on the altar of an old church, wrapped in the Scottish flag. | set hall:dawn; cam mid; + scone x=0 z=0 s=1.3; + scotflag x=0 y=.55 z=.12 s=1 drop@-1; ! bell@-1
+n | Nobody was punished. And today, the stone is back in Scotland. | set castle:day; cam two; ian L happy armsUp; kay R happy armsUp; + scone x=0 z=.3 s=.9; ! star@-1 x=0 y=1.8 z=.5
+
+== hk_space_dagger | King Tut's Dagger Came From Outer Space
+why: Tutankhamun was buried with an iron dagger about 1323 BC, before Egypt could smelt iron. In 2016 X-ray tests found about 11 percent nickel and 0.6 percent cobalt, which matches iron meteorites.
+src: https://en.wikipedia.org/wiki/Tutankhamun%27s_meteoric_iron_dagger
+tags: king tut, tutankhamun, ancient egypt, meteorite, history mystery
+music: mystery
+thumb: MADE IN SPACE @ 0.6
+n | This knife belonged to King Tut. And it did not come from Earth. | set tomb:fire; cam close:youngpharaoh; youngpharaoh C smug hipsHands look=cam; + dagger x=.42 y=1.5 z=.45 s=1.1 pop@1 spin@9; youngpharaoh@9 shock
+n | When his mummy was unwrapped, two daggers were hidden in the cloth. One was gold. | set tomb:fire; cam two; digger L shock seesIt; mummy R asleep relaxed; + daggergold x=.1 y=1.2 z=.35 s=1 pop@11
+n | The other was iron. And that made no sense. | cam mid:digger; digger C suspicious think; + dagger x=.45 y=1.2 z=.35 s=1 pop@3; + qm x=-.45 y=1.7 z=.2 s=.6 pop@-1
+n | Because in King Tut's time, Egyptians could not make iron. It was rarer than gold. | set etown:day; cam all; eworker L shrug sad; pharaoh R shock seesIt; + goldpile x=0 z=-.6 s=.7; pharaoh@-1 jump
+n | So where did they get it? For almost a hundred years, nobody could say. | cam two; digger L think suspicious; scientist R shrug nervous; + qm x=0 y=1.8 z=.1 s=.7 pop@6
+n | Then, in twenty sixteen, scientists pointed an X-ray at the blade. | set salon:day; cam two; scientist L notice point; scientist2 R think suspicious; + dagger x=0 y=1.1 z=.3 s=1 pop@-1; ! flash@8
+n | Inside was a lot of nickel. Iron from the ground doesn't have that much. | cam mid:scientist; scientist C shock seesIt; scientist@2 startle; + excl x=.42 y=1.7 z=.2 s=.6 pop@5
+n | But iron from falling stars does. | set giza:night; cam wide; pharaoh L shock point look=up; eworker R terror duck look=up; + meteor x=.3 y=2.2 z=-1 s=1.4 inR@2; ! flash@5; ! thunder@5; ! shake@5
+n | Someone found a rock that fell from the sky, and hammered it into a knife. | set desert:day; cam two; eworker L happy strut r=hammer; eprince R shock seesIt; + rock x=0 z=.1 s=.7; ! clap@10; ! clap@12
+n | So King Tut was buried with a piece of space. | set tomb:fire; cam close:youngpharaoh; youngpharaoh C smug hipsHands look=cam r=dagger; ! star@-1 x=.4 y=1.8 z=.6
+
+== hk_yasuke | The African Samurai Was Real
+why: Yasuke arrived in Japan in 1579 with the Jesuit Alessandro Valignano. Oda Nobunaga did not believe his skin colour was real and had him washed. He gave him a name, a house, a stipend and a sword, and he fought at Honno-ji in 1582. He was sent back to the Jesuits, and then disappears from the records. Whether "samurai" is the right word is debated.
+src: https://en.wikipedia.org/wiki/Yasuke
+tags: yasuke, samurai, oda nobunaga, japan history, true story
+music: epic
+thumb: HE WAS REAL @ 0.4
+cast: yasuke | am_onyx | skin #6b4228; body 64 65 66 200 #3a4a7a; robe #3a4a7a #23304f #f3ead6; obi #b5392c #e8b23c; hair short #1a1416; h 1.12
+cast: nobunaga | bm_george | skin #e6b88e; body 57 63 68 190 #7a2430; robe #7a2430 #e8b23c #f7f1e4; obi #23202c #e8b23c; hair chonmage; moustache; brow #241c22
+n | In old Japan, there was a samurai from Africa. And yes, he was real. | set jcastle:day; cam low; yasuke C stern hipsHands look=cam r=katana; ! ding@-1
+n | In fifteen seventy nine, a ship brought priests to Japan. With them was a very tall, very strong man. | set shore:day; cam two; friar L content relaxed; yasuke R content relaxed; + galleon x=0 z=-1.8 s=1.1
+n | People had never seen anyone like him. Crowds broke down doors, just to look. | set jstreet:day; cam all; samurai2 L shock seesIt; jlady R surprised armsUp; yasuke B nervous wave; ! bang@7; ! shake@7
+n | The most powerful lord in Japan heard the noise, and said, bring him here. | set jroom:day; cam two; nobunaga L suspicious point; yasuke R nervous relaxed
+nobunaga | That is ink. Wash him! | cam close:nobunaga; nobunaga C suspicious point look=cam
+n | So they scrubbed. And scrubbed. Nothing came off. | cam two; nobunaga L notice seesIt; yasuke R wince tuck; + bubble x=.35 y=1.3 z=.4 s=.6 pop@2; + bubble x=.7 y=1.6 z=.4 s=.5 pop@4; nobunaga@-1 shock
+n | The lord laughed, and they became friends. He gave him a name. Yasuke. | cam two; nobunaga L laugh hipsHands; yasuke R laugh hipsHands; ! ding@-1
+n | And a house, money, servants, and a sword of his own. | cam mid:yasuke; yasuke C happy hipsHands; yasuke@-4 shock r=katana; yasuke@-1 happy
+n | Three years later, one of the lord's generals betrayed him, and attacked at night. | set jcastle:fire; cam two; nobunaga L shock brace; yasuke R angry brace r=katana; ! fire@7 x=-.7 y=1.4 z=-1; ! shake@-1
+n | The lord died. Yasuke kept fighting, until they took his sword away. | cam low; yasuke C angry brace r=katana; samurai BL angry brace r=spearlong; samurai2 BR angry brace r=spearlong; ! clap@4; yasuke@-1 sad slump r=0
+n | They let him live. They sent him back to the priests. And then, he is gone from every book. | set shore:night; cam wide; yasuke C sad >offR; friar L sad wave; ! gale@-3
+n | Nobody knows where he went. But for three years, he stood next to the most powerful man in Japan. | set jcastle:dusk; cam low; yasuke C stern hipsHands look=cam r=katana; ! star@-1 x=-.4 y=1.9 z=.5
+
+== hk_rome_auction | Someone Bought The Roman Empire At An Auction
+why: On 28 March 193 the Praetorian Guard killed Emperor Pertinax and offered the throne to the highest bidder. Didius Julianus beat Sulpicianus with 25,000 sesterces per soldier. He ruled 66 days, and Cassius Dio says his last words were "But what evil have I done? Whom have I killed?"
+src: https://en.wikipedia.org/wiki/Didius_Julianus
+tags: roman empire, didius julianus, praetorian guard, weird history, true story
+music: comic
+thumb: ROME: SOLD! @ 0.7
+cast: julianus | bm_daniel | skin #ecc49a; body 60 68 76 194 #f7f1e4; tunic #f7f1e4 #7a2a5a; toga #f7f1e4 #7a2a5a; hair curls #5a4a3a; beard #5a4a3a; cheeks
+n | The Roman Empire was once sold at an auction. Yes. The whole empire. | set rome:day; cam two; centurion L grin armsUp; julianus R happy armsUp; + soldsign x=.02 y=1.75 z=.3 s=.9 pop@6; ! bang@6
+n | It started with murder. The emperor's own guards killed him. | set palace:night; cam two; centurion L angry point; emperor R terror brace; emperor@-3 lie; ! dark@-1
+n | But then the guards had a funny idea. Let's sell his job. | set rcamp:day; cam all; centurion L grin think; legionary R laugh hipsHands; + crown x=.05 y=1.75 z=.3 s=.7 pop@-1; ! ding@-1
+n | Two rich men showed up, and started shouting prices. | cam all; senator L angry armsUp; julianus R angry armsUp; centurion B laugh hipsHands
+senator | Twenty thousand for every soldier! | cam close:senator; senator C angry point; + moneybag x=.42 y=1.3 z=.3 s=.7 pop@0
+julianus | Twenty five thousand! | cam close:julianus; julianus C laugh armsUp look=cam; + goldpile x=.4 y=.9 z=.3 s=.5 pop@0; ! ding@-1
+n | Sold! To the man in the back. His name was Didius Julianus. | set rcamp:day; cam low; julianus C happy armsUp; centurion BL laugh; legionary BR laugh; ! bang@0; + crown x=0 y=2.05 z=.2 s=.7 drop@1; ! star@1 x=.4 y=1.8 z=.6
+n | But the people of Rome hated him. They threw stones at him in the street. | set rstreet:day; cam two; julianus C terror duck; roman BL angry armsUp; rlady BR angry point; + rock x=.3 y=1.6 z=.3 s=.35 inR@7; + rock x=-.3 y=1.5 z=.3 s=.35 inL@9
+n | And far away, a real general heard the news, and started marching. | set rcamp:dawn; cam low; caesar2 C angry point; + army x=0 z=-1.5 s=1.3; ! rumble@-1
+n | The guards ran away. The emperor sat alone in his palace. | set palace:night; cam wide; julianus C sad slump; + throne x=0 z=-.6 s=1.1; ! dark@0
+n | A soldier walked in. And his last words were, but what have I done wrong? | cam two; julianus L sad shrug; legionary R stern brace r=sword
+n | He paid a fortune for an empire. He got sixty six days. | cam mid; julianus C dazed slump look=cam; + crown x=0 y=2.0 z=.2 s=.7 throwR@6; ! smash@7
+
+== hk_beast | The Monster That Hunted A Whole Country
+why: From 1764 to 1767 something attacked people in Gevaudan, France: a 1987 study counts 210 attacks and 113 deaths. King Louis XV sent hunters. In September 1765 a big wolf was shot and shown at Versailles, but attacks began again in December. The farmer Jean Chastel shot an animal on 19 June 1767 and they stopped. Most researchers think it was one or more wolves.
+src: https://en.wikipedia.org/wiki/Beast_of_G%C3%A9vaudan
+tags: beast of gevaudan, werewolf, france, monster, history mystery
+music: mystery
+thumb: WHAT WAS IT? @ 0.4
+cast: chastel | am_onyx | skin #e6bb92; body 59 63 66 188 #5a4a3a; coat #5a4a3a #3a2e24 #a8885a; belt #3a2820 #e8b23c; hat tricorn #4a3a2c #7a5a3a; beard #8a8078; wrinkles
+cast: louis | bm_fable | skin #f6dcc0; body 56 61 66 194 #6fa0d0; coat #6fa0d0 #e8b23c #f7f1e4; ruff #f7f4ec; hair curls #e8e4da; hat crown; cheeks
+n | Something in the forest was eating people. More than one hundred of them. | set forest:night; cam mid; + beast x=.1 z=-.2 s=1.3 bob@0; ! growl@0; ! dark@-1
+n | France, seventeen sixty four. A girl was watching her cows. She never came home. | set field:dusk; cam two; peasantw C content relaxed; + cow x=.7 z=-.6 s=1; peasantw@-1 vanish; ! dark@-1
+n | People who got away said, it's like a wolf. But bigger. With a red back, and giant teeth. | set village:day; cam two; peasant L terror armsUp; knight R shock seesIt; + beast x=.03 y=1.5 z=.1 s=.6 pop@5; ! growl@-1
+n | A young woman called Marie fought it, with a homemade spear. And she won! It ran away. | set forest:day; cam two; peasantw L angry brace r=spearlong; + beast x=.5 z=-.1 s=1.1 outR@-1; ! bang@9; ! whoosh@-1
+n | Even the king was scared. So he sent his best hunters. | set salon:day; cam two; louis L terror tuck; knight2 R stern hipsHands r=spearlong
+n | They shot a huge wolf. They stuffed it, and showed it to the king. Everybody clapped. | cam two; louis L happy armsUp; + wolf x=.5 z=-.1 s=1.2; ! bang@2; ! clap@-1; + tick x=.5 y=1.7 z=.2 s=.5 pop@-1
+n | Two months later, it started again. | set forest:night; cam close:peasant; peasant C terror look=cam; ! growl@-1; ! dark@0; ! shake@-1
+n | This time, nobody helped them. The king said, I already killed it. | set salon:day; cam mid:louis; louis C smug shrug look=cam
+n | So a local farmer, called Jean, took his gun. And waited. | set forest:dusk; cam two; chastel L stern brace r=musket; ! breeze@-1
+n | The beast walked out of the trees. One shot. | cam two; chastel L angry brace r=musket; + beast x=.5 z=-.2 s=1.2 pop@0 tip@-1; ! flash@-1; ! thunder@-1; ! shake@-1
+n | And the killing stopped. Forever. | set village:day; cam all; peasant L happy armsUp; peasantw R happy armsUp; chastel B content relaxed; ! bell@-1
+n | What was it? Most experts say, wolves. But the people who saw it, never believed that. | set forest:night; cam mid; + beast x=.1 z=-.6 s=1.3; + qm x=.1 y=1.9 z=.1 s=.5 pop@-1; ! growl@-1
+
+== hk_musashi_oar | The Samurai Who Won A Duel With A Boat Oar
+why: Miyamoto Musashi fought Sasaki Kojiro on Ganryu island on 13 April 1612. The popular story says he came late on purpose and carved a wooden sword from an oar on the way. Early accounts differ on the details. He is credited with more than 60 duels without a loss.
+src: https://en.wikipedia.org/wiki/Miyamoto_Musashi
+tags: miyamoto musashi, samurai, japan history, sword duel, true story
+music: epic
+thumb: SWORD VS OAR @ 0.5
+n | This samurai won the most famous duel in Japan. With a boat oar. | set shore:day; cam low; musashi C smug hipsHands look=cam r=oarsword; ! ding@-1
+n | His name was Musashi. He had fought about sixty duels. And he never lost one. | set jcastle:day; cam low; musashi C stern brace r=katana; samurai2 BL fall dazed; kojiro2 BR fall dazed; ! whoosh@3
+n | But there was one man everyone feared. Kojiro. | set jstreet:dusk; cam two; samurai2 L terror seesIt; kojiro R smug hipsHands; ! bell@-1
+n | His sword was so long, they called it the laundry pole. And he was so fast, he could cut a bird out of the air. | set field:day; cam mid:kojiro; kojiro C smug point r=longkatana; + swallow x=-.4 y=1.8 z=.2 s=.5 inL@-9 outR@-2; ! whoosh@-2
+n | In sixteen twelve, they agreed to fight on an island. At eight in the morning. | set shore:dawn; cam two; kojiro C stern hipsHands r=longkatana; + clock x=-.5 y=1.6 z=.2 s=.7 pop@-3
+n | Eight o'clock. Nine o'clock. Ten. No Musashi. | set shore:day; cam mid:kojiro; kojiro C suspicious hipsHands; kojiro@2 angry; kojiro@-2 angry armsUp; ! ding@1; ! ding@3; ! ding@4; ! shake@-1
+n | He had overslept. On purpose, people say. And in the boat, he carved a sword, out of an old oar. | set shore:day; cam two; musashi L content sitFloor r=oarsword; + boatjp x=.15 z=.25 s=1.2 sway@0; ! clap@-5; ! clap@-3; ! clap@-1
+kojiro | You're late! | cam close:kojiro; kojiro C angry armsUp look=cam; ! shake@-1
+n | Kojiro was so angry, he threw his scabbard away. Musashi smiled. | cam two; kojiro R angry brace r=longkatana; musashi L content relaxed r=oarsword; musashi@-1 smug
+musashi | You already lost. | cam close:musashi; musashi C smug look=cam
+n | One jump. One hit. The oar was longer than the sword. | cam two; kojiro R angry brace r=longkatana; musashi L angry armsUp r=oarsword; musashi@1 jump; ! bang@3; ! flash@3; ! shake@3; kojiro@3 fall dazed
+n | Then he bowed, got back in his boat, and rowed home. | set shore:dusk; cam wide; musashi L content relaxed r=oarsword; + boatjp x=-.3 z=.3 s=1.3 outL@6; musashi@6 >offL
+n | He never lost a duel in his life. He just knew, that an angry man fights badly. | set shore:dusk; cam mid:musashi; musashi C smug look=cam; ! star@-1 x=.35 y=1.8 z=.5
+
+== hk_tut_curse | They Opened King Tut's Tomb. Then He Died.
+why: Lord Carnarvon paid for the search for Tutankhamun's tomb. He died on 5 April 1923 after an infected mosquito bite that he cut while shaving. No curse was written in the tomb. A study found that only eight of the 58 people present at the opening died within a dozen years. Howard Carter lived to 1939.
+src: https://en.wikipedia.org/wiki/Curse_of_the_pharaohs
+tags: king tut curse, tutankhamun, ancient egypt, howard carter, history mystery
+music: mystery
+thumb: THE MUMMY'S CURSE @ 0.3
+cast: carnarvon | bm_george | skin #f0c9a0; body 54 58 62 190 #8a7a5a; coat #8a7a5a #5a4a3a #f3ead6; hat tophat #5a4a3a #2a2320; moustache #8a5a34
+n | This man opened King Tut's tomb. Four months later, he was dead. | set tomb:fire; cam two; carnarvon C happy armsUp; mummy BR terror seesIt; carnarvon@8 lie asleep; ! dark@8
+n | His name was Lord Carnarvon. He was rich, and he paid for the dig. | set desert:day; cam two; carnarvon L smug hipsHands; digger R happy point; + moneybag x=.05 y=1.0 z=.3 s=.8 pop@9
+n | They found gold everywhere. The whole world went crazy. | set tomb:fire; cam all; carnarvon L laugh armsUp; digger R shock seesIt; + goldpile x=0 z=-.5 s=1.1; + newspaper x=.5 y=1.7 z=.3 s=.8 pop@4
+n | Then a mosquito bit him on the cheek. | set salon:night; cam close:carnarvon; carnarvon C content look=cam; + mosquito x=.32 y=1.62 z=.35 s=.55 inR@1; carnarvon@4 wince startle
+n | While shaving, he cut the bite. It got infected. And he died. | cam mid:carnarvon; carnarvon C surprised think; + razor x=.4 y=1.4 z=.35 s=.7 pop@1; carnarvon@5 sad; carnarvon@-1 lie asleep
+n | Newspapers screamed, it's the curse of the mummy! | set rstreet:day; cam two; gent L terror brace; lady R shock armsUp; + newspaper x=0 y=1.6 z=.3 s=1 pop@0; ! shake@-1
+n | But was it? No curse was ever written in that tomb. | set tomb:fire; cam mid:digger; digger C suspicious shrug; + nope x=.4 y=1.6 z=.2 s=.7 pop@7
+n | And of fifty eight people who were there, only eight died in the next twelve years. | cam all; digger L content point; scientist R think content; mummy BR shrug; + crowd x=0 z=-1.6 s=1.0
+n | The man who found the tomb, Howard Carter, lived for sixteen more years. | cam two; digger C happy hipsHands; mummy BR angry; mummy@-3 slump sad
+n | So it wasn't the mummy. It was a mosquito. | cam close:mummy; mummy C shrug look=cam; + mosquito x=.38 y=1.8 z=.3 s=.6 pop@-1; ! ding@-1
+
+== hk_haunted_house | The Oldest Haunted House Story
+why: Pliny the Younger, a Roman writer (about AD 100), tells of the philosopher Athenodorus who rented a cheap haunted house in Athens, followed a chained ghost to a spot in the yard, and found a chained skeleton there. Pliny reports it as a story he had heard.
+src: https://en.wikipedia.org/wiki/Athenodorus_Cananites
+tags: ghost story, haunted house, ancient greece, pliny, scary history
+music: mystery
+thumb: THE FIRST GHOST @ 5.3
+cast: ghost | am_echo | skin #cfe0e8; body 48 52 60 192 #d8e6ec; wrap #d8e6ec; hair wild #eef4f6; beard #eef4f6 1.5
+n | This is a two thousand year old ghost story. And it starts with cheap rent. | set greece:night; cam wide; philosopher L suspicious think; + deed x=.45 y=1.4 z=.3 s=.9 pop@-1; ! ding@-1
+n | In Athens, there was a big, beautiful house. And nobody wanted it. | set greece:day; cam two; greek L terror >offL; philosopher R surprised seesIt; ! whoosh@-1
+n | Because every night, people heard chains. | set villa:night; cam two; greek L terror hugLow; rlady R terror hugLow; ! dark@0; ! knock@-2; ! knock@-1
+n | A philosopher moved in anyway. He didn't believe in ghosts. | cam two; philosopher C smug hipsHands; + candle x=.45 y=1.0 z=.3 s=.7 pop@2
+n | At midnight, he was writing. Clink. Clink. Clink. | cam mid:philosopher; philosopher C stern think r=scroll2; ! clap@4; ! clap@5; ! clap@6; ! dark@-1; philosopher@-1 glance
+n | And there he was. An old man, covered in chains, pointing a finger at him. | cam two; philosopher L stern relaxed r=scroll2; ghost R sad point float; ! light@4 x=.5 y=1.2 z=.3; ! bell@4
+philosopher | One minute. I'm busy. | cam close:philosopher; philosopher C stern look=cam; ! ding@-1
+n | The ghost shook his chains, right over his head. | cam two; philosopher L tired think r=scroll2; ghost R angry armsUp float; ! clap@3; ! shake@3
+n | So he picked up his lamp, and followed it. Slowly, out to the yard. | set greece:night; cam wide; ghost R sad strut float; philosopher L nervous strut l=lantern
+n | The ghost stopped at one spot. And disappeared. | cam two; ghost R sad point float; philosopher L notice seesIt; ghost@-1 vanish; ! poof@-1 x=.5 y=1 z=.2
+n | In the morning, they dug there. And found a skeleton. Still in chains. | set greece:day; cam two; greek L shock seesIt r=shovel; philosopher R sad seesIt; + skeleton x=.05 z=.3 s=.9 rise@-4; + pit x=.05 z=.32 s=.7
+n | They gave him a proper funeral. And he never came back. | cam all; philosopher L content relaxed; greek R content relaxed; + tombstone x=0 z=-.3 s=1 rise@4; + flowers x=.1 y=.1 z=.2 s=.6 pop@5
+n | He didn't want to scare anyone. He just wanted help. | set greece:dusk; cam close:ghost; ghost C content float look=cam; ghost@-1 vanish; ! star@-1 x=.3 y=1.8 z=.6
+
+== hk_iceman | The Oldest Murder Mystery In The World
+why: Hikers found Otzi in the Alps on 19 September 1991 and thought he was a recently dead climber. He died around 3230 BC, aged about 45. X-rays in 2001 showed an arrowhead in his left shoulder; he also had a deep fresh cut on his hand and had eaten a meal of ibex, deer and wheat shortly before. His copper axe lay beside him. The killer is unknown.
+src: https://en.wikipedia.org/wiki/%C3%96tzi
+tags: otzi, iceman, murder mystery, archaeology, true story
+music: mystery
+thumb: MURDERED @ 5.3
+cast: otzi | am_onyx | skin #c98f5f; body 57 60 63 186 #7a5a3e; tunic #7a5a3e #4a3426; belt #3a2820 #b98f5e; fur #a8885a; hat furhat #5a3a26 #7a5a3e; hair long #3a2820; beard #3a2820
+cast: hiker | am_michael | skin #f0c9a0; body 57 61 64 188 #c8323c; coat #c8323c #7a2430 #f3ead6; hat cap #e8b23c; hair short #6b4a30
+cast: hikerw | af_heart | skin #f6dcc0; body 49 54 61 190 #2f7fa8; coat #2f7fa8 #1f5a7a #f3ead6; hair long #c98a4a; cheeks
+n | This man was murdered. Five thousand years ago. And we are still looking for the killer. | set snow:day; cam mid:otzi; otzi C asleep relaxed; + magnifier x=.4 y=1.3 z=.35 s=.9 pop@-1; ! dark@3
+n | In nineteen ninety one, two hikers in the Alps saw something in the ice. | set snow:day; cam two; hiker L shock point; hikerw R terror startle; + iceblock x=.05 z=.3 s=.9
+n | A dead body. They called the police. They thought it was a lost climber. | cam two; hiker L panic armsUp; soldier R stern think; + iceblock x=.05 z=.3 s=.9; + phone x=-.3 y=1.4 z=.35 s=.5 pop@5
+n | He was older than the pyramids. | set giza:day; cam low; otzi C smug hipsHands look=cam; pharaoh BR shock; ! ding@-1
+n | They named him Otzi. For ten years, everyone thought he froze to death. | set salon:day; cam two; scientist L content point; scientist2 R think content; + snowflake x=0 y=1.7 z=.2 s=.7 pop@-1
+n | Then someone looked at an X-ray. There was an arrow in his back. | cam mid:scientist; scientist C shock seesIt; + xrayarrow x=.4 y=1.2 z=.3 s=.9 pop@5; ! bang@-1; ! shake@-1
+n | So let's play detective. His hand had a deep cut. He had been in a fight, a day or two before. | set forest:day; cam two; otzi L angry brace r=dagger; viking2 R angry brace; otzi@9 wince; ! clap@9
+n | His stomach was full. Goat, deer, and bread. So he wasn't running. He felt safe. | set snow:dusk; cam two; otzi C content sitFloor r=drumstick; + bonfire x=.5 z=.1 s=.8; ! munch@-1
+n | And someone came, from behind. | set snow:night; cam wide; otzi L content relaxed; + arrow x=.3 y=1.2 z=.1 s=.9 inR@-1; otzi@-1 shock; ! whoosh@-1; ! dark@0
+n | The killer didn't rob him. His copper axe was still there. And that was worth a fortune. | cam mid; + axecopper x=0 y=.4 z=.2 s=1.3; ! star@-1 x=.2 y=1.2 z=.5
+n | So it was personal. Someone hated him. | set snow:storm; cam mid; ninja C mean relaxed look=cam; ! bolt@-1; ninja@-1 vanish
+n | The case is five thousand years old. And it is still open. | set salon:night; cam close:scientist2; scientist2 C suspicious think look=cam; ! dark@-1
+
+== hk_47_ronin | 47 Samurai Pretended To Be Losers For A Year
+why: In 1701 Lord Asano drew a blade on the official Kira in Edo Castle and was ordered to kill himself. His retainers became masterless ronin. Their leader Oishi drank and brawled so that Kira's spies would relax. On the night of 30-31 January 1703 they attacked and found Kira hidden by a coal store. They were ordered to die too and lie beside their lord.
+src: https://en.wikipedia.org/wiki/Forty-seven_r%C5%8Dnin
+tags: 47 ronin, samurai, japan history, revenge, true story
+music: epic
+thumb: THE LONG REVENGE @ 0.4
+cast: oishi | am_onyx | skin #e6b88e; body 58 63 66 188 #2f3f5a; robe #2f3f5a #f7f1e4 #f7f1e4; obi #f7f1e4 #23202c; hair chonmage; brow #241c22
+cast: kira | bm_lewis | skin #f0cfa8; body 54 62 70 192 #6a3a7a; robe #6a3a7a #e8b23c #f7f1e4; obi #e8b23c #6a3a7a; hat eboshi #23202c; wrinkles; moustache #d8d4cc
+cast: asano | am_puck | skin #e6b88e; body 53 57 61 188 #3a7f8a; robe #3a7f8a #f7e6c8 #f7f1e4; obi #f7e6c8 #3a7f8a; hair chonmage
+n | Forty seven samurai spent more than a year pretending to be drunk losers. It was a trap. | set jstreet:night; cam two; oishi C dazed wobbly l=jarwine; samurai2 BR dazed wobbly; oishi@-1 smug look=cam; ! ding@-1
+n | It started with an insult. A rich official, called Kira, kept bullying a young lord. | set jcastle:day; cam two; kira L laugh point; asano R sad slump
+n | The lord snapped. He pulled a knife, inside the palace. And that meant death. | set jroom:day; cam two; asano L angry brace r=dagger; kira R terror brace; ! shake@3; ! dark@-1
+n | He was dead by evening. And his samurai had no master. No home. Nothing. | set jcastle:dusk; cam all; oishi C sad slump; samurai2 L sad slump; samurai R sad slump; + tombstone x=0 z=.35 s=.6 rise@4
+n | Kira was scared of revenge. So he sent spies. | set jroom:night; cam two; kira L nervous think; ninja R stern relaxed; ninja@-1 vanish; ! poof@-1 x=.5 y=1 z=.2
+n | And what did the spies see? The leader, Oishi, lying drunk in the street. People spat on him. | set jstreet:night; cam two; oishi L dazed lie; ninja R laugh shrug; ! splash@-1
+n | Kira laughed. He sent most of his guards home. | cam mid:kira; kira C laugh hipsHands look=cam
+n | Then, one snowy night, forty seven samurai met in the dark. Completely sober. | set snow:night; cam low; oishi C stern brace r=katana look=cam; samurai2 BL stern brace r=katana; samurai BR stern brace r=katana; ! bell@-1
+n | They broke down his gate. They found him hiding behind the coal. | set jcastle:night; cam two; oishi L angry point; kira R terror duck; ! bang@2; ! smash@3; ! shake@3
+n | They carried his head to their lord's grave. And they didn't run away. They waited for the police. | set snow:dawn; cam all; oishi C content relaxed; samurai2 L content relaxed; samurai R content relaxed; + tombstone x=0 z=.3 s=.8; + flowers x=.2 y=.05 z=.4 s=.5 pop@6
+n | They were sentenced to death too. All of them knew that from the beginning. | cam mid:oishi; oishi C content look=cam; ! dark@-1
+n | Today, they are buried next to their master. And people still bring them flowers. | set forest:day; cam wide; jlady L sad relaxed; samurai2 R sad relaxed; + tombstone x=-.3 z=-.4 s=.7; + tombstone x=.05 z=-.4 s=.7; + tombstone x=.4 z=-.4 s=.7; + flowers x=.05 y=.05 z=.1 s=.7 pop@-1
+
+== hk_nero_boat | He Built A Boat To Kill His Mother
+why: In AD 59 Nero wanted his mother Agrippina dead. Tacitus says he sent her home on a boat built to fall apart: a lead roof dropped, but the sides of her couch saved her. Her friend Acerronia shouted that she was Agrippina and was beaten to death. Agrippina swam to shore, and Nero sent soldiers to her villa. Ancient writers differ on details.
+src: https://en.wikipedia.org/wiki/Agrippina_the_Younger
+tags: nero, agrippina, roman empire, dark history, true story
+music: mystery
+thumb: A BOAT TO KILL MOM @ 0.4
+cast: agrippina | bf_emma | skin #f0cda6; body 48 53 68 200 #7a2a5a; gown #7a2a5a #e8b23c #f7f1e4; sash #e8b23c; hair curls #6b3a22; hat diadem #f2bd3a #7a2a5a; earrings; wrinkles
+cast: nero | am_puck | skin #ecc49a; body 60 68 74 184 #7a2a5a; tunic #7a2a5a #e8b23c; toga #8a2f66 #e8b23c; hair curls #c98a4a; hat laurel #e8b23c; cheeks
+n | Emperor Nero built a boat with one special feature. It was designed to kill his mother. | set shore:dusk; cam two; nero L smug point; agrippina R content relaxed; + galley x=.4 z=-1.4 s=1.1; nero@-1 grin look=cam
+n | She had made him emperor. But she never stopped telling him what to do. | set palace:day; cam two; agrippina L angry point; nero R wince slump; ! shake@-1
+nero | Enough, mother. | cam close:nero; nero C angry look=cam
+n | He couldn't just murder her. People would talk. It had to look like an accident. | set palace:night; cam two; nero L think suspicious; captain2 R nervous think; + galley x=.05 y=1.5 z=.2 s=.35 pop@-1; captain2@-1 shock
+n | So he hugged her, kissed her goodbye, and put her on the boat. | set shore:night; cam two; nero L happy hugLow; agrippina R happy hugLow; + heart x=0 y=1.8 z=.2 s=.5 pop@2; nero@-3 suspicious glance
+n | Out at sea, the heavy roof crashed down. | set deck:night; cam two; agrippina L panic duck; rlady R terror duck; + roofslab x=0 y=1.7 z=0 s=1.4 drop@5; ! smash@6; ! shake@6
+n | It killed a servant. But her couch was so strong, it saved her. | cam two; agrippina L dazed sitFloor; rlady R shock seesIt; + roofslab x=0 y=1.15 z=0 s=1.4
+n | Her friend fell in the water and screamed, help, I am the emperor's mother! | set shore:night; cam mid; rlady C panic armsUp; + wave x=0 y=.0 z=.4 s=0.65 bob@0; ! splash@4
+n | Big mistake. The sailors beat her to death with their oars. | cam two; sailor L angry brace r=oar; captain2 R angry brace r=oar; ! dark@-1; ! bang@5
+n | And the real mother? She said nothing. She quietly swam to the shore. | set shore:night; cam mid:agrippina; agrippina C suspicious look=cam; ! splash@8; + wave x=0 y=-.1 z=.45 s=0.54 bob@0
+n | So Nero gave up on accidents. He sent soldiers to her house. | set villa:night; cam all; legionary L stern brace r=sword; centurion R stern point; agrippina B stern hipsHands; ! knock@-1
+n | One boat, one perfect plan. And his mom could swim. | set palace:night; cam mid:nero; nero C dazed slump look=cam; + galley x=.4 y=1.4 z=.3 s=.35 tip@4; ! ding@-1
+
+== hk_window_war | They Threw Three Men Out Of A Window. 30 Years Of War.
+why: On 23 May 1618 angry Protestant nobles in Prague threw two royal governors and their secretary Philip Fabricius from a high castle window. All three lived. Catholics said angels caught them; a later joke said it was a dung heap. The quarrel grew into the Thirty Years' War. Fabricius was later made Baron von Hohenfall, "of Highfall".
+src: https://en.wikipedia.org/wiki/Defenestrations_of_Prague
+tags: defenestration of prague, thirty years war, weird history, medieval, true story
+music: comic
+thumb: OUT THE WINDOW @ 0.5
+cast: fabricius | am_echo | skin #f0c9a0; body 50 54 60 190 #5a6a4a; coat #5a6a4a #3a4a30 #f3ead6; ruff #f7f4ec; hair short #a8703a; glasses
+cast: noble | am_onyx | skin #e6bb92; body 60 64 66 190 #7a2a24; coat #7a2a24 #3a2430 #d9a63a; ruff #f7f4ec; hat tricorn #23202c #d9a63a; beard #3a2820
+n | Three men got thrown out of a window. And it started a war that lasted thirty years. | set salon:day; cam two; noble L angry point; fabricius R panic armsUp; fabricius@7 vanish; ! whoosh@7; ! smash@7; ! shake@7
+n | Sixteen eighteen. Prague. The king told people which church they could go to. | set castle:day; cam two; king L stern point; peasant R angry hipsHands; + church x=0 z=-1.6 s=1.1
+n | So a crowd of angry nobles marched into his castle, and shouted at his governors. | set salon:day; cam all; noble L angry armsUp; knight R angry point; elizabethan B terror tuck; ! bang@-1; ! shake@-1
+n | And they shouted. And then, somebody opened the window. | cam mid:noble; noble C mean look=cam; ! crack@-1; ! breeze@-1
+n | One governor went out. Then the second one. | cam two; noble L angry flyBack; elizabethan R terror armsUp; elizabethan@0 vanish; ! whoosh@0; ! whoosh@-1
+n | Then their secretary said, please, be polite. So they threw him too. | cam two; noble L stern hipsHands; fabricius R nervous point; fabricius@-1 vanish; noble@-1 grin; ! whoosh@-1
+n | It was a twenty metre drop. And all three stood up, and walked away. | set castle:day; cam all; elizabethan L dazed wobbly; fabricius R dazed wobbly; elizabethan2 B dazed wobbly; + stars x=0 y=1.9 z=.2 s=.6 pop@6
+n | One side said, it's a miracle! Angels caught them! | cam mid:pope; pope C happy armsUp look=cam; + halo x=0 y=2.0 z=.2 s=.7 pop@4; ! bell@4
+n | The other side said, no. They landed in a big pile of poop. | cam mid:noble; noble C laugh hipsHands look=cam; + dung x=.42 y=0.8 z=.3 s=.8 pop@-1; ! splash@-1
+n | Then everybody grabbed a sword. Half of Europe joined in. Millions died. | set field:storm; cam wide; knight L angry brace r=sword; knight2 R angry brace r=sword; + army x=0 z=-1.4 s=1.5 rise@6; ! bolt@6; ! dark@-1
+n | And the poor secretary? The emperor made him a lord. His new name was, Baron of Highfall. | set salon:day; cam mid:fabricius; fabricius C smug hipsHands look=cam; + crown x=0 y=2.0 z=.2 s=.5 drop@-1; ! ding@-1
+
+== hk_cleopatra_tomb | Cleopatra's Tomb Is Still Missing
+why: Cleopatra and Mark Antony died in 30 BC and ancient writers say they were buried together. The tomb has never been found. It was probably in Alexandria, parts of which sank into the sea. Kathleen Martinez has searched the temple of Taposiris Magna, where a tunnel of about 1,300 metres was found in 2022.
+src: https://en.wikipedia.org/wiki/Tomb_of_Antony_and_Cleopatra
+tags: cleopatra, mark antony, ancient egypt, lost tomb, history mystery
+music: mystery
+thumb: WHERE IS SHE? @ 0.5
+cast: martinez | af_bella | skin #c98f5f; body 50 55 62 190 #d9c08a; coat #d9c08a #a8885a #f3ead6; belt #5a3a26 #e8b23c; hair long #2a1c1a; hat straw #e2c07a
+n | Cleopatra is the most famous queen in history. And we have no idea where she is. | set palace:night; cam low; equeen C smug hipsHands look=cam; equeen@-3 vanish; ! poof@-3 x=0 y=1.2 z=.2
+n | Two thousand years ago, she and her love, Mark Antony, lost a war against Rome. | set palace:dusk; cam two; equeen L sad slump; centurion R sad slump; + standard x=.05 z=-1 s=1 rise@-1
+n | They both died. And the Romans let them be buried together. | set tomb:fire; cam two; equeen L asleep relaxed; centurion R asleep relaxed; + heart x=0 y=1.6 z=.2 s=.7 pop@6
+n | Ancient writers all say the tomb existed. Then, it vanished. | cam two; senator C point stern r=scroll2; + sarcophagus x=.7 z=-.6 s=1 hide@-1; senator@-1 shock; ! poof@-1 x=.7 y=1 z=-.4
+n | Most people think it's in Alexandria. But earthquakes pushed part of that city into the sea. | set shore:storm; cam wide; persian L terror duck; eworker R terror brace; ! shake@8; + temple x=.1 z=-1.5 s=1.3 tip@10; ! rumble@8
+n | One woman thinks everyone is looking in the wrong place. | set desert:day; cam mid:martinez; martinez C think suspicious look=cam; + mapegypt x=.45 y=1.2 z=.3 s=.9 pop@2
+n | Kathleen Martinez has been digging at an old temple for about twenty years. | cam two; martinez L stern brace r=shovel; digger R tired slump; + temple x=.1 z=-1.8 s=1.3
+n | And in twenty twenty two, her team found a secret tunnel. More than a kilometre long. | set tomb:fire; cam two; martinez L shock seesIt; + tunnel x=.45 z=-.3 s=1.3 pop@9; martinez@9 jump; ! bang@9
+n | Does it lead to Cleopatra? So far, no. | cam mid:martinez; martinez C sad slump; + qm x=.42 y=1.7 z=.2 s=.6 pop@3; martinez@-1 shrug
+n | But somewhere, under the sand or under the sea, the queen is still waiting. | set tomb:night; cam close:equeen; equeen C smug look=cam; equeen@-1 wink; ! dark@-1
+
+== hk_ninth_legion | 5,000 Roman Soldiers Vanished
+why: The Ninth Legion (Legio IX Hispana) is last recorded for certain at York in AD 108. By the end of the 2nd century it is missing from the lists of legions. Older books say it died in northern Britain. Tile stamps at Nijmegen suggest at least part of it was in the Netherlands about AD 120. Nobody knows its end.
+src: https://en.wikipedia.org/wiki/Legio_IX_Hispana
+tags: ninth legion, roman empire, roman army, lost legion, history mystery
+music: mystery
+thumb: 5,000 MEN GONE @ 0.3
+n | Five thousand Roman soldiers disappeared. No bodies. No battle report. Nothing. | set forest:night; cam wide; legionary L stern brace; centurion R stern brace; + army x=0 z=-1.4 s=1.4 hide@3; legionary@4 vanish; centurion@6 vanish; ! poof@4 x=-.5 y=1 z=.2; ! poof@6 x=.5 y=1 z=.2; ! dark@-1
+n | They were the Ninth Legion. Some of the toughest men in Rome. | set rcamp:day; cam low; centurion C angry point; legionary BL stern brace r=spearlong; + eagle x=.6 y=0 z=-.3 s=1.2 pop@4
+n | They had fought everywhere, for more than a hundred years. | cam two; legionary L grin hipsHands; centurion R smug hipsHands; + shield x=0 z=.2 s=.7 pop@2
+n | In the year one hundred and eight, they were in the north of England. They carved their name on a stone. | set field:day; cam two; legionary L content point; centurion R content hipsHands; + tombstone x=.05 z=-.3 s=1.1 rise@-5; ! clap@-1
+n | And that's the last thing we know for certain. | cam mid:centurion; centurion C notice glance; ! dark@-1; centurion@-1 vanish
+n | Sixty years later, someone made a list of every Roman legion. The Ninth wasn't on it. | set villa:day; cam two; senator L think suspicious r=scroll2; caesar R stern hipsHands; + cross2 x=.05 y=1.6 z=.3 s=.7 pop@-1; caesar@-1 shock
+n | So what happened? Some say they marched into Scotland, into the fog, and wild tribes killed them all. | set forest:dusk; cam all; legionary L terror brace; viking R angry armsUp; viking2 BR angry armsUp; ! shake@-1
+n | But then, diggers in the Netherlands found their stamp on some old tiles. | set field:day; cam two; digger L shock seesIt; scientist R surprised think; + tabletclay x=0 y=1.1 z=.3 s=.9 pop@-1
+n | So maybe they left Britain alive. And died in some other war, far away. | set desert:day; cam wide; legionary L tired strut; centurion R tired strut; + maprome x=0 y=1.8 z=-.4 s=1.1 pop@3
+n | Nobody has ever found the answer. | set salon:day; cam mid:scientist; scientist C shrug look=cam; + qm x=.42 y=1.7 z=.2 s=.6 pop@-1
+n | Five thousand men. And not one of them left a note. | set forest:night; cam mid; + helmetroman x=0 z=.2 s=1.2; ! gale@0; ! dark@-1
+
+== hk_khutulun | Beat Her In A Fight, And You Can Marry Her
+why: Khutulun (about 1260 to 1306) was the daughter of Kaidu Khan and fought beside him. Marco Polo tells that a suitor had to out-wrestle her or lose a hundred horses, and that she had won about ten thousand. That number is surely a legend. Sources disagree on whom she married. She is thought to have inspired Turandot.
+src: https://en.wikipedia.org/wiki/Khutulun https://www.gutenberg.org/ebooks/10636
+tags: khutulun, mongol empire, wrestling princess, marco polo, women in history
+music: epic
+thumb: WRESTLE ME @ 0.4
+cast: khutulun | bf_emma | skin #d9a474; body 58 61 66 192 #c8323c; robe #c8323c #e8b23c #f3ead6; obi #2f6fae #e8b23c; fur #7a5236; hat furhat #7a5236 #c8323c; hair braids #241c22; cheeks
+cast: polo | am_michael | skin #f0c9a0; body 54 59 64 190 #2f7f6a; coat #2f7f6a #1f5a4a #f3ead6; hat tricorn #7a2a3a #f2bd3a; beard #6b4226
+n | This Mongol princess had one rule. Beat me in a fight, and I'll marry you. | set steppe:day; cam low; khutulun C smug hipsHands look=cam; ! ding@-1
+n | Her name was Khutulun. She was the niece of the great Kublai Khan, and she was huge, and very strong. | set steppe:day; cam two; khutulun L grin hipsHands; khan R smug hipsHands
+n | But if you lost, you had to give her one hundred horses. | cam all; khutulun L grin point; rider R nervous think; + horse x=.3 z=-1 s=1 pop@-1; + whitehorse x=-.6 z=-1.4 s=1 pop@-1
+n | A man came. He was tall. He was confident. | cam two; khutulun L content hipsHands; rider R smug hipsHands; rider@-1 wink
+n | Two seconds. | cam two; khutulun L angry flyBack; rider R shock armsUp; rider@0 fall dazed; ! bang@0; ! shake@0
+n | One hundred horses, please. | cam mid:khutulun; khutulun C grin point look=cam; ! ding@-1
+n | Then another one came. And another one. And another one. | cam two; khutulun L tired hipsHands; rider R fall dazed; persian BR fall dazed; samurai2 B fall dazed; ! bang@2; ! bang@5; ! bang@8
+n | Marco Polo wrote that she ended up with ten thousand horses. He loved a big number. | set rcamp:day; cam mid:polo; polo C happy armsUp r=scroll2; polo@-1 wink; + horse x=.8 z=-1.2 s=1
+n | In battle, she would ride straight at the enemy, grab a soldier, and carry him home. Like a hawk with a chicken. | set steppe:day; cam wide; khutulun L laugh strut; rider R terror armsUp; + chicken x=.4 y=1.8 z=.2 s=.6 pop@-1; ! whoosh@5
+n | One prince was so sure he'd win, that he bet a thousand horses. | cam two; persian L smug hipsHands; khutulun R content hipsHands; + horse x=0 z=-1.2 s=1 pop@-2
+n | Her parents begged her. Please, just lose this one. | cam two; khan L panic hugLow; khutulun R nervous glance; khutulun@-1 stern
+n | She did not lose. | cam low; khutulun C laugh armsUp; persian R fall dazed; ! bang@0; ! star@-1 x=.4 y=1.9 z=.5
+
+== hk_king_carpark | They Lost A King. He Was Under A Car Park.
+why: Richard III died in battle in 1485 and his grave was lost. Philippa Langley pushed for a dig in a council car park in Leicester. On the first day, 25 August 2012, the team found leg bones; the skeleton had a curved spine and head wounds. DNA matched Michael Ibsen, a Canadian-born cabinet maker and descendant of Richard's sister. He was buried in Leicester Cathedral on 26 March 2015.
+src: https://en.wikipedia.org/wiki/Exhumation_and_reburial_of_Richard_III_of_England
+tags: richard iii, car park king, england, archaeology, true story
+music: curious
+thumb: PARKED ON A KING @ 0.6
+cast: richard | bm_daniel | skin #f0cda6; body 54 57 61 190 #7a2430; tunic #7a2430 #e8b23c; cape #23202c #e8b23c; fur #f4efe4; hat crown; hair long #4a3020
+cast: philippa | bf_emma | skin #f6dcc0; body 48 53 61 192 #2f6f5a; coat #2f6f5a #1f4a3a #f3ead6; hair long #e2b45e; cheeks
+cast: ibsen | am_michael | skin #f0c9a0; body 57 62 65 188 #8a6a4a; tunic #8a6a4a #5a3a26; belt #3a2820 #b98f5e; trousers #4a5a6a; hair short #b8a890
+n | England lost a king. For five hundred years. He was under a car park. | set village:day; cam two; richard C asleep relaxed; + oldcar x=.4 z=.3 s=1 inR@-3; ! bell@-1
+n | His name was Richard the Third. He was the last English king to die in battle. | set field:storm; cam low; richard C angry brace r=sword; ! bolt@4; richard@-1 fall dazed; ! shake@-1
+n | His enemies buried him fast, with no coffin. Then, everyone forgot where. | set field:night; cam two; friar L nervous relaxed r=shovel; + tombstone x=.45 z=-.1 s=.9 hide@-1; ! poof@-1 x=.45 y=.6 z=.1
+n | In the two thousands, a writer called Philippa went looking. She walked into a car park. And she got goosebumps. | set village:day; cam two; philippa C shock hugLow; + oldcar x=.6 z=-.7 s=1; philippa@-1 startle; ! breeze@-1
+philippa | He is here. I feel it. | cam close:philippa; philippa C stern look=cam
+n | Everyone thought she was a little crazy. | cam all; scientist2 L glance suspicious; philippa C stern hipsHands; gent R shrug laugh
+n | But she raised the money. And in twenty twelve, they started to dig. | cam two; philippa L stern point; digger R content brace r=shovel; + pit x=.05 z=.3 s=.9 pop@-1; ! rumble@-1
+n | On the very first day, they hit bones. | cam two; philippa L shock armsUp; digger R shock seesIt; + pit x=.05 z=.3 s=.9; + skeleton x=.05 y=.05 z=.32 s=.8 rise@-1; ! ding@-1
+n | The back was bent, just like the old books said. And the head was cut by a sword. | set salon:day; cam mid:scientist; scientist C shock point; + skull x=.4 y=1.2 z=.3 s=.8 pop@-1
+n | But how do you prove it? They found a man who makes furniture. A great, great, great, and so on, nephew of the king. | cam two; scientist L happy point; ibsen R shock shrug; + dna x=0 y=1.7 z=.2 s=.6 pop@-1
+n | His D.N.A. matched. | cam mid:ibsen; ibsen C surprised armsUp look=cam; ! ding@-1; + crown x=0 y=2.0 z=.2 s=.6 drop@-1
+n | The king finally got a real funeral. And Philippa got to say, I told you so. | set hall:day; cam two; philippa L smug hipsHands look=cam; richard R happy wave float; ! bell@5; ! star@-1 x=.4 y=1.9 z=.4
+
+== hk_eclipse_battle | The Sun Went Out In The Middle Of A Battle
+why: Herodotus says that Lydians and Medes, at war for years, were fighting when day turned to night. They stopped at once and made peace, sealed by a royal wedding. It is usually dated to the solar eclipse of 28 May 585 BC. He also says Thales predicted it, which many historians doubt.
+src: https://en.wikipedia.org/wiki/Eclipse_of_Thales
+tags: eclipse, ancient history, battle, thales, true story
+music: epic
+thumb: THE SUN WENT OUT @ 0.5
+cast: lydian | am_michael | skin #d8a476; body 60 62 63 188 #a8323a; muscle #c98a3a #e8b23c #a8323a; cape #a8323a #e8b23c; hat greek #c98a3a #f4efe4; beard #3a2820
+cast: mede | am_onyx | skin #c98f5f; body 60 64 68 190 #2f7f55; robe #2f7f55 #e8b23c #f3ead6; obi #e8b23c #7a4a2a; hat turban #f4efe4 #2f7f55; beard #241c22
+n | Two armies were killing each other. Then, the sun went out. | set field:day; cam two; lydian L angry brace r=sword; mede R angry brace r=sword; ! clap@3; lydian@-1 shock look=up; mede@-1 shock look=up; ! dark@-1
+n | This was two thousand six hundred years ago. Two kingdoms had been at war for five years. | set field:day; cam wide; lydian L angry point; mede R angry point; + army x=-.8 z=-1.4 s=1; + army x=.9 z=-1.4 s=1; + calendar x=0 y=1.8 z=-.2 s=.7 pop@-2
+n | Nobody was winning. Nobody would stop. | cam two; lydian L tired brace r=sword; mede R tired brace r=sword; ! clap@1; ! clap@4
+n | So they met for one more giant battle. | cam wide; lydian L angry strut r=sword; mede R angry strut r=sword; ! rumble@2; ! shake@-1
+n | And in the middle of the fight, a black shadow slid over the sun. | cam wide; lydian L surprised look=up; mede R surprised look=up; + eclipse x=0 y=2.5 z=-1 s=1.2 pop@7
+n | It got cold. The birds went silent. Day turned into night. | set field:night; cam two; lydian L terror seesIt look=up; mede R terror seesIt look=up; + eclipse x=0 y=2.3 z=-1 s=1.1; ! dark@-1
+lydian | Are the gods angry? | cam close:lydian; lydian C terror look=cam
+mede | Drop the sword. Drop it! | cam close:mede; mede C panic look=cam; ! clap@3
+n | They stopped right there. No winner. No loser. Just, peace. | set field:dawn; cam two; lydian L nervous shrug; mede R nervous shrug; + sword x=-.2 y=.1 z=.4 s=.7 drop@3; + sword x=.2 y=.1 z=.4 s=.7 drop@5; + dove x=0 y=1.8 z=.2 s=.7 pop@-1
+n | And to make sure, one king's daughter married the other king's son. | set palace:day; cam two; rlady L happy hug; persian R happy hug; + heart x=0 y=1.8 z=.2 s=.7 pop@-1; ! bell@-1
+n | It was just the moon, passing by. | set field:day; cam wide; lydian L relieved look=up; mede R laugh look=up; + bigsun x=0 y=2.3 z=-1 s=1 pop@-1
+n | The only war ever stopped, by a shadow. | cam two; lydian L happy hug; mede R happy hug; ! star@-1 x=.4 y=1.8 z=.6
+
+== hk_sunken_city | This City Sank. For 1,000 Years Nobody Believed In It.
+why: Thonis-Heracleion was Egypt's great port near the mouth of the Nile. After a flood or quake the clay under it turned to liquid and it slid under the sea; it was gone by the 8th century. Greek writers mentioned it. Franck Goddio's team found it in Abu Qir Bay, about 7 km offshore, and a stone slab found in 2000 gave its name. About 70 ships lie there.
+src: https://en.wikipedia.org/wiki/Heracleion
+tags: heracleion, sunken city, ancient egypt, lost city, history mystery
+music: mystery
+thumb: THE CITY THAT SANK @ 0.4
+n | A whole Egyptian city vanished under the sea. Temples, statues, everything. | set nile:day; cam wide; equeen L terror seesIt; eworker R panic armsUp; + temple x=0 z=-1.4 s=1.5 outL@5; + wave x=.2 y=.2 z=.3 s=0.58 rise@4; ! shake@3; ! rumble@3
+n | It was called Heracleion. Two thousand years ago, it was rich. Every ship going into Egypt had to stop there. | set nile:day; cam wide; equeen L smug hipsHands; persian R content relaxed l=moneybag; + galley x=.1 z=-1.6 s=1.2 inR@10
+n | But it had one problem. It was built on wet mud. | cam two; eworker L nervous seesIt look=down; eworker@-1 startle; pharaoh R stern think; + qm x=0 y=1.8 z=.2 s=.5 pop@4
+n | Then came a flood, and the ground shook. The mud turned to soup. | set nile:storm; cam wide; eworker L terror duck; equeen R terror brace; ! shake@4; ! crack@6; + temple x=.1 z=-1.4 s=1.4 tip@8; ! rumble@4
+n | Giant walls slid into the water. And slowly, the sea closed over it. | cam wide; equeen C sad armsUp; + wave x=-.4 y=.2 z=.35 s=0.54 rise@6; + wave x=.7 y=.2 z=.3 s=0.47 rise@8; ! splash@8
+n | People forgot where it was. Some said, it's just a story. | set salon:day; cam two; gent L laugh shrug; inventor R shrug content; + book x=0 y=1.1 z=.3 s=.8 pop@6
+n | Until a French diver searched the bay for years. | set deck:day; cam two; captain L think suspicious; sailor R notice point look=down; ! splash@3
+n | And in the dark water, a giant stone face looked back at him. | set shore:night; cam mid; + pharaoh x=.25 y=1.0 z=-.2 s=2.2 rise@5; sailor L terror startle; sailor@6 jump; ! bang@6
+n | Then statues, gold, and about seventy ships. And a stone with the city's name. | cam all; sailor L happy armsUp; captain R shock seesIt; + statueseated x=.1 z=-.9 s=.9 rise@1; + coins x=-.2 z=.4 s=.6 pop@2; + tabletclay x=.2 y=1.3 z=.4 s=.9 pop@-2
+n | The city was never a story. It was just waiting, under the water. | set shore:dusk; cam wide; equeen C content relaxed look=cam; + wave x=.6 y=.1 z=.4 s=0.4 bob@0; ! star@-1 x=.3 y=1.8 z=.5
+
+== hk_caesar_pirates | Pirates Kidnapped Caesar. He Was Insulted.
+why: Around 75 BC pirates caught the young Julius Caesar. Plutarch says they asked for 20 talents, he told them to ask for 50, bossed them about for 38 days, read them poems and joked that he would crucify them. After the ransom he came back with ships and did. Our only sources are later Roman writers, who may have polished the tale.
+src: https://en.wikipedia.org/wiki/Early_life_of_Julius_Caesar https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html
+tags: julius caesar, pirates, roman empire, revenge, true story
+music: comic
+thumb: WRONG GUY @ 0.4
+cast: ycaesar | am_michael | skin #ecc49a; body 53 57 61 188 #f7f1e4; tunic #f7f1e4 #a8323a; toga #f7f1e4 #a8323a; hair short #4a3224
+cast: pirate | am_onyx | skin #c98f5f; body 60 66 68 188 #8a3a2c; tunic #8a3a2c #2f4a7a; belt #3a2820 #e8b23c; hat band #c8322c #c8322c; beard #241c22; scar
+cast: pirate2 | am_echo | skin #d8a476; body 52 56 60 184 #3f6a54; tunic #3f6a54 #d9b04a; belt #3a2820 #e8b23c; hat band #e8b23c #e8b23c; hair wild #3a2820
+n | Pirates kidnapped Julius Caesar. And he was insulted, by the price. | set deck:day; cam two; pirate L angry point; ycaesar R stern hipsHands; ycaesar@-1 angry look=cam
+n | He was only about twenty five. Not famous yet. The pirates wanted twenty bags of silver. | cam all; pirate L grin hipsHands; pirate2 R laugh relaxed; ycaesar B content; + moneybag x=0 y=1.2 z=.4 s=.7 pop@-3
+ycaesar | Twenty? I am worth fifty! | cam close:ycaesar; ycaesar C angry point look=cam; ! ding@-1
+n | The pirates looked at each other. Um. Okay. | cam two; pirate L shock look=R; pirate2 R shrug surprised look=L
+n | So his friends went to get the money. And Caesar stayed on the island for thirty eight days. | set shore:day; cam two; ycaesar L content sitFloor; pirate R suspicious hipsHands; + calendar x=.05 y=1.6 z=.2 s=.8 pop@-3
+n | He acted like he was the boss. When he wanted to sleep, he told them to be quiet. | set tomb:night; cam two; ycaesar L angry point; pirate R nervous slump; pirate2 BR nervous tuck; ! dark@-1
+n | He read them his poems. If they didn't clap, he called them idiots. | set shore:dusk; cam all; ycaesar L happy strut r=scroll2; pirate R tired slump; pirate2 BR asleep slump; ycaesar@-1 angry point
+n | And he told them, when I'm free, I'll come back and kill you all. | cam mid:ycaesar; ycaesar C content look=cam; ycaesar@-1 wink
+n | They laughed and laughed. What a funny guy. | cam two; pirate L laugh hipsHands; pirate2 R laugh armsUp
+n | The money came. They let him go. | cam wide; ycaesar R content >offR; pirate L happy wave; pirate2 C happy wave; + moneybag x=-.3 z=.3 s=.8 pop@1
+n | He hired some ships, turned around, and came straight back. | set shore:day; cam wide; pirate L content relaxed; + galley x=.5 z=-1.4 s=1.3 inR@6; pirate@-3 terror jump; ! shake@-1
+n | He got his money back. And he kept his promise. | set deck:dusk; cam low; ycaesar C smug hipsHands look=cam; pirate BL terror slump; pirate2 BR terror slump; ! ding@-1
+
+== hk_rat_lawyer | He Was The Lawyer For A Bunch Of Rats
+why: Animals really were put on trial in old Europe. In the early 1500s the French lawyer Barthelemy de Chassenee is said to have defended the rats of Autun, accused of eating barley. He argued that they could not come to court because cats made the road unsafe, and won delays. How the case ended is not recorded.
+src: https://en.wikipedia.org/wiki/Animal_trial https://en.wikipedia.org/wiki/Barth%C3%A9lemy_de_Chasseneuz
+tags: animal trial, medieval history, weird history, lawyer, true story
+music: comic
+thumb: GUILTY RATS? @ 0.5
+cast: chass | am_michael | skin #f0c9a0; body 54 59 64 194 #23303c; coat #23303c #141c24 #f3ead6; ruff #f7f4ec; hat cap #23202c; hair short #6b4a30
+cast: judge | bm_george | skin #f0c9a0; body 60 68 74 192 #a8323a; robe #a8323a #f4efe4 #f7f1e4; fur #f4efe4; hair curls #e8e4da; wrinkles
+n | Five hundred years ago, some rats got arrested. And this man was their lawyer. | set hall:day; cam two; chass L smug hipsHands look=cam; + rat x=.45 z=.2 s=1.1 pop@5; ! squeak@5; ! ding@-1
+n | It happened in France. The rats had eaten the town's barley. All of it. | set field:day; cam two; peasant L panic armsUp; + rat x=.3 z=.3 s=.9 pop@5; + rat x=.75 z=.1 s=.8 pop@6; ! munch@-3; ! munch@-1
+n | So people did the normal thing. They took the rats to court. | set hall:day; cam two; judge L stern hipsHands; peasant R angry point; + gavel x=.03 y=1.2 z=.3 s=.8 pop@-1; ! knock@-1
+n | On the big day, the judge called their names. | cam mid:judge; judge C stern look=cam; + scroll x=.42 y=1.2 z=.3 s=.7 pop@4
+n | Nobody came. | cam mid; + rat x=0 z=.2 s=1 pop@-1; ! gale@0; ! squeak@-1
+judge | Where are the rats? | cam close:judge; judge C angry look=cam; ! knock@-1
+n | Their lawyer stood up. Sir, one letter is not enough. They live in many villages. | cam mid:chass; chass C content point; + letter x=.42 y=1.4 z=.3 s=.7 pop@6
+n | So the priests read the letter out loud, in every church. Dear rats, please come to court. | set village:day; cam two; friar L stern relaxed r=scroll; + rat x=.5 z=.3 s=1 bob@0; ! bell@4; ! squeak@-1
+n | They still didn't come. And the lawyer said, of course not. Look at the road. | set hall:day; cam two; judge L angry hipsHands; chass R smug shrug
+chass | It's full of cats. | cam close:chass; chass C stern look=cam; ! meow@-1
+n | If a man is in danger on the way to court, he may stay at home. That's the law. | cam two; judge L nervous think; chass R smug point; + cat x=.03 z=.4 s=.9 pop@-1; judge@-1 shock
+n | The judge couldn't answer. He put the case off. And we never hear about it again. | cam two; judge L dazed slump; chass R laugh hipsHands; ! knock@6
+n | The lawyer became famous. The rats, went home. And had dinner. | set field:dusk; cam mid; + rat x=-.15 z=.2 s=1.2; + bread x=.3 y=.1 z=.3 s=.8 pop@-1; ! munch@-1

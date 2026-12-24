@@ -1,0 +1,21 @@
+# Oops Ahoy history films (C++ cartoon engine), in posting order. Format: studio/history/compile.py. Facts come from the pages in `src`; guesses and legends are called that.
+
+== hk_screaming_mummy | The Mummy That Looks Like It's Screaming
+why: Around 1155 BC a secondary wife of Ramesses III, Tiye, plotted to put her son Pentawere on the throne. The Judicial Papyrus of Turin records the trials. In 2012 CT scans showed that the king's throat had been cut, and DNA tests suggested that "Unknown Man E", the so-called screaming mummy found in a goatskin, was probably his son. An open mouth in a mummy does not prove a violent death.
+src: https://en.wikipedia.org/wiki/Harem_conspiracy https://en.wikipedia.org/wiki/Unknown_Man_E https://www.bmj.com/content/345/bmj.e8268
+tags: ancient egypt, screaming mummy, pharaoh, history mystery, true story
+music: mystery
+thumb: WHY IS HE SCREAMING @ 0.4
+cast: tiye | bf_emma | skin #cf9562; body 48 50 66 198 #cf9562; gown #f7f1e0 #c8322c #e8b23c; collar #c8322c #e8b23c #1f8f8a; hair bob #241c22; hat diadem #f2bd3a #c8322c; liner; earrings
+n | This mummy looks like it's screaming. For over a hundred years, nobody knew why. | set tomb:fire; cam close:mummy; mummy C terror slump look=cam; mummy@3 jump; ! shake@3; + qm x=.42 y=1.75 z=.2 s=.6 pop@-1
+n | He was found near Egypt's greatest kings. But he was wrapped in goatskin. An insult. | cam two; digger L shock seesIt; mummy R terror slump; digger@6 think suspicious; + goatskin x=.62 y=.35 z=.25 s=.8 drop@11
+n | The clue was an old court record. | cam mid:digger; digger C spot point; digger@3 jump; + papyruslaw x=.42 y=.75 z=.3 s=.8 pop@4
+n | Pharaoh Ramses the Third had many wives. And one of them, Tiye, had a plan. | set palace:day; cam all; pharaoh L content hipsHands; tiye R content relaxed; tiye@9 mean look=cam; tiye@-1 think
+tiye | My son will be king. | cam close:tiye; tiye C mean think look=cam
+n | One problem. The king had already chosen another son. | cam all; pharaoh C content point look=R; youngpharaoh R happy hipsHands; eprince L angry stand; eprince@3 shock jump
+n | So she pulled in servants, guards, even a man who made magic wax dolls. | set palace:night; cam all; tiye C mean point; eguard L suspicious relaxed; epriest R grin relaxed r=waxdoll; epriest@-2 jump
+n | The plot was caught. The prince was found guilty. But was the king dead? The papers never clearly say. | set palace:day; cam two; eguard L angry point; eprince R panic armsUp; + papyruslaw x=0 y=1.55 z=-.3 s=.7 drop@5; eprince@8 slump sad; eguard@-4 shrug suspicious
+n | Three thousand years later, scientists scanned the king's mummy. | set salon:day; cam two; scientist LL notice point; mummy .15,.1 asleep lie; + ctscan x=.35 z=-.5 s=1.1
+n | His throat had been cut. And hidden in the wound, was a magic eye, to heal him. | cam mid:scientist; scientist C shock seesIt; + xrayneck x=-.42 y=1.1 z=.3 s=.7 pop@1; scientist@7 surprised think; + horuseye x=.42 y=1.5 z=.3 s=.9 pop@12; ! star@12 x=.42 y=1.6 z=.6
+n | And the screaming man? D.N.A. says he was probably the king's own son. | set tomb:fire; cam two; scientist2 L shock point; mummy R terror slump; + dna x=0 y=1.4 z=.2 s=.7 pop@4; scientist2@-1 startle
+n | He wanted a crown. He got a goatskin. | cam close:mummy; mummy C sad slump look=cam; + crown x=0 y=1.98 z=.2 s=1 pop@1 throwR@5; + goatskin x=0 y=.55 z=.3 s=.85 drop@-1; ! shake@-1
