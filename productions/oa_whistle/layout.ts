@@ -36,8 +36,8 @@ const cl = (x: number) => Math.min(1, Math.max(0, x)), sm = (x: number) => { con
 const l3 = (a: number[], b: number[], t: number) => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t) as [number, number, number];
 export const cam = (F: number): Shot => {
   const q = (a: number, b: number) => cl((F - a) / (b - a));
-  if (F < B.sea) { const k = sm(q(0, B.sea)); return { pos: l3([4.45, 1.32, 0], [5.3, 1.25, -0.05], k), target: l3([1.2, 1.2, 0], [0.9, 1.3, -0.05], k), fov: 50, roll: 0 }; }
-  if (F < B.two) { const k = q(B.sea, B.two); return { pos: l3([20, 2.6, 10.5], [18.4, 2.8, 9.2], k), target: [0.8, 4.3, 0], fov: 56, roll: 0 }; }
+  if (F < B.sea) { const k = sm(q(0, B.sea)); return { pos: l3([4.95, 1.36, 0.02], [5.5, 1.28, -0.03], k), target: l3([1.2, 1.24, 0.03], [0.9, 1.3, -0.02], k), fov: 50, roll: 0 }; }
+  if (F < B.two) { const k = q(B.sea, B.two); return { pos: l3([20, 2.6, 10.5], [18.4, 2.8, 9.2], k), target: [2.0, 4.3, 0], fov: 60, roll: 0 }; }
   if (F < B.close) { const k = q(B.two, B.close); return { pos: l3([5.1, 1.3, 0], [4.1, 1.28, -0.02], k), target: l3([1, 1.12, 0], [1, 1.16, -0.03], k), fov: 50, roll: 0 }; }
   if (F < B.nothing) {   // captain, low angle: push in on his boast, pull out while he fills with air, push on the blow
     const a = sm(q(B.close, B.inhale)), i = sm(q(B.inhale, B.blow)), b = sm(q(B.blow, B.blow + 10));
@@ -47,7 +47,7 @@ export const cam = (F: number): Shot => {
   if (F < B.storm) { const k = sm(q(B.sky, B.storm)); return { pos: l3([4.5, 0.6, -0.03], [4.2, 0.5, -0.03], k), target: l3([0.9, 1.3, -0.03], [0.9, 1.62, -0.03], k), fov: 60, roll: 2 * k }; }
   if (F < B.cook) {
     const k = sm(q(B.storm, B.gone)), sh = F >= B.gone && F < B.gone + 9 ? 0.04 * Math.cos((F - B.gone) * 2.4) * (1 - (F - B.gone) / 9) : 0;
-    return { pos: l3([3.5, 1.35, -0.3], [3.9, 1.45, -0.62], k).map((v, i) => (i === 1 ? v + sh : v)) as [number, number, number], target: l3([-0.6, 1.25, -0.3], [-0.6, 1.4, -0.62], k), fov: 58, roll: 3 * Math.sin(F * 0.06) };
+    return { pos: l3([3.6, 1.4, -0.14], [4.0, 1.5, -0.5], k).map((v, i) => (i === 1 ? v + sh : v)) as [number, number, number], target: l3([-0.6, 1.3, -0.14], [-0.6, 1.45, -0.5], k), fov: 63, roll: 3 * Math.sin(F * 0.06) };
   }
   if (F < B.stop) { const k = q(B.cook, B.stop); return { pos: l3([5.0, 1.3, -0.05], [4.15, 1.3, -0.12], k), target: l3([1.4, 1.1, -0.05], [1.4, 1.12, -0.12], k), fov: 50, roll: 0 }; }
   const k = q(B.stop, FRAMES); return { pos: l3([4.85, 1.25, 0], [4.35, 1.28, 0.02], k), target: l3([1.3, 1.1, 0], [1.4, 1.18, 0.04], k), fov: 50, roll: 0 };

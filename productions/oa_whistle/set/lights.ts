@@ -27,7 +27,7 @@ export const PRESETS: Record<Hour, ShipPreset> = {
   night: { hdr: "sky/rogland_moonlit_night_2k.hdr", light: { sun: [0.62, 0.66, 0.42], strength: 1.5, fill: 1.15, warm: "#c4d2ee", soft: 2.2 },
     env: 0.25, bg: 0.4, blur: 0, fog: [40, 600], fogColor: "#46566e", shadow: "#18223a", satur: 0.1, skyTint: "#c2cce0", skyCol: "#7f93b8", groundCol: "#3a4660", expo: 1.0,
     sea: { near: "#1d5468", far: "#2a6274", crest: "#5fa3a8", sky: "#4a647c", horizon: "#7d92a6", foam: "#eef6fa", stroke: 1, sunGlint: 0.2, fog: "#56687e", fogD: [90, 900], warm: 0 },
-    character: { shadow: "#0a1026", strength: 0.5, length: 1.0, color: "#dfe7f8", ambient: "#8794bc" }, painted: { top: "#1b2338", hor: "#66788e", paint: 1, halo: 0 } },
+    character: { shadow: "#0a1026", strength: 0.5, length: 1.0, color: "#dfe7f8", ambient: "#8794bc" }, painted: { top: "#34466a", hor: "#93a6b8", paint: 1, halo: 0 } },
   /** dawn: a low clean cream-pink sun from the LEFT, light blue sky with a pinkish horizon as an accent */
   dawn: { hdr: "sky/spruit_sunrise_2k.hdr", light: { sun: [-0.188, 0.36, 0.976], strength: 3.6, fill: 1.35, warm: "#ffe6cc", soft: 1.8 },
     env: 0.25, bg: 1.0, blur: 0, fog: [120, 1400], fogColor: "#e4ecf6", shadow: "#43529e", satur: 0.3, skyTint: "#ffffff", skyCol: "#dce6fa", groundCol: "#f6e0d0", expo: 1.0,

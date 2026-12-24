@@ -46,7 +46,8 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
     return { a: [a.x, a.z] as [number, number], b: [b.x, b.z] as [number, number], r: SLOOP.beam * 0.42 }; };
   const nightOf = (h: HourMix) => (h.a === "night" ? 1 - (h.k ?? 0) : 0) + (h.b === "night" ? (h.k ?? 0) : 0);
 
-  return { root, L, sea, ship, chars, barrel,
+  const foamOn = { v: true };
+  return { foamOn, root, L, sea, ship, chars, barrel,
     load: async () => { await L.load(skyUrls(staticFile)); await texturesReady(); },
     /** 1) the ship rides the waves at frame F (call it BEFORE placing a camera that is mounted on the ship) */
     float: (F: number, swell = 1) => {
@@ -58,7 +59,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
     update: (F: number, cam: THREE.PerspectiveCamera, h: HourMix) => {
       const t = 3 + F / 30, e = L.blend(h.a, h.b ?? h.a, h.k ?? 0), kN = nightOf(h);
       L.light.fit(cam, 26, 14); scene.userData.camera = cam;
-      sea.foam = [hullFoam()];
+      sea.foam = foamOn.v ? [hullFoam()] : [];
       sea.update(t, cam, { ...e.sea, sun: e.sun, sunCol: e.sunCol });
       ship.update(t, e.sun, e.sunCol, cam); ropeTime.value = t;
       ship.lanterns.forEach((l) => l.light(kN));

@@ -91,7 +91,7 @@ export function sailorPose(f: number): Pose3 {
   if (f < B.cook) { const fl = 0.04 * Math.sin(f * 1.1), g = ramp(f, B.gone + 1, B.gone + 5);   // bandana held down with one hand; the other reaches after the captain
     return stance({ at: [0.15, 0.45], turn: CAM, weight: 1, lean: [0, 0.3 + fl], head: { turn: CAM - 0.5 * g, tilt: -0.08 }, handL: [-0.42, 1.78, 0.3], handR: mix3([0.7, 0.55, 0.3], [1.02, 1.15, 0.3], g), face: g > 0.3 ? SHOCK : { eyes: "chevron", mouth: "wavy", brows: { ang: 0.2, height: 0.02 } } }); }
   const glare = f >= B.stop, up = ramp(f, B.stop + 17, B.stop + 23);
-  return glare ? stance({ at: [0.72, 0.72], turn: CAM - 0.2, weight: -1, lean: [0.12 * up, -0.12 * up], head: { turn: CAM - 0.5 * up, tilt: -0.05 * up }, handR: HIP_R, handL: HIP_L, face: up > 0.4 ? ANGRY : { ...FLAT, eyes: "O" } })
+  return glare ? stance({ at: [0.72, 0.86], turn: CAM - 0.2, weight: -1, lean: [0.12 * up, -0.12 * up], head: { turn: CAM - 0.5 * up, tilt: -0.05 * up }, handR: HIP_R, handL: HIP_L, face: up > 0.4 ? ANGRY : { ...FLAT, eyes: "O" } })
     : stance({ at: [0.1, 0.82], turn: CAM, weight: 1, lean: [0.12, 0], head: { turn: CAM - 0.2, tilt: -0.08 + breathe(f, 2), dy: -0.04 }, handR: [0.48, 0.08, 0.15], handL: [-0.48, 0.08, 0.15], face: { ...SOGGY, blink: blinkAt(f, [B.cook + 40, B.cook + 100]) } });
 }
 
@@ -103,7 +103,7 @@ export function cookPose(f: number): Pose3 {
     return stance({ at: COOK_AT, turn: CAM, weight: 1, lean: [0, 0.03], head: { turn: CAM - peek, tilt: bob, dy: breathe(f, 1) }, handR: [0.78, 0.75, 0.42], handL: [-0.82, 1.12 + 0.12 * Math.sin(stir), 0.4],
       face: { ...WHISTLE, ...(peek ? { eyes: "moon" as const, lid: 0.35 } : {}) } }); }
   const caught = f >= B.stop + 22, again = f >= B.again2, bite = Math.sin(f * 0.75);
-  return stance({ at: COOK_AT, turn: CAM, weight: 1, head: { turn: CAM + (caught && !again ? 0.3 * Math.sign(Math.sin((f - B.stop) * 0.13)) : 0), tilt: again ? bob : 0, dy: caught ? 0 : 0.02 * bite }, handR: again ? [0.5, 0.3, -0.35] : [0.5, 0.98, 0.72], handL: HIP_L,
+  return stance({ at: COOK_AT, turn: CAM, weight: 1, head: { turn: CAM + (caught && !again ? 0.3 * Math.sign(Math.sin((f - B.stop) * 0.13)) : 0), tilt: again ? bob : 0, dy: caught ? 0 : 0.02 * bite }, handR: again ? [0.5, 0.3, -0.35] : [0.36, 0.5, 0.66], handL: HIP_L,
     face: again ? WHISTLE : caught ? { eyes: "O", mouth: "wavy", brows: { ang: 0.2, height: 0.1 }, eyesY: 0.01 } : { eyes: "arc", mouth: bite > 0 ? "line" : "smile", mouthScale: bite > 0 ? 0.7 : 1.1, brows: { ang: 0.1, height: 0.04 } } });
 }
 /** who is on stage at frame f */
@@ -115,16 +115,17 @@ export type Loose = { p: V3; r: number; s: number; c: number };
 const stream = (f: number, a: number, b: number, p: V3, dz: number, gap = 11): Loose[] => { const out: Loose[] = []; for (let n = 0, s = a; s < b; n++, s += gap) { const t = f - s; if (t < 0 || t > 42) continue; const q = t / 42;
   out.push({ p: [p[0] + 0.25 * q, p[1] + 0.25 + 1.45 * q, p[2] + dz * (0.55 + 0.75 * Math.sqrt(q)) + 0.14 * Math.sin(t * 0.25 + n)], r: 0.3 * Math.sin(t * 0.2 + n * 2), s: Math.min(1, t / 5 + 0.25) * Math.min(1, (42 - t) / 7) * 1.15, c: n % 3 }); } return out; };
 const mouth = (at: [number, number]): V3 => [m2D(at[0]) + 0.7, 2.5, m2D(at[1])];
+const cookMouth: V3 = [m2D(COOK_AT[0]) + 0.7, 2.95, m2D(COOK_AT[1]) + 0.15];
 export function notesAt(f: number): Loose[] {
-  if (f < B.sea) return stream(f, -33, B.froze + 6, mouth([1.55, 0.42]), -1);
+  if (f < B.sea) return stream(f, -39, B.froze + 6, mouth([1.55, 0.42]), -1.15, 13);
   if (f >= B.whistle && f < B.close) return stream(f, B.whistle + 2, B.breeze + 12, mouth([1.05, 0.5]), 1);
   if (f >= B.blow && f < B.nothing) return Array.from({ length: 12 }, (_, i) => { const t = Math.max(0, f - B.blow - 1 - (i % 4)), a = (i / 12) * 2 * Math.PI + 0.3, r = 2.6 * (1 - Math.exp(-t / 9)); const m = mouth([1.0, -0.52]);
     return { p: [m[0] + 0.9 * (1 - Math.exp(-t / 9)), m[1] + r * Math.sin(a) * 0.95 + 0.1, m[2] + r * Math.cos(a) * 0.62] as V3, r: 0.4 * Math.sin(t * 0.3 + i), s: Math.min(1.35, t / 4) * clamp((34 - t) / 8), c: i % 3 }; }).filter((n) => n.s > 0.02);
   if (f >= B.nothing && f < B.sky) { const t = f - B.nothing - 5, m = mouth([1.0, -0.52]); if (t < 0) return []; const q = clamp(t / 13), y = mix(m[1], 0.22, q * q);   // one last note drops on the deck
     return [{ p: [m[0] + 0.2 * q, y, m[2] + 0.35 * q], r: 1.45 * q, s: 1, c: 1 }]; }
-  if (f >= B.cook && f < B.stop) return stream(f, B.cook - 30, B.stop, mouth(COOK_AT), 1);
-  if (f >= B.again2) return stream(f, B.again2, FRAMES, mouth(COOK_AT), 1, 9);
+  if (f >= B.cook && f < B.stop) return stream(f, B.cook - 30, B.stop, cookMouth, 0.8, 13);
+  if (f >= B.again2) return stream(f, B.again2, FRAMES, cookMouth, 0.8, 10);
   return [];
 }
 /** a thing torn off by the wind (hat, coat): from p0 away to screen right */
-export const blown = (f: number, a: number, p0: V3): { p: V3; spin: number } | null => { const t = f - a; if (t < 0 || t > 40) return null; return { p: [p0[0] + 0.06 * t, p0[1] + 0.16 * t - 0.003 * t * t, p0[2] - 0.12 * t - 0.012 * t * t], spin: 0.33 * t }; };
+export const blown = (f: number, a: number, p0: V3): { p: V3; spin: number } | null => { const t = f - a; if (t < 0 || t > 40) return null; return { p: [p0[0] + 0.05 * t, p0[1] + 0.09 * t - 0.002 * t * t, p0[2] - 0.05 * t - 0.0055 * t * t], spin: 0.33 * t }; };

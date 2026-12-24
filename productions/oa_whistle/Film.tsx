@@ -25,6 +25,7 @@ const Inner: React.FC = () => {
   const s = shot(F), M = W.ship.deck.matrixWorld, cp = new THREE.Vector3(...s.pos).applyMatrix4(M), tp = new THREE.Vector3(...s.target).applyMatrix4(M);
   const fwd = tp.clone().sub(cp).normalize(), up = new THREE.Vector3(0, 1, 0).applyAxisAngle(fwd, THREE.MathUtils.degToRad(s.roll));
   cam.position.copy(cp); cam.up.copy(up); cam.lookAt(tp); cam.fov = s.fov; cam.near = 0.05; cam.far = 2500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  W.foamOn.v = F >= B.sky;   // no churned water round a ship that does not move
   const e = W.update(F, cam, F >= B.cook ? { a: "dawn" } : { a: "afternoon", b: "night", k: storm(F) });
   W.table.visible = F >= B.cook;
   const hit = BOLTS.findIndex((b) => F >= b && F < b + 7 && F - b !== 3); W.bolt.visible = hit >= 0; W.bolt.position.set(-150, 0, [38, -42, 30][Math.max(0, hit)]);
@@ -43,7 +44,7 @@ const Inner: React.FC = () => {
       const ck = J("cook")!, h = crown(ck, 0.33), t = add(toque(), h.p, h.kc * 1.02); t.quaternion.copy(h.q);
       const lid = barrelLid(TABLE.height) / D_SCALE; add(roast(F >= B.stop), [TABLE.at[0] / D_SCALE, lid, TABLE.at[1] / D_SCALE], 1.1);
       if (F < B.stop) add(ladle(), ck.handL).rotation.x = 0.15 + 0.12 * Math.sin(F * 0.3); else if (F < B.again2) add(drumstick(), ck.handR).rotation.x = 0.5;
-      const cp2 = J("captain")!, w = crown(cp2, 0.42), sw = add(seaweed(), w.p, w.kc); sw.quaternion.copy(w.q);
+      const cp2 = J("captain")!, w = crown(cp2, 0.5), sw = add(seaweed(), w.p, w.kc * 1.35); sw.quaternion.copy(w.q);
     }
     const all = [...cs, ...props, ...shared]; all.forEach((g) => W.chars.add(g)); W.siteLight(W.chars, e); invalidate();
     return () => { all.forEach((g) => W.chars.remove(g)); cs.forEach(disposeCharacter); props.forEach((o) => o.traverse((m) => { if ((m as THREE.Mesh).isMesh) { (m as THREE.Mesh).geometry.dispose(); ((m as THREE.Mesh).material as THREE.Material).dispose(); } })); };
