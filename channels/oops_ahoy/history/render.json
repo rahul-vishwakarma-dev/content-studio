@@ -1,21 +1,21 @@
 {
  "mode": "sheet",
  "films": [
-  "hk_crown_thief",
-  "hk_lycurgus_cup",
-  "hk_timur_curse",
-  "hk_whip_the_sea",
-  "hk_underground_city",
-  "hk_samurai_rome",
-  "hk_seashell_war",
-  "hk_pyramid_door",
-  "hk_sword_stone",
-  "hk_spartacus_vines",
-  "hk_onoda",
-  "hk_troy",
-  "hk_gold_room",
-  "hk_akhenaten",
-  "hk_singing_floor"
+  "hk_commodus",
+  "hk_lost_ships",
+  "hk_tyre",
+  "hk_giraffe",
+  "hk_cat_shields",
+  "hk_fake_funeral",
+  "hk_fire_brigade",
+  "hk_okehazama",
+  "hk_goat_cache",
+  "hk_templars",
+  "hk_croesus",
+  "hk_two_walls",
+  "hk_library_cave",
+  "hk_sphinx_dream",
+  "hk_lioness"
  ],
  "take": 1
 }
