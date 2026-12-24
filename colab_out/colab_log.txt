@@ -7,7 +7,20 @@ Tesla T4, 15360 MiB, 580.82.07
 [setup] none
 [setup] took 0 s
 W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
-[colab] VM released after 0.9 min
+NVIDIA EGL: /usr/lib64-nvidia/libEGL_nvidia.so.0
+
+What a film needs:
+  OK       Python       3.13.18
+  MISSING  Compiler     clang++ cannot build the engine's test program. Install: sudo apt install clang libegl-dev libopengl-dev zlib1g-dev
+                         It said: /usr/bin/ld: /lib/x86_64-linux-gnu/libOpenGL.so: undefined reference to `_glapi_tls_Current'
+  ...      Graphics     is checked once the compiler works
+  OK       FFmpeg       writes the video files
+  OK       Disk         120 GB free, a film needs well under 1 GB
+
+Install what is missing, then run the check again.
+
+FAILED at line 11: tee result/check.txt
+[colab] VM released after 1.1 min
 [colab] No active sessions found on server.
 Current balance: 0.00 compute units
 Usage rate: 0.00/hr
