@@ -58,8 +58,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          command -v ffmpeg && command -v espeak-ng || (sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg)
+          # torch is pinned: newer versions dropped torch.jit.script, which the English word reader needs
+          pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4" soundfile librosa faster-whisper
       - run: python studio/cartoon_kit/kokoro_voice.py "productions/$FILM"
       - run: |

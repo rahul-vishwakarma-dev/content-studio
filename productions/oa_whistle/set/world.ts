@@ -1,10 +1,10 @@
-// Kela Ashubh · THE WORLD (the kit's example sloop, re-dressed): sea + three lights + the sloop with a few deck props + ink lines. Metres.
+// Oops Ahoy, whistle film · THE WORLD (the kit's example sloop, re-dressed): sea + three lights + the sloop with a few deck props + ink lines. Metres.
 //   const W = mountWorld(scene, gl);   await W.load();            (inside delayRender: skies and textures)
 //   every frame:  W.float(F);  …place the camera on the ship…;  const e = W.update(F, cam, { a: "afternoon" });  W.siteLight(W.chars, e);
 // W.chars is a group at the deck, scaled to D_SCALE: the characters (in D) go there and pitch and roll with the ship.
 import * as THREE from "three";
 import { staticFile } from "remotion";
-import { Sea } from "../../../kit/sea";
+import { Sea, WAVES } from "../../../kit/sea";
 import { inkOutline, INK } from "../../../kit/ink";
 import { paintedWood } from "../../../kit/painted_wood";
 import { texBase, texturesReady } from "../../../kit/materials";
@@ -18,6 +18,7 @@ import { BARREL, D_SCALE } from "../layout";
 export type HourMix = { a: Hour; b?: Hour; k?: number };
 export type World = ReturnType<typeof mountWorld>;
 
+const CALM = WAVES.map((w) => w.amp);
 export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   texBase(staticFile("tex/"));
   gl.toneMapping = THREE.NeutralToneMapping;   // Neutral: painted colours come out as painted (ACES dulls and greys them)
@@ -48,7 +49,8 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   return { root, L, sea, ship, chars, barrel,
     load: async () => { await L.load(skyUrls(staticFile)); await texturesReady(); },
     /** 1) the ship rides the waves at frame F (call it BEFORE placing a camera that is mounted on the ship) */
-    float: (F: number) => {
+    float: (F: number, swell = 1) => {
+      WAVES.forEach((w, i) => { w.amp = CALM[i] * swell; (sea.mat.uniforms.uWave.value as THREE.Vector4[])[i].z = w.amp; });   // flat calm → storm: the ship and the shader read the same wave
       const t = 3 + F / 30, f = sea.floatHull(0, 0, 0, SLOOP.length, SLOOP.beam, t);
       ship.g.position.set(0, f.y - 0.05, 0); ship.g.rotation.set(f.rx, 0, f.rz, "YXZ"); root.updateMatrixWorld(true);
     },
