@@ -1,0 +1,67 @@
+# People of the history films: name | free Kokoro voice | costume. The words are explained in engine/src/kit/people_history.inc.
+# Egypt
+pharaoh | bm_george | skin #c58a58; body 58 60 62 188 #c58a58; bare #c58a58; kilt #f7f1e0 #e8b23c; collar #2a6fb0 #e8b23c #c8322c; hat nemes #2460b8 #f2bd3a; goldbeard; liner
+youngpharaoh | am_puck | skin #cf9562; body 52 54 58 176 #cf9562; bare #cf9562; kilt #f7f1e0 #e8b23c; collar #1f8f8a #e8b23c #c8322c; hat nemes #2460b8 #f2bd3a; liner; h .94
+equeen | bf_emma | skin #cf9562; body 48 50 66 198 #cf9562; gown #f7f1e0 #e8b23c #1f8f8a; collar #1f8f8a #e8b23c #c8322c; hair bob #241c22; hat diadem #f2bd3a #c8322c; liner; earrings
+eprince | am_puck | skin #cf9562; body 52 55 58 180 #cf9562; bare #cf9562; kilt #f7f1e0 #c8322c; collar #c8322c #e8b23c #2a6fb0; hair bob #241c22; hat band #f2bd3a #2460b8; liner
+epriest | bm_lewis | skin #b97f4e; body 55 60 66 190 #b97f4e; bare #b97f4e; kilt #f7f1e0 #d9c7a0; fur #e2b45e; hair none; liner
+eworker | am_michael | skin #a86f42; body 57 60 60 184 #a86f42; bare #a86f42; kilt #e9dcc0 #b98f5e; hair short #241c22; liner
+eguard | am_onyx | skin #a86f42; body 62 63 62 190 #a86f42; bare #a86f42; kilt #e9dcc0 #2a6fb0; belt #7a4a2a #e8b23c; collar #a83a24 #e8b23c #2a6fb0; hair bob #241c22; liner
+mummy | am_echo | skin #d9c7a0; body 48 50 54 186 #d9c7a0; wrap #d9c7a0; hair none; eyes .9; wrinkles
+# Rome
+caesar | bm_george | skin #ecc49a; body 55 60 66 190 #f7f1e4; tunic #f7f1e4 #a8323a; toga #f7f1e4 #8a2a5a; hair short #7a6a5c; hat laurel #6f9a3a; wrinkles
+emperor | bm_fable | skin #ecc49a; body 60 66 72 188 #7a2a5a; tunic #7a2a5a #e8b23c; toga #8a2f66 #e8b23c; hair curls #5a3a26; hat laurel #e8b23c
+senator | bm_lewis | skin #ecc49a; body 56 64 70 188 #f7f1e4; tunic #f7f1e4 #a8323a; toga #f7f1e4 #a8323a; hair short #d8d4cc; wrinkles
+roman | am_michael | skin #e0b083; body 55 60 62 184 #c9743a; tunic #c9743a #7a3a22; belt #5a3a26 #e8b23c; hair short #3a2820
+legionary | am_puck | skin #e0b083; body 58 62 64 186 #b5392c; lorica #c3c8d4 #e8b23c #8a3a26; hat roman #c9ccd6 #d2352c
+centurion | am_onyx | skin #d8a476; body 62 66 66 190 #b5392c; lorica #b9bec9 #e8b23c #5a2a1c; cape #b5392c #e8b23c; medal #e8b23c; hat roman #d9b04a #d2352c; scar
+rlady | bf_emma | skin #f0cda6; body 48 52 66 198 #7fa7c8; gown #7fa7c8 #e8b23c #f7f1e4; sash #f7e2b0; hair bun #4a2f20; earrings; cheeks
+gladiator | am_onyx | skin #cf9468; body 64 62 62 188 #cf9468; bare #cf9468; kilt #b5392c #e8b23c; belt #5a3a26 #e8b23c; sash #7a4a2a; hat greek #c98a3a #c8322c; scar
+# Greece and the east
+greek | am_michael | skin #e0b083; body 54 59 63 186 #f3ead6; tunic #f3ead6 #2f6fae; sash #2f6fae; hair curls #4a3224; beard #4a3224
+philosopher | bm_lewis | skin #e6bb92; body 54 60 66 190 #f3ead6; toga #f3ead6 #7a8aa0; hair short #d8d4cc; beard #d8d4cc 1.4; wrinkles
+hoplite | am_onyx | skin #d8a476; body 61 63 63 188 #d8a476; muscle #c98a3a #e8b23c #8a2a24; cape #b5392c #e8b23c; hat greek #c98a3a #c8322c
+alexander | am_puck | skin #ecc49a; body 57 60 62 186 #ecc49a; muscle #d9a63a #fff0c0 #b5392c; cape #7a2a8a #e8b23c; hair curls #c98a3a
+persianking | bm_george | skin #c98f5f; body 58 64 74 200 #5a3a8a; robe #5a3a8a #e8b23c #f3ead6; obi #e8b23c #c8322c; hat crown; beard #241c22 1.6; h 1.05
+persian | am_michael | skin #c98f5f; body 55 60 66 188 #d98a2a; robe #d98a2a #2f7f55 #f3ead6; obi #2f7f55 #e8b23c; hat turban #f4efe4 #c8322c; beard #241c22
+sultan | bm_george | skin #cf9a6c; body 60 66 76 198 #a8323a; robe #a8323a #e8b23c #f3ead6; obi #e8b23c #2460b8; hat turban #f4efe4 #2f7f55; beard #3a2820 1.4
+# Japan, China, steppe
+musashi | bm_fable | skin #e6b88e; body 58 62 64 188 #7a3a34; robe #7a3a34 #3a2a30 #f3ead6; obi #3a2a30 #7a5a3a; hair wild #241c22; brow #241c22; tufts; scar
+kojiro | am_michael | skin #f0cfa8; body 54 58 60 190 #d8445a; robe #d8445a #f7e6c8 #f7f1e4; obi #f7f1e4 #e8b23c; hair chonmage
+samurai | am_onyx | skin #e6b88e; body 62 65 66 188 #2f3f6a; scales #2f3f6a #e8b23c; obi #b5392c #e8b23c; hat kabuto #2e3350 #f2bd3a; moustache
+samurai2 | am_puck | skin #e6b88e; body 58 62 64 186 #3f6a54; robe #3f6a54 #23302a #f3ead6; obi #23302a #b98f5e; hair chonmage
+shogun | bm_george | skin #e6b88e; body 60 68 76 194 #3a3350; robe #3a3350 #e8b23c #f7f1e4; obi #e8b23c #b5392c; hat eboshi #23202c; moustache; wrinkles
+jlady | af_heart | skin #f6dcc0; body 48 54 68 204 #d86a8a; robe #d86a8a #f7e6c8 #f7f1e4; obi #3a7f6a #e8b23c; hair bun #241c22; hat comb #f2bd3a #e8627a; cheeks
+ninja | am_echo | skin #e6b88e; body 54 57 60 184 #2b2a3a; robe #2b2a3a #1c1a26 #2b2a3a; obi #5a2a34 #8a8a9a; hat hood #2b2a3a
+monk | bm_lewis | skin #e6b88e; body 54 62 72 204 #e0912a; robe #e0912a #8a4a1c #f3ead6; beads #7a4a2a #5a3420 #b5392c; hair none
+cemperor | bm_george | skin #f0cfa0; body 60 68 78 206 #e0a92a; robe #e0a92a #b5392c #f7f1e4; obi #b5392c #f2bd3a; hat mian #23202c #f2bd3a; beard #241c22 1.2
+cgeneral | am_onyx | skin #e6b88e; body 62 65 66 188 #7a2a24; scales #8a3a2c #e8b23c; cape #2f5a4a #e8b23c; hat norse #8a8f9c #c8322c; beard #241c22
+cwoman | af_bella | skin #f6dcc0; body 48 53 68 202 #3a9a8a; robe #3a9a8a #f7e6c8 #f7f1e4; obi #d8445a #e8b23c; hair bun #241c22; cheeks
+khan | am_onyx | skin #d9a474; body 63 69 74 194 #3f6fae; robe #3f6fae #7a5236 #f3ead6; obi #d98a2a #e8b23c; fur #7a5236; hat furhat #7a5236 #c8322c; beard #241c22
+rider | am_puck | skin #d9a474; body 58 62 66 186 #7a4a2a; robe #7a4a2a #d9b04a #f3ead6; obi #b5392c #e8b23c; hat furhat #5a3a26 #3f6fae; moustache
+# Middle ages and later
+king | bm_george | skin #f0c9a0; body 58 66 72 192 #a8323a; tunic #a8323a #e8b23c; cape #5a2a6a #e8b23c; fur #f4efe4; hat crown; beard #8a5a34
+queen | bf_emma | skin #f6dcc0; body 48 53 70 204 #2f6f8a; gown #2f6f8a #e8b23c #f7f1e4; beads #f4efe4 #f4efe4 #c8322c; hair long #8a4a24; hat crown; cheeks
+knight | am_michael | skin #f0c9a0; body 62 64 66 190 #a7adbb; mail #a7adbb; tabard #f4efe4 #c8322c; belt #5a3a26 #e8b23c; hat knight #c3c8d4 #c8322c
+knight2 | am_onyx | skin #e6bb92; body 62 65 66 190 #a7adbb; plate #c3c8d4 #e8b23c; hat knight #aeb4c2 #2460b8; moustache #5a3a26
+peasant | am_puck | skin #e6bb92; body 56 62 66 184 #a8885a; tunic #a8885a #6b4a36; belt #5a3a26 #b98f5e; trousers #6b5a44; hat hood #6b7a4a
+peasantw | af_heart | skin #f0cda6; body 50 56 70 200 #8a5a4a; gown #8a5a4a #f0e4c8 #f0e4c8; apron #f0e4c8; hat veil #f0e4c8 #b98f5e; cheeks
+viking | am_onyx | skin #f0c9a0; body 64 68 70 188 #5a7a8a; tunic #5a7a8a #d9a63a; belt #5a3a26 #e8b23c; fur #7a5a3e; hat norse #aeb4c2 #d9a63a; beard #c9742a 1.5
+viking2 | am_puck | skin #f0c9a0; body 58 62 66 186 #7a5a3e; tunic #7a5a3e #b5392c; belt #3a2820 #e8b23c; hair braids #d9a63a; beard #d9a63a
+pope | bm_lewis | skin #f0cda6; body 56 66 76 206 #f7f1e4; robe #f7f1e4 #e8b23c #f7f1e4; cape #b5392c #e8b23c; hat mitre #f7f1e2 #f2bd3a; wrinkles
+friar | bm_daniel | skin #f0c9a0; body 56 66 74 204 #6b4a36; robe #6b4a36 #4a3226 #6b4a36; obi #d9c7a0 #d9c7a0; hair short #6b4a36; round
+captain | bm_fable | skin #ecc49a; body 60 65 66 190 #2f4a7a; coat #2f4a7a #e8b23c #f3ead6; hat tricorn #33304a #f2bd3a; beard #5a3a26
+sailor | am_puck | skin #e6bb92; body 56 60 62 184 #f3ead6; tunic #f3ead6 #2f4a7a; stripes #2f6fae; belt #5a3a26 #e8b23c; hat band #c8322c #c8322c; hair short #7a4a2a
+gent | bm_george | skin #f0c9a0; body 57 63 68 190 #3a4a5a; coat #3a4a5a #23303c #b98f5e; hat tophat #23202c #8a2a34; moustache #5a3a26
+lady | bf_emma | skin #f6dcc0; body 47 52 74 206 #7a5a9a; gown #7a5a9a #f0e4c8 #f7f1e4; hair bun #7a4a2a; cheeks; earrings
+inventor | bm_lewis | skin #f0cda6; body 55 61 66 188 #6b5a44; coat #6b5a44 #4a3c2c #f3ead6; hair wild #d8d4cc; glasses; moustache #d8d4cc
+digger | am_michael | skin #f0c9a0; body 57 62 66 188 #c9a86a; coat #c9a86a #a8885a #f3ead6; belt #5a3a26 #e8b23c; hat straw #e2c07a; moustache #5a3a26
+scientist | af_bella | skin #f0cda6; body 50 55 64 194 #f4f6fa; coat #f4f6fa #dfe5ee #5fa8b8; hair bob #5a3a26; glasses
+scientist2 | am_michael | skin #a87048; body 57 62 65 190 #f4f6fa; coat #f4f6fa #dfe5ee #d98a2a; hair short #241c22; glasses
+elizabethan | bm_daniel | skin #f0cda6; body 58 63 64 188 #3a3350; coat #3a3350 #8a2a34 #8a2a34; ruff #f7f4ec; hair short #5a3a26; beard #5a3a26
+tudorqueen | bf_emma | skin #f8e2cc; body 46 50 78 206 #b5392c; gown #b5392c #e8b23c #f7f1e4; ruff #f7f4ec; beads #f4efe4 #f4efe4 #c8322c; hair curls #c9542a; hat diadem #f2bd3a #c8322c
+aztec | bm_george | skin #b5774a; body 58 61 62 188 #b5774a; bare #b5774a; kilt #2f9a7a #e8b23c; collar #2f9a7a #e8b23c #c8322c; cape #2f9a7a #e8b23c; hat feathers; earrings
+conquistador | bm_daniel | skin #e6bb92; body 60 63 64 188 #8a3a2c; plate #b9bec9 #e8b23c; hat norse #b9bec9 #e8b23c; beard #3a2820
+girl | af_bella | skin #f0c9a0; body 46 52 60 170 #d98a5a; gown #d98a5a #f0e4c8 #f7f1e4; hair braids #6b4226; cheeks; h .82
+boy | am_puck | skin #e6b88e; body 47 51 55 168 #8aa05a; tunic #8aa05a #6b4a36; belt #5a3a26 #b98f5e; hair short #5a3a26; h .82
+soldier | am_michael | skin #f0c9a0; body 58 62 65 188 #6b7a54; coat #6b7a54 #55633f #a8a86a; belt #5a3a26 #e8b23c; hat cap #55633f
