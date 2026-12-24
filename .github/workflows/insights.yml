@@ -46,6 +46,7 @@ jobs:
           BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
           KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
           KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
+          OA_YT_REFRESH_TOKEN: ${{ secrets.OA_YT_REFRESH_TOKEN }}
       - name: Commit snapshot
         run: |
           mkdir /tmp/snap; cp state/insights.json state/ks_insights.json state/yt_insights.json /tmp/snap/ 2>/dev/null || true
