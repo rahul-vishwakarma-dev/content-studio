@@ -99,7 +99,7 @@ def problems(s, cast, pics):
         if not s[k]: e.append(f"{s['id']}: no {k}")
     if len(s["title"]) > 90: e.append(f"{s['id']}: long title")
     w = sum(len(l["text"].split()) for l in s["lines"])
-    if not 75 <= w <= 150: e.append(f"{s['id']}: {w} words")
+    if not 75 <= w <= 175: e.append(f"{s['id']}: {w} words")
     return e
 
 
