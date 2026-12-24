@@ -1,0 +1,30 @@
+{
+ "betaal/am_puck": {
+  "seconds": 20.4,
+  "pitch_hz": 119,
+  "pitch_range_st": 10.2,
+  "word_error": 0.0,
+  "heard": "One word and I fly away. A hawk grabs a snake its venom drips into a man's food and he dies,  who is to blame? If you know and stay silent your head will explode.  Correct but you spoke. Good now listen that monk wants to kill you.  When he says bow ask him to show you how. So who would you blame?"
+ },
+ "monk/am_onyx": {
+  "seconds": 6.3,
+  "pitch_hz": 84,
+  "pitch_range_st": 11.5,
+  "word_error": 0.0,
+  "heard": "Bring me the corpse that hangs from the old tree.  Now bow down, my king."
+ },
+ "king/bm_george": {
+  "seconds": 8.9,
+  "pitch_hz": 141,
+  "pitch_range_st": 16.3,
+  "word_error": 0.0,
+  "heard": "What do you want from me?  Nobody, only the fool who blames without thinking.  Kings never bow, show me how."
+ },
+ "n/am_fenrir": {
+  "seconds": 28.6,
+  "pitch_hz": 141,
+  "pitch_range_st": 12.8,
+  "word_error": 0.025,
+  "heard": "This king must carry a dead body in total silence. Every day a monk gave King Vikram one fruit.  And inside every fruit was a jewel. So at midnight Vikram cut it down. But this corpse was Betal,  a ghost who loves riddles. So Vikram carried him again and again and again.  Until one riddle had no answer and the king stayed silent.  So the monk bowed and that was his last bow. An old Indian legend, Vikram and Betal."
+ }
+}
