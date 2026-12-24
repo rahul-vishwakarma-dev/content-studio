@@ -14,7 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 VOICES = {"n": "am_fenrir", "captain": "bm_fable", "sailor": "am_puck", "cook": "bm_george", "old": "bm_lewis", "mate": "am_michael", "redhead": "af_heart", "lady": "bf_emma", "priest": "bm_daniel",
           "neptune": "am_onyx", "devil": "am_onyx", "witch": "bf_lily", "ghost": "am_echo", "davy": "am_onyx", "imp": "am_puck", "mermaid": "af_bella", "skipper": "bm_fable", "girl": "af_bella",
           "brown": "am_michael", "gent": "bm_george", "gent2": "bm_lewis", "cooper": "am_onyx", "steward": "af_bella", "officer": "am_michael", "hiker": "am_puck", "hiker2": "af_heart", "farmer": "am_puck", "wife": "af_heart",
-          "prof": "bm_lewis", "coder": "bf_emma", "pope": "bm_george", "deadpope": "am_echo", "thief": "am_puck", "guard": "bm_daniel", "worker": "am_michael", "governor": "bm_fable", "boy": "am_puck", "painter": "am_puck"}
+          "prof": "bm_lewis", "coder": "bf_emma", "pope": "bm_george", "deadpope": "am_echo", "thief": "am_puck", "guard": "bm_daniel", "worker": "am_michael", "governor": "bm_fable", "boy": "am_puck", "painter": "am_puck", "soldier": "am_puck", "soldier2": "am_michael", "conman": "bm_fable", "greenboy": "am_puck", "greengirl": "af_bella", "greenwoman": "bf_emma", "juliane": "af_heart",
+          "logger": "am_michael", "boss": "bm_george", "prisoner": "am_echo", "king": "bm_george", "major": "am_echo", "german": "bm_daniel", "fakecop": "am_michael", "fakecop2": "am_onyx", "judge": "bm_daniel", "guard2": "am_puck", "jailer": "bm_lewis", "german2": "am_puck", "guard3": "am_puck", "oldlady": "bf_lily"}
+# how the model should say names it does not know (Kokoro's American sound letters: A = ay, I = eye, O = oh, W = ow, Y = oy)
+NAMES = {"Wojtek": "vˈYtɛk", "Poyais": "pOjˈIs", "Tunguska": "tʊŋɡˈuskə", "Juliane": "jˌuliˈɑnə", "Dyatlov": "djˈɑtlɔf", "Voynich": "vˈYnɪʧ", "Peruggia": "pɛɹˈuʤə", "Glyndwr": "ɡlˈɪndʊɹ", "Louvre": "lˈuvɹə", "Croatoan": "kɹˌOətˈOən", "Roanoke": "ɹˈOənˌOk", "Tiber": "tˈIbəɹ"}
 SPEED = {"n": 1.08, "neptune": 0.95, "davy": 0.92, "ghost": 0.92, "imp": 1.12}
 
 
@@ -48,7 +51,7 @@ def stories():
 def film(i, out):
     s = stories()[i]; os.makedirs(out, exist_ok=True); who = {l["who"] for l in s["lines"]}
     json.dump(s, open(f"{out}/film.json", "w"), ensure_ascii=False, indent=1)
-    json.dump({"id": i, "lines": [{"who": l["who"], "text": l["text"]} for l in s["lines"]], "voice": {**{w: VOICES[w] for w in who}, "speed": {w: SPEED.get(w, 1.02) for w in who}}}, open(f"{out}/episode.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({"id": i, "lines": [{"who": l["who"], "text": l["text"]} for l in s["lines"]], "voice": {**{w: VOICES[w] for w in who}, "speed": {w: SPEED.get(w, 1.02) for w in who}, "names": NAMES}}, open(f"{out}/episode.json", "w"), ensure_ascii=False, indent=1)
 
 
 def waiting():
