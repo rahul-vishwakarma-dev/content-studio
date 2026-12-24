@@ -1,0 +1,602 @@
+{
+ "id": "penicillin_mould",
+ "channel": "Big Head Tales",
+ "title": "A Messy Lab Gave Us Penicillin",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "lab",
+   "One of the biggest discoveries in medicine happened because a scientist left a mess.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tray",
+      "at": [
+       -0.7,
+       -0.4,
+       0.8
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "table",
+      "at": [
+       -0.7,
+       -0.4,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "lab",
+   "In nineteen twenty-eight, Alexander Fleming went on summer holiday from his lab in London.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       1.2,
+       -0.6
+      ]
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       -0.6,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "tray",
+      "at": [
+       -0.6,
+       -0.3,
+       0.78
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "lab",
+   "He left a dish of bacteria sitting out.",
+   {
+    "cast": [],
+    "cam": {
+     "from": [
+      0.0,
+      -1.9,
+      1.7
+     ],
+     "end": [
+      0.0,
+      -1.6,
+      1.6
+     ],
+     "to": [
+      0.0,
+      -0.3,
+      0.8
+     ],
+     "lens": 40
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "tray",
+      "at": [
+       0,
+       -0.3,
+       0.78
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "lab",
+   "When he came back, a mould had grown on it.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "tray",
+      "at": [
+       0,
+       -0.3,
+       0.78
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "lab",
+   "And all around the mould, the bacteria had stopped growing.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "lab",
+   "The spores had probably drifted up from another lab a floor below.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "lab",
+   "Fleming called the bacteria killer penicillin.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "hold": "flask",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "lab",
+   "But making it in large amounts was hard. A team in Oxford cracked it about ten years later.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "scientist2",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "work",
+      "expr": "neutral"
+     },
+     {
+      "id": "b",
+      "who": "scientist",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "THINK",
+      "expr": "neutral",
+      "spec": {
+       "jacket": "#f2f0e8"
+      }
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "flask",
+      "at": [
+       -0.1,
+       -0.6,
+       0
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "flask",
+      "at": [
+       0.2,
+       -0.7,
+       0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "lab",
+   "During World War Two, it was made in huge amounts, and it saved thousands of lives.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "scientist2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "flask",
+      "at": [
+       -0.8,
+       -0.2,
+       0
+      ],
+      "s": 1.3
+     },
+     {
+      "kind": "flask",
+      "at": [
+       -0.5,
+       -0.4,
+       0
+      ],
+      "s": 1.3
+     },
+     {
+      "kind": "flask",
+      "at": [
+       0.6,
+       -0.3,
+       0
+      ],
+      "s": 1.3
+     },
+     {
+      "kind": "flask",
+      "at": [
+       0.9,
+       -0.1,
+       0
+      ],
+      "s": 1.3
+     }
+    ]
+   }
+  ],
+  [
+   "10",
+   "lab",
+   "In nineteen forty-five, Fleming and two of the Oxford scientists shared the Nobel Prize.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 20,
+      "pose": "PROUD",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "a",
+      "who": "scientist2",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "b",
+      "who": "scientist",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -20,
+      "pose": "PROUD",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#f2f0e8"
+      },
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "lab",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "One of the biggest discoveries in medicine happened because a scientist left a mess.",
+  "In nineteen twenty-eight, Alexander Fleming went on summer holiday from his lab in London.",
+  "He left a dish of bacteria sitting out.",
+  "When he came back, a mould had grown on it.",
+  "And all around the mould, the bacteria had stopped growing.",
+  "The spores had probably drifted up from another lab a floor below.",
+  "Fleming called the bacteria killer penicillin.",
+  "But making it in large amounts was hard. A team in Oxford cracked it about ten years later.",
+  "During World War Two, it was made in huge amounts, and it saved thousands of lives.",
+  "In nineteen forty-five, Fleming and two of the Oxford scientists shared the Nobel Prize.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "1928, St Mary's Hospital London, dish left out over summer holiday",
+   "source": "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "proof": "culture plate he had left out during his summer holiday"
+  },
+  {
+   "claim": "bacteria near the mould did not grow",
+   "source": "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "proof": "bacteria near the mould did not grow"
+  },
+  {
+   "claim": "named penicillin",
+   "source": "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "proof": "named the active substance penicillin in 1929"
+  },
+  {
+   "claim": "spores probably from a lab a floor below",
+   "source": "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "proof": "came from a lab a floor below"
+  },
+  {
+   "claim": "Oxford team (Florey, Chain) made it a medicine; WWII production",
+   "source": "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "proof": "Oxford team from 1939; scaled during WWII"
+  },
+  {
+   "claim": "1945 Nobel shared by Fleming, Florey, Chain",
+   "source": "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "proof": "1945 Nobel Prize"
+  }
+ ],
+ "dropped": [
+  "Fleming shown as a generic cartoon scientist, no likeness"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "1928",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.3,
+    "PENICILLIN",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "10",
+    0.3,
+    "NOBEL PRIZE 1945",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "04",
+    0.5,
+    "drum"
+   ],
+   [
+    "05",
+    0.5,
+    "boom"
+   ],
+   [
+    "07",
+    0.6,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
