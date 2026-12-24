@@ -1,2 +1,2 @@
-{ "about": "Cartoon short with an OpenGL cartoon engine (private payload), film", "gpu": ["T4"], "max_minutes": 25, "setup": "none", "env": {"MODE": "film"},
+{ "about": "Cartoon short with an OpenGL cartoon engine (private payload), look", "gpu": ["T4"], "max_minutes": 25, "setup": "none", "env": {"MODE": "look"},
   "include": ["kit_job"], "commands": ["bash kit_job/run.sh"], "outputs": ["kit_job/result"] }
