@@ -1,4 +1,4 @@
-[colab] sending 0.9 MB
+[colab] sending 1.9 MB
 Current balance: 0.00 compute units
 Usage rate: 0.00/hr
 Active assignments: 0
@@ -18,12 +18,7 @@ What a film needs:
 
 Ready. Next: short.py new <template> <name>
 
-[time] graphics ready after 50 s
-max am_puck {'seconds': 3.5, 'pitch_hz': 133, 'pitch_range_st': 7.4, 'word_error': 0.143, 'heard': 'Hey, Toxie.  Me no, not at all.'}
-gus am_fenrir {'seconds': 2.2, 'pitch_hz': 154, 'pitch_range_st': 16.4, 'word_error': 0.2, 'heard': "I'm only 30 years old."}
-ivy af_heart {'seconds': 6.6, 'pitch_hz': 210, 'pitch_range_st': 7.9, 'word_error': 0.0, 'heard': "I love your new haircut.  Max, do you like me?  Oh, well, I don't like you either."}
-leo am_onyx {'seconds': 2.4, 'pitch_hz': 85, 'pitch_range_st': 11.3, 'word_error': 0.0, 'heard': "I'm five minutes away."}
-n am_puck {'seconds': 19.3, 'pitch_hz': 122, 'pitch_range_st': 10.4, 'word_error': 0.017, 'heard': "In this town, every lie makes you taller. Nobody has seen our mayor's face since the election.  But me, I have never told a lie, so I'm the shortest man in town.  Even taxis don't see me. And one day, Ivy asked me a question.  And I panicked. And in this town, that is how you say I love you."}
+[time] graphics ready after 42 s
 film 38.67 s
 rule       0.00 to   2.93
 gus        2.93 to   5.50
@@ -38,15 +33,32 @@ panic     25.83 to  27.33
 no        27.33 to  31.20
 either    31.20 to  34.13
 love      34.13 to  38.67
-[time] voice ready after 188 s
+[time] voice ready after 47 s
 Building the engine. This happens once and takes a minute or two.
-Built tall_town in 97 s.
+Built tall_town in 90 s.
 tall_town is ready.
-[time] built after 285 s
-90 pictures, times are seconds inside the shot.
-/content/job/repo/kit_job/out/tall_town/stills/sheet_film.jpg
-[time] all done after 330 s
-[colab] VM released after 5.8 min
+[time] built after 137 s
+tall_town: full size 1080 x 1920, 30 frames a second
+  rule            2.93 s of film, rendered in 40 s
+  gus             2.57 s of film, rendered in 26 s
+  ivy             2.47 s of film, rendered in 29 s
+  leo             2.63 s of film, rendered in 28 s
+  mayor           3.10 s of film, rendered in 37 s
+  small           4.13 s of film, rendered in 68 s
+  taxi            3.67 s of film, rendered in 42 s
+  ask             2.47 s of film, rendered in 30 s
+  question        1.87 s of film, rendered in 28 s
+  panic           1.50 s of film, rendered in 25 s
+  no              3.87 s of film, rendered in 52 s
+  either          2.93 s of film, rendered in 48 s
+  love            4.53 s of film, rendered in 65 s
+Voice 38.67 s, film 38.67 s.
+38.67 s, 50.1 MB
+/content/job/repo/kit_job/out/tall_town/tall_town.mp4
+[time] film took 521 s
+/content/job/repo/kit_job/out/tall_town/tall_town_sheet.jpg
+[time] all done after 671 s
+[colab] VM released after 11.6 min
 [colab] No active sessions found on server.
 Current balance: 0.00 compute units
 Usage rate: 1.32/hr
