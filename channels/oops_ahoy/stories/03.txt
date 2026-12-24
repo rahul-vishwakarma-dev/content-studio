@@ -1,4 +1,5 @@
 # Oops Ahoy, the approved list, films 32 to 41 (same format as 01.txt).
+# DRAFT
 
 == oa_chess_turk | The Robot That Beat Napoleon
 why: The Mechanical Turk (1770) was a chess-playing "machine" by Wolfgang von Kempelen. A chess master was hidden inside. It toured for decades, beat Napoleon and Benjamin Franklin, and burned in Philadelphia in 1854.
@@ -26,15 +27,15 @@ music: mystery
 n | Two princes went into this tower. And nobody ever saw them again. | cam all; in field; hr gloom; prince1 L idle scared; prince2 R idle scared; + tower x=-1.6 z=0 y=.1 s=1.4; prince1@-5 vanish; prince2@-5 vanish
 n | It's 1483. The king of England dies. So his son Edward is the new king. He's twelve. | cam mid:prince1; in hall:red; hr day; - ; prince1 C idle sad on=crown
 n | His uncle Richard says: I'll take care of him. And puts him in the Tower of London. | cam two; - ; uncle L offerR sly; prince1 R lookL scared on=crown
-n | Then, his little brother, too. He's nine. | cam two; in cell; hr gloom; - ; prince1 L lookR sad; prince2 R idle scared
+n | Then, his little brother, too. He's nine. | cam two; in cell; hr gloom; - ; prince1 L lookR sad on=0; prince2 R idle scared
 n | Then people say: these boys can't be kings. And guess who can? | cam close:uncle; in hall:red; hr day; - ; uncle C whisperL sly
 n | The uncle! | cam mid:uncle; uncle C bothUp proud on=crown; ! tada@-1
-n | That summer, people still see the boys, playing in the garden. | cam all; in field; - ; prince1 LL jump grin; prince2 R jump grin; + tower x=-1.6 z=0 y=.1 s=1.4
+n | That summer, people still see the boys, playing in the garden. | cam all; in field; - ; prince1 LL jump grin on=0; prince2 R jump grin; + tower x=-1.6 z=0 y=.1 s=1.4
 n | And then, never again. | cam wide; hr gloom; gap .3; - ; prince1 offR vanish; + tower x=-.6 z=0 y=.1 s=1.5; ! wind
 n | Did the uncle kill them? Many people think so. But nobody has ever proved it. | cam mid:uncle; in hall:red; hr red; - ; uncle C shrug sly on=crown over=q
 n | In 1674, workers find a box, under the stairs. With two small skeletons. | cam deck; in cell; hr gloom; - ; worker BL startle shock; digger BR startle shock; + bonebox x=1.4 z=0 y=.05 s=1.5 rise@7; ! sting@-1
 n | Are they the princes? A DNA test could help. But it has never been done. | cam two; in room; hr day; - ; coder L shrug sad; guard R shrug flat
-n | So the two boys are still waiting. For someone, to find out what happened. | cam two+out; in cell; hr night; gap .3; - ; prince1 L idle sad; prince2 R idle sad; ! sad
+n | So the two boys are still waiting. For someone, to find out what happened. | cam two+out; in cell; hr night; gap .3; - ; prince1 L idle sad on=0; prince2 R idle sad; ! sad
 
 == oa_sylbaris | The Worst Jail Cell Saved His Life
 why: On 8 May 1902 Mount Pelée destroyed the town of Saint-Pierre on Martinique and killed about 30,000 people. Ludger Sylbaris lived because he was locked in a stone cell with almost no opening. He was one of about three survivors from the town, and later joined a circus.
@@ -52,7 +53,7 @@ n | But the stone cell is still there. And inside, Ludger is alive! | cam mid:lu
 n | He's badly burned. He drinks rainwater. And he shouts, and shouts. | cam mid:ludger; - ; ludger C bothUp scream on=bandage
 n | Four days later, somebody hears him. | cam two; hr day; - ; farmer L startle shock; ludger R bothUp happy on=bandage; ! knock@3
 n | Only about three people from the whole city lived. And one of them, was in jail. | cam mid:farmer; in forest:dead; - ; farmer C shrug shock
-n | They forgave his crime. And he became a star, in the circus. | cam all+out; in hall:red; gap .25; - ; ludger C bothUp grin; lady LL clap grin; boy RR clap grin; + circus x=-.6 z=0 y=.9 s=1.6; ! tada@-1
+n | They forgave his crime. And he became a star, in the circus. | cam all+out; in hall:red; gap .25; - ; ludger C bothUp grin; lady LL clap grin; boy RR clap grin; + circus x=-1 z=0 y=2.3 s=1.3; ! tada@-1
 
 == oa_amber_room | Somebody Stole A Whole Room
 why: The Amber Room, with about six tonnes of amber, was given to Russia's Peter the Great in 1716. German soldiers took it apart in 1941 and stored it in Königsberg castle, where it was last recorded in 1944. It has never been found. A copy was finished in 2003.
@@ -82,7 +83,7 @@ n | So he wants revenge. He'll paint a new Vermeer. Who's been dead for centurie
 n | He mixes plastic into the paint. And then, he bakes it in an oven! | cam deck; - ; han B both sly; + oven x=1.4 z=0 y=.05 s=1.5 shake@6; ! ding@-1
 n | Now it looks hundreds of years old. And the experts say: it's a masterpiece! | cam two; in hall:green; - ; prof L clap grin; gent R clap grin; + fakevermeer x=.4 z=0 y=.5 s=1.1
 n | Then the war comes. And a powerful Nazi wants one, too. | cam two; - ; han L startle shock; german2 R scold proud; ! sting@-1
-n | He pays with a hundred and thirty seven other paintings! | cam all; - ; german2 LL offerR proud; han R jump grin; + mona x=1.1 z=.1 y=.1 s=.8 pop@3; + vermeer x=1.3 z=-.1 y=.1 s=.8 pop@5; + seascape x=1.5 z=.0 y=.05 s=.8 pop@7
+n | He pays with a hundred and thirty seven other paintings! | cam all; - ; german2 LL offerR proud; han R jump grin; + mona x=.2 z=.3 y=1.9 s=.8 pop@3; + vermeer x=.3 z=-.35 y=1.9 s=.8 pop@5; + seascape x=.4 z=-.05 y=2.6 s=.8 pop@7
 n | Later, the police find it. You sold our treasure to the Nazis? For that, you could die! | cam two; in cell; hr gloom; - ; guard L scoldR furious; han R panic scared
 n | So he has to tell the truth. | cam close:han; gap .3; - ; han C freeze scared
 han | It's a fake! I painted it! | cam mid:han; han C bothUp scream
@@ -96,7 +97,7 @@ tags: sailing stones, death valley, science mystery, nature, solved mystery
 music: curious
 n | These stones move. All by themselves. And for a very long time, nobody knew how. | cam all; in desert; hr day; hiker LL startle shock; + stonetrack x=1.1 z=-.2 y=.15 s=1.3 
 n | It's a dry lake in Death Valley, California. And behind each stone, there's a long track. | cam deck; - ; hiker B lookDown curious; + stonetrack x=1.4 z=0 y=.05 s=1.6
-n | No footprints. No tire marks. And some of them are as heavy as you. | cam two; - ; hiker L tug ouch; hiker2 R shrug curious; + movestone x=1.1 z=0 y=.15 s=1.1
+n | No footprints. No tire marks. And some of them are as heavy as you. | cam two; - ; hiker L tug ouch; hiker2 R shrug curious; + movestone x=.2 z=0 y=.1 s=1.1
 n | So who's pushing them? Aliens? Magnets? A giant storm? | cam all; hr night; - ; hiker LL think curious; hiker2 RR think scared; + ufo x=.4 z=0 y=2.1 s=.9 pop@4; + movestone x=1 z=0 y=.1 s=1.1
 n | The problem is: nobody ever sees it happen. | cam close:hiker2; hr day; gap .2; - ; hiker2 C whisperL curious
 n | So some scientists put GPS on the stones. And they wait. | cam deck; - ; prof B kneel happy; + gpsstone x=1.4 z=0 y=.05 s=1.5 pop@4
@@ -104,8 +105,8 @@ n | And wait. | cam mid:prof; hr red; - ; prof C sleep tired
 n | Then, one winter morning, they hear cracking. | cam two; in snow; hr dawn; - ; prof L startle shock; coder R startle shock; ! crack@-1
 n | At night, a little water froze. Into ice, as thin as a window. | cam deck; hr day; - ; prof B pointDown happy; + icesheet x=1.4 z=0 y=.05 s=1.6
 n | In the sun, it breaks. And a soft wind pushes the ice. And the ice, pushes the stones! | cam all; - ; prof LL jump grin; + icesheet x=1.2 z=.1 y=.1 s=1.3 outR@8; + movestone x=1 z=-.3 y=.2 s=1.1 outR@10; ! wind@6
-n | Very slowly. Sixty stones, all at once! | cam two; - ; prof L clap grin; coder R jump grin; + movestone x=1.2 z=0 y=.1 s=.8 outR@2
-n | So it wasn't magic. It was ice. In one of the hottest places on Earth. | cam two+out; in desert; gap .3; - ; prof L hips proud; hiker R laugh grin; + movestone x=1.2 z=0 y=.15 s=1; ! tada@-1
+n | Very slowly. Sixty stones, all at once! | cam two; - ; prof L clap grin; coder R jump grin; + movestone x=.2 z=0 y=.15 s=1 outR@4
+n | So it wasn't magic. It was ice. In one of the hottest places on Earth. | cam two+out; in desert; gap .3; - ; prof L hips proud; hiker R laugh grin; + movestone x=.2 z=0 y=.1 s=1; ! tada@-1
 
 == oa_emperor_norton | He Said He Was Emperor. The City Said Okay.
 why: In 1859 Joshua Norton of San Francisco, who had lost his fortune, declared himself Emperor of the United States. Newspapers printed his orders, some restaurants took his home-made money, and policemen saluted him. About 10,000 people came to see him when he died in 1880.
@@ -153,7 +154,7 @@ n | Violet Jessop looks after the guests on big ships. In 1911, she's on the Oly
 n | And it crashes into a warship! The Olympic gets home. Barely. | cam two+fast; - ; violet L startle scream; gent R panic scream; ! bang@4; ! shake@4
 n | So she takes a better job. On the sister ship. It's called, the Titanic. | cam mid:violet; hr dawn; - ; violet C hips proud; ! sting@-1
 n | You know what happens. | cam wide; in beach:ice; hr night; gap .3; - ; violet offR vanish; + liner x=-3 z=.5 y=.1 s=1.6; + iceberg x=-1.6 z=-.9 y=.1 s=1.3
-n | Violet gets into a lifeboat. And an officer gives her a baby, to hold. | cam two; in ship; hr night; - ; officer L offerR scared; violet R holdL scared l=bundle
+n | Violet gets into a lifeboat. And an officer gives her a baby, to hold. | cam two; in ship; hr night; - ; violet L both scared r=bundle; officer R offerL scared
 n | They both live. | cam mid:violet; in beach; hr dawn; - ; violet C both happy r=bundle
 n | Then comes the war. And Violet is a nurse, on the third sister. The Britannic. | cam two; in ship; hr day; - ; nurse L offerR happy r=cup; soldier R slump tired on=bandage
 n | It hits a mine. And sinks in fifty five minutes. | cam all+fast; hr red; - ; nurse L panic scream; soldier R panic scream; ! thunder@2; ! shake@2
@@ -172,7 +173,7 @@ n | He can say only a few words. | cam mid:kaspar; gap .2; - ; kaspar C shrug sc
 kaspar | Horse. Horse! | cam close:kaspar; kaspar C pointR happy
 n | Later, he tells his story. A dark cell. Bread and water. And he never saw a face. | cam deck; in cell; hr night; - ; kaspar B kneel sad; + bread x=1.4 z=.25 s=1.1; + cup x=1.4 z=-.25 s=1.1
 n | People go crazy. Maybe he's a lost prince! | cam all; in town; hr day; - ; kaspar C freeze scared on=crown; lady LL jump grin; gent RR jump shock
-n | Five years later, he comes home with a knife wound. A stranger did it, he says. | cam two; hr gloom; - ; prof L startle shock; kaspar R slump ouch; ! sting@6
+n | Five years later, he comes home with a knife wound. A stranger did it, he says. | cam two; hr gloom; - ; prof L startle shock; kaspar R slump ouch on=0; ! sting@6
 n | Three days later, he dies. | cam mid:prof; in room; hr gloom; gap .3; - ; prof C slump sad; ! sad
 n | The police find a note, in mirror writing. From the killer! | cam deck; in field; hr day; - ; copper B startle shock; + mirrornote x=1.4 z=0 y=.05 s=1.5 rise@3
 n | But wait. The note has the same mistakes that Kaspar always made. | cam close:copper; gap .2; - ; copper C think curious

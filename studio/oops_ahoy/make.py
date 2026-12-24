@@ -27,13 +27,14 @@ SPEED = {"n": 1.08, "neptune": 0.95, "davy": 0.92, "ghost": 0.92, "imp": 1.12}
 def stories():
     out = {}
     for f in sorted(glob.glob(os.path.join(ROOT, "channels/oops_ahoy/stories/*.txt"))):
-        cur = None
+        cur, draft = None, False   # stories below a line "# DRAFT" are not looked at yet: the stock run leaves them alone
         for no, raw in enumerate(open(f, encoding="utf-8"), 1):
             s = raw.strip()
+            if s == "# DRAFT": draft = True
             if not s or s.startswith("#"): continue
             if s.startswith("=="):
                 i, title = [x.strip() for x in s[2:].split("|", 1)]
-                assert i not in out, f"{i} twice"; cur = out[i] = {"id": i, "title": title, "lines": [], "why": "", "src": "", "tags": "", "music": "comic"}; continue
+                assert i not in out, f"{i} twice"; cur = out[i] = {"id": i, "title": title, "lines": [], "why": "", "src": "", "tags": "", "music": "comic", "draft": draft}; continue
             if s.split(":", 1)[0] in ("why", "src", "tags", "music"): k, v = s.split(":", 1); cur[k] = v.strip(); continue
             parts = [x.strip() for x in s.split("|")]; assert len(parts) in (2, 3), f"{f}:{no}: {s}"
             l = {"who": parts[0], "text": parts[1]}
@@ -61,7 +62,7 @@ def waiting():
     sys.path.insert(0, ROOT); from studio import stock
     if not stock.can_read(): raise SystemExit("no R2_PUBLIC_BASE: cannot see the bucket")
     posted = json.load(open(os.path.join(ROOT, "channels/oops_ahoy/posted.json"), encoding="utf-8"))
-    return next((i for i in stories() if i not in posted and not stock.meta("oa", i)), "")
+    return next((i for i, s in stories().items() if not s["draft"] and i not in posted and not stock.meta("oa", i)), "")
 
 
 SLOTS = (1, 19)   # UTC: evening in New York, evening in London (research of 24 Dec 2026)
