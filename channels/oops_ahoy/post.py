@@ -8,6 +8,7 @@ films.json is the queue:  {"oa_whistle": {"publish_at": "2026-12-25T15:00:00Z", 
 posted.json is written by `run`:  {"oa_whistle": {"video": "<id>", "url": "...", "publish_at": "...", "at": "...", "checked": "public"}}
 A film goes up private with publishAt, and YouTube makes it public at that time. A film is never uploaded twice, never without a
 matching channel, and never after its slot has passed: a missed slot is an error, so give the film a new publish_at.
+To move a film that is already on YouTube but not public yet, change its publish_at in films.json: the next `run` moves it there too.
 
 Secrets: OA_YT_REFRESH_TOKEN (this channel's sign-in) and BHT_YT_CLIENT_ID / BHT_YT_CLIENT_SECRET (the one Google app of all channels).
 """
@@ -41,6 +42,11 @@ def due(films, posted, now):
     todo = sorted((when(f["publish_at"]), name) for name, f in films.items() if name not in posted)
     soon = now + dt.timedelta(minutes=15)   # the upload itself takes a few minutes
     return ([n for t, n in todo if soon <= t <= now + dt.timedelta(days=DAYS)], [n for t, n in todo if t < soon])
+
+
+def moved(films, posted, now):
+    """Films on YouTube, not public yet, that have another slot in the queue now."""
+    return [n for n, r in posted.items() if n in films and films[n]["publish_at"] != r["publish_at"] and when(r["publish_at"]) > now + dt.timedelta(minutes=2)]
 
 
 def body(f):
@@ -88,10 +94,18 @@ def run():
     todo, missed = due(films, posted, now)
     errors += [f"{n}: its slot {films[n]['publish_at']} passed without an upload" for n in missed]
     past = [n for n, r in posted.items() if r.get("checked") != "public" and when(r["publish_at"]) + dt.timedelta(minutes=10) < now]
-    if todo or past:
+    move = moved(films, posted, now)
+    if todo or past or move:
         from google.oauth2.credentials import Credentials
         from googleapiclient.discovery import build
         yt = build("youtube", "v3", credentials=Credentials(sign_in()), cache_discovery=False)
+        for n in move:   # first: the old time may be near
+            try:
+                st = {"privacyStatus": "private", "publishAt": films[n]["publish_at"], "selfDeclaredMadeForKids": False}
+                got = yt.videos().update(part="status", body={"id": posted[n]["video"], "status": st}).execute()["status"]
+                if when(got.get("publishAt", "2000-01-01T00:00:00Z")) != when(films[n]["publish_at"]): raise RuntimeError(f"YouTube answered {got}")
+                posted[n]["publish_at"] = films[n]["publish_at"]; save(posted); print(f"{n}: moved to {films[n]['publish_at']}")
+            except Exception as ex: errors.append(f"{n}: not moved to {films[n]['publish_at']}: {' '.join(str(ex).split())[:300]}")
         for n in past:
             items = yt.videos().list(part="status", id=posted[n]["video"]).execute().get("items", [])
             posted[n]["checked"] = items[0]["status"]["privacyStatus"] if items else "not found"
@@ -120,6 +134,7 @@ def stash(name, video, thumb):
 def plan():
     films, posted = load(FILMS), load(POSTED); todo, missed = due(films, posted, dt.datetime.now(UTC))
     for n in todo: print("upload", films[n]["publish_at"], n, "|", films[n]["title"])
+    for n in moved(films, posted, dt.datetime.now(UTC)): print("move", posted[n]["publish_at"], "->", films[n]["publish_at"], n)
     for n in missed: print("MISSED", films[n]["publish_at"], n)
     print(f"{len(films)} in the queue, {len(posted)} handed to YouTube")
 
