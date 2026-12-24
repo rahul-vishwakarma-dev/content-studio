@@ -1,0 +1,38 @@
+name: "Oops Ahoy · schedule films on YouTube"
+# Uploads the films of the next 3 days from the bucket to YouTube as scheduled videos, and checks that the past ones went public.
+# Queue: channels/oops_ahoy/films.json. How it works: channels/oops_ahoy/post.py
+on:
+  schedule:
+    - cron: "23 1,9,17 * * *"   # 3 times a day: films go up 3 days ahead, so one skipped run loses nothing
+  workflow_dispatch:
+concurrency: { group: oops-ahoy-post, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OA_YT_REFRESH_TOKEN: ${{ secrets.OA_YT_REFRESH_TOKEN }}
+      BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+      BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-api-python-client==2.187.0 google-auth==2.43.0 requests
+      - run: python -u channels/oops_ahoy/post.py run
+      - name: Save what was handed to YouTube
+        if: always()
+        run: |
+          cp channels/oops_ahoy/posted.json /tmp/posted.json
+          git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/posted.json channels/oops_ahoy/posted.json; git add channels/oops_ahoy/posted.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Oops Ahoy: films handed to YouTube" && git push -q origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          echo "::error::posted.json was not saved: the next run could upload the same films again"; exit 1
