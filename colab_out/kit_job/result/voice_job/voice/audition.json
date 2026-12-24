@@ -1,30 +1,37 @@
 {
+ "n/am_puck": {
+  "seconds": 19.3,
+  "pitch_hz": 122,
+  "pitch_range_st": 10.5,
+  "word_error": 0.017,
+  "heard": "In this town, every lie makes you taller. Nobody has seen our mayor's face since the election.  But me, I have never told a lie, so I'm the shortest man in town.  Even taxis don't see me. And one day, Ivy asked me a question.  And I panicked. And in this town, that is how you say I love you."
+ },
  "max/am_puck": {
-  "seconds": 8.4,
-  "pitch_hz": 129,
-  "pitch_range_st": 8.8,
-  "word_error": 0.071,
-  "heard": "Hey, a taxi, I have no idea, nope not falling for that again, oh"
+  "seconds": 3.3,
+  "pitch_hz": 130,
+  "pitch_range_st": 7.7,
+  "word_error": 0.167,
+  "heard": "Doxy.  Me no, not at all."
  },
  "ivy/af_heart": {
-  "seconds": 7.2,
-  "pitch_hz": 237,
-  "pitch_range_st": 8.6,
+  "seconds": 6.6,
+  "pitch_hz": 211,
+  "pitch_range_st": 8.1,
   "word_error": 0.0,
-  "heard": "Hiya, hi Gus, hey wait, but you dropped your wallet"
- },
- "n/am_fenrir": {
-  "seconds": 13.4,
-  "pitch_hz": 139,
-  "pitch_range_st": 13.8,
-  "word_error": 0.079,
-  "heard": "One wave is about to cost this man $50.  The girl waves so he waves back.  She was waving at Gus.  Now his hand is stuck in the air so he panics.  And a taxi actually stops."
+  "heard": "I love your new haircut.  Max, do you like me?  Oh, well, I don't like you either."
  },
  "leo/am_onyx": {
-  "seconds": 4.0,
-  "pitch_hz": 79,
-  "pitch_range_st": 8.5,
-  "word_error": 0.333,
-  "heard": "Where to? That's $50, buddy."
+  "seconds": 2.4,
+  "pitch_hz": 84,
+  "pitch_range_st": 11.1,
+  "word_error": 0.0,
+  "heard": "I'm five minutes away."
+ },
+ "gus/am_fenrir": {
+  "seconds": 2.2,
+  "pitch_hz": 153,
+  "pitch_range_st": 16.4,
+  "word_error": 0.2,
+  "heard": "I'm only 30 years old."
  }
 }

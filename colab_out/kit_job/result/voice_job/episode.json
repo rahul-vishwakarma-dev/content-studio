@@ -1,81 +1,75 @@
 {
- "id": "wrong_wave_story",
+ "id": "tall_town",
  "lines": [
   {
    "who": "n",
-   "text": "One wave is about to cost this man fifty dollars."
+   "text": "In this town, every lie makes you taller."
+  },
+  {
+   "who": "gus",
+   "text": "I'm only thirty years old!"
   },
   {
    "who": "ivy",
-   "text": "Hiya!"
-  },
-  {
-   "who": "n",
-   "text": "A girl waves. So he waves back."
-  },
-  {
-   "who": "max",
-   "text": "Hey!"
-  },
-  {
-   "who": "ivy",
-   "text": "Hi, Gus!"
-  },
-  {
-   "who": "n",
-   "text": "She was waving at Gus."
-  },
-  {
-   "who": "n",
-   "text": "Now his hand is stuck in the air. So he panics."
-  },
-  {
-   "who": "max",
-   "text": "Uh... taxi!"
-  },
-  {
-   "who": "n",
-   "text": "And a taxi actually stops."
+   "text": "I love your new haircut!"
   },
   {
    "who": "leo",
-   "text": "Where to?"
+   "text": "I'm five minutes away!"
+  },
+  {
+   "who": "n",
+   "text": "Nobody has seen our mayor's face since the election."
+  },
+  {
+   "who": "n",
+   "text": "But me? I have never told a lie. So I'm the shortest man in town."
   },
   {
    "who": "max",
-   "text": "I have no idea."
+   "text": "Taxi!"
+  },
+  {
+   "who": "n",
+   "text": "Even taxis don't see me."
+  },
+  {
+   "who": "n",
+   "text": "Then one day, Ivy asked me a question."
   },
   {
    "who": "ivy",
-   "text": "Hey! Wait!"
+   "text": "Max, do you like me?"
+  },
+  {
+   "who": "n",
+   "text": "And I panicked."
   },
   {
    "who": "max",
-   "text": "Nope! Not falling for that again."
+   "text": "Me? No! Not at all!"
   },
   {
    "who": "ivy",
-   "text": "But, you dropped your wallet!"
+   "text": "Oh. Well, I don't like you either!"
   },
   {
-   "who": "leo",
-   "text": "That's fifty dollars, buddy."
-  },
-  {
-   "who": "max",
-   "text": "Oh."
+   "who": "n",
+   "text": "And in this town, that is how you say, I love you."
   }
  ],
  "voice": {
-  "n": "am_fenrir",
+  "n": "am_puck",
   "max": "am_puck",
   "ivy": "af_heart",
   "leo": "am_onyx",
+  "gus": "am_fenrir",
   "speed": {
-   "n": 1.08,
+   "n": 1.14,
    "max": 1.05,
    "ivy": 1.05,
-   "leo": 1.05
+   "leo": 1.08,
+   "gus": 1.0
   },
   "names": {}
  }
