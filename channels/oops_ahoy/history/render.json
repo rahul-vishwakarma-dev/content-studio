@@ -1,21 +1,21 @@
 {
  "mode": "sheet",
  "films": [
-  "hk_king_carpark",
-  "hk_eclipse_battle",
-  "hk_sunken_city",
-  "hk_caesar_pirates",
-  "hk_rat_lawyer",
-  "hk_live_forever",
-  "hk_dodecahedron",
-  "hk_kadesh",
-  "hk_pied_piper",
-  "hk_kamikaze",
-  "hk_alexander_body",
-  "hk_toilet_disaster",
-  "hk_fire_pigs",
-  "hk_empty_fort",
-  "hk_hatshepsut"
+  "hk_crown_thief",
+  "hk_lycurgus_cup",
+  "hk_timur_curse",
+  "hk_whip_the_sea",
+  "hk_underground_city",
+  "hk_samurai_rome",
+  "hk_seashell_war",
+  "hk_pyramid_door",
+  "hk_sword_stone",
+  "hk_spartacus_vines",
+  "hk_onoda",
+  "hk_troy",
+  "hk_gold_room",
+  "hk_akhenaten",
+  "hk_singing_floor"
  ],
  "take": 1
 }
