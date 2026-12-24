@@ -125,7 +125,7 @@ The checks run at the start of every render but do not stop it, so read their re
 1080×1920, 30 fps, H.264, yuv420p, AAC. The thumbnail is the first frame, so frame 0 must show a face, the object and the action.
 
 ## 16. Audio
-- Voice: ElevenLabs, `ELEVENLABS_API_KEY_2` only, one natural take. The sample uses Viraj (Hindi). **No English narrator is chosen yet.**
+- Voice: ElevenLabs, `ELEVENLABS_API_KEY_2` only, one natural take. The sample uses Viraj (Hindi). English films use the free Kokoro-82M model (Apache 2.0, no key, no credits): `{"mode": "kokoro"}` in `render.json` runs `studio/cartoon_kit/kokoro_voice.py`. First film: narrator `am_fenrir`, captain `bm_fable` (Claude's pick from measurements, Rahul's review pending). Example: `productions/oa_whistle/`.
 - Mix: -14 LUFS, music about 20 LU under the voice, each effect on its frame, a sound on frame 0.
 - No effect that sounds like a voice.
 - In `sound.py`, the `ROMAN` list spells the Hindi words in Latin letters for the mouth shapes. For English, put the spoken words there.
