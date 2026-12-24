@@ -59,7 +59,7 @@ def film(i, out):
 
 
 # Rahul, 24 Dec 2026: the history films (channels/oops_ahoy/history) have both slots for 30 days; these 60 go on after them.
-RESUME, MAKE_FROM = dt.datetime(2027, 1, 26, tzinfo=dt.timezone.utc), dt.datetime(2027, 1, 20, tzinfo=dt.timezone.utc)
+RESUME, MAKE_FROM = dt.datetime(2027, 1, 24, tzinfo=dt.timezone.utc), dt.datetime(2027, 1, 19, tzinfo=dt.timezone.utc)
 
 
 def waiting():
