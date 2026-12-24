@@ -45,6 +45,7 @@ jobs:
                   n = json.load(open(f"productions/{f}/voice/track.json"))["frames"]
                   parts += [{"film": f, "mode": m, "part": f"{n * i // k}-{n * (i + 1) // k - 1}"} for i in range(k)]
               if m != "stills": films.append({"film": f, "from_run": int(job.get("from_run", os.environ["GITHUB_RUN_ID"])), "frames": job.get("artifacts", f"frames-{f}-*")})
+          for i, p in enumerate(parts): p["lane"] = i % 12
           print(f"parts={json.dumps(parts)}\nfilms={json.dumps(films)}")
           P
   render:
@@ -53,7 +54,9 @@ jobs:
     if: needs.plan.outputs.parts != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    strategy: { fail-fast: false, max-parallel: 16, matrix: { x: "${{ fromJSON(needs.plan.outputs.parts) }}" } }   # 4 of the 20 free runners stay open for posting
+    # Shared with every heavy render of all channels: 12 lanes, first come first served, so 8 of the 20 runners stay free for posting.
+    concurrency: { group: "render-lane-${{ matrix.x.lane }}", queue: max }
+    strategy: { fail-fast: false, matrix: { x: "${{ fromJSON(needs.plan.outputs.parts) }}" } }
     env: { FILM: "${{ matrix.x.film }}", MODE: "${{ matrix.x.mode }}", PART: "${{ matrix.x.part }}" }
     steps:
       - uses: actions/checkout@v4

@@ -3,7 +3,7 @@ run-name: "Big Head Tales render · ${{ inputs.film || github.event_name }}"
 # Renders READY films (branch film/<id>, last commit "READY: ...") on free GitHub runners, no Claude session needed:
 #   plan     picks the oldest READY film nobody is rendering, claims render/<id>, cuts it into frame ranges
 #   colab    first choice: the whole film on one Colab GPU (studio/colab, quality-95 JPEG frames back)
-#   render   fallback if Colab fails: up to 16 parallel jobs (4 vCPU each, ~8-10 s a frame at SPP 4), frames passed on as artifacts
+#   render   fallback if Colab fails: up to 16 jobs in the 12 shared render lanes (4 vCPU each, ~8-10 s a frame at SPP 4), frames passed on as artifacts
 #   finish   checks every frame, assembles, adds the thumbnail, takes the next free 7:00 PM IST slot (24 h apart,
 #            Buffer's 1 YouTube post a day), pushes publish/big-head-tales/<id> and starts the upload workflow.
 # A film that fails anywhere is tried again once its claim goes stale (2 h); after 2 failed tries it is put on HOLD
@@ -111,6 +111,8 @@ jobs:
     if: always() && needs.plan.outputs.film != '' && needs.colab.outputs.ok != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 340             # free runners stop a job at 6 h; the plan keeps jobs far below that
+    # Shared with every heavy render of all channels: 12 lanes, first come first served, so 8 of the 20 runners stay free for posting.
+    concurrency: { group: "render-lane-${{ fromJSON('[0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3]')[matrix.idx] }}", queue: max }
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
