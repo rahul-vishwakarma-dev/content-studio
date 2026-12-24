@@ -1,0 +1,14 @@
+[STREAM]
+codec_name=h264
+width=1080
+height=1920
+r_frame_rate=30/1
+duration=28.033333
+nb_read_frames=841
+[/STREAM]
+[STREAM]
+codec_name=aac
+r_frame_rate=0/0
+duration=28.033000
+nb_read_frames=1315
+[/STREAM]
