@@ -1,5 +1,4 @@
 # Oops Ahoy, the approved list, films 32 to 41 (same format as 01.txt).
-# DRAFT
 
 == oa_chess_turk | The Robot That Beat Napoleon
 why: The Mechanical Turk (1770) was a chess-playing "machine" by Wolfgang von Kempelen. A chess master was hidden inside. It toured for decades, beat Napoleon and Benjamin Franklin, and burned in Philadelphia in 1854.

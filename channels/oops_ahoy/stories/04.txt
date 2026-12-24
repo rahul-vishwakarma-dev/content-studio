@@ -1,5 +1,4 @@
 # Oops Ahoy, the approved list, films 42 to 60 (same format as 01.txt).
-# DRAFT
 
 == oa_pig_war | The War That Started With A Pig
 why: On 15 June 1859 an American farmer on San Juan Island shot a pig of the British Hudson's Bay Company. Warships and hundreds of soldiers came, but nobody else was shot. In 1872 Germany's emperor decided that the island was American.
@@ -13,7 +12,7 @@ n | The British are furious. They want to arrest him! | cam two; - ; redcoat L s
 n | So America sends soldiers. And Britain sends warships. | cam all; in beach; - ; bluecoat L salute proud; bluecoat2 R salute proud; + galleon x=-4 z=-1.2 y=.2 s=1 inR@5; + galleon x=-4.4 z=1.1 y=.2 s=1 inL@6; ! thunder@-1
 n | America sends more soldiers. With cannons! | cam all; - ; bluecoat LL punchR angry; redcoat RR punchL angry; + cannon x=1.1 z=0 y=.15 s=1.2 pop@-1
 n | Now hundreds of men, and dozens of guns, are looking at each other. Because of a pig. | cam all; hr red; - ; bluecoat LL freeze angry; redcoat RR freeze angry; + pig x=.8 z=0 y=.3 s=1.3 pop@-1
-n | Then the British admiral arrives. And he says: | cam mid:skipper; hr day; skipper C lookL curious
+n | Then the British admiral arrives. And he says: | cam mid:skipper; hr day; - ; skipper C lookL curious
 skipper | I won't start a war, over a squabble about a pig. | cam close:skipper; skipper C facepalm tired
 n | So the soldiers wait. And they drink whisky together! | cam two; in field; - ; bluecoat L laugh grin r=mug; redcoat R laugh grin l=mug
 n | In the end, America got the island. Nobody was hurt. Except, the pig. | cam deck+out; hr dawn; gap .3; - ; farmer BL slump sad; redcoat BR slump sad; + piggrave x=1.4 z=0 y=.05 s=1.4; ! sad
@@ -40,28 +39,28 @@ n | We still don't know. But we can watch his film. Two seconds, from the man wh
 why: Clever Hans seemed to answer sums, dates and spelling by tapping his hoof. In 1907 the psychologist Oskar Pfungst showed that he was reading tiny movements of the person asking. Scientists still speak of the "Clever Hans effect".
 src: https://en.wikipedia.org/wiki/Clever_Hans
 tags: clever hans, smart animals, psychology, funny history, true story
-n | This horse could do math. And he fooled a whole country. | cam deck; in town; hr day; osten B bothUp proud; + hans x=1.4 z=0 y=.05 s=1.6 bob
-n | It's Germany, around 1900. His name's Hans. His teacher asks: what's three plus two? | cam two; - ; osten L pointR happy; + sum x=.4 z=.35 y=1.7 s=1 pop@-3; + hans x=1 z=-.45 y=.1 s=1.3
-n | Tap. Tap. Tap. Tap. Tap. Five! | cam deck; gap .2; - ; osten B clap grin; + hans x=1.4 z=0 y=.05 s=1.6 hop@0; ! knock@0; ! knock@1; ! knock@2; ! knock@3; ! knock@4; ! ding@5
-n | He knows the time. He knows the date. He can even spell! | cam all; - ; lady LL jump shock; gent RR clap grin; + hans x=1 z=0 y=.1 s=1.4 bob; + clock x=.6 z=.1 y=1.9 s=.8 pop@3
+n | This horse could do math. And he fooled a whole country. | cam all; in town; hr day; osten LL bothUp proud; + hans x=.6 z=-.15 y=.1 s=1.35 bob
+n | It's Germany, around 1900. His name's Hans. His teacher asks: what's three plus two? | cam two; - ; osten L pointR happy; + sum x=.4 z=-.1 y=2.2 s=.9 pop@-3; + hans x=.4 z=-.35 y=.1 s=1
+n | Tap. Tap. Tap. Tap. Tap. Five! | cam all; gap .2; - ; osten LL clap grin; + hans x=.6 z=-.15 y=.1 s=1.35 hop@0; ! knock@0; ! knock@1; ! knock@2; ! knock@3; ! knock@4; ! ding@5
+n | He knows the time. He knows the date. He can even spell! | cam all; - ; lady LL jump shock; + hans x=.6 z=-.15 y=.1 s=1.35 bob; + clock x=.4 z=.2 y=2.2 s=.8 pop@3
 n | So thirteen experts come, to look for a trick. They find nothing. | cam all; - ; prof LL lookR curious; gent2 C shrug shock; coder RR lookL curious
-n | Then a young scientist has an idea. He covers the horse's eyes. | cam two; - ; young L whisperR sly; + hansblind x=1 z=-.45 y=.1 s=1.3 at@-3; + hans x=1 z=-.45 y=.1 s=1.3 gone@-3
-n | Tap. Tap. Tap. Tap. Tap. Tap. Tap. Wrong! | cam deck; gap .2; young B bothUp shock; - ; + hansblind x=1.4 z=0 y=.05 s=1.6 hop@0; ! knock@0; ! knock@1; ! knock@2; ! knock@3; ! knock@4; ! knock@5; ! knock@6; ! sour@7
+n | Then a young scientist has an idea. He covers the horse's eyes. | cam two; - ; young L whisperR sly; + hansblind x=.4 z=-.35 y=.1 s=1 at@-3; + hans x=.4 z=-.35 y=.1 s=1 gone@-3
+n | Tap. Tap. Tap. Tap. Tap. Tap. Tap. Wrong! | cam all; gap .2; - ; young LL bothUp shock; + hansblind x=.6 z=-.15 y=.1 s=1.35 hop@0; ! knock@0; ! knock@1; ! knock@2; ! knock@3; ! knock@4; ! knock@5; ! knock@6; ! sour@7
 n | So Hans can't count. He's reading people! | cam close:young; - ; young C whisperL sly; ! sting@-1
 n | When he gets close to the answer, people hold their breath. | cam mid:osten; - ; osten C freeze scared
-n | And at the right number, they relax. Just a little. Hans sees it, and stops. | cam two; osten L idle scared; osten@4 idle happy; - ; + hans x=1 z=-.45 y=.1 s=1.3
+n | And at the right number, they relax. Just a little. Hans sees it, and stops. | cam two; osten L idle scared; osten@4 idle happy; - ; + hans x=.4 z=-.35 y=.1 s=1
 n | Even his teacher never knew that he was doing it. | cam mid:osten; osten C startle shock
-n | So Hans was bad at math. But he understood people, better than the experts did. | cam deck+out; gap .3; - ; prof BL slump sad; young BR laugh grin; + hans x=1.4 z=0 y=.05 s=1.6 hop@-1; ! tada@-1
+n | So Hans was bad at math. But he understood people, better than the experts did. | cam all+out; gap .3; - ; prof LL slump sad; + hans x=.6 z=-.15 y=.1 s=1.35 hop@-1; ! tada@-1
 
 == oa_nazca | Drawings So Big, You Need A Plane
 why: The Nazca Lines in Peru were made between about 500 BC and 500 AD by removing dark stones from pale ground. Some figures are hundreds of metres long. In 2024 researchers using AI announced 303 more. Their purpose is still debated.
 src: https://en.wikipedia.org/wiki/Nazca_lines
 tags: nazca lines, peru, ancient mystery, archaeology, history
 music: curious
-n | Somebody drew this bird. And it's as long as a football field. | cam deck; in desert; hr day; hiker B startle shock; + nazbird x=1.4 z=0 y=.05 s=1.9
+n | Somebody drew this bird. And it's as long as a football field. | cam all; in desert; hr day; hiker LL startle shock; + nazbird x=.8 z=-.15 y=.1 s=1.3
 n | It's in the desert of Peru. And if you stand next to it, you see almost nothing. | cam two; - ; hiker L lookDown curious; hiker2 R shrug curious
 n | But from a plane? | cam wide; in sky; gap .2; - ; hiker offR vanish; + airplane2 x=1 z=.3 y=1.2 s=1.6 bob
-n | A monkey. A spider. A giant bird. And hundreds of lines, as straight as a ruler. | cam all; in desert; - ; hiker LL jump shock; + nazmonkey x=.4 z=.55 y=1.2 s=1 pop@1; + nazspider x=.4 z=-.65 y=1.2 s=1 pop@3; + nazbird x=1.3 z=0 y=.1 s=1.2 pop@6
+n | A monkey. A spider. A giant bird. And hundreds of lines, as straight as a ruler. | cam all; in desert; - ; hiker LL jump shock; + nazmonkey x=.4 z=.45 y=1.9 s=1 pop@1; + nazspider x=.4 z=-.65 y=1.9 s=1 pop@3; + nazbird x=1.3 z=0 y=.1 s=.75 pop@6
 n | They're up to two thousand five hundred years old. Nobody had a plane! | cam mid:prof; - ; prof C shrug shock
 n | How did they do it? That's the easy part. | cam close:prof; gap .2; - ; prof C whisperL happy
 n | The stones on top are dark. The ground under them is light. So they moved the stones. That's all! | cam deck; - ; nazcan B scrub happy; + nazline x=1.4 z=0 y=.05 s=1.6 rise@-3
@@ -113,16 +112,16 @@ why: Poon Lim, a Chinese steward on the British ship Benlomond, survived 133 day
 src: https://en.wikipedia.org/wiki/Poon_Lim
 tags: poon lim, survival story, ocean, world war 2, true story
 music: epic
-n | This man lived on a raft for one hundred and thirty three days. Alone. | cam all; in beach; hr day; poon C hold tired; + raft x=.9 z=0 y=.1 s=1.4 bob
+n | This man lived on a raft for one hundred and thirty three days. Alone. | cam all; in beach:raft; hr day; poon C hold tired
 n | It's 1942. Poon Lim works on a British ship. And a submarine sinks it. | cam all+fast; in ship; hr red; - ; poon C panic scream; ! thunder@-3; ! shake@-3
-n | He jumps. He can hardly swim! But then, he finds a wooden raft. | cam deck; in beach; hr storm; - ; poon B panic scared; + raft x=1.4 z=0 y=.05 s=1.4 rise@-2; ! splash@1
+n | He jumps. He can hardly swim! But then, he finds a wooden raft. | cam all; in beach:raft; hr storm; - ; poon C panic scared; poon@-2 bothUp happy; ! splash@1
 n | On it, there's a little water. Some biscuits. And some chocolate. | cam deck; hr day; - ; poon B lookDown happy; + jar2 x=1.4 z=.45 y=.05 s=.9 pop@4; + biscuits x=1.4 z=0 y=.05 s=.9 pop@6; + choco x=1.4 z=-.45 y=.05 s=.9 pop@-1
 n | Then it's all gone. So he catches the rain. | cam mid:poon; hr storm; - ; poon C bothUp happy
 n | He takes a spring from his flashlight, and makes a fishing hook! | cam deck; hr day; - ; poon B holdUp grin r=rod; + hookfish x=1.4 z=0 y=.05 s=1.3 rise@-1; ! ding@-1
-n | He catches birds. He even catches a shark! | cam two; - ; poon L punchR furious; + shark x=.8 z=-.45 y=.1 s=1.1 rise@-1; ! splash@-1; ! bang@-1
-n | Then, a ship! It comes close. It sees him. And it sails away. | cam all; - ; poon C jump grin; poon@-3 slump sad; + furship x=-5 z=-.6 y=.3 s=1 outR@-4
+n | He catches birds. He even catches a shark! | cam two; - ; poon L punchR furious; + shark x=-2.8 z=-.45 y=-.5 s=1.5 rise@-1; ! splash@-1; ! bang@-1
+n | Then, a ship! It comes close. It sees him. And it sails away. | cam all; - ; poon C jump grin; poon@-3 slump sad; + furship x=-7 z=-.6 y=-.5 s=1.3 outR@-4
 n | A plane sees him, too. Then a storm comes, and he's lost again. | cam mid:poon; hr storm; - ; poon C lookUp sad; + airplane2 x=-1.4 z=-.6 y=2.4 s=.8 outR@4
-n | On day one hundred and thirty three, he sees a small sail. Three fishermen! | cam all; hr dawn; - ; poon C jump grin; + canoe x=-1 z=-.6 y=.1 s=1.1 inR@-2; ! tada@-1
+n | On day one hundred and thirty three, he sees a small sail. Three fishermen! | cam all; hr dawn; - ; poon C jump grin; + canoe x=-4 z=-.6 y=-.5 s=1.4 inR@-2; ! tada@-1
 n | And he can still walk, without help. | cam mid:poon; in beach; hr day; - ; poon C hips proud
 n | They tell him: it's a world record! He says: I hope nobody ever has to break it. | cam two+out; gap .3; - ; coder L clap grin; poon R shrug happy; + record1 x=.4 z=0 y=1.7 s=.8 pop@4
 
@@ -131,7 +130,7 @@ why: The people of Rapa Nui (Easter Island) carved more than 900 moai, mostly be
 src: https://en.wikipedia.org/wiki/Moai
 tags: easter island, moai, ancient mystery, archaeology, history
 music: curious
-n | Nine hundred stone giants, on a tiny island. And people say: they walked. | cam all; in beach:rock; hr day; islander LL startle shock; + moai x=.4 z=0 y=.1 s=1.4 sway; ! thud@-1
+n | Nine hundred stone giants, on a tiny island. And people say: they walked. | cam all; in field; hr day; islander LL startle shock; + moai x=.4 z=0 y=.1 s=1.4 sway; ! thud@-1
 n | This is Easter Island. It's one of the loneliest places on Earth. | cam wide; in beach; - ; islander offR vanish; + moai x=-1 z=.7 y=.1 s=1; + moai x=-1 z=-.1 y=.1 s=1.2; + moai x=-1 z=-.9 y=.1 s=1
 n | And you know these heads. Except, they aren't just heads. | cam two; in field; - ; islander L whisperR sly; + moaihead x=.8 z=-.45 y=.1 s=1.4
 n | They have bodies! Many are just buried up to the neck. | cam two; - ; islander L jump grin; + moaibody x=.6 z=-.45 y=.1 s=1.5 rise@0; ! sting@0
@@ -149,7 +148,7 @@ why: Mansa Musa, ruler of Mali, crossed the Sahara to Mecca in 1324. Old writers
 src: https://en.wikipedia.org/wiki/Mansa_Musa
 tags: mansa musa, richest man, mali empire, gold, history
 music: epic
-n | This king had so much gold, that he broke the price of gold. By being nice. | cam all; in desert; hr day; mansa C bothUp proud; + goldpile x=1.1 z=.55 y=.1 s=1; + goldpile x=1.1 z=-.6 y=.1 s=1
+n | This king had so much gold, that he broke the price of gold. By being nice. | cam all; in desert; hr day; mansa C bothUp proud on=crown; + goldpile x=1.1 z=.55 y=.1 s=1; + goldpile x=1.1 z=-.6 y=.1 s=1
 n | It's 1324. Mansa Musa is the king of Mali, in West Africa. | cam mid:mansa; in hall:gold; - ; mansa C hips proud
 n | And he wants to visit Mecca. Across the whole desert! | cam two; - ; mansa L pointR happy; malian R bow happy; + scroll x=.4 z=0 y=1.7 s=.8
 n | So he takes some friends. Old books say: thousands and thousands of people. | cam all; in desert; - ; malian LL hips proud; mansa C hips proud; malian2 RR hips proud
@@ -184,7 +183,7 @@ n | Australia named something after him. A swimming pool. Really. | cam deck+out
 why: In 1325 Modena, with about 7,000 men, beat Bologna's army of about 32,000 at Zappolino. As a trophy the winners took a wooden bucket from a well. The popular story that the bucket caused the war is mostly wrong: it was taken after the battle.
 src: https://en.wikipedia.org/wiki/War_of_the_Bucket
 tags: war of the bucket, medieval, italy, funny history, true story
-n | Two cities went to war. And the winner got, a bucket. | cam all; in field; hr day; knight L punchR angry; knight2 R punchL angry; + bucket x=1.1 z=0 y=.2 s=1.5 pop@-1
+n | Two cities went to war. And the winner got, a bucket. | cam all; in field; hr day; knight L punchR angry; knight2 R punchL angry; + bucket x=1.1 z=0 y=.2 s=1.5
 n | It's 1325, in Italy. Modena and Bologna are neighbors. And they hate each other. | cam two; in town; - ; knight L scoldR furious; knight2 R scold furious
 n | They fight about land. About the pope. About everything! | cam two; knight L punchR furious; knight2 R punchL furious; - ; ! bang@3; ! bang@8
 n | Then Modena takes a castle. So Bologna sends a giant army. Thirty two thousand men! | cam all; in field; - ; knight2 LL hips proud; knight2b C hips proud; knight2c RR hips proud; + castle x=-3 z=0 y=.1 s=1
@@ -206,7 +205,7 @@ n | This place is seven thousand years older than the pyramids. And we don't kno
 n | It starts with a hill, in Turkey. In 1963, people see some big stones there. | cam two; in field; hr day; - ; gent L lookDown curious; + stone x=1.2 z=-.4 y=.1 s=1.3
 n | They think: it's an old graveyard. And they go home. | cam two; - ; gent L shrug flat; hiker R offR flat
 n | Thirty years later, a man called Klaus looks at the same stones. | cam close:prof; gap .2; - ; prof C startle shock; ! sting@-1
-n | He starts to dig. And he finds a giant, shaped like a T. | cam deck; - ; prof B tug grin r=shovel; + tpillar x=1.4 z=0 y=.05 s=1.5 rise@5
+n | He starts to dig. And he finds a giant, shaped like a T. | cam deck; - ; prof B tug grin r=shovel; + tpillar x=1.4 z=0 y=.05 s=1 rise@5
 n | Then another. And another. In big circles! | cam all; in desert; - ; prof LL jump grin; + tpillar x=.6 z=.5 y=.1 s=1.1 rise@0; + tpillar x=.4 z=-.2 y=.1 s=1.3 rise@1; + tpillar x=.6 z=-.9 y=.1 s=1.1 rise@3
 n | They have animals on them. Foxes. Snakes. Big birds. | cam two; - ; prof L pointR happy; + tanimals x=.6 z=-.45 y=.1 s=1.5
 n | But here's the crazy part. It's more than eleven thousand years old. | cam mid:prof; - ; prof C bothUp shock
@@ -255,7 +254,7 @@ why: A fire in old coal mines under Centralia, Pennsylvania, has burned since Ma
 src: https://en.wikipedia.org/wiki/Centralia,_Pennsylvania
 tags: centralia, ghost town, underground fire, history, true story
 music: mystery
-n | This town has been on fire since 1962. And you can't see the flames. | cam wide; in field; hr gloom; gent offR vanish; + smokecrack x=-1 z=.6 y=.1 s=1.3; + smokecrack x=-.2 z=-.7 y=.1 s=1.2; + cabin x=-3.4 z=-.3 s=1.2
+n | This town has been on fire since 1962. And you can't see the flames. | cam all; in field; hr dawn; worker LL startle shock; + smokecrack x=.8 z=0 y=.1 s=1.5; + smokecrack x=-1.4 z=-.9 y=.1 s=1.2; + cabin x=-4 z=.3 s=1.3
 n | Centralia is a small town in America. Under it, there's coal. Lots of coal. | cam deck; hr day; - ; worker B pointDown happy; + coal x=1.4 z=0 y=.05 s=1.4
 n | One day, the town wants to clean up its garbage. So they burn it. | cam deck; - ; worker B hips proud; + trashfire x=1.4 z=0 y=.05 s=1.4 rise@-1; ! fire@-1
 n | But there's a hole in the ground. And the fire goes in. | cam deck; gap .2; - ; worker B startle shock; + hole x=1.4 z=0 y=.05 s=1.3; + flames x=1.4 z=0 y=.15 s=.9 rise@-2; ! sting@-1
@@ -300,7 +299,7 @@ n | The sky turns red, and green. All over the world. Even in Hawaii! | cam all;
 n | Gold miners in America wake up. It's so bright, that they make breakfast! | cam two; in field; hr night; - ; digger L stir happy; young R eat happy; + aurora x=-5 z=0 y=1.6 s=1.4; + roast x=1.2 z=.4 y=.05 s=.8
 n | And the telegraph goes crazy. It throws sparks. It gives people shocks! | cam mid:operator; in room; hr night; - ; operator C startle scream; ! bolt@4
 n | So two men turn their batteries off. And it still works! | cam two; - ; operator L startle shock; gent2 R jump shock; ! ding@-1
-n | For two hours, they send messages, on the power of the sky. | cam all; - ; operator L wave grin; gent2 R wave grin; + aurora x=-3 z=0 y=1.2 s=1
+n | For two hours, they send messages, on the power of the sky. | cam all; in field; - ; operator L wave grin; gent2 R wave grin; + aurora x=-5 z=0 y=1.5 s=1.4; + telegraph x=.9 z=0 y=.1 s=.9
 n | Today, a storm like that could turn off everything. | cam all; in town; hr night; - ; lady LL panic scared; gent C panic scared; coder RR panic scared; ! buzz@-1
 n | And in 2012, one just like it crossed the Earth's path. It missed us, by nine days. | cam wide+out; in sky; hr night; gap .3; - ; gent offR vanish; + sunflare x=-3 z=.9 y=1.4 s=1.4; + earth x=1 z=-.5 y=.9 s=.8 bob; ! sting@-1
 
@@ -320,7 +319,7 @@ n | And it throws so much dust into the sky, that the sun gets weak. | cam all; 
 n | So that cold summer, some friends are stuck in a house. They're bored. | cam two; in room; hr storm; - ; mary L hold tired; gent2 R slump tired
 n | Let's all write a ghost story! And eighteen year old Mary, writes Frankenstein. | cam deck; - ; mary B holdUp grin r=quill; + frankbook x=1.4 z=0 y=.05 s=1.4 pop@-1; ! thunder@-1
 n | And with no food for horses, a man in Germany builds something new. | cam two; in town; hr day; - ; gent L bothUp proud; + draisine x=1 z=-.4 y=.1 s=1.4 pop@8; ! ding@-1
-n | So one volcano gave us hunger, a monster, and perhaps, the bicycle. | cam all+out; in field; gap .3; - ; mary LL wave grin; gent RR wave grin; + monster x=.4 z=.1 y=.1 s=1; + draisine x=1.2 z=-.1 y=.05 s=1; ! tada@-1
+n | So one volcano gave us hunger, a monster, and perhaps, the bicycle. | cam all+out; in field; gap .3; - ; mary LL wave grin; gent RR wave grin; + monster x=-.2 z=.35 y=.1 s=1; + draisine x=1.2 z=-.35 y=.1 s=.9; ! tada@-1
 
 == oa_christmas_truce | The Night The War Stopped
 why: Around Christmas 1914 about 100,000 soldiers along the Western Front stopped fighting for a while, sang carols, buried their dead and swapped small gifts. There are reports of football, but how much was played is debated. Commanders forbade it from happening again.
