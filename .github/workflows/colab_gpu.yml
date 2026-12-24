@@ -12,10 +12,22 @@ on:
       job: { description: "Job file", default: studio/colab/jobs/benchmark_toon3d.json }
       key: { description: "Opens colab_payload.enc, if the branch has one", default: "" }
       where: { description: "colab, or github = draw on this runner's processor (slow, when Colab has no free GPU)", default: colab }
-permissions: { contents: write }
+      collect: { description: "Only commit the results of this earlier run (run id), render nothing", default: "" }
+permissions: { contents: write, actions: read }
 concurrency: { group: "${{ inputs.where == 'github' && 'render-lane-11' || 'colab-gpu' }}", cancel-in-progress: false }   # one GPU at a time
 jobs:
+  collect:      # a finished render whose commit failed
+    if: inputs.collect != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: colab-out, path: colab_out, run-id: "${{ inputs.collect }}", github-token: "${{ github.token }}" }
+      - run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f colab_out; git commit -qm "Collect the results of run ${{ inputs.collect }}"; git push -q origin "HEAD:$GITHUB_REF_NAME"
   render:
+    if: inputs.collect == '' || inputs.collect == null
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     env:
@@ -69,4 +81,4 @@ jobs:
           find colab_out -size +95M -print -delete      # GitHub refuses files over 100 MB; the artifact has them
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           git add -f colab_out
-          git diff --cached --quiet || (git commit -qm "Colab: ${{ job.status }}" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")
+          git diff --cached --quiet || (git commit -qm "Colab: ${{ job.status }}" && git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME")
