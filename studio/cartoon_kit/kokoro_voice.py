@@ -20,7 +20,7 @@ def wer(a, b):
     return d[-1] / len(a)
 def say(voice, text, speed):
     lang = voice[0]
-    if lang not in pipes: pipes[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+    if lang not in pipes: pipes[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M"); pipes[lang].g2p.lexicon.golds.update(V.get("names", {}))   # names it would guess wrong
     audio, ws, t0 = [], [], 0.0
     for r in pipes[lang](text, voice=voice, speed=speed):
         new = True

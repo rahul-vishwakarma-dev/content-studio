@@ -18,6 +18,13 @@ import { WIDTH, HEIGHT, D_SCALE, m2D } from "./layout";
 import { compile, type Film as FilmData, type Timeline, type W as Word } from "./script";
 import FILM from "./film.json";
 import TIME from "./timeline.json";
+// where the joints of a smaller or bigger character really are: the kit scales the drawing from the feet, not the joints
+const sized = (ch: THREE.Object3D): Joints => {
+  const j = ch.userData.joints as Joints, q = ch.userData.size as { k: number; pivot: number[] } | undefined; if (!q) return j;
+  const o = new THREE.Vector3(...(q.pivot as [number, number, number]));
+  return Object.fromEntries(Object.entries(j).map(([k, v]) => [k, v instanceof THREE.Vector3 && !k.endsWith("Axis") ? v.clone().sub(o).multiplyScalar(q.k).add(o) : v])) as unknown as Joints;
+};
+const GLASSES = ["specs", "shades", "velvetmask", "ironmask", "maxmask"];   // worn on the face, in front of the nose
 export const C = compile(FILM as FilmData, TIME as unknown as Timeline);
 if (C.errors.length) throw new Error(C.errors.join("\n"));
 
@@ -59,13 +66,18 @@ const Inner: React.FC<{ F: number }> = ({ F }) => {
     const all: THREE.Object3D[] = [], cs: THREE.Object3D[] = [], own: THREE.Object3D[] = [], put = (o: THREE.Object3D, p: THREE.Vector3 | [number, number, number], to?: THREE.Object3D) => { if (Array.isArray(p)) o.position.set(...p); else o.position.copy(p); (to ?? { add: (x: THREE.Object3D) => all.push(x) }).add(o); return o; };
     if (shot.bg && shot.place === "ship") { const far = shot.bg === "harbour" ? 3 : 2; put(card(shot.bg, far), [m2D(-34), m2D(-0.6), 0]); }
     for (const { id, st } of live) {
-      const base: Style3 = st.key.wear ? WEAR[st.key.wear] : CAST[id].style, ch = buildCharacter(st.pose, { ...base, width: (base.width ?? 1) * st.girth }, env), j = ch.userData.joints as Joints, g = new THREE.Group(); g.add(ch); cs.push(ch);
-      const d = c.clone().sub(j.head), n = d.length(), dir = d.normalize(), kc = 1 - 0.42 / n, z = base.size ?? 1;
-      const crown = (u: number) => j.head.clone().addScaledVector(dir, 0.42).addScaledVector(j.headAxis, u * kc * z), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), j.headAxis);
-      const wearing = (name: string, u: number) => { const h = new THREE.Group(); h.add(card(name, z)); h.quaternion.copy(q); put(h, crown(u).addScaledVector(dir, 0.1), g); };
+      const base: Style3 = st.key.wear ? WEAR[st.key.wear] : CAST[id].style, ch = buildCharacter(st.pose, { ...base, width: (base.width ?? 1) * st.girth }, env), j = sized(ch), g = new THREE.Group(); g.add(ch); cs.push(ch);
+      const d = c.clone().sub(j.head), n = d.length(), dir = d.normalize(), z = base.size ?? 1, kc = 1 - (0.42 * z) / n;
+      const crown = (u: number) => j.head.clone().addScaledVector(dir, 0.42 * z).addScaledVector(j.headAxis, u * kc * z), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), j.headAxis);
+      const wearing = (name: string, u: number) => {
+        const h = new THREE.Group(), on = GLASSES.includes(name), near = 1 - (1.05 * z) / n; h.quaternion.copy(q);
+        if (on) { h.add(card(name, z * near)); put(h, j.head.clone().addScaledVector(dir, 1.05 * z).addScaledVector(j.headAxis, (name.endsWith("mask") ? 0.02 : 0.1) * near * z), g); }   // over the eyes, clear of the round face
+        else { h.add(card(name, z)); put(h, crown(u).addScaledVector(dir, 0.1), g); }
+      };
       if (CAST[id].hat && !st.key.wear && st.key.on !== "bald") wearing(CAST[id].hat!, 0.26);
       if (st.key.on && st.key.on !== "bald") wearing(st.key.on, st.key.on === "bandage" ? 0.24 : CAST[id].hat || base.hat ? 0.62 : 0.34);
-      if (st.key.over) put(card(st.key.over, 1, 0.08 * Math.sin(F * 0.2)), crown(CAST[id].hat || base.hat ? 1.05 : 0.8).add(new THREE.Vector3(0.1, 0.05 * Math.sin(F * 0.25), 0)), g);
+      if (st.key.over && shot.cam.startsWith("close")) put(card(st.key.over, 0.7, 0.08 * Math.sin(F * 0.2)), crown(0.5).addScaledVector(dir, 0.45).add(new THREE.Vector3(0, 0.05 * Math.sin(F * 0.25), -0.56 * z)), g);   // beside the head: above it would be out of the frame
+      else if (st.key.over) put(card(st.key.over, 1, 0.08 * Math.sin(F * 0.2)), crown(CAST[id].hat || base.hat ? 1.05 : 0.8).add(new THREE.Vector3(0.1, 0.05 * Math.sin(F * 0.25), 0)), g);
       const sway = 0.07 * Math.sin(F * 0.31 + hash(id)); if (st.key.r) put(card(st.key.r, 1, sway), j.handR.clone().add(new THREE.Vector3(0.22, 0, 0)), g); if (st.key.l) put(card(st.key.l, 1, -sway), j.handL.clone().add(new THREE.Vector3(0.22, 0, 0)), g);
       if (id === "mermaid") put(card("tail", 1.15, 0.1 * Math.sin(F * 0.18)), [st.pose.hips[0] + 0.45, st.pose.hips[1] + 0.12, st.pose.hips[2]], g);
       if (st.roll) { const h = st.pose.hips, o = new THREE.Group(); g.position.set(-h[0], -h[1] - 0.6, -h[2]); const r = new THREE.Group(); r.add(g); r.rotation.x = st.roll; r.position.set(h[0], h[1] + 0.6, h[2]); o.add(r); all.push(o); } else all.push(g);

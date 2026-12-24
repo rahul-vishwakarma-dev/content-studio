@@ -1,12 +1,7 @@
 // Oops Ahoy engine · PICTURE PROPS: flat inked cards (like the characters), drawn as SVG. Each: [height in D, grip x, grip y (0-100, the point held or standing on the deck), drawing on 100 x 100].
 // Colours are flat with one darker patch; the ink line comes from the group in `svgOf`.
-type Pic = [number, number, number, string];
-const p = (d: string, f: string, x = "") => `<path d="${d}" fill="${f}" ${x}/>`, c = (x: number, y: number, r: number, f: string, e = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
-const e = (x: number, y: number, a: number, b: number, f: string, r = 0, ex = "") => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" transform="rotate(${r} ${x} ${y})" ${ex}/>`;
-const r = (x: number, y: number, w: number, h: number, f: string, q = 3, ex = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${ex}/>`;
-const l = (d: string, w = 5, col = "#321D26") => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"/>`, NS = `stroke="none"`, dot = (x: number, y: number, q = 3.5) => c(x, y, q, "#321D26", NS);
-const t = (x: number, y: number, s: number, str: string, f = "#321D26", ex = "") => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" font-family="Arial Black, Arial, sans-serif" text-anchor="middle" lengthAdjust="spacingAndGlyphs" fill="${f}" stroke="none" ${ex}>${str}</text>`;
-const g = (tr: string, s: string) => `<g transform="${tr}">${s}</g>`;
+import { p, c, e, r, l, t, g, NS, dot, type Pic } from "./draw";
+import { HISTORY } from "./pictures_history";
 const cat = (b: string, d: string, eye: string) => p("M70 78C96 70 92 38 82 30C80 26 88 24 91 30C102 50 98 86 68 92Z", b) + e(52, 74, 26, 22, b) + p("M24 22L30 40L44 30ZM66 22L60 40L46 30Z", b) + e(45, 44, 23, 19, b) + c(37, 42, 6, eye) + c(54, 42, 6, eye) + dot(37, 42, 3) + dot(54, 42, 3) + p("M43 50L48 50L45.500 53Z", "#E88A9A", NS) + l("M20 48L32 50M20 56L32 54M70 48L58 50M70 56L58 54", 2) + r(34, 86, 10, 11, d, 5) + r(54, 86, 10, 11, d, 5);
 const rat = p("M70 80C96 84 94 60 84 58", "none") + e(52, 74, 26, 18, "#9A8F98") + e(28, 66, 16, 13, "#9A8F98") + c(34, 52, 8, "#E8A8B0") + dot(24, 64) + dot(12, 68, 4) + l("M40 92V97M60 92V97");
 const fish = (a: string, b: string) => p("M72 50L96 30V70Z", a) + e(46, 50, 34, 21, a) + p("M44 30L58 18L62 33Z", b) + c(26, 45, 6, "#fff") + dot(25, 45, 3) + l("M14 56C20 60 24 58 26 56M40 38C46 46 46 54 40 62", 3);
@@ -15,6 +10,7 @@ const bottle = (b: string, lab: string) => p("M40 6H60V32C74 40 74 48 74 58V92Q7
 const flower = (x: number, y: number, k: string) => l(`M${x} ${y}L50 88`, 4, "#3E8A4B") + [0, 72, 144, 216, 288].map((a) => g(`rotate(${a} ${x} ${y})`, `<ellipse cx="${x}" cy="${y - 8}" rx="6" ry="8" fill="${k}" stroke-width="3"/>`)).join("") + c(x, y, 5, "#F2C53D", `stroke-width="3"`);
 const flowers = (k: string) => flower(26, 34, k) + flower(74, 32, k) + flower(50, 20, k) + flower(38, 52, k) + flower(63, 52, k) + p("M34 66H66L56 98H44Z", "#EADBC0");
 export const PICS: Record<string, Pic> = {
+  ...HISTORY,
   // worn (origin = the crown of the head)
   toque: [0.95, 50, 92, p("M26 60C2 56 6 22 32 28C36 4 66 4 70 28C96 22 98 56 74 60V92H26Z", "#FFFDF6") + l("M40 62V78M60 62V78", 3)],
   beanie: [0.8, 50, 74, p("M10 84C6 30 30 12 50 12C70 12 94 30 90 84Z", "#2F7F78") + r(4, 62, 92, 24, "#1F5F5C", 10)], bonnet: [0.92, 50, 72, p("M2 84C10 10 90 10 98 84Z", "#F6D24A") + r(0, 70, 100, 15, "#C23B7A", 7) + c(82, 62, 9, "#FFF")],

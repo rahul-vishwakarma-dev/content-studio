@@ -1,0 +1,341 @@
+# Oops Ahoy, the approved list, films 42 to 60 (same format as 01.txt).
+# DRAFT
+
+== oa_pig_war | The War That Started With A Pig
+why: On 15 June 1859 an American farmer on San Juan Island shot a pig of the British Hudson's Bay Company. Warships and hundreds of soldiers came, but nobody else was shot. In 1872 Germany's emperor decided that the island was American.
+src: https://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm
+tags: pig war, funny history, america, britain, true story
+n | One hungry pig almost started a war. Between America, and Britain. | cam all; in field; hr day; bluecoat LL punchR angry; redcoat RR punchL angry; + pig x=1 z=0 y=.15 s=1.6 hop@0
+n | It's 1859. On this little island, both countries say: it's mine. | cam all; in beach; - ; bluecoat L pointDown proud; redcoat R pointDown proud; + flagus x=-.4 z=.75 y=.1 s=1.1; + flaguk x=-.4 z=-.75 y=.1 s=1.1
+n | One morning, an American farmer sees a pig, eating his potatoes. Again! | cam deck; in field; - ; farmer B scold furious; + potatoes x=1.4 z=.35 y=.05 s=1.1; + pig x=1.4 z=-.3 y=.05 s=1.3 bob
+n | So he shoots it. And it's a British pig. | cam mid:farmer; gap .2; - ; farmer C startle shock; ! bang@2; ! oink@3
+n | The British are furious. They want to arrest him! | cam two; - ; redcoat L scoldR furious; farmer R panic scared
+n | So America sends soldiers. And Britain sends warships. | cam all; in beach; - ; bluecoat L salute proud; bluecoat2 R salute proud; + galleon x=-4 z=-1.2 y=.2 s=1 inR@5; + galleon x=-4.4 z=1.1 y=.2 s=1 inL@6; ! thunder@-1
+n | America sends more soldiers. With cannons! | cam all; - ; bluecoat LL punchR angry; redcoat RR punchL angry; + cannon x=1.1 z=0 y=.15 s=1.2 pop@-1
+n | Now hundreds of men, and dozens of guns, are looking at each other. Because of a pig. | cam all; hr red; - ; bluecoat LL freeze angry; redcoat RR freeze angry; + pig x=.8 z=0 y=.3 s=1.3 pop@-1
+n | Then the British admiral arrives. And he says: | cam mid:skipper; hr day; skipper C lookL curious
+skipper | I won't start a war, over a squabble about a pig. | cam close:skipper; skipper C facepalm tired
+n | So the soldiers wait. And they drink whisky together! | cam two; in field; - ; bluecoat L laugh grin r=mug; redcoat R laugh grin l=mug
+n | In the end, America got the island. Nobody was hurt. Except, the pig. | cam deck+out; hr dawn; gap .3; - ; farmer BL slump sad; redcoat BR slump sad; + piggrave x=1.4 z=0 y=.05 s=1.4; ! sad
+
+== oa_le_prince | He Invented Movies. Then He Vanished.
+why: Louis Le Prince filmed Roundhay Garden Scene in October 1888, years before Edison's films. On 16 September 1890 he took a train to Paris and was never seen again; nor was his luggage. He was about to show his invention in New York.
+src: https://en.wikipedia.org/wiki/Louis_Le_Prince
+tags: louis le prince, first movie, unsolved mystery, cinema history, true crime
+music: mystery
+n | This man made the first movie in the world. Then he vanished. | cam all; in rail; hr day; leprince C hips proud; + train x=-1 z=-.6 y=.1 s=1.5; leprince@-1 vanish; ! poof:0@-1
+n | It's 1888, in England. Louis Le Prince has built a strange box. | cam deck; in field; - ; leprince B hips proud; + oldcamera x=1.4 z=0 y=.05 s=1.6
+n | He points it at his family, in the garden. | cam all; - ; gent LL jump grin; lady C spin grin; oldlady RR sneak grin
+n | It's two seconds long. And it's a real, moving picture! | cam two; in room:dark; hr day; - ; leprince L jump grin; + filmscreen x=.8 z=-.4 y=.6 s=1.5 pop@2; ! ding@-1
+n | So he plans a big show, in New York. He's going to be famous. | cam mid:leprince; in room; - ; leprince C bothUp grin
+n | First, he visits his brother, in France. Then he takes a train to Paris. | cam two; in rail; - ; leprince L wave happy r=traincase; gent R wave happy; + train x=-1 z=-.5 y=.1 s=1.2
+n | The train arrives. But Louis isn't on it. | cam all; hr gloom; gap .3; - ; gent2 L lookL shock; lady R lookR shock; + train x=-.6 z=0 y=.1 s=1.5
+n | No body. No bags. Nobody on the train saw anything strange. | cam mid:guard; - ; guard C shrug sad
+n | A few years later, somebody else gets famous for movies. Edison. | cam two; in hall:red; hr day; - ; edison L bothUp proud; lady R clap happy; ! sting@-1
+n | Louis's family thinks: that's no accident. But they can't prove anything. | cam two; in room; - ; lady L think angry; young R finger angry
+n | Was it murder? Was it money? Did he run away? | cam mid:guard; hr gloom; - ; guard C think curious over=q
+n | We still don't know. But we can watch his film. Two seconds, from the man who disappeared. | cam deck+out; in room:dark; hr day; gap .3; - ; lady B slump sad; + filmscreen x=1.4 z=0 y=.05 s=1.6; ! sad
+
+== oa_clever_hans | The Horse Who Could Do Math
+why: Clever Hans seemed to answer sums, dates and spelling by tapping his hoof. In 1907 the psychologist Oskar Pfungst showed that he was reading tiny movements of the person asking. Scientists still speak of the "Clever Hans effect".
+src: https://en.wikipedia.org/wiki/Clever_Hans
+tags: clever hans, smart animals, psychology, funny history, true story
+n | This horse could do math. And he fooled a whole country. | cam deck; in town; hr day; osten B bothUp proud; + hans x=1.4 z=0 y=.05 s=1.6 bob
+n | It's Germany, around 1900. His name's Hans. His teacher asks: what's three plus two? | cam two; - ; osten L pointR happy; + sum x=.4 z=.35 y=1.7 s=1 pop@-3; + hans x=1 z=-.45 y=.1 s=1.3
+n | Tap. Tap. Tap. Tap. Tap. Five! | cam deck; gap .2; - ; osten B clap grin; + hans x=1.4 z=0 y=.05 s=1.6 hop@0; ! knock@0; ! knock@1; ! knock@2; ! knock@3; ! knock@4; ! ding@5
+n | He knows the time. He knows the date. He can even spell! | cam all; - ; lady LL jump shock; gent RR clap grin; + hans x=1 z=0 y=.1 s=1.4 bob; + clock x=.6 z=.1 y=1.9 s=.8 pop@3
+n | So thirteen experts come, to look for a trick. They find nothing. | cam all; - ; prof LL lookR curious; gent2 C shrug shock; coder RR lookL curious
+n | Then a young scientist has an idea. He covers the horse's eyes. | cam two; - ; young L whisperR sly; + hansblind x=1 z=-.45 y=.1 s=1.3 at@-3; + hans x=1 z=-.45 y=.1 s=1.3 gone@-3
+n | Tap. Tap. Tap. Tap. Tap. Tap. Tap. Wrong! | cam deck; gap .2; young B bothUp shock; - ; + hansblind x=1.4 z=0 y=.05 s=1.6 hop@0; ! knock@0; ! knock@1; ! knock@2; ! knock@3; ! knock@4; ! knock@5; ! knock@6; ! sour@7
+n | So Hans can't count. He's reading people! | cam close:young; - ; young C whisperL sly; ! sting@-1
+n | When he gets close to the answer, people hold their breath. | cam mid:osten; - ; osten C freeze scared
+n | And at the right number, they relax. Just a little. Hans sees it, and stops. | cam two; osten L idle scared; osten@4 idle happy; - ; + hans x=1 z=-.45 y=.1 s=1.3
+n | Even his teacher never knew that he was doing it. | cam mid:osten; osten C startle shock
+n | So Hans was bad at math. But he understood people, better than the experts did. | cam deck+out; gap .3; - ; prof BL slump sad; young BR laugh grin; + hans x=1.4 z=0 y=.05 s=1.6 hop@-1; ! tada@-1
+
+== oa_nazca | Drawings So Big, You Need A Plane
+why: The Nazca Lines in Peru were made between about 500 BC and 500 AD by removing dark stones from pale ground. Some figures are hundreds of metres long. In 2024 researchers using AI announced 303 more. Their purpose is still debated.
+src: https://en.wikipedia.org/wiki/Nazca_lines
+tags: nazca lines, peru, ancient mystery, archaeology, history
+music: curious
+n | Somebody drew this bird. And it's as long as a football field. | cam deck; in desert; hr day; hiker B startle shock; + nazbird x=1.4 z=0 y=.05 s=1.9
+n | It's in the desert of Peru. And if you stand next to it, you see almost nothing. | cam two; - ; hiker L lookDown curious; hiker2 R shrug curious
+n | But from a plane? | cam wide; in sky; gap .2; - ; hiker offR vanish; + airplane2 x=1 z=.3 y=1.2 s=1.6 bob
+n | A monkey. A spider. A giant bird. And hundreds of lines, as straight as a ruler. | cam all; in desert; - ; hiker LL jump shock; + nazmonkey x=.4 z=.55 y=1.2 s=1 pop@1; + nazspider x=.4 z=-.65 y=1.2 s=1 pop@3; + nazbird x=1.3 z=0 y=.1 s=1.2 pop@6
+n | They're up to two thousand five hundred years old. Nobody had a plane! | cam mid:prof; - ; prof C shrug shock
+n | How did they do it? That's the easy part. | cam close:prof; gap .2; - ; prof C whisperL happy
+n | The stones on top are dark. The ground under them is light. So they moved the stones. That's all! | cam deck; - ; nazcan B scrub happy; + nazline x=1.4 z=0 y=.05 s=1.6 rise@-3
+n | And it almost never rains there. So the drawings stayed. | cam mid:nazcan; - ; nazcan C pointUp happy; + sun x=.4 z=-.5 y=1.9 s=.7
+n | But why? For the stars? For the gods? To ask for water? | cam all; hr night; - ; nazcan LL pray flat; nazcan2 R pray flat; + stars x=.4 z=0 y=2.1 s=1.2
+n | Some people say: for aliens. Scientists say: no. | cam two; hr day; - ; hiker2 L pointUp grin; prof R shrug flat; + ufo x=.4 z=.4 y=2.2 s=.7
+n | And in 2024, computers found three hundred and three more! | cam two; in room:blue; - ; coder L jump grin; prof R startle shock; + screen x=1 z=0 y=.6 s=1.1; ! ding@-1
+n | Somebody made pictures, that they could never really see. So who were they for? | cam wide+out; in desert; hr night; gap .3; - ; nazcan C lookUp curious
+
+== oa_berlin_wall | One Tired Man Opened The Berlin Wall
+why: On 9 November 1989 the East German spokesman Günter Schabowski announced new travel rules at a press conference without knowing that they were meant for the next day. Asked when they began, he said "immediately". Thousands went to the border, and the gates were opened.
+src: https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski
+tags: berlin wall, 1989, funny history, germany, true story
+music: warm
+n | This wall split a city for twenty eight years. And it fell, because of one mistake. | cam all; in town:grey; hr day; gunter C startle shock; + berlinwall x=-1 z=0 y=.1 s=1.5
+n | It's 1989. East Germany doesn't let its people leave. | cam all; - ; lady LL slump sad; guard C scold angry; gent RR slump sad; + berlinwall x=-1.4 z=0 y=.1 s=1.5
+n | But the people are angry. So the government writes new rules. Soon, you may travel. | cam deck; in room:grey; - ; boss B offerR flat; + papers x=1.4 z=0 y=.05 s=1.2
+n | Günter has to read it, on TV. But he missed the meeting. | cam two; - ; boss L offerR flat r=note; gunter R both tired l=note
+n | So in front of the cameras, he reads it. And a reporter asks: when does it start? | cam deck; in room:blue; - ; gunter B hold flat r=note; + mics x=1.4 z=0 y=.05 s=1.5
+n | Günter looks at his paper. He looks again. Nobody told him: tomorrow. | cam close:gunter; gap .2; - ; gunter C lookDown scared r=note
+gunter | As far as I know. Immediately. | cam mid:gunter; gap .4; - ; gunter C shrug scared r=note; ! sting@-1
+n | Immediately?! | cam all+fast; in room; - ; lady LL jump grin; gent R jump grin
+n | Thousands of people run to the wall. Open the gate! | cam all; in town:grey; hr night; - ; lady LL panic grin; gent2 C bothUp grin; young RR panic grin; + berlinwall x=-1.4 z=0 y=.1 s=1.5
+n | The guards call their bosses. Nobody knows what to do. | cam mid:guard; - ; guard C panic scared r=phone
+n | And at half past eleven, one guard gives up. And opens the gate. | cam two; - ; guard L bow flat; lady R bothUp grin; + bargate x=.8 z=0 y=.1 s=1.4 outR@-3
+n | Families hug. Strangers dance. All because one man didn't read his note, before the meeting. | cam all+out; hr dawn; gap .3; - ; lady LL dance grin; gunter C facepalm ouch; gent RR dance grin; + brokenwall x=-1.4 z=0 y=.1 s=1.5; ! tada@-1
+
+== oa_fawcett | He Went To Find A Lost City. It Kept Him.
+why: Colonel Percy Fawcett went into the Brazilian jungle in 1925 with his son Jack and Jack's friend Raleigh Rimell to look for a lost city that he called Z. They were never seen again. Archaeologists later found remains of large old settlements near there.
+src: https://en.wikipedia.org/wiki/Percy_Fawcett
+tags: percy fawcett, lost city of z, amazon, unsolved mystery, history
+music: epic
+n | This man walked into the jungle, to find a lost city. And the jungle never gave him back. | cam wide; in jungle; hr day; explorer C sneak proud; explorer@-4 vanish
+n | Percy Fawcett is sure, that deep in Brazil, there's a hidden city. | cam mid:explorer; - ; explorer C hips proud
+n | He calls it: Z. | cam two; in room; - ; explorer L pointR sly; + zmap x=.8 z=-.35 y=.4 s=1.5; ! sting@-1
+n | In 1925, he goes. With his son Jack, and Jack's best friend. | cam all; in jungle; - ; explorer LL pointR proud; jack C salute grin; young RR salute grin
+n | It's hot. There are insects everywhere. | cam two; - ; jack L tug tired; young R slump ouch; + spider x=.8 z=.5 y=1.7 s=.6; + spider x=.8 z=-.6 y=1.9 s=.6
+n | In May, he writes a letter to his wife. | cam close:explorer; hr dawn; - ; explorer C both happy r=letter
+explorer | You need have no fear of any failure. | cam mid:explorer; explorer C hips proud
+n | And that's the last thing, that anyone ever hears. | cam wide; hr gloom; gap .4; - ; explorer offR vanish; ! wind
+n | People go in, to look for him. They even find bones. But they're not his. | cam all; hr day; - ; hiker LL lookL curious r=spyglass; hiker2 RR shrug sad
+n | Did he get sick? Did somebody kill him? Did he stay there, on purpose? | cam mid:hiker; - ; hiker C think curious over=q
+n | Many years later, scientists look at that jungle again. | cam two; - ; prof L lookDown curious; coder R startle shock
+n | And they find old roads. Walls. The remains of a huge town! | cam all; - ; prof LL jump grin; + oldtown x=-.6 z=-.1 y=.1 s=1.5 rise@4; ! ding@-1
+n | So maybe there was a city. And maybe he walked right past it. | cam wide+out; hr dawn; gap .3; - ; explorer C lookR curious; + oldtown x=-2.2 z=-1.0 y=.1 s=.9
+
+== oa_poon_lim | Alone On The Ocean For 133 Days
+why: Poon Lim, a Chinese steward on the British ship Benlomond, survived 133 days alone on a raft in the Atlantic after his ship was torpedoed on 23 November 1942. Three Brazilian fishermen rescued him in April 1943.
+src: https://en.wikipedia.org/wiki/Poon_Lim
+tags: poon lim, survival story, ocean, world war 2, true story
+music: epic
+n | This man lived on a raft for one hundred and thirty three days. Alone. | cam all; in beach; hr day; poon C hold tired; + raft x=.9 z=0 y=.1 s=1.4 bob
+n | It's 1942. Poon Lim works on a British ship. And a submarine sinks it. | cam all+fast; in ship; hr red; - ; poon C panic scream; ! thunder@-3; ! shake@-3
+n | He jumps. He can hardly swim! But then, he finds a wooden raft. | cam deck; in beach; hr storm; - ; poon B panic scared; + raft x=1.4 z=0 y=.05 s=1.4 rise@-2; ! splash@1
+n | On it, there's a little water. Some biscuits. And some chocolate. | cam deck; hr day; - ; poon B lookDown happy; + jar2 x=1.4 z=.45 y=.05 s=.9 pop@4; + biscuits x=1.4 z=0 y=.05 s=.9 pop@6; + choco x=1.4 z=-.45 y=.05 s=.9 pop@-1
+n | Then it's all gone. So he catches the rain. | cam mid:poon; hr storm; - ; poon C bothUp happy
+n | He takes a spring from his flashlight, and makes a fishing hook! | cam deck; hr day; - ; poon B holdUp grin r=rod; + hookfish x=1.4 z=0 y=.05 s=1.3 rise@-1; ! ding@-1
+n | He catches birds. He even catches a shark! | cam two; - ; poon L punchR furious; + shark x=.8 z=-.45 y=.1 s=1.1 rise@-1; ! splash@-1; ! bang@-1
+n | Then, a ship! It comes close. It sees him. And it sails away. | cam all; - ; poon C jump grin; poon@-3 slump sad; + furship x=-5 z=-.6 y=.3 s=1 outR@-4
+n | A plane sees him, too. Then a storm comes, and he's lost again. | cam mid:poon; hr storm; - ; poon C lookUp sad; + airplane2 x=-1.4 z=-.6 y=2.4 s=.8 outR@4
+n | On day one hundred and thirty three, he sees a small sail. Three fishermen! | cam all; hr dawn; - ; poon C jump grin; + canoe x=-1 z=-.6 y=.1 s=1.1 inR@-2; ! tada@-1
+n | And he can still walk, without help. | cam mid:poon; in beach; hr day; - ; poon C hips proud
+n | They tell him: it's a world record! He says: I hope nobody ever has to break it. | cam two+out; gap .3; - ; coder L clap grin; poon R shrug happy; + record1 x=.4 z=0 y=1.7 s=.8 pop@4
+
+== oa_moai | Did These Statues Walk?
+why: The people of Rapa Nui (Easter Island) carved more than 900 moai, mostly between 1250 and 1500. Island stories say that the statues walked. In a 2012 test 18 people with three ropes "walked" a copy of more than four tonnes for 100 metres. Not every expert agrees.
+src: https://en.wikipedia.org/wiki/Moai
+tags: easter island, moai, ancient mystery, archaeology, history
+music: curious
+n | Nine hundred stone giants, on a tiny island. And people say: they walked. | cam all; in beach:rock; hr day; islander LL startle shock; + moai x=.4 z=0 y=.1 s=1.4 sway; ! thud@-1
+n | This is Easter Island. It's one of the loneliest places on Earth. | cam wide; in beach; - ; islander offR vanish; + moai x=-1 z=.7 y=.1 s=1; + moai x=-1 z=-.1 y=.1 s=1.2; + moai x=-1 z=-.9 y=.1 s=1
+n | And you know these heads. Except, they aren't just heads. | cam two; in field; - ; islander L whisperR sly; + moaihead x=.8 z=-.45 y=.1 s=1.4
+n | They have bodies! Many are just buried up to the neck. | cam two; - ; islander L jump grin; + moaibody x=.6 z=-.45 y=.1 s=1.5 rise@0; ! sting@0
+n | One of them is as heavy as twelve elephants. | cam mid:prof; - ; prof C tug ouch; ! thud@-1
+n | So how do you move that, without wheels? Without any big animals? | cam close:prof; - ; prof C think curious over=q
+n | Scientists said: they rolled them, on logs. | cam deck; - ; prof B pointR happy; + logs x=1.4 z=0 y=.05 s=1.3; + moailying x=1.3 z=0 y=.75 s=1.1
+n | But the people of the island always said: no. The statues walked. | cam mid:islander; hr dawn; - ; islander C hips proud
+n | So in 2012, they try it. Eighteen people. Three ropes. And one giant copy. | cam all; hr day; - ; digger LL tug angry; young RR tug angry; + moairopes x=.4 z=0 y=.1 s=1.5
+n | They pull left. They pull right. And look! | cam all; digger LL tug grin; young RR tug grin; - ; + moairopes x=.4 z=0 y=.1 s=1.5 sway shake@0; ! thud@0; ! thud@3
+n | It's walking! One hundred meters, in less than an hour. | cam two; - ; prof L jump grin; + moairopes x=.6 z=-.45 y=.1 s=1.3 sway hop@0; ! tada@1
+n | Not everybody agrees. But maybe, we should have just asked the people who live there. | cam all+out; hr dawn; gap .3; - ; islander LL laugh grin; prof RR facepalm ouch; + moai x=.4 z=0 y=.1 s=1.4
+
+== oa_mansa_musa | He Was So Rich, He Broke Money
+why: Mansa Musa, ruler of Mali, crossed the Sahara to Mecca in 1324. Old writers speak of 12,000 servants and 80 camels carrying gold (historians doubt the exact numbers). One writer says that the price of gold in Cairo was low for 12 years after his visit.
+src: https://en.wikipedia.org/wiki/Mansa_Musa
+tags: mansa musa, richest man, mali empire, gold, history
+music: epic
+n | This king had so much gold, that he broke the price of gold. By being nice. | cam all; in desert; hr day; mansa C bothUp proud; + goldpile x=1.1 z=.55 y=.1 s=1; + goldpile x=1.1 z=-.6 y=.1 s=1
+n | It's 1324. Mansa Musa is the king of Mali, in West Africa. | cam mid:mansa; in hall:gold; - ; mansa C hips proud
+n | And he wants to visit Mecca. Across the whole desert! | cam two; - ; mansa L pointR happy; malian R bow happy; + scroll x=.4 z=0 y=1.7 s=.8
+n | So he takes some friends. Old books say: thousands and thousands of people. | cam all; in desert; - ; malian LL hips proud; mansa C hips proud; malian2 RR hips proud
+n | And eighty camels, all carrying gold. | cam wide; hr red; - ; malian offR vanish; + camel x=-1 z=.95 y=.1 s=1.2 bob; + camel x=-1 z=0 y=.1 s=1.2 bob; + camel x=-1 z=-.95 y=.1 s=1.2 bob
+n | Then they come to Cairo, in Egypt. And Musa is very generous. | cam two; in town; hr day; - ; mansa L offerR happy r=goldbar; lady R jump shock
+n | Gold for the poor! Gold for the rich! Gold for everybody! | cam all; - ; lady LL jump grin r=goldbar; mansa C bothUp grin; gent RR jump grin l=goldbar; ! ding@0; ! ding@4; ! ding@8
+n | But now, everybody has gold. So gold isn't special anymore. | cam mid:gent2; gap .2; - ; gent2 C shrug sad r=goldbar; ! sour@-1
+n | The price falls. And one writer says, it stays low, for twelve years! | cam two; - ; prof L startle shock; + pricedown x=1 z=-.35 y=.4 s=1.5 pop@2; ! slideup@1
+n | And on the way home? The richest king in the world runs out of money. | cam mid:mansa; in desert; hr red; - ; mansa C shrug ouch
+n | So he has to borrow some. In Cairo! | cam two; in town; hr day; - ; mansa L bow sad; gent R offerL proud l=moneybag; ! sour@-1
+n | But fifty years later, he was still on the maps. Holding a big ball of gold. | cam deck+out; in room; gap .3; - ; prof B pointDown happy; + atlasmap x=1.4 z=0 y=.05 s=1.6; ! tada@-1
+
+== oa_harold_holt | The Leader Who Went Swimming And Vanished
+why: Australia's prime minister Harold Holt went swimming at Cheviot Beach on 17 December 1967 and was never found, in spite of a search with more than 340 people. In 2005 a coroner found that he drowned. A swimming pool in Melbourne is named after him.
+src: https://en.wikipedia.org/wiki/Disappearance_of_Harold_Holt
+tags: harold holt, australia, unsolved mystery, missing person, history
+music: mystery
+n | The leader of Australia went for a swim. And he never came back. | cam all; in beach; hr day; holt C wave grin; holt@-4 vanish; ! splash@-5
+n | It's 1967. Harold Holt is the prime minister. And he loves the sea. | cam mid:holt; - ; holt C hips proud
+n | One day, somebody tells him to be careful in the water. He laughs. | cam two; in room; - ; officer L scoldR scared; holt R laugh grin
+holt | What are the odds of a prime minister being drowned, or taken by a shark? | cam mid:holt; holt C shrug grin
+n | Then, one Sunday, he's at the beach. The waves are huge. | cam all; in beach; hr gloom; - ; holt L pointL proud; lady R panic scared; + wave x=-2.4 z=0 y=.1 s=1.5 bob
+n | He says: I know this beach, like the back of my hand. And he goes in. | cam two; - ; holt L hips proud; young R shiver scared
+n | His friends see him swim out. Too far. | cam all; - ; lady LL pointL scared; young RR lookL scared; + headinsea x=-3 z=0 y=.2 s=.9 bob
+n | Then the water boils up around him. And he's gone. | cam wide; gap .3; - ; lady offR vanish; + wave x=-2 z=0 y=.1 s=1.8 rise@0; ! splash@-1
+n | Hundreds of people search. They never find him. | cam all; hr day; - ; guard LL lookL sad r=spyglass; soldier C shrug sad; copper RR lookR sad
+n | Then come the stories. A submarine picked him up! He was a spy! | cam two; - ; gent2 L whisperR sly; lady R startle shock; + submarine x=-3 z=-.2 y=.2 s=1 rise@6
+n | But the official answer is simple. The sea was too strong, and he drowned. | cam mid:judge; in hall:blue; - ; judge C slump sad
+n | Australia named something after him. A swimming pool. Really. | cam deck+out; in town; gap .3; - ; gent B shrug ouch; + poolsign x=1.4 z=0 y=.05 s=1.6; ! splash@-2
+
+== oa_bucket_war | Thousands Fought. The Prize Was A Bucket.
+why: In 1325 Modena, with about 7,000 men, beat Bologna's army of about 32,000 at Zappolino. As a trophy the winners took a wooden bucket from a well. The popular story that the bucket caused the war is mostly wrong: it was taken after the battle.
+src: https://en.wikipedia.org/wiki/War_of_the_Bucket
+tags: war of the bucket, medieval, italy, funny history, true story
+n | Two cities went to war. And the winner got, a bucket. | cam all; in field; hr day; knight L punchR angry; knight2 R punchL angry; + bucket x=1.1 z=0 y=.2 s=1.5 pop@-1
+n | It's 1325, in Italy. Modena and Bologna are neighbors. And they hate each other. | cam two; in town; - ; knight L scoldR furious; knight2 R scold furious
+n | They fight about land. About the pope. About everything! | cam two; knight L punchR furious; knight2 R punchL furious; - ; ! bang@3; ! bang@8
+n | Then Modena takes a castle. So Bologna sends a giant army. Thirty two thousand men! | cam all; in field; - ; knight2 LL hips proud; knight2b C hips proud; knight2c RR hips proud; + castle x=-3 z=0 y=.1 s=1
+n | Modena has only seven thousand. | cam mid:knight; gap .25; - ; knight C shiver scared
+n | They attack anyway. And, they win! | cam all+fast; hr red; - ; knight L punchR furious; knight2 R panic scream; ! bang@1; ! tada@-1
+n | The big army runs home. All the way back, to the gates of Bologna. | cam two; in town; hr day; - ; knight2 L panic scream; knight2b R panic scream
+n | Modena can't get in. But outside the gate, there's a well. And on the well, there's a bucket. | cam deck; - ; knight B lookDown curious; + well x=1.4 z=0 y=.05 s=1.6
+n | So they steal it. | cam mid:knight; gap .25; - ; knight C holdUp grin r=bucket; ! ding@-1
+n | Later, people tell the story wrong. They say, the whole war was about the bucket! | cam two; in room; - ; gent L whisperR shock; lady R laugh grin
+n | It wasn't. It was just, the best prize ever. | cam mid:prof; - ; prof C shrug grin
+n | And today, Modena still has a bucket on show. And they aren't giving it back. | cam all+out; in hall:red; gap .3; - ; knight LL salute proud; lady RR clap grin; + bucketshow x=.6 z=0 y=.1 s=1.5; ! tada@-1
+
+== oa_gobekli_tepe | It's Older Than Everything
+why: Göbekli Tepe in Turkey was built from about 9500 BC by people who lived mostly by hunting and gathering, around 7,000 years before the Great Pyramid. About a tenth has been dug up. Why it was built is still debated.
+src: https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe
+tags: gobekli tepe, ancient mystery, archaeology, turkey, history
+music: epic
+n | This place is seven thousand years older than the pyramids. And we don't know why it's there. | cam all; in desert; hr dawn; hunter LL pointR proud; + tpillar x=.6 z=-.05 y=.1 s=1.4; + tpillar x=-1 z=-1.0 y=.1 s=1
+n | It starts with a hill, in Turkey. In 1963, people see some big stones there. | cam two; in field; hr day; - ; gent L lookDown curious; + stone x=1.2 z=-.4 y=.1 s=1.3
+n | They think: it's an old graveyard. And they go home. | cam two; - ; gent L shrug flat; hiker R offR flat
+n | Thirty years later, a man called Klaus looks at the same stones. | cam close:prof; gap .2; - ; prof C startle shock; ! sting@-1
+n | He starts to dig. And he finds a giant, shaped like a T. | cam deck; - ; prof B tug grin r=shovel; + tpillar x=1.4 z=0 y=.05 s=1.5 rise@5
+n | Then another. And another. In big circles! | cam all; in desert; - ; prof LL jump grin; + tpillar x=.6 z=.5 y=.1 s=1.1 rise@0; + tpillar x=.4 z=-.2 y=.1 s=1.3 rise@1; + tpillar x=.6 z=-.9 y=.1 s=1.1 rise@3
+n | They have animals on them. Foxes. Snakes. Big birds. | cam two; - ; prof L pointR happy; + tanimals x=.6 z=-.45 y=.1 s=1.5
+n | But here's the crazy part. It's more than eleven thousand years old. | cam mid:prof; - ; prof C bothUp shock
+n | No metal. No wheels. No cities. These people were hunters! | cam all; hr dawn; - ; hunter LL hips proud r=spear; huntress C hips proud; hunter2 RR hips proud r=spear
+n | We always thought: first came farms. Then towns. Then temples. | cam two; in room; hr day; - ; coder L finger proud; prof R shrug sly
+n | Maybe, it was the other way around. | cam close:prof; gap .25; - ; prof C whisperL sly
+n | And most of it is still under the ground. Nobody knows, what's waiting there. | cam wide+out; in desert; hr night; gap .3; - ; hunter offR vanish; + tpillar x=.4 z=.5 y=-.5 s=1.2; + tpillar x=.2 z=-.6 y=-.7 s=1.2
+
+== oa_caraboo | The Fake Princess From Nowhere
+why: In April 1817 a young woman in strange clothes appeared in Almondsbury, England, and was taken for "Princess Caraboo" from the island of Javasu. She was Mary Willcocks, a cobbler's daughter from Devon. Later she sold leeches to a hospital.
+src: https://en.wikipedia.org/wiki/Princess_Caraboo
+tags: princess caraboo, hoax, funny history, england, true story
+n | A lost princess came to a small village. And everybody loved her. Only, she was a fake. | cam all; in town; hr day; caraboo C hips proud; lady LL bow happy; gent RR bow happy
+n | It's 1817, in England. A strange young woman knocks on a door. | cam two; - ; wife L startle shock; caraboo R wave sad; ! knock@-3
+n | She wears odd clothes. And nobody understands one word. | cam mid:caraboo; gap .2; - ; caraboo C both curious over=q
+n | They show her a bed. She sleeps on the floor. | cam deck; in room; hr night; - ; lady B shrug shock; caraboo offR vanish; + bed x=1.4 z=.1 y=.05 s=1.4
+n | They show her a pineapple. Nanas, she says! | cam two; hr day; - ; lady L offerR curious; caraboo R jump grin; + pineapple x=.8 z=0 y=.5 s=1 pop@7
+n | Then a sailor says: I know her language! | cam mid:sailor; in town; - ; sailor C bothUp grin
+n | He says, she's Princess Caraboo, from the island of Javasu. Pirates took her. And she jumped off their ship! | cam all; in beach; - ; caraboo L bothUp proud; sailor R pointL proud; + galleon x=-4 z=-.6 y=.2 s=1.1 bob
+n | Now she's a star. She dances. She's in the newspapers! | cam all; in hall:red; - ; caraboo C dance grin; gent LL clap grin; lady RR clap grin
+n | And then, one woman opens her newspaper. | cam mid:oldlady; in room; gap .25; - ; oldlady C startle shock r=newspaper; ! sting@-1
+n | That's no princess! That's Mary. The shoemaker's daughter. | cam two; in town; - ; oldlady L pointR angry; caraboo R freeze scared
+n | She'd invented everything. The language. The island. The pirates! | cam close:caraboo; - ; caraboo C shrug sly
+n | Later, she sold leeches, to a hospital. But for ten weeks, she was a princess. | cam deck+out; in room; gap .3; - ; caraboo B wave grin; + leeches x=1.4 z=0 y=.05 s=1.4; ! tada@-1
+
+== oa_cottingley | Two Girls Fooled Sherlock's Creator
+why: In 1917 Elsie Wright, 16, and Frances Griffiths, 9, took photos of "fairies" in Cottingley, England. Sir Arthur Conan Doyle, the author of Sherlock Holmes, believed in them. In 1983 the cousins admitted that they were paper cut-outs on hatpins, but Frances always said that one photo was real.
+src: https://en.wikipedia.org/wiki/Cottingley_Fairies
+tags: cottingley fairies, hoax, conan doyle, sherlock holmes, funny history
+music: curious
+n | Two girls took a photo of real fairies. And very smart people believed it. | cam deck; in field; hr day; frances B hold happy; + fairyphoto x=1.4 z=0 y=.05 s=1.7
+n | It's 1917, in England. Elsie and Frances play by the stream every day. | cam two; - ; elsie L jump grin; frances R jump grin
+n | Why? They say: to see the fairies. The grown ups laugh. | cam all; in room; - ; frances C offerL happy; lady LL laugh grin; gent RR laugh grin
+n | So they take Elsie's father's camera. And they come back, with this. | cam deck; in field; - ; elsie BL wave grin; frances BR jump grin; + fairyphoto x=1.4 z=0 y=.05 s=1.5 pop@-1; ! tada@-1
+n | The photo goes around England. And it comes to a very famous man. | cam mid:doyle; in room; - ; doyle C startle shock r=note
+n | Arthur Conan Doyle. The man who invented Sherlock Holmes! | cam mid:doyle; doyle C bothUp proud; ! sting@-1
+n | Does he see the trick? No! He says: fairies are real! | cam two; - ; doyle L jump grin; prof R facepalm ouch
+n | He writes about it. He even writes a book. | cam deck; - ; doyle B hold proud r=quill; + fairybook x=1.4 z=0 y=.05 s=1.4 pop@-1
+n | And the girls? They say nothing. For more than sixty years. | cam two; in field; - ; elsie L freeze scared; frances R freeze scared
+n | Then, as old ladies, they tell the truth. Paper fairies. Held up with hatpins! | cam deck; in room; - ; oldlady B whisperL sly; + paperfairy x=1.4 z=0 y=.05 s=1.5 pop@6
+n | So the maker of the greatest detective, was tricked by two girls with scissors. | cam two; - ; elsie L laugh grin r=scissors; doyle R sink ouch
+n | But Frances always said: one photo was real. | cam close:frances+out; in field; hr dawn; gap .3; - ; frances C whisperL sly; ! ding@-1
+
+== oa_centralia | This Town Has Been On Fire Since 1962
+why: A fire in old coal mines under Centralia, Pennsylvania, has burned since May 1962, most likely started by burning rubbish. Nearly everyone was paid to move. About 1,000 people lived there in 1980 and 5 in 2020. It may burn for about 250 more years.
+src: https://en.wikipedia.org/wiki/Centralia,_Pennsylvania
+tags: centralia, ghost town, underground fire, history, true story
+music: mystery
+n | This town has been on fire since 1962. And you can't see the flames. | cam wide; in field; hr gloom; gent offR vanish; + smokecrack x=-1 z=.6 y=.1 s=1.3; + smokecrack x=-.2 z=-.7 y=.1 s=1.2; + cabin x=-3.4 z=-.3 s=1.2
+n | Centralia is a small town in America. Under it, there's coal. Lots of coal. | cam deck; hr day; - ; worker B pointDown happy; + coal x=1.4 z=0 y=.05 s=1.4
+n | One day, the town wants to clean up its garbage. So they burn it. | cam deck; - ; worker B hips proud; + trashfire x=1.4 z=0 y=.05 s=1.4 rise@-1; ! fire@-1
+n | But there's a hole in the ground. And the fire goes in. | cam deck; gap .2; - ; worker B startle shock; + hole x=1.4 z=0 y=.05 s=1.3; + flames x=1.4 z=0 y=.15 s=.9 rise@-2; ! sting@-1
+n | They pour water on it. They dig. Nothing works. | cam two; - ; worker L throwR tired l=bucket; digger R tug tired r=shovel
+n | For years, people just live there. Smoke comes up in the gardens. | cam all; - ; lady LL shrug curious; gent RR shrug curious; + smokecrack x=.8 z=0 y=.1 s=1.4
+n | Then, in 1981, a boy is standing in his grandmother's yard. And the ground opens! | cam deck+fast; hr gloom; - ; boy B panic scream; + smokehole x=1.4 z=0 y=.05 s=1.6 pop@-1; ! rumble@-3
+n | He holds on to a tree root. And his cousin pulls him out. Just in time! | cam two; - ; young L tug scared; boy R bothUp scared
+n | So the government pays everyone, to leave. | cam all; hr dawn; - ; lady L slump sad r=traincase; gent R slump sad l=traincase; + cabin x=-3 z=0 s=1.3
+n | They even take away its zip code. | cam mid:officer; - ; officer C shrug flat r=letter
+n | But a few people said: no. This is my home. | cam two; hr day; - ; oldlady L finger angry; old R hips proud
+n | And the fire? It can burn, for two hundred and fifty more years. | cam wide+out; hr night; gap .3; - ; gent offR vanish; + smokehole x=-1 z=.5 y=.1 s=1.6; + smokecrack x=-.6 z=-.8 y=.1 s=1.3; ! fire@0
+
+== oa_olga | Never Make This Queen Angry
+why: The Primary Chronicle, written about 150 years later, tells how Princess Olga of Kiev took revenge on the Drevlians, who killed her husband Igor in 945. How much of it is legend is not known. She was later baptised and is a saint.
+src: https://en.wikipedia.org/wiki/Olga_of_Kiev
+tags: olga of kiev, revenge, medieval, queens, history
+music: epic
+n | They killed her husband. And then, they asked her to marry their prince. Bad idea. | cam all; in hall:red; hr day; olga C hips angry; envoy LL bow grin; envoy2 RR bow grin
+n | It's the year 945, in Kiev. An old book tells the story. | cam deck; - ; olga B freeze sad; + strangebook x=1.4 z=0 y=.05 s=1.4
+n | Olga smiles. She says: what an honor! Tomorrow, my people will carry you to me, in your boat. | cam two; - ; olga L offerR sly; envoy R bothUp proud
+n | And they do carry them. Right into a deep hole. | cam deck; in field; hr red; gap .2; - ; olga B hips sly; + vikingboat x=1.5 z=0 y=.3 s=1.3 drop@-1; + hole x=1.4 z=0 y=.05 s=1.6; ! thud@-1
+n | Then she writes: send me your best men! And they come. She offers them a hot bath. | cam two; in hall:red; hr day; - ; olga L offerR happy; envoy2 R jump grin
+n | A very hot bath. | cam wide; in field; hr red; gap .25; - ; olga offR vanish; + bathhouse x=-.8 z=0 y=.1 s=1.4; + flames x=0 z=.5 y=.1 s=1.2 rise@1; + flames x=0 z=-.5 y=.1 s=1.2 rise@2; ! fire@1
+n | Then she goes to their city, with an army. The people beg: stop! What do you want? | cam all; hr day; - ; olga LL hips proud; envoy RR pray scared; + palisade x=-1.4 z=0 y=.1 s=1.4
+n | Only a small present, she says. Three pigeons, from every house. | cam mid:olga; - ; olga C finger sly
+n | They're so happy! They bring her the birds. | cam two; - ; envoy L offerR grin; olga R both sly; + dove x=.8 z=0 y=1.3 s=.7 bob; + dove x=.8 z=.4 y=1.7 s=.6 bob
+n | At night, she ties fire to each bird. And the birds fly home. | cam all; hr night; - ; olga C bothUp proud; + firebird x=.4 z=.7 y=1.7 s=.9 bob; + firebird x=.4 z=-.7 y=1.9 s=.9 bob; ! sting@-1
+n | The whole city burns. | cam wide; hr red; gap .25; - ; olga offR vanish; + palisade x=-1 z=0 y=.1 s=1.5; + flames x=-.2 z=.7 y=.1 s=1.6 rise@2; + flames x=-.2 z=-.1 y=.1 s=1.8 rise@2; + flames x=-.2 z=-.9 y=.1 s=1.6 rise@2; ! fire@1
+n | Maybe it's only a legend. But this part is true. Today, Olga is a saint. | cam mid:olga+out; in hall:gold; hr dawn; gap .3; - ; olga C pray happy on=halo; ! bell@-1
+
+== oa_carrington | The Day The Sun Attacked
+why: On 1 and 2 September 1859 the strongest geomagnetic storm on record hit Earth. Auroras were seen near the tropics and telegraph lines threw sparks; some worked without batteries. A storm of that size missed Earth in July 2012.
+src: https://en.wikipedia.org/wiki/Carrington_Event
+tags: carrington event, solar storm, space, science history, true story
+music: epic
+n | In 1859, the sun attacked the Earth. And the internet of that time, went crazy. | cam deck; in room; hr red; operator B panic scream; + telegraph x=1.4 z=0 y=.05 s=1.6 shake@4; + flames x=1.6 z=0 y=.7 s=.7 rise@-1; ! fire@-1
+n | An astronomer in England is drawing sunspots. Richard Carrington. | cam two; in room; hr day; - ; astro L hold happy r=quill; + telescope x=.8 z=-.4 y=.1 s=1.5
+n | Suddenly, he sees a bright, white flash. On the sun! | cam all; - ; astro LL startle shock; + sunflare x=.4 z=0 y=1.0 s=1.5 pop@4; ! sting@-1
+n | Then it's gone. | cam mid:astro; gap .2; - ; astro C shrug curious
+n | But something is coming. Very fast. And that night, it hits. | cam wide; in field; hr night; - ; gent offR vanish; + aurora x=-5 z=0 y=1.2 s=1.4 rise@-2; ! whoosh@-1
+n | The sky turns red, and green. All over the world. Even in Hawaii! | cam all; in beach; hr night; - ; islander LL lookUp shock; islander2 RR lookUp shock; + aurora x=-5 z=0 y=1.4 s=1.4
+n | Gold miners in America wake up. It's so bright, that they make breakfast! | cam two; in field; hr night; - ; digger L stir happy; young R eat happy; + aurora x=-5 z=0 y=1.6 s=1.4; + roast x=1.2 z=.4 y=.05 s=.8
+n | And the telegraph goes crazy. It throws sparks. It gives people shocks! | cam mid:operator; in room; hr night; - ; operator C startle scream; ! bolt@4
+n | So two men turn their batteries off. And it still works! | cam two; - ; operator L startle shock; gent2 R jump shock; ! ding@-1
+n | For two hours, they send messages, on the power of the sky. | cam all; - ; operator L wave grin; gent2 R wave grin; + aurora x=-3 z=0 y=1.2 s=1
+n | Today, a storm like that could turn off everything. | cam all; in town; hr night; - ; lady LL panic scared; gent C panic scared; coder RR panic scared; ! buzz@-1
+n | And in 2012, one just like it crossed the Earth's path. It missed us, by nine days. | cam wide+out; in sky; hr night; gap .3; - ; gent offR vanish; + sunflare x=-3 z=.9 y=1.4 s=1.4; + earth x=1 z=-.5 y=.9 s=.8 bob; ! sting@-1
+
+== oa_no_summer | The Year Summer Never Came
+why: Mount Tambora in Indonesia erupted in April 1815. Its ash and gas cooled the world, and 1816 brought June snow in New England, failed harvests and hunger. Mary Shelley began Frankenstein that cold summer. The link to the invention of the bicycle is a theory.
+src: https://en.wikipedia.org/wiki/Year_Without_a_Summer
+tags: year without a summer, tambora, frankenstein, volcano, history
+music: curious
+n | One year, summer never came. And that's why we have, this monster. | cam two; in room:dark; hr day; mary L startle shock; + monster x=.8 z=-.45 y=.1 s=1.4 rise@-1; ! thunder@-1
+n | It's June, 1816, in America. And it's snowing. In June! | cam all; in snow; hr day; - ; farmer L shiver shock; wife R shiver shock
+n | The corn dies. The animals have nothing to eat. | cam deck; - ; farmer B slump sad; + deadcorn x=1.4 z=.3 y=.05 s=1.3; + deadcorn x=1.4 z=-.35 y=.05 s=1.2
+n | In Europe, it rains, and rains. And nobody knows why. | cam all; in town; hr storm; - ; lady LL slump sad; gent2 C slump sad; priest RR pray sad
+n | The answer was on the other side of the world. One year before. | cam close:prof; in room; hr day; gap .2; - ; prof C whisperL curious
+n | A volcano, called Tambora. One of the biggest explosions ever. | cam wide+fast; in field; hr red; - ; prof offR vanish; + volcanoboom x=-3 z=0 y=.1 s=1.4 grow@-3; ! thunder@-3; ! shake@-3
+n | People hear it, two thousand six hundred kilometers away! | cam two; in beach; hr day; - ; islander L startle shock; islander2 R startle shock; ! rumble@2
+n | And it throws so much dust into the sky, that the sun gets weak. | cam all; in town; hr gloom; - ; gent LL lookUp sad; lady RR lookUp sad; + dustsun x=.4 z=0 y=1.9 s=1
+n | So that cold summer, some friends are stuck in a house. They're bored. | cam two; in room; hr storm; - ; mary L hold tired; gent2 R slump tired
+n | Let's all write a ghost story! And eighteen year old Mary, writes Frankenstein. | cam deck; - ; mary B holdUp grin r=quill; + frankbook x=1.4 z=0 y=.05 s=1.4 pop@-1; ! thunder@-1
+n | And with no food for horses, a man in Germany builds something new. | cam two; in town; hr day; - ; gent L bothUp proud; + draisine x=1 z=-.4 y=.1 s=1.4 pop@8; ! ding@-1
+n | So one volcano gave us hunger, a monster, and perhaps, the bicycle. | cam all+out; in field; gap .3; - ; mary LL wave grin; gent RR wave grin; + monster x=.4 z=.1 y=.1 s=1; + draisine x=1.2 z=-.1 y=.05 s=1; ! tada@-1
+
+== oa_christmas_truce | The Night The War Stopped
+why: Around Christmas 1914 about 100,000 soldiers along the Western Front stopped fighting for a while, sang carols, buried their dead and swapped small gifts. There are reports of football, but how much was played is debated. Commanders forbade it from happening again.
+src: https://en.wikipedia.org/wiki/Christmas_truce
+tags: christmas truce, world war 1, christmas, history, true story
+music: warm
+n | On Christmas Eve, a war stopped. And no general gave the order. | cam all; in snow; hr night; tommy L wave shock; fritz R wave happy; + xmastree x=.6 z=0 y=.1 s=1.2
+n | It's 1914. The First World War. Two armies sit in cold, wet holes in the ground. | cam two; hr gloom; - ; tommy L shiver sad; tommy2 R shiver sad; + sandbags x=1.2 z=0 y=.05 s=1.8
+n | The enemy is so close, that you can hear him cough. | cam mid:tommy; - ; tommy C lookL scared
+n | Then, on Christmas Eve, the British see something strange. Little lights. | cam two; hr night; - ; tommy L startle curious; tommy2 R pointL curious; + xmastree x=-2.4 z=.5 y=.1 s=.8 pop@-2; + xmastree x=-2.4 z=-.5 y=.1 s=.8 pop@-1; ! ding@-1
+n | The Germans have put candles on small trees. And they're singing. | cam two; - ; fritz L bothUp happy; fritz2 R bothUp happy; + xmastree x=.4 z=0 y=.1 s=1; + notes x=.4 z=.1 y=1.9 s=.9 bob
+n | Silent night. The British know that song. So they sing, too. | cam two; - ; tommy L bothUp happy; tommy2 R bothUp happy; + notes x=.4 z=.1 y=1.9 s=.9 bob
+n | Then one man climbs out. With empty hands. | cam mid:fritz; gap .3; - ; fritz C bothUp scared
+n | Nobody shoots. | cam close:tommy; gap .4; - ; tommy C freeze shock
+n | And then they meet, in the middle. They shake hands. | cam two; hr dawn; - ; tommy L offerR happy; fritz R offerL happy
+n | They swap buttons, and chocolate, and hats. In some places, they even kick a ball. | cam all; hr day; - ; tommy LL jump grin; fritz C jump grin; tommy2 RR jump grin; + football x=1.3 z=.1 y=.1 s=.8 hop@-1
+n | The generals are furious. And soon, the war goes on. For almost four more years. | cam mid:major; hr gloom; - ; major C scold furious; ! thunder@-1
+n | But for one night, a hundred thousand men, remembered that they were people. | cam all+out; hr night; gap .4; - ; tommy LL wave happy; fritz C wave happy; fritz2 RR wave happy; + xmastree x=.2 z=.5 y=.1 s=1.1; ! bell@-1

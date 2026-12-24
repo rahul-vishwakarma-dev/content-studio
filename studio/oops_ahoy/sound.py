@@ -1,5 +1,5 @@
 """Oops Ahoy: python sound.py <work dir> <kit dir>. Lays the Kokoro lines out, writes timeline.json (the clock of the film) and sheet.json (frames to look over),
-then mixes voice, effects, sea and music with the kit's audio/sound.py into mix.m4a. Effects are synthesised here and placed by the same words the picture uses (film.json)."""
+then mixes voice, effects, air and music with the kit's audio/sound.py into mix.m4a. Effects are synthesised here and placed by the same words the picture uses (film.json)."""
 import json, os, re, subprocess, sys, wave
 import numpy as np
 D, KIT = sys.argv[1:3]; HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 30
@@ -41,9 +41,18 @@ SFX = {"tune": whistle([(0,.16),(4,.16),(7,.16),(12,.32),(9,.16),(7,.30),(4,.16)
  "meow": animal(420,760,.6,.01), "caw": animal(700,1000,.35,.12), "crow": np.concatenate([animal(520,620,.16),animal(620,700,.14),animal(700,1050,.55,.03)]), "oink": np.concatenate([noise(.14,150,1400,lambda u:S(P*u/.14)*(1+S(tau*45*u))),np.zeros(2400),noise(.2,150,1600,lambda u:S(P*u/.2)*(1+S(tau*52*u)))]), "squeak": animal(1700,2500,.18), "tweet": np.concatenate([animal(2300,3300,.09,0,(1,)),np.zeros(1900),animal(2600,3700,.12,0,(1,))]), "growl": noise(1.0,50,300,lambda u:S(P*u)*(1+.8*S(tau*24*u)))+.3*animal(60,82,1.0,.05),
  "achoo": np.concatenate([noise(.4,700,2600,lambda u:u*2), noise(.45,500,6000,lambda u:np.exp(-u*9))]), "snip": np.concatenate([noise(.05,3000,9000,lambda u:np.exp(-u*60)),np.zeros(3000),noise(.05,3000,9000,lambda u:np.exp(-u*60))]), "knock": np.concatenate([glide(420,300,.1)*np.exp(-T(.1)*40),np.zeros(4000),glide(420,300,.1)*np.exp(-T(.1)*40),np.zeros(4000),glide(420,300,.1)*np.exp(-T(.1)*40)]),
  "clap": np.concatenate([np.concatenate([noise(.06,900,5000,lambda u:np.exp(-u*60)),np.zeros(8000)]) for _ in range(3)]), "stir": np.concatenate([np.concatenate([bell(1900+200*(i%2),.12,18),np.zeros(1500)]) for i in range(5)]), "steps": np.concatenate([np.concatenate([glide(170,90,.07)*np.exp(-T(.07)*45),np.zeros(8600)]) for _ in range(4)]), "sad": np.concatenate([glide(330,311,.28,(1,.5,.3)),glide(294,277,.28,(1,.5,.3)),glide(262,220,.6,(1,.5,.3))*np.exp(-T(.6)*3)]), "tada": np.concatenate([bell(523,.14,4),bell(659,.14,4),bell(784,.9,3)])}
+SFX.update({"static": noise(.55,1200,9000,lambda u:np.minimum(1,u*80)*(.7+.3*np.sign(S(tau*37*u)))*np.minimum(1,(.55-u)*20)), "buzz": sum(S(tau*110*k*T(.9))/k for k in range(1,9))*np.minimum(1,T(.9)*30)*np.minimum(1,(.9-T(.9))*12),
+ "crack": np.concatenate([noise(.09,1500,9000,lambda u:np.exp(-u*55)), np.zeros(5200), noise(.07,2200,10000,lambda u:np.exp(-u*60)), np.zeros(2600), noise(.16,900,8000,lambda u:np.exp(-u*28))]), "rumble": noise(2.0,25,160,lambda u:S(P*u/2.0)**.6),
+ "fire": noise(1.8,300,5000,lambda u:S(P*u/1.8)*(.35+.65*(rng.random(len(u)//900+1).repeat(900)[:len(u)]>.72)))})
 for n, y in SFX.items(): save(f"{lib}/{n}.wav", y)
-save(f"{tmp}/sea.wav", band(rng.normal(size=8*SR),80,900)*(.6+.4*S(tau*T(8)/4)))
+# the air of each place: sea on the ship and the beach, soft wind on land, almost nothing indoors
+sea = band(rng.normal(size=len(x)),80,900)*(.6+.4*S(tau*np.arange(len(x))/SR/4)); wind = band(rng.normal(size=len(x)),150,600)*(.75+.25*S(tau*np.arange(len(x))/SR/7)); lev = np.zeros((2, len(x))); place = "ship"
+for i, l in enumerate(film["lines"]):
+    if l.get("cam"): place = l.get("in", place)
+    p0 = place.split(":")[0]; at0 = 0 if i == 0 else int(tl[i]["words"][0]["f0"]/FPS*SR); lev[:, at0:] = np.array([[1.0 if p0 in ("ship", "beach") else 0], [0 if p0 in ("ship", "beach") else .12 if p0 in ("room", "hall", "cell") else .6]])
+save(f"{tmp}/air.wav", sum(np.convolve(v[::480], np.ones(41)/41, "same").repeat(480)[:len(x)]*n for v, n in zip(lev, (sea, wind))) + 1e-4*sea)
 DB = {"tune": -11, "bigblow": -5, "sour": -13, "inhale": -8, "breeze": -10, "whoosh": -16, "pop": -12, "boing": -14, "plop": -10, "thud": -7, "thunder": -4, "gale": -11, "flyoff": -8, "slideup": -13, "munch": -10, "sting": -13, "splash": -9, "poof": -9, "bang": -4, "spark": -13, "ding": -14, "bell": -9, "glassring": -11, "smash": -8, "meow": -12, "caw": -14, "crow": -13, "oink": -10, "squeak": -15, "tweet": -16, "growl": -8, "achoo": -7, "snip": -10, "knock": -8, "clap": -9, "stir": -14, "steps": -15, "sad": -14, "tada": -13}
+DB.update({"static": -16, "buzz": -20, "crack": -9, "rumble": -7, "fire": -14})
 ACT = {"startle": "boing", "jump": "boing", "faint": "thud", "faintL": "thud", "punchL": "bang", "punchR": "bang", "throwL": "whoosh", "throwR": "whoosh", "blow": "bigblow", "inhale": "inhale", "sneeze": "achoo", "fall": "thud", "flyR": "flyoff", "flyL": "flyoff", "clap": "clap", "stir": "stir", "eat": "munch", "rise": "slideup", "sink": "plop", "spin": "slideup", "facepalm": "plop"}
 LATE = {"faint": 9, "faintL": 9, "punchL": 7, "punchR": 7, "throwL": 8, "throwR": 8, "fall": 10}
 FX = {"bolt": "thunder", "breeze": "breeze", "wind": "breeze", "splash": "splash", "poof": "poof", "spark": "spark", "bang": "bang", "flash": "sting"}
@@ -82,5 +91,5 @@ for i, l in enumerate(film["lines"]):
         elif k in SFX: cue(at(n), k)
 json.dump(cues, open(f"{tmp}/cues.json","w")); py = [sys.executable]
 subprocess.run(py+[f"{KIT}/audio/sfxlib.py","build-index",f"{tmp}/sfx"],check=True)
-subprocess.run(py+[f"{KIT}/audio/sound.py","--voice",f"{tmp}/voice.wav","--cues",f"{tmp}/cues.json","--sfx-lib",f"{tmp}/sfx","--music",f"{HERE}/comic.mp3","--music-lu","20","--ambience",f"{tmp}/sea.wav","--out",f"{tmp}/mix.wav"],check=True)
+subprocess.run(py+[f"{KIT}/audio/sound.py","--voice",f"{tmp}/voice.wav","--cues",f"{tmp}/cues.json","--sfx-lib",f"{tmp}/sfx","--music",f"{HERE}/music/{film.get('music') or 'comic'}.mp3","--music-lu","20","--ambience",f"{tmp}/air.wav","--out",f"{tmp}/mix.wav"],check=True)
 subprocess.run(["ffmpeg","-v","error","-y","-i",f"{tmp}/mix.wav","-c:a","aac","-b:a","192k",f"{D}/mix.m4a"],check=True)

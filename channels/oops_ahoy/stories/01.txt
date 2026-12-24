@@ -18,3 +18,358 @@ n | Maybe some leaked. Maybe the captain smelled it, and thought the ship would 
 n | So he put everyone in the little boat, just to wait. | cam all; - ; skipper R pointL scared; lady L panic scared; girl F idle scared; sailor BL panic scared
 n | And then, the wind came. | cam wide; hr storm; gap .3; skipper offR vanish; + boatpeople x=6 z=5.2 y=-1.3 s=1.7 bob; ! wind
 n | The ship never exploded. She just sailed away, without them. | cam wide+out; hr red; gap .4; skipper offR vanish; + boatpeople x=6 z=5.2 y=-1.3 s=1.7 bob outR@4
+
+== oa_box_brown | He Mailed Himself To Freedom
+why: In 1849 Henry Brown, enslaved in Richmond, Virginia, had himself shipped to abolitionists in Philadelphia in a wooden box marked "This side up". The trip took 27 hours, and part of it he spent upside down. He became known as Henry Box Brown.
+src: https://en.wikipedia.org/wiki/Henry_Box_Brown
+tags: henry box brown, history, true story, escape, freedom
+music: warm
+n | This man mailed himself to freedom. In a box. | cam all; in town:red; hr day; brown C bothUp grin; + openbox x=1.5 z=0 s=1
+n | It's 1849. Henry Brown is enslaved in Virginia. | cam mid:brown; - ; brown C slump sad
+n | His wife and children were sold, and sent far away. | cam wide; - ; brown R slump sad; + wagon x=-2.5 z=.5 s=2 outL@2; wife offL vanish
+n | So he makes a wild plan. | cam close:brown; - ; brown C think sly
+n | He folds himself into a wooden box, with a little water and a few biscuits. | cam deck; in room; brown B crouch happy; + openbox x=1.5 z=0 s=1; + bun x=1.75 z=-.62 s=.8
+n | And on the box, it says: this side up. | cam deck; - ; gent2 BL pointR proud; brown C vanish; + shipbox x=1.4 z=-.25 s=.75 drop@0
+n | Guess what the porters do. | cam two; in rail; - ; worker L pointR smirk; farmer R hips grin; + shipbox x=-.4 z=0 y=.1 s=.75
+n | They turn it upside down. | cam two; - ; worker LL both grin; farmer RR both grin; + shipboxtop x=1.2 z=0 y=1.25 s=.62 shake@0; ! thud@2
+n | Henry is on his head. He can't move. He can't make a sound. | cam mid:brown; in cell; hr gloom; - ; brown C shiver scared over=stars
+n | Wagons. Trains. A steamboat. For twenty seven hours. | cam deck; in field; hr dawn; gap .3; brown C vanish; - ; + wagon x=1 z=.25 y=.75 s=.7 pop@0; + train x=1 z=-.35 y=.35 s=.65 pop@1; + steamboat x=1 z=.2 y=-.1 s=.6 pop@3
+n | At last, in Philadelphia, someone opens the lid. | cam all; in room:blue; hr day; - ; gent LL lookR scared; gent2 RR lookL scared r=lid; + openbox x=1.5 z=0 s=1.1
+n | And Henry stands up, and says: | cam all; - ; gent LL startle shock; gent2 RR startle shock; brown C rise proud; + openbox x=1.5 z=0 s=1
+brown | How do you do, gentlemen? | cam mid:brown; - ; brown C bow grin
+n | He was free. And soon, the whole world knew him as Henry Box Brown. | cam all+out; - ; gent LL clap happy; gent2 RR clap grin; brown C bothUp grin; + openbox x=1.5 z=0 s=.8; ! tada@0
+
+== oa_db_cooper | He Jumped Out Of A Plane With $200,000
+why: On 24 November 1971 a man calling himself Dan Cooper hijacked a plane, collected $200,000 and parachuted into the night over the north-west of the USA. In 1980 a boy found some of the money by the Columbia River. Nobody knows who the man was; the FBI stopped its active search in 2016.
+src: https://en.wikipedia.org/wiki/D._B._Cooper
+tags: db cooper, unsolved mystery, true crime, history, hijacking
+music: mystery
+n | This man robbed a plane, jumped out, and was never seen again. | cam mid:cooper; in sky; hr gloom; cooper C holdL smirk l=moneybag; cooper@5 flyR shock l=moneybag
+n | It's 1971. A quiet man in a black suit gives the stewardess a note. | cam two; in plane; hr day; cooper L offerR flat l=note; steward R hips happy
+n | She thinks he's flirting. So she doesn't read it. | cam mid:steward; steward C finger smirk r=note
+cooper | Miss, you'd better look at that note. I have a bomb. | cam close:cooper; gap .3; cooper C whisperL flat
+n | He wants two hundred thousand dollars, and four parachutes. | cam deck; steward BL panic scream; cooper BR hips flat; + moneybag z=.4 s=1.2 pop@2; + pack z=-.05 s=1.1 pop@-1; + pack z=-.45 s=1.1 pop@-1
+n | The plane lands. He gets it all, and lets the passengers go. | cam wide; in field; - ; cooper offR vanish; lady L jump happy; gent2 C panic grin; redhead R jump grin; + jetbig x=-6 z=-.6 y=1.6 s=1.6
+n | Then the plane takes off again. | cam wide; in sky; hr gloom; - ; cooper offR vanish; + jetbig x=1 z=0 y=1.8 s=1.2 bob
+n | He opens the back door. It's dark, and raining. | cam all; in plane; hr storm; - ; cooper C pointR flat l=moneybag; ! wind
+n | And he jumps. | cam all+fast; in sky; hr gloom; gap .25; - ; cooper offR vanish; + jetbig x=-4 z=1 y=2.8 s=.8 outL@0; + chute x=1 z=-.1 y=1.6 s=1 pop@1 sink@1; ! whoosh
+n | The police search the forest for weeks. No man. No parachute. | cam all; in forest; hr day; - ; guard L lookL curious r=spyglass; guard@5 shrug curious; officer R lookDown curious; officer@6 shrug sad
+n | Nine years later, a boy digs by a river, and finds rotting bundles of the money. | cam deck; in beach; - ; boy B kneel curious; boy@7 bothUp shock; + cashold z=.3 x=1.4 s=1 rise@8; + cashold z=0 x=1.5 s=1 rise@9; + cashold z=-.3 x=1.4 s=1 rise@10
+n | But the man? Nobody ever found him. We don't even know his real name. | cam close:cooper+out; in forest; hr gloom; gap .3; - ; cooper C hips flat; cooper@-3 hips smirk over=q
+
+== oa_petrov | The Man Who Saved The World By Doing Nothing
+why: On 26 September 1983 Soviet officer Stanislav Petrov was told by his computer that five American missiles were on their way. He judged it a false alarm, and he was right: the satellites had been fooled by sunlight on clouds.
+src: https://en.wikipedia.org/wiki/Stanislav_Petrov https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident
+tags: stanislav petrov, cold war, history, true story, nuclear
+music: mystery
+n | This man had a few minutes to decide if the world would end. | cam mid:officer; in cell:bunker; hr red; officer C freeze scared; ! ding@0
+n | It's 1983. Stanislav Petrov works in a secret Soviet bunker. | cam two; hr day; officer L holdL flat l=cup; + screen x=.8 z=-.5 y=.35 s=1.2
+n | His job is to watch for American missiles. | cam mid:officer; - ; officer C hips tired; + missile1 x=.8 z=-.55 y=.6 s=1 pop@-1
+n | Just after midnight, the alarm screams. One missile is coming! | cam two+fast; hr red; - ; officer L startle shock; + screenred x=.8 z=-.5 y=.35 s=1.2 shake@0; + alarm x=.8 z=-.5 y=1.15 s=.8 shake@0; ! ding@3; ! shake@3
+n | Then two. Three. Four. Five! | cam all; in sky; - ; officer offR vanish; + missile x=1 z=.62 y=.5 s=.9 rise@1; + missile x=1 z=.2 y=.7 s=.9 rise@2; + missile x=1 z=-.2 y=.5 s=.9 rise@3; + missile x=1 z=-.62 y=.7 s=.9 rise@4; ! bang@4
+n | If he reports an attack, his side may fire back. With everything. | cam mid:officer; in cell:bunker; hr red; - ; officer C lookR scared; + phone x=1.2 z=-.5 y=.5 s=1.2 shake@3
+n | But Petrov thinks. Who starts a war with only five missiles? | cam close:officer; hr day; gap .3; - ; officer C think curious over=q
+n | So he picks up the phone, and calls it a false alarm. | cam mid:officer; officer C holdUp flat r=phone
+n | Now he waits. Is he right? | cam close:officer+fast; gap .3; officer C shiver scared; ! ding@0
+n | One minute. Ten minutes. And nothing happens. | cam two; officer L lookUp scared; officer@-2 slump happy; + clock x=.9 z=-.5 y=.55 s=1.4 ring@0
+n | There were no missiles. The satellite had seen sunlight, shining on some clouds. | cam all; in sky; - ; officer offR vanish; + satellite x=1 z=.35 y=1.55 s=1.1 bob; + sunflash x=1 z=-.2 y=.55 s=1.5 pop@6
+n | One tired man stayed calm. And everyone else just slept through it. | cam all+out; in town; hr night; - ; officer C hips proud; + zzz x=.4 z=.6 y=1.7 s=.9 bob; + zzz x=.4 z=-.6 y=1.9 s=.9 bob; ! sad
+
+== oa_dyatlov | Why Did They Run Out Without Shoes?
+why: In February 1959 nine hikers died in the northern Ural mountains after cutting their way out of their tent at night. In 2021 two Swiss researchers showed that a small, delayed slab of snow could explain it. Many people are still not convinced, and the cause is officially disputed.
+src: https://en.wikipedia.org/wiki/Dyatlov_Pass_incident
+tags: dyatlov pass, unsolved mystery, history, russia, true story
+music: mystery
+n | Nine hikers cut their own tent open, and went out into the snow. Without shoes. | cam all; in snow; hr gloom; hiker L sneak scared; hiker2 R sneak scared; + tentcut x=-.6 z=0 s=1.2; ! wind
+n | It's 1959, in the frozen mountains of Russia. | cam wide; hr day; - ; hiker L wave grin; hiker2 R wave happy; + tent x=-1 z=1.2 s=1.3
+n | Weeks later, searchers find the tent. It was cut from the inside. | cam all; - ; officer LL pointR shock; guard RR lookL shock; + tentcut x=.6 z=0 s=1
+n | And all the boots are still there. | cam deck; - ; officer B lookDown curious; + boots x=1.4 z=.35 s=1; + boots x=1.5 z=0 s=1; + boots x=1.4 z=-.35 s=1
+n | None of the nine survived. Some had injuries, as if a car had hit them. | cam mid:officer; - ; officer C slump sad; + wreath x=1.2 z=-.45 y=0 s=1
+n | People blamed everything. Secret weapons. Wild animals. Even aliens. | cam all; in room; hr day; - ; farmer L shrug scared; wife R shrug scared; + missile1 x=.8 z=.6 y=1.65 s=1 pop@3; + bear x=.8 z=0 y=1.6 s=.75 pop@5; + ufo x=.8 z=-.6 y=1.85 s=1 pop@7
+n | Then in 2021, two scientists tested a simpler idea. Snow. | cam two; in room:blue; - ; prof L pointR proud; coder R holdUp happy; + computer x=1.2 z=0 y=.2 s=1
+n | The hikers had cut into the slope, to hide from the wind. | cam all; in snow; hr gloom; - ; hiker L tug happy r=shovel; hiker2 R scrub happy; + tent x=-.6 z=0 s=1.2; ! wind
+n | More snow piled up above them. And hours later, it broke. | cam wide; - ; hiker offR vanish; + tent x=0 z=0 s=1.3; + slab x=-1 z=.3 y=2.4 s=1.6 drop@-2; ! shake@-1; ! thunder@-1
+n | Hurt, in the dark, and afraid of more snow, they cut their way out. | cam mid:hiker+fast; gap .3; - ; hiker C panic scream; + tentcut x=0 z=0 s=1.1; ! shake@0
+n | The cold did the rest. It fits the clues. But many people still aren't sure. | cam wide+out; hr night; gap .3; - ; hiker offR vanish; + tentcut x=0 z=0 s=1.2; + footprints x=2.4 z=0 s=1.2; ! sad
+
+== oa_mike | The Chicken That Lived Without A Head
+why: In September 1945 farmer Lloyd Olsen of Fruita, Colorado, cut off the head of a chicken that then lived for 18 more months. The axe had left most of the brain stem. Fruita still celebrates Mike the Headless Chicken Day every year.
+src: https://en.wikipedia.org/wiki/Mike_the_Headless_Chicken
+tags: mike the headless chicken, funny history, true story, weird history, animals
+n | This chicken lived for eighteen months. Without a head. | cam deck; in field; hr day; farmer BL startle shock; + headless x=1.4 z=-.1 s=1.5 hop@0
+n | It's 1945. Farmer Lloyd Olsen wants chicken for dinner. | cam two; - ; farmer L holdUp sly r=axe; + chicken x=.1 z=-.5 s=1.2
+n | Chop! | cam close:farmer+fast; gap .3; - ; farmer C throwR furious r=axe; ! bang@0
+n | But the chicken gets up, and just walks away. | cam all; gap .3; - ; farmer L freeze shock; + headless x=.3 z=0 s=1.2 walkR@4; + stump x=-.4 z=-.1 s=1.1
+n | The next morning, he's still alive! | cam two; hr dawn; - ; farmer L panic shock; wife R startle shock; + headless x=.2 z=0 s=1.1 hop@0; ! tweet@0
+n | How? The axe went too high. It missed the part of the brain that keeps you breathing. | cam deck; in room; hr day; - ; prof BL pointR proud; + brain x=1.2 z=-.25 y=.3 s=1.5 pop@1
+n | So Lloyd calls him Mike, and feeds him with an eyedropper. | cam deck; in field; - ; farmer BL offerR happy l=dropper; + headless x=1.3 z=-.25 s=1.3 bob
+n | Then they go on tour! People pay twenty five cents to see him. | cam all; in town; - ; lady LL clap grin; gent RR offerL shock r=coin; + headless x=.4 z=0 s=1.2 hop@0; + sign25 x=-.2 z=0 y=.7 s=1.1; ! tada@0
+n | Mike makes forty five hundred dollars a month! | cam two; - ; farmer L jump grin r=cash; + headless x=.1 z=-.5 s=1.2; + cash x=1.2 z=-.45 y=.62 s=.7 drop@1; + cash x=1.2 z=-.35 y=.8 s=.7 drop@3; + cash x=1.2 z=-.5 y=.98 s=.7 drop@5
+n | Then one night, in a motel, Mike chokes. And this time, it's over. | cam mid:farmer; in room:dark; hr night; gap .3; - ; farmer C slump sad; + halo x=1.2 z=-.4 y=.9 s=1.2 bob
+n | But his town still throws him a party. Every single year. | cam all+out; in town; hr day; gap .25; - ; farmer LL dance grin; girl C jump grin; wife RR dance grin; + bunting x=.6 z=0 y=1.95 s=1.1; + headless x=.2 z=.5 s=1.1 hop@0; ! tada@0
+
+== oa_voynich | The Book That Nobody Can Read
+why: The Voynich manuscript is about 600 years old, about 240 pages long and written in an unknown script. Codebreakers and computers have all failed to read it. It is kept at Yale University's Beinecke Library, which has put every page online.
+src: https://en.wikipedia.org/wiki/Voynich_manuscript
+tags: voynich manuscript, unsolved mystery, history, secret code, books
+music: curious
+n | Nobody on Earth can read this book. | cam deck; in room:dark; hr day; prof B panic shock; + strangetext x=1.4 z=0 y=.12 s=1.6
+n | It's six hundred years old, and full of strange drawings. | cam mid:prof; - ; prof C both curious r=strangebook
+n | Plants that don't exist. Little people, in green pools. | cam deck; prof B lookDown shock; + plantblue x=1.2 z=.5 s=1 pop@0; + plantred x=1.2 z=-.5 s=1 pop@1; + pool x=1.5 z=0 y=0 s=1.05 pop@4
+n | And page after page, in an alphabet that no one has ever seen. | cam two; - ; prof L lookR curious; + alphabet x=1 z=-.45 y=.45 s=1.7 pop@0
+n | In 1912, a book dealer named Voynich buys it. He asks the whole world for help. | cam two; in room:red; - ; gent2 L holdUp grin r=strangebook; gent2@8 shrug sad r=strangebook; prof R think curious
+n | The best codebreakers of the world wars try. They can break enemy codes. | cam two; in cell; - ; officer L think proud; coder R finger proud
+n | But not this one. | cam two; gap .2; officer L facepalm tired; coder R slump tired; + nope x=1.2 z=0 y=1.4 s=1 pop@-1
+n | Then computers try. They fail, too. | cam deck; in room:blue; - ; coder BL shrug sad; + screenq x=1.1 z=-.25 y=.1 s=1.3 shake@-1
+n | So is it a trick? Just nonsense, to sell a fake old book? | cam mid:gent2; in room:red; - ; gent2 C pray sly over=q
+n | Maybe. But the words repeat in patterns, just like a real language. | cam two; - ; prof L pointR shock; + strangetext x=1.1 z=-.45 y=.5 s=1.5 pop@0
+n | So it's the best fake ever made. Or a secret, that's still waiting. | cam close:prof; gap .3; - ; prof C whisperL curious
+n | Every page is online. Want to try? | cam deck+out; - ; prof B offerR grin; + strangestars x=1.4 z=0 y=.12 s=1.6
+
+== oa_cadaver | They Put A Dead Pope On Trial
+why: In January 897 Pope Stephen VI had the body of Pope Formosus dug up, dressed and put on trial. The dead pope lost, but the people of Rome turned against Stephen. A later pope banned trials of the dead.
+src: https://en.wikipedia.org/wiki/Cadaver_Synod
+tags: cadaver synod, weird history, rome, pope, true story
+n | This man is on trial. And he's been dead for months. | cam mid:deadpope; in hall:red; hr day; deadpope C slump ouch; + throne x=.6 z=0 s=1; + spider x=1.3 z=.3 y=1 s=.5 sway
+n | It's the year 897, in Rome. The new pope, Stephen, hates the old one. | cam mid:pope; - ; pope C scold furious
+n | So he has the old pope dug up, dressed in his robes, and put on a chair. | cam all; hr day; - ; pope LL pointR sly; deadpope C slump ouch; priest RR shiver scared; + throne x=.6 z=0 s=1
+pope | Why did you steal the throne? | cam two; - ; pope L scold furious; deadpope R slump ouch
+n | The dead pope says nothing. | cam close:deadpope+fast; gap .4; deadpope C slump ouch; ! crow@-1
+n | So a poor deacon has to answer for him. | cam two; deadpope L slump ouch; priest R shrug scared
+n | Surprise! He's guilty. | cam mid:pope; pope C holdUp grin r=hammer; ! bang@-1
+n | They cut off three of his fingers, and throw him in the river. | cam all; in beach; - ; pope L laugh grin; deadpope R slump ouch; deadpope@-3 flyR ouch; ! splash:-1.1@-1
+n | But now the people of Rome are furious. | cam all; in town; hr red; - ; worker LL scold furious; wife C panic furious; farmer RR scoldR furious
+n | Within months, it's Stephen who's in prison. And he never gets out. | cam mid:pope; in cell; hr gloom; - ; pope C slump sad; + bars x=1.6 z=0 s=.8
+n | The old pope is pulled out of the water, and buried again. With honor, this time. | cam deck; in hall:gold; hr day; - ; priest BL pray sad; lady BR pray sad; + coffin x=1.4 z=0 s=1.2; + flowers x=1.7 z=.5 s=.8
+n | Then Rome made a new rule. No more trials for dead people. | cam two+out; - ; priest L pointR proud; + norule x=1.1 z=-.45 y=.4 s=1.5 pop@4; ! tada@-1
+
+== oa_flannan | Three Men Vanished From This Lighthouse
+why: In December 1900 the three keepers of the Flannan Isles lighthouse in Scotland disappeared. The official report says a very large sea swept them away. That the third man ran out to warn the others is a theory; nobody saw it happen.
+src: https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse
+tags: flannan isles, lighthouse, unsolved mystery, history, scotland
+music: mystery
+n | Three men looked after this lighthouse. One day, all three were gone. | cam wide; in beach:rock; hr day; old L wave happy; skipper C hips proud; mate R wave happy; old@-1 vanish; skipper@-1 vanish; mate@-1 vanish; ! poof:.55@-1; ! poof:0@-1; ! poof:-.55@-1
+n | It's December, 1900. A passing ship sees something wrong. The light is out. | cam wide; hr storm; skipper offR vanish; ! thunder
+n | When help arrives, nobody comes out to meet them. | cam two; hr day; gent2 L wave curious; worker R lookL curious
+n | Inside, the clock has stopped. The beds are empty. | cam deck; in room; gent2 B lookDown curious; + clock x=1 z=.5 y=.2 s=1.3; + bed x=1.4 z=-.3 s=1
+n | Two of the raincoats are gone. But one is still there. | cam two; - ; gent2 L pointR shock; + oilcoat x=1 z=-.45 y=1.3 s=1.3 sway
+n | So one man ran out, into a storm, without his coat. Why? | cam close:gent2; - ; gent2 C think curious over=q
+n | At the landing, there's a clue. A box, thirty meters up, smashed by the sea. | cam deck; in beach:rock; - ; gent2 BL pointR shock; worker BR idle shock; + brokenbox x=1.4 z=.1 s=1.3
+n | So here's the best guess. Two of them went down, to save their ropes. | cam two; hr storm; - ; skipper L tug scared r=ropes; mate R tug scared l=ropes
+n | The third man saw giant waves coming. And he ran out to warn them. | cam mid:old+fast; - ; old C panic scream; ! wind
+n | Then, one huge wave. | cam all; gap .3; old C crouch scared; skipper L crouch scared; mate R crouch scared; + wave x=0 z=0 s=1 rise@1 near@1; ! bigblow@2; ! shake@2
+n | Nobody saw it happen. And the three men were never found. | cam wide+out; hr night; gap .5; - ; skipper offR vanish; ! sad
+
+== oa_mona_lisa | He Just Walked Out With The Mona Lisa
+why: On Monday 21 August 1911 Vincenzo Peruggia, who had worked at the Louvre, took the Mona Lisa off the wall and walked out. He was caught in Florence two years later. The theft helped to make her one of the best known paintings in the world.
+src: https://en.wikipedia.org/wiki/Vincenzo_Peruggia
+tags: mona lisa, louvre, art theft, history, true story
+n | This man stole the Mona Lisa. And he just walked out the door. | cam all; in hall:green; hr day; thief R hold sly r=mona; thief@6 >L hold sly r=mona
+n | It's 1911. Vincenzo once worked in the Louvre. He even helped to make her glass case. | cam two; - ; thief L tug happy r=hammer; + mona x=.9 z=-.45 y=.6 s=1.2
+n | On a Monday, when the museum is closed, he walks in, dressed like a worker. | cam mid:thief; - ; thief C whisperL sly
+n | He takes her off the wall. But the way out is locked! | cam two; - ; thief L hold shock r=mona; + door x=.6 z=-.5 s=.95; ! knock@-1
+n | Then a plumber comes by. He thinks Vincenzo works there. So he opens it for him! | cam two; - ; thief L wave grin l=mona; worker R offerL happy r=key; + door x=.2 z=-.6 s=.95
+n | And nobody notices, until the next day. | cam deck; - ; guard BL startle scream; + emptyframe x=1.1 z=-.25 y=.5 s=1.3; ! sting@-1
+n | The police question everybody. Even Picasso! | cam two; in cell; - ; guard L scold angry; painter R panic scream
+n | For two years, she's hidden in a trunk, in his little room. | cam deck; in room; - ; thief BL sneak sly; + bigtrunk x=1.4 z=-.2 s=1.3; + mona x=1.2 z=-.2 y=.4 s=.9 sink@4
+n | Then he tries to sell her in Italy. And he's caught. | cam all; in room:red; - ; thief C startle shock; gent LL hips angry r=mona; guard RR pointL proud; ! sting@-1
+n | He got seven months in jail. | cam mid:thief; in cell; - ; thief C slump sad; + bars x=1.6 z=0 s=.8; ! clap@0
+n | And the Mona Lisa? The theft helped make her the most famous painting in the world. | cam all+out; in hall:green; gap .25; - ; lady LL clap grin; gent RR clap grin; + mona x=.8 z=0 y=.55 s=1.5; ! tada@-1
+
+== oa_roanoke | A Village Vanished And Left One Word
+why: In 1587 more than 100 English settlers came to Roanoke Island. When their governor John White came back in 1590 they were gone, and the word CROATOAN was cut into a post. Croatoan was the name of a nearby island. Nobody has proved what became of them.
+src: https://en.wikipedia.org/wiki/Roanoke_Colony
+tags: roanoke, croatoan, lost colony, unsolved mystery, history
+music: mystery
+n | More than a hundred people lived here. They vanished, and left one word. | cam all; in forest; hr day; governor R startle shock; + croatoan x=.9 z=.35 s=1; ! sting@-1
+n | It's 1587. English families build a village on an island in America. | cam all; - ; farmer LL tug happy r=hammer; wife C wave happy; worker RR both happy; + cabin x=-1.6 z=.9 s=1; + palisade x=-1.8 z=-.9 s=1
+n | But food is running out. So their leader, John White, sails home for help. | cam two; in beach; - ; governor L wave sad; wife R both sad r=baby; + galleon x=-5 z=-.9 y=.3 s=1.5
+n | He leaves his daughter behind, and a newborn granddaughter. | cam mid:wife; - ; wife C both sad r=baby
+n | But there's a war. It takes him three years to come back. | cam mid:governor; in town; - ; governor C slump sad; + years3 x=1.2 z=-.42 y=.75 s=.8 pop@-4
+n | The houses are gone. Everyone is gone. | cam all; in forest; hr gloom; - ; governor C panic scared; + palisade x=-1.6 z=.9 s=1; ! wind
+n | And on a post, he finds the word. Croatoan. | cam two; - ; governor L lookR shock; + croatoan x=1 z=-.45 s=.95; ! sting@-1
+n | It sounds like a curse. But it's just the next island, with friendly people. | cam deck; in beach; hr day; - ; governor B think curious; + tribeisle x=1.3 z=0 y=.1 s=1.1 pop@7
+n | That was the plan. If you move, carve where. If you're in danger, add a cross. | cam two; in forest; - ; governor L finger curious; wife R pointL happy
+n | There was no cross. | cam close:governor+fast; gap .25; governor C holdUp shock over=excl
+n | He wanted to go there. But a storm drove his ship away. | cam wide; in beach; hr storm; - ; governor offR vanish; + galleon x=-4 z=0 y=.2 s=1.8 sway; ! wind
+n | He never saw them again. Maybe they were just one island away. | cam two+out; hr dawn; gap .3; - ; governor L slump sad; + tribeisle x=-6 z=-1.6 y=.5 s=1.6; ! sad
+
+== oa_wojtek | This Bear Was A Real Soldier
+why: Wojtek was a bear adopted by Polish soldiers in Iran in 1942. To take him on a troop ship they enlisted him as a private in the 22nd Artillery Supply Company. Soldiers said he carried ammunition at Monte Cassino; how much he really carried is debated. He lived in Edinburgh Zoo until 1963.
+src: https://en.wikipedia.org/wiki/Wojtek_(bear)
+tags: wojtek, bear soldier, world war 2, history, animals
+music: warm
+n | This bear was a real soldier. With a rank, and a number. | cam all; in desert; hr day; soldier LL salute proud; soldier2 RR salute proud; + soldierbear x=1 z=0 s=1
+n | It's 1942. In Iran, some Polish soldiers buy a hungry baby bear. | cam two; - ; soldier L both happy r=milk; soldier2 R lookL happy; + cub x=.2 z=-.05 s=1.1
+n | They call him Wojtek. And he grows, and grows. | cam all; - ; soldier LL startle shock; soldier2 RR startle shock; + beerbear x=1 z=0 s=.55 grow@4
+n | He plays with the men. He even drinks their beer! | cam two; hr dawn; - ; soldier L holdUp grin r=mug; + beerbear x=.9 z=-.45 s=.95 bob
+n | Then the army has to sail to Italy. But the ship says: no pets. | cam all; in beach; hr day; - ; skipper RR scoldR angry; soldier LL freeze shock; + soldierbear x=.6 z=.05 s=.8; + nopets x=1.2 z=-.42 y=.2 s=1 pop@-2
+n | So they sign him up. Private Wojtek, twenty second company. | cam two; - ; soldier L holdUp sly r=papers; skipper R shrug shock
+n | Now he isn't a pet. He's a soldier! | cam deck; - ; skipper BL salute shock; + soldierbear x=1.1 z=-.25 s=1; ! tada@-1
+n | Soldiers say that in a big battle, he carried heavy boxes of shells. And never dropped one. | cam all; in desert; hr red; - ; soldier LL both scared r=crate; soldier2 RR pointL shock; + shellbear x=1 z=0 s=1 bob; ! bang@4; ! bang@10
+n | He was made a corporal. And they put him on their badge. | cam two; hr day; - ; soldier L pointR proud; + badge x=1 z=-.45 y=.6 s=1.4 pop@6
+n | After the war, he moved to a zoo in Scotland. | cam deck; in field; - ; wife BL wave happy; + cub x=1 z=-.2 s=1.9; + zoosign x=.2 z=-.4 y=.3 s=1.2
+n | And his old friends kept visiting him, for the rest of his life. | cam all+out; - ; soldier L wave grin; soldier2 R holdUp grin l=mug; + cub x=.2 z=0 s=1.9 bob; ! tada@-1
+
+== oa_wow_signal | Something In Space Called Us Once
+why: On 15 August 1977 the Big Ear radio telescope in Ohio recorded a strong signal for 72 seconds. Astronomer Jerry Ehman circled it and wrote "Wow!". It has never been heard again and no explanation has been confirmed.
+src: https://en.wikipedia.org/wiki/Wow!_signal
+tags: wow signal, aliens, space mystery, unsolved mystery, astronomy
+music: curious
+n | In 1977, something in space called us. For seventy two seconds. | cam all; in field; hr night; prof L startle shock; + dish x=.4 z=-.35 s=1.1; + beam x=.2 z=-.6 y=2.6 s=1; ! ding@0
+n | A big radio telescope in Ohio listens to the stars, night after night. | cam two; - ; prof L lookUp curious; + dish x=.3 z=-.5 s=1
+n | And it hears nothing. Only noise. | cam mid:prof; in room:dark; gap .2; - ; prof C sleep asleep over=zzz
+n | Then one night in August, there's this. Thirty times louder than the noise. | cam deck; - ; prof B startle shock; + printout x=1.3 z=0 y=.05 s=1.25 rise@6; ! ding@6
+n | A few days later, a scientist named Jerry sees it on the paper. | cam mid:prof; hr day; - ; prof C both shock
+n | He grabs a red pen, and writes one word. | cam close:prof; - ; prof C holdUp grin r=quill
+prof | Wow! | cam deck+fast; gap .25; - ; prof B bothUp scream; + printwow x=1.3 z=0 y=.05 s=1.3 pop@0; ! sting@0
+n | It looks just like what a message from aliens might look like. | cam two; in field; hr night; - ; prof L think shock; + alien x=.9 z=-.45 y=.05 s=1.1 rise@-2
+n | So they listen again. And again. For years. | cam two; - ; prof L lookUp curious; + dish x=.3 z=-.5 s=1; + calendar x=1.2 z=-.05 y=1.45 s=.7 pop@-1
+n | Silence. | cam wide+out; gap .4; prof offR vanish; + dish x=0 z=.6 s=1.5; ! crow@0
+n | Was it a comet? Probably not. A cold cloud of gas, that lit up for a moment? Maybe. | cam all; in room:blue; hr day; - ; prof L shrug curious; coder R think curious; + comet x=.8 z=.5 y=1.6 s=.9 pop@3; + gascloud x=.8 z=-.45 y=1.7 s=.8 pop@9
+n | Nobody has ever proved it. It called once. And it never called back. | cam two+out; in field; hr night; gap .3; - ; prof L lookUp sad; + dish x=.3 z=-.5 s=1; ! sad
+
+== oa_poyais | He Sold A Country That Didn't Exist
+why: In 1822 the Scottish soldier Gregor MacGregor sold land and bonds for Poyais, a country in Central America that he had made up. About 250 people sailed there and at least 180 died. He was tried in France and acquitted, and later died with honours in Venezuela.
+src: https://en.wikipedia.org/wiki/Gregor_MacGregor
+tags: gregor macgregor, poyais, con man, history, true story
+n | This man sold a whole country. And the country didn't exist. | cam mid:conman; in town; hr day; conman C holdUp sly r=deed
+n | It's 1822, in London. Gregor MacGregor says he's the prince of a rich land, called Poyais. | cam two; - ; conman L hips proud; gent R bow happy
+n | There's a beautiful city, he says. And gold in the rivers. | cam all; - ; conman LL pointR sly; + dreamcity x=.8 z=-.2 y=.5 s=1.15 pop@2; + coins x=1.3 z=.1 y=.35 s=1 pop@-3
+n | He prints a guidebook. He even prints its money! | cam mid:conman; - ; conman C holdUp grin r=guidebook; conman@5 holdUp grin r=guidebook l=poyaisnote
+n | People believe him. They spend all they have, and buy land there. | cam all; - ; farmer LL offerR grin l=moneybag; conman C bothUp grin r=deed l=deed; wife RR offerL happy r=moneybag
+n | Two hundred and fifty of them sail across the ocean. | cam wide; in beach; - ; conman offR vanish; + galleon x=-4 z=.5 y=.2 s=2 bob outR@4
+n | They land. And there's no city. Nobody at all. Only jungle. | cam two; in jungle; gap .2; - ; farmer L lookL shock; wife R panic shock; + q x=1.1 z=0 y=1.6 s=.9 pop@4
+n | They get sick. Most of them never come home. | cam two; hr gloom; farmer L slump sad; wife R slump sad
+n | So he goes to prison, right? | cam close:conman; in town:grey; hr day; gap .25; - ; conman C whisperL sly
+n | No. He moves to Paris, and tries to sell it all again! | cam all; in town; - ; conman C bothUp grin r=deed l=poyaisnote; painter LL lookR curious; lady RR lookL happy; ! tada@-1
+n | They even take him to court there. And he walks free. | cam two; in hall:blue; - ; conman L bow sly; judge R shrug tired r=gavel; ! knock@3
+n | He died in Venezuela, as a hero. With a big military funeral. | cam deck; in field; hr dawn; gap .25; - ; soldier BL salute sad; soldier2 BR salute sad; + coffin x=1.4 z=0 s=1.3; + medal x=1.5 z=0 y=.62 s=.7 pop@-2; ! sad
+
+== oa_green_children | Two Green Children Came Out Of Nowhere
+why: Two writers of the 12th and 13th centuries tell of a green-skinned boy and girl who appeared in the English village of Woolpit. Nobody knows what is true in it. One idea: lost foreign children whose skin was greenish from a hunger illness.
+src: https://en.wikipedia.org/wiki/Green_children_of_Woolpit
+tags: green children of woolpit, medieval mystery, legend, history, unexplained
+music: mystery
+n | Two children came out of nowhere. And their skin was green. | cam two; in field; hr day; greengirl L freeze scared; greenboy R shiver scared; ! sting@-1
+n | It's an old story from England. | cam wide; - ; greengirl offR vanish; + cabin x=-2 z=1.1 s=1.1; + cabin x=-3 z=-.9 s=1.1; + church x=-14 z=0 y=0 s=1.2
+n | Almost nine hundred years ago, villagers find a boy and a girl next to a deep pit. | cam all; - ; farmer LL startle shock; greengirl C shiver scared; greenboy R shiver scared; + pit x=0 z=.1 y=.1 s=1.2
+n | They wear strange clothes. And nobody knows their language. | cam two; - ; farmer L shrug curious; greengirl R whisperL scared over=q
+n | They're starving. But they won't eat anything! | cam deck; in room; - ; wife BL offerR happy l=bread; greengirl BR idle sad; + soup x=1.4 z=.2 s=1.2; + roast x=1.4 z=-.25 s=1.2
+n | Until they see some raw beans. Then they eat, and eat, and eat. | cam two; - ; greengirl L eat grin r=beans; greenboy R eat grin r=beans; ! munch@4
+n | The boy gets sick, and dies. But the girl grows up. And the green fades away. | cam mid:greengirl; in field; hr dawn; - ; greengirl C slump sad; greengirl@7 vanish; greenwoman@7 C hips happy; ! poof:0@7
+n | She learns English. And then she tells them where she's from. | cam close:greenwoman; hr day; gap .25; - ; greenwoman C whisperL curious
+n | A land with no sun. Where it's always evening, and everything is green. | cam deck; - ; greenwoman B pointDown curious; + greenland x=1.2 z=0 y=.05 s=1.1 pop@0
+n | They heard some bells, and got lost. | cam all; hr gloom; - ; greengirl L lookR curious; greenboy LL lookR curious; + cow x=.8 z=-.45 y=.15 s=1.1; + bell x=.8 z=-.3 y=2.2 s=.9 ring@2; ! bell@2
+n | Were they from another world? Or just so hungry that their skin turned greenish? | cam two; in room; hr day; - ; prof L think curious; coder R shrug curious; + ufo x=1 z=0 y=1.55 s=.9 pop@4 out@7
+n | That illness is real. The rest? Nobody knows. | cam two+out; in field; hr night; gap .3; - ; greengirl L wave happy; greenboy R wave happy; ! sad
+
+== oa_juliane | She Fell Three Kilometers. And Lived.
+why: On 24 December 1971 lightning broke up LANSA Flight 508 over Peru. Juliane Koepcke, 17, fell about 3,000 metres strapped to her seat, survived, and spent 11 days in the rainforest before lumberjacks found her. She became a biologist and went back to the same forest.
+src: https://en.wikipedia.org/wiki/Juliane_Koepcke https://en.wikipedia.org/wiki/LANSA_Flight_508
+tags: juliane koepcke, survival story, rainforest, true story, history
+music: epic
+n | This girl fell three kilometers, out of the sky. And she lived. | cam all; in sky; hr day; juliane C panic scream; + seat x=.8 z=0 y=.2 s=1.2 shake@0; ! wind
+n | It's Christmas Eve, 1971. Juliane is seventeen, and flying over Peru. | cam two; in plane; - ; juliane L wave happy; wife R idle happy
+n | Then lightning hits the plane. And it breaks apart in the air. | cam wide; in sky; hr storm; - ; juliane offR vanish; + jetbig x=1 z=0 y=1.7 s=1.1 gone@3; + brokenjet x=1 z=0 y=1.7 s=1.5 pop@4 shake@4; ! bolt@3; ! thunder@3
+n | Juliane falls. Still strapped into her seat. | cam all; hr gloom; - ; juliane C panic scream; + seat x=.8 z=0 y=.3 s=1.1 shake@0; ! wind; ! whoosh
+n | The next morning, she wakes up. She's in the jungle. Alone. | cam mid:juliane; in jungle; hr dawn; gap .4; - ; juliane C lookL scared on=bandage
+n | Her collarbone is broken. But she's alive! Maybe the seats and the thick trees slowed her fall. | cam all; hr day; - ; juliane L think curious on=bandage; + seat x=.4 z=-.45 s=1 
+n | She finds a stream, and follows it. Because water leads to people. | cam deck; - ; juliane B sneak curious on=bandage; + river x=1.4 z=0 y=.25 s=1.25
+n | For days, she walks and swims. Hungry, and hurt. | cam mid:juliane; hr storm; - ; juliane C slump tired on=bandage; ! wind
+n | After nine days, she finds an empty hut. | cam all; hr day; - ; juliane L sleep tired on=bandage; + hut x=-.6 z=-.4 s=1.1
+n | She waits. And then, voices! | cam close:juliane+fast; gap .3; - ; juliane C lookR shock on=bandage; ! sting@-1
+n | Woodcutters! They take her home by boat. | cam all; in beach; - ; logger L wave grin; juliane C wave happy on=bandage; redhead R wave happy; + canoe x=1.6 z=0 y=.12 s=1.5 bob
+n | Of ninety two people on that plane, only she came home. | cam mid:juliane; hr dawn; gap .3; - ; juliane C pray sad; + flowers x=1.4 z=-.42 y=.1 s=1
+n | And later, she went back. As a scientist, to study that same jungle. | cam two+out; in jungle; hr day; - ; juliane L pointR happy; + bat x=1 z=-.4 y=1.5 s=1 bob; ! tada@-1
+
+== oa_tunguska | The Morning The Sky Exploded
+why: On 30 June 1908 something exploded over Siberia and flattened about 2,150 square kilometres of forest. No crater was found. The leading explanation is an asteroid about 50 to 60 metres wide that blew up 5 to 10 km above the ground.
+src: https://en.wikipedia.org/wiki/Tunguska_event
+tags: tunguska event, asteroid, siberia, space mystery, history
+music: epic
+n | One morning, the sky exploded. And nobody knew why. | cam all; in forest; hr day; farmer L startle shock; + flash x=-3 z=-.6 y=2 s=1.5 grow@0; ! bang@0
+n | It's 1908, in Siberia. A man on his porch sees the sky split in two. It's full of fire. | cam two; - ; old L lookUp shock; + cabin x=-.6 z=.7 s=.9; + fireball x=.6 z=-.4 y=1.6 s=.9 near@9
+n | He feels so hot, he wants to tear his shirt off. And then. | cam close:old; hr red; old C panic scream
+n | Boom! | cam all+fast; gap .25; - ; old C flyR scream; + flash x=-2 z=.3 y=1.6 s=1.8 grow@0; ! bang@0
+n | Millions of trees fall down. Windows break, hundreds of kilometers away. | cam wide; in forest:dead; hr red; - ; old offR vanish; ! glassring@6; ! thunder@0
+n | For days, the night sky glows. Even in London. | cam all; in town; hr dawn; - ; gent L lookUp shock; lady R lookUp shock
+n | It takes nineteen years, until a scientist looks for the giant hole. | cam two; in forest:dead; hr day; - ; prof L lookL curious r=spyglass; + crater x=1 z=-.45 y=1.35 s=.9 pop@-2
+n | There's no hole. Only flat trees, all pointing away from the middle. | cam wide; gap .2; - ; prof C shrug shock
+n | And in the middle, trees still standing. Like burnt poles. | cam all; - ; prof L pointR shock; + barepole x=.2 z=-.1 s=1; + barepole x=-.4 z=-.65 s=1; + barepole x=-1 z=.5 s=1
+n | So what was it? Almost certainly a giant space rock. | cam two; in room:dark; - ; prof L holdUp proud; + asteroid x=1 z=-.4 y=.7 s=1.4 pop@7 sway
+n | It never hit the ground. It blew up in the air. Over an empty forest. | cam all; in sky; - ; prof offR vanish; + asteroid x=1 z=0 y=1 s=1.2 shake@0 gone@-6; + flash x=1 z=0 y=1.2 s=1 pop@-6; ! bang@-6
+n | Imagine if it had been a city. | cam all+out; in town; hr red; gap .3; - ; gent L lookUp scared; girl C lookUp scared; lady R lookUp scared; ! sting@-1
+
+== oa_molasses | A Wave Of Syrup Destroyed This Street
+why: On 15 January 1919 a tank with 2.3 million gallons of molasses burst in Boston. The wave moved at about 35 miles an hour; 21 people died and about 150 were hurt. The company had painted the tank brown to hide its leaks, and a court made it pay.
+src: https://en.wikipedia.org/wiki/Great_Molasses_Flood
+tags: great molasses flood, boston, weird history, disaster, true story
+music: curious
+n | A giant wave of syrup destroyed this street. Really. | cam all; in town:red; hr day; worker L panic scream; wife R panic scream; + goowave x=-1.4 z=.2 s=1 rise@0; ! bigblow@2
+n | It's 1919, in Boston. This tank is full of molasses. Thick, dark syrup. | cam all; - ; worker L pointR happy; + tank x=-.6 z=-.4 s=1.1
+n | It's been leaking for years. People even take some home. | cam all; - ; girl L both grin r=bucket; + tankleak x=-.6 z=-.4 s=1.1; + goo x=.2 z=-.3 y=.12 s=1
+n | So the company fixes it, right? No. They paint it brown. So nobody can see the leaks! | cam all; - ; boss LL pointR sly; worker L scrub tired r=brush; + tankleak x=-.6 z=-.5 s=1.1 gone@6; + tankbrown x=-.6 z=-.5 s=1.1 at@6
+n | Then, on a warm day in January, the tank bursts. | cam all+fast; gap .25; - ; worker LL startle shock; + tankbrown x=-.6 z=-.3 s=1.1 shake@0 gone@-1; + goowave x=-.6 z=-.2 s=.9 at@-1; ! bang@-1
+n | Eight million liters of syrup. Faster than anyone can run. | cam all; - ; worker L jump scream; wife R panic scream; + goowave x=-1 z=.8 s=1.2 near@0; ! wind
+n | It pushes houses off the ground. Twenty one people die. | cam mid:worker; hr gloom; - ; worker C slump sad; + goo x=1.3 z=.4 y=.1 s=1.2; + goo x=1.2 z=-.4 y=.1 s=1.2
+n | The cleaning takes weeks. The harbor stays brown, until summer. | cam two; hr day; - ; worker L scrub tired r=mop; farmer R scrub tired r=mop; + goo x=1.3 z=0 y=.12 s=1.3
+n | The company says: it was a bomb! | cam mid:boss; in hall:blue; - ; boss C scold angry; + bombsign x=1.3 z=-.45 y=.9 s=1 pop@-1
+n | But the court says: no. It was your bad tank. And the company has to pay. | cam two; - ; boss L slump shock; judge R scoldR angry r=gavel; ! knock@4
+n | And on hot days, people say, the street smelled sweet for years. | cam two+out; in town:red; hr dawn; gap .25; - ; lady L lookUp happy; gent R inhale happy; ! tweet
+
+== oa_iron_mask | Nobody Was Allowed To See His Face
+why: A man arrested in 1669 as "Eustache Dauger" was held in French prisons for 34 years, until his death in 1703. When he was moved his face was covered with a mask of black velvet; the iron mask is a legend. A minister called him "only a valet". Who he was is still not known.
+src: https://en.wikipedia.org/wiki/Man_in_the_Iron_Mask
+tags: man in the iron mask, louis xiv, unsolved mystery, history, france
+music: mystery
+n | This man was in prison for thirty four years. And nobody was allowed to see his face. | cam mid:prisoner; in cell; hr gloom; prisoner C hips flat on=ironmask
+n | It's 1669, in France. The king's soldiers arrest a man, and lock him up. | cam all; in town; hr day; - ; guard LL pointR angry; prisoner C freeze shock; guard2 RR pointL angry
+n | The jailer gets a strange order. If this man says too much, kill him. | cam two; in cell; - ; jailer L both shock r=sealedletter; prisoner R idle scared
+n | Why? What does he know? | cam close:jailer; gap .2; - ; jailer C think scared over=q
+n | When they move him, they cover his face with a mask. | cam mid:prisoner; in field; - ; prisoner C idle flat; prisoner@-2 idle flat on=velvetmask
+n | It wasn't even iron. That's a legend. It was black velvet. | cam close:prisoner; prisoner C hips flat on=velvetmask
+n | In 1703, he dies. They bury him under a false name. | cam deck; in field; hr gloom; gap .25; - ; jailer BL slump sad; + tombq x=1.3 z=-.1 s=1.2; ! bell@0
+n | So who was he? The king's secret brother? Maybe even his twin? | cam two; in hall:gold; hr day; - ; king L hips proud; prisoner R hips proud on=crown
+n | An old letter says no. He was only a servant. | cam two; in room; - ; prof L both shock r=sealedletter; prisoner R bow happy l=tray
+n | So why hide a servant for thirty four years? | cam close:prof; gap .2; - ; prof C think curious over=q
+n | Maybe he'd seen something, that nobody was supposed to see. | cam two; in hall:gold; hr night; - ; prisoner L sneak shock; king R whisperR sly
+n | Whatever it was, he took it with him. | cam mid:prisoner+out; in cell; hr gloom; gap .3; - ; prisoner C finger flat on=velvetmask; ! sad
+
+== oa_mincemeat | The Dead Man Who Fooled An Army
+why: In 1943 British intelligence dressed the body of Glyndwr Michael, a homeless man, as "Major William Martin" with false letters, and let the sea carry him to Spain. The Germans believed the letters and sent troops to Greece instead of Sicily.
+src: https://en.wikipedia.org/wiki/Operation_Mincemeat
+tags: operation mincemeat, world war 2, spies, history, true story
+music: curious
+n | This dead man helped to win a war. And he wasn't even a soldier. | cam mid:major; in room:grey; hr day; major C salute asleep; ! sting@-1
+n | It's 1943. The Allies want to land in Sicily. But the enemy expects it. | cam two; - ; skipper L pointR scared; coder R think curious; + arrowgreece x=1 z=0 y=1.45 s=.9 pop@4
+n | So British spies need a really good lie. | cam close:skipper; - ; skipper C whisperL sly
+n | They take the body of a homeless man, and dress him up as Major William Martin. | cam two; - ; skipper L scrub sly; major R slump asleep
+n | They give him love letters. Theater tickets. A photo of his girlfriend. | cam deck; - ; coder B pointDown happy; + loveletter x=1.4 z=.5 y=.1 s=1.5 pop@3; + stub x=1.4 z=0 y=.1 s=1.5 pop@5; + fiancee x=1.4 z=-.5 y=.1 s=1.4 pop@8
+n | And a secret letter, that says: we will attack Greece. | cam deck; - ; skipper BL pointR sly; + secret x=1.3 z=-.2 y=.05 s=1.3 pop@2
+n | Then a submarine leaves him in the sea, near Spain. | cam wide; in beach; hr night; - ; skipper offR vanish; + submarine x=-3 z=.4 y=.2 s=1.9 bob; ! splash
+n | A fisherman finds him. And soon, Germany gets a copy of the letter. | cam two; hr dawn; - ; logger L startle shock; german R both shock r=secret
+n | Do they believe it? | cam close:german; in room:grey; hr day; gap .3; - ; german C think curious over=q
+n | They do! They send soldiers to Greece. The wrong place! | cam all; in field; - ; german L pointL proud; german2 R pointL proud; + arrowgreece x=.9 z=0 y=1.5 s=1 pop@4
+n | Churchill gets a message: they swallowed it. Rod, line and sinker. | cam two; in room:red; - ; boss L holdUp grin r=letter; + hookfish x=1 z=-.45 y=.9 s=1.2 pop@4 sway
+n | The Allies take Sicily, faster than they'd hoped. | cam all; in beach; - ; soldier L jump grin; soldier2 R jump grin; ! tada@-1
+n | And today, his real name is on the grave. Glyndwr Michael. | cam deck+out; in field; hr dawn; gap .3; - ; soldier BL salute sad; + tombname x=1.3 z=-.15 s=1.2; + flowers x=1.6 z=.35 s=.7; ! sad
+
+== oa_gardner | The Biggest Art Theft Ever Is Still Unsolved
+why: On 18 March 1990 two men dressed as police officers took 13 works from the Isabella Stewart Gardner Museum in Boston, worth about 500 million dollars. Nothing has been found. The museum offers 10 million dollars for them, and the empty frames still hang on its walls.
+src: https://en.wikipedia.org/wiki/Isabella_Stewart_Gardner_Museum_theft
+tags: gardner museum heist, art theft, unsolved mystery, true crime, boston
+music: mystery
+n | Two policemen knocked on a museum door. Then half a billion dollars was gone. | cam two; in town:red; hr night; fakecop L pointR sly; fakecop2 R hips sly; ! knock@2
+n | It's 1990, in Boston. Half past one at night. | cam wide; - ; fakecop C idle flat; fakecop2 L idle flat
+fakecop | Police! Open the door. | cam close:fakecop; gap .2; fakecop C scold angry; ! knock@0
+n | The guard lets them in. That's a mistake. They're not police. | cam all; in hall:green; hr day; - ; guard3 C startle shock; fakecop LL hips sly; fakecop2 RR hips sly; ! sting@-1
+n | They tie up both guards in the basement, with tape. | cam mid:guard3; in cell; hr gloom; - ; guard3 C shiver scared; + tape x=1.32 z=0 y=.97 s=1 pop@-1
+n | And then they take their time. Eighty one minutes. | cam two; in hall:green; hr day; - ; fakecop L think sly; + clock x=.9 z=-.45 y=.5 s=1.4 ring@4
+n | They take a Vermeer. A Rembrandt. Thirteen works of art. | cam all; - ; fakecop LL hold sly r=vermeer; fakecop2 RR holdL sly l=seascape
+n | But they also take a cheap metal eagle. And they leave much more expensive paintings behind. | cam two; - ; fakecop2 L holdUp grin r=eagle; + artframe x=.7 z=-.45 y=.5 s=1; ! squeak@6
+n | Why? Nobody knows. | cam close:guard3; gap .25; - ; guard3 C shrug curious over=q
+n | Nobody was ever caught. And not one painting has come back. | cam two; - ; officer L shrug tired; guard3 R shrug sad
+n | The empty frames still hang there, waiting. | cam deck; hr gloom; gap .2; - ; guard3 B slump sad; + emptyframe x=1.1 z=.42 y=.3 s=1.1; + emptyframe x=1.1 z=-.42 y=.3 s=1.1
+n | And there's a reward. Ten million dollars. | cam two; hr day; - ; guard3 L pointR grin; + reward x=1 z=-.45 y=.55 s=1.4 pop@3; ! tada@3
+n | So look behind your grandma's sofa. Just in case. | cam mid:oldlady+out; in room; - ; oldlady C whisperR sly; + vermeer x=.4 z=-.55 y=.1 s=1; ! squeak

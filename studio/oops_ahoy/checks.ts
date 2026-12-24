@@ -8,7 +8,7 @@ import { PICS } from "./pictures";
 import { view, FX, PROP_ANIMS } from "./stage";
 import { PLACE_NAMES } from "./set/places";
 import FILM from "./film.json"; import TIME from "./timeline.json";
-const film = FILM as Film, C = compile(film, TIME as unknown as Timeline), bad: string[] = [...C.errors], warn: string[] = [], SOUNDS = "tune bigblow sour inhale whoosh pop boing plop thud thunder gale flyoff slideup munch sting ding bell glassring smash meow caw crow oink squeak tweet growl achoo snip knock clap stir steps sad tada".split(" ");
+const film = FILM as Film, C = compile(film, TIME as unknown as Timeline), bad: string[] = [...C.errors], warn: string[] = [], SOUNDS = "static buzz crack rumble fire tune bigblow sour inhale whoosh pop boing plop thud thunder gale flyoff slideup munch sting ding bell glassring smash meow caw crow oink squeak tweet growl achoo snip knock clap stir steps sad tada".split(" ");
 const pic = (n: string, w: string) => { if (n && n !== "bald" && !PICS[n]) bad.push(`${w}: no picture "${n}"`); };
 for (const [who, t] of Object.entries(C.tracks)) { if (!CAST[who]) bad.push(`no character "${who}"`); for (const k of t) { for (const n of [k.r, k.l, k.on, k.over]) pic(n, who); if (k.wear && !WEAR[k.wear]) bad.push(`${who}: wear=${k.wear}?`); } }
 for (const p of C.props) { pic(p.name, "set"); for (const a of p.anims) if (!PROP_ANIMS.includes(a.k)) bad.push(`${p.name}: "${a.k}"?`); }
