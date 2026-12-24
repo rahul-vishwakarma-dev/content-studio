@@ -23,7 +23,7 @@ export const SLOOP: ShipOpts = {
   hull: { tint: "#8a5630" }, stripes: [{ y0: 1.68, y1: 1.86, color: "#b8402e" }, { y0: -0.05, y1: 0.32, color: "#3e5a45" }],
   bulwarkIn: "#c9583a", rail: "#d09a58", railR: 0.075, sail: "#efe2c4",
   mast: { s: 0.45, height: 11.5 }, bowsprit: 5, rigging: 0.014,
-  lanterns: [[-5.0, 1.75, 2.0], [0.2, 1.75, 2.1], [-6.9, 2.3, 0]], lanternScale: 1, flag: true,
+  lanterns: [[-5.0, 1.75, 2.0], [0.2, 1.75, 2.1], [-6.9, 2.3, 0]], lanternScale: 1, flag: false,
 };
 
 const msh = (g: THREE.BufferGeometry, m: THREE.Material, shadow = true) => { const me = new THREE.Mesh(g, m); me.castShadow = shadow; me.receiveShadow = true; return me; };

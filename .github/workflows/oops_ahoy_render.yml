@@ -4,7 +4,7 @@ run-name: "Oops Ahoy · ${{ github.event_name == 'schedule' && 'next film' || in
 #   schedule   the next story that is not in the bucket yet; nothing to do = a few seconds
 #   by hand    film = a story id (made again even if it is in the bucket)
 #   push of channels/oops_ahoy/render.json on a claude/ branch (tests, commits the result to the branch):
-#              {"mode": "sheet", "films": ["oa_salt", ...]}   sheets/<film>.jpg, about two frames a line   |   {"mode": "film", "films": ["oa_salt"]}   sheets/<film>.mp4
+#              {"mode": "sheet", "films": ["oa_salt", ...]}   sheets/<film>.jpg, about two frames a line   |   {"mode": "film", "films": ["oa_salt"]}   sheets/<film>.mp4, and the bucket
 # Posting is another workflow (oops_ahoy_post.yml). Only 8 render jobs at once: the other channels share the runners.
 on:
   schedule:
@@ -117,7 +117,7 @@ jobs:
             -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -shortest -movflags +faststart film.mp4
           cp frames/0000.jpg thumbnail.jpg; ls -la film.mp4 thumbnail.jpg
           ffmpeg -v error -i film.mp4 -vf "blackdetect=d=0.3:pix_th=0.08" -f null - 2>&1 | grep black_start && { echo "::error::black frames"; exit 1; } || true
-      - if: env.MODE == 'stock'
+      - if: env.MODE != 'sheet'
         run: pip install -q boto3 requests && python channels/oops_ahoy/post.py stash "$FILMS" film.mp4 thumbnail.jpg
       - if: env.MODE != 'stock'
         run: |

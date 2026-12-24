@@ -20,7 +20,7 @@ export function view(s: Shot, F: number, where: (who: string) => [number, number
   else if (kind === "sky") v = { pos: l3([4.6, 0.6, 0], [4.2, 0.5, 0], k), target: l3([0.9, 1.35, 0], [0.9, 1.75, 0], sm(raw)), fov: 62, roll: 2 * raw };
   else if (kind === "mast") v = { pos: l3([3.6, 1.4, -0.2], [4.0, 1.5, -0.5], sm(raw)), target: l3([-0.6, 1.3, -0.2], [-0.6, 1.45, -0.5], sm(raw)), fov: 63, roll: 3 * Math.sin(F * 0.06) };
   else if (kind === "top") v = { pos: l3([4.6, 3.0, 0], [4.2, 2.8, 0], k), target: [0.95, 0.75, 0], fov: 50, roll: 0 };
-  else if (kind === "deck") v = { pos: l3([3.35, 0.95, w[1]], [2.95, 0.85, w[1]], k), target: [1.5, 0.42, w[1]], fov: 46, roll: 0 };
+  else if (kind === "deck") v = { pos: l3([4.6, 1.55, w[1]], [4.2, 1.45, w[1]], k), target: [1.55, 0.5, w[1]], fov: 52, roll: 0 };
   else v = { pos: l3([5.0, 1.32, 0], [4.25, 1.3, 0], k), target: l3([1, 1.1, 0], [1, 1.14, 0], k), fov: 50, roll: 0 };   // two
   for (const e of fx) if ((e.k === "shake" || e.k === "bang" || e.k === "bolt") && F >= e.f && F < e.f + 11) { const q = F - e.f, a = (e.k === "bolt" ? 0.02 : 0.045) * (1 - q / 11); v.pos = [v.pos[0], v.pos[1] + a * Math.cos(q * 2.4), v.pos[2] + a * 0.7 * Math.sin(q * 3.1)]; }
   return v;
