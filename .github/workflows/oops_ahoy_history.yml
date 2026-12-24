@@ -29,12 +29,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - id: p
-        env: { FILM: "${{ inputs.film }}", R2_PUBLIC_BASE: "${{ vars.R2_PUBLIC_BASE }}", EV: "${{ github.event_name }}" }
+        env: { FILM: "${{ inputs.film }}", NOW: "${{ inputs.now }}", R2_PUBLIC_BASE: "${{ vars.R2_PUBLIC_BASE }}", EV: "${{ github.event_name }}" }
         run: |
           pip install -q requests; J=channels/oops_ahoy/history/render.json
           if [ "$EV" = push ]; then MODE=$(jq -r .mode $J); FILMS=$(jq -r '.films | join(" ")' $J); else MODE=stock; FILMS=${FILM:-$(python studio/history/compile.py next)}; fi
           if [ "$MODE" = sheet ]; then JOBS=$(jq -c '.films' $J); else JOBS='[0,1,2,3,4,5,6,7]'; fi
-          { echo "films=$FILMS"; echo "mode=$MODE"; echo "jobs=$JOBS"; echo "lanes=$(jq -nc '[range(0; 256) | (. + 4) % 11]')"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "films=$FILMS"; echo "mode=$MODE"; echo "jobs=$JOBS"; echo "lanes=$(jq -nc --arg m "$MODE$NOW" 'if $m == "film" or $m == "stocktrue" then [range(0; 8) | "oops-now-\(. % 4)"] else [range(0; 256) | "render-lane-\((. + 4) % 11)"] end')"; } | tee -a "$GITHUB_OUTPUT"
       - if: steps.p.outputs.films != ''
         run: |
           sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg clang libegl-dev libopengl-dev zlib1g-dev > /dev/null
@@ -64,8 +64,8 @@ jobs:
     if: needs.voice.outputs.films != ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    # Shared with every heavy render of all channels: 12 lanes, first come first served, so 8 of the 20 runners stay free for posting. Lane 11 is left out: colab_gpu.yml can hold it for hours.
-    concurrency: { group: "render-lane-${{ fromJSON(needs.voice.outputs.lanes)[strategy.job-index] }}", queue: max }
+    # Shared with every heavy render of all channels: 12 lanes, first come first served, so 8 of the 20 runners stay free for posting. Lane 11 is left out: colab_gpu.yml can hold it for hours. A film wanted right now has 4 lanes of its own.
+    concurrency: { group: "${{ fromJSON(needs.voice.outputs.lanes)[strategy.job-index] }}", queue: max }
     strategy:
       fail-fast: false
       max-parallel: 8
