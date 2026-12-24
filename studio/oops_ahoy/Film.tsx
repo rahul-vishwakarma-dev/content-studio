@@ -24,6 +24,7 @@ const sized = (ch: THREE.Object3D): Joints => {
   const o = new THREE.Vector3(...(q.pivot as [number, number, number]));
   return Object.fromEntries(Object.entries(j).map(([k, v]) => [k, v instanceof THREE.Vector3 && !k.endsWith("Axis") ? v.clone().sub(o).multiplyScalar(q.k).add(o) : v])) as unknown as Joints;
 };
+const GLOW = ["xmastree", "aurora", "stars", "zap", "flames", "trashfire", "sunflare", "hairfire", "halo", "notes", "earth"];   // they shine: the night does not make them dark
 const GLASSES = ["specs", "shades", "velvetmask", "ironmask", "maxmask"];   // worn on the face, in front of the nose
 export const C = compile(FILM as FilmData, TIME as unknown as Timeline);
 if (C.errors.length) throw new Error(C.errors.join("\n"));
@@ -62,7 +63,7 @@ const Inner: React.FC<{ F: number }> = ({ F }) => {
   const env: Env = { cam: [c.x, c.y, c.z], light: [k.x, k.y, k.z], shadow: e.character.shadow, shadowStrength: e.character.shadowStrength, shadowLength: e.character.shadowLength };
   useLayoutEffect(() => {
     if (!ready) return;
-    const tint = new THREE.Color("#ffffff").lerp(new THREE.Color("#a9b6d6"), e.night); Object.values(MATS).forEach((m) => m.color.copy(tint));
+    const tint = new THREE.Color("#ffffff").lerp(new THREE.Color("#a9b6d6"), e.night); Object.entries(MATS).forEach(([n, m]) => m.color.set("#ffffff").lerp(tint, GLOW.includes(n) ? 0.25 : 1));
     const all: THREE.Object3D[] = [], cs: THREE.Object3D[] = [], own: THREE.Object3D[] = [], put = (o: THREE.Object3D, p: THREE.Vector3 | [number, number, number], to?: THREE.Object3D) => { if (Array.isArray(p)) o.position.set(...p); else o.position.copy(p); (to ?? { add: (x: THREE.Object3D) => all.push(x) }).add(o); return o; };
     if (shot.bg && shot.place === "ship") { const far = shot.bg === "harbour" ? 3 : 2; put(card(shot.bg, far), [m2D(-34), m2D(-0.6), 0]); }
     for (const { id, st } of live) {
