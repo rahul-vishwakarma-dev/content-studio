@@ -1,0 +1,32 @@
+{
+  "id": "oa_whistle",
+  "channel": "Oops Ahoy (sample, not for posting)",
+  "title": "Never Whistle On A Ship",
+  "lines": [
+    {"who": "narrator", "text": "He whistled on a ship, and his captain froze."},
+    {"who": "narrator", "text": "You see, sailors believed a whistle could wake the wind."},
+    {"who": "narrator", "text": "But this ship hadn't moved in three days."},
+    {"who": "narrator", "text": "So the captain leans in."},
+    {"who": "captain", "text": "Do it again!"},
+    {"who": "narrator", "text": "He whistles, and one tiny breeze tickles the captain's hat."},
+    {"who": "captain", "text": "Pathetic! Watch me!"},
+    {"who": "narrator", "text": "The captain takes the biggest breath of his life, and blows!"},
+    {"who": "narrator", "text": "Nothing."},
+    {"who": "narrator", "text": "Then the sky goes black."},
+    {"who": "narrator", "text": "The wind takes his hat, then his dignity, then the whole captain!"},
+    {"who": "narrator", "text": "But sailors did make one exception: the cook."},
+    {"who": "narrator", "text": "Because if he was whistling, he wasn't eating your dinner."},
+    {"who": "narrator", "text": "So... why did he stop?"}
+  ],
+  "voice": {
+    "engine": "kokoro",
+    "narrator": "am_fenrir",
+    "captain": "bm_fable",
+    "speed": {"narrator": 1.08, "captain": 1.0}
+  },
+  "facts": [
+    {"claim": "Whistling on a ship was believed to raise the wind, or a storm", "source": "https://nmmc.co.uk/?p=12754 ; https://www.sea.museum/learn/school-excursions/teacher-resources/hmb-endeavour/life-aboard-ship/a-seafarers-superstitions"},
+    {"claim": "The cook was the exception: while he whistled he was not eating the food", "source": "https://en.wikipedia.org/wiki/Sailors%27_superstitions ; https://dailyastorian.com/?p=10434 ; https://lookoutnewspaper.com/?p=30859"},
+    {"claim": "The captain, the sailor and the three days without wind are an invented story", "source": "fiction"}
+  ]
+}

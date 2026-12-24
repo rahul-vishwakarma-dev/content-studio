@@ -1,6 +1,6 @@
 name: Cartoon kit · film (never posts)
 # Makes a film from productions/<film>/ with the cartoon-shorts-kit skill (.claude/skills/cartoon-shorts-kit) and commits the result to the branch.
-# productions/<film>/render.json says what to do:  {"mode": "voice"}  |  {"mode": "stills", "frames": [0, 60], "scale": 0.5}  |  {"mode": "film", "chunks": 14}
+# productions/<film>/render.json says what to do:  {"mode": "voice"}  |  {"mode": "kokoro"} (free English voice)  |  {"mode": "stills", "frames": [0, 60], "scale": 0.5}  |  {"mode": "film", "chunks": 14}
 #   |  {"mode": "art", "art": ["Banner", "Icon"]}   full-size PNG of each named composition (channel art)
 #   |  {"mode": "join", "run": 123}   joins the frames of an earlier film run again (new sound, no new render; frames are kept 2 days)
 # Started by pushing a change of render.json to a claude/ branch, or by hand.
@@ -46,6 +46,26 @@ jobs:
           mkdir -p "productions/$FILM/voice"; cp voice_log.txt "productions/$FILM/voice/last_run_log.txt"
           git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
           git add "productions/$FILM/voice" && git commit -qm "Cartoon kit: voice for $FILM" && git push -q origin "HEAD:${{ github.ref_name }}"
+  kokoro:   # free English voice (Kokoro-82M), no key and no credits
+    needs: plan
+    if: needs.plan.outputs.mode == 'kokoro'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: write }
+    env: { FILM: "${{ needs.plan.outputs.film }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          command -v ffmpeg && command -v espeak-ng || (sudo apt-get update -q && sudo apt-get install -yq espeak-ng ffmpeg)
+          # torch is pinned: newer versions dropped torch.jit.script, which the English word reader needs
+          pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4" soundfile librosa faster-whisper
+      - run: python studio/cartoon_kit/kokoro_voice.py "productions/$FILM"
+      - run: |
+          git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "productions/$FILM/voice" && git commit -qm "Cartoon kit: Kokoro voice for $FILM" && git push -q origin "HEAD:${{ github.ref_name }}"
   render:
     needs: plan
     if: needs.plan.outputs.mode == 'stills' || needs.plan.outputs.mode == 'film' || needs.plan.outputs.mode == 'art'

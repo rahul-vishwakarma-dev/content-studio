@@ -4,7 +4,7 @@
 set -euo pipefail
 FILM=$1; CHUNK=$2; mkdir -p "$3"; OUT=$(realpath "$3"); ROOT=$PWD; W=$(mktemp -d); J="$ROOT/productions/$FILM/render.json"
 cp -r .claude/skills/cartoon-shorts-kit/. "$W"; mkdir -p "$W/shorts"; cp -r "productions/$FILM" "$W/shorts/$FILM"
-cd "$W"; npm ci --ignore-scripts --no-audit --no-fund; npm run -s fetch-assets; mkdir -p public/fonts; cp "$ROOT"/fonts/NotoSerifDevanagari-Variable.ttf public/fonts/
+cd "$W"; npm ci --ignore-scripts --no-audit --no-fund; npm run -s fetch-assets; mkdir -p public/fonts; cp "$ROOT"/fonts/{NotoSerifDevanagari,Montserrat}-Variable.ttf public/fonts/
 [ ! -f "shorts/$FILM/checks.ts" ] || npx esbuild "shorts/$FILM/checks.ts" --bundle --platform=node --outfile=out/checks.cjs --log-level=error; [ ! -f out/checks.cjs ] || node out/checks.cjs || true
 npx remotion browser ensure
 S=$(jq -r '.scale // 1' "$J"); G0="--gl=swangle --timeout=240000 --scale=$S --log=error"; GL="$G0 --image-format=jpeg"
