@@ -2,6 +2,6 @@
 Current balance: 0.00 compute units
 Usage rate: 0.00/hr
 Active assignments: 0
-[colab] no T4: [colab] Creating session 'gh-51614418230'...
+[colab] no T4: [colab] Creating session 'gh-51615617778'...
 [colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
 Colab gave none of the requested GPUs: T4
