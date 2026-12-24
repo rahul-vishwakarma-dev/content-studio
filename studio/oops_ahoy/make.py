@@ -58,7 +58,12 @@ def film(i, out):
     json.dump({"id": i, "lines": [{"who": l["who"], "text": l["text"]} for l in s["lines"]], "voice": {**{w: VOICES[w] for w in who}, "speed": {w: SPEED.get(w, 1.02) for w in who}, "names": NAMES}}, open(f"{out}/episode.json", "w"), ensure_ascii=False, indent=1)
 
 
+# Rahul, 24 Dec 2026: the history films (channels/oops_ahoy/history) have both slots for 30 days; these 60 go on after them.
+RESUME, MAKE_FROM = dt.datetime(2027, 1, 26, tzinfo=dt.timezone.utc), dt.datetime(2027, 1, 20, tzinfo=dt.timezone.utc)
+
+
 def waiting():
+    if dt.datetime.now(dt.timezone.utc) < MAKE_FROM: return ""
     sys.path.insert(0, ROOT); from studio import stock
     if not stock.can_read(): raise SystemExit("no R2_PUBLIC_BASE: cannot see the bucket")
     posted = json.load(open(os.path.join(ROOT, "channels/oops_ahoy/posted.json"), encoding="utf-8"))
@@ -70,7 +75,7 @@ SLOTS = (1, 19)   # UTC: evening in New York, evening in London (research of 24 
 
 def queue(i):
     p = os.path.join(ROOT, "channels/oops_ahoy/films.json"); films = json.load(open(p, encoding="utf-8")); utc = dt.timezone.utc
-    t = max([dt.datetime.now(utc) + dt.timedelta(hours=6)] + [dt.datetime.fromisoformat(f["publish_at"].replace("Z", "+00:00")) for f in films.values()])
+    t = max([RESUME, dt.datetime.now(utc) + dt.timedelta(hours=6)] + [dt.datetime.fromisoformat(f["publish_at"].replace("Z", "+00:00")) for n, f in films.items() if not n.startswith("hk_")])
     s = stories()[i]
     if i not in films:
         t = min(x for d in (0, 1, 2) for h in SLOTS if (x := t.replace(hour=h, minute=0, second=0, microsecond=0) + dt.timedelta(days=d)) > t)
