@@ -168,9 +168,9 @@ music: curious
 thumb: विक्रम भी चुप! @ 0.7
 n | इस पहेली का जवाब, राजा विक्रम के पास भी नहीं था! | set shamshan:night; cam duo; vikram KING nervous sweat; betaal BACK ride grin look=cam; + qm x=.62 y=1.95 z=.1 s=.6 pop@2; betaal@7 laugh; vikram@8 terror
 betaal | सुन विक्रम! बाप और बेटे को जंगल में, दो औरतों के पैरों के निशान मिले। | cam close:betaal; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@7 suspicious
-beta | छोटे पैर वाली मेरी, और बड़े पैर वाली आपकी! | set forest:day; cam two; baap R content hipsHands; beta L happy point; + pairchhota x=-.18 y=.05 z=.55 s=1 pop@0; + pairbada x=.2 y=.05 z=.55 s=1 pop@4; baap@6 happy
+beta | छोटे पैर वाली मेरी, और बड़े पैर वाली आपकी! | set forest:day; cam two; baap R content hipsHands; beta L happy point; + pairchhota x=-.18 y=.14 z=.55 s=1 pop@0; + pairbada x=.2 y=.24 z=.55 s=1 pop@4; baap@6 happy
 n | दोनों ने वचन दे दिया। पर सामने मिलीं, एक रानी और उसकी जवान बेटी! | cam all; baap -.95,0 happy; beta -.5,-.35 happy; rani .4,.05 surprised; beti .9,0 surprised; baap@6 shock; beta@6 shock
-n | और छोटे पैर, माँ के थे! | cam two; rani L content relaxed; beti R content relaxed; + pairchhota x=-.5 y=.05 z=.5 s=1 pop@2; + pairbada x=.5 y=.05 z=.5 s=1 pop@2; rani@3 shock; beti@3 shock; ! boing@3
+n | और छोटे पैर, माँ के थे! | cam two; rani L content relaxed; beti R content relaxed; + pairchhota x=-.5 y=.14 z=.5 s=1 pop@2; + pairbada x=.5 y=.24 z=.5 s=1 pop@2; rani@3 shock; beti@3 shock; ! boing@3
 n | तो बेटे की शादी माँ से हुई, और बाप की शादी बेटी से! | set gaon:day; cam all; beta -.95,0 nervous; rani -.42,0 nervous; baap .42,0 nervous; beti .95,0 nervous; + heart x=-.68 y=1.9 z=.1 s=.8 pop@5; + heart x=.68 y=1.9 z=.1 s=.8 pop@-2
 betaal | अब बता, उनके बच्चे आपस में क्या लगेंगे? | set shamshan:night; cam duo; vikram KING surprised; betaal BACK ride mean look=R; betaal@4 grin look=cam; vikram@6 terror sweat
 n | विक्रम ने बहुत सोचा। पर इस बार, वो चुपचाप चलता रहा। | cam mid:vikram; vikram C nervous think; + qm x=.42 y=1.75 z=.2 s=.6 pop@3; vikram@6 deadpan relaxed calm look=cam
