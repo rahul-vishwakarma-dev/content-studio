@@ -1,0 +1,33 @@
+# People of the Vikram and Betaal series: name | voice | costume. voice = a Viraj version (studio/history/viraj_voice.py) + pitch in semitones [+ ghost]. builtin = drawn in people_cast.cpp.
+vikram | energetic 0 | builtin
+betaal | expressive 3 ghost | builtin
+monk | devotional -2.5 | builtin
+villager | suspense 0 | builtin
+# suitors and brothers: dhoti, shawl, beads
+yuva1 | suspense 0 | skin #c98a5a; body 54 58 60 184 #c98a5a; bare #c98a5a; kilt #f7f1e4 #c8322c; sash #e8862e; beads #7a4a2a #5a3420 #b5392c; hair short #241c22
+yuva2 | suspense 0 | skin #d99e6c; body 52 57 60 186 #d99e6c; bare #d99e6c; kilt #f3e2a8 #2f7f55; sash #2f7f55; hair curls #2b2024; moustache #2b2024
+yuva3 | suspense 0 | skin #b97c50; body 56 60 61 186 #b97c50; bare #b97c50; kilt #f7f1e4 #2460b8; sash #2460b8; hair topknot #241c22; beard #241c22
+yuva4 | suspense 0 | skin #cf9462; body 53 57 60 182 #cf9462; bare #cf9462; kilt #f7e6c8 #8a2a5a; sash #8a2a5a; beads #f4efe4 #f4efe4 #c8322c; hair quiff #2b2024
+sadhuyuva | suspense 0 | skin #b97c50; body 54 60 66 190 #e8862e; robe #e8862e #b5591c #f3ead6; beads #7a4a2a #5a3420 #b5392c; hair topknot #241c22; beard #241c22
+# women: sari and veil
+mandaravati | suspense 0 | skin #e0ab7a; body 47 52 68 202 #d8324a; gown #d8324a #f2bd3a #f7d98a; sash #f2bd3a; hair long #241c22; hat diadem #f2bd3a #c8322c; liner; earrings; cheeks
+dhanavati | suspense 0 | skin #d99e6c; body 48 53 68 202 #2f8f7a; gown #2f8f7a #f2bd3a #f7e6c8; sash #f2bd3a; hair bun #241c22; hat veil #2f8f7a #f2bd3a; liner; earrings
+somaprabha | suspense 0 | skin #e6b88e; body 47 52 70 204 #c8324a; gown #c8324a #f2bd3a #f7d98a; sash #f2bd3a; hair long #2b2024; hat veil #c8324a #f2bd3a; liner; earrings; cheeks
+madansena | suspense 0 | skin #e0ab7a; body 47 52 70 204 #8a2a7a; gown #8a2a7a #f2bd3a #f7d98a; sash #f2bd3a; beads #f2bd3a #fff0c0 #c8322c; hair long #241c22; hat diadem #f2bd3a #2fae7a; liner; earrings; cheeks
+grihini | suspense 0 | skin #cf9462; body 50 56 70 200 #d98a2a; gown #d98a2a #8a2a24 #f7e6c8; sash #8a2a24; hair bun #241c22; hat veil #d98a2a #8a2a24; earrings
+rani | suspense 0 | skin #e6b88e; body 48 53 70 204 #2f5fa8; gown #2f5fa8 #f2bd3a #f7e6c8; sash #f2bd3a; beads #f4efe4 #f4efe4 #c8322c; hair bun #2b2024; hat diadem #f2bd3a #c8322c; liner; earrings
+beti | suspense 0 | skin #d99e6c; body 49 54 72 212 #d86a2a; gown #d86a2a #f2bd3a #f7e6c8; sash #f7e6c8; hair long #3a2820; hat diadem #f2bd3a #2fae7a; liner; earrings; h 1.04
+sundari | suspense 0 | skin #e6b88e; body 47 52 70 204 #e0567a; gown #e0567a #f2bd3a #f7e6c8; sash #f7d98a; hair long #241c22; hat comb #f2bd3a #ffffff; liner; earrings; cheeks
+# men
+chor | suspense 0 | skin #a8703f; body 58 62 62 186 #3a3040; tunic #3a3040 #241c22; belt #6b4a36 #b98f5e; hair wild #1c1418; hat band #b5392c #b5392c; moustache #1c1418; scar
+raja | suspense 0 | skin #d99e6c; body 58 66 74 196 #2f7f55; robe #2f7f55 #f2bd3a #f7e6c8; obi #f2bd3a #c8322c; beads #f4efe4 #f4efe4 #c8322c; hat turban #f7e6c8 #c8322c; moustache #2b2024
+rajputra | suspense 0 | skin #d99e6c; body 55 61 68 192 #e0a92a; robe #e0a92a #b5392c #f7f1e4; obi #b5392c #f2bd3a; hat crown; hair short #241c22; moustache #241c22
+seth | suspense 0 | skin #d99e6c; body 57 66 72 192 #6a3a7a; robe #6a3a7a #f2bd3a #f3ead6; obi #f2bd3a #c8322c; hat turban #f2bd3a #6a3a7a; moustache #2b2024
+dharmadatta | suspense 0 | skin #e0ab7a; body 53 58 64 190 #2f6fae; robe #2f6fae #f7e6c8 #f7e6c8; obi #f7e6c8 #c8322c; hat turban #c8322c #2f6fae; hair short #241c22
+gyani | suspense 0 | skin #d99e6c; body 53 59 66 192 #f3ead6; robe #f3ead6 #e8862e #f3ead6; beads #7a4a2a #5a3420 #b5392c; hair topknot #6a6a74; beard #6a6a74 1.2
+jadugar | suspense 0 | skin #cf9462; body 55 61 68 192 #3a3a9a; robe #3a3a9a #f2bd3a #8ad0f0; obi #f2bd3a #8ad0f0; hat turban #3a3a9a #f2bd3a; beard #241c22
+yoddha | suspense 0 | skin #b97c50; body 62 64 63 190 #b97c50; muscle #d9a63a #fff0c0 #b5392c; cape #b5392c #e8b23c; hair short #1c1418; hat band #f2bd3a #c8322c; moustache #1c1418; scar
+rakshas | suspense 0 | skin #6a9a5a; body 74 80 78 200 #6a9a5a; bare #6a9a5a; kilt #7a2a24 #e8b23c; beads #efe6ce #efe6ce #efe6ce; brow #1c1418; hair wild #1c1418; beard #1c1418; earrings; eyes 1.2; h 1.22
+baap | suspense 0 | skin #a8703f; body 60 66 68 190 #7a5236; tunic #7a5236 #e8b23c; belt #3a2820 #e8b23c; fur #6b4a30; hat turban #b5392c #e8b23c; moustache #6a6a74; beard #6a6a74
+beta | suspense 0 | skin #b97c50; body 55 59 61 186 #4a7a4a; tunic #4a7a4a #e8b23c; belt #3a2820 #e8b23c; hair curls #1c1418; hat band #e8b23c #c8322c
+harisvami | suspense 0 | skin #cf9462; body 50 55 59 184 #cf9462; bare #cf9462; kilt #e9dcc0 #b98f5e; sash #e9dcc0; hair short #241c22; beard #241c22

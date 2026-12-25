@@ -78,6 +78,11 @@ def key_of(*parts):
     return h.hexdigest()[:16]
 
 
+def film_key(ep_id):
+    """Key of a film made by its own workflow and never rendered again at posting time (Katha Kosh episodes with "film": true)."""
+    return key_of({"film": ep_id}, "1")
+
+
 def tree_key(root, paths):
     """Hash of the files under `paths` (relative to root): changes when the render code changes."""
     h = hashlib.sha256()

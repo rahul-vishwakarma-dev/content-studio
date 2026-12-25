@@ -1,0 +1,199 @@
+# विक्रम और बेताल: 10 parts for the Katha Kosh 7 PM slot. Format: studio/history/compile.py; people: cast.lst; pictures: studio/history/pictures_betaal.mjs.
+# Every story was checked against Somadeva's Kathasaritsagara (Tawney's translation); src names the chapter. KING / BACK = the king with Betaal on his back.
+
+== vb_01_shuruaat | मुर्दा बोला, और राजा फँस गया!
+why: How it all began: a monk gives King Vikram a fruit every day, a jewel hides in each, and one midnight favour ties him to Betaal.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc118775.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #bhootkikahani
+music: mystery
+thumb: मुर्दा हँस पड़ा! @ 0.5
+n | इस राजा ने एक शब्द बोला, और मुर्दा उड़ गया! | set shamshan:night; cam duo; vikram KING stern look=cam; betaal BACK ride asleep; betaal@4 grin look=cam; vikram@5 shock; betaal@8 laugh armsUp flyaway; ! flyoff@8; ! boing@5
+n | दस साल तक, एक साधु रोज़ राजा विक्रम को एक फल देता रहा। | set mahal:day; cam two; vikram L content hipsHands; monk R content relaxed l=phal; monk@4 happy; vikram@9 surprised
+n | एक दिन फल टूटा, और अंदर से निकला अनमोल रत्न! | cam mid:vikram; vikram C surprised relaxed; + phalkhula x=.42 y=1.0 z=.3 s=1 pop@2; vikram@7 shock jump; + ratna x=.42 y=1.45 z=.35 s=1 pop@7; ! star@7 x=.5 y=1.7 z=.6
+vikram | साधु महाराज, आखिर आप चाहते क्या हैं? | cam two; vikram L suspicious point; monk R smug relaxed
+monk | श्मशान के पेड़ पर एक मुर्दा लटका है। मुझे वो ला दो! | cam close:monk; monk C mean think look=cam; monk@8 grin point; ! dark@4
+n | आधी रात, विक्रम अकेला श्मशान पहुँचा। | set shamtree:night; cam tree; vikram .12,.25 nervous relaxed r=sword; betaal KNOT hang asleep; vikram@4 stern
+n | उसने रस्सी काटी, और मुर्दा धड़ाम से गिरा। | vikram@0 angry; vikram@2 armsUp r=sword; ! flash@2; betaal@5 fall; ! shake@6; ! thud@6; vikram@6 spot relaxed
+betaal | हा हा हा हा! | cam duo; vikram KING shock look=L; betaal BACK ride laugh look=cam; vikram@1 startle; gap .5
+n | मुर्दा हँस रहा था! उसके अंदर बेताल था। | betaal@0 grin; vikram@2 nervous sweat; betaal@5 mean tilt=8
+vikram | हँसता क्यों है? चल मेरे साथ! | vikram@0 angry; betaal@0 surprised; betaal@3 smug
+betaal | तू बोला, और मैं चला! | cam duo+fast; vikram KING angry; betaal BACK ride laugh look=cam; betaal@3 armsUp; betaal@-1 flyaway; vikram@-1 shock; ! flyoff@-1; gap .35
+n | बेताल फिर पेड़ पर जा लटका। | set shamtree:night; cam tree; vikram .12,.25 shock seesIt; betaal KNOT hang grin; vikram@3 tired slump; gap .6
+n | विक्रम ने उसे फिर उतारा, पीठ पर लादा, और इस बार चुप रहा। | set shamshan:night; cam duo; vikram KING stern look=cam; betaal BACK ride smug; betaal@8 suspicious
+betaal | रास्ता लंबा है राजा, एक कहानी सुन। पर मुँह खोला, तो मैं उड़ जाऊँगा! | cam close:betaal; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@8 mean; betaal@-2 laugh armsUp
+n | एक लड़की, तीन दूल्हे, और एक चिता। ये पहेली अगले भाग में। फॉलो करो! | cam all; vikram -.1,0 suspicious; betaal -.64,-.16 ride grin look=cam; + teennishaan x=.62 y=1.5 z=.2 s=1 pop@3; + bonfire x=.72 y=0 z=-.3 s=.9 pop@6; vikram@8 spot; betaal@-2 laugh wave
+
+== vb_02_teen_dulhe | राख से ज़िंदा हुई, तो तीनों बोले: ये मेरी पत्नी है!
+why: Three young men love Mandaravati. She dies, one brings her back, and Betaal asks whose wife she is.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc118777.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #paheli
+music: mystery
+thumb: राख से ज़िंदा हुई! @ 0.5
+n | लड़की मर गई, फिर भी तीनों उससे शादी करने पर अड़े थे! | set shamshan:night; cam all; yuva1 LL sad stand; yuva2 C angry stand; yuva3 RR stern stand; + raakh x=0 y=0 z=.4 s=1.1; yuva1@5 angry point; yuva3@6 angry point; yuva2@8 angry armsUp; ! shake@9
+betaal | सुन विक्रम! मंदारवती से तीन युवक प्रेम करते थे। | cam duo; vikram KING stern look=cam; betaal BACK ride grin; betaal@2 smug look=cam
+n | अचानक तेज़ बुखार आया, और मंदारवती चल बसी। | set gaon:dusk; cam two; mandaravati C tired slump sweat; mandaravati@5 vanish; + raakh x=0 y=0 z=.2 s=1 pop@5; ! poof@5 x=0 y=.6; ! dark@5
+n | पहला युवक, उसकी राख के पास ही सोने लगा। | set shamshan:night; cam two; yuva1 .1,.1 asleep lie; + raakh x=-.62 y=0 z=.2 s=1
+n | दूसरा उसकी अस्थियाँ लेकर गंगा चला गया। | set nadi:dawn; cam two; yuva2 C sad relaxed l=asthi; yuva2@4 content
+n | तीसरा साधु बन गया, और ज़िंदा करने का मंत्र ले आया। | set gaon:day; cam mid:sadhuyuva; sadhuyuva C content relaxed; sadhuyuva@5 grin; + mantra x=.44 y=1.1 z=.3 s=1.1 pop@6; ! star@6 x=.5 y=1.4 z=.6
+n | मंत्र पढ़ा, और मंदारवती राख से उठ खड़ी हुई! | set shamshan:night; cam two; sadhuyuva L stern armsUp; mandaravati .45,0 happy armsUp; mandaravati@0 vanish; + raakh x=.45 y=0 z=.3 s=1; mandaravati@5 appear; ! poof@5 x=.45 y=.8; ! flash@5; sadhuyuva@6 shock; ! spark@5
+n | अब तीनों बोले, ये मेरी पत्नी है! | cam all; yuva1 LL angry point; yuva2 -.45,-.3 angry point; mandaravati .1,.1 shock; sadhuyuva .85,0 angry point; mandaravati@4 nervous sweat
+betaal | बता विक्रम, पति कौन? जानकर भी चुप रहा, तो तेरा सिर फट जाएगा! | cam duo; vikram KING nervous sweat; betaal BACK ride mean look=R; betaal@4 grin look=cam; betaal@-3 laugh; vikram@-3 terror; ! bang@-2; ! shake@-2
+vikram | जिसने जीवन दिया, वो पिता समान। जो अस्थियाँ ले गया, वो बेटे समान। | cam close:vikram; vikram C stern point look=cam; vikram@6 think
+vikram | पति वही, जो उसकी राख के पास सोया। | vikram@0 content look=cam; + heartbig x=.42 y=1.75 z=.2 s=.5 pop@1
+betaal | सही जवाब! पर तू बोला, और मैं चला! | cam duo+fast; vikram KING content; betaal BACK ride happy look=cam; vikram@3 shock; betaal@4 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
+n | अगले भाग में, कुएँ से निकले तीन हाथ! फॉलो करो, अगला भाग कल! | set nadi:night; cam all; vikram -.6,0 suspicious look=R; + kuan x=.35 y=0 z=.1 s=.95; + haathchor x=.35 y=.85 z=-.02 s=.8 rise@4; vikram@5 shock jump; gap .5
+
+== vb_03_teen_haath | कुएँ से निकले तीन हाथ, असली पिता कौन?
+why: At Gaya a king offers rice to his father, and three hands rise from the well. Whose son is he?
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc143116.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #paheli
+music: mystery
+thumb: कुएँ से तीन हाथ! @ 0.6
+n | राजा ने कुएँ में पिंड बढ़ाया, और बाहर निकले तीन हाथ! | set nadi:dusk; cam all; rajputra -.75,0 content relaxed r=pind; + kuan x=.4 y=0 z=.0 s=1; + haathchor x=.02 y=.85 z=-.1 s=.75 rise@7; + haathyuva x=.4 y=.9 z=-.12 s=.75 rise@8; + haathraja x=.78 y=.85 z=-.1 s=.75 rise@9; rajputra@7 shock jump; ! dark@7
+betaal | सुन विक्रम! एक मरते हुए चोर ने धनवती से शादी की। | set shamshan:night; cam duo; vikram KING stern look=cam; betaal BACK ride grin look=cam; betaal@4 suspicious
+n | चोर बोला, मेरा सारा सोना ले लो, बस मेरे नाम का एक बेटा हो। | cam two; chor L sad slump; dhanavati R sad relaxed; + goldcoinpile x=0 y=0 z=.45 s=1 pop@4; chor@7 tired; dhanavati@8 surprised
+n | चोर मर गया। फिर पाँच सौ मोहरें लेकर, एक युवक उस बेटे का पिता बना। | set gaon:day; cam two; dhanavati L content relaxed; yuva4 R grin relaxed; + goldcoinpile x=.85 y=0 z=.35 s=.7 pop@5; + tokri x=0 y=0 z=.35 s=.9 pop@-2; dhanavati@-2 happy; yuva4@-1 >offR
+n | पर धनवती ने बच्चे को, सोने के साथ राजमहल के दरवाज़े पर छोड़ दिया। | set mahal:night; cam two; dhanavati L sad relaxed; + tokri x=.2 y=0 z=.35 s=1; + goldcoinpile x=.72 y=0 z=.3 s=.7; dhanavati@8 >offL
+n | राजा ने उसे पाला, और एक दिन वो खुद राजा बना। | set mahal:day; cam two; raja L happy hipsHands; rajputra R happy stand; raja@4 content point; rajputra@7 happy armsUp; ! ding@7
+n | अब पिता के लिए पिंड बढ़ा, और तीन हाथ निकले। चोर, युवक, और राजा! | set nadi:dusk; cam all; rajputra -.8,0 shock; + kuan x=.35 y=0 z=.0 s=1; + haathchor x=-.05 y=.85 z=-.1 s=.75 rise@9; + haathyuva x=.35 y=.9 z=-.12 s=.75 rise@10; + haathraja x=.75 y=.85 z=-.1 s=.75 rise@12; rajputra@9 nervous sweat
+betaal | बोल विक्रम, पिंड किसके हाथ में जाए? | set shamshan:night; cam duo; vikram KING suspicious; betaal BACK ride mean look=R; betaal@3 grin look=cam
+vikram | चोर के! युवक ने पैसे लिए, और राजा को भी सोना मिला। | cam close:vikram; vikram C stern point look=cam; vikram@2 think
+vikram | पर बेटा माँगा चोर ने था, और सोना भी उसी का था। | vikram@0 content look=cam; + haathchor x=.42 y=1.0 z=.2 s=.55 rise@3
+betaal | वाह राजा! पर तू बोला, और मैं चला! | cam duo+fast; vikram KING content; betaal BACK ride happy look=cam; vikram@3 shock; betaal@4 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
+n | अगले भाग में, चार भाइयों ने मरा हुआ शेर ज़िंदा कर दिया। फॉलो करो! | set forest:dusk; cam all; yuva1 -.75,0 shock; yuva3 -.25,-.4 terror; + lion x=.6 y=0 z=.1 s=1.1 pop@7; yuva1@8 startle; ! growl@8; ! shake@8; gap .5
+
+== vb_04_sher | चार भाइयों ने मरा शेर ज़िंदा कर दिया!
+why: Four brothers, four magic skills and one bone in the forest. Betaal asks who is to blame for what comes next.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc143122.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #sherkikahani
+music: mystery
+thumb: मरा शेर ज़िंदा! @ 0.4
+n | चार भाइयों ने मरे शेर को ज़िंदा किया, और वही उनकी आखिरी गलती थी! | set forest:dusk; cam all; yuva4 -.75,0 grin armsUp; yuva2 -.25,-.45 happy; + lion x=.6 y=0 z=.1 s=1.1 pop@4; ! growl@5; yuva4@7 shock startle; yuva2@7 terror; ! shake@-2
+betaal | सुन विक्रम! चार गरीब भाई, अलग अलग जादू सीखकर लौटे। | set shamshan:night; cam duo; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@5 smug
+n | जंगल में उन्हें एक हड्डी मिली। | set forest:day; cam all; yuva1 -.85,0 notice point; yuva2 -.35,-.4 surprised; yuva3 .35,-.4 surprised; yuva4 .85,0 content; + haddi x=0 y=.18 z=.4 s=1 pop@3
+n | पहले ने उस पर माँस चढ़ाया। दूसरे ने खाल और बाल। | cam two; yuva1 L stern armsUp; yuva2 R content relaxed; + sherdhaancha x=0 y=0 z=.35 s=.95 pop@3; ! poof@3 x=0 y=.5; yuva2@6 grin armsUp; yuva1@6 smug hipsHands; ! spark@7
+n | तीसरे ने पूरे अंग बना दिए। सामने खड़ा था, एक बेजान शेर! | cam two; yuva3 L stern armsUp; yuva4 R think surprised; + sherbejaan x=.05 y=0 z=.35 s=1 pop@3; ! poof@3 x=0 y=.6; yuva3@6 smug hipsHands; yuva4@8 grin
+yuva4 | अब मेरा कमाल देखो! | cam close:yuva4; yuva4 C smug point look=cam; yuva4@2 laugh armsUp
+n | और उसने शेर में जान डाल दी। | cam two; yuva4 L grin armsUp; + sherbejaan x=.45 y=0 z=.2 s=1 hide@4; + lion x=.45 y=0 z=.2 s=1.05 show@4; ! flash@4; ! poof@4 x=.45 y=.6; yuva4@5 shock
+n | शेर दहाड़ा, और चारों को खा गया। | cam all; yuva4 -.8,0 terror armsUp; yuva2 -.4,-.4 terror; + lion x=.5 y=0 z=.2 s=1.1 shake@1 grow@4; ! growl@1; ! shake@1; ! dark@4; yuva4@4 vanish; yuva2@5 vanish; ! munch@6
+betaal | बता, सबसे बड़ा दोषी कौन? | set shamshan:night; cam duo; vikram KING suspicious; betaal BACK ride mean look=R; betaal@3 grin look=cam
+vikram | चौथा! बाकी तीनों को पता नहीं था कि ये शेर है। | cam close:vikram; vikram C stern point look=cam; vikram@2 think
+vikram | चौथे ने शेर देखा, फिर भी दिखावे के लिए जान डाली। | vikram@0 stern look=cam; + sherbejaan x=.42 y=.55 z=.0 s=.6 pop@1
+betaal | सही! ज्ञान था, पर अक्ल नहीं। और तू बोला, तो मैं चला! | cam duo+fast; vikram KING content; betaal BACK ride happy look=cam; betaal@3 smug; vikram@6 shock; betaal@8 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
+n | अगले भाग में, सात गद्दों के नीचे एक बाल, और वो चीख पड़ा! फॉलो करो! | set mahal:night; cam all; villager -.7,0 deadpan; + gadda x=.35 y=0 z=.1 s=.95; + baal x=.35 y=1.6 z=.3 s=1 pop@7; villager@9 shock jump; ! boing@9; gap .5
+
+== vb_05_sabse_nazuk | सात गद्दों के नीचे एक बाल, और वो चीख पड़ा!
+why: Three brothers fight over who is the most delicate, and a king puts them to the test.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc118788.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #mazedarkahani
+music: comic
+thumb: एक बाल से दर्द! @ 0.8
+n | सात गद्दों के नीचे एक बाल था, और ये आदमी दर्द से चीख पड़ा! | set mahal:night; cam all; yuva3 -.55,0 tired slump; + gadda x=.4 y=0 z=-.1 s=.95; + baal x=.4 y=1.62 z=.3 s=1 pop@4; yuva3@9 terror armsUp jump; ! boing@10; ! shake@10
+betaal | सुन विक्रम! तीन भाई झगड़े, कि सबसे नाज़ुक कौन? | set shamshan:night; cam duo; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@5 laugh
+n | राजा ने परीक्षा ली। पहले के सामने शाही भात रखा। | set mahal:day; cam two; raja L content hipsHands; yuva1 R happy relaxed; + chawal x=0 y=.72 z=.4 s=.9 pop@6; + table x=0 y=0 z=.35 s=.75; yuva1@7 surprised
+yuva1 | इसमें से चिता की गंध आती है! | cam close:yuva1; yuva1 C wince relaxed look=cam; yuva1@2 terror armsUp; + skull x=.42 y=1.5 z=.2 s=.7 pop@2
+n | जाँच हुई। चावल सच में, श्मशान के पास उगा था! | set gaon:dusk; cam two; raja L shock seesIt; villager R nervous shrug; + chawal x=0 y=.95 z=.3 s=.7 pop@2; + skull x=.45 y=.0 z=.4 s=.9 drop@5
+n | दूसरे ने सुंदर युवती से मुँह फेर लिया। बोला, इसमें बकरी की गंध है! | set mahal:day; cam two; sundari L happy relaxed; yuva2 R content relaxed; yuva2@4 wince look=R; sundari@6 shock; + goat x=0 y=0 z=.45 s=.8 pop@9; yuva2@8 deadpan point look=L
+n | सच निकला। वो बचपन में, बकरी के दूध पर पली थी। | cam mid:raja; raja C surprised think; + goat x=.45 y=0 z=.3 s=.8; + jar x=-.42 y=.0 z=.4 s=.7 pop@6; raja@6 shock jump
+n | तीसरे की पीठ पर, एक बाल से लाल निशान पड़ गया! | set mahal:night; cam mid:yuva3; yuva3 C sad slump; + nishaan x=.02 y=.85 z=.35 s=.8 pop@6; yuva3@6 wince; + baal x=.42 y=1.5 z=.2 s=1 pop@3
+betaal | बोल राजा, सबसे नाज़ुक कौन? | set shamshan:night; cam duo; vikram KING suspicious; betaal BACK ride mean look=R; betaal@2 grin look=cam
+vikram | तीसरा! पहले दो, किसी से पूछकर भी बता सकते थे। | cam close:vikram; vikram C smug point look=cam; vikram@1 think
+vikram | पर शरीर पर पड़ा निशान, झूठ नहीं बोलता। | vikram@0 content look=cam; + nishaan x=.42 y=1.55 z=.2 s=.9 pop@3
+betaal | वाह राजा! पर तू बोला, और मैं चला! | cam duo+fast; vikram KING smug; betaal BACK ride happy look=cam; vikram@3 shock; betaal@4 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
+n | अगले भाग में, दुल्हन को राक्षस ले गया, और दूल्हे निकले तीन! फॉलो करो! | set vindhya:dusk; cam all; rakshas .3,-.1 laugh hipsHands; somaprabha -.6,.1 terror armsUp; rakshas@4 mean; ! growl@4; gap .5
+
+== vb_06_rakshas | दुल्हन एक, दूल्हे तीन, और एक राक्षस!
+why: A bride is stolen on her wedding day and three grooms save her together. Betaal asks who should marry her.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc118783.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #rakshas
+music: epic
+thumb: दुल्हन ले गया राक्षस! @ 5.8
+n | शादी के दिन दुल्हन गायब थी, और दूल्हे आ गए तीन! | set mahal:day; cam all; gyani LL shock; jadugar C shock; yoddha RR angry; gyani@7 suspicious; jadugar@7 suspicious; yoddha@7 suspicious; + qm x=0 y=2.1 z=.1 s=.7 pop@4
+betaal | सुन विक्रम! सोमप्रभा के घरवालों ने, गलती से तीन रिश्ते पक्के कर दिए। | set shamshan:night; cam duo; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@5 laugh; vikram@7 surprised
+n | एक ज्ञानी, एक जादूगर, और एक योद्धा। | set mahal:day; cam all; gyani LL content; jadugar C grin; yoddha RR smug r=sword; gyani@1 happy think; jadugar@3 laugh armsUp; yoddha@6 angry armsUp; ! ding@1; ! spark@3; ! bang@6
+n | ज्ञानी ने आँखें बंद कीं, और सब देख लिया। | cam mid:gyani; gyani C asleep think; gyani@5 shock jump look=cam
+gyani | उसे राक्षस धूम्रशिख, विंध्य के जंगल में ले गया है! | cam close:gyani; gyani C terror point look=cam
+n | जादूगर ने उड़ने वाला रथ निकाला, और सब वहाँ पहुँच गए। | set field:dusk; cam wide; jadugar L grin armsUp; yoddha R stern hipsHands; + rath x=0 y=.9 z=-1.2 s=.9 pop@4 bob; jadugar@4 laugh; ! flyoff@7
+n | योद्धा राक्षस से भिड़ गया, और तीर से उसे मार गिराया! | set vindhya:dusk; cam all; yoddha -.75,0 angry point; rakshas .5,-.1 mean armsUp; ! growl@1; + teer x=-.3 y=1.3 z=.3 s=.9 pop@6 outR@6; rakshas@7 shock; rakshas@8 fall; ! shake@9; yoddha@9 smug hipsHands
+n | दुल्हन बच गई। पर अब, तीनों दूल्हे लड़ने लगे! | cam all; gyani LL angry point; jadugar .5,-.35 angry point; yoddha RR angry point; somaprabha -.2,.15 happy; somaprabha@4 shock; ! shake@6
+betaal | बता विक्रम, सोमप्रभा किसकी? | set shamshan:night; cam duo; vikram KING suspicious; betaal BACK ride mean look=R; betaal@2 grin look=cam
+vikram | योद्धा की! ज्ञानी ने रास्ता बताया, जादूगर ने पहुँचाया। | cam close:vikram; vikram C stern point look=cam; vikram@2 think
+vikram | पर अपनी जान दाँव पर, सिर्फ योद्धा ने लगाई। | vikram@0 content look=cam; + sword x=.42 y=1.2 z=.2 s=.8 pop@3
+betaal | बिल्कुल सही! पर तू बोला, और मैं चला! | cam duo+fast; vikram KING content; betaal BACK ride happy look=cam; vikram@3 shock; betaal@4 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
+n | अगले भाग में, वो चोर, जो सबसे बड़ा दिलवाला निकला। फॉलो करो! | set gaon:night; cam two; chor C mean point look=cam; + gehne x=.6 y=1.0 z=.3 s=.9 pop@6; chor@7 happy; gap .5
+
+== vb_07_dilwala_chor | चोर ने गहनों से लदी दुल्हन को छोड़ दिया!
+why: A bride keeps a promise at midnight, and three men let her go. Betaal asks whose heart is the biggest.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc143099.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #chorkikahani
+music: curious
+thumb: चोर ने क्यों छोड़ा? @ 0.6
+n | गहनों से लदी दुल्हन, आधी रात को चोर से टकराई, और चोर ने छोड़ दिया! | set gaon:night; cam two; madansena L shock; chor R mean point; madansena@6 startle; + gehne x=0 y=1.15 z=.35 s=.8 pop@1; chor@-2 content shrug
+betaal | सुन विक्रम! मदनसेना ने शादी से पहले, धर्मदत्त को मिलने का वचन दिया था। | set shamshan:night; cam duo; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@7 suspicious
+n | शादी की रात, उसने पति को सब सच बता दिया। | set mahal:night; cam two; madansena L sad relaxed; seth R content relaxed; seth@6 shock
+seth | वचन दिया है, तो जाओ। | cam close:seth; seth C sad relaxed look=cam; seth@3 stern point
+n | रास्ते में चोर मिला। मदनसेना बोली, वचन निभाकर लौटूँगी, तब लूट लेना। | set gaon:night; cam two; chor R mean armsUp; madansena L nervous; madansena@6 stern point; chor@8 surprised think
+n | चोर ने जाने दिया। पर धर्मदत्त ने भी, उसे वापस लौटा दिया। | set mahal:night; cam two; madansena L nervous relaxed; dharmadatta R surprised; dharmadatta@6 nervous shrug; dharmadatta@8 sad point; madansena@9 surprised
+n | लौटते हुए चोर फिर मिला। सच सुनकर, उसने एक भी गहना नहीं छुआ! | set gaon:night; cam two; madansena L sad relaxed; chor R mean hipsHands; chor@5 surprised; chor@8 content shrug; + gehne x=0 y=1.15 z=.35 s=.8 pop@8; madansena@-2 happy armsUp; ! spark@-2
+betaal | तीनों ने उसे जाने दिया। सबसे बड़ा दिल किसका? | set shamshan:night; cam duo; vikram KING suspicious; betaal BACK ride mean look=R; betaal@5 grin look=cam
+vikram | चोर का! पति का मन टूट चुका था। धर्मदत्त, राजा के डर से हटा। | cam close:vikram; vikram C stern point look=cam; vikram@2 think
+vikram | पर चोर का तो काम ही लूटना था, फिर भी छोड़ दिया। | vikram@0 content look=cam; + heartbig x=.42 y=1.7 z=.2 s=.5 pop@8
+betaal | कमाल! पर तू बोला, और मैं चला! | cam duo+fast; vikram KING content; betaal BACK ride happy look=cam; vikram@2 shock; betaal@3 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
+n | अगले भाग में, एक कटोरी खीर, एक मौत, और कातिल कोई नहीं! फॉलो करो! | set gaon:day; cam two; harisvami C happy relaxed; + kheer x=.5 y=.85 z=.35 s=1 pop@5; harisvami@7 shock slump; ! dark@7; gap .5
+
+== vb_08_zehreeli_kheer | एक कटोरी खीर, एक मौत, कातिल कोई नहीं!
+why: A kite, a dead snake, a bowl of kheer and an innocent guest. Betaal asks who is guilty.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc143104.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #paheli
+music: mystery
+thumb: खीर में ज़हर! @ 4.5
+n | एक कटोरी खीर ने इसकी जान ले ली, पर कातिल कोई नहीं! | set gaon:day; cam two; harisvami L happy relaxed; + kheerzehar x=.4 y=.0 z=.4 s=1; harisvami@6 shock; harisvami@8 fall; ! thud@8; + qm x=.45 y=1.5 z=.2 s=.8 pop@-2
+betaal | सुन विक्रम! भूखा हरिस्वामी, एक घर पहुँचा। | set shamshan:night; cam duo; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@3 sad
+n | घर की मालकिन ने, उसे प्यार से खीर दी। | set gaon:day; cam two; grihini L happy relaxed r=kheer; harisvami R tired slump; harisvami@6 happy stand
+n | वो पेड़ के नीचे बैठा। ऊपर से एक चील, मरा हुआ साँप लेकर निकली। | set field:day; cam wide; harisvami -.4,.1 happy relaxed; + kheer x=.3 y=0 z=.45 s=1; + cheel x=.35 y=2.15 z=0 s=1.1 inR@6 bob; ! caw@8
+n | साँप के मुँह से ज़हर टपका, सीधे खीर में! | cam table; harisvami -.55,-.5 content relaxed; + kheer x=.1 y=.55 z=.2 s=1.1 hide@6; + zehar x=.1 y=1.35 z=.3 s=1 drop@4 hide@6; + kheerzehar x=.1 y=.55 z=.2 s=1.1 show@6; ! splash@6; harisvami@6 happy
+n | हरिस्वामी ने खीर खाई, और वहीं गिर पड़ा। | cam two; harisvami C happy relaxed l=kheerzehar; harisvami@3 shock; ! munch@2; harisvami@5 fall; ! thud@6
+n | पति ने पत्नी को हत्यारिन कहकर, घर से निकाल दिया। | set gaon:dusk; cam two; grihini L sad slump; villager R angry point; grihini@4 shock; grihini@7 >offL
+betaal | बोल विक्रम, दोषी कौन? चील, साँप, या वो औरत? | set shamshan:night; cam duo; vikram KING suspicious; betaal BACK ride mean look=R; betaal@4 grin look=cam
+vikram | कोई नहीं! साँप बेबस था, और चील अपना भोजन ले जा रही थी। | cam close:vikram; vikram C stern shrug look=cam; vikram@2 think
+vikram | दोषी वो है, जो बिना सोचे इल्ज़ाम लगाए! | vikram@0 stern point look=cam; ! ding@0
+betaal | क्या बात है! पर तू बोला, और मैं चला! | cam duo+fast; vikram KING content; betaal BACK ride happy look=cam; vikram@4 shock; betaal@5 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
+n | अगले भाग में वो पहेली, जिस पर विक्रम भी चुप रह गया! फॉलो करो! | cam all; vikram -.2,0 nervous think; + qm x=.6 y=1.4 z=.2 s=1 pop@4; vikram@7 terror sweat; gap .5
+
+== vb_09_vikram_chup | वो पहेली, जिस पर विक्रम भी चुप रह गया!
+why: A father, a son, a queen and her daughter, and footprints that fooled them. For once the king has no answer.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc143125.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #paheli
+music: curious
+thumb: विक्रम भी चुप! @ 0.7
+n | इस पहेली का जवाब, राजा विक्रम के पास भी नहीं था! | set shamshan:night; cam duo; vikram KING nervous sweat; betaal BACK ride grin look=cam; + qm x=.62 y=1.95 z=.1 s=.6 pop@2; betaal@7 laugh; vikram@8 terror
+betaal | सुन विक्रम! बाप और बेटे को जंगल में, दो औरतों के पैरों के निशान मिले। | cam close:betaal; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@7 suspicious
+beta | छोटे पैर वाली मेरी, और बड़े पैर वाली आपकी! | set forest:day; cam two; baap R content hipsHands; beta L happy point; + pairchhota x=-.18 y=.05 z=.55 s=1 pop@0; + pairbada x=.2 y=.05 z=.55 s=1 pop@4; baap@6 happy
+n | दोनों ने वचन दे दिया। पर सामने मिलीं, एक रानी और उसकी जवान बेटी! | cam all; baap -.95,0 happy; beta -.5,-.35 happy; rani .4,.05 surprised; beti .9,0 surprised; baap@6 shock; beta@6 shock
+n | और छोटे पैर, माँ के थे! | cam two; rani L content relaxed; beti R content relaxed; + pairchhota x=-.5 y=.05 z=.5 s=1 pop@2; + pairbada x=.5 y=.05 z=.5 s=1 pop@2; rani@3 shock; beti@3 shock; ! boing@3
+n | तो बेटे की शादी माँ से हुई, और बाप की शादी बेटी से! | set gaon:day; cam all; beta -.95,0 nervous; rani -.42,0 nervous; baap .42,0 nervous; beti .95,0 nervous; + heart x=-.68 y=1.9 z=.1 s=.8 pop@5; + heart x=.68 y=1.9 z=.1 s=.8 pop@-2
+betaal | अब बता, उनके बच्चे आपस में क्या लगेंगे? | set shamshan:night; cam duo; vikram KING surprised; betaal BACK ride mean look=R; betaal@4 grin look=cam; vikram@6 terror sweat
+n | विक्रम ने बहुत सोचा। पर इस बार, वो चुपचाप चलता रहा। | cam mid:vikram; vikram C nervous think; + qm x=.42 y=1.75 z=.2 s=.6 pop@3; vikram@6 deadpan relaxed calm look=cam
+betaal | शाबाश! तू नहीं बोला, तो मैं भी नहीं चला! | cam duo; vikram KING surprised; betaal BACK ride happy look=cam; betaal@5 laugh armsUp; vikram@6 content; gap .4
+betaal | अब सच सुन। वो साधु, तेरी बलि देना चाहता है! | cam close:betaal; vikram KING deadpan; betaal BACK ride stern look=cam; betaal@5 mean; vikram@5 shock; ! dark@5; ! shake@6
+betaal | वो कहे, सिर झुकाओ, तो कहना, पहले आप करके दिखाओ। | cam duo; vikram KING spot; betaal BACK ride smug look=R; betaal@6 grin; vikram@8 stern
+n | क्या विक्रम बच पाएगा? आखिरी भाग कल। फॉलो करो! | set chakra:night; cam all; monk .55,0 mean armsUp; vikram -.7,.1 stern relaxed; monk@3 grin; gap .5
+
+== vb_10_aakhri_chaal | साधु की आखिरी चाल, और विक्रम का जवाब!
+why: The last night: the monk asks the king to bow, and Vikram remembers what Betaal told him.
+src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc143127.html
+tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #finale
+music: epic
+thumb: साधु की आखिरी चाल! @ 0.6
+n | जिस साधु ने राजा को बुलाया था, वही उसकी बलि देने वाला था! | set chakra:night; cam all; monk .55,0 smug relaxed; vikram -.65,.1 deadpan; monk@7 mean armsUp; vikram@8 suspicious; ! dark@7; ! thunder@8
+n | विक्रम, मुर्दे को पीठ पर लादकर, आग के घेरे में पहुँचा। | cam all; vikram -.45,0 stern; betaal -.99,-.16 ride asleep; monk .7,-.1 grin; betaal@6 smug look=cam; betaal@8 asleep
+monk | शाबाश राजन! अब सिर झुकाकर, प्रणाम करो। | cam close:monk; monk C grin relaxed look=cam; monk@3 mean point
+n | विक्रम को, बेताल की बात याद आई। | cam close:vikram; vikram C suspicious think; vikram@3 spot; vikram@5 smug look=cam; ! ding@3
+vikram | मैं राजा हूँ, झुकना नहीं जानता। पहले, आप करके दिखाइए! | cam two; vikram L smug hipsHands; monk R surprised; vikram@6 content point; monk@6 suspicious
+n | साधु जैसे ही झुका, विक्रम की तलवार चल गई! | cam two; vikram L stern relaxed r=sword; monk R deadpan stand; monk@3 slump tilt=-14; vikram@4 angry armsUp r=longsword; ! flash@6; ! bang@6; monk@6 vanish; ! poof@6 x=.56 y=.8 s=1.3; ! shake@6
+n | साधु का खेल खत्म! और बेताल, खुशी से झूम उठा। | cam two; vikram L content hipsHands; betaal R float laugh armsUp; vikram@4 surprised; betaal@6 happy jump
+betaal | जो शक्ति साधु चाहता था, अब वो तेरी है। माँग, क्या चाहिए? | cam close:betaal; betaal C float content look=cam; betaal@5 grin point; ! spark@6
+vikram | बस इतना, कि ये कहानियाँ दुनिया हमेशा याद रखे। | cam close:vikram; vikram C content relaxed look=cam; vikram@4 happy; + mantra x=.42 y=1.6 z=.2 s=.9 pop@3; ! star@3 x=.5 y=1.8 z=.6
+betaal | तथास्तु! आज तू बोला, पर मैं नहीं चला! | set shamshan:dawn; cam two; vikram L surprised relaxed; betaal R float happy look=cam; betaal@4 laugh armsUp; vikram@6 laugh; gap .4
+n | और देखो, हज़ार साल बाद भी, हम वही कहानियाँ सुन रहे हैं! | cam two; vikram L happy hipsHands; betaal R float content; vikram@3 smug look=cam; betaal@6 grin look=cam
+betaal | मेरे पास अभी और भी पहेलियाँ हैं। सुननी हैं, तो फॉलो करो! | cam duo; vikram KING deadpan; betaal BACK ride grin look=cam; betaal@5 laugh; vikram@7 shock; betaal@-2 armsUp

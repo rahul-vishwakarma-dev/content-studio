@@ -7,23 +7,27 @@
 A story:
     == hk_x | Title            why: / src: / tags: / music: / thumb: BIG WORDS @ line.word (which moment)
     cast: name | voice | costume (people_history.inc)      or in cast.txt, for people of many films
+    Ids: hk_ = Oops Ahoy (English, free voice); vb_ = Vikram and Betaal on Katha Kosh (Hindi, Viraj, HK_STORIES=channels/katha_kosh/betaal, people in cast.lst, captions drawn as pictures).
     who | text | set jroom:day; cam two; musashi L smug point; musashi@3 jump shock; + scroll x=.4 y=1 pop@2; ! shake@-1; gap .4
 set PLACE:TIME and cam start a new shot. People named on that line are in it; when nobody is named, the ones before stay. @n = at the n-th word (0 first, -1 last)."""
 import datetime as dt, glob, json, os, re, struct, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); STORIES = os.environ.get("HK_STORIES") or os.path.join(ROOT, "channels/oops_ahoy/history")
 FACES = set("angry asleep cheerful content dazed deadpan glance grin happy laugh mean nervous nervousPeak notice panic relieved sad shock smug spot stern surprised suspicious talk terror tired wince wink".split())
 POSES = set("armsUp brace cling duck flyBack handOnHip hipsHands hug hugLow pockets point relaxed seesIt shrug sitFloor slideSit slump stand star stepIn strut think tuck wave wobbly".split())
-DOES = set("jump startle fall fallL lie lieL vanish appear float sweat shake calm rise".split())
-SLOT = {"L": (-.56, 0), "C": (0, 0), "R": (.56, 0), "LL": (-1.0, 0), "RR": (1.0, 0), "BL": (-.6, -1.1), "B": (0, -1.2), "BR": (.6, -1.1), "FL": (-.62, .45), "FR": (.62, .45), "offL": (-2.7, 0), "offR": (2.7, 0)}
-CAMS = {"wide": (1.5, 5.6, 1.75, 62, .16), "all": (1.45, 4.2, 1.34, 62, .14), "two": (1.4, 3.25, 1.27, 62, .12), "mid": (1.4, 2.55, 1.30, 61, .12), "close": (1.47, 1.85, 1.38, 60, .10), "low": (.45, 3.3, 1.5, 64, .12), "high": (3.3, 3.9, .75, 62, .12), "table": (1.75, 2.0, .95, 58, .08)}
-PLACES = set("crypt court giza desert nile etown etemple palace tomb cell rome forum rstreet villa arena rcamp steppe jcastle jroom jstreet shore deck greece castle village hall salon china snow field forest".split())
-TIMES = {"day", "dusk", "dawn", "night", "storm", "fire"}; INDOOR = {"crypt", "court", "tomb", "cell", "hall", "jroom", "villa", "salon", "etemple", "palace"}
+DOES = set("jump startle fall fallL lie lieL vanish appear float hang ride flyaway sweat shake calm rise".split())
+SLOT = {"L": (-.56, 0), "C": (0, 0), "R": (.56, 0), "LL": (-1.0, 0), "RR": (1.0, 0), "BL": (-.6, -1.1), "B": (0, -1.2), "BR": (.6, -1.1), "FL": (-.62, .45), "FR": (.62, .45), "KING": (.24, 0), "BACK": (-.30, -.16), "KNOT": (1.05, -.08), "offL": (-2.7, 0), "offR": (2.7, 0)}
+CAMS = {"duo": (1.5, 2.3, 1.42, 62, .10), "tree": (1.25, 4.1, 1.62, 68, .15), "wide": (1.5, 5.6, 1.75, 62, .16), "all": (1.45, 4.2, 1.34, 62, .14), "two": (1.4, 3.25, 1.27, 62, .12), "mid": (1.4, 2.55, 1.30, 61, .12), "close": (1.47, 1.85, 1.38, 60, .10), "low": (.45, 3.3, 1.5, 64, .12), "high": (3.3, 3.9, .75, 62, .12), "table": (1.75, 2.0, .95, 58, .08)}
+PLACES = set("crypt court giza desert nile etown etemple palace tomb cell rome forum rstreet villa arena rcamp steppe jcastle jroom jstreet shore deck greece castle village hall salon china snow field forest shamshan shamtree chakra mahal gaon nadi vindhya".split())
+TIMES = {"day", "dusk", "dawn", "night", "storm", "fire"}; INDOOR = {"crypt", "court", "tomb", "cell", "hall", "jroom", "villa", "salon", "etemple", "palace", "mahal"}
 FX = {"star", "flash", "shake", "dark", "poof", "fire", "torch", "light", "bolt"}
 ANIMS = {"pop", "drop", "rise", "inL", "inR", "outL", "outR", "bob", "sway", "shake", "beat", "spin", "tip", "tipL", "throwL", "throwR", "show", "hide", "grow", "up"}
 SOUNDS = set("whoosh pop boing plop thud thunder flyoff slideup munch sting splash poof bang spark ding bell glassring smash caw meow oink squeak knock clap stir steps crack rumble fire breeze gale growl squeak".split())
 
 
-def cast_file(): return people(open(os.path.join(HERE, "cast.txt"), encoding="utf-8").read().splitlines())
+HI = lambda s: s["id"].startswith("vb_")
+def cast_file():
+    own = os.path.join(STORIES, "cast.lst"); out = people(open(os.path.join(HERE, "cast.txt"), encoding="utf-8").read().splitlines())
+    return {**out, **people(open(own, encoding="utf-8").read().splitlines())} if os.path.exists(own) else out
 def people(lines):
     out = {}
     for s in lines:
@@ -40,7 +44,7 @@ def stories():
             if s == "# DRAFT": draft = True
             if not s or s.startswith("#"): continue
             if s.startswith("=="):
-                i, title = [x.strip() for x in s[2:].split("|", 1)]; assert i.startswith("hk_") and i not in out, f"{where}: id {i}"
+                i, title = [x.strip() for x in s[2:].split("|", 1)]; assert i[:3] in ("hk_", "vb_") and i not in out, f"{where}: id {i}"
                 cur = out[i] = {"id": i, "title": title, "why": "", "src": "", "tags": "", "music": "mystery", "thumb": "", "cast": [], "lines": [], "draft": draft}; continue
             k = s.split(":", 1)[0]
             if k == "cast": cur["cast"].append(s.split(":", 1)[1].strip()); continue
@@ -61,7 +65,7 @@ def stories():
 def word(s): a, _, b = s.partition("@"); return a, int(b) if b else 0
 def cast_of(s): return {**cast_file(), **people(s["cast"])}
 def pictures():
-    out = json.load(open(f"{HERE}/pictures_old.json")); out.update(json.loads(subprocess.run(["node", f"{HERE}/pictures_new.mjs"], capture_output=True, check=True, text=True).stdout)); return out
+    out = json.load(open(f"{HERE}/pictures_old.json")); out.update(json.loads(subprocess.run(["node", f"{HERE}/pictures_new.mjs"], capture_output=True, check=True, text=True).stdout)); out.update(json.loads(subprocess.run(["node", f"{HERE}/pictures_betaal.mjs"], capture_output=True, check=True, text=True).stdout)); return out
 
 
 def problems(s, cast, pics):
@@ -120,8 +124,8 @@ def film(i, out):
         for f in l["fx"]: k, w = word(f[0]); q.setdefault("fx", []).append(f"{k}@{w}" if k not in ("shake", "dark", "light", "torch", "star") else f"{'bang' if k == 'shake' else 'spark' if k == 'star' else 'none'}@{w}")
         lines.append(q)
     json.dump({"id": i, "music": s["music"], "lines": lines}, open(f"{out}/film.json", "w"), ensure_ascii=False, indent=1)
-    V = {w: "am_fenrir" if w == "n" else cast[w][0] for w in who}
-    json.dump({"id": i, "lines": [{"who": l["who"], "text": l["text"]} for l in s["lines"]], "voice": {**V, "speed": {w: 1.06 if w == "n" else 1.04 for w in who}, "names": names()}}, open(f"{out}/episode.json", "w"), ensure_ascii=False, indent=1)
+    V = {w: "am_fenrir" if w == "n" else cast[w][0] for w in who} if not HI(s) else {w: f"viraj_{w}" for w in who}
+    json.dump({"id": i, "lines": [{"who": l["who"], "text": l["text"]} for l in s["lines"]], "voice": {**V, "speed": {w: 1.06 if w == "n" else 1.04 for w in who}, "names": {} if HI(s) else names()}, **({"viraj": {w: "suspense 0" if w == "n" else cast[w][0] for w in who}} if HI(s) else {})}, open(f"{out}/episode.json", "w"), ensure_ascii=False, indent=1)
 
 
 MOOD = {"angry": "angry", "mean": "angry", "stern": "angry", "happy": "happy", "laugh": "happy", "grin": "happy", "cheerful": "happy", "smug": "happy", "terror": "shout", "panic": "shout", "shock": "shout"}
@@ -184,6 +188,9 @@ def scene(i, out):
             h = q["h"]
             for x in ts:
                 if x in ("fall", "fallL", "lie", "lieL"): m = -1 if x.endswith("L") else 1; P("O", ids[a], t, .4 if x[0] == "f" else 0.0, m * .05, -.62 * h, float(m * 86))
+                elif x == "hang": P("O", ids[a], 0.0, 0.0, 0.0, .92, 180.0)   # by the feet from the old tree
+                elif x == "ride": P("O", ids[a], 0.0, 0.0, 0.0, .47, 0.0)     # on the king's back
+                elif x == "flyaway": P("O", ids[a], t, .75, -.9, 3.6, 40.0)
                 elif x == "float": P("O", ids[a], t, .8, 0.0, .28, 0.0)
                 elif x == "rise": P("O", ids[a], t, .7, 0.0, .9, 0.0)
                 elif x in ("vanish", "appear"): P("V", ids[a], t, int(x == "appear"))
@@ -238,11 +245,13 @@ def scene(i, out):
     for k, ws in enumerate(W):   # captions: two words at most
         cur = []
         for j, x in enumerate(ws):
+            if HI(s): break
             cur.append(x); txt = " ".join(y["t"] for y in cur); nxt = ws[j + 1]["t"] if j + 1 < len(ws) else ""
             if not nxt or re.search(r"[.!?,]$", x["t"]) or len(txt + " " + nxt) > 13 or len(cur) == 2: caps.append([cur[0]["f0"] / 30, x["f1"] / 30, txt.upper()]); cur = []
+    if HI(s): import hindi; caps = hindi.captions(W, out)
     for j, (a, b, t) in enumerate(caps): P("W", f"{a:.3f}", f"{(min(caps[j + 1][0], b + .3) if j + 1 < len(caps) else b + .9):.3f}", t)
-    open(f"{out}/film.txt", "w", encoding="utf-8").write("\n".join(o) + "\n"); open(f"{out}/cast.txt", "w").write("".join(f"{a} | {cast[a][1]}\n" for a in sorted({x.split()[1] for x in o if x[0] == "A"})))
-    draw(pics, used, out); words, _, when = s["thumb"].partition("@"); a, _, b = (when.strip() or "0.3").partition("."); ws = W[int(a)]; json.dump({"words": words.strip() or s["title"], "t": round(ws[min(int(b or 0), len(ws) - 1)]["f0"] / 30 + .3, 2)}, open(f"{out}/thumb.json", "w"))
+    open(f"{out}/film.txt", "w", encoding="utf-8").write("\n".join(o) + "\n"); open(f"{out}/cast.txt", "w", encoding="utf-8").write("".join(f"{a} | {cast[a][1]}\n" for a in sorted({x.split()[1] for x in o if x[0] == "A"}) if cast[a][1] != "builtin"))
+    draw(pics, used, out); words, _, when = s["thumb"].partition("@"); a, _, b = (when.strip() or "0.3").partition("."); ws = W[int(a)]; json.dump({"words": words.strip() or s["title"], "t": round(ws[min(int(b or 0), len(ws) - 1)]["f0"] / 30 + .3, 2), **({"part": int(i[3:5])} if HI(s) else {})}, open(f"{out}/thumb.json", "w"))
 
 
 def spot(t): return SLOT[t] if t in SLOT else tuple(float(v) for v in t.split(","))
@@ -275,6 +284,7 @@ def draw(pics, used, out):
 
 
 def thumb(work, still, out):
+    if re.search("[\u0900-\u097f]", json.load(open(f"{work}/thumb.json"))["words"]): import hindi; return hindi.thumb(work, still, out)
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(still).convert("RGB"); W, H = im.size; d = ImageDraw.Draw(im); words = json.load(open(f"{work}/thumb.json"))["words"].upper().split(); rows, cur = [], ""
     for w in words:

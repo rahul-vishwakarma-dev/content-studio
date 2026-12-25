@@ -3,6 +3,7 @@
 #include "shaders.h"
 #include <chrono>
 #include <cstring>
+#include <fstream>
 
 namespace rk {
 using Clock = std::chrono::steady_clock;
@@ -68,8 +69,11 @@ struct Renderer::Impl {
   void skyUniforms(Prog& p, World& w, color sun) { const Look& L = w.look; p.c3("skyA", hex(L.sky[0])); p.c3("skyB", hex(L.sky[1])); p.c3("skyC", hex(L.sky[2])); p.c3("sunCol", sun); p.v3("sunDir", w.sunDir); p.v3("moonDir", normalize({-0.35, 0.42, -0.84})); p.f("clouds", L.clouds); p.f("dark", L.dark); p.f("stars", L.stars); p.f("moon", L.moon); p.f("skyT", w.time); vec3 b = L.bank ? normalize({(*L.bank)[0], (*L.bank)[1], (*L.bank)[2]}) : vec3{0, 1, 0}; p.v4("bank", b.x, b.y, b.z, L.bank ? (*L.bank)[3] : 0);
     p.c3("fogCol", hex(L.fogCol)); if (L.haze > 0) p.v2("fogR", -L.haze, L.hazeLen); else p.v2("fogR", L.fogNear, L.fogFar); p.v4("mistR", L.mist, L.mistY, std::max(0.05, L.mistH), L.veil); p.v2("wind", w.wind.x, w.wind.z); p.f("fogFrom", L.hazeFrom); p.f("fogThin", L.hazeThin); }
   void full(const Target& t) { glBindFramebuffer(GL_FRAMEBUFFER, t.fbo); glViewport(0, 0, t.w, t.h); glBindVertexArray(vaoEmpty); glDrawArrays(GL_TRIANGLES, 0, 3); }
+  void ready(const std::string& name) {   // "@name": a caption drawn beforehand (letters the canvas cannot shape, like Hindi). <HK_CAPS>/name.rgba, 1080 x 240, premultiplied
+    const char* dir = getenv("HK_CAPS"); std::ifstream f(std::string(dir ? dir : ".") + "/" + name + ".rgba", std::ios::binary); int32_t d[2] = {0, 0}; f.read((char*)d, 8); if (!f || d[0] != 1080 || d[1] != 240) { fprintf(stderr, "no caption picture %s\n", name.c_str()); exit(1); }
+    std::vector<uint8_t> p((size_t)d[0] * d[1] * 4); f.read((char*)p.data(), (long)p.size()); Canvas& c = cap->c; const double q = 1080.0 / c.w; for (int y = 0; y < c.h; y++) for (int x = 0; x < c.w; x++) { int x0 = (int)(x * q), y0 = (int)(y * q), x1 = std::min(1080, std::max(x0 + 1, (int)((x + 1) * q))), y1 = std::min(240, std::max(y0 + 1, (int)((y + 1) * q))), n = 0, a[4] = {0, 0, 0, 0}; for (int v = y0; v < y1; v++) for (int u = x0; u < x1; u++, n++) for (int k = 0; k < 4; k++) a[k] += p[((size_t)v * 1080 + u) * 4 + k]; for (int k = 0; k < 4; k++) c.px[((size_t)y * c.w + x) * 4 + k] = (uint8_t)(n ? a[k] / n : 0); } }
   bool caption(const std::string& s) {  // heavy white letters, black outline, hard drop shadow, centred at 70 % of the height
-    if (s.empty()) return false; double k = o.w / 1080.0; if (!cap) { cap = std::make_shared<Texture>(o.w, (int)(240 * k)); cap->mips = false; } if (s != capNow) { capNow = s; Canvas& c = cap->c; c.clear(); c.save(); c.scale(k, k); c.font("ArchivoBlack-Regular", 73); c.letterSpacing(-2.5); c.textAlign("center"); c.lineJoin("round"); c.lineWidth(13); c.strokeStyle("#000"); double X = 540, Y = 146; c.save(); c.translate(4, 6); c.strokeStyle("rgba(0,0,0,.9)"); c.strokeText(s, X, Y); c.restore(); c.strokeText(s, X, Y); c.fillStyle("#fff"); c.fillText(s, X, Y); c.restore(); cap->dirty = true; } texture(cap); return true; }
+    if (s.empty()) return false; double k = o.w / 1080.0; if (!cap) { cap = std::make_shared<Texture>(o.w, (int)(240 * k)); cap->mips = false; } if (s != capNow && s[0] == '@') { capNow = s; ready(s.substr(1)); cap->dirty = true; } else if (s != capNow) { capNow = s; Canvas& c = cap->c; c.clear(); c.save(); c.scale(k, k); c.font("ArchivoBlack-Regular", 73); c.letterSpacing(-2.5); c.textAlign("center"); c.lineJoin("round"); c.lineWidth(13); c.strokeStyle("#000"); double X = 540, Y = 146; c.save(); c.translate(4, 6); c.strokeStyle("rgba(0,0,0,.9)"); c.strokeText(s, X, Y); c.restore(); c.strokeText(s, X, Y); c.fillStyle("#fff"); c.fillText(s, X, Y); c.restore(); cap->dirty = true; } texture(cap); return true; }
 };
 Renderer::Renderer(RenderOpt o) : opt(o) { if (!makeContext()) { fprintf(stderr, "could not open an OpenGL 4.1 context\n"); exit(1); } gpu = (const char*)glGetString(GL_RENDERER); I = std::make_unique<Impl>(o); }
 Renderer::~Renderer() = default;

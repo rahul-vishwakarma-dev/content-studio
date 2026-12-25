@@ -1,0 +1,117 @@
+name: "Katha Kosh · Vikram and Betaal films"
+run-name: "Vikram and Betaal · ${{ inputs.mode || 'from render.json' }}"
+# The Hindi series in the C++ cartoon engine (studio/history): channels/katha_kosh/betaal/series.txt becomes finished films. Voice = Viraj on ELEVENLABS_API_KEY_2, kept in channels/katha_kosh/betaal/voice, so a repeat costs nothing.
+# Never posts and never schedules a post. By hand, or by a push of channels/katha_kosh/betaal/render.json on a claude/ branch:
+#   {"mode": "look", "films": [...]}    test pictures with guessed times, no voice, no credits: sheets/<film>.jpg
+#   {"mode": "sheet", "films": [...]}   the same pictures with the real voice
+#   {"mode": "film", "films": [...]}    the films: bucket (stock/katha-kosh/<film>/) and one-commit branches render/<film> to look at (fetch, then delete)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { type: choice, options: [look, sheet, film], default: film }
+      films: { description: "Film ids, separated by spaces", required: true }
+  push:
+    branches: ["claude/**"]
+    paths: ["channels/katha_kosh/betaal/render.json"]
+permissions: { contents: read }
+concurrency: { group: "kk-betaal-${{ github.ref }}", cancel-in-progress: false }
+env: { EGL_PLATFORM: surfaceless, LIBGL_ALWAYS_SOFTWARE: "1", GALLIUM_DRIVER: llvmpipe, HK: channels/katha_kosh/betaal }
+jobs:
+  voice:   # script, voice, sound, pictures and the engine itself
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write }
+    outputs: { films: "${{ steps.p.outputs.films }}", mode: "${{ steps.p.outputs.mode }}", jobs: "${{ steps.p.outputs.jobs }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: p
+        env: { MODE: "${{ inputs.mode }}", FILMS: "${{ inputs.films }}" }
+        run: |
+          J=$HK/render.json; [ -n "$MODE" ] || { MODE=$(jq -r .mode $J); FILMS=$(jq -r '.films | join(" ")' $J); }
+          F=$(jq -cn --arg f "$FILMS" '$f | split(" ") | map(select(test("^vb_[a-z0-9_]+$")))')
+          { echo "mode=$MODE"; echo "films=$F"; echo "jobs=$(jq -cn --argjson f "$F" --arg m "$MODE" '[$f[] as $x | (if $m == "film" then range(0; 8) else 0 end) | {film: $x, part: .}] | to_entries | map(.value + {lane: "render-lane-\((.key + 4) % 11)"})')"; } | tee -a "$GITHUB_OUTPUT"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg clang libegl-dev libopengl-dev zlib1g-dev libfribidi0 > /dev/null
+          pip install -q numpy scipy soundfile librosa requests resvg-py pillow faster-whisper
+      - run: |
+          mkdir -p work/bin o; ls studio/history/engine/src/*/*.cpp studio/history/engine/src/history.cpp | xargs -P4 -I{} sh -c 'clang++ -std=c++20 -O2 -w -I studio/history/engine/src -c {} -o o/$(basename {}).o'
+          clang++ o/*.o -lEGL -lOpenGL -lz -lpthread -o work/bin/engine
+      - name: Voice, sound and pictures
+        env: { MODE: "${{ steps.p.outputs.mode }}", FILMS: "${{ join(fromJSON(steps.p.outputs.films), ' ') }}", KEYS_ELEVENLABS: ELEVENLABS_API_KEY_2, ELEVEN_REUSE_HOURS: "48", ELEVENLABS_API_KEY_2: "${{ steps.p.outputs.mode != 'look' && secrets.ELEVENLABS_API_KEY_2 || '' }}" }
+        run: |
+          export HK_STORIES=$PWD/$HK; python studio/history/compile.py check
+          for f in $FILMS; do
+            echo "== $f"; python studio/history/compile.py film $f work/$f; python studio/history/viraj_voice.py work/$f $HK/voice $([ "$MODE" = look ] && echo draft)
+            python studio/oops_ahoy/sound.py work/$f .claude/skills/cartoon-shorts-kit > sound.log 2>&1 || { tail -30 sound.log; exit 1; }
+            grep -iE "^frames|LUFS|FAIL" sound.log || true
+            python studio/history/compile.py scene $f work/$f; rm -rf work/$f/audio work/$f/voice; tar -C work -czf work/$f.tgz $f; rm -rf work/$f
+          done
+      - name: Keep the recorded lines (paid once)
+        if: always() && steps.p.outputs.mode != 'look' && github.ref_name != 'main'
+        run: |
+          [ -d $HK/voice ] || exit 0; git config user.name "animation-bot"; git config user.email "actions@users.noreply.github.com"
+          git add $HK/voice; git diff --cached --quiet || { git commit -qm "Vikram and Betaal: voice"; git pull -q --rebase origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"; }
+      - uses: actions/upload-artifact@v4
+        with: { name: betaal-work, path: work, retention-days: 3 }
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency: { group: "${{ matrix.job.lane }}", queue: max }   # the render lanes that all channels share; lane 11 is left out, a Colab job can hold it for hours
+    strategy: { fail-fast: false, matrix: { job: "${{ fromJSON(needs.voice.outputs.jobs) }}" } }
+    env: { MODE: "${{ needs.voice.outputs.mode }}", F: "${{ matrix.job.film }}", JOB: "${{ matrix.job.part }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: studio/history }
+      - uses: actions/download-artifact@v4
+        with: { name: betaal-work, path: work }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg libegl1 libopengl0 libgl1-mesa-dri libegl-mesa0 > /dev/null
+          tar -C work -xzf work/$F.tgz; W=$PWD/work/$F; export RK_ROOT=$PWD/studio/history/engine HK_FILM=$W/film.txt HK_CAST=$W/cast.txt HK_PICS=$W/pics HK_CAPS=$W/caps; E=$PWD/work/bin/engine; chmod +x $E; OUT=$PWD/frames/$F; mkdir -p "$OUT"; cd "$RK_ROOT"; S0=$(date +%s)
+          if [ "$MODE" != film ]; then $E still history "$(jq -r '[.[] | . / 30 + 0.0001] | map(tostring) | join(",")' $W/sheet.json)" "$OUT/%04d.png" --half
+          else
+            N=$(jq -r .frames $W/timeline.json); A=$((N * JOB / 8)); Z=$((N * (JOB + 1) / 8)); T() { python3 -c "print($1/30)"; }
+            $E video history "$OUT/part$JOB.mp4" --from "$(T $A)" --to "$(T $Z)" --crf 15
+            [ "$JOB" != 0 ] || $E still history "$(jq -r .t $W/thumb.json)" "$OUT/thumb.png"
+          fi
+          echo "rendered in $(($(date +%s) - S0)) s"
+      - uses: actions/upload-artifact@v4
+        with: { name: "betaal-frames-${{ matrix.job.film }}-${{ matrix.job.part }}", path: frames, retention-days: 3 }
+  finish:
+    needs: [voice, render]
+    if: ${{ !cancelled() && needs.voice.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { film: "${{ fromJSON(needs.voice.outputs.films) }}" } }
+    env:
+      MODE: ${{ needs.voice.outputs.mode }}
+      F: ${{ matrix.film }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: betaal-work, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "betaal-frames-${{ matrix.film }}-*", path: frames, merge-multiple: true }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg libfribidi0 > /dev/null; pip install -q pillow numpy boto3 requests; tar -C work -xzf work/$F.tgz; mkdir -p "$RUNNER_TEMP/b"
+      - if: env.MODE != 'film'
+        run: ffmpeg -v error -y -framerate 1 -i "frames/$F/%04d.png" -vf "scale=300:-1,tile=8x$((($(ls "frames/$F" | wc -l) + 7) / 8)):padding=4" -frames:v 1 -q:v 3 "$RUNNER_TEMP/b/sheet.jpg"
+      - if: env.MODE == 'film'
+        run: |
+          W="work/$F"; N=$(jq -r .frames "$W/timeline.json"); for i in 0 1 2 3 4 5 6 7; do echo "file $F/part$i.mp4"; done > frames/list.txt; B="$RUNNER_TEMP/b"
+          ffmpeg -v error -y -f concat -safe 0 -i frames/list.txt -i "$W/mix.m4a" -map 0:v -map 1:a -c:a copy -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -r 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -shortest -movflags +faststart $B/film.mp4
+          GOT=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $B/film.mp4 | tr -d ,); echo "$GOT of $N frames"; [ $((N - GOT)) -le 3 ] && [ $((GOT - N)) -le 1 ] || { echo "::error::wrong length"; exit 1; }
+          python studio/history/compile.py thumb "$W" "frames/$F/thumb.png" $B/thumbnail.jpg
+          ffmpeg -v error -i $B/film.mp4 -vf "blackdetect=d=0.3:pix_th=0.05" -f null - 2>&1 | grep black_start && { echo "::error::black frames"; exit 1; } || true
+          ffmpeg -v error -y -i $B/film.mp4 -vf "fps=1/2,scale=200:-1,tile=8x5:padding=4" -frames:v 1 -q:v 4 $B/sheet.jpg
+          python channels/katha_kosh/betaal/stash.py "$F" $B/film.mp4 $B/thumbnail.jpg
+      - name: Save to branch render/<film>
+        run: |
+          cd "$RUNNER_TEMP/b" && git init -q -b out && git config user.name "animation-bot" && git config user.email "actions@users.noreply.github.com" && git add -A && git commit -qm "$MODE: $F"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/render/$F"
