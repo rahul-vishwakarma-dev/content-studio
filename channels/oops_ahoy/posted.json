@@ -29,12 +29,19 @@
   "video": "U0tcOtl_mWY",
   "url": "https://www.youtube.com/shorts/U0tcOtl_mWY",
   "publish_at": "2026-12-25T19:00:00Z",
-  "at": "2026-12-25T07:44:04+00:00"
+  "at": "2026-12-25T07:44:04+00:00",
+  "checked": "public"
  },
  "hk_yasuke": {
   "video": "-8CnQ9zVXHM",
   "url": "https://www.youtube.com/shorts/-8CnQ9zVXHM",
   "publish_at": "2026-12-26T01:00:00Z",
   "at": "2026-12-25T07:44:14+00:00"
+ },
+ "hk_rome_auction": {
+  "video": "pKqbK_aVGNY",
+  "url": "https://www.youtube.com/shorts/pKqbK_aVGNY",
+  "publish_at": "2026-12-26T19:00:00Z",
+  "at": "2026-12-25T21:58:45+00:00"
  }
 }
