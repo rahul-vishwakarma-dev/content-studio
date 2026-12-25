@@ -48,7 +48,7 @@ why: At Gaya a king offers rice to his father, and three hands rise from the wel
 src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story/d/doc143116.html
 tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #paheli
 music: mystery
-thumb: कुएँ से तीन हाथ! @ 0.6
+thumb: कुएँ से तीन हाथ! @ 6.13
 n | राजा ने कुएँ में पिंड बढ़ाया, और बाहर निकले तीन हाथ! | set nadi:dusk; cam all; rajputra -.75,0 content relaxed r=pind; + kuan x=.38 y=0 z=.0 s=1; + haathchor x=.02 y=.36 z=.05 s=1.0 rise@7; + haathyuva x=.38 y=.34 z=.05 s=1.1 rise@8; + haathraja x=.74 y=.36 z=.05 s=1.0 rise@9; + kuanaage x=.38 y=0 z=.1 s=1; rajputra@7 shock jump; ! dark@7
 betaal | सुन विक्रम! एक मरते हुए चोर ने धनवती से शादी की। | set shamshan:night; cam duo; vikram KING stern look=cam; betaal BACK ride grin look=cam; betaal@4 suspicious
 n | चोर बोला, मेरा सारा सोना ले लो, बस मेरे नाम का एक बेटा हो। | cam two; chor L sad slump; dhanavati R sad relaxed; + goldcoinpile x=0 y=0 z=.45 s=1 pop@4; chor@7 tired; dhanavati@8 surprised
