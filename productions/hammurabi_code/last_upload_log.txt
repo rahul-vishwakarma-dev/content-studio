@@ -1,1 +1,2 @@
-STOCKED: due 2026-12-31T15:20:00Z is more than 6 days away, kept on this branch for now
+public copy: https://pub-35a9aba7854a430685625527cc6d6a0a.r2.dev/stock/big-head-tales/hammurabi_code/big-head-tales__hammurabi_code__made-20261224-0816ist.mp4
+result: buffer-scheduled:6b2ef3372b0a871074014cbc
