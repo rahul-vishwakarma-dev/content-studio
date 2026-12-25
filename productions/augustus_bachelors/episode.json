@@ -1,0 +1,504 @@
+{
+ "id": "augustus_bachelors",
+ "channel": "Big Head Tales",
+ "title": "Rome Punished You for Being Single",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_palace",
+   "In ancient Rome, being single could cost you your inheritance.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "tunic": "#3a7fc0",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "rome_palace",
+   "Emperor Augustus wanted more Romans to marry and have children.",
+   {
+    "cast": [
+     {
+      "id": "e",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused",
+      "toga": true,
+      "emperor": true
+     }
+    ],
+    "cam": {
+     "on": "e",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "rome_palace",
+   "So in AD nine, Rome passed a law to push people into marriage.",
+   {
+    "cast": [
+     {
+      "id": "e",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "POINT",
+      "expr": "confident",
+      "toga": true,
+      "emperor": true,
+      "mouth": "talk"
+     },
+     {
+      "id": "c",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "HOLD",
+      "expr": "happy",
+      "toga": true,
+      "hold": "scroll"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "rome_street",
+   "If you weren't married, you couldn't inherit money left to you in a will.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SLUMP",
+      "expr": "sad",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "coin",
+      "at": [
+       0.6,
+       -0.4,
+       0.9
+      ],
+      "s": 2.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "rome_street",
+   "Unless you got married within one hundred days.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 25,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       0.1,
+       0.1
+      ],
+      "tunic": "#3a7fc0"
+     },
+     {
+      "id": "w",
+      "who": "eg_wife",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -25,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "rome_street",
+   "Married but no children? You only got half.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 25,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "tunic": "#3a7fc0",
+      "mouth": "talk"
+     },
+     {
+      "id": "w",
+      "who": "eg_wife",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -25,
+      "pose": "SHRUG",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "rome_street",
+   "Parents with lots of kids got perks and got ahead in public jobs.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "tunic": "#6a8a3a",
+      "mouth": "grin"
+     },
+     {
+      "id": "k1",
+      "who": "roman",
+      "at": [
+       -0.6,
+       -0.2
+      ],
+      "rz": 20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#e0b04e",
+      "scale": 0.6,
+      "mouth": "grin"
+     },
+     {
+      "id": "k2",
+      "who": "roman",
+      "at": [
+       0.6,
+       -0.2
+      ],
+      "rz": -20,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#c0452f",
+      "scale": 0.6,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_palace",
+   "And here's the funny part: the two officials who proposed the law were both unmarried.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 20,
+      "pose": "PROUD",
+      "expr": "confident",
+      "toga": true,
+      "mouth": "smirk"
+     },
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -20,
+      "pose": "PROUD",
+      "expr": "confident",
+      "toga": true,
+      "hair": "#6a3a22",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "rome_palace",
+   "Rules for everyone else, apparently.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "rome_palace",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "In ancient Rome, being single could cost you your inheritance.",
+  "Emperor Augustus wanted more Romans to marry and have children.",
+  "So in AD nine, Rome passed a law to push people into marriage.",
+  "If you weren't married, you couldn't inherit money left to you in a will.",
+  "Unless you got married within one hundred days.",
+  "Married but no children? You only got half.",
+  "Parents with lots of kids got perks and got ahead in public jobs.",
+  "And here's the funny part: the two officials who proposed the law were both unmarried.",
+  "Rules for everyone else, apparently.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "AD 9 law to encourage marriage",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "proof": "AD 9... to encourage and strengthen marriage"
+  },
+  {
+   "claim": "built on Augustus' marriage laws",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "proof": "Julian marriage laws of 18 and 17 BC"
+  },
+  {
+   "claim": "unmarried could not inherit unless married within 100 days",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "proof": "within one hundred days"
+  },
+  {
+   "claim": "childless could take only half",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "proof": "only one half"
+  },
+  {
+   "claim": "consuls who proposed it were unmarried",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "proof": "themselves unmarried"
+  },
+  {
+   "claim": "parents preferred as candidates",
+   "source": "https://en.wikipedia.org/wiki/Lex_Papia_Poppaea",
+   "proof": "Candidates with more children were preferred"
+  }
+ ],
+ "dropped": [
+  "Augustus not said to have passed this law himself: 'under Augustus'"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "03",
+    0.3,
+    "AD 9",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "100 DAYS",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "ONLY HALF",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "BOTH SINGLE",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "04",
+    0.5,
+    "drum"
+   ],
+   [
+    "08",
+    1.5,
+    "boom"
+   ],
+   [
+    "09",
+    0.3,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
