@@ -44,6 +44,9 @@ jobs:
         with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
       - id: check
         env:
+          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+          KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
@@ -65,8 +68,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - env: { ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", EPISODE: "${{ inputs.cancel }}" }
+      - env:
+          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+          KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          EPISODE: ${{ inputs.cancel }}
         run: |
+          pip install -q requests pillow google-api-python-client==2.187.0 google-auth==2.43.0
           python3 kabhi-socha/ks_run.py --cancel "$EPISODE"
           git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add kabhi-socha/state.json; git commit -qm "Kabhi Socha: took back $EPISODE"
@@ -80,18 +89,21 @@ jobs:
     timeout-minutes: 40
     env:
       BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
+      BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+      BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+      KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
-      KS_PROVIDERS: ${{ vars.KS_PROVIDERS || 'zernio,buffer,bundle' }}
+      KS_PROVIDERS: 'youtube,buffer,bundle'   # youtube = our own YouTube access, never Zernio (Rahul, 25 Dec 2026)
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # the finished 3D films (cutaway3d.yml) are posted from here
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ inputs.dry_run && github.ref_name || 'main' }}" }   # latest main (prevents double posts); a test render uses its own branch
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests
+      - run: pip install -q requests pillow google-api-python-client==2.187.0 google-auth==2.43.0
       - name: Take the finished film from R2 and hand it to the posting service
         id: run
         run: |

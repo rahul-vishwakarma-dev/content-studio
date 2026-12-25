@@ -59,7 +59,7 @@ def reconcile(st):
 
 # ---------------------------------------------------------------- which service posts which slot
 # Two Shorts a day (2 PM and 8 PM IST since 25 Dec 2026, times in plan.json: Rahul wants one afternoon and one evening slot) on free plans:
-#   Zernio          no post cap: carries both Shorts once Kabhi Socha's YouTube is one of its 2 free accounts.
+#   youtube         our own YouTube access (kk/youtube.py): no post cap, carries both Shorts. Zernio is out (Rahul, 25 Dec 2026).
 #   Buffer          2 PM only: 1 YouTube post per channel per 24 h; one exactly 24 h later can already fail (21 Dec 2026),
 #                   so posts stay 24 h 10 min apart: 2:00, 2:10, 2:20 ... up to BUFFER_DRIFT late.
 #   bundle.social   20 posts per calendar month (UTC), but it refused YouTube on the Free plan on 16 Dec 2026: last resort.
@@ -88,23 +88,15 @@ def bundle_open(st):
     return not b or b[:7] != datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m")
 
 
-def zernio_open():
-    global _ZERNIO
-    if _ZERNIO is None:
-        from kk import zernio
-        _ZERNIO = bool(os.environ.get("ZERNIO_API_KEY")) and zernio.has_account("youtube", os.environ.get("KS_CHANNEL", "Kabhi"))
-    return _ZERNIO
-
-
-_ZERNIO = None
+def direct_open(): return all(os.environ.get(k) for k in ("KS_YT_STATS_REFRESH_TOKEN", "BHT_YT_CLIENT_ID", "BHT_YT_CLIENT_SECRET"))
 
 
 def route(st, e, now=None):
     """[(service, publish time)] to try for this Short, best first."""
     now = now or datetime.datetime.now(IST); want = max(slot(e), now); out = []
-    for p in [x.strip() for x in os.environ.get("KS_PROVIDERS", "zernio,buffer,bundle").split(",") if x.strip()]:
+    for p in [x.strip() for x in os.environ.get("KS_PROVIDERS", "youtube,buffer,bundle").split(",") if x.strip()]:
         t = None
-        if p == "zernio" and zernio_open(): t = want
+        if p == "youtube" and direct_open(): t = want
         elif p == "buffer" and slot(e).hour < 18: t = buffer_time(st, want)   # an 8 PM post would push out the next 2 PM one
         elif p == "bundle" and bundle_open(st): t = want
         if t: out.append((p, t))
@@ -436,11 +428,14 @@ def stock_run(max_new, budget_min):
 
 
 def cancel(st, ep_id):
-    """Take a scheduled Short back from Zernio before its slot, and forget it, so its slot is free again."""
-    from kk import zernio
+    """Take a scheduled Short back before its slot, and forget it, so its slot is free again."""
+    from kk import youtube, zernio
     v = st.get(ep_id) or sys.exit(f"{ep_id} is not in state.json")
     kind, _, pid = v["url"].partition(":")
-    if kind != "zernio-scheduled": sys.exit(f"{ep_id}: only a Short still scheduled on Zernio can be taken back ({v['url'][:60]})")
+    if v.get("provider") == "youtube":   # stays on the channel, private, without a time
+        youtube.unschedule("kabhi-socha", v["url"].rsplit("/", 1)[1])
+        del st[ep_id]; json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1); print("cancelled", ep_id, v["slot"]); return
+    if kind != "zernio-scheduled": sys.exit(f"{ep_id}: only a Short scheduled on YouTube directly or on Zernio can be taken back ({v['url'][:60]})")
     key = os.environ["ZERNIO_API_KEY"]; r = zernio._req("GET", f"/posts/{pid}", key=key); p = r.get("post", r)
     if str(p.get("status")).lower() != "scheduled": sys.exit(f"{ep_id}: Zernio says {p.get('status')}, nothing cancelled")
     zernio._req("DELETE", f"/posts/{pid}", key=key)
@@ -453,7 +448,7 @@ def main():
     ap.add_argument("--stock", action="store_true", help="render upcoming Shorts ahead into R2")
     ap.add_argument("--stock-max", type=int, default=int(os.environ.get("KS_STOCK_PER_RUN", "1")))
     ap.add_argument("--stock-budget", type=float, default=float(os.environ.get("KS_STOCK_BUDGET_MIN", "70")))
-    ap.add_argument("--cancel", help="take back a Short that Zernio has scheduled but not published yet")
+    ap.add_argument("--cancel", help="take back a Short that is scheduled but not public yet")
     a = ap.parse_args()
     if a.stock:
         return stock_run(a.stock_max, a.stock_budget)
@@ -506,14 +501,12 @@ def main():
     if a.dry_run: print("  dry run: not posting"); return
     url, used, at, errs = None, None, None, []
     now = datetime.datetime.now(IST)
-    for prov, t in (route(st, e, now) if not a.episode else [(p, now) for p in (["zernio"] if zernio_open() else []) + ["buffer", "bundle"]]):
+    for prov, t in (route(st, e, now) if not a.episode else [(p, now) for p in (["youtube"] if direct_open() else []) + ["buffer", "bundle"]]):
         try:
             ahead = t - datetime.datetime.now(IST) > datetime.timedelta(minutes=10)
-            if prov == "zernio":
-                from kk import zernio
-                res = zernio.publish({"yt_title": e["title"], "tags": e.get("tags", [])}, mp4, "youtube", e["description"], cover=cover,
-                                     scheduled_for=t if ahead else None, account=os.environ.get("KS_CHANNEL", "Kabhi"), category="27", extra_tags=())
-                url = f"zernio-scheduled:{res['_id']}" if ahead else next((x["platformPostUrl"] for x in res.get("platforms", []) if x.get("platformPostUrl")), f"zernio-scheduled:{res['_id']}")
+            if prov == "youtube":
+                from kk import youtube
+                url = youtube.upload("kabhi-socha", e["title"], e["description"], mp4, cover, e.get("tags", []), t if ahead else None, category="27")["url"]
             elif prov == "buffer" and os.environ.get("BUFFER_API_KEY"):
                 from kk import buffer
                 link = public_link(e, mp4)

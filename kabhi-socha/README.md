@@ -3,7 +3,7 @@
 Hindi curiosity Shorts about everyday things. Every new post since 24 Dec 2026 is a **3D cutaway film** (approved by Rahul, 23 Dec 2026).
 
 - **Slots:** 2 PM and 8 PM IST since 25 Dec 2026, in `plan.json` with the film order. Each slot takes the next film that is ready in R2; if none is ready, the slot stays empty.
-- **Posting:** `.github/workflows` job "Kabhi Socha" runs every 4 hours, schedules films up to 20 h ahead on Zernio and records them in `state.json`.
+- **Posting:** `.github/workflows` job "Kabhi Socha" runs every 4 hours, uploads films up to 20 h ahead with our own YouTube access (`kk/youtube.py`; YouTube makes them public at their time) and records them in `state.json`.
 - **A new film:** add `episodes/ks3d_<name>.json` and `productions/ks3d_<name>/` (`script.json`, voice, `film.py`), then put `ks3d_<name>` in `plan.json`.
 - **Scenes:** `film.py` uses the shared kit `studio/cutaway3d/props.py` (people, animals, cars, fingers, arrows, bolts). Captions sit at 74% of the height and badges at 17%, so keep signs in the scene away from both.
 - **Render:** GitHub only. Workflow "Kabhi Socha 3D · render" with `mode=sheet` makes 14 small check stills; look at them, fix, then `mode=film` makes the film and thumbnail and stores them in R2. A film takes about 8 runner jobs of 20 to 60 minutes.
