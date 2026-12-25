@@ -4,11 +4,12 @@ run-name: "Vikram and Betaal · ${{ inputs.mode || 'from render.json' }}"
 # Never posts and never schedules a post. By hand, or by a push of channels/katha_kosh/betaal/render.json on a claude/ branch:
 #   {"mode": "look", "films": [...]}    test pictures with guessed times, no voice, no credits: sheets/<film>.jpg
 #   {"mode": "sheet", "films": [...]}   the same pictures with the real voice
+#   {"mode": "thumb", "films": [...]}   a new thumbnail for a film that is on its branch render/<film>
 #   {"mode": "film", "films": [...]}    the films: bucket (stock/katha-kosh/<film>/) and one-commit branches render/<film> to look at (fetch, then delete)
 on:
   workflow_dispatch:
     inputs:
-      mode: { type: choice, options: [look, sheet, film], default: film }
+      mode: { type: choice, options: [look, sheet, thumb, film], default: film }
       films: { description: "Film ids, separated by spaces", required: true }
   push:
     branches: ["claude/**"]
@@ -71,24 +72,26 @@ jobs:
       - run: |
           timeout 90 sudo apt-get update -q || true; timeout 240 sudo apt-get install -yq ffmpeg libegl1 libopengl0 libgl1-mesa-dri libegl-mesa0 > /dev/null
           tar -C work -xzf work/$F.tgz; W=$PWD/work/$F; export RK_ROOT=$PWD/studio/history/engine HK_FILM=$W/film.txt HK_CAST=$W/cast.txt HK_PICS=$W/pics HK_CAPS=$W/caps; E=$PWD/work/bin/engine; chmod +x $E; OUT=$PWD/frames/$F; mkdir -p "$OUT"; cd "$RK_ROOT"; S0=$(date +%s)
-          if [ "$MODE" != film ]; then $E still history "$(jq -r '[.[] | . / 30 + 0.0001] | map(tostring) | join(",")' $W/sheet.json)" "$OUT/%04d.png" --half
+          THUMB() { grep -v '^W ' $W/film.txt > $W/still.txt; HK_FILM=$W/still.txt $E still history "$(jq -r .t $W/thumb.json)" "$OUT/thumb.png"; }   # no caption on it
+          if [ "$MODE" = thumb ]; then THUMB
+          elif [ "$MODE" != film ]; then $E still history "$(jq -r '[.[] | . / 30 + 0.0001] | map(tostring) | join(",")' $W/sheet.json)" "$OUT/%04d.png" --half
           else
             N=$(jq -r .frames $W/timeline.json); A=$((N * JOB / 8)); Z=$((N * (JOB + 1) / 8)); T() { python3 -c "print($1/30)"; }
             $E video history "$OUT/part$JOB.mp4" --from "$(T $A)" --to "$(T $Z)" --crf 15
-            [ "$JOB" != 0 ] || $E still history "$(jq -r .t $W/thumb.json)" "$OUT/thumb.png"
+            [ "$JOB" != 0 ] || THUMB
           fi
           echo "rendered in $(($(date +%s) - S0)) s"
       - name: Pictures go to branch render/<film>
-        if: env.MODE != 'film'
+        if: env.MODE == 'look' || env.MODE == 'sheet'
         run: |
           B="$RUNNER_TEMP/b"; mkdir -p "$B"; ffmpeg -v error -y -framerate 1 -i "frames/$F/%04d.png" -vf "scale=300:-1,tile=8x$((($(ls "frames/$F" | wc -l) + 7) / 8)):padding=4" -frames:v 1 -q:v 3 "$B/sheet.jpg"
           cd "$B" && git init -q -b out && git config user.name "animation-bot" && git config user.email "actions@users.noreply.github.com" && git add -A && git commit -qm "$MODE: $F" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/render/$F"
-      - if: env.MODE == 'film'
+      - if: env.MODE == 'film' || env.MODE == 'thumb'
         uses: actions/upload-artifact@v4
         with: { name: "betaal-frames-${{ matrix.job.film }}-${{ matrix.job.part }}", path: frames, retention-days: 3 }
   finish:
     needs: [voice, render]
-    if: ${{ !cancelled() && needs.voice.result == 'success' && needs.voice.outputs.mode == 'film' }}
+    if: ${{ !cancelled() && needs.voice.result == 'success' && contains('film thumb', needs.voice.outputs.mode) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions: { contents: write }
@@ -109,7 +112,8 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg libfribidi0 > /dev/null; pip install -q pillow numpy boto3 requests; tar -C work -xzf work/$F.tgz; mkdir -p "$RUNNER_TEMP/b"
       - run: |
           W="work/$F"; N=$(jq -r .frames "$W/timeline.json"); for i in 0 1 2 3 4 5 6 7; do echo "file $F/part$i.mp4"; done > frames/list.txt; B="$RUNNER_TEMP/b"
-          ffmpeg -v error -y -f concat -safe 0 -i frames/list.txt -i "$W/mix.m4a" -map 0:v -map 1:a -c:a copy -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -r 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -shortest -movflags +faststart $B/film.mp4
+          if [ "$MODE" = thumb ]; then git fetch -q --depth 1 origin "render/$F" && git show FETCH_HEAD:film.mp4 > $B/film.mp4
+          else ffmpeg -v error -y -f concat -safe 0 -i frames/list.txt -i "$W/mix.m4a" -map 0:v -map 1:a -c:a copy -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -r 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -shortest -movflags +faststart $B/film.mp4; fi
           GOT=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $B/film.mp4 | tr -d ,); echo "$GOT of $N frames"; [ $((N - GOT)) -le 3 ] && [ $((GOT - N)) -le 1 ] || { echo "::error::wrong length"; exit 1; }
           python studio/history/compile.py thumb "$W" "frames/$F/thumb.png" $B/thumbnail.jpg
           ffmpeg -v error -i $B/film.mp4 -vf "blackdetect=d=0.3:pix_th=0.05" -f null - 2>&1 | grep black_start && { echo "::error::black frames"; exit 1; } || true
