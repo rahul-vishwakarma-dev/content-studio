@@ -65,10 +65,11 @@ def enrich(ep):
     i = ids.index(ep["id"]) if ep["id"] in ids else 0
     ep["num"] = i + 1
     nxt = eps[i + 1] if i + 1 < len(eps) else None
+    if ep.get("film"): nxt = next((e for e in eps[i + 1:] if e.get("film")), None)   # a series points to its own next part
     ep["next_title"] = nxt["title"] if nxt else None
     ep["next_title_en"] = nxt.get("title_en") if nxt else None
     # Instagram only gets some slots (KK_IG_SLOTS) and no famous re-runs, so its caption teases the next reel it will really get
-    nxt_ig = next((e for e in eps[i + 1:] if slot_ok(e, "instagram")), None)
+    nxt_ig = next((e for e in eps[i + 1:] if slot_ok(e, "instagram") and bool(e.get("film")) == bool(ep.get("film"))), None)
     ep["next_title_ig"] = nxt_ig["title"] if nxt_ig else None
     jay = ep.get("cta_title", "जय श्री राम")
     jay_en = ep.get("cta_en") or JAY_EN.get(jay, "Jai Shri Ram")
@@ -223,7 +224,7 @@ def due_work(st):
     now = now_ist(); out, backlog = [], []
     max_late = datetime.timedelta(days=float(os.environ.get("KK_MAX_LATE_DAYS", "3")))
     for ep in sorted(episodes().values(), key=slot_dt):
-        if not ep.get("storybook"):   # Rahul, 22 Dec 2026: only storybook-look films go out, on every platform
+        if not ep.get("storybook") and not ep.get("film"):   # Rahul, 22 Dec 2026: only storybook-look films go out, on every platform; "film" = the Vikram and Betaal series (his ask, 24 Dec)
             continue
         if slot_dt(ep) > now:
             if slot_dt(ep) - now <= LEAD:
@@ -488,10 +489,12 @@ def render_storybook(ep, work, out):
 
 
 def look_name(ep):
+    if ep.get("film"): return "cartoon film"
     return "illustrated storybook" if ep.get("storybook") else "2D puppet"
 
 
 def render_reel(ep, work, out):
+    if ep.get("film"): raise RuntimeError(f"{ep['id']} is made by katha_kosh_betaal.yml and is not in the bucket yet")
     (render_storybook if ep.get("storybook") else render_puppet)(ep, work, out)
 
 
@@ -503,6 +506,7 @@ STOCK_VERSION = "1"   # bump when kk/tts.py or the voice settings change the sou
 def stock_key(ep):
     """Everything that shows up in the reel (what prep.py reads, with the enriched CTA line) + the puppet code."""
     from studio import stock
+    if ep.get("film"): return stock.film_key(ep["id"])
     if ep.get("storybook"):   # only the files a render reads, not the ones it writes (voice/track.json, voice/mix.m4a)
         film = [os.path.join(ep["storybook"], f) for f in ("index.html", "film.js", "script.json", "voice/voice.mp3", "voice/timing.json")]
         return stock.key_of({"storybook": ep["storybook"], "cover_at": ep.get("cover_at")}, STOCK_VERSION,
@@ -528,6 +532,9 @@ def viraj_ready(ep, st):
     A reel already out on one platform goes to the others as it is."""
     if st.get(ep["id"], {}).get("platforms") or ep.get("prebuilt"):
         return True
+    if ep.get("film"):
+        from studio import stock
+        m = stock.ready(STOCK_CH, ep["id"], stock.film_key(ep["id"])); return bool(m and m.get("voice") == "eleven")
     if ep.get("storybook"):
         p = os.path.join(ROOT, ep["storybook"], "voice", "timing.json")
         t = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
@@ -550,7 +557,7 @@ def stock_run(max_new, budget_min):
     eps = episodes(); order = sorted(eps.values(), key=slot_dt)
     todo = []
     for e in order:
-        if e.get("prebuilt") or e["id"] in st or not (now + LEAD + datetime.timedelta(hours=1) < slot_dt(e) <= now + datetime.timedelta(days=STOCK_DAYS)):
+        if e.get("prebuilt") or e.get("film") or e["id"] in st or not (now + LEAD + datetime.timedelta(hours=1) < slot_dt(e) <= now + datetime.timedelta(days=STOCK_DAYS)):
             continue
         if not e.get("opt") and not e.get("storybook") and slot_dt(e) - now > datetime.timedelta(hours=36):   # the nightly optimiser may still tighten the script
             continue
