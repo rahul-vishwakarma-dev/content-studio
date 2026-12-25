@@ -14,7 +14,7 @@ on:
     branches: ["claude/**"]
     paths: ["channels/katha_kosh/betaal/render.json"]
 permissions: { contents: read }
-concurrency: { group: "kk-betaal-${{ github.ref }}", cancel-in-progress: false }
+concurrency: { group: "kk-betaal-${{ github.sha }}", cancel-in-progress: false }
 env: { EGL_PLATFORM: surfaceless, LIBGL_ALWAYS_SOFTWARE: "1", GALLIUM_DRIVER: llvmpipe, HK: channels/katha_kosh/betaal }
 jobs:
   voice:   # script, voice, sound, pictures and the engine itself
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: betaal-work, path: work }
       - run: |
-          sudo apt-get update -q && sudo apt-get install -yq ffmpeg libegl1 libopengl0 libgl1-mesa-dri libegl-mesa0 > /dev/null
+          timeout 90 sudo apt-get update -q || true; timeout 240 sudo apt-get install -yq ffmpeg libegl1 libopengl0 libgl1-mesa-dri libegl-mesa0 > /dev/null
           tar -C work -xzf work/$F.tgz; W=$PWD/work/$F; export RK_ROOT=$PWD/studio/history/engine HK_FILM=$W/film.txt HK_CAST=$W/cast.txt HK_PICS=$W/pics HK_CAPS=$W/caps; E=$PWD/work/bin/engine; chmod +x $E; OUT=$PWD/frames/$F; mkdir -p "$OUT"; cd "$RK_ROOT"; S0=$(date +%s)
           if [ "$MODE" != film ]; then $E still history "$(jq -r '[.[] | . / 30 + 0.0001] | map(tostring) | join(",")' $W/sheet.json)" "$OUT/%04d.png" --half
           else

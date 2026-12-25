@@ -19,7 +19,7 @@ for k, p in enumerate(posts[:a.parts]):
         if e["id"] in done: raise SystemExit(f"{day}: {e['id']} is already with the posting services, start later")
     moved += old; last = k + 1 == len(posts)
     new[p["id"]] = {"id": p["id"], "film": True, "title": p["title"], "title_en": p["title_en"], "yt_title": f"{p['yt']} | विक्रम बेताल भाग {k + 1} #shorts", "summary": f"{p['hi']}\n{p['en']}", "tags": tags[p["id"]],
-                    "segments": [{"text": hook[p["id"]], "bg": "film", "cast": [], "hook": True}], "cta_title": "", "date": day, "slot": "pm", "moral": p["ask"], "cta_line": "और पहेलियाँ सुननी हैं? फॉलो करो और कमेंट में लिखो 🔔" if last else "अगला भाग कल शाम 7 बजे। फॉलो करो, ताकि छूटे नहीं 🔔",
+                    "segments": [{"text": hook[p["id"]], "bg": "film", "cast": [], "hook": True}], "cta_title": "", "date": day, "slot": "pm", "moral": p["ask"], "cta_line": "और पहेलियाँ सुननी हैं? फॉलो करो और कमेंट में लिखो 🔔" if last else "अगला भाग कल शाम 7 बजे 🔔",
                     "first_comment": p["ask"], "series": "betaal", "theme": "विक्रम और बेताल", "opt": 1, "source": src[p["id"]]}
 taken = {(e["date"], e.get("slot", "pm")) for e in eps.values() if e.get("date")}; day = dt.date.fromisoformat(max(d for d, _ in taken)); slots = ((str(day + dt.timedelta(days=n)), s) for n in range(1, 60) for s in ("am", "pm"))
 for e in moved: e["date"], e["slot"] = next(slots)
