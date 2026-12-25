@@ -2379,10 +2379,10 @@
    },
    {
     "platform": "youtube",
-    "provider": "zernio",
+    "provider": "api",
     "at": "2026-12-25T13:30:00+00:00",
     "scheduled": true,
-    "id": "6b2e02af4d0f14e531a16459"
+    "id": "tLhB92huyh0"
    }
   ],
   "posted_at": "2026-12-25T13:30:00+00:00"
