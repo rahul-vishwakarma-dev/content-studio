@@ -135,7 +135,7 @@ jobs:
       - id: check
         env:
           KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
-          KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
+          KK_YT_PROVIDERS: 'api,upload-post'   # api = our own YouTube access (kk/youtube.py), never Zernio (Rahul, 25 Dec 2026)
           KK_IG_PROVIDERS: 'buffer,meta,upload-post,zernio'
           KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
           KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
@@ -147,7 +147,7 @@ jobs:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.episode }}" ] && [ "${{ github.event.inputs.episode }}" != "auto" ]; then ARGS="--episode ${{ github.event.inputs.episode }}"; fi
@@ -161,7 +161,7 @@ jobs:
     timeout-minutes: 45
     env:
       KK_PLATFORMS: ${{ (github.event.inputs.platforms && github.event.inputs.platforms != 'default') && github.event.inputs.platforms || vars.KK_PLATFORMS || 'instagram' }}
-      KK_YT_PROVIDERS: ${{ vars.KK_YT_PROVIDERS || 'zernio,upload-post' }}
+      KK_YT_PROVIDERS: 'api,upload-post'   # api = our own YouTube access (kk/youtube.py), never Zernio (Rahul, 25 Dec 2026)
       KK_IG_PROVIDERS: 'buffer,meta,upload-post,zernio'
       KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
       KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
@@ -188,9 +188,9 @@ jobs:
       THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
       MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
       KK_MEDIA_REPO: ${{ vars.KK_MEDIA_REPO || 'optimus-node-js/katha-kosh-media' }}
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}   # the one Google app of all channels
+      BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+      KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}   # Katha Kosh's own YouTube sign-in
       R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}   # reels rendered ahead by stock.yml are fetched from here
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}   # write access: a reel made in this run is put in R2, so Buffer has a lasting link
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

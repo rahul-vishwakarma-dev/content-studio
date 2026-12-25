@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
+      BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+      BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+      KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
+      KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
@@ -18,5 +22,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -o pipefail
-          pip install -q requests
+          pip install -q requests google-api-python-client==2.187.0 google-auth==2.43.0
           python3 -u tools/post_status.py | tee -a "$GITHUB_STEP_SUMMARY"

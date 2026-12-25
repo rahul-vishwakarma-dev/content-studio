@@ -1,4 +1,4 @@
-"""Live posting status of every channel, read from the services that publish (Buffer, Zernio, bundle.social), not from our files.
+"""Live posting status of every channel, read from the services that publish (YouTube itself, Buffer, Zernio, bundle.social), not from our files.
 
   python tools/post_status.py [--days-back 3]
 
@@ -49,6 +49,19 @@ def from_zernio():
     return out
 
 
+def from_youtube():
+    """Our own uploads that still wait for their time, and any whose time passed without going public."""
+    from kk import youtube
+    out = []
+    for slug, name, env in (("katha-kosh", "Katha Kosh", "KK_YT_STATS_REFRESH_TOKEN"), ("kabhi-socha", "Kabhi Socha", "KS_YT_STATS_REFRESH_TOKEN")):
+        if not os.environ.get(env): continue
+        yt, uploads = youtube.connect(slug)
+        for v in youtube.latest(yt, uploads):
+            t = when(v["status"].get("publishAt"))
+            if t: out.append(row("YouTube API", f"{name} (youtube)", t, "scheduled" if t > NOW - dt.timedelta(minutes=10) else "failed", v["snippet"]["title"], f"https://www.youtube.com/shorts/{v['id']}"))
+    return out
+
+
 def from_bundle():
     from kk import bundle
     u = bundle._req("GET", "/organization/usage/posts")
@@ -66,7 +79,7 @@ def from_bundle():
 def main():
     back = float(sys.argv[sys.argv.index("--days-back") + 1]) if "--days-back" in sys.argv else 3
     rows, broken = [], False
-    for name, env, fn in (("Buffer", "BUFFER_API_KEY", from_buffer), ("Zernio", "ZERNIO_API_KEY", from_zernio), ("bundle.social", "BUNDLE_SOCIAL_API_KEY", from_bundle)):
+    for name, env, fn in (("YouTube", "BHT_YT_CLIENT_ID", from_youtube), ("Buffer", "BUFFER_API_KEY", from_buffer), ("Zernio", "ZERNIO_API_KEY", from_zernio), ("bundle.social", "BUNDLE_SOCIAL_API_KEY", from_bundle)):
         if not os.environ.get(env): print(name, "key not set"); continue
         try: rows += fn()
         except Exception as ex:

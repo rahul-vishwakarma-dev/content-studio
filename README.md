@@ -39,11 +39,8 @@ Upload-Post free plan = 10 uploads/month; daily posting needs Basic.
 When you add a new episode file, also add its id to the `options` list in `.github/workflows/daily.yml` so it shows in the dropdown. (Daily runs pick episodes by date automatically, so this is only for manual runs.)
 
 ## YouTube
-Providers are tried in order until one works (repo variables `KK_YT_PROVIDERS`, default `zernio,upload-post`, and `KK_IG_PROVIDERS`, default `upload-post,zernio`). Options:
-- `zernio`: Zernio free plan, 20 posts/month (secret `ZERNIO_API_KEY`).
-- `upload-post`: posts through Upload-Post (an audited app, so videos go public). Free plan = 10 uploads/month.
-- `api`: free direct YouTube Data API (about 100 uploads/day). One-time setup: run `python tools/yt_auth.py` (instructions inside) and add secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
-  Google locks uploads from unaudited API projects to **private**, so first submit the free YouTube API compliance audit for your Google Cloud project; until it's approved don't put `api` first, or test with `KK_YT_PRIVACY=private`. After approval set `KK_YT_PROVIDERS` = `api,zernio,upload-post`.
+YouTube goes through our own access to Google's free API (`kk/youtube.py`, provider `api`; Rahul, 25 Dec 2026), not through Zernio. A film for a later slot is uploaded private with its time, and YouTube makes it public. `upload-post` is only the way out when that fails.
+Secrets: `BHT_YT_CLIENT_ID`, `BHT_YT_CLIENT_SECRET` (one Google app for all channels) and `KK_YT_STATS_REFRESH_TOKEN` (this channel's sign-in). The workflow "YouTube · check sign-ins" shows whether they work.
 
 Turn YouTube on by setting `KK_PLATFORMS` = `instagram,youtube`. To post an old episode to YouTube only, run the workflow manually: pick the episode, platforms = `youtube`.
 

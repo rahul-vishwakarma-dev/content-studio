@@ -95,7 +95,7 @@ def wanted_platforms():
     return ps
 
 
-NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "buffer": "BUFFER_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "YT_REFRESH_TOKEN",
+NEEDS = {"upload-post": "UPLOAD_POST_API_KEY", "zernio": "ZERNIO_API_KEY", "buffer": "BUFFER_API_KEY", "meta": "META_ACCESS_TOKEN", "api": "KK_YT_STATS_REFRESH_TOKEN",
          "telegram": "TELEGRAM_BOT_TOKEN", "threads": "THREADS_ACCESS_TOKEN"}
 
 
@@ -104,7 +104,7 @@ def configured(prov):
 
 
 def providers_for(plat):
-    default = {"instagram": "buffer,meta,upload-post,zernio", "youtube": "zernio,upload-post",
+    default = {"instagram": "buffer,meta,upload-post,zernio", "youtube": "api,upload-post",
                "telegram": "telegram", "threads": "threads"}[plat]
     env = {"instagram": "KK_IG_PROVIDERS", "youtube": "KK_YT_PROVIDERS",
            "telegram": "KK_TG_PROVIDERS", "threads": "KK_TH_PROVIDERS"}[plat]
@@ -209,7 +209,7 @@ def public_link(ep, mp4):
 
 
 LEAD = datetime.timedelta(hours=float(os.environ.get("KK_LEAD_HOURS", "20")))   # GitHub runs come up to ~14 h apart; 20 h gives every slot 2+ chances
-SCHEDULERS = ("zernio", "buffer")   # providers that can publish at an exact future time
+SCHEDULERS = ("api", "zernio", "buffer")   # providers that can publish at an exact future time
 
 
 def ahead(ep):
@@ -415,8 +415,8 @@ def do_episode(ep, platforms, st, a):
                     from kk import threads
                     threads.publish(ep, out, cap)
                 elif prov == "api" and plat == "youtube":
-                    from kk import youtube
-                    youtube.upload(ep, out, cap)
+                    from kk import youtube   # our own YouTube access; no other service in between
+                    pid = youtube.publish(ep, out, cap, cover=covers[0], publish_at=slot_dt(ep) if early else None)["id"]
                 else:
                     raise RuntimeError(f"unknown provider {prov}")
                 u = st["_usage"].setdefault(month_key(), {})

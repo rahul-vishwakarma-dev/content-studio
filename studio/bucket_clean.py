@@ -96,6 +96,9 @@ def katha_kosh(ep, m):
     if missing: raise Keep("not on " + ", ".join(missing) + " yet")
     for x in log:
         if when(x["at"]) > dt.datetime.now(UTC): raise Keep("scheduled")
+        if x["provider"] == "api" and x.get("id"):
+            if not is_public(f"https://www.youtube.com/watch?v={x['id']}"): raise Keep("YouTube does not show it publicly")
+            continue
         if x["provider"] not in SCHEDULED: continue
         if x.get("id"): sent(x["provider"], x["id"])
         else: sent_at(x["provider"], x["platform"], "kath", when(x["at"]))

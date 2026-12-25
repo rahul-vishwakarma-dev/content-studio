@@ -1,27 +1,36 @@
-name: "Katha Kosh · admin (cancel a scheduled reel)"
-run-name: "Katha Kosh · admin · cancel ${{ inputs.episode }}"
+name: "Katha Kosh · admin (cancel a scheduled reel, or move it to our own YouTube access)"
+run-name: "Katha Kosh · admin · ${{ inputs.action }} ${{ inputs.episode }}"
 on:
   workflow_dispatch:
     inputs:
-      episode: { description: "Episode ids, separated by spaces, whose scheduled posts (YouTube and Instagram) should be cancelled", required: true, type: string }
+      action: { description: "to-youtube = from Zernio to our own YouTube access, same slot", type: choice, options: [cancel, to-youtube], default: cancel }
+      episode: { description: "Episode ids, separated by spaces, whose scheduled posts are meant", required: true, type: string }
 permissions: { contents: write }
 concurrency: { group: katha-kosh-daily, cancel-in-progress: false }
 jobs:
   cancel:
-    name: "Cancel scheduled: ${{ inputs.episode }}"
+    name: "${{ inputs.action }}: ${{ inputs.episode }}"
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }   # latest state, not the commit the run was queued at (prevents double posts)
       - env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
+          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
+          KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
+          R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+          KK_HANDLE: ${{ vars.KK_HANDLE || '@KathaKosh' }}
           EPISODES: ${{ inputs.episode }}
-        run: python3 tools/zernio_cancel.py $EPISODES
+          MOVE: ${{ inputs.action == 'to-youtube' && '--to-youtube' || '' }}
+        run: |
+          pip install -q requests pillow google-api-python-client==2.187.0 google-auth==2.43.0
+          python3 -u tools/zernio_cancel.py $MOVE $EPISODES
       - if: always()   # posts already cancelled must leave the record even if a later one failed
         run: |
           [ -n "$(git status --porcelain state)" ] || exit 0
           git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state; git commit -qm "Cancelled scheduled ${{ inputs.episode }}"
+          git add state; git commit -qm "Katha Kosh ${{ inputs.action }}: ${{ inputs.episode }}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
