@@ -31,7 +31,7 @@ jobs:
         run: |
           J=$HK/render.json; [ -n "$MODE" ] || { MODE=$(jq -r .mode $J); FILMS=$(jq -r '.films | join(" ")' $J); }
           F=$(jq -cn --arg f "$FILMS" '$f | split(" ") | map(select(test("^vb_[a-z0-9_]+$")))')
-          { echo "mode=$MODE"; echo "films=$F"; echo "jobs=$(jq -cn --argjson f "$F" --arg m "$MODE" '[$f[] as $x | (if $m == "film" then range(0; 8) else 0 end) | {film: $x, part: .}] | to_entries | map(.value + {lane: "render-lane-\((.key + 4) % 11)"})')"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "mode=$MODE"; echo "films=$F"; echo "jobs=$(jq -cn --argjson f "$F" --arg m "$MODE" '[$f[] as $x | (if $m == "film" then range(0; 8) else 0 end) | {film: $x, part: .}] | to_entries | map(.value + {lane: (if $m == "film" then "render-lane-\((.key + 4) % 11)" else "kk-look-\(.key % 4)" end)})')"; } | tee -a "$GITHUB_OUTPUT"
       - run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg clang libegl-dev libopengl-dev zlib1g-dev libfribidi0 > /dev/null
           pip install -q numpy scipy soundfile librosa requests resvg-py pillow faster-whisper
@@ -58,8 +58,9 @@ jobs:
   render:
     needs: voice
     runs-on: ubuntu-latest
+    permissions: { contents: write }
     timeout-minutes: 120
-    concurrency: { group: "${{ matrix.job.lane }}", queue: max }   # the render lanes that all channels share; lane 11 is left out, a Colab job can hold it for hours
+    concurrency: { group: "${{ matrix.job.lane }}", queue: max }   # films: the render lanes that all channels share (lane 11 is left out, a Colab job can hold it for hours). Pictures take a minute and have 4 small lanes of their own
     strategy: { fail-fast: false, matrix: { job: "${{ fromJSON(needs.voice.outputs.jobs) }}" } }
     env: { MODE: "${{ needs.voice.outputs.mode }}", F: "${{ matrix.job.film }}", JOB: "${{ matrix.job.part }}" }
     steps:
@@ -77,11 +78,17 @@ jobs:
             [ "$JOB" != 0 ] || $E still history "$(jq -r .t $W/thumb.json)" "$OUT/thumb.png"
           fi
           echo "rendered in $(($(date +%s) - S0)) s"
-      - uses: actions/upload-artifact@v4
+      - name: Pictures go to branch render/<film>
+        if: env.MODE != 'film'
+        run: |
+          B="$RUNNER_TEMP/b"; mkdir -p "$B"; ffmpeg -v error -y -framerate 1 -i "frames/$F/%04d.png" -vf "scale=300:-1,tile=8x$((($(ls "frames/$F" | wc -l) + 7) / 8)):padding=4" -frames:v 1 -q:v 3 "$B/sheet.jpg"
+          cd "$B" && git init -q -b out && git config user.name "animation-bot" && git config user.email "actions@users.noreply.github.com" && git add -A && git commit -qm "$MODE: $F" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/render/$F"
+      - if: env.MODE == 'film'
+        uses: actions/upload-artifact@v4
         with: { name: "betaal-frames-${{ matrix.job.film }}-${{ matrix.job.part }}", path: frames, retention-days: 3 }
   finish:
     needs: [voice, render]
-    if: ${{ !cancelled() && needs.voice.result == 'success' }}
+    if: ${{ !cancelled() && needs.voice.result == 'success' && needs.voice.outputs.mode == 'film' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions: { contents: write }
@@ -100,10 +107,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: "betaal-frames-${{ matrix.film }}-*", path: frames, merge-multiple: true }
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg libfribidi0 > /dev/null; pip install -q pillow numpy boto3 requests; tar -C work -xzf work/$F.tgz; mkdir -p "$RUNNER_TEMP/b"
-      - if: env.MODE != 'film'
-        run: ffmpeg -v error -y -framerate 1 -i "frames/$F/%04d.png" -vf "scale=300:-1,tile=8x$((($(ls "frames/$F" | wc -l) + 7) / 8)):padding=4" -frames:v 1 -q:v 3 "$RUNNER_TEMP/b/sheet.jpg"
-      - if: env.MODE == 'film'
-        run: |
+      - run: |
           W="work/$F"; N=$(jq -r .frames "$W/timeline.json"); for i in 0 1 2 3 4 5 6 7; do echo "file $F/part$i.mp4"; done > frames/list.txt; B="$RUNNER_TEMP/b"
           ffmpeg -v error -y -f concat -safe 0 -i frames/list.txt -i "$W/mix.m4a" -map 0:v -map 1:a -c:a copy -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -r 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -shortest -movflags +faststart $B/film.mp4
           GOT=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $B/film.mp4 | tr -d ,); echo "$GOT of $N frames"; [ $((N - GOT)) -le 3 ] && [ $((GOT - N)) -le 1 ] || { echo "::error::wrong length"; exit 1; }
