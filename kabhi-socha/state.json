@@ -277,5 +277,12 @@
   "at": "2026-12-26T14:00+05:30",
   "posted_at": "2026-12-25T14:47:42+00:00",
   "provider": "youtube"
+ },
+ "ks3d_induction": {
+  "url": "https://www.youtube.com/shorts/j1aUVFU4ygQ",
+  "slot": "2026-12-26T20:00:00+05:30",
+  "at": "2026-12-26T20:00+05:30",
+  "posted_at": "2026-12-25T19:21:01+00:00",
+  "provider": "youtube"
  }
 }
