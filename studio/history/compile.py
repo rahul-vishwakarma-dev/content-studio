@@ -154,7 +154,7 @@ def scene(i, out):
         cx += max(-.16, min(.16, sum(v["x"] - cx for _, v, _ in props) / len(props) * .4)) if props and (who or len(live) == 1) else 0
         need = max([(abs(v["x"] - cx) + hw) / SIDE + v["z"] - cz for _, v, hw in props] or [0]) / .84; d = max(d, min(need, d * 1.3)); room = lambda v, hw: max(0.0, (.84 * d + cz - v["z"]) * SIDE - hw)
         if "out" in extra: creep = -creep
-        if "fast" in extra: creep *= 3
+        if "fast" in extra: creep *= 1.8 if name == "duo" else 3
         P("S", f"s{c:02d}", t0, t1, pl, tm, float((c * 7 + len(i)) % 13), cx + .05 * (-1) ** c, float(y), d + cz + (.35 if creep < 0 else 0), cx, float(ly), cz, float(fov), creep)
         at = lambda k, w: 0.0 if (k == k0 and w == 0) else (start[k] if w == 0 else W[k][w]["f0"] / 30) - t0
         def yaw(a, talk=False):
@@ -188,8 +188,8 @@ def scene(i, out):
             h = q["h"]
             for x in ts:
                 if x in ("fall", "fallL", "lie", "lieL"): m = -1 if x.endswith("L") else 1; P("O", ids[a], t, .4 if x[0] == "f" else 0.0, m * .05, -.62 * h, float(m * 86))
-                elif x == "hang": P("O", ids[a], 0.0, 0.0, 0.0, .92, 180.0)   # by the feet from the old tree
-                elif x == "ride": P("O", ids[a], 0.0, 0.0, 0.0, .47, 0.0)     # on the king's back
+                elif x == "hang": P("O", ids[a], -1.0, 0.0, 0.0, .92, 180.0)   # by the feet from the old tree
+                elif x == "ride": P("O", ids[a], -1.0, 0.0, 0.0, .47, 0.0)     # on the king's back
                 elif x == "flyaway": P("O", ids[a], t, .75, -.9, 3.6, 40.0)
                 elif x == "float": P("O", ids[a], t, .8, 0.0, .28, 0.0)
                 elif x == "rise": P("O", ids[a], t, .7, 0.0, .9, 0.0)
