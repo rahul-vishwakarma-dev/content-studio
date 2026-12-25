@@ -1,19 +1,37 @@
 {
- "at": "2026-12-24T23:14:13+00:00",
+ "at": "2026-12-25T23:11:43+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
    "subscribers": 12,
-   "total_views": 11282,
-   "video_count": 13,
+   "total_views": 13563,
+   "video_count": 15,
    "videos": [
+    {
+     "id": "brrkEPKFWsg",
+     "title": "Ancient Rome Punished People for Being Single #shorts",
+     "publishedAt": "2026-12-25T15:59:04Z",
+     "duration_s": 36,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "c75UxSRT-IM",
+     "title": "The Fire That Saved a 2,600-Year-Old Library #shorts",
+     "publishedAt": "2026-12-25T14:20:38Z",
+     "duration_s": 55,
+     "views": 181,
+     "likes": 2,
+     "comments": 0
+    },
     {
      "id": "6sZuhdoUnKI",
      "title": "A Dirty Dish Left Out on Holiday Changed Medicine #shorts",
-     "publishedAt": "2026-12-24T15:56:11Z",
+     "publishedAt": "2026-12-25T08:30:06Z",
      "duration_s": 47,
-     "views": 0,
-     "likes": 0,
+     "views": 127,
+     "likes": 1,
      "comments": 0
     },
     {
@@ -21,8 +39,8 @@
      "title": "Mammoths Were Still Alive When the Great Pyramid Was Built #shorts",
      "publishedAt": "2026-12-24T14:10:41Z",
      "duration_s": 77,
-     "views": 1054,
-     "likes": 23,
+     "views": 1276,
+     "likes": 22,
      "comments": 0
     },
     {
@@ -30,7 +48,7 @@
      "title": "Romans Didn't Have Vomit Rooms. Here's What a Vomitorium Really Was #shorts",
      "publishedAt": "2026-12-24T08:30:24Z",
      "duration_s": 40,
-     "views": 989,
+     "views": 1003,
      "likes": 19,
      "comments": 0
     },
@@ -39,7 +57,7 @@
      "title": "The Town That Couldn't Stop Dancing (1518) #shorts",
      "publishedAt": "2026-12-23T14:05:03Z",
      "duration_s": 47,
-     "views": 772,
+     "views": 774,
      "likes": 11,
      "comments": 1
     },
@@ -48,7 +66,7 @@
      "title": "Ancient Rome Had Fast Food #shorts",
      "publishedAt": "2026-12-23T08:30:30Z",
      "duration_s": 56,
-     "views": 7,
+     "views": 8,
      "likes": 0,
      "comments": 0
     },
@@ -57,7 +75,7 @@
      "title": "Napoleon Was Chased by Rabbits #shorts",
      "publishedAt": "2026-12-22T13:50:27Z",
      "duration_s": 31,
-     "views": 1012,
+     "views": 1013,
      "likes": 7,
      "comments": 0
     },
@@ -66,7 +84,7 @@
      "title": "The Oldest Customer Complaint Is 3,750 Years Old #shorts",
      "publishedAt": "2026-12-22T08:57:40Z",
      "duration_s": 69,
-     "views": 1240,
+     "views": 1241,
      "likes": 19,
      "comments": 2
     },
@@ -75,7 +93,7 @@
      "title": "Parts of the Great Wall Are Held Together With Rice #shorts",
      "publishedAt": "2026-12-21T13:40:34Z",
      "duration_s": 33,
-     "views": 1033,
+     "views": 1034,
      "likes": 16,
      "comments": 0
     },
@@ -84,7 +102,7 @@
      "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley #shorts",
      "publishedAt": "2026-12-21T08:30:32Z",
      "duration_s": 57,
-     "views": 1437,
+     "views": 1438,
      "likes": 46,
      "comments": 2
     },
@@ -111,7 +129,7 @@
      "title": "China's First Emperor Built an Army for His Afterlife #shorts",
      "publishedAt": "2026-12-18T13:31:51Z",
      "duration_s": 67,
-     "views": 1216,
+     "views": 1217,
      "likes": 39,
      "comments": 0
     },
@@ -137,17 +155,13 @@
    "analytics": {
     "followers": 12,
     "reach": 0,
-    "impressions": 8069,
-    "likes": 157,
-    "comments": 1,
-    "shares": 0,
+    "impressions": 10448,
+    "likes": 184,
+    "comments": 2,
+    "shares": 2,
     "saves": 0,
     "profileViews": 0,
     "reach_timeseries": [
-     {
-      "date": "2026-11-25",
-      "value": 0
-     },
      {
       "date": "2026-11-26",
       "value": 0
@@ -246,7 +260,7 @@
      },
      {
       "date": "2026-12-20",
-      "value": 2293
+      "value": 2284
      },
      {
       "date": "2026-12-21",
@@ -254,7 +268,7 @@
      },
      {
       "date": "2026-12-22",
-      "value": 0
+      "value": 2388
      },
      {
       "date": "2026-12-23",
@@ -263,13 +277,17 @@
      {
       "date": "2026-12-24",
       "value": 0
+     },
+     {
+      "date": "2026-12-25",
+      "value": 0
      }
     ],
-    "watch_time_minutes": 2412,
+    "watch_time_minutes": 3186,
     "average_view_duration_seconds": 18,
     "metric_type": "views",
     "data_source": "youtube_analytics_last_read",
-    "as_of": "2026-12-24T10:50:14.762000Z",
+    "as_of": "2026-12-25T10:38:33.069000Z",
     "stale": true,
     "stale_reason": "analytics_api_unavailable",
     "available_metrics": [
@@ -289,7 +307,7 @@
     },
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
-    "next_refresh_at": "2026-12-24T23:24:16.648909Z",
+    "next_refresh_at": "2026-12-25T23:21:46.537771Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
@@ -301,15 +319,33 @@
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 47,
-   "total_views": 26647,
-   "video_count": 75,
+   "total_views": 26670,
+   "video_count": 77,
    "videos": [
+    {
+     "id": "tLhB92huyh0",
+     "title": "मुर्दा बोला, और राजा फँस गया! 😱 | विक्रम बेताल भाग 1 #shorts",
+     "publishedAt": "2026-12-25T13:30:35Z",
+     "duration_s": 65,
+     "views": 3,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "W7BXrpebhg8",
+     "title": "Mountains Once Had Wings 😲 | मैनाक और हनुमान #shorts",
+     "publishedAt": "2026-12-25T03:30:37Z",
+     "duration_s": 35,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "E3ynSzf6ST8",
      "title": "Indra's Weapon Was Made From A Sage's Bones 😲 | दधीचि और वज्र #shorts",
      "publishedAt": "2026-12-24T13:30:09Z",
      "duration_s": 32,
-     "views": 0,
+     "views": 6,
      "likes": 0,
      "comments": 0
     },
@@ -318,8 +354,8 @@
      "title": "A King Gave Birth To His Own Son 😲 | राजा मान्धाता की कथा #shorts",
      "publishedAt": "2026-12-24T03:30:15Z",
      "duration_s": 35,
-     "views": 3,
-     "likes": 0,
+     "views": 7,
+     "likes": 1,
      "comments": 0
     },
     {
@@ -354,7 +390,7 @@
      "title": "Shiva Had A Daughter 😲 | शिव की बेटी #shorts",
      "publishedAt": "2026-12-22T10:26:09Z",
      "duration_s": 38,
-     "views": 6,
+     "views": 7,
      "likes": 0,
      "comments": 0
     },
@@ -363,7 +399,7 @@
      "title": "Ravan Killed His Sister's Husband 😲 | शूर्पणखा का पति #shorts",
      "publishedAt": "2026-12-22T03:30:09Z",
      "duration_s": 30,
-     "views": 5,
+     "views": 6,
      "likes": 0,
      "comments": 0
     },
@@ -381,7 +417,7 @@
      "title": "One Joke Ended Krishna's Clan 😲 | साम्ब का मूसल #shorts",
      "publishedAt": "2026-12-21T03:30:01Z",
      "duration_s": 32,
-     "views": 912,
+     "views": 911,
      "likes": 30,
      "comments": 0
     },
@@ -426,7 +462,7 @@
      "title": "Ram Had An Elder Sister 😲 | राम की बहन #shorts",
      "publishedAt": "2026-12-19T09:24:22Z",
      "duration_s": 32,
-     "views": 1030,
+     "views": 1032,
      "likes": 24,
      "comments": 0
     },
@@ -435,7 +471,7 @@
      "title": "A King Born In Two Halves 😲 | आधा-आधा जन्मा राजा #shorts",
      "publishedAt": "2026-12-19T03:30:01Z",
      "duration_s": 38,
-     "views": 751,
+     "views": 754,
      "likes": 22,
      "comments": 0
     },
@@ -444,7 +480,7 @@
      "title": "Even Yama Was Cursed 😲 | यमराज बने विदुर #shorts",
      "publishedAt": "2026-12-18T13:30:05Z",
      "duration_s": 39,
-     "views": 1031,
+     "views": 1033,
      "likes": 25,
      "comments": 0
     },
@@ -975,7 +1011,7 @@
      "title": "गिलहरी की पीठ पर तीन धारियाँ क्यों हैं? 🐿️ | रामायण कथा #shorts",
      "publishedAt": "2026-11-07T05:11:27Z",
      "duration_s": 57,
-     "views": 52,
+     "views": 53,
      "likes": 0,
      "comments": 1
     }
@@ -983,17 +1019,35 @@
   },
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
-   "subscribers": 7,
-   "total_views": 8234,
-   "video_count": 42,
+   "subscribers": 9,
+   "total_views": 8950,
+   "video_count": 44,
    "videos": [
+    {
+     "id": "WzQb9RcxLWc",
+     "title": "थर्मस में चाय घंटों गर्म कैसे रहती है? ☕ #shorts",
+     "publishedAt": "2026-12-25T14:30:11Z",
+     "duration_s": 30,
+     "views": 1259,
+     "likes": 6,
+     "comments": 0
+    },
+    {
+     "id": "ysQdKZTE6x8",
+     "title": "मच्छर एक नहीं, 6 सुइयाँ चुभाता है! 🦟 #shorts",
+     "publishedAt": "2026-12-25T08:30:33Z",
+     "duration_s": 28,
+     "views": 1571,
+     "likes": 6,
+     "comments": 0
+    },
     {
      "id": "5JmL-xABNHY",
      "title": "मक्के का दाना बम की तरह क्यों फटता है? 🍿 #shorts",
      "publishedAt": "2026-12-24T14:30:26Z",
      "duration_s": 32,
-     "views": 125,
-     "likes": 0,
+     "views": 1126,
+     "likes": 6,
      "comments": 0
     },
     {
@@ -1001,7 +1055,7 @@
      "title": "लिफ्ट की रस्सी टूट जाए तो क्या होगा? 😱 #shorts",
      "publishedAt": "2026-12-24T05:30:54Z",
      "duration_s": 28,
-     "views": 1323,
+     "views": 1335,
      "likes": 11,
      "comments": 0
     },
@@ -1010,7 +1064,7 @@
      "title": "मिर्च खाकर मुँह क्यों जलता है? 🌶️ #shorts",
      "publishedAt": "2026-12-23T13:30:02Z",
      "duration_s": 26,
-     "views": 13,
+     "views": 18,
      "likes": 0,
      "comments": 0
     },
@@ -1019,7 +1073,7 @@
      "title": "थ्री-पिन प्लग की ऊपर वाली पिन लंबी क्यों होती है? 🔌 #shorts",
      "publishedAt": "2026-12-23T08:30:09Z",
      "duration_s": 26,
-     "views": 490,
+     "views": 506,
      "likes": 5,
      "comments": 0
     },
@@ -1028,7 +1082,7 @@
      "title": "सिक्के के नीचे स्टार या डॉट क्यों होता है? 🪙 #shorts",
      "publishedAt": "2026-12-22T13:30:19Z",
      "duration_s": 20,
-     "views": 381,
+     "views": 389,
      "likes": 4,
      "comments": 0
     },
