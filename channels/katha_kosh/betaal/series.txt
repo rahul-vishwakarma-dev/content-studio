@@ -41,7 +41,7 @@ betaal | बता विक्रम, पति कौन? जानकर भ�
 vikram | जिसने जीवन दिया, वो पिता समान। जो अस्थियाँ ले गया, वो बेटे समान। | cam close:vikram; vikram C stern point look=cam; vikram@6 think
 vikram | पति वही, जो उसकी राख के पास सोया। | cam mid:vikram; vikram C content look=cam; + heartbig x=.6 y=1.75 z=.1 s=.45 pop@1
 betaal | सही जवाब! पर तू बोला, और मैं चला! | cam duo+fast; vikram KING content; betaal BACK ride happy look=cam; vikram@3 shock; betaal@4 laugh armsUp; betaal@-1 flyaway; ! flyoff@-1
-n | अगले भाग में, कुएँ से निकले तीन हाथ! फॉलो करो, अगला भाग कल! | set nadi:night; cam all; vikram -.6,0 suspicious look=R; + kuan x=.35 y=0 z=.0 s=.95; + haathchor x=.35 y=.33 z=.05 s=.85 rise@4; + kuanaage x=.35 y=0 z=.1 s=.95; vikram@5 shock jump; gap .5
+n | अगले भाग में, कुएँ से निकले तीन हाथ! फॉलो करो, अगला भाग कल! | set nadi:night; cam all; vikram -.6,0 suspicious look=R; + kuan x=.35 y=0 z=.0 s=.95; + haathchor x=.35 y=.33 z=.05 s=1.1 rise@4; + kuanaage x=.35 y=0 z=.1 s=.95; vikram@5 shock jump; gap .5
 
 == vb_03_teen_haath | कुएँ से निकले तीन हाथ, असली पिता कौन?
 why: At Gaya a king offers rice to his father, and three hands rise from the well. Whose son is he?
@@ -49,13 +49,13 @@ src: https://www.wisdomlib.org/hinduism/book/kathasaritsagara-the-ocean-of-story
 tags: #vikrambetaal, #betaal, #vikramaditya, #hindikahani, #paheli
 music: mystery
 thumb: कुएँ से तीन हाथ! @ 0.6
-n | राजा ने कुएँ में पिंड बढ़ाया, और बाहर निकले तीन हाथ! | set nadi:dusk; cam all; rajputra -.75,0 content relaxed r=pind; + kuan x=.38 y=0 z=.0 s=1; + haathchor x=.02 y=.36 z=.05 s=.75 rise@7; + haathyuva x=.38 y=.34 z=.05 s=.85 rise@8; + haathraja x=.74 y=.36 z=.05 s=.75 rise@9; + kuanaage x=.38 y=0 z=.1 s=1; rajputra@7 shock jump; ! dark@7
+n | राजा ने कुएँ में पिंड बढ़ाया, और बाहर निकले तीन हाथ! | set nadi:dusk; cam all; rajputra -.75,0 content relaxed r=pind; + kuan x=.38 y=0 z=.0 s=1; + haathchor x=.02 y=.36 z=.05 s=1.0 rise@7; + haathyuva x=.38 y=.34 z=.05 s=1.1 rise@8; + haathraja x=.74 y=.36 z=.05 s=1.0 rise@9; + kuanaage x=.38 y=0 z=.1 s=1; rajputra@7 shock jump; ! dark@7
 betaal | सुन विक्रम! एक मरते हुए चोर ने धनवती से शादी की। | set shamshan:night; cam duo; vikram KING stern look=cam; betaal BACK ride grin look=cam; betaal@4 suspicious
 n | चोर बोला, मेरा सारा सोना ले लो, बस मेरे नाम का एक बेटा हो। | cam two; chor L sad slump; dhanavati R sad relaxed; + goldcoinpile x=0 y=0 z=.45 s=1 pop@4; chor@7 tired; dhanavati@8 surprised
 n | चोर मर गया। फिर पाँच सौ मोहरें लेकर, एक युवक उस बेटे का पिता बना। | set gaon:day; cam two; dhanavati L content relaxed; yuva4 R grin relaxed; + goldcoinpile x=.85 y=0 z=.35 s=.7 pop@5; + tokri x=0 y=0 z=.35 s=.9 pop@-2; dhanavati@-2 happy; yuva4@-1 >offR
 n | पर धनवती ने बच्चे को, सोने के साथ राजमहल के दरवाज़े पर छोड़ दिया। | set mahal:night; cam two; dhanavati L sad relaxed; + tokri x=.2 y=0 z=.35 s=1; + goldcoinpile x=.72 y=0 z=.3 s=.7; dhanavati@8 >offL
 n | राजा ने उसे पाला, और एक दिन वो खुद राजा बना। | set mahal:day; cam two; raja L happy hipsHands; rajputra R happy stand; raja@4 content point; rajputra@7 happy armsUp; ! ding@7
-n | अब पिता के लिए पिंड बढ़ा, और तीन हाथ निकले। चोर, युवक, और राजा! | set nadi:dusk; cam all; rajputra -.8,0 shock; + kuan x=.35 y=0 z=.0 s=1; + haathchor x=-.01 y=.36 z=.05 s=.75 rise@9; + haathyuva x=.35 y=.34 z=.05 s=.85 rise@10; + haathraja x=.71 y=.36 z=.05 s=.75 rise@12; + kuanaage x=.35 y=0 z=.1 s=1; rajputra@9 nervous sweat
+n | अब पिता के लिए पिंड बढ़ा, और तीन हाथ निकले। चोर, युवक, और राजा! | set nadi:dusk; cam all; rajputra -.8,0 shock; + kuan x=.35 y=0 z=.0 s=1; + haathchor x=-.01 y=.36 z=.05 s=1.0 rise@9; + haathyuva x=.35 y=.34 z=.05 s=1.1 rise@10; + haathraja x=.71 y=.36 z=.05 s=1.0 rise@12; + kuanaage x=.35 y=0 z=.1 s=1; rajputra@9 nervous sweat
 betaal | बोल विक्रम, पिंड किसके हाथ में जाए? | set shamshan:night; cam duo; vikram KING suspicious; betaal BACK ride mean look=R; betaal@3 grin look=cam
 vikram | चोर के! युवक ने पैसे लिए, और राजा को भी सोना मिला। | cam close:vikram; vikram C stern point look=cam; vikram@2 think
 vikram | पर बेटा माँगा चोर ने था, और सोना भी उसी का था। | cam mid:vikram; vikram C content look=cam; + haathchor x=.6 y=.95 z=.1 s=.6 rise@3
