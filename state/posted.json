@@ -2357,28 +2357,5 @@
    }
   ],
   "posted_at": "2026-12-25T03:30:00+00:00"
- },
- "n17_nachiketa": {
-  "platforms": [
-   "instagram",
-   "youtube"
-  ],
-  "log": [
-   {
-    "platform": "instagram",
-    "provider": "buffer",
-    "at": "2026-12-25T13:30:00+00:00",
-    "scheduled": true,
-    "id": "6b2d6dff7d6a8c0c228b0aa6"
-   },
-   {
-    "platform": "youtube",
-    "provider": "zernio",
-    "at": "2026-12-25T13:30:00+00:00",
-    "scheduled": true,
-    "id": "6b2d6e021906e79339dbcd65"
-   }
-  ],
-  "posted_at": "2026-12-25T13:30:00+00:00"
  }
 }
