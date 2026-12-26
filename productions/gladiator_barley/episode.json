@@ -1,0 +1,432 @@
+{
+ "id": "gladiator_barley",
+ "channel": "Big Head Tales",
+ "title": "Gladiators Were Called Barley Men",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "epic"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_street",
+   "Roman gladiators didn't live on steak.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#8e3a2a",
+      "skin": "#c8946a",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "rome_street",
+   "Their daily food was mostly plants: barley, boiled beans, oatmeal and dried fruit.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "tunic": "#8e3a2a",
+      "skin": "#c8946a",
+      "hold": "bowl",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0.9,
+       -0.2,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.8,
+       -0.2,
+       0.8
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bowl",
+      "at": [
+       1.1,
+       -0.2,
+       0.8
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "grain_bag",
+      "at": [
+       -0.9,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "rome_street",
+   "They ate so much barley that people called them hordearii: barley eaters.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "drink",
+      "expr": "happy",
+      "tunic": "#8e3a2a",
+      "skin": "#c8946a",
+      "hold": "bowl"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "POINT",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "rome_street",
+   "Romans actually looked down on barley. Wheat was the classy grain.",
+   {
+    "cast": [
+     {
+      "id": "r",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "toga": true,
+      "hold": "bread",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "r",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "rome_street",
+   "But they believed barley made the body strong.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "confident",
+      "tunic": "#8e3a2a",
+      "skin": "#c8946a",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "rome_street",
+   "And the diet even included ash.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "tunic": "#3a7fc0",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "rome_street",
+   "So the fighters cheering crowds came to see were powered by porridge and beans.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 20,
+      "pose": "work",
+      "expr": "confident",
+      "tunic": "#8e3a2a",
+      "skin": "#c8946a"
+     },
+     {
+      "id": "h",
+      "who": "roman",
+      "at": [
+       0.5,
+       0.2
+      ],
+      "rz": -20,
+      "pose": "work",
+      "expr": "angry",
+      "tunic": "#2f5f9a",
+      "skin": "#e2b48c"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_street",
+   "Not the meat feast you see in the movies.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "tunic": "#8e3a2a",
+      "skin": "#c8946a",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "rome_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#8e3a2a",
+      "skin": "#c8946a",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Roman gladiators didn't live on steak.",
+  "Their daily food was mostly plants: barley, boiled beans, oatmeal and dried fruit.",
+  "They ate so much barley that people called them hordearii: barley eaters.",
+  "Romans actually looked down on barley. Wheat was the classy grain.",
+  "But they believed barley made the body strong.",
+  "And the diet even included ash.",
+  "So the fighters cheering crowds came to see were powered by porridge and beans.",
+  "Not the meat feast you see in the movies.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "diet high-energy, vegetarian: barley, beans, oatmeal, ash, dried fruit",
+   "source": "https://en.wikipedia.org/wiki/Gladiator",
+   "proof": "barley, boiled beans, oatmeal, ash, and dried fruit"
+  },
+  {
+   "claim": "called hordearii, eaters of barley",
+   "source": "https://en.wikipedia.org/wiki/Gladiator",
+   "proof": "hordearii (\"eaters of barley\")"
+  },
+  {
+   "claim": "barley thought inferior to wheat but strengthening",
+   "source": "https://en.wikipedia.org/wiki/Gladiator",
+   "proof": "thought barley inferior to wheat, but... strengthen the body"
+  }
+ ],
+ "dropped": [
+  "Plant-ash drink purpose and the Ephesus diet study left out (not on the source page)"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "MOSTLY PLANTS",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "HORDEARII",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "ASH?!",
+    "huge",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "drum"
+   ],
+   [
+    "03",
+    1.5,
+    "pop"
+   ],
+   [
+    "06",
+    0.6,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
