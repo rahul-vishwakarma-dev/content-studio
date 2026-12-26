@@ -36,12 +36,25 @@
   "video": "-8CnQ9zVXHM",
   "url": "https://www.youtube.com/shorts/-8CnQ9zVXHM",
   "publish_at": "2026-12-26T01:00:00Z",
-  "at": "2026-12-25T07:44:14+00:00"
+  "at": "2026-12-25T07:44:14+00:00",
+  "checked": "public"
  },
  "hk_rome_auction": {
   "video": "pKqbK_aVGNY",
   "url": "https://www.youtube.com/shorts/pKqbK_aVGNY",
   "publish_at": "2026-12-26T19:00:00Z",
   "at": "2026-12-25T21:58:45+00:00"
+ },
+ "hk_beast": {
+  "video": "DzEp6GoPcUE",
+  "url": "https://www.youtube.com/shorts/DzEp6GoPcUE",
+  "publish_at": "2026-12-27T01:00:00Z",
+  "at": "2026-12-26T07:22:19+00:00"
+ },
+ "hk_musashi_oar": {
+  "video": "Oxp8Y0P0D4Y",
+  "url": "https://www.youtube.com/shorts/Oxp8Y0P0D4Y",
+  "publish_at": "2026-12-27T19:00:00Z",
+  "at": "2026-12-26T07:22:28+00:00"
  }
 }
