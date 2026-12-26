@@ -21,10 +21,10 @@
   },
   "2026-12": {
    "zernio": 85,
-   "telegram": 48,
+   "telegram": 49,
    "upload-post": 2,
-   "buffer": 14,
-   "api": 2
+   "buffer": 15,
+   "api": 3
   }
  },
  "03_hanuman_bhookh": {
@@ -2397,6 +2397,7 @@
  "n02_kakudmi": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2413,9 +2414,14 @@
     "at": "2026-12-26T03:30:00+00:00",
     "scheduled": true,
     "id": "t5ypUC34p8Y"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-26T10:09:25.920612+00:00"
    }
   ],
-  "posted_at": "2026-12-26T03:30:00+00:00"
+  "posted_at": "2026-12-26T10:09:25.920612+00:00"
  },
  "vb_02_teen_dulhe": {
   "platforms": [
@@ -2439,5 +2445,28 @@
    }
   ],
   "posted_at": "2026-12-26T13:30:00+00:00"
+ },
+ "n18_lankini": {
+  "platforms": [
+   "instagram",
+   "youtube"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "buffer",
+    "at": "2026-12-27T03:30:00+00:00",
+    "scheduled": true,
+    "id": "6b2f925d20526577bbbb6ed4"
+   },
+   {
+    "platform": "youtube",
+    "provider": "api",
+    "at": "2026-12-27T03:30:00+00:00",
+    "scheduled": true,
+    "id": "jYdp74WO1Ws"
+   }
+  ],
+  "posted_at": "2026-12-27T03:30:00+00:00"
  }
 }
