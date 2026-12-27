@@ -21,7 +21,7 @@
   },
   "2026-12": {
    "zernio": 85,
-   "telegram": 50,
+   "telegram": 51,
    "upload-post": 2,
    "buffer": 16,
    "api": 4
@@ -2455,6 +2455,7 @@
  "n18_lankini": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2471,9 +2472,14 @@
     "at": "2026-12-27T03:30:00+00:00",
     "scheduled": true,
     "id": "jYdp74WO1Ws"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-27T06:23:33.129732+00:00"
    }
   ],
-  "posted_at": "2026-12-27T03:30:00+00:00"
+  "posted_at": "2026-12-27T06:23:33.129732+00:00"
  },
  "vb_03_teen_haath": {
   "platforms": [
