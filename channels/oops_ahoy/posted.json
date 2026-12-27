@@ -50,7 +50,8 @@
   "video": "DzEp6GoPcUE",
   "url": "https://www.youtube.com/shorts/DzEp6GoPcUE",
   "publish_at": "2026-12-27T01:00:00Z",
-  "at": "2026-12-26T07:22:19+00:00"
+  "at": "2026-12-26T07:22:19+00:00",
+  "checked": "public"
  },
  "hk_musashi_oar": {
   "video": "Oxp8Y0P0D4Y",
@@ -69,5 +70,11 @@
   "url": "https://www.youtube.com/shorts/K0q8_elT8Ys",
   "publish_at": "2026-12-28T19:00:00Z",
   "at": "2026-12-26T20:58:16+00:00"
+ },
+ "hk_iceman": {
+  "video": "zpKqVEkrAPg",
+  "url": "https://www.youtube.com/shorts/zpKqVEkrAPg",
+  "publish_at": "2026-12-29T01:00:00Z",
+  "at": "2026-12-27T07:21:48+00:00"
  }
 }
