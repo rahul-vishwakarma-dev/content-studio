@@ -21,7 +21,7 @@
   },
   "2026-12": {
    "zernio": 85,
-   "telegram": 51,
+   "telegram": 52,
    "upload-post": 2,
    "buffer": 17,
    "api": 5
@@ -2484,6 +2484,7 @@
  "vb_03_teen_haath": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2500,9 +2501,14 @@
     "at": "2026-12-27T13:30:00+00:00",
     "scheduled": true,
     "id": "1LTqZ6h5IdI"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-27T13:52:11.531317+00:00"
    }
   ],
-  "posted_at": "2026-12-27T13:30:00+00:00"
+  "posted_at": "2026-12-27T13:52:11.531317+00:00"
  },
  "n19_shiv_parvati": {
   "platforms": [
