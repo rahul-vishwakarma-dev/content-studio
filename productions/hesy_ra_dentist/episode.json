@@ -1,0 +1,496 @@
+{
+ "id": "hesy_ra_dentist",
+ "channel": "Big Head Tales",
+ "title": "The First Dentist in History Might Have Been an Ivory Carver",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "egypt_village",
+   "More than four and a half thousand years ago, an Egyptian official had a very modern sounding job.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "egypt_village",
+   "His name was Hesy-Ra. He served King Djoser, the king of the Step Pyramid.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     },
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0.5,
+       0.2
+      ],
+      "rz": -30,
+      "pose": "PROUD",
+      "expr": "confident",
+      "crown": true
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "egypt_village",
+   "He was a chief of the scribes.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "happy",
+      "mouth": "smile",
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "scroll",
+      "at": [
+       0.35,
+       -0.35,
+       0.0
+      ],
+      "s": 1.4
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "egypt_village",
+   "But one of his titles reads: Great one of the dentists.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "egypt_village",
+   "If that's right, he's the first person in Egyptian history officially called a dentist.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "grin"
+     },
+     {
+      "id": "p",
+      "who": "eg_worker",
+      "at": [
+       0.5,
+       0.1
+      ],
+      "rz": -30,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "egypt_village",
+   "Other experts read the same title as: Great one of the ivory cutters.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "egypt_village",
+   "So he may have been an artist, carving ivory.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "happy",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.45,
+       0.0
+      ],
+      "s": 0.8
+     },
+     {
+      "kind": "tray",
+      "at": [
+       0,
+       -0.45,
+       0.6
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ],
+  [
+   "08",
+   "museum",
+   "We know him from beautiful carved cedar wood panels in his tomb at Saqqara.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "stele",
+     "s": 1.0
+    }
+   }
+  ],
+  [
+   "09",
+   "dig",
+   "French archaeologists found that tomb in eighteen sixty one.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       0,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "basket",
+      "at": [
+       0.6,
+       -0.4,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "10",
+   "egypt_village",
+   "So the world's first dentist might really have been an ivory carver.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "egypt_village",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "More than four and a half thousand years ago, an Egyptian official had a very modern sounding job.",
+  "His name was Hesy-Ra. He served King Djoser, the king of the Step Pyramid.",
+  "He was a chief of the scribes.",
+  "But one of his titles reads: Great one of the dentists.",
+  "If that's right, he's the first person in Egyptian history officially called a dentist.",
+  "Other experts read the same title as: Great one of the ivory cutters.",
+  "So he may have been an artist, carving ivory.",
+  "We know him from beautiful carved cedar wood panels in his tomb at Saqqara.",
+  "French archaeologists found that tomb in eighteen sixty one.",
+  "So the world's first dentist might really have been an ivory carver.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "high official early Third Dynasty, under Djoser",
+   "source": "https://en.wikipedia.org/wiki/Hesy-Ra",
+   "proof": "lived and worked during the reign of king Djoser"
+  },
+  {
+   "claim": "title read as Great one of the dentists or of the ivory cutters",
+   "source": "https://en.wikipedia.org/wiki/Hesy-Ra",
+   "proof": "Great one of the ivory cutters / Great one of the dentists"
+  },
+  {
+   "claim": "if dentist reading correct, first officially titled dentist in Egyptian history",
+   "source": "https://en.wikipedia.org/wiki/Hesy-Ra",
+   "proof": "would be the first person in Egyptian history to be officially entitled as an occupational dentist"
+  },
+  {
+   "claim": "chief of the scribes",
+   "source": "https://en.wikipedia.org/wiki/Hesy-Ra",
+   "proof": "Chief of the scribes"
+  },
+  {
+   "claim": "cedar wood panels, tomb at Saqqara, found 1861 by French archaeologists",
+   "source": "https://en.wikipedia.org/wiki/Hesy-Ra",
+   "proof": "discovered in 1861 by Auguste Mariette and Jacques de Morgan"
+  },
+  {
+   "claim": "Djoser built the Step Pyramid",
+   "source": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+   "proof": "built for the burial of Pharaoh Djoser"
+  }
+ ],
+ "dropped": [
+  "c. 2600 BC date (not on the page): said 'more than four and a half thousand years ago'"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "HESY-RA",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "04",
+    0.3,
+    "CHIEF OF DENTISTS?",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "...OR IVORY CUTTERS?",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "1861",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "04",
+    0.3,
+    "drum"
+   ],
+   [
+    "06",
+    0.3,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
