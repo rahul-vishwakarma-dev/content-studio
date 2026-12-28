@@ -21,7 +21,7 @@
   },
   "2026-12": {
    "zernio": 85,
-   "telegram": 52,
+   "telegram": 53,
    "upload-post": 2,
    "buffer": 19,
    "api": 7
@@ -2513,6 +2513,7 @@
  "n19_shiv_parvati": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2529,9 +2530,14 @@
     "at": "2026-12-28T03:30:00+00:00",
     "scheduled": true,
     "id": "769R2Bz7C8M"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-28T12:15:57.489439+00:00"
    }
   ],
-  "posted_at": "2026-12-28T03:30:00+00:00"
+  "posted_at": "2026-12-28T12:15:57.489439+00:00"
  },
  "vb_04_sher": {
   "platforms": [
