@@ -64,7 +64,8 @@
   "video": "Sfc35n3u65M",
   "url": "https://www.youtube.com/shorts/Sfc35n3u65M",
   "publish_at": "2026-12-28T01:00:00Z",
-  "at": "2026-12-26T15:45:00+00:00"
+  "at": "2026-12-26T15:45:00+00:00",
+  "checked": "public"
  },
  "hk_haunted_house": {
   "video": "K0q8_elT8Ys",
@@ -89,5 +90,17 @@
   "url": "https://www.youtube.com/shorts/-gbvDl-Wmgs",
   "publish_at": "2026-12-30T01:00:00Z",
   "at": "2026-12-27T21:28:55+00:00"
+ },
+ "hk_window_war": {
+  "video": "iwsbrzeI3QY",
+  "url": "https://www.youtube.com/shorts/iwsbrzeI3QY",
+  "publish_at": "2026-12-30T19:00:00Z",
+  "at": "2026-12-28T08:18:08+00:00"
+ },
+ "hk_cleopatra_tomb": {
+  "video": "6Xhgnt8LJw0",
+  "url": "https://www.youtube.com/shorts/6Xhgnt8LJw0",
+  "publish_at": "2026-12-31T01:00:00Z",
+  "at": "2026-12-28T08:18:15+00:00"
  }
 }
