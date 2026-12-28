@@ -1,0 +1,510 @@
+{
+ "id": "draco_laws",
+ "channel": "Big Head Tales",
+ "title": "Why Harsh Rules Are Called Draconian",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "epic"
+ },
+ "beats": [
+  [
+   "01",
+   "greek_street",
+   "Ever called a rule draconian? Blame a man named Draco.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk",
+      "toga": true,
+      "hair": "#6a6a6a"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "greek_street",
+   "Around six twenty one BC, he gave Athens its first written laws.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "mouth": "talk",
+      "toga": true,
+      "hair": "#6a6a6a",
+      "hold": "scroll"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       0.7,
+       0.4,
+       0
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "greek_street",
+   "Before that, laws were only spoken, and families settled things with blood feuds.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.45,
+       0
+      ],
+      "rz": 40,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.45,
+       0
+      ],
+      "rz": -40,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "greek_street",
+   "His laws were put up on wooden tablets, for everyone to read.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0.3,
+       0
+      ],
+      "rz": -20,
+      "pose": "THINK",
+      "expr": "confused",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       -0.4,
+       0.3,
+       0
+      ],
+      "s": 1.4
+     },
+     {
+      "kind": "sign",
+      "at": [
+       -0.4,
+       0.3,
+       0.8
+      ],
+      "s": 1.4
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "greek_street",
+   "But the punishments were brutal.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk",
+      "toga": true,
+      "hair": "#6a6a6a"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "greek_street",
+   "Even stealing a cabbage could get you the death penalty.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O",
+      "tunic": "#3a7fc0",
+      "hold": "bowl"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "basket",
+      "at": [
+       0.5,
+       -0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "greek_street",
+   "Later writer Plutarch said Draco's code was written not in ink, but in blood.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "happy",
+      "mouth": "smile",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c"
+     }
+    ],
+    "cam": {
+     "on": "p",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "scroll",
+      "at": [
+       0.35,
+       -0.35,
+       0.0
+      ],
+      "s": 1.4
+     }
+    ]
+   }
+  ],
+  [
+   "08",
+   "greek_street",
+   "Then a lawmaker named Solon threw out all of Draco's laws, except the ones on murder.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin",
+      "toga": true,
+      "hair": "#c8843a"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "greek_street",
+   "But Draco's name stuck. Today, draconian means extremely harsh.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "FACEPALM",
+      "expr": "confused",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -30,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "greek_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "FACEPALM",
+      "expr": "confused",
+      "tunic": "#a8936c",
+      "hair": "#6a6a6a",
+      "skin": "#d8a47c"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -30,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "mouth": "grin",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Ever called a rule draconian? Blame a man named Draco.",
+  "Around six twenty one BC, he gave Athens its first written laws.",
+  "Before that, laws were only spoken, and families settled things with blood feuds.",
+  "His laws were put up on wooden tablets, for everyone to read.",
+  "But the punishments were brutal.",
+  "Even stealing a cabbage could get you the death penalty.",
+  "Later writer Plutarch said Draco's code was written not in ink, but in blood.",
+  "Then a lawmaker named Solon threw out all of Draco's laws, except the ones on murder.",
+  "But Draco's name stuck. Today, draconian means extremely harsh.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "code c. 621/620 BC",
+   "source": "https://en.wikipedia.org/wiki/Draco_(legislator)",
+   "proof": "established his legal code in the year 621/620 BC"
+  },
+  {
+   "claim": "first written constitution, replaced oral law and blood feud",
+   "source": "https://en.wikipedia.org/wiki/Draco_(legislator)",
+   "proof": "replaced the system of oral law and blood feud ... first written constitution of Athens"
+  },
+  {
+   "claim": "wooden tablets called axones",
+   "source": "https://en.wikipedia.org/wiki/Draco_(legislator)",
+   "proof": "The tablets were called axones"
+  },
+  {
+   "claim": "death for minor offences like stealing a cabbage",
+   "source": "https://en.wikipedia.org/wiki/Draco_(legislator)",
+   "proof": "death penalty ... even minor offences, such as stealing a cabbage"
+  },
+  {
+   "claim": "Plutarch: written not in ink but in blood",
+   "source": "https://en.wikipedia.org/wiki/Draco_(legislator)",
+   "proof": "written not in ink but in blood"
+  },
+  {
+   "claim": "Solon repealed all except homicide; 'draconian'",
+   "source": "https://en.wikipedia.org/wiki/Draco_(legislator)",
+   "proof": "All Draco's laws were repealed by Solon ... with the exception of the homicide law"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.4,
+    "DRACONIAN",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "02",
+    0.3,
+    "621 BC",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "STOLE A CABBAGE?",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.4,
+    "WRITTEN IN BLOOD",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "05",
+    0.3,
+    "boom"
+   ],
+   [
+    "06",
+    0.4,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
