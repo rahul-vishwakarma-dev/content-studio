@@ -14,7 +14,7 @@ Schedule rules
   is still due for YouTube.
 - An overdue katha is still posted up to KK_MAX_LATE_DAYS (default 3) after its slot;
   older ones are not posted late.
-- YouTube and Instagram both get the morning and evening katha (KK_YT_SLOTS / KK_IG_SLOTS).
+- Instagram gets the morning and evening katha, YouTube only the evening one from 29 Dec 2026 (YT_AM_UNTIL; KK_YT_SLOTS / KK_IG_SLOTS).
   Zernio has no monthly post cap; capped providers (Upload-Post) are still counted by KK_CAPS.
 - Providers that aren't set up (no secret) are skipped.
 - Free-plan budgets are counted per provider per month (KK_CAPS, e.g.
@@ -71,6 +71,9 @@ def enrich(ep):
     # Instagram only gets some slots (KK_IG_SLOTS) and no famous re-runs, so its caption teases the next reel it will really get
     nxt_ig = next((e for e in eps[i + 1:] if slot_ok(e, "instagram") and bool(e.get("film")) == bool(ep.get("film"))), None)
     ep["next_title_ig"] = nxt_ig["title"] if nxt_ig else None
+    # YouTube gets no morning films (YT_AM_UNTIL), so its description teases the next one it will really get. next_title stays: Telegram uses it
+    nxt_yt = next((e for e in eps[i + 1:] if slot_ok(e, "youtube") and bool(e.get("film")) == bool(ep.get("film"))), None)
+    ep["next_title_yt"] = nxt_yt["title"] if nxt_yt else None
     jay = ep.get("cta_title", "जय श्री राम")
     jay_en = ep.get("cta_en") or JAY_EN.get(jay, "Jai Shri Ram")
     for s in ep["segments"]:
@@ -154,6 +157,7 @@ def platform_slots(plat):
 
 
 YT_AM_SINCE = os.environ.get("KK_YT_AM_SINCE", "2026-12-11")  # morning reels go to YouTube from this date (older ones are not posted late)
+YT_AM_UNTIL = os.environ.get("KK_YT_AM_UNTIL", "2026-12-29")  # and stop from this one: Instagram only, while YouTube views are low (Rahul, 28 Dec 2026; review on 10 Jan 2027)
 
 IG_PM_SINCE = os.environ.get("KK_IG_PM_SINCE", "2026-12-23")  # evening reels go to Instagram from this date (older ones are not posted late)
 
@@ -164,7 +168,7 @@ def slot_ok(ep, plat):
     # of them pulled the whole account's reach down. Famous fill-ins (unparked when the AI refill is short) stay off Instagram.
     if plat == "instagram" and ep.get("famous") and os.environ.get("KK_IG_FAMOUS") != "1":
         return False
-    if plat == "youtube" and sl == "am" and ep["date"] < YT_AM_SINCE:
+    if plat == "youtube" and sl == "am" and not YT_AM_SINCE <= ep["date"] < YT_AM_UNTIL:
         return False
     if plat == "instagram" and sl == "pm" and ep["date"] < IG_PM_SINCE:
         return False
@@ -237,7 +241,7 @@ def due_work(st):
         have = set(st.get(ep["id"], {}).get("platforms", []))
         if now - slot_dt(ep) > max_late:
             # too old for a late post, except YouTube: anything already on Instagram drips onto YouTube (3h apart)
-            if "instagram" in have and "youtube" not in have and "youtube" in wanted_platforms() \
+            if "instagram" in have and "youtube" not in have and "youtube" in wanted_platforms() and slot_ok(ep, "youtube") \
                     and platform_has_room(st, "youtube") and spaced(st, "youtube"):
                 backlog.append((ep, ["youtube"]))
             continue

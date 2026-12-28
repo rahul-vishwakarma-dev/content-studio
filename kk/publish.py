@@ -23,7 +23,8 @@ def build_caption(ep, handle, plat=None):
         return (f"{hook_hi}{en}{theme}\n\n{summ}{moral}\n\n"
                 f"{cta}{nxt}\nऐसी ही कथाओं के लिए {handle} को फॉलो करें 🪔\n\n{tags}")
     num = f"कथा #{ep['num']} · " if ep.get("num") else ""
-    nxt = f"\n⏭️ अगली कथा: {ep['next_title']} — फॉलो करें ताकि छूटे नहीं!" if ep.get("next_title") else ""
+    nt = ep.get("next_title_yt" if plat == "youtube" else "next_title")
+    nxt = f"\n⏭️ अगली कथा: {nt} — फॉलो करें ताकि छूटे नहीं!" if nt else ""
     return (f"{num}{ep['yt_title'].replace(' #shorts', '')}\n\n{ep['summary']}\n{ep['moral']}\n\n"
             f"{cta}{nxt}\nऐसी ही कथाओं के लिए {handle} को फॉलो करें 🪔\n\n{tags}")
 
@@ -37,7 +38,7 @@ def publish(ep, video_path, platforms, user, api_key, cover=None, ig_handle="@ka
         if cover and os.path.exists(cover):
             kw["cover_url"] = cover  # SDK uploads a local file as the Reel cover
     if "youtube" in platforms:
-        kw.update(youtube_title=ep["yt_title"][:100], youtube_description=build_caption(ep, yt_handle) + " #shorts",
+        kw.update(youtube_title=ep["yt_title"][:100], youtube_description=build_caption(ep, yt_handle, plat="youtube") + " #shorts",
                   tags=[t.lstrip("#") for t in ep.get("tags", [])], privacyStatus="public", selfDeclaredMadeForKids=False,
                   containsSyntheticMedia=True, defaultLanguage="hi", defaultAudioLanguage="hi", categoryId="24")
     res = client.upload_video(video_path, title=ep["yt_title"][:100], user=user, platforms=platforms,

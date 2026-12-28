@@ -140,7 +140,7 @@ jobs:
           KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
           KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
           KK_IG_SLOTS: 'am,pm'   # both reels on Instagram again from 23 Dec 2026 (KK_IG_PM_SINCE in run.py); 'am' = morning only
-          KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
+          KK_YT_SLOTS: 'am,pm'   # but morning films dated from 29 Dec 2026 skip YouTube (YT_AM_UNTIL in run.py)
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
@@ -166,7 +166,7 @@ jobs:
       KK_CAPS: ${{ vars.KK_CAPS || 'upload-post:10' }}
       KK_MAX_LATE_DAYS: ${{ vars.KK_MAX_LATE_DAYS || '3' }}
       KK_IG_SLOTS: 'am,pm'   # both reels on Instagram again from 23 Dec 2026 (KK_IG_PM_SINCE in run.py); 'am' = morning only
-      KK_YT_SLOTS: 'am,pm'   # both reels on YouTube Shorts too (Zernio has no post cap); was evening only
+      KK_YT_SLOTS: 'am,pm'   # but morning films dated from 29 Dec 2026 skip YouTube (YT_AM_UNTIL in run.py)
       UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

@@ -2,6 +2,7 @@
 episode as not posted there, so the next "Katha Kosh" run makes it again and schedules it for the same slot.
 python tools/zernio_cancel.py <episode_id> [<episode_id> ...]
 python tools/zernio_cancel.py --to-youtube <episode_id> [...]     move a YouTube post from Zernio to our own YouTube access, same slot
+python tools/zernio_cancel.py --youtube-off <episode_id> [...]    take only our own YouTube upload off its time (private, title kept); the rest still goes out
 
 A video we uploaded ourselves is not deleted: it loses its time and stays private on the channel, marked "[not used]".
 
@@ -52,6 +53,20 @@ def cancel(ep):
     print(ep["id"], "still on:", rec["platforms"] or "nothing")
 
 
+def youtube_off(ep):
+    """Only for a film run.slot_ok keeps off YouTube, or the next run would upload it there again. Instagram is read back, not touched."""
+    if run.slot_ok(ep, "youtube"): sys.exit(f"{ep['id']}: YouTube still gets this film by the rules in run.py, nothing changed")
+    from kk import youtube
+    st = run.load_state(); rec = st.get(ep["id"], {})
+    l = next((x for x in rec.get("log", []) if x.get("platform") == "youtube" and x.get("provider") == "api" and x.get("scheduled")), None)
+    if not l: sys.exit(f"{ep['id']}: has no YouTube upload of ours with a time")
+    youtube.unschedule("katha-kosh", l["id"], mark=False)
+    rec["log"].remove(l); rec["platforms"] = [p for p in rec["platforms"] if p != "youtube"]; run.save_state(st)
+    for x in rec["log"]:
+        if x.get("provider") == "buffer": print("  Instagram on Buffer:", x["id"], buffer.post_status(x["id"]))
+    print(ep["id"], "still on:", rec["platforms"] or "nothing")
+
+
 def to_youtube(ep):
     """First our own upload with its time confirmed, only then Zernio's post goes, so the slot is never empty."""
     from kk import youtube
@@ -73,5 +88,5 @@ def to_youtube(ep):
 
 
 if __name__ == "__main__":
-    move = sys.argv[1:2] == ["--to-youtube"]
-    for i in sys.argv[2 if move else 1:]: (to_youtube if move else cancel)(run.episodes()[i])
+    act = {"--to-youtube": to_youtube, "--youtube-off": youtube_off}.get((sys.argv[1:2] or [""])[0])
+    for i in sys.argv[2 if act else 1:]: (act or cancel)(run.episodes()[i])

@@ -77,11 +77,17 @@ def publish(ep, video, description, cover=None, publish_at=None):
     return upload("katha-kosh", ep["yt_title"], description, video, cover, [*ep.get("tags", []), "katha kosh", "hindi kahani"], publish_at)
 
 
-def unschedule(slug, vid):
-    """Takes the time off a video that is not public yet. It stays on the channel, private, marked in its title; nothing is deleted."""
+def unschedule(slug, vid, mark=True):
+    """Takes the time off a video that is not public yet. It stays on the channel, private; nothing is deleted.
+    mark=True writes "[not used]" in its title, for a film that will be uploaded again. mark=False keeps the title, so the film can
+    simply get a new time later (upload() finds it by its title)."""
     yt, _ = connect(slug); v = yt.videos().list(part="snippet,status", id=vid).execute()["items"][0]
     if v["status"]["privacyStatus"] == "public": raise RuntimeError(f"youtube: {vid} is already public, left as it is")
-    s = {k: v["snippet"][k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in v["snippet"]}
-    yt.videos().update(part="snippet,status", body={"id": vid, "snippet": {**s, "title": ("[not used] " + v["snippet"]["title"])[:100]},
-                                                  "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
-    if yt.videos().list(part="status", id=vid).execute()["items"][0]["status"].get("publishAt"): raise RuntimeError(f"youtube: {vid} still has a time")
+    body = {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    if mark:
+        s = {k: v["snippet"][k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in v["snippet"]}
+        body["snippet"] = {**s, "title": ("[not used] " + v["snippet"]["title"])[:100]}
+    yt.videos().update(part="snippet,status" if mark else "status", body=body).execute()
+    got = yt.videos().list(part="snippet,status", id=vid).execute()["items"][0]
+    print(f"  YouTube: {vid} | {got['snippet']['title']} | {got['status']['privacyStatus']} | goes public: {got['status'].get('publishAt', 'never')}")
+    if got["status"].get("publishAt") or got["status"]["privacyStatus"] != "private": raise RuntimeError(f"youtube: {vid} still has a time or is not private: {got['status']}")

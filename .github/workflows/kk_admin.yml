@@ -3,7 +3,7 @@ run-name: "Katha Kosh · admin · ${{ inputs.action }} ${{ inputs.episode }}"
 on:
   workflow_dispatch:
     inputs:
-      action: { description: "to-youtube = from Zernio to our own YouTube access, same slot", type: choice, options: [cancel, to-youtube], default: cancel }
+      action: { description: "to-youtube = from Zernio to our own YouTube access, same slot; youtube-off = only YouTube loses its time, the rest still posts", type: choice, options: [cancel, to-youtube, youtube-off], default: cancel }
       episode: { description: "Episode ids, separated by spaces, whose scheduled posts are meant", required: true, type: string }
 permissions: { contents: write }
 concurrency: { group: katha-kosh-daily, cancel-in-progress: false }
@@ -24,7 +24,7 @@ jobs:
           R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
           KK_HANDLE: ${{ vars.KK_HANDLE || '@KathaKosh' }}
           EPISODES: ${{ inputs.episode }}
-          MOVE: ${{ inputs.action == 'to-youtube' && '--to-youtube' || '' }}
+          MOVE: ${{ inputs.action != 'cancel' && format('--{0}', inputs.action) || '' }}
         run: |
           pip install -q requests pillow google-api-python-client==2.187.0 google-auth==2.43.0
           python3 -u tools/zernio_cancel.py $MOVE $EPISODES

@@ -42,6 +42,8 @@ When you add a new episode file, also add its id to the `options` list in `.gith
 YouTube goes through our own access to Google's free API (`kk/youtube.py`, provider `api`; Rahul, 25 Dec 2026), not through Zernio. A film for a later slot is uploaded private with its time, and YouTube makes it public. `upload-post` is only the way out when that fails.
 Secrets: `BHT_YT_CLIENT_ID`, `BHT_YT_CLIENT_SECRET` (one Google app for all channels) and `KK_YT_STATS_REFRESH_TOKEN` (this channel's sign-in). The workflow "YouTube · check sign-ins" shows whether they work.
 
+**Morning films are not on YouTube from 29 Dec 2026** (`YT_AM_UNTIL` in `run.py`; Rahul, 28 Dec 2026): 9 AM films go to Instagram and Telegram, 7 PM films to all. To be reviewed on 10 Jan 2027; to undo it, set `YT_AM_UNTIL` to a far date.
+
 Turn YouTube on by setting `KK_PLATFORMS` = `instagram,youtube`. To post an old episode to YouTube only, run the workflow manually: pick the episode, platforms = `youtube`.
 
 ## Instagram format (17 Dec 2026, from per-reel data)
