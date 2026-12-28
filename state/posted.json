@@ -2564,8 +2564,7 @@
  },
  "n21_kaikeyi": {
   "platforms": [
-   "instagram",
-   "youtube"
+   "instagram"
   ],
   "log": [
    {
@@ -2574,13 +2573,6 @@
     "at": "2026-12-29T03:30:00+00:00",
     "scheduled": true,
     "id": "6b324d550ccd8b28dfb4cb37"
-   },
-   {
-    "platform": "youtube",
-    "provider": "api",
-    "at": "2026-12-29T03:30:00+00:00",
-    "scheduled": true,
-    "id": "KywYcLjDDZ8"
    }
   ],
   "posted_at": "2026-12-29T03:30:00+00:00"
