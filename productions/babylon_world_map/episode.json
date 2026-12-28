@@ -1,0 +1,497 @@
+{
+ "id": "babylon_world_map",
+ "channel": "Big Head Tales",
+ "title": "The Oldest Map of the World Is a Babylonian Clay Tablet",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "museum",
+   "This little clay tablet is the oldest known map of the whole world, as people knew it.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "tablet",
+     "s": 2.0
+    }
+   }
+  ],
+  [
+   "02",
+   "meso_tablet",
+   "It comes from Babylon, and it's more than twenty five hundred years old.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "smile",
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "meso_tablet",
+   "And the scribe wrote that he copied it from an even older map.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "meso_city",
+   "Through the middle runs the river Euphrates, with Babylon sitting on it.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "talk"
+     },
+     {
+      "id": "w",
+      "who": "eg_worker",
+      "at": [
+       0.5,
+       0.1
+      ],
+      "rz": -30,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#2f5f9a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "meso_city",
+   "Around all the land is a ring of water called the bitter river. The salt sea.",
+   {
+    "cast": [
+     {
+      "id": "w",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "surprised",
+      "robe": "#2f5f9a",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "w",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "meso_tablet",
+   "Beyond it are triangle shaped regions. Far off, mysterious lands.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused",
+      "robe": "#6a8a3a",
+      "fringe": false
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "meso_tablet",
+   "The writing even names monsters, like the Anzu bird and a scorpion man.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "dig",
+   "It was dug up at the city of Sippar, in what is now Iraq.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "eg_worker",
+      "at": [
+       0,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0.5,
+       -0.4,
+       0
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "museum",
+   "The British Museum got it in eighteen eighty two.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.85,
+       -0.55
+      ],
+      "rz": -20,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "exhibit": {
+     "kind": "tablet",
+     "s": 2.0
+    }
+   }
+  ],
+  [
+   "10",
+   "meso_city",
+   "The world was smaller back then. And Babylon was right near its heart.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "meso_city",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "This little clay tablet is the oldest known map of the whole world, as people knew it.",
+  "It comes from Babylon, and it's more than twenty five hundred years old.",
+  "And the scribe wrote that he copied it from an even older map.",
+  "Through the middle runs the river Euphrates, with Babylon sitting on it.",
+  "Around all the land is a ring of water called the bitter river. The salt sea.",
+  "Beyond it are triangle shaped regions. Far off, mysterious lands.",
+  "The writing even names monsters, like the Anzu bird and a scorpion man.",
+  "It was dug up at the city of Sippar, in what is now Iraq.",
+  "The British Museum got it in eighteen eighty two.",
+  "The world was smaller back then. And Babylon was right near its heart.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "oldest known depiction of the then known world",
+   "source": "https://en.wikipedia.org/wiki/Babylonian_world_map",
+   "proof": "oldest known depiction of the then known world"
+  },
+  {
+   "claim": "late 8th or 7th c BC, copied from old exemplar",
+   "source": "https://en.wikipedia.org/wiki/Babylonian_world_map",
+   "proof": "late 8th or 7th century BC date being more likely ... copied from its old exemplar"
+  },
+  {
+   "claim": "centred on Euphrates; Babylon on the Euphrates",
+   "source": "https://en.wikipedia.org/wiki/Babylonian_world_map",
+   "proof": "centered on the Euphrates ... Babylon is shown on the Euphrates"
+  },
+  {
+   "claim": "ring = bitter river, the salt sea; triangular regions beyond",
+   "source": "https://en.wikipedia.org/wiki/Babylonian_world_map",
+   "proof": "idmaratum bitter river, the salt sea ... triangular sections ... regions"
+  },
+  {
+   "claim": "Anzu-bird and scorpion-man mentioned",
+   "source": "https://en.wikipedia.org/wiki/Babylonian_world_map",
+   "proof": "the Anzu-bird, and scorpi[on-man]"
+  },
+  {
+   "claim": "excavated by Hormuzd Rassam at Sippar; British Museum 1882",
+   "source": "https://en.wikipedia.org/wiki/Babylonian_world_map",
+   "proof": "excavated by Hormuzd Rassam at Sippar ... acquired by the British Museum in 1882"
+  }
+ ],
+ "dropped": [
+  "'Babylon at the centre' (it is north of centre): said 'near the middle'"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.4,
+    "OLDEST WORLD MAP",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "THE BITTER RIVER",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "1882",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.6,
+    "drum"
+   ],
+   [
+    "07",
+    0.3,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
