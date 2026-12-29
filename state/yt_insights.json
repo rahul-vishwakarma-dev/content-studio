@@ -1,19 +1,37 @@
 {
- "at": "2026-12-27T22:37:59+00:00",
+ "at": "2026-12-29T02:05:03+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
-   "subscribers": 13,
-   "total_views": 15982,
-   "video_count": 19,
+   "subscribers": 14,
+   "total_views": 18111,
+   "video_count": 21,
    "videos": [
+    {
+     "id": "qhXNJQFYpfk",
+     "title": "The Oldest Map of the Whole World Fits in Your Hand #shorts",
+     "publishedAt": "2026-12-28T19:26:54Z",
+     "duration_s": 49,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "q7K_C0uqsO8",
+     "title": "Sponge Divers Found a 2,000-Year-Old Computer #shorts",
+     "publishedAt": "2026-12-28T14:50:36Z",
+     "duration_s": 46,
+     "views": 956,
+     "likes": 21,
+     "comments": 0
+    },
     {
      "id": "P6o0odsX0Go",
      "title": "The World's First Dentist? Ancient Egypt Isn't Sure #shorts",
-     "publishedAt": "2026-12-27T15:39:45Z",
+     "publishedAt": "2026-12-28T08:30:20Z",
      "duration_s": 45,
-     "views": 0,
-     "likes": 0,
+     "views": 321,
+     "likes": 5,
      "comments": 0
     },
     {
@@ -21,7 +39,7 @@
      "title": "An Emperor Taxed Pee, and Said Money Doesn't Smell #shorts",
      "publishedAt": "2026-12-27T14:40:32Z",
      "duration_s": 44,
-     "views": 1049,
+     "views": 1060,
      "likes": 25,
      "comments": 1
     },
@@ -30,7 +48,7 @@
      "title": "Roman Gladiators Ate Mostly Barley and Beans #shorts",
      "publishedAt": "2026-12-27T08:30:01Z",
      "duration_s": 34,
-     "views": 1054,
+     "views": 1061,
      "likes": 15,
      "comments": 0
     },
@@ -39,7 +57,7 @@
      "title": "The First Name in History Was on a Beer Receipt #shorts",
      "publishedAt": "2026-12-26T14:31:50Z",
      "duration_s": 44,
-     "views": 1064,
+     "views": 1068,
      "likes": 24,
      "comments": 0
     },
@@ -138,7 +156,7 @@
      "title": "Ancient Egypt's Pregnancy Test Used Wheat and Barley #shorts",
      "publishedAt": "2026-12-21T08:30:32Z",
      "duration_s": 57,
-     "views": 1439,
+     "views": 1440,
      "likes": 46,
      "comments": 2
     },
@@ -189,23 +207,15 @@
     }
    ],
    "analytics": {
-    "followers": 13,
+    "followers": 14,
     "reach": 0,
-    "impressions": 11285,
-    "likes": 197,
+    "impressions": 13892,
+    "likes": 241,
     "comments": 3,
-    "shares": 2,
+    "shares": 3,
     "saves": 0,
     "profileViews": 0,
     "reach_timeseries": [
-     {
-      "date": "2026-11-28",
-      "value": 0
-     },
-     {
-      "date": "2026-11-29",
-      "value": 0
-     },
      {
       "date": "2026-11-30",
       "value": 0
@@ -296,19 +306,19 @@
      },
      {
       "date": "2026-12-22",
-      "value": 2388
+      "value": 2380
      },
      {
       "date": "2026-12-23",
-      "value": 856
+      "value": 854
      },
      {
       "date": "2026-12-24",
-      "value": 0
+      "value": 2286
      },
      {
       "date": "2026-12-25",
-      "value": 0
+      "value": 331
      },
      {
       "date": "2026-12-26",
@@ -317,13 +327,21 @@
      {
       "date": "2026-12-27",
       "value": 0
+     },
+     {
+      "date": "2026-12-28",
+      "value": 0
+     },
+     {
+      "date": "2026-12-29",
+      "value": 0
      }
     ],
-    "watch_time_minutes": 3414,
-    "average_view_duration_seconds": 18,
+    "watch_time_minutes": 4581,
+    "average_view_duration_seconds": 20,
     "metric_type": "views",
     "data_source": "youtube_analytics_last_read",
-    "as_of": "2026-12-26T11:17:17.626000Z",
+    "as_of": "2026-12-28T11:17:11.033000Z",
     "stale": true,
     "stale_reason": "analytics_api_unavailable",
     "available_metrics": [
@@ -343,7 +361,7 @@
     },
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
-    "next_refresh_at": "2026-12-27T22:48:01.821603Z",
+    "next_refresh_at": "2026-12-29T02:15:06.395822Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
@@ -355,15 +373,33 @@
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 49,
-   "total_views": 26772,
-   "video_count": 81,
+   "total_views": 26843,
+   "video_count": 83,
    "videos": [
+    {
+     "id": "SgdX0aAIjT8",
+     "title": "चार भाइयों ने मरा शेर ज़िंदा कर दिया! 🦁 | विक्रम बेताल भाग 4 #shorts",
+     "publishedAt": "2026-12-28T13:30:26Z",
+     "duration_s": 56,
+     "views": 29,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "769R2Bz7C8M",
+     "title": "Why Did Shiva Insult Himself? 😲 | शिव और पार्वती #shorts",
+     "publishedAt": "2026-12-28T03:30:14Z",
+     "duration_s": 35,
+     "views": 2,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "1LTqZ6h5IdI",
      "title": "कुएँ से निकले तीन हाथ, असली पिता कौन? 😱 | विक्रम बेताल भाग 3 #shorts",
      "publishedAt": "2026-12-27T13:30:08Z",
      "duration_s": 68,
-     "views": 65,
+     "views": 66,
      "likes": 1,
      "comments": 0
     },
@@ -381,7 +417,7 @@
      "title": "राख से ज़िंदा हुई, अब पति कौन? 🔥 | विक्रम बेताल भाग 2 #shorts",
      "publishedAt": "2026-12-26T13:30:20Z",
      "duration_s": 64,
-     "views": 78,
+     "views": 79,
      "likes": 1,
      "comments": 0
     },
@@ -426,7 +462,7 @@
      "title": "A King Gave Birth To His Own Son 😲 | राजा मान्धाता की कथा #shorts",
      "publishedAt": "2026-12-24T03:30:15Z",
      "duration_s": 35,
-     "views": 10,
+     "views": 11,
      "likes": 1,
      "comments": 0
     },
@@ -480,7 +516,7 @@
      "title": "A Snake Hid Inside A Fruit 😲 | फल में छिपा तक्षक #shorts",
      "publishedAt": "2026-12-21T13:30:00Z",
      "duration_s": 32,
-     "views": 372,
+     "views": 373,
      "likes": 15,
      "comments": 0
     },
@@ -1092,9 +1128,27 @@
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
    "subscribers": 9,
-   "total_views": 14979,
-   "video_count": 48,
+   "total_views": 15241,
+   "video_count": 50,
    "videos": [
+    {
+     "id": "DBEyjMBBo-M",
+     "title": "जेब की चॉकलेट पिघली, और माइक्रोवेव बन गया! 🍫 #shorts",
+     "publishedAt": "2026-12-28T14:30:37Z",
+     "duration_s": 29,
+     "views": 227,
+     "likes": 1,
+     "comments": 0
+    },
+    {
+     "id": "Ci9qbuCZmTE",
+     "title": "ऊँट के कूबड़ में पानी नहीं होता! 🐫 #shorts",
+     "publishedAt": "2026-12-28T08:30:35Z",
+     "duration_s": 23,
+     "views": 1095,
+     "likes": 5,
+     "comments": 0
+    },
     {
      "id": "OENHj0ieQ68",
      "title": "दरवाज़ा छूते ही करंट क्यों लगता है? ⚡ #shorts",
@@ -1109,7 +1163,7 @@
      "title": "छिपकली छत पर उल्टी चलती है, गिरती क्यों नहीं? 🦎 #shorts",
      "publishedAt": "2026-12-27T08:30:26Z",
      "duration_s": 26,
-     "views": 5,
+     "views": 8,
      "likes": 0,
      "comments": 0
     },
@@ -1118,7 +1172,7 @@
      "title": "इंडक्शन पर आग नहीं, फिर पानी उबलता कैसे है? 🍳 #shorts",
      "publishedAt": "2026-12-26T14:30:25Z",
      "duration_s": 27,
-     "views": 501,
+     "views": 711,
      "likes": 0,
      "comments": 0
     },
@@ -1127,8 +1181,8 @@
      "title": "हिचकी में हिक की आवाज़ क्यों निकलती है? 😮 #shorts",
      "publishedAt": "2026-12-26T08:30:31Z",
      "duration_s": 25,
-     "views": 2012,
-     "likes": 7,
+     "views": 2028,
+     "likes": 8,
      "comments": 0
     },
     {
@@ -1136,7 +1190,7 @@
      "title": "थर्मस में चाय घंटों गर्म कैसे रहती है? ☕ #shorts",
      "publishedAt": "2026-12-25T14:30:11Z",
      "duration_s": 30,
-     "views": 1283,
+     "views": 1294,
      "likes": 6,
      "comments": 0
     },
@@ -1145,7 +1199,7 @@
      "title": "मच्छर एक नहीं, 6 सुइयाँ चुभाता है! 🦟 #shorts",
      "publishedAt": "2026-12-25T08:30:33Z",
      "duration_s": 28,
-     "views": 1685,
+     "views": 1705,
      "likes": 7,
      "comments": 0
     },
@@ -1154,7 +1208,7 @@
      "title": "मक्के का दाना बम की तरह क्यों फटता है? 🍿 #shorts",
      "publishedAt": "2026-12-24T14:30:26Z",
      "duration_s": 32,
-     "views": 1270,
+     "views": 1281,
      "likes": 8,
      "comments": 0
     },
@@ -1163,7 +1217,7 @@
      "title": "लिफ्ट की रस्सी टूट जाए तो क्या होगा? 😱 #shorts",
      "publishedAt": "2026-12-24T05:30:54Z",
      "duration_s": 28,
-     "views": 1345,
+     "views": 1350,
      "likes": 11,
      "comments": 0
     },
@@ -1190,8 +1244,8 @@
      "title": "सिक्के के नीचे स्टार या डॉट क्यों होता है? 🪙 #shorts",
      "publishedAt": "2026-12-22T13:30:19Z",
      "duration_s": 20,
-     "views": 406,
-     "likes": 4,
+     "views": 426,
+     "likes": 5,
      "comments": 0
     },
     {
