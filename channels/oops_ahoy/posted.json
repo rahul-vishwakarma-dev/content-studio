@@ -78,7 +78,8 @@
   "video": "zpKqVEkrAPg",
   "url": "https://www.youtube.com/shorts/zpKqVEkrAPg",
   "publish_at": "2026-12-29T01:00:00Z",
-  "at": "2026-12-27T07:21:48+00:00"
+  "at": "2026-12-27T07:21:48+00:00",
+  "checked": "public"
  },
  "hk_47_ronin": {
   "video": "UCp0tUrtBQs",
@@ -103,5 +104,11 @@
   "url": "https://www.youtube.com/shorts/6Xhgnt8LJw0",
   "publish_at": "2026-12-31T01:00:00Z",
   "at": "2026-12-28T08:18:15+00:00"
+ },
+ "hk_ninth_legion": {
+  "video": "WKtdvXstcmU",
+  "url": "https://www.youtube.com/shorts/WKtdvXstcmU",
+  "publish_at": "2026-12-31T19:00:00Z",
+  "at": "2026-12-29T08:25:53+00:00"
  }
 }
