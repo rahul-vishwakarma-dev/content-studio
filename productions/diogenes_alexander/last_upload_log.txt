@@ -7,4 +7,4 @@ Traceback (most recent call last):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/content-studio/content-studio/kk/buffer.py", line 103, in publish_youtube
     raise RuntimeError(f"buffer createPost: {res.get('message')}")
-RuntimeError: buffer createPost: You have already scheduled the maximum number of posts YouTube allows in a day (0). Please consider scheduling this post for another day.
+RuntimeError: buffer createPost: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.
