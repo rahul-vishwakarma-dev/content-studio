@@ -1,19 +1,22 @@
-"""Big Head Tales posting slots: one Short a day in the evening, spaced so Buffer never refuses it.
+"""Big Head Tales evening slots: one Short a day at 7:00 PM IST (13:30 UTC, Rahul 17 Dec).
 
-Buffer free plan allows 1 YouTube post per channel per rolling 24 h. On 19 Dec 2026 a post exactly 24 h after the
-one before failed with "daily posting limit for this channel has been reached", so every post keeps GAP (24 h
-10 min) from every other Big Head Tales post, sent or scheduled.
-
-Slots start at 7:00 PM IST (13:30 UTC, Rahul 17 Dec). When yesterday's post was later than that, today's slot moves
-to yesterday's time + 10 min (7:00, 7:10, 7:20 ...). Past 9:00 PM IST the drift stops: that day is skipped and the
-next day starts again at 7:00 PM.
+yt_direct.py uploads each film straight to YouTube for its slot (since 30 Dec 2026), so Buffer's rolling 24 h limit no
+longer shifts the time. GAP only keeps two films off the same evening.
 """
-import datetime as dt
+import datetime as dt, json
 
 UTC = dt.timezone.utc
 SLOT_H, SLOT_M = 13, 30                      # 13:30 UTC = 7:00 PM IST
 LATEST_H, LATEST_M = 15, 30                  # 15:30 UTC = 9:00 PM IST: no later than this
-GAP = dt.timedelta(hours=24, minutes=10)     # Buffer's limit is a rolling 24 h; keep 10 min spare
+GAP = dt.timedelta(hours=20)                  # one film an evening
+
+
+def due(read):
+    """The evening a film is planned for, or None. read(name) = the text of that file on the film's publish branch ("" = none)."""
+    for name, key in (("youtube_direct.json", "publish_at"), ("publish_result.json", "due_at"), ("publish.json", "due_at")):
+        try: t = dt.datetime.fromisoformat(json.loads(read(name))[key].replace("Z", "+00:00"))
+        except Exception: continue
+        return t if t.hour >= 12 else None   # the 2 PM IST posts have their own slot
 
 
 def clear(t, dues):

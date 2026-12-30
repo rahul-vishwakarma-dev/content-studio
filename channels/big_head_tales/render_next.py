@@ -53,22 +53,13 @@ def commit_info(ref):
 
 def scheduled_dues():
     fetch("publish/big-head-tales/")
-    dues = []
-    for b in branches("publish/big-head-tales/"):
-        for f in ("publish_result.json", "publish.json"):
-            txt = sh(f"git show origin/publish/big-head-tales/{b}:productions/{b}/{f}", check=False)
-            try:
-                d = json.loads(txt).get("due_at")
-            except Exception:
-                d = None
-            if d:
-                dues.append(dt.datetime.fromisoformat(d.replace("Z", "+00:00")))
-                break
-    return dues
+    sys.path.insert(0, REPO)
+    from channels.big_head_tales import slots
+    read = lambda b: lambda name: sh(f"git show origin/publish/big-head-tales/{b}:productions/{b}/{name}", check=False)
+    return [d for d in (slots.due(read(b)) for b in branches("publish/big-head-tales/")) if d]
 
 
 def next_slot(dues):
-    # Buffer allows 1 YouTube post per rolling 24 h: slots.py keeps every post 24 h 10 min apart
     sys.path.insert(0, REPO)
     from channels.big_head_tales import slots
     return slots.next_slot(dues, dt.datetime.now(UTC) + dt.timedelta(hours=1))
@@ -160,7 +151,7 @@ def finish(st):
     if os.path.exists(STATE): os.remove(STATE)
     mins = (time.time() - st["started"]) / 60
     done("DONE", f"{fid} '{spec['title']}' scheduled {spec['due_at']} (7:00 PM IST), {dur:.1f}s, render {mins:.0f} min. "
-                 "The upload workflow schedules it in Buffer: check publish_result.json on that branch in ~5 min.")
+                 "It waits on that branch; yt_direct.py evening hands it to YouTube when its slot is near.")
 
 
 def main():
