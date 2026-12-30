@@ -21,9 +21,9 @@
   },
   "2026-12": {
    "zernio": 85,
-   "telegram": 56,
+   "telegram": 57,
    "upload-post": 2,
-   "buffer": 22,
+   "buffer": 23,
    "api": 9
   }
  },
@@ -2620,7 +2620,8 @@
  },
  "n23_neelkanth": {
   "platforms": [
-   "instagram"
+   "instagram",
+   "telegram"
   ],
   "log": [
    {
@@ -2629,9 +2630,14 @@
     "at": "2026-12-30T03:30:00+00:00",
     "scheduled": true,
     "id": "6b33630a540cfa94438d1414"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-30T10:51:36.711369+00:00"
    }
   ],
-  "posted_at": "2026-12-30T03:30:00+00:00"
+  "posted_at": "2026-12-30T10:51:36.711369+00:00"
  },
  "vb_06_rakshas": {
   "platforms": [
@@ -2655,5 +2661,20 @@
    }
   ],
   "posted_at": "2026-12-30T13:30:00+00:00"
+ },
+ "n25_ram_naam": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "buffer",
+    "at": "2026-12-31T03:30:00+00:00",
+    "scheduled": true,
+    "id": "6b34e240131484acae75cf0c"
+   }
+  ],
+  "posted_at": "2026-12-31T03:30:00+00:00"
  }
 }
