@@ -21,7 +21,7 @@
   },
   "2026-12": {
    "zernio": 85,
-   "telegram": 57,
+   "telegram": 58,
    "upload-post": 2,
    "buffer": 23,
    "api": 9
@@ -2642,6 +2642,7 @@
  "vb_06_rakshas": {
   "platforms": [
    "instagram",
+   "telegram",
    "youtube"
   ],
   "log": [
@@ -2658,9 +2659,14 @@
     "at": "2026-12-30T13:30:00+00:00",
     "scheduled": true,
     "id": "2ji2pTy9A1M"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2026-12-30T17:15:57.344098+00:00"
    }
   ],
-  "posted_at": "2026-12-30T13:30:00+00:00"
+  "posted_at": "2026-12-30T17:15:57.344098+00:00"
  },
  "n25_ram_naam": {
   "platforms": [
