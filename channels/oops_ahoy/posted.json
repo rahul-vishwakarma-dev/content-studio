@@ -99,7 +99,8 @@
   "video": "iwsbrzeI3QY",
   "url": "https://www.youtube.com/shorts/iwsbrzeI3QY",
   "publish_at": "2026-12-30T19:00:00Z",
-  "at": "2026-12-28T08:18:08+00:00"
+  "at": "2026-12-28T08:18:08+00:00",
+  "checked": "public"
  },
  "hk_cleopatra_tomb": {
   "video": "6Xhgnt8LJw0",
@@ -130,5 +131,11 @@
   "url": "https://www.youtube.com/shorts/CZmYFGRTFKA",
   "publish_at": "2027-01-02T01:00:00Z",
   "at": "2026-12-30T08:00:05+00:00"
+ },
+ "hk_sunken_city": {
+  "video": "4e1xcIKgzJw",
+  "url": "https://www.youtube.com/shorts/4e1xcIKgzJw",
+  "publish_at": "2027-01-02T19:00:00Z",
+  "at": "2026-12-30T22:48:40+00:00"
  }
 }
