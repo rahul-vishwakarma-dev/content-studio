@@ -11,5 +11,16 @@
   "selfDeclaredMadeForKids": false
  },
  "publish_at": "2026-12-30T13:30:00Z",
- "at": "2026-12-30T05:10:49+00:00"
+ "at": "2026-12-30T05:10:49+00:00",
+ "checked_at": "2026-12-30T16:31:18+00:00",
+ "status_after": {
+  "uploadStatus": "processed",
+  "privacyStatus": "public",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ },
+ "verified": "public"
 }
