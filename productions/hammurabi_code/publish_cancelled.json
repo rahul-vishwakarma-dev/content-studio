@@ -1,0 +1,13 @@
+{
+ "reason": "posted directly on YouTube (https://www.youtube.com/shorts/0RksZ32GJC0, publish_at 2026-12-31T13:30:00Z)",
+ "at": "2026-12-30T05:10:58+00:00",
+ "was": {
+  "result": "buffer-scheduled:6b2ef3372b0a871074014cbc",
+  "due_at": "2026-12-31T15:20:00+00:00",
+  "at": "2026-12-25T22:50:31+00:00",
+  "title": "This 3,800-Year-Old Law Would Execute Bad Builders #shorts"
+ },
+ "status_before": "scheduled",
+ "deleted": "6b2ef3372b0a871074014cbc",
+ "due_at_was": "2026-12-31T15:20:00Z"
+}
