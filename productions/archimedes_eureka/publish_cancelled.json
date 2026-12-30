@@ -1,0 +1,13 @@
+{
+ "reason": "posted directly on YouTube (https://www.youtube.com/shorts/mEG5-NLM3M0, publish_at 2027-01-01T13:30:00Z)",
+ "at": "2026-12-30T05:11:08+00:00",
+ "was": {
+  "result": "buffer-scheduled:6b3035ae08ffecf39ea57bae",
+  "due_at": "2027-01-01T15:30:00+00:00",
+  "at": "2026-12-26T21:46:22+00:00",
+  "title": "Archimedes, a Bath, and a Fake Gold Crown #shorts"
+ },
+ "status_before": "scheduled",
+ "deleted": "6b3035ae08ffecf39ea57bae",
+ "due_at_was": "2027-01-01T15:30:00Z"
+}
