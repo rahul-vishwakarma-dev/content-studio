@@ -3,6 +3,7 @@
     python channels/big_head_tales/yt_direct.py <film> [publish_at_utc]
     python channels/big_head_tales/yt_direct.py verify        # (cron) check every scheduled direct upload whose time passed
     python channels/big_head_tales/yt_direct.py auto          # (cron) fill the next 2 PM IST slot from the stock
+    python channels/big_head_tales/yt_direct.py evening       # (cron) fill every empty 7 PM IST slot of the next days
 
 Run on the film's publish/big-head-tales/<film> branch (needs productions/<film>/publish.json with video_url).
 With publish_at (e.g. 2026-12-23T08:30:00Z) the video goes up private and YouTube makes it public at that time.
@@ -52,7 +53,7 @@ def main(film, publish_at=None):
         path = os.path.join(tempfile.mkdtemp(), f"{film}.mp4")
         fetch(src, path)
     yt = build("youtube", "v3", credentials=creds(), cache_discovery=False)
-    ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]["title"]
+    me = yt.channels().list(part="snippet,contentDetails", mine=True).execute()["items"][0]; ch = me["snippet"]["title"]
     print("channel:", ch)
     if "big head" not in ch.lower():
         raise SystemExit(f"refresh token belongs to '{ch}', not Big Head Tales: not uploading")
@@ -62,13 +63,19 @@ def main(film, publish_at=None):
     tags = [t.lstrip("#") for t in spec.get("tags", [])] or ["history", "ancient history", "true story", "shorts"]
     body = {"snippet": {"title": spec["title"][:100], "description": spec.get("description", "")[:4900], "tags": tags[:15],
                         "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": status}
-    req = yt.videos().insert(part="snippet,status", body=body,
-                             media_body=MediaFileUpload(path, mimetype="video/mp4", chunksize=8 << 20, resumable=True))
-    resp = None
-    while resp is None:
-        st, resp = req.next_chunk()
-        if st: print(f"  upload {int(st.progress() * 100)}%")
-    vid = resp["id"]
+    from kk import youtube
+    old = next((v for v in youtube.latest(yt, me["contentDetails"]["relatedPlaylists"]["uploads"]) if v["snippet"]["title"].strip() == spec["title"][:100].strip()), None)
+    if old:   # a run that broke off after the upload must not post the film twice
+        vid = old["id"]; print(f"already on YouTube ({vid}, {old['status']['privacyStatus']}), not uploading it again")
+        if publish_at and old["status"]["privacyStatus"] == "private": yt.videos().update(part="status", body={"id": vid, "status": status}).execute()
+    else:
+        req = yt.videos().insert(part="snippet,status", body=body,
+                                 media_body=MediaFileUpload(path, mimetype="video/mp4", chunksize=8 << 20, resumable=True))
+        resp = None
+        while resp is None:
+            st, resp = req.next_chunk()
+            if st: print(f"  upload {int(st.progress() * 100)}%")
+        vid = resp["id"]
     got = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     url = f"https://www.youtube.com/shorts/{vid}"
     print("YouTube:", url, json.dumps(got))
@@ -79,7 +86,9 @@ def main(film, publish_at=None):
     if locked:
         raise SystemExit("YouTube kept the video LOCKED PRIVATE: the API project is not audited yet. Post this slot another way.")
     import cancel_post
-    cancel_post.main(film, f"posted directly on YouTube ({url}, publish_at {publish_at or 'now'})")
+    note = cancel_post.main(film, f"posted directly on YouTube ({url}, publish_at {publish_at or 'now'})")
+    if note.get("delete_error"):
+        raise SystemExit(f"{film}: is on YouTube ({url}) but its Buffer post could not be deleted, delete it by hand or it goes out twice: {note['delete_error']}")
 
 
 def upload_post_fallback(film, spec, path):
@@ -175,7 +184,6 @@ def pick(refs, slot):
 
 def auto():
     """Make sure the next 2 PM IST slot has a film scheduled straight on YouTube."""
-    import subprocess
     now = datetime.datetime.now(datetime.timezone.utc)
     t = now.replace(hour=SLOT_UTC[0], minute=SLOT_UTC[1], second=0, microsecond=0)
     if t < now + datetime.timedelta(hours=1): t += datetime.timedelta(days=1)
@@ -185,7 +193,12 @@ def auto():
     if not choice:
         if why.startswith("NO FILM"): raise SystemExit(why)
         return
-    film, ref = choice
+    send(*choice, slot)
+
+
+def send(film, ref, slot):
+    """Upload a stocked film for a slot and save the result on its publish branch."""
+    import subprocess
     wt = f"/tmp/auto_{film}"
     subprocess.run(["git", "worktree", "add", "-f", "--detach", wt, ref], check=True)
     cwd = os.getcwd(); os.chdir(wt)
@@ -193,11 +206,46 @@ def auto():
         main(film, slot)
     finally:
         os.chdir(cwd)
-        subprocess.run(f'cd {wt} && git add -A productions/{film} && (git diff --cached --quiet || git commit -qm "Big Head Tales: {film} scheduled for the 2 PM slot {slot} [skip ci]") '
+        subprocess.run(f'cd {wt} && git add -A productions/{film} && (git diff --cached --quiet || git commit -qm "Big Head Tales: {film} scheduled for {slot} [skip ci]") '
                        f'&& git push -q origin HEAD:refs/heads/publish/big-head-tales/{film}', shell=True, check=True)
+
+
+EVENING_UTC = (13, 30)   # 7:00 PM IST
+EVENINGS = 6             # how many evenings ahead are handed to YouTube
+
+
+def pick_evening(films, day):
+    """The film for an evening: the one planned for that day (in Buffer or stocked), else the stocked film planned furthest away.
+    films = [(due, film, ref, in_buffer)]. A film Buffer holds for another day stays on its day."""
+    own = [f for f in films if f[0].date() == day]
+    return min(own) if own else max((f for f in films if not f[3]), default=None)
+
+
+def evening():
+    """Fill every empty 7 PM IST slot of the next days straight on YouTube (Buffer refuses new YouTube posts since 28 Dec 2026)."""
+    now = datetime.datetime.now(datetime.timezone.utc); day0 = now.replace(hour=EVENING_UTC[0], minute=EVENING_UTC[1], second=0, microsecond=0)
+    when = lambda s: datetime.datetime.fromisoformat(s.replace("Z", "+00:00")); films, taken = [], set()
+    for film, ref in _publish_refs():
+        read = lambda name: _show(ref, f"productions/{film}/{name}") or {}
+        yd, res, spec = read("youtube_direct.json"), read("publish_result.json"), read("publish.json")
+        if yd:
+            if yd.get("publish_at") and when(yd["publish_at"]).hour >= 12: taken.add(when(yd["publish_at"]).date())
+        elif res.get("result"):
+            if when(res["due_at"]) > now: films.append((when(res["due_at"]), film, ref, True))
+        elif spec.get("due_at") and spec.get("video_url") and not spec.get("manual"): films.append((when(spec["due_at"]), film, ref, False))
+    empty = []
+    for t in (day0 + datetime.timedelta(days=n) for n in range(EVENINGS)):
+        slot = t.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if t.date() in taken: print(f"evening {slot}: already on YouTube"); continue
+        if t < now + datetime.timedelta(hours=1): continue
+        f = pick_evening(films, t.date())
+        if not f: print(f"evening {slot}: NO FILM IN STOCK"); empty.append(t); continue
+        films.remove(f); print(f"evening {slot}: {f[1]} (was due {f[0].isoformat()}{', in Buffer' if f[3] else ''})"); send(f[1], f[2], slot)
+    if empty and empty[0] < now + datetime.timedelta(days=2): raise SystemExit("no film for the evening of " + empty[0].strftime("%d %b"))
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "verify": verify()
     elif sys.argv[1] == "auto": auto()
+    elif sys.argv[1] == "evening": evening()
     else: main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

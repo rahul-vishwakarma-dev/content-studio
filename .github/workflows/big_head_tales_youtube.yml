@@ -1,6 +1,6 @@
-name: "Big Head Tales · 2 PM post straight to YouTube"
+name: "Big Head Tales · posts straight to YouTube"
 run-name: "Big Head Tales YouTube · ${{ inputs.film || 'auto' }}"
-# Uploads one film to @bigheadtalestv with the YouTube Data API (free), optionally scheduled with publish_at,
+# Both daily posts (2 PM and 7 PM IST). Uploads a film to @bigheadtalestv with the YouTube Data API (free), optionally scheduled with publish_at,
 # then deletes its Buffer post so it is not posted twice. Needs secrets BHT_YT_REFRESH_TOKEN + YT_CLIENT_ID/SECRET.
 # Fails with "LOCKED PRIVATE" while Google's API audit for the project is pending (then use Upload-Post).
 on:
@@ -10,7 +10,7 @@ on:
     - cron: "40 20 * * *"       # 2:10 AM IST: third try for tomorrow's 2 PM
   workflow_dispatch:
     inputs:
-      film: { description: "Production folder under productions/ (its publish branch must exist), 'verify' or 'auto' (verify, then fill the next 2 PM slot from stock)", required: true }
+      film: { description: "Production folder under productions/ (its publish branch must exist), 'verify' or 'auto' (verify, then fill the next 2 PM and 7 PM slots from stock)", required: true }
       publish_at: { description: "UTC time to go public, e.g. 2026-12-23T08:30:00Z (empty = now)", default: "" }
 concurrency: { group: "big-head-tales-upload", cancel-in-progress: false }
 permissions: { contents: write }
@@ -44,6 +44,9 @@ jobs:
       - name: Fill the next 2 PM slot from the stock (stocked film with the furthest evening slot)
         if: env.FILM == 'auto'
         run: python channels/big_head_tales/yt_direct.py auto
+      - name: Fill the empty 7 PM slots of the next 6 evenings
+        if: always() && env.FILM == 'auto'
+        run: python channels/big_head_tales/yt_direct.py evening
       - name: Upload
         if: env.FILM != 'verify' && env.FILM != 'auto'
         working-directory: pub

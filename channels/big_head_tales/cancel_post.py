@@ -4,7 +4,7 @@
 
 Run on the film's publish/big-head-tales/<film> branch. Deletes its scheduled Buffer post (if any), moves
 publish_result.json to publish_cancelled.json, marks publish.json "manual" and drops its due_at, so publish.py,
-release_stock.py and the 24 h slot guard all leave it alone and its 7 PM IST slot is free again.
+yt_direct.py and the slot guard all leave it alone and its 7 PM IST slot is free again.
 """
 import datetime, json, os, sys
 
@@ -35,7 +35,7 @@ def main(film, reason):
     spec = json.load(open(spec_p)); note["due_at_was"] = spec.pop("due_at", None); spec["manual"] = True
     json.dump(spec, open(spec_p, "w"), indent=1, ensure_ascii=False)
     json.dump(note, open(os.path.join(d, "publish_cancelled.json"), "w"), indent=1, ensure_ascii=False)
-    print(json.dumps(note, ensure_ascii=False))
+    print(json.dumps(note, ensure_ascii=False)); return note
 
 
 if __name__ == "__main__":
