@@ -14,7 +14,8 @@ SR = 24000
 GAP = 0.2                            # seconds between two script lines
 LUFS = -16.7                         # with peaks at 0.89: the level of the channel's earlier voice (measured on 6 films, -16.4 to -17.1)
 # How to say names the model gets wrong (its American sound letters: A = ay, I = eye, O = oh, W = ow, Y = oy). One film's own: episode.json voice.names
-NAMES = {}
+NAMES = {"Ptahmes": "tˈɑmɛs", "Pierre": "piˈɛɹ", "Hiero": "hˈIəɹO", "Bubastis": "bjubˈæstɪs", "Mithridates": "mˌɪθɹədˈATiz", "Kushim": "kˈuʃɪm", "Berthier": "bˌɛɹtiˈA",
+         "Djoser": "ʤˈOsəɹ", "Menkaure": "mɛnkˈWɹA", "Catullus": "kətˈʌləs", "Hesy-Ra": "hˌɛsi ɹˈɑ"}
 
 _pipe = None
 GUESSED = {}      # {word: how the model will say it}, filled while it reads

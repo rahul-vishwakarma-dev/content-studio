@@ -34,7 +34,7 @@ said why he wanted an army, and stopped on a paint fact instead of an ending (e.
    that's why…" line. Never stop mid-story or on a side fact.
 5. **Length check before voice:** read the script as a viewer with zero background. Write down each question it raises;
    if any is left unanswered, add the line. Then cut every line that doesn't serve hook, context, tension or ending.
-   Typical result 35-90 s (≈ 80-200 words; Adam reads ~2.3 words/s). Longer is fine if the story truly needs it.
+   Typical result 35-90 s (≈ 80-200 words; the voice reads ~2.7 words/s). Longer is fine if the story truly needs it.
 6. **Cost:** the voice is free; render time scales with length (~5-6 h per minute at SPP 4). So: as long as needed, never padded.
 - Slot: **13:30 UTC daily (7:00 PM IST = 8:30 AM US Eastern)**, since 17 Dec (Rahul: "daily shaam 7 baje, 24 ghante ki window kabhi break na ho"). Buffer free plan: 1 YouTube post/day (its day is not UTC, so every post stays 24 h from every other), ≤10 queued.
 - Queue: `channels/big_head_tales/topics.json` in order, a source page per topic.
@@ -46,7 +46,7 @@ Rahul (17 Dec): keep 60 days of Shorts stocked so posting goes on even if Claude
   A film is `episode.json` with `"beats": [[shot, set, line], ...]` (the script word for word) + a short `film.py`
   (sets, cast, acting, cameras) + a 15-line `assemble.py`. Template: `productions/egypt_pregnancy_test/`.
 - **Timing:** shot lengths come from `voice/words.json` by word count (no phrase matching). With no voice yet, bht
-  estimates the timing (Adam ~2.42 words/s), so film code and stills can be finished before the voice exists. Time
+  estimates the timing (~2.7 words/s), so film code and stills can be finished before the voice exists. Time
   actions as fractions of `DUR` or with `S.word_at(shot, word)`, not fixed seconds near a shot's end.
 - **Voice later:** a film that is finished except for its voice can be committed as `VOICE-PENDING: <id> (...)` instead of
   READY. Workflow "Big Head Tales · voice for VOICE-PENDING films" (daily 01:41 UTC) gives it the free voice, commits `READY:`,
