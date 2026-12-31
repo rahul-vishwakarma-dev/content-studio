@@ -1,13 +1,14 @@
-name: "Animation · voice (ElevenLabs key 2 only)"
+name: "Animation · voice"
 run-name: "Animation voice · ${{ inputs.production || github.ref_name }}"
-# Makes productions/<film>/voice/{voice.mp3,words.json} with ElevenLabs key 2 only
-# and commits them back to the branch. Skips if the voice already exists unless "force" is ticked (spends credits).
+# Makes productions/<film>/voice/{voice.mp3,words.json} and commits them back to the branch. Big Head Tales films get the free
+# English voice (Kokoro, no credits); any other film uses ElevenLabs key 2 only (spends credits).
+# Skips if the voice already exists unless "force" is ticked.
 # Start it by hand (Actions tab) or by pushing a branch named voice/<film>, e.g. voice/mangalyaan.
 on:
   workflow_dispatch:
     inputs:
       production: { description: "Production folder under productions/", default: "mangalyaan" }
-      force: { description: "Re-make the voice (spends credits)", type: boolean, default: false }
+      force: { description: "Re-make the voice (spends credits, except on Big Head Tales)", type: boolean, default: false }
   push:
     branches: ["voice/**"]
 concurrency: { group: "animation-voice-${{ github.ref_name }}", cancel-in-progress: false }
@@ -15,12 +16,12 @@ permissions: { contents: write }
 jobs:
   voice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       # ELEVENLABS_API_KEY (the paid plan) is left out on purpose: its credits are for Katha Kosh and Kabhi Socha.
       ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
       # Only key 2. No rotation over other free accounts (ElevenLabs allows one free account per person). When key 2
-      # is out of credits the voice waits for its monthly reset (films stay VOICE-PENDING).
+      # is out of credits the voice waits for its monthly reset.
       KEYS_ELEVENLABS_ANIM: ELEVENLABS_API_KEY_2
     steps:
       - uses: actions/checkout@v4
@@ -31,8 +32,14 @@ jobs:
         run: |
           P="${{ inputs.production }}"; [ -n "$P" ] || P="${GITHUB_REF_NAME#voice/}"
           echo "PROD=$P" >> "$GITHUB_ENV"; echo "production: $P"
+      - name: What the free voice needs
+        run: |
+          E=$(python studio/toon3d/tools/make_voice.py "productions/$PROD" --engine ${{ inputs.force && '--force' || '' }}); echo "voice: $E"
+          [ "$E" != kokoro ] || bash studio/voice/install_kokoro.sh
       - name: Voice
-        run: python studio/toon3d/tools/make_voice.py "productions/$PROD" ${{ inputs.force && '--force' || '' }} 2>&1 | tee "voice_log.txt"
+        run: |
+          set -o pipefail
+          python studio/toon3d/tools/make_voice.py "productions/$PROD" ${{ inputs.force && '--force' || '' }} 2>&1 | tee "voice_log.txt"
       - name: Save voice (and the log) to the branch
         if: always()
         run: |
