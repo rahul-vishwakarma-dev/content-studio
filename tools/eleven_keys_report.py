@@ -20,7 +20,6 @@ VOICES = {  # channel voice -> (voice_id, model)
     "Kabhi Socha · Viraj Suspense": ("K24eC7JpUgk8zMtQYrpV", "eleven_turbo_v2_5"),
     "Kabhi Socha · Viraj Viral Ad": ("pHG3exaXQt8bmTWbaVOs", "eleven_turbo_v2_5"),
     "Viraj Expressive (fallback)": ("3AMU7jXQuQa3oRvRqUmb", "eleven_turbo_v2_5"),
-    "Big Head Tales · Adam (premade)": ("pNInz6obpgDQGcFmaJgB", "eleven_turbo_v2_5"),
 }
 TEXT = "हाँ।"
 

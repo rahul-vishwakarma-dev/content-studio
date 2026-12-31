@@ -1,4 +1,4 @@
-"""The one place every channel gets ElevenLabs voice from (Katha Kosh, Kabhi Socha, Big Head Tales, Stories, Instagram reels).
+"""The one place every channel gets ElevenLabs voice from (Katha Kosh, Kabhi Socha, Stories, Instagram reels).
 
 Keys come from the shared pool in studio/keys.py: every ELEVENLABS_API_KEY* secret, tried in name order
 (ELEVENLABS_API_KEY, _2, _3, ...). When a key is out of credits, unpaid, revoked or can't use the voice

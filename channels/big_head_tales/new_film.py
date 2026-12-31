@@ -4,15 +4,13 @@
 
 Spec: {id, title, yt_title, description, sources:[url], mood, tempo, cast_note, dropped:[], facts:[{claim,source,proof}],
        beats:[[shot, set, line, {shot spec}]], titles:[[shot, t|word, text, size, "Y"|"W", y]], hits:[[shot, t|word, kind]],
-       thumb:{shot, t, lines, badge}, cap_y:{shot:y}}
+       thumb:{shot, t, lines, badge}, cap_y:{shot:y}, names:{word: sounds}}
 Writes productions/<id>/ episode.json, film.py (storyboard stub), assemble.py, publish.json, thumb.json, render_all.sh, and
 adds the topic to topics.json as in_prep. The shot spec format is in studio/toon3d/storyboard.py.
 """
 import json, os, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-VOICE = {"voice_ids": ["pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"], "voice_names": ["Adam", "Brian (fallback)"],
-         "model": "eleven_multilingual_v2", "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True},
-         "key_env": "ELEVENLABS_API_KEY_2"}
+VOICE = {"engine": "kokoro", "voice": "am_fenrir"}      # free English voice, no credits (Rahul, 31 Dec 2026); spec "names" = {word: sounds} for names it would say wrong
 FILM = '''# Big Head Tales: "{title}" (storyboard film: every shot is described in episode.json).
 #   python productions/{id}/film.py list | still <shot> [t ...] | shot <shot> [f0 f1]
 import os, sys
@@ -39,7 +37,7 @@ def write(sp):
     if beats[-1][2] != 'Follow for more stories like this.':
         last = beats[-1]; beats.append([f'{len(beats) + 1:02d}', last[1], 'Follow for more stories like this.', dict(last[3]) if len(last) > 3 else {}])
     ep = {"id": fid, "channel": "Big Head Tales", "title": sp['title'], "length_target_s": 55, "tempo": sp.get('tempo', 1.08),
-          "music": {"mood": sp.get('mood', 'curious')}, "beats": beats, "script": [b[2] for b in beats], "voice": VOICE,
+          "music": {"mood": sp.get('mood', 'curious')}, "beats": beats, "script": [b[2] for b in beats], "voice": {**VOICE, **({"names": sp["names"]} if sp.get("names") else {})},
           "facts": sp['facts'], "dropped": sp.get('dropped', []), "cast_note": sp.get('cast_note', 'Generic cartoon people only.'),
           "edit": {"titles": sp.get('titles', []), "hits": sp.get('hits', []), "cap_y": sp.get('cap_y', {})}}
     json.dump(ep, open(os.path.join(d, 'episode.json'), 'w'), indent=1, ensure_ascii=False)

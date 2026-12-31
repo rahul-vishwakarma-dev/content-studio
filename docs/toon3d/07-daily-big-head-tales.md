@@ -19,7 +19,7 @@ So if Claude runs stop for a while (limits, outages), the stock keeps posting on
   historical people may be cartoon characters; no living people, no real logos.
 - Format: true story from ancient times or the recent past. Hook in the first 1-2 s, story beats, the twist, a
   satisfying ending. **No fixed length**: each story gets the length it needs to be complete (see "Story rules").
-  Hard limit: under 3 min (YouTube Shorts), so script ≤ ~380 words. One voice take (Adam via the voice workflow),
+  Hard limit: under 3 min (YouTube Shorts), so script ≤ ~380 words. One voice take (free Kokoro voice via the voice workflow),
   soft music, end card "Follow for more stories like this."
 
 ## Story rules (Rahul, 17 Dec: "har ek context clear ho, user hooked rahe, hard 30 sec limit mat do")
@@ -34,9 +34,8 @@ said why he wanted an army, and stopped on a paint fact instead of an ending (e.
    that's why…" line. Never stop mid-story or on a side fact.
 5. **Length check before voice:** read the script as a viewer with zero background. Write down each question it raises;
    if any is left unanswered, add the line. Then cut every line that doesn't serve hook, context, tension or ending.
-   Typical result 35-90 s (≈ 80-200 words; Adam reads ~2.3 words/s). Longer is fine if the story truly needs it.
-6. **Cost:** voice credits scale with length (≈1k ElevenLabs credits per 30 s; key 2 has little left) and render time
-   too (~5-6 h per minute at SPP 4). So: as long as needed, never padded.
+   Typical result 35-90 s (≈ 80-200 words; the voice reads ~2.7 words/s). Longer is fine if the story truly needs it.
+6. **Cost:** the voice is free; render time scales with length (~5-6 h per minute at SPP 4). So: as long as needed, never padded.
 - Slot: **13:30 UTC daily (7:00 PM IST = 8:30 AM US Eastern)**, since 17 Dec (Rahul: "daily shaam 7 baje, 24 ghante ki window kabhi break na ho"). Buffer free plan: 1 YouTube post/day (its day is not UTC, so every post stays 24 h from every other), ≤10 queued.
 - Queue: `channels/big_head_tales/topics.json` in order, a source page per topic.
 
@@ -47,12 +46,10 @@ Rahul (17 Dec): keep 60 days of Shorts stocked so posting goes on even if Claude
   A film is `episode.json` with `"beats": [[shot, set, line], ...]` (the script word for word) + a short `film.py`
   (sets, cast, acting, cameras) + a 15-line `assemble.py`. Template: `productions/egypt_pregnancy_test/`.
 - **Timing:** shot lengths come from `voice/words.json` by word count (no phrase matching). With no voice yet, bht
-  estimates the timing (Adam ~2.42 words/s), so film code and stills can be finished before the voice exists. Time
+  estimates the timing (~2.7 words/s), so film code and stills can be finished before the voice exists. Time
   actions as fractions of `DUR` or with `S.word_at(shot, word)`, not fixed seconds near a shot's end.
-- **Voice credits:** check free with a push of branch `voice/_credits` (prints credits left; also printed after every voice).
-  If the credits don't cover a film's script (multilingual v2: 1 credit per character), finish everything else and commit
-  `VOICE-PENDING: <id> (...)` instead of READY. Workflow "Big Head Tales · voice for VOICE-PENDING films" (daily
-  01:41 UTC) voices them oldest first as soon as the key has credits (free plan resets monthly), commits `READY:`,
+- **Voice later:** a film that is finished except for its voice can be committed as `VOICE-PENDING: <id> (...)` instead of
+  READY. Workflow "Big Head Tales · voice for VOICE-PENDING films" (daily 01:41 UTC) gives it the free voice, commits `READY:`,
   and the render workflow takes over. Prep runs may therefore keep up to 60 films READY or VOICE-PENDING.
 
 ## Prep run (one film per run; a second only if the first finished in under 2 h)
@@ -65,9 +62,10 @@ Rahul (17 Dec): keep 60 days of Shorts stocked so posting goes on even if Claude
    the story needs, set `length_target_s` to match), each claim in
    `facts` with the quoted proof line + URL. Drop anything you can't prove; "legend says" / "ancient writers say" for
    the rest. English only.
-3. **Voice.** Commit, push branch `voice/<id>`; the "Animation · voice (ElevenLabs key 2)" workflow commits
+3. **Voice.** Commit, push branch `voice/<id>`; the "Animation · voice" workflow commits
    `productions/<id>/voice/{voice.mp3,words.json}` back. Poll `git fetch origin voice/<id>` every 60 s (max 15 min).
-   Credit error → stop, commit `HOLD: voice credits`, report. Then merge that voice commit into `film/<id>`.
+   Read `voice/last_run_log.txt`: names the model says wrong go into `voice.names` in episode.json, then delete
+   `voice/` and push again. Then merge that voice commit into `film/<id>`.
 4. **Film code.** Start from `productions/mangalyaan/{film.py,render_all.sh,assemble.py}`. Build the topic's `set` from
    studio/toon3d parts; reuse sets other films made (move reusable ones into `studio/toon3d/sets/`). One shot per story
    beat (~6-9 for 30 s, more for longer stories; a new picture at least every ~4-5 s),
@@ -107,13 +105,13 @@ limit, 4 vCPU, 6 h per job). Workflow `.github/workflows/big_head_tales_render.y
 - Prep (topic, script, film code, stills) still needs a Claude prep run: GitHub only renders and uploads what is READY.
 bpy venv (the script installs it if missing): `python3.13 -m venv ~/bpyenv && ~/bpyenv/bin/pip install -r studio/toon3d/requirements.txt`.
 
-## 22 Dec 2026 rules: GitHub runners only, key 2 only, music per story
+## Rules since 22 Dec 2026: GitHub runners only, free voice, music per story
 - **Nothing renders in Claude's cloud**, not even stills (Rahul, 22 Dec). Prep checks run on GitHub: push the film to a
   branch `stills/<film>`; workflow "Big Head Tales · stills check (prep)" commits `productions/<film>/review/stills_sheet.jpg`
   back (two small stills a shot). Put `shots: 03 07` in the commit message to redo only those shots. Then push the same
   commit as `film/<film>` with a `READY:` commit; the render workflow does the rest.
-- **Voice uses ElevenLabs key 2 only** (`KEYS_ELEVENLABS_ANIM=ELEVENLABS_API_KEY_2`): no rotation over other free accounts.
-  When key 2 runs out, finished films wait as `VOICE-PENDING` until its monthly reset (~29th, 23:37 UTC).
+- **Free voice** (Rahul, 31 Dec 2026): every new film uses Kokoro `am_fenrir` (`studio/voice/kokoro_en.py`), the Oops Ahoy
+  narrator. No ElevenLabs credits; those are for the Hindi channels. Films voiced earlier keep Adam.
 - **Music fits the story**: episode.json `"music": {"mood": "comic" | "curious" | "mystery" | "epic" | "warm" | "sad"}`.
   Soft sine pad + mallet/bell notes (no guitar-like plucks), mixed low under the voice. Samples: project files
   `big-head-tales/music-moods/`.

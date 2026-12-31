@@ -12,7 +12,7 @@ import json, math, os, sys
 
 FPS = 30
 HANDLE = 0.3          # render each shot this much longer than its cut (assemble trims)
-RAW_WPS = 2.42        # Adam (multilingual v2) reads ~2.4 words/s before the tempo change (measured on 4 films)
+RAW_WPS = 2.7         # the free voice (Kokoro am_fenrir) reads ~2.7 words/s before the tempo change (Adam, before 2027: 2.42)
 PAUSE = 0.32          # extra pause after a sentence end in the estimate
 
 
