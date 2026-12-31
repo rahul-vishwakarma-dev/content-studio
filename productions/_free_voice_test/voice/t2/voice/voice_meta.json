@@ -1,0 +1,18 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 60.7,
+ "lufs": -16.7,
+ "words_per_s": 2.7,
+ "guessed_words": {
+  "Ea-nasir": "ˈinˈæsɪɹ",
+  "Nanni": "nˈæni",
+  "Nanni's": "nˈæniz",
+  "Ea-nasir's": "ˈinˈæsɪɹz",
+  "Guinness": "ɡˈɪnɪs"
+ },
+ "word_error": 0.113,
+ "heard": "Nearly 4000 years ago, an angry customer wrote the oldest known complaint letter. It happened in Ur, a great city in what is now Iraq. A man named Nanny had paid a merchant called Inassir for copper. Inassir promised it was fine quality. But when Nanny's servant went to collect it, the copper was bad. And Inassir turned him away rudely. So Nanny wrote his anger into a clay tablet, who am I he asked that you treat me like this. And he demanded his money back. Here's the twist, archaeologists later dug up what is believed to be Inassir's house. And Nanny's tablet wasn't the only complaint there. Another customer still hadn't received his copper, another was tired of getting bad copper. Today Nanny's tablet belongs to the British Museum, and Guinness World Records calls it the oldest written customer complaint. Nearly 4000 years later, Inassir is still famous for one thing, bad copper. Follow for more stories like this."
+}

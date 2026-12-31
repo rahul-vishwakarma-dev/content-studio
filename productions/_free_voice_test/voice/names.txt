@@ -1,5 +1,5 @@
 antikythera {"Antikythera": "ˌæntɪkˈɪθɜɹə"}
-archimedes_eureka {"Syracuse": "sˈɪɹəkjˌus", "Hiero": "hˈIəɹɹO"}
+archimedes_eureka {"Syracuse": "sˈɪɹəkjˌus"}
 ashurbanipal_library {}
 augustus_bachelors {}
 babylon_recipes {"Harvard": "hˈɑɹvəɹd"}
@@ -12,26 +12,26 @@ dancing_plague_full {"Troffea": "tɹˈɑfiə", "copied": "kˈɑpɪd"}
 diogenes_alexander {}
 draco_laws {}
 ea_nasir_complaint {"Ea-nasir": "ˈinˈæsɪɹ", "Nanni": "nˈæni", "Nanni's": "nˈæniz", "Ea-nasir's": "ˈinˈæsɪɹz", "Guinness": "ɡˈɪnɪs"}
-egypt_cats {"Bubastis": "bjˈubæstiz"}
+egypt_cats {}
 egypt_pregnancy_test {}
 game_of_ur {"Aasha": "ˈɑʃə"}
 gladiator_barley {"hordearii": "hˈɔɹdɪɹˌɪI"}
 hammurabi_code {}
 herculaneum_loaf {"Verus": "vˈɛɹəs", "Granius": "ɡɹˈæniəs", "Celer": "sˈɛləɹ"}
-hesy_ra_dentist {"Djoser": "ʤˈOzəɹ", "Hesy-Ra": "hˈɛsiɹˈɑ"}
+hesy_ra_dentist {}
 iron_pillar_delhi {"Chandragupta": "ʧˈʌndɹəɡˌʊptə"}
-kushim {"Kushim": "kˈʌʃɪm"}
+kushim {}
 mammoths_pyramids {"Wrangel": "ɹˈAnʤᵊl"}
-mithridates_poison {"Mithridates": "mˈɪθɹᵻdˌAts", "mithridatism": "mˈɪθɹɪdətˌɪzəm"}
-napoleon_rabbits {"Berthier": "bˈɜɹðiəɹ"}
+mithridates_poison {"mithridatism": "mˈɪθɹɪdətˌɪzəm"}
+napoleon_rabbits {}
 ninkasi_beer {"Ninkasi": "nɪŋkˈɑsi", "bappir": "bˈæpɪɹ", "Bappir": "bˈæpɪɹ", "Nippur": "nˈɪpʊɹ"}
-oldest_cheese {"Ptahmes": "tˈɑmz"}
+oldest_cheese {}
 penicillin_mould {}
 pompeii_fast_food {"thermopolium": "θˌɜɹməpˈOliəm"}
 pompeii_graffiti {"Vatia": "vˈAʃə"}
-pyramid_workers {"Menkaure": "mˈɛŋkɔɹə"}
+pyramid_workers {}
 roman_concrete {"unreinforced": "ʌnɹˌiɪnfˈɔɹst"}
-saturnalia {"Catullus": "kˈæTʌləs"}
+saturnalia {}
 sick_days_strike {}
 spartan_stealing {}
 sticky_rice_wall {}
