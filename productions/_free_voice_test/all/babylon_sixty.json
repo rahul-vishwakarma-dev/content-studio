@@ -1,0 +1,504 @@
+{
+ "id": "babylon_sixty",
+ "channel": "Big Head Tales",
+ "title": "Why an Hour Has 60 Minutes",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "meso_tablet",
+   "Why does an hour have sixty minutes? Thank ancient Mesopotamia.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "meso_city",
+   "More than four thousand years ago, the Sumerians counted in sixties.",
+   {
+    "cast": [
+     {
+      "id": "w",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "smile",
+      "hold": "tablet"
+     }
+    ],
+    "cam": {
+     "on": "w",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "meso_tablet",
+   "The Babylonians took that system, and ran with it.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin",
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "meso_stall",
+   "Why sixty? Because it splits so many ways.",
+   {
+    "cast": [
+     {
+      "id": "w",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused",
+      "robe": "#2f5f9a"
+     }
+    ],
+    "cam": {
+     "on": "w",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "coin",
+      "at": [
+       0.4,
+       -0.3,
+       0
+      ],
+      "s": 1.4
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "meso_stall",
+   "By two, three, four, five, six, ten, twelve, fifteen, twenty, and thirty.",
+   {
+    "cast": [
+     {
+      "id": "w",
+      "who": "eg_worker",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "ARMS_OUT",
+      "expr": "surprised",
+      "robe": "#2f5f9a",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "coin",
+      "at": [
+       0.3,
+       -0.3,
+       0
+      ],
+      "s": 1.4
+     },
+     {
+      "kind": "coin",
+      "at": [
+       0.45,
+       -0.25,
+       0
+      ],
+      "s": 1.4
+     },
+     {
+      "kind": "coin",
+      "at": [
+       0.6,
+       -0.3,
+       0
+      ],
+      "s": 1.4
+     },
+     {
+      "kind": "grain_bag",
+      "at": [
+       0.8,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "meso_stall",
+   "That makes lots of fractions easy.",
+   {
+    "cast": [
+     {
+      "id": "w",
+      "who": "eg_worker",
+      "at": [
+       -0.4,
+       0
+      ],
+      "rz": 30,
+      "pose": "HOLD",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "smile",
+      "hold": "coin"
+     },
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -30,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "courtyard",
+   "And we still use it for time. Sixty seconds. Sixty minutes.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "courtyard",
+   "For angles too. A circle has three hundred and sixty degrees. Six sixties.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "courtyard",
+   "Even map coordinates use it.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "meso_tablet",
+   "So every time you check the clock, you're counting like a Babylonian.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "meso_tablet",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "happy",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Why does an hour have sixty minutes? Thank ancient Mesopotamia.",
+  "More than four thousand years ago, the Sumerians counted in sixties.",
+  "The Babylonians took that system, and ran with it.",
+  "Why sixty? Because it splits so many ways.",
+  "By two, three, four, five, six, ten, twelve, fifteen, twenty, and thirty.",
+  "That makes lots of fractions easy.",
+  "And we still use it for time. Sixty seconds. Sixty minutes.",
+  "For angles too. A circle has three hundred and sixty degrees. Six sixties.",
+  "Even map coordinates use it.",
+  "So every time you check the clock, you're counting like a Babylonian.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "Sumerians 3rd millennium BC, passed to Babylonians",
+   "source": "https://en.wikipedia.org/wiki/Sexagesimal",
+   "proof": "originated with the ancient Sumerians in the 3rd millennium BC, was passed down to the ancient Babylonians"
+  },
+  {
+   "claim": "60 has twelve divisors",
+   "source": "https://en.wikipedia.org/wiki/Sexagesimal",
+   "proof": "twelve divisors, namely 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, and 60"
+  },
+  {
+   "claim": "fractions simplified",
+   "source": "https://en.wikipedia.org/wiki/Sexagesimal",
+   "proof": "many fractions ... simplified"
+  },
+  {
+   "claim": "still used for time, angles, geographic coordinates; 360 degrees",
+   "source": "https://en.wikipedia.org/wiki/Sexagesimal",
+   "proof": "still used ... for measuring time, angles, and geographic coordinates ... 360 (six sixties) in a circle"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.4,
+    "WHY 60?",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "12 DIVISORS",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "360°",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "04",
+    0.3,
+    "drum"
+   ],
+   [
+    "07",
+    0.3,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

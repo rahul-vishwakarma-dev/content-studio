@@ -1,0 +1,494 @@
+{
+ "id": "hammurabi_code",
+ "channel": "Big Head Tales",
+ "title": "The 3,800-Year-Old Law About Bad Builders",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "epic"
+ },
+ "beats": [
+  [
+   "01",
+   "meso_city",
+   "Almost four thousand years ago, being a bad builder could get you executed.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "robe": "#8e3a2a",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "meso_city",
+   "Around seventeen fifty-three BC, King Hammurabi of Babylon wrote down his laws.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#6a2a7a",
+      "crown": true,
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "stele",
+      "at": [
+       -0.9,
+       0.3,
+       0.0
+      ],
+      "s": 0.9
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "meso_city",
+   "He had them carved on a black stone taller than a man.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0.7,
+       0
+      ],
+      "rz": -20,
+      "pose": "POINT",
+      "expr": "happy",
+      "robe": "#6a2a7a",
+      "crown": true,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "stele",
+      "at": [
+       -0.3,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "meso_city",
+   "Law two twenty-nine: if a house falls down and kills its owner, the builder is put to death.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "robe": "#8e3a2a",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "rock",
+      "at": [
+       -0.7,
+       0.3,
+       0.0
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "rock",
+      "at": [
+       0.8,
+       0.5,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "rock",
+      "at": [
+       0.4,
+       0.9,
+       0.0
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "meso_city",
+   "And if the owner's son dies, the builder's son dies too.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "sad",
+      "robe": "#8e3a2a"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "meso_city",
+   "The code also has the famous eye for an eye.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "robe": "#6a2a7a",
+      "crown": true,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "meso_city",
+   "But punishments depended on who you were. Hurting a rich man cost far more than hurting a poor one.",
+   {
+    "cast": [
+     {
+      "id": "r",
+      "who": "eg_scribe",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#e0b04e",
+      "mouth": "smirk"
+     },
+     {
+      "id": "p",
+      "who": "eg_worker",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "SLUMP",
+      "expr": "sad",
+      "robe": "#8a7a5a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "meso_city",
+   "Builders got the message. Houses had to stand.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "neutral",
+      "robe": "#8e3a2a"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "museum",
+   "The stone was found in nineteen-oh-one in Susa, in what is now Iran. Today it stands in the Louvre in Paris.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.9,
+       -0.9
+      ],
+      "rz": -20,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "stele",
+      "at": [
+       0,
+       0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "10",
+   "museum",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.6,
+       -0.7
+      ],
+      "rz": -10,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "stele",
+      "at": [
+       -0.5,
+       0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ]
+ ],
+ "script": [
+  "Almost four thousand years ago, being a bad builder could get you executed.",
+  "Around seventeen fifty-three BC, King Hammurabi of Babylon wrote down his laws.",
+  "He had them carved on a black stone taller than a man.",
+  "Law two twenty-nine: if a house falls down and kills its owner, the builder is put to death.",
+  "And if the owner's son dies, the builder's son dies too.",
+  "The code also has the famous eye for an eye.",
+  "But punishments depended on who you were. Hurting a rich man cost far more than hurting a poor one.",
+  "Builders got the message. Houses had to stand.",
+  "The stone was found in nineteen-oh-one in Susa, in what is now Iran. Today it stands in the Louvre in Paris.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "c. 1753 BC, Hammurabi of Babylon",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "proof": "composed c. 1753 BC"
+  },
+  {
+   "claim": "basalt stele 2.25 m",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "proof": "basalt, 2.25 m"
+  },
+  {
+   "claim": "law 229 builder put to death",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "proof": "if a builder's house collapses and kills the homeowner, the builder is put to death"
+  },
+  {
+   "claim": "law 230 builder son",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "proof": "extends to the builder's son if the homeowner's son dies"
+  },
+  {
+   "claim": "law 196 eye for an eye; penalties by class",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "proof": "lex talionis; depended on class"
+  },
+  {
+   "claim": "found at Susa 1901, now Louvre",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "proof": "rediscovered in 1901 at Susa; Louvre"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "c. 1753 BC",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "04",
+    0.3,
+    "LAW 229",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "EYE FOR AN EYE",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    0.3,
+    "THE LOUVRE",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "boom"
+   ],
+   [
+    "04",
+    0.5,
+    "drum"
+   ],
+   [
+    "05",
+    0.5,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

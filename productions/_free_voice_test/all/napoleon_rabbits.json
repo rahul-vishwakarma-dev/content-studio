@@ -1,0 +1,71 @@
+{
+  "id": "napoleon_rabbits",
+  "channel": "Big Head Tales",
+  "title": "Napoleon Was Chased by Rabbits",
+  "length_target_s": 30,
+  "script": [
+    "Napoleon beat whole armies... but he was chased by rabbits.",
+    "His chief of staff, Berthier, set up a rabbit hunt for him.",
+    "But his man bought tame hutch rabbits, not wild ones.",
+    "So when they were let loose, the rabbits didn't run away.",
+    "They rushed straight at Napoleon, and piled onto his legs.",
+    "Some even climbed onto his carriages.",
+    "It comes from one general's memoirs, so it may be stretched... but it's the one charge Napoleon never saw coming.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": ["pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"],
+    "voice_names": ["Adam (premade, the classic viral Shorts narrator)", "Brian (premade, fallback)"],
+    "model": "eleven_multilingual_v2",
+    "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "Napoleon beat whole armies (one of the greatest commanders)",
+      "source": "https://en.wikipedia.org/wiki/Napoleon",
+      "proof": "He is considered one of the greatest military commanders in history."
+    },
+    {
+      "claim": "Berthier was Napoleon's chief of staff",
+      "source": "https://en.wikipedia.org/wiki/Louis-Alexandre_Berthier",
+      "proof": "Berthier served as chief of staff to Napoleon Bonaparte from his first Italian campaign in 1796 until his first abdication in 1814."
+    },
+    {
+      "claim": "Berthier set up a rabbit hunt for Napoleon",
+      "source": "https://www.reddit.com/r/AskHistorians/comments/1b7rca8/ (quoting Thiébault, Mémoires vol. 3, Plon 1894) + https://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits",
+      "proof": "As a good courtier, Alexandre Berthier [...] imagined and offered the Emperor a rabbit hunt / a rabbit hunt was organized by Napoleon's chief of staff, Alexandre Berthier."
+    },
+    {
+      "claim": "his man bought tame hutch rabbits, not wild ones",
+      "source": "AskHistorians (Thiébault) + Mental Floss",
+      "proof": "had bought hutch rabbits instead of wild rabbits / Rather than trapping wild hares, his emissary had bought tame rabbits from local farmers,"
+    },
+    {
+      "claim": "the rabbits did not run away but rushed at Napoleon and piled onto his legs",
+      "source": "AskHistorians (Thiébault) + Mental Floss",
+      "proof": "suddenly the whole phalanx rushed at Napoleon / They would not let go, they would pile up on his legs to the point of tripping him up / The rabbits didn't scurry in fright. Instead, they bounded toward Napoleon and his men."
+    },
+    {
+      "claim": "some climbed onto his carriages",
+      "source": "AskHistorians (Thiébault)",
+      "proof": "having climbed onto the Emperor's carriages"
+    },
+    {
+      "claim": "the story comes from one general's memoirs and may be embellished",
+      "source": "AskHistorians + Mental Floss",
+      "proof": "General Paul Charles François Adrien Henri Dieudonné Thiébault described the scene in his memoirs / biographer Jérôme Zieseniss calls Thiébault's account 'too good to be true'; core probably true, details embellished"
+    }
+  ],
+  "dropped": [
+    "date '1807, after Tilsit': popular articles say so, but the earliest version (Journal des hommes libres, 10 Sep 1800) points to c. 1800, so no date is given",
+    "number of rabbits (hundreds / 1,000 / 3,000): sources disagree",
+    "'Napoleon fled to his carriage' as fact: only in pop retellings; script says rabbits climbed onto the carriages (Thiébault)",
+    "'Emperor': if the hunt was c. 1800 he was not emperor yet, so the script never calls him that"
+  ],
+  "dramatization": [
+    "the hunt is shown in a park/meadow with hunters and cages; clothing is generic early-1800s French, our own cartoon design",
+    "'chased by rabbits' = the rabbits rushed at him (Thiébault)"
+  ],
+  "people_rule": "Napoleon and Berthier are long-dead historical people drawn as our own cartoon characters (bicorne hat, grey coat). No portrait copies, no logos."
+}

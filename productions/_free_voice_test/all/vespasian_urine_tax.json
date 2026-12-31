@@ -1,0 +1,547 @@
+{
+ "id": "vespasian_urine_tax",
+ "channel": "Big Head Tales",
+ "title": "Rome Taxed Pee. Seriously.",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_street",
+   "Two thousand years ago, Rome had a tax on pee.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "tunic": "#3a7fc0",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "amphora",
+      "at": [
+       0.7,
+       0.4,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "amphora",
+      "at": [
+       1.0,
+       0.5,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "rome_street",
+   "Romans used public urinals, and the urine was collected in big pots.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.6,
+       -0.2
+      ],
+      "rz": 30,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       0.4,
+       0.3
+      ],
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "amphora",
+      "at": [
+       0.9,
+       0.6,
+       0.0
+      ],
+      "s": 1.3
+     },
+     {
+      "kind": "amphora",
+      "at": [
+       1.3,
+       0.7,
+       0.0
+      ],
+      "s": 1.3
+     },
+     {
+      "kind": "amphora",
+      "at": [
+       1.7,
+       0.6,
+       0.0
+      ],
+      "s": 1.3
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "rome_fullery",
+   "Why? Because urine contains ammonia, and laundries used it to clean and whiten wool togas.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "roman",
+      "at": [
+       0,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "happy",
+      "tunic": "#e8dcc0",
+      "skin": "#c8946a"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "rome_fullery",
+   "Tanners used it on leather too. So urine was worth money.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "roman",
+      "at": [
+       0,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#e8dcc0",
+      "skin": "#c8946a",
+      "hold": "coin",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "rome_palace",
+   "Around AD seventy, Emperor Vespasian put a tax on collecting it.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "toga": true,
+      "emperor": true,
+      "skin": "#e2b48c",
+      "hair": "#6a6a6a",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "rome_palace",
+   "His son Titus thought this was disgusting, and told him so.",
+   {
+    "cast": [
+     {
+      "id": "t",
+      "who": "roman",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 40,
+      "pose": "FACEPALM",
+      "expr": "angry",
+      "toga": true,
+      "mouth": "talk"
+     },
+     {
+      "id": "v",
+      "who": "roman",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -40,
+      "pose": "IDLE",
+      "expr": "neutral",
+      "toga": true,
+      "emperor": true,
+      "skin": "#e2b48c",
+      "hair": "#6a6a6a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "rome_palace",
+   "So Vespasian held up a coin from the tax, and asked if it smelled.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "roman",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -40,
+      "pose": "HOLD",
+      "expr": "confident",
+      "toga": true,
+      "emperor": true,
+      "skin": "#e2b48c",
+      "hair": "#6a6a6a",
+      "hold": "coin",
+      "mouth": "talk"
+     },
+     {
+      "id": "t",
+      "who": "roman",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 40,
+      "pose": "THINK",
+      "expr": "confused",
+      "toga": true
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_palace",
+   "Titus said no.",
+   {
+    "cast": [
+     {
+      "id": "t",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "toga": true,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "t",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "rome_palace",
+   "Vespasian replied: and yet it comes from urine.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "happy",
+      "toga": true,
+      "emperor": true,
+      "skin": "#e2b48c",
+      "hair": "#6a6a6a",
+      "hold": "coin",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "rome_street",
+   "That moment gave us a saying people still use today: money doesn't smell.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "PROUD",
+      "expr": "happy",
+      "tunic": "#6a8a3a",
+      "skin": "#b5794f",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "rome_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Two thousand years ago, Rome had a tax on pee.",
+  "Romans used public urinals, and the urine was collected in big pots.",
+  "Why? Because urine contains ammonia, and laundries used it to clean and whiten wool togas.",
+  "Tanners used it on leather too. So urine was worth money.",
+  "Around AD seventy, Emperor Vespasian put a tax on collecting it.",
+  "His son Titus thought this was disgusting, and told him so.",
+  "So Vespasian held up a coin from the tax, and asked if it smelled.",
+  "Titus said no.",
+  "Vespasian replied: and yet it comes from urine.",
+  "That moment gave us a saying people still use today: money doesn't smell.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "Vespasian, around AD 70, urine tax",
+   "source": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+   "proof": "Vespasian re-enacted a urine tax around AD 70"
+  },
+  {
+   "claim": "collected from public urinals",
+   "source": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+   "proof": "Rome's public urinals, pots"
+  },
+  {
+   "claim": "launderers used ammonia to whiten togas; tanners",
+   "source": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+   "proof": "tanners, fullers, launderers; ammonia"
+  },
+  {
+   "claim": "Titus complained, coin, smell",
+   "source": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+   "proof": "Suetonius: Vespasian held up a gold coin"
+  },
+  {
+   "claim": "Nero had taxed it before",
+   "source": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+   "proof": "Nero first imposed vectigal urinae"
+  }
+ ],
+ "dropped": [
+  "Vespasian's reply quoted as the popular 'money doesn't smell' (the phrase came later; his words were 'yet it comes from urine')"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.3,
+    "A PEE TAX",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "AMMONIA",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "AD 70",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "10",
+    0.3,
+    "MONEY DOESN'T SMELL",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "boom"
+   ],
+   [
+    "07",
+    0.6,
+    "pop"
+   ],
+   [
+    "08",
+    0.2,
+    "drum"
+   ],
+   [
+    "09",
+    0.8,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

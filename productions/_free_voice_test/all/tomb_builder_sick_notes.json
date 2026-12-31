@@ -1,0 +1,69 @@
+{
+  "id": "tomb_builder_sick_notes",
+  "channel": "Big Head Tales",
+  "title": "Ancient Egyptian Workers Had Sick Days, Written in Stone",
+  "length_target_s": 30,
+  "script": [
+    "Ancient Egyptian workers had sick days... and their excuses were written in stone.",
+    "They built the royal tombs in the Valley of the Kings.",
+    "One stone lists forty workers, and why they missed work.",
+    "Often the scribe wrote just one word: ill.",
+    "Two had eye trouble. One was stung by a scorpion.",
+    "Other records blame a hangover... or a fight with his wife.",
+    "And out of two hundred and eighty days, only about seventy look like full workdays.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": ["pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"],
+    "voice_names": ["Adam (premade, the classic viral Shorts narrator)", "Brian (premade, fallback)"],
+    "model": "eleven_multilingual_v2",
+    "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "the absence reasons were written on stone (a limestone ostracon), c. 1250 BC",
+      "source": "https://artsandculture.google.com/asset/limestone-ostrakon-with-a-register-of-workmen-s-absences/NQH9qIBqeBg6Pg",
+      "proof": "Limestone ostrakon with a register of workmen's absences (British Museum EA 5634) / \"a workman's register for 280 days of Year 40 of the reign of Ramesses II\""
+    },
+    {
+      "claim": "the workers built the royal tombs in the Valley of the Kings",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "proof": "home to the artisans who worked on the tombs in the Valley of the Kings"
+    },
+    {
+      "claim": "one stone lists forty workers and why they missed work",
+      "source": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+      "proof": "All in all, 40 workers are named on the ostracon. / (Google Arts, British Museum) A list of forty names is arranged in columns of hieratic script"
+    },
+    {
+      "claim": "often the scribe wrote just 'ill'",
+      "source": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+      "proof": "In most cases this reason is not specified any further; the scribe merely noted “ill”."
+    },
+    {
+      "claim": "two had eye trouble; one was stung by a scorpion",
+      "source": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+      "proof": "For instance, two workers suffered from diseases of the eyes, and one was badly stung — by a scorpion."
+    },
+    {
+      "claim": "other records: a hangover or a fight with his wife",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "proof": "the six days off a month were often supplemented owing to illness, family reasons and, as recorded by the scribe of the tomb, arguing with one's wife or having a hangover."
+    },
+    {
+      "claim": "of 280 days, only about 70 look like full workdays",
+      "source": "https://artsandculture.google.com/asset/limestone-ostrakon-with-a-register-of-workmen-s-absences/NQH9qIBqeBg6Pg",
+      "proof": "a workman's register for 280 days of Year 40 of the reign of Ramesses II / Only about 70 of these days seem to have been full working days."
+    }
+  ],
+  "dropped": [
+    "'brewing beer' as a listed excuse: only in secondary articles (TheCollector, My Modern Met), not in the British Museum or Hamburg academic text",
+    "'embalming' excuse: secondary sources only"
+  ],
+  "dramatization": [
+    "'sick days' / 'excuses' = the register's reasons for absence",
+    "'Other records' = the tomb scribe's records cited on the Deir el-Medina page (not the same stone)"
+  ],
+  "people_rule": "Workers and the scribe are our own generic cartoon characters (no named real person shown as a portrait). No pharaoh portrait. Hieratic on props is our own decorative squiggles, not a copy of the real ostracon."
+}

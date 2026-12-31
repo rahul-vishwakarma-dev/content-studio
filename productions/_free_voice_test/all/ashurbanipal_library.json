@@ -1,0 +1,155 @@
+{
+ "id": "ashurbanipal_library",
+ "channel": "Big Head Tales",
+ "title": "The Fire That Saved a 2,600-Year-Old Library",
+ "length_target_s": 50,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "burn",
+   "In 612 BC, enemies set fire to a great city, and that fire may have saved its library."
+  ],
+  [
+   "02",
+   "city",
+   "The city was Nineveh, and its king, Ashurbanipal, could read."
+  ],
+  [
+   "03",
+   "tablet",
+   "He loved collecting texts, and sent scribes across his empire to copy old writings onto clay tablets."
+  ],
+  [
+   "04",
+   "shelves",
+   "More than thirty thousand tablets and pieces ended up in his palace."
+  ],
+  [
+   "05",
+   "shelfburn",
+   "Then came the fire. Fire destroys paper and wood, but it bakes clay."
+  ],
+  [
+   "06",
+   "shelfburn",
+   "Historians believe the flames partly baked the tablets, helping them survive under the ruins."
+  ],
+  [
+   "07",
+   "dig",
+   "In 1849, about two thousand four hundred years later, they were dug up."
+  ],
+  [
+   "08",
+   "museum",
+   "Most of them are now in the British Museum."
+  ],
+  [
+   "09",
+   "museum",
+   "Among them are some of the best copies of the Epic of Gilgamesh, one of the oldest stories ever written."
+  ],
+  [
+   "10",
+   "museum",
+   "The fire that destroyed a city helped save its library."
+  ],
+  [
+   "11",
+   "museum",
+   "Follow for more stories like this."
+  ]
+ ],
+ "script": [
+  "In 612 BC, enemies set fire to a great city, and that fire may have saved its library.",
+  "The city was Nineveh, and its king, Ashurbanipal, could read.",
+  "He loved collecting texts, and sent scribes across his empire to copy old writings onto clay tablets.",
+  "More than thirty thousand tablets and pieces ended up in his palace.",
+  "Then came the fire. Fire destroys paper and wood, but it bakes clay.",
+  "Historians believe the flames partly baked the tablets, helping them survive under the ruins.",
+  "In 1849, about two thousand four hundred years later, they were dug up.",
+  "Most of them are now in the British Museum.",
+  "Among them are some of the best copies of the Epic of Gilgamesh, one of the oldest stories ever written.",
+  "The fire that destroyed a city helped save its library.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "Nineveh destroyed in 612 BC by enemies",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "Nineveh was destroyed in 612 BCE by a coalition of Babylonians, Scythians, and Medes (paraphrase of the page)"
+  },
+  {
+   "claim": "the fire may have helped preserve the tablets (hedged: 'may have', 'historians believe', 'partly')",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "it is believed that a fire during the palace burning partly baked the clay tablets, aiding their preservation (paraphrase); the page calls it a 'potentially destructive event'"
+  },
+  {
+   "claim": "library at Nineveh, 7th century BC (over 2,600 years ago)",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "7th century BCE"
+  },
+  {
+   "claim": "Ashurbanipal could read and collected texts",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "a recognized intellectual who was literate, and a passionate collector of texts and tablets"
+  },
+  {
+   "claim": "sent scribes across the empire to collect/copy texts",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "sent scribes into every region of the Neo-Assyrian Empire to collect ancient texts (paraphrase); wrote to cities asking for copies"
+  },
+  {
+   "claim": "more than 30,000 tablets and pieces",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "over 30,000 cuneiform tablets ... most of them badly fragmented (British Museum database: 30,943)"
+  },
+  {
+   "claim": "found 1849 (612 BC to 1849 = about 2,460 years)",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "first discovery in late 1849 in the South-West Palace (Layard)"
+  },
+  {
+   "claim": "most now in the British Museum",
+   "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+   "proof": "most tablets were taken to England and can now be found in the British Museum."
+  },
+  {
+   "claim": "some of the best copies of the Epic of Gilgamesh found there",
+   "source": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
+   "proof": "Some of the best copies were discovered in the library ruins of the 7th-century BCE Assyrian King Ashurbanipal."
+  },
+  {
+   "claim": "one of the oldest stories ever written",
+   "source": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
+   "proof": "the world's oldest surviving example of narrative literature"
+  }
+ ],
+ "dropped": [
+  "'unusual for a king' dropped: the page says he was literate, not that other kings were not",
+  "Layard and Rassam not named (no portrait likeness; archaeologist shown as a generic cartoon)"
+ ],
+ "cast_note": "Ashurbanipal (died c. 631 BC) as a cartoon king, no portrait likeness; scribe, archaeologist and museum visitor are generic."
+}

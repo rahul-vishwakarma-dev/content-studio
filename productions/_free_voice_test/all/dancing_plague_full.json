@@ -1,0 +1,115 @@
+{
+  "id": "dancing_plague_full",
+  "channel": "Big Head Tales",
+  "title": "The Town That Couldn't Stop Dancing",
+  "length_target_s": 30,
+  "script": [
+    "In 1518, a whole city caught a dancing plague.",
+    "July, Strasbourg. A woman named Frau Troffea starts dancing in the street... and doesn't stop for nearly a week.",
+    "Within days, more than thirty people join her.",
+    "One chronicle counts four hundred within a month.",
+    "The city's fix? Hire musicians and build stages, so they could dance it out.",
+    "Instead, dancers collapsed from exhaustion.",
+    "It only ended in September, when they were taken to a mountaintop shrine to pray.",
+    "But why did it happen? Nobody knows for sure.",
+    "The most popular theory: mass hysteria, in a city worn down by hunger and disease.",
+    "One person's strange behavior, copied by hundreds.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": [
+      "pNInz6obpgDQGcFmaJgB",
+      "nPczCjzI2devNBz1zQrb"
+    ],
+    "voice_names": [
+      "Adam (premade, the classic viral Shorts narrator)",
+      "Brian (premade, fallback)"
+    ],
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.25,
+      "use_speaker_boost": true
+    },
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {
+      "claim": "it happened in Strasbourg, July 1518 (to September)",
+      "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+      "proof": "occurred in Strasbourg, Alsace (modern-day France), in the Holy Roman Empire from July 1518 to September 1518."
+    },
+    {
+      "claim": "Frau Troffea started dancing in the street in July",
+      "source": "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
+      "proof": "Frau Troffea had started dancing on July 14th on the narrow cobbled street outside her half-timbered home."
+    },
+    {
+      "claim": "she kept dancing for nearly a week",
+      "source": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+      "proof": "She kept up her solo dance-a-thon for nearly a week."
+    },
+    {
+      "claim": "within days more than thirty joined",
+      "source": "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
+      "proof": "within days more than thirty choreomaniacs were in motion."
+    },
+    {
+      "claim": "one chronicle counts 400 within a month",
+      "source": "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
+      "proof": "the Imlin family chronicle records that within a month the plague had seized four hundred citizens."
+    },
+    {
+      "claim": "authorities hired musicians and built stages to let them dance it out",
+      "source": "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
+      "proof": "set up platforms in the horse market and in the grain market. / dozens of musicians were paid to play drums, fiddles, pipes, and horns. / The authorities hoped to create the optimal conditions for the dance to exhaust itself."
+    },
+    {
+      "claim": "dancers collapsed from exhaustion",
+      "source": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+      "proof": "Many dancers collapsed from sheer exhaustion."
+    },
+    {
+      "claim": "ended in September with a mountaintop shrine",
+      "source": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+      "proof": "The strange episode didn't end until September, when the dancers were whisked away to a mountaintop shrine ... to pray for absolution."
+    },
+    {
+      "claim": "thumbnail: up to 400 people danced for weeks",
+      "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+      "proof": "Somewhere between 50 and 400 people took to dancing for weeks."
+    },
+    {
+      "claim": "nobody knows for sure",
+      "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+      "proof": "it is not known why"
+    },
+    {
+      "claim": "most popular theory: mass hysteria",
+      "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+      "proof": "the most popular being stress-induced mass hysteria, suggested by John Waller"
+    },
+    {
+      "claim": "city worn down by hunger and disease",
+      "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+      "proof": "the region where the people danced was riddled with starvation and disease"
+    },
+    {
+      "claim": "one person's behavior copied by many",
+      "source": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+      "proof": "mass psychogenic illness, which involves many individuals suddenly exhibiting the same bizarre behavior"
+    }
+  ],
+  "dropped": [
+    "'15 deaths a day': contemporary Strasbourg sources don't record deaths (Wikipedia: 'There do not appear to be any sources related to the events that make note of any fatalities.')",
+    "cause theories (ergot / mass hysteria): disputed, not needed",
+    "exact total 50-400 is uncertain, so the 400 is attributed to 'one chronicle'"
+  ],
+  "dramatization": [
+    "Cartoon reenactment: faces, clothes, street and band are illustrative.",
+    "'caught a dancing plague' = the event's common name (Wikipedia title: Dancing plague of 1518)."
+  ],
+  "people_rule": "All characters are our own generic cartoon townsfolk in 1500s clothes; Frau Troffea's real look is unknown, so she is a generic cartoon woman. No real portraits, no real logos.",
+  "note": "Complete-story version of dancing_plague (17 Dec): same voice take + a 14.2 s ending take (why it happened), joined before the end card."
+}

@@ -40,6 +40,8 @@ jobs:
         run: |
           set -o pipefail
           python studio/toon3d/tools/make_voice.py "productions/$PROD" ${{ inputs.force && '--force' || '' }} 2>&1 | tee "voice_log.txt"
+      - name: TEST names
+        run: mkdir -p productions/$PROD/voice && python studio/voice/kokoro_en.py names productions/$PROD/all/*.json > productions/$PROD/voice/names.txt
       - name: Save voice (and the log) to the branch
         if: always()
         run: |

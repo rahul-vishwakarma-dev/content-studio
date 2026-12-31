@@ -1,0 +1,496 @@
+{
+ "id": "spartan_stealing",
+ "channel": "Big Head Tales",
+ "title": "Sparta Taught Kids to Steal",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "epic"
+ },
+ "beats": [
+  [
+   "01",
+   "greek_street",
+   "In ancient Sparta, kids were trained to steal.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#b8443a",
+      "scale": 0.7,
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "bread",
+      "at": [
+       0.3,
+       -0.3,
+       0.6
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "greek_street",
+   "At age seven, Spartan boys left home to train in a tough military school.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 60,
+      "pose": "walk",
+      "expr": "neutral",
+      "tunic": "#b8443a",
+      "scale": 0.7,
+      "walk": [
+       0.6,
+       -0.2
+      ]
+     },
+     {
+      "id": "t",
+      "who": "roman",
+      "at": [
+       0.9,
+       0.3
+      ],
+      "rz": -40,
+      "pose": "POINT",
+      "expr": "angry",
+      "tunic": "#8e3a2a",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "greek_street",
+   "They got very little food. Probably on purpose.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SLUMP",
+      "expr": "sad",
+      "tunic": "#b8443a",
+      "scale": 0.7
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "bowl",
+      "at": [
+       0.2,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "greek_street",
+   "Because they were expected to steal the rest.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 40,
+      "pose": "walk",
+      "expr": "confident",
+      "tunic": "#b8443a",
+      "scale": 0.7,
+      "walk": [
+       0.3,
+       0.3
+      ]
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "bread",
+      "at": [
+       0.8,
+       0.5,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "basket",
+      "at": [
+       0.9,
+       0.7,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "greek_street",
+   "Sneak in, grab bread, get out without being seen.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "tunic": "#b8443a",
+      "scale": 0.7,
+      "hold": "bread",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "greek_street",
+   "And if they were caught? They were beaten.",
+   {
+    "cast": [
+     {
+      "id": "t",
+      "who": "roman",
+      "at": [
+       0.4,
+       0
+      ],
+      "rz": -30,
+      "pose": "POINT",
+      "expr": "angry",
+      "tunic": "#8e3a2a",
+      "mouth": "talk"
+     },
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       -0.4,
+       -0.1
+      ],
+      "rz": 30,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "tunic": "#b8443a",
+      "scale": 0.7,
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "greek_street",
+   "Not for stealing. For getting caught.",
+   {
+    "cast": [
+     {
+      "id": "t",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#8e3a2a",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "t",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "greek_street",
+   "The Greek writer Xenophon said this taught them to be sneaky and resourceful.",
+   {
+    "cast": [
+     {
+      "id": "x",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "neutral",
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "x",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "scroll",
+      "at": [
+       0.5,
+       -0.3,
+       0.6
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "greek_street",
+   "Sparta wanted soldiers who could survive on nothing, and never get spotted.",
+   {
+    "cast": [
+     {
+      "id": "s1",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#b8443a"
+     },
+     {
+      "id": "s2",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#b8443a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "greek_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#b8443a",
+      "scale": 0.7,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "In ancient Sparta, kids were trained to steal.",
+  "At age seven, Spartan boys left home to train in a tough military school.",
+  "They got very little food. Probably on purpose.",
+  "Because they were expected to steal the rest.",
+  "Sneak in, grab bread, get out without being seen.",
+  "And if they were caught? They were beaten.",
+  "Not for stealing. For getting caught.",
+  "The Greek writer Xenophon said this taught them to be sneaky and resourceful.",
+  "Sparta wanted soldiers who could survive on nothing, and never get spotted.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "entered agoge at seven",
+   "source": "https://en.wikipedia.org/wiki/Agoge",
+   "proof": "entered the agoge at age seven"
+  },
+  {
+   "claim": "probably underfed to encourage stealing",
+   "source": "https://en.wikipedia.org/wiki/Agoge",
+   "proof": "probably underfed to encourage this"
+  },
+  {
+   "claim": "expected to steal food",
+   "source": "https://en.wikipedia.org/wiki/Agoge",
+   "proof": "expected to steal food"
+  },
+  {
+   "claim": "beaten for getting caught; Xenophon",
+   "source": "https://en.wikipedia.org/wiki/Agoge",
+   "proof": "the beating was for getting caught"
+  }
+ ],
+ "dropped": [
+  "Fox legend left out (not on source page)"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "AGE 7",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "04",
+    0.3,
+    "STEAL",
+    "huge",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.3,
+    "DON'T GET CAUGHT",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "drum"
+   ],
+   [
+    "06",
+    0.8,
+    "boom"
+   ],
+   [
+    "07",
+    0.3,
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

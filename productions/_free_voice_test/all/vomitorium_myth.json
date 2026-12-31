@@ -1,0 +1,561 @@
+{
+ "id": "vomitorium_myth",
+ "channel": "Big Head Tales",
+ "title": "Romans Did NOT Have Vomit Rooms",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_palace",
+   "You've probably heard that rich Romans had a special room for throwing up.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "toga": true,
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0.9,
+       -0.3,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.8,
+       -0.3,
+       0.8
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bowl",
+      "at": [
+       1.1,
+       -0.3,
+       0.8
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "rome_palace",
+   "The story goes: they feasted, went to the vomitorium, and came back to eat more.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "drink",
+      "expr": "happy",
+      "toga": true,
+      "hold": "cup"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "PROUD",
+      "expr": "happy",
+      "toga": true,
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.6,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       -0.2,
+       -0.6,
+       0.8
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0.2,
+       -0.55,
+       0.8
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "amphora",
+      "at": [
+       1.3,
+       0.3,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "rome_palace",
+   "But that's a myth.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "toga": true,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "greek_street",
+   "A real vomitorium was a passage in an amphitheatre or a stadium.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "tunic": "#c0452f",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "column",
+      "at": [
+       -1.0,
+       0.8,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "column",
+      "at": [
+       1.0,
+       0.8,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "greek_street",
+   "Under or behind the seats, it let huge crowds pour out fast after a show.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -1.0,
+       0.3
+      ],
+      "rz": 10,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       0.6,
+       -0.6
+      ],
+      "tunic": "#3a7fc0"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       -0.4,
+       0.6
+      ],
+      "rz": 10,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       1.2,
+       -0.3
+      ],
+      "tunic": "#6a8a3a"
+     },
+     {
+      "id": "d",
+      "who": "roman",
+      "at": [
+       -1.4,
+       0.9
+      ],
+      "rz": 10,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       0.2,
+       0.0
+      ],
+      "tunic": "#e0b04e"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "wide",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "greek_street",
+   "The name comes from the Latin word vomere, which means to spew forth.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "tunic": "#c0452f",
+      "hold": "scroll",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "g",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "greek_street",
+   "So it was the crowd being spewed out, not dinner.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     },
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "PROUD",
+      "expr": "happy",
+      "tunic": "#c0452f",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_palace",
+   "Romans did feast. But there were no vomit rooms.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "happy",
+      "toga": true,
+      "tunic": "#3a7fc0",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.6,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "bread",
+      "at": [
+       0,
+       -0.6,
+       0.8
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "greek_street",
+   "And the next time you leave a stadium in a hurry, you're being spewed forth too.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       0.0,
+       -1.0
+      ],
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "greek_street",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "You've probably heard that rich Romans had a special room for throwing up.",
+  "The story goes: they feasted, went to the vomitorium, and came back to eat more.",
+  "But that's a myth.",
+  "A real vomitorium was a passage in an amphitheatre or a stadium.",
+  "Under or behind the seats, it let huge crowds pour out fast after a show.",
+  "The name comes from the Latin word vomere, which means to spew forth.",
+  "So it was the crowd being spewed out, not dinner.",
+  "Romans did feast. But there were no vomit rooms.",
+  "And the next time you leave a stadium in a hurry, you're being spewed forth too.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "vomitorium = passage under/behind seats for crowds to exit",
+   "source": "https://en.wikipedia.org/wiki/Vomitorium",
+   "proof": "passage below or behind a tier of seats... crowds could leave quickly"
+  },
+  {
+   "claim": "from vomere, spew forth",
+   "source": "https://en.wikipedia.org/wiki/Vomitorium",
+   "proof": "vomō, vomere, to spew forth"
+  },
+  {
+   "claim": "vomit room is a misconception",
+   "source": "https://en.wikipedia.org/wiki/Vomitorium",
+   "proof": "a common misconception"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "03",
+    0.3,
+    "MYTH",
+    "huge",
+    "Y",
+    220
+   ],
+   [
+    "04",
+    0.3,
+    "VOMITORIUM = EXIT",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "VOMERE = SPEW FORTH",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "03",
+    0.3,
+    "boom"
+   ],
+   [
+    "06",
+    0.6,
+    "pop"
+   ],
+   [
+    "07",
+    0.5,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

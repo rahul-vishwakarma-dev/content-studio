@@ -1,0 +1,58 @@
+{
+  "id": "sticky_rice_wall",
+  "channel": "Big Head Tales",
+  "title": "Parts of the Great Wall Are Held Together With Rice",
+  "length_target_s": 30,
+  "script": [
+    "Parts of the Great Wall of China are held together... with rice.",
+    "Ming dynasty builders cooked sticky rice into a soup,",
+    "and mixed it with slaked lime to make mortar.",
+    "Sounds silly? It worked.",
+    "A starch in the rice, amylopectin, made it stronger and more water-resistant.",
+    "These walls have survived major earthquakes.",
+    "One Ming tomb was so solid, a bulldozer could do nothing about it.",
+    "Today, sticky rice is even used to repair old buildings.",
+    "Follow for more stories like this."
+  ],
+  "voice": {
+    "voice_ids": ["pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"],
+    "voice_names": ["Adam (premade, the classic viral Shorts narrator)", "Brian (premade, fallback)"],
+    "model": "eleven_multilingual_v2",
+    "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "key_env": "ELEVENLABS_API_KEY_2"
+  },
+  "facts": [
+    {"claim": "sections of the Great Wall were built with lime mortar containing sticky rice",
+     "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+     "proof": "Sections of the Great wall of China were widely built with bricks, lime mortar and sticky rice"},
+    {"claim": "Ming dynasty builders used it widely (incl. the Great Wall)",
+     "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+     "proof": "its use became widespread during the Ming Dynasty in the later Middle Ages / when it formed a key component of large construction projects such as the Great Wall of China"},
+    {"claim": "sticky rice soup mixed with slaked lime makes the mortar",
+     "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+     "proof": "Sticky rice soup was mixed with slaked lime to make an inorganic−organic composite mortar"},
+    {"claim": "amylopectin (a starch/carbohydrate in the rice) makes it stronger",
+     "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+     "proof": "The amylopectin enhances the cohesive forces within the mortar / leading to significantly higher compressive and flexural strength."},
+    {"claim": "more water-resistant",
+     "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+     "proof": "It has higher water resistance than traditional mortar."},
+    {"claim": "amylopectin is a carbohydrate found in the rice (starch)",
+     "source": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+     "proof": "The tip-off was the presence of amylopectin, a carbohydrate found in the rice"},
+    {"claim": "survived major earthquakes",
+     "source": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+     "proof": "In many cases, the sticky stuff is still going strong, having survived major earthquakes and even human-made menaces."},
+    {"claim": "a Ming tomb so firm a bulldozer could do nothing about it",
+     "source": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+     "proof": "(Ming Dynasty tomb) \"so firm that a bulldozer could do nothing about it,\" the authors write."},
+    {"claim": "used today to repair old buildings",
+     "source": "https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science",
+     "proof": "Sticky rice, the study authors note, has already been successfully used in recent conservation projects"}
+  ],
+  "dramatization": [
+    "Builders, the cook pot, the bucket of water and the bulldozer are our own cartoon stand-ins; no real people.",
+    "'Parts of' the Wall (not all of it): Wikipedia says 'sections'.",
+    "The bulldozer shot shows a generic tomb wall, not a specific real tomb."
+  ]
+}

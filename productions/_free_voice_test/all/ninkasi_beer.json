@@ -1,0 +1,520 @@
+{
+ "id": "ninkasi_beer",
+ "channel": "Big Head Tales",
+ "title": "The Oldest Beer Recipe Is a Song",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "warm"
+ },
+ "beats": [
+  [
+   "01",
+   "meso_city",
+   "One of the oldest beer recipes in the world was written as a song.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "drink",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "hold": "cup"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.7,
+       0.2,
+       0.0
+      ],
+      "s": 1.4
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "meso_city",
+   "In ancient Mesopotamia, beer had its own goddess: Ninkasi. Her name means mistress of beer.",
+   {
+    "cast": [
+     {
+      "id": "n",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "robe": "#e0b04e",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "n",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       -0.8,
+       0.3,
+       0.0
+      ],
+      "s": 1.4
+     },
+     {
+      "kind": "jar",
+      "at": [
+       0.8,
+       0.3,
+       0.0
+      ],
+      "s": 1.4
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "meso_tablet",
+   "Nearly four thousand years ago, scribes wrote a hymn to her on clay tablets.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "neutral",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.33,
+       0.66
+      ],
+      "s": 1.6
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "meso_city",
+   "And the hymn walks through how beer is made.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "happy",
+      "robe": "#8e3a2a"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.6,
+       -0.3,
+       0.0
+      ],
+      "s": 1.5
+     },
+     {
+      "kind": "basket",
+      "at": [
+       -0.6,
+       -0.2,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "meso_city",
+   "Soak the grain. Spread it out. Mix it with a special bread called bappir.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "robe": "#8e3a2a",
+      "hold": "bread",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "grain_bag",
+      "at": [
+       0.7,
+       0.0,
+       0.0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "basket",
+      "at": [
+       -0.7,
+       0.1,
+       0.0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "meso_city",
+   "Pour it into a big vat, and let it ferment.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 20,
+      "pose": "work",
+      "expr": "happy",
+      "robe": "#8e3a2a"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.5,
+       -0.2,
+       0.0
+      ],
+      "s": 2.2
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "meso_city",
+   "Experts still argue about some steps. Bappir might have been a kind of sourdough.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "THINK",
+      "expr": "confused",
+      "robe": "#6a8a3a",
+      "fringe": false
+     },
+     {
+      "id": "t",
+      "who": "eg_scribe",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "robe": "#2f5f9a",
+      "fringe": false,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "meso_city",
+   "One copy was found at Nippur, the city of her main temple.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "talk"
+     },
+     {
+      "id": "b",
+      "who": "eg_worker",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "robe": "#8e3a2a",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "meso_city",
+   "A song, a goddess, and a recipe, all in one.",
+   {
+    "cast": [
+     {
+      "id": "n",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "happy",
+      "robe": "#e0b04e",
+      "hold": "cup",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "n",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "meso_city",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "robe": "#2f5f9a",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "One of the oldest beer recipes in the world was written as a song.",
+  "In ancient Mesopotamia, beer had its own goddess: Ninkasi. Her name means mistress of beer.",
+  "Nearly four thousand years ago, scribes wrote a hymn to her on clay tablets.",
+  "And the hymn walks through how beer is made.",
+  "Soak the grain. Spread it out. Mix it with a special bread called bappir.",
+  "Pour it into a big vat, and let it ferment.",
+  "Experts still argue about some steps. Bappir might have been a kind of sourdough.",
+  "One copy was found at Nippur, the city of her main temple.",
+  "A song, a goddess, and a recipe, all in one.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "voice_ids": [
+   "pNInz6obpgDQGcFmaJgB",
+   "nPczCjzI2devNBz1zQrb"
+  ],
+  "voice_names": [
+   "Adam",
+   "Brian (fallback)"
+  ],
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "key_env": "ELEVENLABS_API_KEY_2"
+ },
+ "facts": [
+  {
+   "claim": "Ninkasi goddess of beer, name means mistress of beer",
+   "source": "https://en.wikipedia.org/wiki/Ninkasi",
+   "proof": "mistress of beer"
+  },
+  {
+   "claim": "Hymn on Old Babylonian tablets (~1900-1600 BC)",
+   "source": "https://en.wikipedia.org/wiki/Ninkasi",
+   "proof": "tablets date to the Old Babylonian period"
+  },
+  {
+   "claim": "poetic account of brewing, bappir main ingredient",
+   "source": "https://en.wikipedia.org/wiki/Ninkasi",
+   "proof": "poetic account of brewing, with bappir"
+  },
+  {
+   "claim": "bappir may be sourdough",
+   "source": "https://en.wikipedia.org/wiki/Ninkasi",
+   "proof": "bappir may mean sourdough"
+  },
+  {
+   "claim": "cult centre Nippur, copies from Nippur",
+   "source": "https://en.wikipedia.org/wiki/Ninkasi",
+   "proof": "main cult center was Nippur"
+  }
+ ],
+ "dropped": [
+  "No modern brewery named (not on source page)"
+ ],
+ "cast_note": "Generic cartoon people only.",
+ "edit": {
+  "titles": [
+   [
+    "02",
+    0.3,
+    "NINKASI",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "~4,000 YEARS AGO",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    0.3,
+    "BAPPIR",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "02",
+    0.5,
+    "drum"
+   ],
+   [
+    "05",
+    0.5,
+    "pop"
+   ],
+   [
+    "08",
+    0.5,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
