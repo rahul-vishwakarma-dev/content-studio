@@ -106,7 +106,8 @@
   "video": "6Xhgnt8LJw0",
   "url": "https://www.youtube.com/shorts/6Xhgnt8LJw0",
   "publish_at": "2026-12-31T01:00:00Z",
-  "at": "2026-12-28T08:18:15+00:00"
+  "at": "2026-12-28T08:18:15+00:00",
+  "checked": "public"
  },
  "hk_ninth_legion": {
   "video": "WKtdvXstcmU",
@@ -137,5 +138,11 @@
   "url": "https://www.youtube.com/shorts/4e1xcIKgzJw",
   "publish_at": "2027-01-02T19:00:00Z",
   "at": "2026-12-30T22:48:40+00:00"
+ },
+ "hk_caesar_pirates": {
+  "video": "pVrn-rjep8I",
+  "url": "https://www.youtube.com/shorts/pVrn-rjep8I",
+  "publish_at": "2027-01-03T01:00:00Z",
+  "at": "2026-12-31T08:00:27+00:00"
  }
 }
