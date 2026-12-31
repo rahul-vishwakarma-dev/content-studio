@@ -23,7 +23,7 @@
    "zernio": 85,
    "telegram": 59,
    "upload-post": 2,
-   "buffer": 24,
+   "buffer": 25,
    "api": 10
   }
  },
@@ -2711,5 +2711,20 @@
    }
   ],
   "posted_at": "2026-12-31T13:30:00+00:00"
+ },
+ "n27_sampati": {
+  "platforms": [
+   "instagram"
+  ],
+  "log": [
+   {
+    "platform": "instagram",
+    "provider": "buffer",
+    "at": "2027-01-01T03:30:00+00:00",
+    "scheduled": true,
+    "id": "6b3637286fcef7f14c7cb3fe"
+   }
+  ],
+  "posted_at": "2027-01-01T03:30:00+00:00"
  }
 }
