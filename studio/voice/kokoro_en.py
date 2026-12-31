@@ -17,6 +17,7 @@ LUFS = -16.7                         # with peaks at 0.89: the level of the chan
 NAMES = {}
 
 _pipe = None
+GUESSED = {}      # {word: how the model will say it}, filled while it reads
 
 
 def pipe(names=None):
@@ -24,6 +25,10 @@ def pipe(names=None):
     if _pipe is None:
         from kokoro import KPipeline
         _pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+        ask = _pipe.g2p.fallback             # only asked for words that are in none of the model's dictionaries
+        def noted(tk):
+            r = ask(tk); GUESSED[tk.text] = r[0]; return r
+        _pipe.g2p.fallback = noted
     _pipe.g2p.lexicon.golds.update({**NAMES, **(names or {})})
     return _pipe
 
@@ -90,21 +95,15 @@ def heard(y, script):
     return text, round(d[-1] / max(1, len(a)), 3)
 
 
-def guessed(tokens):
-    """Words that are in none of the model's dictionaries: {word: how it will say it}."""
-    return {k.text: k.phonemes for k in tokens if re.search(r"[A-Za-z]", k.text) and (getattr(k._, "rating", None) or 0) <= 2}
-
-
 def synth(lines, voice=VOICE, speed=SPEED, names=None):
     import numpy as np
-    p = pipe(names); out, words, t, guess = [], [], 0.0, {}
+    p = pipe(names); GUESSED.clear(); out, words, t = [], [], 0.0
     for line in lines:
         audio, toks, t0 = [], [], 0.0
         for r in p(line, voice=voice, speed=speed):
             for k in r.tokens or []:
                 ok = k.start_ts is not None and k.end_ts is not None
                 toks.append((k.text, k.start_ts + t0 if ok else None, k.end_ts + t0 if ok else None))
-            guess.update(guessed(r.tokens or []))
             a = r.audio.numpy(); audio.append(a); t0 += len(a) / SR
         y = np.concatenate(audio); ws = align(line, toks)
         a, b = max(0.0, ws[0][1] - 0.04), min(ws[-1][2] + 0.14, len(y) / SR)     # cut the silence around the line
@@ -116,12 +115,12 @@ def synth(lines, voice=VOICE, speed=SPEED, names=None):
     check(words, script)
     mp3, lufs = master(y); text, err = heard(y, script)
     meta = {"engine": "kokoro", "model": "Kokoro-82M", "voice_id": voice, "speed": speed, "seconds": round(len(y) / SR, 1), "lufs": lufs,
-            "words_per_s": round(len(words) / words[-1][2], 2), "guessed_words": guess, "word_error": err, "heard": text}
+            "words_per_s": round(len(words) / words[-1][2], 2), "guessed_words": dict(GUESSED), "word_error": err, "heard": text}
     return mp3, words, meta
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["names"]:
     for path in sys.argv[2:]:
-        ep = json.load(open(path)); p = pipe((ep.get("voice") or {}).get("names")); g = {}
-        for line in ep["script"]: g.update(guessed(p.g2p(line)[1]))
-        print(ep.get("id", path), json.dumps(g, ensure_ascii=False))
+        ep = json.load(open(path)); p = pipe((ep.get("voice") or {}).get("names")); GUESSED.clear()
+        for line in ep["script"]: p.g2p(line)
+        print(ep.get("id", path), json.dumps(GUESSED, ensure_ascii=False))
