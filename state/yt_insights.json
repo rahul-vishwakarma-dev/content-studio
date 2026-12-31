@@ -1,17 +1,44 @@
 {
- "at": "2026-12-30T23:58:57+00:00",
+ "at": "2026-12-31T23:52:21+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
    "subscribers": 14,
-   "total_views": 19607,
-   "video_count": 24,
+   "total_views": 21644,
+   "video_count": 26,
    "videos": [
+    {
+     "id": "UiUxGO8kjVs",
+     "title": "Ancient Romans Wrote Funny Graffiti, and It Survived #shorts",
+     "publishedAt": "2026-12-31T16:46:01Z",
+     "duration_s": 45,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "0RksZ32GJC0",
+     "title": "This 3,800-Year-Old Law Would Execute Bad Builders #shorts",
+     "publishedAt": "2026-12-31T13:30:39Z",
+     "duration_s": 51,
+     "views": 214,
+     "likes": 6,
+     "comments": 0
+    },
     {
      "id": "7d_Lu7pJU8k",
      "title": "Why Roman Concrete Still Stands After 2,000 Years #shorts",
-     "publishedAt": "2026-12-30T16:32:10Z",
+     "publishedAt": "2026-12-31T08:30:25Z",
      "duration_s": 47,
+     "views": 100,
+     "likes": 1,
+     "comments": 0
+    },
+    {
+     "id": "qo1Y5gUba7c",
+     "title": "Spartan Kids Were Punished for Getting Caught, Not for Stealing #shorts",
+     "publishedAt": "2026-12-31T01:17:52Z",
+     "duration_s": 35,
      "views": 0,
      "likes": 0,
      "comments": 0
@@ -21,7 +48,7 @@
      "title": "Ancient Egyptians Loved Cats a Little Too Much #shorts",
      "publishedAt": "2026-12-30T13:30:27Z",
      "duration_s": 45,
-     "views": 1116,
+     "views": 1169,
      "likes": 22,
      "comments": 0
     },
@@ -30,7 +57,7 @@
      "title": "This King Took Poison on Purpose, Every Day #shorts",
      "publishedAt": "2026-12-30T08:30:14Z",
      "duration_s": 44,
-     "views": 853,
+     "views": 864,
      "likes": 5,
      "comments": 0
     },
@@ -71,20 +98,11 @@
      "comments": 0
     },
     {
-     "id": "0RksZ32GJC0",
-     "title": "This 3,800-Year-Old Law Would Execute Bad Builders #shorts",
-     "publishedAt": "2026-12-30T05:10:55Z",
-     "duration_s": 51,
-     "views": 0,
-     "likes": 0,
-     "comments": 0
-    },
-    {
      "id": "qhXNJQFYpfk",
      "title": "The Oldest Map of the Whole World Fits in Your Hand #shorts",
      "publishedAt": "2026-12-29T08:30:32Z",
      "duration_s": 49,
-     "views": 72,
+     "views": 75,
      "likes": 0,
      "comments": 0
     },
@@ -93,7 +111,7 @@
      "title": "Sponge Divers Found a 2,000-Year-Old Computer #shorts",
      "publishedAt": "2026-12-28T14:50:36Z",
      "duration_s": 46,
-     "views": 1008,
+     "views": 1010,
      "likes": 23,
      "comments": 0
     },
@@ -102,7 +120,7 @@
      "title": "The World's First Dentist? Ancient Egypt Isn't Sure #shorts",
      "publishedAt": "2026-12-28T08:30:20Z",
      "duration_s": 45,
-     "views": 435,
+     "views": 436,
      "likes": 5,
      "comments": 0
     },
@@ -111,7 +129,7 @@
      "title": "An Emperor Taxed Pee, and Said Money Doesn't Smell #shorts",
      "publishedAt": "2026-12-27T14:40:32Z",
      "duration_s": 44,
-     "views": 1060,
+     "views": 1061,
      "likes": 25,
      "comments": 1
     },
@@ -120,7 +138,7 @@
      "title": "Roman Gladiators Ate Mostly Barley and Beans #shorts",
      "publishedAt": "2026-12-27T08:30:01Z",
      "duration_s": 34,
-     "views": 1062,
+     "views": 1063,
      "likes": 15,
      "comments": 0
     },
@@ -129,7 +147,7 @@
      "title": "The First Name in History Was on a Beer Receipt #shorts",
      "publishedAt": "2026-12-26T14:31:50Z",
      "duration_s": 44,
-     "views": 1069,
+     "views": 1070,
      "likes": 25,
      "comments": 0
     },
@@ -138,7 +156,7 @@
      "title": "Ancient Rome Punished People for Being Single #shorts",
      "publishedAt": "2026-12-26T08:30:14Z",
      "duration_s": 36,
-     "views": 1012,
+     "views": 1013,
      "likes": 19,
      "comments": 0
     },
@@ -147,7 +165,7 @@
      "title": "The Fire That Saved a 2,600-Year-Old Library #shorts",
      "publishedAt": "2026-12-25T14:20:38Z",
      "duration_s": 55,
-     "views": 195,
+     "views": 197,
      "likes": 2,
      "comments": 0
     },
@@ -156,7 +174,7 @@
      "title": "A Dirty Dish Left Out on Holiday Changed Medicine #shorts",
      "publishedAt": "2026-12-25T08:30:06Z",
      "duration_s": 47,
-     "views": 128,
+     "views": 130,
      "likes": 1,
      "comments": 0
     },
@@ -165,7 +183,7 @@
      "title": "Mammoths Were Still Alive When the Great Pyramid Was Built #shorts",
      "publishedAt": "2026-12-24T14:10:41Z",
      "duration_s": 77,
-     "views": 1283,
+     "views": 1284,
      "likes": 22,
      "comments": 0
     },
@@ -174,7 +192,7 @@
      "title": "Romans Didn't Have Vomit Rooms. Here's What a Vomitorium Really Was #shorts",
      "publishedAt": "2026-12-24T08:30:24Z",
      "duration_s": 40,
-     "views": 1006,
+     "views": 1007,
      "likes": 19,
      "comments": 0
     },
@@ -183,7 +201,7 @@
      "title": "The Town That Couldn't Stop Dancing (1518) #shorts",
      "publishedAt": "2026-12-23T14:05:03Z",
      "duration_s": 47,
-     "views": 774,
+     "views": 775,
      "likes": 11,
      "comments": 1
     },
@@ -192,7 +210,7 @@
      "title": "Ancient Rome Had Fast Food #shorts",
      "publishedAt": "2026-12-23T08:30:30Z",
      "duration_s": 56,
-     "views": 8,
+     "views": 9,
      "likes": 0,
      "comments": 0
     },
@@ -281,17 +299,13 @@
    "analytics": {
     "followers": 14,
     "reach": 0,
-    "impressions": 13892,
-    "likes": 241,
-    "comments": 3,
+    "impressions": 19436,
+    "likes": 350,
+    "comments": 4,
     "shares": 3,
     "saves": 0,
     "profileViews": 0,
     "reach_timeseries": [
-     {
-      "date": "2026-12-01",
-      "value": 0
-     },
      {
       "date": "2026-12-02",
       "value": 0
@@ -382,7 +396,7 @@
      },
      {
       "date": "2026-12-24",
-      "value": 2286
+      "value": 2280
      },
      {
       "date": "2026-12-25",
@@ -390,15 +404,15 @@
      },
      {
       "date": "2026-12-26",
-      "value": 0
+      "value": 2085
      },
      {
       "date": "2026-12-27",
-      "value": 0
+      "value": 2137
      },
      {
       "date": "2026-12-28",
-      "value": 0
+      "value": 1328
      },
      {
       "date": "2026-12-29",
@@ -407,13 +421,17 @@
      {
       "date": "2026-12-30",
       "value": 0
+     },
+     {
+      "date": "2026-12-31",
+      "value": 0
      }
     ],
-    "watch_time_minutes": 4581,
-    "average_view_duration_seconds": 20,
+    "watch_time_minutes": 6099,
+    "average_view_duration_seconds": 19,
     "metric_type": "views",
     "data_source": "youtube_analytics_last_read",
-    "as_of": "2026-12-28T11:17:11.033000Z",
+    "as_of": "2026-12-31T10:53:35.277000Z",
     "stale": true,
     "stale_reason": "analytics_api_unavailable",
     "available_metrics": [
@@ -433,7 +451,7 @@
     },
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
-    "next_refresh_at": "2026-12-31T00:08:59.919296Z",
+    "next_refresh_at": "2027-01-01T00:02:23.848253Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
@@ -445,15 +463,24 @@
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 49,
-   "total_views": 27877,
-   "video_count": 85,
+   "total_views": 28012,
+   "video_count": 86,
    "videos": [
+    {
+     "id": "9s-dCL-qRiw",
+     "title": "चोर ने गहनों से लदी दुल्हन को छोड़ दिया! 💎 | विक्रम बेताल भाग 7 #shorts",
+     "publishedAt": "2026-12-31T13:30:28Z",
+     "duration_s": 67,
+     "views": 6,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "2ji2pTy9A1M",
      "title": "दुल्हन एक, दूल्हे तीन, और एक राक्षस! 👹 | विक्रम बेताल भाग 6 #shorts",
      "publishedAt": "2026-12-30T13:30:27Z",
      "duration_s": 70,
-     "views": 105,
+     "views": 111,
      "likes": 1,
      "comments": 0
     },
@@ -462,7 +489,7 @@
      "title": "सात गद्दों के नीचे एक बाल, और वो चीख पड़ा! 😂 | विक्रम बेताल भाग 5 #shorts",
      "publishedAt": "2026-12-29T13:30:35Z",
      "duration_s": 63,
-     "views": 975,
+     "views": 1001,
      "likes": 6,
      "comments": 0
     },
@@ -480,7 +507,7 @@
      "title": "Why Did Shiva Insult Himself? 😲 | शिव और पार्वती #shorts",
      "publishedAt": "2026-12-28T03:30:14Z",
      "duration_s": 35,
-     "views": 10,
+     "views": 14,
      "likes": 0,
      "comments": 0
     },
@@ -570,7 +597,7 @@
      "title": "A Child Made Shani Fall From The Sky 😲 | पिप्पलाद और शनिदेव #shorts",
      "publishedAt": "2026-12-23T03:30:21Z",
      "duration_s": 35,
-     "views": 7,
+     "views": 9,
      "likes": 0,
      "comments": 0
     },
@@ -579,7 +606,7 @@
      "title": "Abhimanyu Was The Moon's Son 😲 | चंद्रपुत्र अभिमन्यु #shorts",
      "publishedAt": "2026-12-22T21:18:25Z",
      "duration_s": 35,
-     "views": 1,
+     "views": 2,
      "likes": 0,
      "comments": 0
     },
@@ -1217,16 +1244,34 @@
   },
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
-   "subscribers": 9,
-   "total_views": 19237,
-   "video_count": 54,
+   "subscribers": 10,
+   "total_views": 20539,
+   "video_count": 56,
    "videos": [
+    {
+     "id": "WBvxq1HxYnc",
+     "title": "कोल्ड ड्रिंक के ढक्कन में ये दाँत क्यों होते हैं? 🥤 #shorts",
+     "publishedAt": "2026-12-31T14:30:07Z",
+     "duration_s": 29,
+     "views": 1057,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "z9bZN_-oCVU",
+     "title": "डरते ही रोंगटे खड़े कौन करता है? 😨 #shorts",
+     "publishedAt": "2026-12-31T08:30:14Z",
+     "duration_s": 29,
+     "views": 1365,
+     "likes": 4,
+     "comments": 1
+    },
     {
      "id": "ySxaKesSi8Y",
      "title": "टायर हमेशा काला ही क्यों होता है? 🛞 #shorts",
      "publishedAt": "2026-12-30T14:30:29Z",
      "duration_s": 27,
-     "views": 29,
+     "views": 114,
      "likes": 0,
      "comments": 0
     },
@@ -1235,7 +1280,7 @@
      "title": "जुगनू बिना बैटरी के चमकता कैसे है? ✨ #shorts",
      "publishedAt": "2026-12-30T08:30:16Z",
      "duration_s": 26,
-     "views": 972,
+     "views": 999,
      "likes": 6,
      "comments": 0
     },
@@ -1244,8 +1289,8 @@
      "title": "कुल्फी खाते ही माथे में दर्द क्यों? 🍦 #shorts",
      "publishedAt": "2026-12-29T14:30:26Z",
      "duration_s": 28,
-     "views": 452,
-     "likes": 1,
+     "views": 589,
+     "likes": 2,
      "comments": 0
     },
     {
@@ -1262,7 +1307,7 @@
      "title": "जेब की चॉकलेट पिघली, और माइक्रोवेव बन गया! 🍫 #shorts",
      "publishedAt": "2026-12-28T14:30:37Z",
      "duration_s": 29,
-     "views": 1091,
+     "views": 1092,
      "likes": 13,
      "comments": 0
     },
@@ -1280,7 +1325,7 @@
      "title": "दरवाज़ा छूते ही करंट क्यों लगता है? ⚡ #shorts",
      "publishedAt": "2026-12-27T14:30:05Z",
      "duration_s": 27,
-     "views": 7,
+     "views": 8,
      "likes": 0,
      "comments": 0
     },
@@ -1307,7 +1352,7 @@
      "title": "हिचकी में हिक की आवाज़ क्यों निकलती है? 😮 #shorts",
      "publishedAt": "2026-12-26T08:30:31Z",
      "duration_s": 25,
-     "views": 2051,
+     "views": 2058,
      "likes": 8,
      "comments": 0
     },
@@ -1316,7 +1361,7 @@
      "title": "थर्मस में चाय घंटों गर्म कैसे रहती है? ☕ #shorts",
      "publishedAt": "2026-12-25T14:30:11Z",
      "duration_s": 30,
-     "views": 1306,
+     "views": 1310,
      "likes": 6,
      "comments": 0
     },
