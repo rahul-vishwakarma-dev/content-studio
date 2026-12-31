@@ -1,17 +1,80 @@
 {
- "at": "2026-12-29T23:55:16+00:00",
+ "at": "2026-12-30T23:58:57+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
    "subscribers": 14,
-   "total_views": 19432,
-   "video_count": 22,
+   "total_views": 19607,
+   "video_count": 24,
    "videos": [
+    {
+     "id": "7d_Lu7pJU8k",
+     "title": "Why Roman Concrete Still Stands After 2,000 Years #shorts",
+     "publishedAt": "2026-12-30T16:32:10Z",
+     "duration_s": 47,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "w8PpgpwmnK4",
+     "title": "Ancient Egyptians Loved Cats a Little Too Much #shorts",
+     "publishedAt": "2026-12-30T13:30:27Z",
+     "duration_s": 45,
+     "views": 1116,
+     "likes": 22,
+     "comments": 0
+    },
     {
      "id": "AA-5GyTWfHU",
      "title": "This King Took Poison on Purpose, Every Day #shorts",
-     "publishedAt": "2026-12-29T16:48:32Z",
+     "publishedAt": "2026-12-30T08:30:14Z",
      "duration_s": 44,
+     "views": 853,
+     "likes": 5,
+     "comments": 0
+    },
+    {
+     "id": "aJvy8BeQCtM",
+     "title": "You Need Protective Gear to Read Marie Curie's Notebooks #shorts",
+     "publishedAt": "2026-12-30T05:11:32Z",
+     "duration_s": 47,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "_lk0iIxiK3w",
+     "title": "He Lived in a Jar and Told Alexander the Great to Move #shorts",
+     "publishedAt": "2026-12-30T05:11:22Z",
+     "duration_s": 53,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "6ExKbSLiM_s",
+     "title": "Why Is an Hour 60 Minutes? Blame Ancient Babylon #shorts",
+     "publishedAt": "2026-12-30T05:11:13Z",
+     "duration_s": 41,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "mEG5-NLM3M0",
+     "title": "Archimedes, a Bath, and a Fake Gold Crown #shorts",
+     "publishedAt": "2026-12-30T05:11:04Z",
+     "duration_s": 50,
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "0RksZ32GJC0",
+     "title": "This 3,800-Year-Old Law Would Execute Bad Builders #shorts",
+     "publishedAt": "2026-12-30T05:10:55Z",
+     "duration_s": 51,
      "views": 0,
      "likes": 0,
      "comments": 0
@@ -21,7 +84,7 @@
      "title": "The Oldest Map of the Whole World Fits in Your Hand #shorts",
      "publishedAt": "2026-12-29T08:30:32Z",
      "duration_s": 49,
-     "views": 57,
+     "views": 72,
      "likes": 0,
      "comments": 0
     },
@@ -30,8 +93,8 @@
      "title": "Sponge Divers Found a 2,000-Year-Old Computer #shorts",
      "publishedAt": "2026-12-28T14:50:36Z",
      "duration_s": 46,
-     "views": 973,
-     "likes": 21,
+     "views": 1008,
+     "likes": 23,
      "comments": 0
     },
     {
@@ -39,7 +102,7 @@
      "title": "The World's First Dentist? Ancient Egypt Isn't Sure #shorts",
      "publishedAt": "2026-12-28T08:30:20Z",
      "duration_s": 45,
-     "views": 415,
+     "views": 435,
      "likes": 5,
      "comments": 0
     },
@@ -66,8 +129,8 @@
      "title": "The First Name in History Was on a Beer Receipt #shorts",
      "publishedAt": "2026-12-26T14:31:50Z",
      "duration_s": 44,
-     "views": 1068,
-     "likes": 24,
+     "views": 1069,
+     "likes": 25,
      "comments": 0
     },
     {
@@ -75,7 +138,7 @@
      "title": "Ancient Rome Punished People for Being Single #shorts",
      "publishedAt": "2026-12-26T08:30:14Z",
      "duration_s": 36,
-     "views": 1011,
+     "views": 1012,
      "likes": 19,
      "comments": 0
     },
@@ -226,10 +289,6 @@
     "profileViews": 0,
     "reach_timeseries": [
      {
-      "date": "2026-11-30",
-      "value": 0
-     },
-     {
       "date": "2026-12-01",
       "value": 0
      },
@@ -344,6 +403,10 @@
      {
       "date": "2026-12-29",
       "value": 0
+     },
+     {
+      "date": "2026-12-30",
+      "value": 0
      }
     ],
     "watch_time_minutes": 4581,
@@ -370,7 +433,7 @@
     },
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
-    "next_refresh_at": "2026-12-30T00:05:18.784309Z",
+    "next_refresh_at": "2026-12-31T00:08:59.919296Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
@@ -382,15 +445,24 @@
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 49,
-   "total_views": 26878,
-   "video_count": 84,
+   "total_views": 27877,
+   "video_count": 85,
    "videos": [
+    {
+     "id": "2ji2pTy9A1M",
+     "title": "दुल्हन एक, दूल्हे तीन, और एक राक्षस! 👹 | विक्रम बेताल भाग 6 #shorts",
+     "publishedAt": "2026-12-30T13:30:27Z",
+     "duration_s": 70,
+     "views": 105,
+     "likes": 1,
+     "comments": 0
+    },
     {
      "id": "v1s05t4czpQ",
      "title": "सात गद्दों के नीचे एक बाल, और वो चीख पड़ा! 😂 | विक्रम बेताल भाग 5 #shorts",
      "publishedAt": "2026-12-29T13:30:35Z",
      "duration_s": 63,
-     "views": 967,
+     "views": 975,
      "likes": 6,
      "comments": 0
     },
@@ -399,7 +471,7 @@
      "title": "चार भाइयों ने मरा शेर ज़िंदा कर दिया! 🦁 | विक्रम बेताल भाग 4 #shorts",
      "publishedAt": "2026-12-28T13:30:26Z",
      "duration_s": 56,
-     "views": 30,
+     "views": 39,
      "likes": 0,
      "comments": 0
     },
@@ -498,7 +570,7 @@
      "title": "A Child Made Shani Fall From The Sky 😲 | पिप्पलाद और शनिदेव #shorts",
      "publishedAt": "2026-12-23T03:30:21Z",
      "duration_s": 35,
-     "views": 6,
+     "views": 7,
      "likes": 0,
      "comments": 0
     },
@@ -552,7 +624,7 @@
      "title": "He Cursed Every Woman 😲 | युधिष्ठिर का श्राप #shorts",
      "publishedAt": "2026-12-20T13:30:13Z",
      "duration_s": 29,
-     "views": 531,
+     "views": 532,
      "likes": 22,
      "comments": 1
     },
@@ -606,7 +678,7 @@
      "title": "Even Yama Was Cursed 😲 | यमराज बने विदुर #shorts",
      "publishedAt": "2026-12-18T13:30:05Z",
      "duration_s": 39,
-     "views": 1033,
+     "views": 1035,
      "likes": 25,
      "comments": 0
     },
@@ -1146,15 +1218,33 @@
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
    "subscribers": 9,
-   "total_views": 17158,
-   "video_count": 52,
+   "total_views": 19237,
+   "video_count": 54,
    "videos": [
+    {
+     "id": "ySxaKesSi8Y",
+     "title": "टायर हमेशा काला ही क्यों होता है? 🛞 #shorts",
+     "publishedAt": "2026-12-30T14:30:29Z",
+     "duration_s": 27,
+     "views": 29,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "SbcT784IpEY",
+     "title": "जुगनू बिना बैटरी के चमकता कैसे है? ✨ #shorts",
+     "publishedAt": "2026-12-30T08:30:16Z",
+     "duration_s": 26,
+     "views": 972,
+     "likes": 6,
+     "comments": 0
+    },
     {
      "id": "JccsDs7hhAc",
      "title": "कुल्फी खाते ही माथे में दर्द क्यों? 🍦 #shorts",
      "publishedAt": "2026-12-29T14:30:26Z",
      "duration_s": 28,
-     "views": 138,
+     "views": 452,
      "likes": 1,
      "comments": 0
     },
@@ -1163,7 +1253,7 @@
      "title": "सड़क के चमकते बटन में बल्ब कहाँ है? 🛣️ #shorts",
      "publishedAt": "2026-12-29T08:30:16Z",
      "duration_s": 29,
-     "views": 1103,
+     "views": 1101,
      "likes": 4,
      "comments": 0
     },
@@ -1172,8 +1262,8 @@
      "title": "जेब की चॉकलेट पिघली, और माइक्रोवेव बन गया! 🍫 #shorts",
      "publishedAt": "2026-12-28T14:30:37Z",
      "duration_s": 29,
-     "views": 950,
-     "likes": 11,
+     "views": 1091,
+     "likes": 13,
      "comments": 0
     },
     {
@@ -1181,7 +1271,7 @@
      "title": "ऊँट के कूबड़ में पानी नहीं होता! 🐫 #shorts",
      "publishedAt": "2026-12-28T08:30:35Z",
      "duration_s": 23,
-     "views": 1173,
+     "views": 1185,
      "likes": 5,
      "comments": 0
     },
@@ -1190,7 +1280,7 @@
      "title": "दरवाज़ा छूते ही करंट क्यों लगता है? ⚡ #shorts",
      "publishedAt": "2026-12-27T14:30:05Z",
      "duration_s": 27,
-     "views": 6,
+     "views": 7,
      "likes": 0,
      "comments": 0
     },
@@ -1199,7 +1289,7 @@
      "title": "छिपकली छत पर उल्टी चलती है, गिरती क्यों नहीं? 🦎 #shorts",
      "publishedAt": "2026-12-27T08:30:26Z",
      "duration_s": 26,
-     "views": 13,
+     "views": 14,
      "likes": 0,
      "comments": 0
     },
@@ -1208,7 +1298,7 @@
      "title": "इंडक्शन पर आग नहीं, फिर पानी उबलता कैसे है? 🍳 #shorts",
      "publishedAt": "2026-12-26T14:30:25Z",
      "duration_s": 27,
-     "views": 714,
+     "views": 717,
      "likes": 0,
      "comments": 0
     },
@@ -1217,7 +1307,7 @@
      "title": "हिचकी में हिक की आवाज़ क्यों निकलती है? 😮 #shorts",
      "publishedAt": "2026-12-26T08:30:31Z",
      "duration_s": 25,
-     "views": 2046,
+     "views": 2051,
      "likes": 8,
      "comments": 0
     },
@@ -1226,7 +1316,7 @@
      "title": "थर्मस में चाय घंटों गर्म कैसे रहती है? ☕ #shorts",
      "publishedAt": "2026-12-25T14:30:11Z",
      "duration_s": 30,
-     "views": 1303,
+     "views": 1306,
      "likes": 6,
      "comments": 0
     },
@@ -1235,7 +1325,7 @@
      "title": "मच्छर एक नहीं, 6 सुइयाँ चुभाता है! 🦟 #shorts",
      "publishedAt": "2026-12-25T08:30:33Z",
      "duration_s": 28,
-     "views": 1715,
+     "views": 1716,
      "likes": 7,
      "comments": 0
     },
@@ -1244,7 +1334,7 @@
      "title": "मक्के का दाना बम की तरह क्यों फटता है? 🍿 #shorts",
      "publishedAt": "2026-12-24T14:30:26Z",
      "duration_s": 32,
-     "views": 1288,
+     "views": 1290,
      "likes": 8,
      "comments": 0
     },
@@ -1253,7 +1343,7 @@
      "title": "लिफ्ट की रस्सी टूट जाए तो क्या होगा? 😱 #shorts",
      "publishedAt": "2026-12-24T05:30:54Z",
      "duration_s": 28,
-     "views": 1351,
+     "views": 1353,
      "likes": 11,
      "comments": 0
     },
@@ -1262,7 +1352,7 @@
      "title": "मिर्च खाकर मुँह क्यों जलता है? 🌶️ #shorts",
      "publishedAt": "2026-12-23T13:30:02Z",
      "duration_s": 26,
-     "views": 24,
+     "views": 27,
      "likes": 0,
      "comments": 0
     },
@@ -1271,7 +1361,7 @@
      "title": "थ्री-पिन प्लग की ऊपर वाली पिन लंबी क्यों होती है? 🔌 #shorts",
      "publishedAt": "2026-12-23T08:30:09Z",
      "duration_s": 26,
-     "views": 513,
+     "views": 515,
      "likes": 5,
      "comments": 0
     },
@@ -1280,7 +1370,7 @@
      "title": "सिक्के के नीचे स्टार या डॉट क्यों होता है? 🪙 #shorts",
      "publishedAt": "2026-12-22T13:30:19Z",
      "duration_s": 20,
-     "views": 449,
+     "views": 475,
      "likes": 5,
      "comments": 0
     },
@@ -1289,7 +1379,7 @@
      "title": "प्रेशर कुकर की सीटी क्यों बजती है? 🇮🇳 #shorts",
      "publishedAt": "2026-12-22T07:30:47Z",
      "duration_s": 34,
-     "views": 17,
+     "views": 18,
      "likes": 0,
      "comments": 0
     },
@@ -1298,7 +1388,7 @@
      "title": "दुकान के अंडे खुले में क्यों रहते हैं? 🥚 #shorts",
      "publishedAt": "2026-12-20T08:08:12Z",
      "duration_s": 34,
-     "views": 17,
+     "views": 18,
      "likes": 0,
      "comments": 0
     },
@@ -1307,7 +1397,7 @@
      "title": "गैस सिलेंडर के हैंडल में छेद क्यों होता है? 🤯 #shorts",
      "publishedAt": "2026-12-19T07:30:37Z",
      "duration_s": 22,
-     "views": 507,
+     "views": 508,
      "likes": 5,
      "comments": 0
     },
@@ -1316,7 +1406,7 @@
      "title": "छत का पंखा हमेशा उल्टी दिशा में क्यों घूमता है? 🌀 #shorts",
      "publishedAt": "2026-12-18T07:30:27Z",
      "duration_s": 26,
-     "views": 119,
+     "views": 120,
      "likes": 2,
      "comments": 0
     },
@@ -1325,7 +1415,7 @@
      "title": "स्टील की थाली पर ये डिजाइन क्यों? #shorts",
      "publishedAt": "2026-12-16T07:30:34Z",
      "duration_s": 24,
-     "views": 75,
+     "views": 76,
      "likes": 2,
      "comments": 0
     },
@@ -1334,7 +1424,7 @@
      "title": "नुक्कड़ की चाय हमेशा कांच के गिलास में क्यों मिलती है? ☕ #shorts",
      "publishedAt": "2026-12-15T07:30:29Z",
      "duration_s": 27,
-     "views": 51,
+     "views": 52,
      "likes": 0,
      "comments": 0
     },
@@ -1343,7 +1433,7 @@
      "title": "छत के पंखे पर ये घुमावदार डिजाइन क्यों होता है? 🌀 #shorts",
      "publishedAt": "2026-12-14T04:29:57Z",
      "duration_s": 21,
-     "views": 32,
+     "views": 33,
      "likes": 0,
      "comments": 0
     },
@@ -1352,7 +1442,7 @@
      "title": "गैस स्टोव की फ्लेम नीली क्यों होती है? 🔥 #shorts",
      "publishedAt": "2026-12-13T22:55:15Z",
      "duration_s": 26,
-     "views": 60,
+     "views": 61,
      "likes": 0,
      "comments": 0
     },
@@ -1370,7 +1460,7 @@
      "title": "बिजली मीटर का डिस्क क्यों घूमता है? ⚡ #shorts",
      "publishedAt": "2026-12-10T07:31:30Z",
      "duration_s": 29,
-     "views": 32,
+     "views": 33,
      "likes": 0,
      "comments": 0
     },
