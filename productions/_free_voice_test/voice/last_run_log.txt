@@ -5,7 +5,7 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   WeightNorm.apply(module, name, dim)
 Collecting en-core-web-sm==3.8.0
   Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 22.8 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 48.3 MB/s  0:00:00
 Installing collected packages: en-core-web-sm
 Successfully installed en-core-web-sm-3.8.0
 
@@ -13,18 +13,6 @@ Successfully installed en-core-web-sm-3.8.0
 [notice] To update, run: pip install --upgrade pip
 [38;5;2m✔ Download and installation successful[0m
 You can now load the package via spacy.load('en_core_web_sm')
-Traceback (most recent call last):
-  File "/home/runner/work/content-studio/content-studio/studio/toon3d/tools/make_voice.py", line 33, in <module>
-    mp3, words, meta = kokoro_en.synth(ep['script'], names=v.get('names'))
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/content-studio/content-studio/studio/voice/kokoro_en.py", line 118, in synth
-    mp3, lufs = master(y); text, err = heard(y, script)
-                                       ^^^^^^^^^^^^^^^^
-  File "/home/runner/work/content-studio/content-studio/studio/voice/kokoro_en.py", line 84, in heard
-    sf.write(f.name, y, SR); x = decode_audio(f.name, sampling_rate=16000)
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
-    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "generated/av/container/core.py", line 482, in av.container.core.open
-TypeError: open() got an unexpected keyword argument 'metadata_errors'
+voice ok: free am_fenrir, 44.9s, 122 words, 2.71 words/s, -16.7 LUFS
+guessed words (fix with voice.names): {"In": "ɪn", "an": "ɐn", "ancient": "ˈAnʧənt", "Egyptian": "əʤˈɪpʃən", "tomb": "tˈum", "archaeologists": "ˌɑɹkiˈɑləʤɪsts", "found": "fˈWnd", "a": "ɐ", "lump": "lˈʌmp", "of": "ʌv", "something": "sˈʌmθˌɪŋ", "white": "wˈIt", "The": "ðə", "belonged": "bəlˈɔŋd", "to": "tə", "Ptahmes": "tˈɑmz", "mayor": "mˈAəɹ", "Memphis": "mˈɛmpfəs", "Egypt's": "ˈiʤəpts", "capital": "kˈæpəTᵊl", "It": "ˌɪt", "was": "wʌz", "first": "fˈɜɹst", "dug": "dˈʌɡ", "up": "ˌʌp", "in": "ɪn", "eighteen": "ˌAtˈin", "eighty": "ˈATi", "five": "fˈIv", "and": "ænd", "then": "ðˈɛn", "lost": "lˈɔst", "for": "fɔɹ", "over": "ˈOvəɹ", "century": "sˈɛnʧəɹi", "team": "tˈim", "from": "fɹʌm", "Cairo": "kˈIɹO", "University": "jˌunəvˈɜɹsəTi", "it": "ɪt", "again": "əɡˈɛn", "Inside": "ɪnsˈId", "broken": "bɹˈOkən", "jar": "ʤˈɑɹ", "solid": "sˈɑləd", "whitish": "wˈITɪʃ", "mass": "mˈæs", "with": "wɪð", "cloth": "klˈɔθ", "that": "ðæt", "may": "mˈA", "have": "hæv", "covered": "kˈʌvəɹd", "Scientists": "sˈIəntɪsts", "Italy": "ˈɪTəli", "tested": "tˈɛstᵻd", "still": "stˈɪl", "had": "hæd", "milk": "mˈɪlk", "proteins": "pɹˈOtˌinz", "cows": "kˈWz", "sheep": "ʃˈip", "or": "ɔɹ", "goats": "ɡˈOts", "cheese": "ʧˈiz", "About": "əbˈWt", "thirty": "θˈɜɹTi", "two": "tˈu", "hundred": "hˈʌndɹəd", "years": "jˈɪɹz", "old": "ˈOld", "News": "nˈuz", "reports": "ɹəpˈɔɹts", "called": "kˈɔld", "the": "ði", "oldest": "ˈOldᵻst", "ever": "ˈɛvəɹ", "tests": "tˈɛsts", "even": "ˈivən", "hinted": "hˈɪntᵻd", "at": "æt", "nasty": "nˈæsti", "germ": "ʤˈɜɹm", "inside": "ɪnsˈId", "So": "sˌO", "no": "nˈO", "tasting": "tˈAstɪŋ", "Follow": "fˈɑlO", "more": "mˈɔɹ", "stories": "stˈɔɹiz", "like": "lˈIk", "this": "ðˈɪs"}
+heard differently: 7%: In an ancient Egyptian tomb, archaeologists found a lump of something white. The tomb belonged to Toms, a mayor of Memphis, Egypt's ancient capital. It was first dug up in 1885 and then lost for over a century. In 2013 and 2014, a team from Cairo University found it again. Inside a broken jar was a solid, whitish mass with a cloth that may have covered it. Scientists in Ili tested it. It still had milk proteins from cows and from sheep or goats. It was cheese about 3,200 years old. News reports called it the oldest cheese ever found. The tests even hinted at a nasty germ inside, so no tasting. Follow for more stories like this.
