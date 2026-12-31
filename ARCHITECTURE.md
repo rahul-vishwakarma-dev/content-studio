@@ -64,7 +64,7 @@ channels/
 |---|---|---|
 | `kk/` mixes shared code (publishers, TTS, Gemini) with Katha Kosh logic; other folders import it via `sys.path` hacks | a KK change can break KS | split into `studio/*` + `channels/katha_kosh` (2–4) |
 | ~140 MB of binaries in git (`assets/`, `videos/`, `kabhi-socha/out`) | slow clones/checkouts, repo bloat | move rendered media to `katha-kosh-media`/Releases; keep only source art (3) |
-| One `ELEVENLABS_API_KEY` for every channel | one key running out stops voice | shared pool in `studio/keys.py` + `studio/voice/eleven.py`: every `ELEVENLABS_API_KEY*` secret tried in turn, used by KK, KS, Big Head Tales, Stories ✅ |
+| One `ELEVENLABS_API_KEY` for every channel | one key running out stops voice | shared pool in `studio/keys.py` + `studio/voice/eleven.py`: every `ELEVENLABS_API_KEY*` secret tried in turn, used by KK, KS, Stories (Big Head Tales uses the free Kokoro voice) ✅ |
 | README describes the old Kokoro/Upload-Post flow | onboarding confusion | rewrite README as index of channels (2) |
 | One shared `requirements.txt` | an upgrade for one channel affects all | per-channel requirements + shared `studio/requirements.txt` (2) |
 | No automated checks | regressions found live | golden frames + dry-run job on PRs (2) |

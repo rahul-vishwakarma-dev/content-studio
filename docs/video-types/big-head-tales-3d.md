@@ -82,9 +82,9 @@ Normal route: push the film as `film/<id>` with a commit starting `READY:`. `big
 1080×1920, 30 fps, H.264 High, yuv420p, CRF 16, AAC 192k. Cycles at 4 samples with denoising, about 8 to 10 s per frame on a GitHub runner; a 60 to 70 s film takes about 1 to 1.5 hours. `finish.py` stops on a wrong size, frame rate or frame count.
 
 ## 16. Audio workflow
-One voice take: ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`), sped up by about 1.08. Music is synthesised in code, lowered under the voice, with drum and clink hits on story beats. When voice credits run out, commit `VOICE-PENDING:`; a daily workflow records the voice later.
+Free English voice since 31 Dec 2026 (Rahul): Kokoro-82M, narrator `am_fenrir`, the same voice as Oops Ahoy, sped up by about 1.08. No key and no ElevenLabs credits. Music is synthesised in code, lowered under the voice, with drum and clink hits on story beats. `studio/voice/kokoro_en.py` makes it on a GitHub runner, with one time per script word and the loudness of the earlier voice. A film without a voice can be committed as `VOICE-PENDING:`; a daily workflow records it.
 
-Voices run on `ELEVENLABS_API_KEY_2`, a paid Starter plan since 22 Dec 2026, about 800 credits a film. Never use a stand-in voice.
+The voice log lists the words the model had to guess and what Whisper heard. Fix a wrong name with `voice.names` in episode.json (`names` in a new_film.py spec). Films voiced before 31 Dec 2026 keep ElevenLabs Adam; do not remake them. ElevenLabs is for the Hindi channels only.
 
 ## 17. Reusable production prompts
 **Script**
@@ -124,7 +124,7 @@ Voices run on `ELEVENLABS_API_KEY_2`, a paid Starter plan since 22 Dec 2026, abo
 More: [06-troubleshooting.md](../toon3d/06-troubleshooting.md).
 
 ## 20. Known technical limitations
-CPU rendering is slow, so check stills first. Mitt hands limit fine acting. Voice credits limit output (the Starter plan is shared by all three channels). Buffer holds at most 10 queued posts. Google Colab GPU rendering is built but untested.
+CPU rendering is slow, so check stills first. Mitt hands limit fine acting. Kokoro guesses unusual names, so check the guessed words in the voice log. Buffer holds at most 10 queued posts. Google Colab GPU rendering is built but untested.
 
 ## 21. Approved versus experimental decisions
 | Decision | Status |
@@ -137,7 +137,7 @@ CPU rendering is slow, so check stills first. Mitt hands limit fine acting. Voic
 | Presets `mechanic`, `commander`, `engineer`, `villager`; Colab GPU | EXPERIMENTAL |
 | Photoreal V3 look | NOT APPROVED |
 | Freestyle and Grease Pencil outlines | DEPRECATED |
-| ElevenLabs paid Starter plan | In use since 22 Dec 2026 |
+| Free Kokoro voice `am_fenrir`, no ElevenLabs | APPROVED (Rahul, 31 Dec 2026) |
 
 ## 22. Reference videos and source links
 [Channel Shorts](https://www.youtube.com/@BigHeadTalesTV/shorts), 590 to 1,409 views each (22 Dec 2026). Each finished film is kept on its `publish/big-head-tales/<id>` branch. First engine test: `productions/tiger_vs_tractor/`.
@@ -154,5 +154,6 @@ CPU rendering is slow, so check stills first. Mitt hands limit fine acting. Voic
 | 16 Dec 2026 | Channel live |
 | 17 Dec 2026 | Complete stories without a fixed length; rendering moved to GitHub; 7 PM IST |
 | 22 Dec 2026 | This page written |
+| 31 Dec 2026 | Free Kokoro voice for every new film |
 
 Engine details: [CHANGELOG.md](../toon3d/CHANGELOG.md). Last reviewed: **22 Dec 2026**.

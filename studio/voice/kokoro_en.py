@@ -78,10 +78,9 @@ def heard(y, script):
     """What Whisper hears and the share of words it hears differently. Names and years always differ a little: a note for a person, not a gate."""
     import numpy as np
     from faster_whisper import WhisperModel
-    from faster_whisper.audio import decode_audio
-    import soundfile as sf
-    with tempfile.NamedTemporaryFile(suffix=".wav") as f:
-        sf.write(f.name, y, SR); x = decode_audio(f.name, sampling_rate=16000)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "16000", "-f", "f32le", "-"],
+                         input=y.tobytes(), capture_output=True, check=True).stdout      # not faster_whisper's own reader: it breaks with newer PyAV
+    x = np.frombuffer(raw, np.float32)
     text = " ".join(s.text.strip() for s in WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(x, language="en")[0])
     norm = lambda s: re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("’", "'")).split()
     a, b = norm(script), norm(text); d = list(range(len(b) + 1))
