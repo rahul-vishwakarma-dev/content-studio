@@ -103,7 +103,7 @@
   ],
   [
    "03",
-   "courtyard",
+   "egypt_village",
    "She's twenty one. She was the queen of Egypt, until her brother pushed her out.",
    {
     "cast": [
@@ -278,7 +278,7 @@
   ],
   [
    "07",
-   "ship",
+   "ship_med",
    "So she takes one friend, Apollodorus, and one small boat.",
    {
     "cast": [
@@ -303,7 +303,7 @@
      },
      {
       "id": "a",
-      "who": "eu_man2",
+      "who": "roman",
       "at": [
        0.5,
        0
@@ -311,6 +311,8 @@
       "rz": -25,
       "pose": "SHRUG",
       "expr": "confused",
+      "tunic": "#4f8a5a",
+      "skin": "#d9a47c",
       "mouth": "O"
      }
     ],
@@ -339,7 +341,7 @@
     "cast": [
      {
       "id": "a",
-      "who": "eu_man2",
+      "who": "roman",
       "at": [
        -0.9,
        0
@@ -347,6 +349,8 @@
       "rz": 0,
       "pose": "walk",
       "expr": "surprised",
+      "tunic": "#4f8a5a",
+      "skin": "#d9a47c",
       "walk": [
        0.3,
        0
@@ -404,7 +408,7 @@
     "cast": [
      {
       "id": "a",
-      "who": "eu_man2",
+      "who": "roman",
       "at": [
        -0.1,
        0
@@ -412,6 +416,8 @@
       "rz": 15,
       "pose": "carry",
       "expr": "confused",
+      "tunic": "#4f8a5a",
+      "skin": "#d9a47c",
       "mouth": "E"
      }
     ],
@@ -431,7 +437,7 @@
     "cast": [
      {
       "id": "a",
-      "who": "eu_man2",
+      "who": "roman",
       "at": [
        -1.0,
        -0.1
@@ -439,6 +445,8 @@
       "rz": 0,
       "pose": "carry",
       "expr": "happy",
+      "tunic": "#4f8a5a",
+      "skin": "#d9a47c",
       "walk": [
        0.9,
        -0.1
@@ -522,7 +530,7 @@
     "cast": [
      {
       "id": "a",
-      "who": "eu_man2",
+      "who": "roman",
       "at": [
        -0.65,
        0
@@ -530,6 +538,8 @@
       "rz": 35,
       "pose": "ARMS_OUT",
       "expr": "confident",
+      "tunic": "#4f8a5a",
+      "skin": "#d9a47c",
       "mouth": "talk"
      },
      {
@@ -827,11 +837,11 @@
      {
       "kind": "crown",
       "at": [
-       0.6,
-       -0.5,
+       0.55,
+       -0.2,
        0.02
       ],
-      "s": 1.3
+      "s": 0.9
      }
     ]
    }
