@@ -1,0 +1,1346 @@
+{
+ "id": "marathon_1904",
+ "channel": "Big Head Tales",
+ "title": "His Own Team Poisoned Him. He Won Olympic Gold.",
+ "length_target_s": 80,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "road",
+   "He's about to win the Olympic marathon. And his own team is giving him poison.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       -2.0,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       2.0,
+       -0.3
+      ],
+      "mouth": "E"
+     },
+     {
+      "id": "a",
+      "who": "eu_man",
+      "at": [
+       -2.75,
+       -0.1
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "confident",
+      "hold": "cup",
+      "walk": [
+       1.25,
+       -0.1
+      ]
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true,
+     "follow": true
+    }
+   }
+  ],
+  [
+   "02",
+   "road",
+   "His face is grey. His eyes are empty.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "faint",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "h",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "road",
+   "And there are still seven miles to go.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       1.3,
+       1.2
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       -1.0,
+       0.2
+      ],
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "from": [
+      0,
+      -4.2,
+      1.5
+     ],
+     "to": [
+      0,
+      0.4,
+      0.95
+     ],
+     "end": [
+      0,
+      -4.2,
+      1.5
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "04",
+   "road",
+   "His name is Thomas Hicks. It's St. Louis, in nineteen oh four, and it's over ninety degrees.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       -1.6,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       1.8,
+       -0.3
+      ],
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 20,
+     "push": true,
+     "follow": true
+    }
+   }
+  ],
+  [
+   "05",
+   "road",
+   "The road is inches deep in dust. And there's only one official place to get water.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       -0.1,
+       0
+      ],
+      "rz": 0,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "from": [
+      0,
+      -3.3,
+      1.45
+     ],
+     "to": [
+      0.1,
+      0,
+      0.9
+     ],
+     "end": [
+      0.1,
+      -2.7,
+      1.4
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "tub",
+      "at": [
+       0.95,
+       0.5,
+       0
+      ],
+      "s": 0.7
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "road",
+   "Hicks is desperate for a drink. His helpers only wet his mouth.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "ARMS_OUT",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     },
+     {
+      "id": "a",
+      "who": "eu_man",
+      "at": [
+       0.55,
+       0
+      ],
+      "rz": -30,
+      "pose": "HOLD",
+      "expr": "confident",
+      "hold": "cup"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "road",
+   "Then they give him egg white, mixed with strychnine. Yes. Rat poison.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eu_man",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "hold": "flask",
+      "mouth": "smirk"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": -8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "road",
+   "Back then, tiny doses were used to keep people going. And it was legal.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       -1.8,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       2.2,
+       -0.3
+      ],
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": -15,
+     "push": true,
+     "follow": true
+    }
+   }
+  ],
+  [
+   "09",
+   "road",
+   "Then, terrible news. Another runner, Fred Lorz, has already finished.",
+   {
+    "cast": [
+     {
+      "id": "l",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#4f86c0",
+       "jacket_d": "#3a6a9c",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#1f1a18",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "grin"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "l",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       0.85,
+       0.7,
+       0.6
+      ],
+      "s": 1.1
+     }
+    ]
+   }
+  ],
+  [
+   "10",
+   "road",
+   "The crowd cheers. But there's a small problem.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "eu_woman",
+      "at": [
+       -0.6,
+       0.2
+      ],
+      "rz": 12,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "a",
+      "who": "eu_man",
+      "at": [
+       0.6,
+       0.2
+      ],
+      "rz": -12,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "road",
+   "Lorz did about eleven miles of the race in a car.",
+   {
+    "cast": [
+     {
+      "id": "l",
+      "who": "visitor",
+      "at": [
+       -1.45,
+       -0.3,
+       0.55
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#4f86c0",
+       "jacket_d": "#3a6a9c",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#1f1a18",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "scale": 0.8,
+      "walk": [
+       -0.05,
+       -0.3
+      ],
+      "mouth": "grin"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "from": [
+      0,
+      -4.6,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -4.6,
+      1.5
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       -1.6,
+       -0.3,
+       0
+      ],
+      "s": 0.9,
+      "move": [
+       -0.2,
+       -0.3,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "12",
+   "road",
+   "He says it was a joke. They throw him out.",
+   {
+    "cast": [
+     {
+      "id": "l",
+      "who": "visitor",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 20,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#4f86c0",
+       "jacket_d": "#3a6a9c",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#1f1a18",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "talk"
+     },
+     {
+      "id": "a",
+      "who": "eu_man",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -25,
+      "pose": "POINT",
+      "expr": "angry",
+      "mouth": "talk"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "13",
+   "road",
+   "So Hicks is winning again. And his team gives him more poison. This time, with brandy.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       -0.55,
+       0
+      ],
+      "rz": 25,
+      "pose": "faint",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     },
+     {
+      "id": "a",
+      "who": "eu_man",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "HOLD",
+      "expr": "happy",
+      "hold": "cup",
+      "mouth": "grin"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "14",
+   "road",
+   "Now he's confused. He thinks the finish is still twenty miles away.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "faint",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "h",
+     "shot": "close",
+     "side": -10,
+     "push": true
+    }
+   }
+  ],
+  [
+   "15",
+   "road",
+   "It's one.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       -1.1,
+       0
+      ],
+      "rz": 0,
+      "pose": "faint",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       0.0,
+       0
+      ],
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "from": [
+      0,
+      -4.0,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -4.0,
+      1.5
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       1.0,
+       0.6,
+       0.7
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "16",
+   "road",
+   "At the end, his trainers hold him up, while his feet keep running in the air.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       0,
+       0,
+       0.28
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     },
+     {
+      "id": "a",
+      "who": "eu_man",
+      "at": [
+       -0.62,
+       0.05
+      ],
+      "rz": 15,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "mouth": "E"
+     },
+     {
+      "id": "b",
+      "who": "eu_man",
+      "at": [
+       0.62,
+       0.05
+      ],
+      "rz": -15,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "from": [
+      0,
+      -3.5,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      1.0
+     ],
+     "end": [
+      0,
+      -3.0,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "17",
+   "road",
+   "The judges say: that counts.",
+   {
+    "cast": [
+     {
+      "id": "j",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "talk"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "j",
+     "shot": "close",
+     "side": 6,
+     "push": true
+    }
+   }
+  ],
+  [
+   "18",
+   "lab",
+   "Four doctors work on him for an hour, before he can leave.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       0,
+       -0.1
+      ],
+      "rz": 0,
+      "pose": "faint",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     },
+     {
+      "id": "d",
+      "who": "scientist",
+      "at": [
+       -0.75,
+       0.2
+      ],
+      "rz": 30,
+      "pose": "HOLD",
+      "expr": "surprised",
+      "hold": "flask"
+     },
+     {
+      "id": "e",
+      "who": "scientist2",
+      "at": [
+       0.75,
+       0.2
+      ],
+      "rz": -30,
+      "pose": "THINK",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.5,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      1.0
+     ],
+     "end": [
+      0,
+      -3.0,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "19",
+   "road",
+   "Olympic gold. In the slowest winning time in Olympic history.",
+   {
+    "cast": [
+     {
+      "id": "h",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#f4f1ea",
+       "jacket_d": "#d9d4c8",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#6a4a2c",
+       "trouser": "#33415e",
+       "face": {
+        "moustache": "none",
+        "brow_col": [
+         70,
+         46,
+         28,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "grin"
+     }
+    ],
+    "light": {
+     "elev": 55,
+     "strength": 5.6
+    },
+    "cam": {
+     "on": "h",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "crown",
+      "at": [
+       0.55,
+       -0.45,
+       0.0
+      ],
+      "s": 1.1
+     }
+    ]
+   }
+  ]
+ ],
+ "script": [
+  "He's about to win the Olympic marathon. And his own team is giving him poison.",
+  "His face is grey. His eyes are empty.",
+  "And there are still seven miles to go.",
+  "His name is Thomas Hicks. It's St. Louis, in nineteen oh four, and it's over ninety degrees.",
+  "The road is inches deep in dust. And there's only one official place to get water.",
+  "Hicks is desperate for a drink. His helpers only wet his mouth.",
+  "Then they give him egg white, mixed with strychnine. Yes. Rat poison.",
+  "Back then, tiny doses were used to keep people going. And it was legal.",
+  "Then, terrible news. Another runner, Fred Lorz, has already finished.",
+  "The crowd cheers. But there's a small problem.",
+  "Lorz did about eleven miles of the race in a car.",
+  "He says it was a joke. They throw him out.",
+  "So Hicks is winning again. And his team gives him more poison. This time, with brandy.",
+  "Now he's confused. He thinks the finish is still twenty miles away.",
+  "It's one.",
+  "At the end, his trainers hold him up, while his feet keep running in the air.",
+  "The judges say: that counts.",
+  "Four doctors work on him for an hour, before he can leave.",
+  "Olympic gold. In the slowest winning time in Olympic history."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "names": {
+   "Lorz": "lˈɔɹz",
+   "strychnine": "stɹˈɪknIn"
+  }
+ },
+ "facts": [
+  {
+   "claim": "dust, one official water stop, heat",
+   "source": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-was-one-of-the-most-bizarre-races-in-history-14910747/",
+   "proof": "\"roads inches deep in dust\"; \"only one spot where athletes could officially secure fresh water\""
+  },
+  {
+   "claim": "strychnine + egg white ~7 miles out, again with brandy; 20 miles; held aloft; four doctors, one hour",
+   "source": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-was-one-of-the-most-bizarre-races-in-history-14910747/",
+   "proof": "see article"
+  },
+  {
+   "claim": "Lorz ~11 miles by car, \"for the sake of a joke\"",
+   "source": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-was-one-of-the-most-bizarre-races-in-history-14910747/",
+   "proof": "disqualified"
+  },
+  {
+   "claim": "legal stimulant; slowest winning time",
+   "source": "https://www.olympics.com/ioc/news/the-strange-case-of-the-st-louis-1904-marathon",
+   "proof": "\"popular and legal stimulant\"; 3:28:53 slowest"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. Long-dead runners.",
+ "edit": {
+  "titles": [
+   [
+    "04",
+    "nineteen",
+    "1904",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    "Rat",
+    "RAT POISON",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "11",
+    0.3,
+    "11 MILES BY CAR",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "15",
+    0.1,
+    "1 MILE",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.1,
+    "boom"
+   ],
+   [
+    "07",
+    "Rat",
+    "boom"
+   ],
+   [
+    "11",
+    0.4,
+    "pop"
+   ],
+   [
+    "15",
+    0.1,
+    "drum"
+   ],
+   [
+    "17",
+    0.2,
+    "pop"
+   ],
+   [
+    "19",
+    0.2,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

@@ -1,0 +1,507 @@
+{
+ "id": "nose_surgery",
+ "channel": "Big Head Tales",
+ "title": "India Was Rebuilding Noses Before London",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "courtyard",
+   "Surgeons in India could build you a new nose, long before London could.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "courtyard",
+   "The Sushruta Samhita, an ancient medical book, describes how to do it with skin from the cheek.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "hold": "scroll",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "egypt_village",
+   "Why noses? Because cutting off a nose was a punishment for crime.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "egypt_village",
+   "In seventeen ninety two, Cowasjee was driving bullocks for the British army. He was captured, and lost his nose, and one hand.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SLUMP",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "c",
+     "shot": "medium",
+     "side": -10,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "basket",
+      "at": [
+       0.8,
+       0.4,
+       0
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "grain_bag",
+      "at": [
+       -0.85,
+       0.5,
+       0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "courtyard",
+   "So he went to a local surgeon, from a caste of potters.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "in_smith",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 28,
+      "pose": "IDLE",
+      "expr": "confused"
+     },
+     {
+      "id": "d",
+      "who": "in_smith2",
+      "at": [
+       0.55,
+       0
+      ],
+      "rz": -25,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       1.1,
+       0.6,
+       0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "courtyard",
+   "First, the surgeon shaped a nose out of thin wax.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "in_smith2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "close",
+     "side": 6,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.5,
+       0
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "courtyard",
+   "He used it as a pattern, and cut the same shape from the skin of the forehead.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "in_smith2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "confident"
+     }
+    ],
+    "cam": {
+     "on": "d",
+     "shot": "medium",
+     "side": -8,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.5,
+       0
+      ],
+      "s": 0.9
+     },
+     {
+      "kind": "bowl",
+      "at": [
+       0.25,
+       -0.5,
+       0.8
+      ],
+      "s": 1.2
+     }
+    ]
+   }
+  ],
+  [
+   "08",
+   "courtyard",
+   "Then he turned it down, into a new nose.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "c",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "lab",
+   "In seventeen ninety four, the story was in print. Twenty years later, a surgeon in London, Joseph Carpue, tried it too.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "scientist",
+      "at": [
+       0,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "surprised",
+      "hold": "scroll",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "p",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "lab",
+   "The first part took him about fifteen minutes. With no anesthetic.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "scientist",
+      "at": [
+       0,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "p",
+     "shot": "close",
+     "side": -6,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "courtyard",
+   "We know Cowasjee's name, and we know Carpue's. The Indian surgeon's name is lost.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "in_smith2",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "neutral"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -2.2,
+      1.4
+     ],
+     "to": [
+      0,
+      0,
+      1.1
+     ],
+     "end": [
+      0,
+      -3.4,
+      1.5
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "12",
+   "courtyard",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Surgeons in India could build you a new nose, long before London could.",
+  "The Sushruta Samhita, an ancient medical book, describes how to do it with skin from the cheek.",
+  "Why noses? Because cutting off a nose was a punishment for crime.",
+  "In seventeen ninety two, Cowasjee was driving bullocks for the British army. He was captured, and lost his nose, and one hand.",
+  "So he went to a local surgeon, from a caste of potters.",
+  "First, the surgeon shaped a nose out of thin wax.",
+  "He used it as a pattern, and cut the same shape from the skin of the forehead.",
+  "Then he turned it down, into a new nose.",
+  "In seventeen ninety four, the story was in print. Twenty years later, a surgeon in London, Joseph Carpue, tried it too.",
+  "The first part took him about fifteen minutes. With no anesthetic.",
+  "We know Cowasjee's name, and we know Carpue's. The Indian surgeon's name is lost.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "names": {
+   "Sushruta": "suʃɹˈutə",
+   "Samhita": "sˈʌmhɪtɑ",
+   "Cowasjee": "kWˈɑsʤi",
+   "Carpue": "kˈɑɹpju"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Sushruta Samhita, cheek flap; punishment; Cowasjee 1792; Kumhar surgeon; wax; forehead flap; 1794; name lost",
+   "source": "https://history.rcp.ac.uk/blog/singular-operation-history-indian-rhinoplastic-surgical-technique",
+   "proof": "see page"
+  },
+  {
+   "claim": "Carpue 23 Oct 1814, no anesthesia, about 15 minutes",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520582",
+   "proof": "first stage"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. ",
+ "edit": {
+  "titles": [
+   [
+    "04",
+    "seventeen",
+    "1792",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "06",
+    0.3,
+    "WAX",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "09",
+    "seventeen",
+    "1794",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "boom"
+   ],
+   [
+    "04",
+    "captured",
+    "drum"
+   ],
+   [
+    "08",
+    0.3,
+    "pop"
+   ],
+   [
+    "11",
+    "lost",
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

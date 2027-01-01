@@ -1,0 +1,1486 @@
+{
+ "id": "lustig_eiffel",
+ "channel": "Big Head Tales",
+ "title": "He Sold the Eiffel Tower. Then He Tried Again.",
+ "length_target_s": 80,
+ "tempo": 1.08,
+ "music": {
+  "mood": "comic"
+ },
+ "beats": [
+  [
+   "01",
+   "paris",
+   "This man is about to sell the Eiffel Tower. He doesn't own it.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.35,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      -0.1,
+      -3.3,
+      1.2
+     ],
+     "to": [
+      -0.05,
+      0,
+      1.5
+     ],
+     "end": [
+      0,
+      -2.7,
+      1.2
+     ],
+     "lens": 26
+    }
+   }
+  ],
+  [
+   "02",
+   "paris",
+   "If one person checks his story, he's going to prison.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "close",
+     "side": -8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "parlor",
+   "So he makes sure that his papers look perfect. With the seal of the French government.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -2.9,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -2.4,
+      1.5
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0,
+       -0.45,
+       0
+      ],
+      "s": 1.0
+     },
+     {
+      "kind": "scroll",
+      "at": [
+       0.15,
+       -0.5,
+       0.8
+      ],
+      "s": 1.1
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "paris",
+   "His name is Victor Lustig. It's Paris, in the nineteen twenties. And he's a con man.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       -1.0,
+       0
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       0.9,
+       -0.1
+      ],
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.4
+     ],
+     "to": [
+      0,
+      0,
+      1.15
+     ],
+     "end": [
+      0,
+      -3.9,
+      1.4
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "05",
+   "parlor",
+   "He invites the top scrap metal dealers to one of the grandest hotels in the city.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "visitor",
+      "at": [
+       -0.8,
+       0.1
+      ],
+      "rz": 12,
+      "pose": "PROUD",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#5f452d",
+       "tie": "#3f6a8a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#8a5a30",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         110,
+         70,
+         40,
+         255
+        ],
+        "skin": [
+         240,
+         200,
+         168
+        ]
+       }
+      },
+      "mouth": "smile"
+     },
+     {
+      "id": "d",
+      "who": "visitor",
+      "at": [
+       0,
+       0.35
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#5b7a52",
+       "jacket_d": "#456040",
+       "tie": null,
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#b9b2a6",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      }
+     },
+     {
+      "id": "e",
+      "who": "visitor",
+      "at": [
+       0.8,
+       0.1
+      ],
+      "rz": -12,
+      "pose": "IDLE",
+      "expr": "neutral",
+      "spec": {
+       "jacket": "#5b7a52",
+       "jacket_d": "#456040",
+       "tie": null,
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#b9b2a6",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -4.0,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      1.0
+     ],
+     "end": [
+      0,
+      -3.4,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "06",
+   "parlor",
+   "And he tells them a secret. The city is taking the tower down, and selling the iron.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       -0.55,
+       0
+      ],
+      "rz": 25,
+      "pose": "POINT",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "talk"
+     },
+     {
+      "id": "p",
+      "who": "visitor",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -25,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#5f452d",
+       "tie": "#3f6a8a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#8a5a30",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         110,
+         70,
+         40,
+         255
+        ],
+        "skin": [
+         240,
+         200,
+         168
+        ]
+       }
+      },
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "paris",
+   "Seven thousand tons of it.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "visitor",
+      "at": [
+       0.3,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#5f452d",
+       "tie": "#3f6a8a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#8a5a30",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         110,
+         70,
+         40,
+         255
+        ],
+        "skin": [
+         240,
+         200,
+         168
+        ]
+       }
+      },
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "from": [
+      -0.1,
+      -3.3,
+      1.2
+     ],
+     "to": [
+      -0.05,
+      0,
+      1.5
+     ],
+     "end": [
+      0,
+      -2.9,
+      1.2
+     ],
+     "lens": 26
+    }
+   }
+  ],
+  [
+   "08",
+   "parlor",
+   "It's not such a crazy story. The tower was only meant to stand for twenty years.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "visitor",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 15,
+      "pose": "THINK",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#5b7a52",
+       "jacket_d": "#456040",
+       "tie": null,
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#b9b2a6",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      }
+     },
+     {
+      "id": "e",
+      "who": "visitor",
+      "at": [
+       0.55,
+       0.1
+      ],
+      "rz": -20,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#5b7a52",
+       "jacket_d": "#456040",
+       "tie": null,
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#b9b2a6",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "parlor",
+   "One dealer really wants it. His name is André Poisson.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#5f452d",
+       "tie": "#3f6a8a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#8a5a30",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         110,
+         70,
+         40,
+         255
+        ],
+        "skin": [
+         240,
+         200,
+         168
+        ]
+       }
+      },
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "p",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "parlor",
+   "What he doesn't know is that the other buyers are working for Lustig.",
+   {
+    "cast": [
+     {
+      "id": "d",
+      "who": "visitor",
+      "at": [
+       -0.75,
+       0.1
+      ],
+      "rz": 15,
+      "pose": "POINT",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#5b7a52",
+       "jacket_d": "#456040",
+       "tie": null,
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#b9b2a6",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "smirk"
+     },
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0.35
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "smirk"
+     },
+     {
+      "id": "e",
+      "who": "visitor",
+      "at": [
+       0.75,
+       0.1
+      ],
+      "rz": -15,
+      "pose": "POINT",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#5b7a52",
+       "jacket_d": "#456040",
+       "tie": null,
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#b9b2a6",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.8,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      1.0
+     ],
+     "end": [
+      0,
+      -3.2,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "11",
+   "parlor",
+   "They bid against him. The price goes up. And Poisson pays.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "visitor",
+      "at": [
+       -0.55,
+       0
+      ],
+      "rz": 25,
+      "pose": "HOLD",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#5f452d",
+       "tie": "#3f6a8a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#8a5a30",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         110,
+         70,
+         40,
+         255
+        ],
+        "skin": [
+         240,
+         200,
+         168
+        ]
+       }
+      },
+      "mouth": "grin"
+     },
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -25,
+      "pose": "HOLD",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "money",
+      "at": [
+       0.03,
+       -0.3,
+       0.0
+      ],
+      "s": 2.0
+     }
+    ]
+   }
+  ],
+  [
+   "12",
+   "road",
+   "Lustig takes the money, and runs to Austria.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       -2.0,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       2.0,
+       -0.3
+      ],
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true,
+     "follow": true
+    }
+   }
+  ],
+  [
+   "13",
+   "courtyard",
+   "He reads the newspapers every day, waiting for the story to come out.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "hold": "scroll",
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "14",
+   "courtyard",
+   "Nothing. Not one word.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "close",
+     "side": -6,
+     "push": true
+    }
+   }
+  ],
+  [
+   "15",
+   "parlor",
+   "Poisson has worked it out. But he's so embarrassed, he never presses charges.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "FACEPALM",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#5f452d",
+       "tie": "#3f6a8a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#8a5a30",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         110,
+         70,
+         40,
+         255
+        ],
+        "skin": [
+         240,
+         200,
+         168
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "on": "p",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "16",
+   "paris",
+   "So what does Lustig do? He goes back to Paris.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       1.1,
+       0
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       -0.6,
+       -0.1
+      ],
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.4
+     ],
+     "to": [
+      0,
+      0,
+      1.15
+     ],
+     "end": [
+      0,
+      -3.9,
+      1.4
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "17",
+   "paris",
+   "And tries to sell the Eiffel Tower. Again.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0.35,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "from": [
+      -0.1,
+      -3.3,
+      1.2
+     ],
+     "to": [
+      -0.05,
+      0,
+      1.5
+     ],
+     "end": [
+      0,
+      -2.7,
+      1.2
+     ],
+     "lens": 26
+    }
+   }
+  ],
+  [
+   "18",
+   "paris",
+   "This time it goes wrong, and he ends up in America. And in the end, in prison.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       1.5,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "walk": [
+       -1.1,
+       -0.2
+      ],
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.4
+     ],
+     "to": [
+      0,
+      0,
+      1.05
+     ],
+     "end": [
+      0,
+      -3.9,
+      1.4
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "19",
+   "museum",
+   "When he died, his death certificate had a line for his job. It said: salesman.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#3b3f55",
+       "jacket_d": "#2b2e40",
+       "tie": "#b8322a",
+       "skin": "#eec3a0",
+       "glove": "#eec3a0",
+       "hat_main": "#241a16",
+       "trouser": "#2b2e40",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         36,
+         26,
+         20,
+         255
+        ],
+        "skin": [
+         238,
+         195,
+         160
+        ]
+       }
+      },
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "This man is about to sell the Eiffel Tower. He doesn't own it.",
+  "If one person checks his story, he's going to prison.",
+  "So he makes sure that his papers look perfect. With the seal of the French government.",
+  "His name is Victor Lustig. It's Paris, in the nineteen twenties. And he's a con man.",
+  "He invites the top scrap metal dealers to one of the grandest hotels in the city.",
+  "And he tells them a secret. The city is taking the tower down, and selling the iron.",
+  "Seven thousand tons of it.",
+  "It's not such a crazy story. The tower was only meant to stand for twenty years.",
+  "One dealer really wants it. His name is André Poisson.",
+  "What he doesn't know is that the other buyers are working for Lustig.",
+  "They bid against him. The price goes up. And Poisson pays.",
+  "Lustig takes the money, and runs to Austria.",
+  "He reads the newspapers every day, waiting for the story to come out.",
+  "Nothing. Not one word.",
+  "Poisson has worked it out. But he's so embarrassed, he never presses charges.",
+  "So what does Lustig do? He goes back to Paris.",
+  "And tries to sell the Eiffel Tower. Again.",
+  "This time it goes wrong, and he ends up in America. And in the end, in prison.",
+  "When he died, his death certificate had a line for his job. It said: salesman."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "names": {
+   "Lustig": "lˈustɪɡ",
+   "Poisson": "pwɑsˈOn",
+   "André": "ˈɑndɹA"
+  }
+ },
+ "facts": [
+  {
+   "claim": "posed as a French official, government seal, top scrap dealers, Hôtel de Crillon",
+   "source": "https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/",
+   "proof": "\"stationary carrying the official French government seal\""
+  },
+  {
+   "claim": "Poisson, 7,300 tons, accomplices as rival bidders, Austria, embarrassed, second try",
+   "source": "https://www.toureiffel.paris/en/news/history-and-culture/who-sold-eiffel-tower",
+   "proof": "\"so embarrassed that he didn't press charges\""
+  },
+  {
+   "claim": "occupation on the death certificate",
+   "source": "https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/",
+   "proof": "\"Apprentice salesman\""
+  },
+  {
+   "claim": "built to stand 20 years",
+   "source": "https://www.toureiffel.paris/en",
+   "proof": "permit for 20 years from 1889 (widely documented)"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. Long-dead people.",
+ "edit": {
+  "titles": [
+   [
+    "04",
+    "nineteen",
+    "1920s PARIS",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    0.2,
+    "7,000 TONS",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "17",
+    "Again",
+    "AGAIN?!",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "19",
+    "salesman",
+    "SALESMAN",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.1,
+    "boom"
+   ],
+   [
+    "02",
+    0.2,
+    "drum"
+   ],
+   [
+    "07",
+    0.2,
+    "boom"
+   ],
+   [
+    "11",
+    0.5,
+    "clink"
+   ],
+   [
+    "14",
+    0.2,
+    "drum"
+   ],
+   [
+    "17",
+    "Again",
+    "pop"
+   ],
+   [
+    "19",
+    "salesman",
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

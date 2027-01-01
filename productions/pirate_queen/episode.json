@@ -1,0 +1,1634 @@
+{
+ "id": "pirate_queen",
+ "channel": "Big Head Tales",
+ "title": "The Navy Wanted Her Dead. She Walked Into Its Office.",
+ "length_target_s": 75,
+ "tempo": 1.08,
+ "music": {
+  "mood": "epic"
+ },
+ "beats": [
+  [
+   "01",
+   "hall_cn",
+   "The government wants her dead. So she walks into its office.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0.2,
+       1.0
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "walk": [
+       0,
+       -0.5
+      ],
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -2.9,
+      1.35
+     ],
+     "to": [
+      0,
+      0,
+      1.05
+     ],
+     "end": [
+      0,
+      -2.7,
+      1.35
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "02",
+   "hall_cn",
+   "She didn't bring an army. She brought seventeen women and children.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0,
+       -0.3
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      }
+     },
+     {
+      "id": "w1",
+      "who": "eg_wife",
+      "at": [
+       -0.7,
+       0.3
+      ],
+      "rz": 8,
+      "pose": "IDLE",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#7fa08a",
+       "jacket_d": "#6a8a75",
+       "linen": "#7fa08a",
+       "trouser": "#b3322a",
+       "collar": "#f3ead4",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#7fa08a",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      }
+     },
+     {
+      "id": "w2",
+      "who": "eg_wife",
+      "at": [
+       0.7,
+       0.3
+      ],
+      "rz": -8,
+      "pose": "IDLE",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#7fa08a",
+       "jacket_d": "#6a8a75",
+       "linen": "#7fa08a",
+       "trouser": "#b3322a",
+       "collar": "#f3ead4",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#7fa08a",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      }
+     },
+     {
+      "id": "w3",
+      "who": "eg_wife",
+      "at": [
+       -0.38,
+       0.75
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#7fa08a",
+       "jacket_d": "#6a8a75",
+       "linen": "#7fa08a",
+       "trouser": "#b3322a",
+       "collar": "#f3ead4",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#7fa08a",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "scale": 0.65
+     },
+     {
+      "id": "w4",
+      "who": "eg_wife",
+      "at": [
+       0.4,
+       0.75
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#7fa08a",
+       "jacket_d": "#6a8a75",
+       "linen": "#7fa08a",
+       "trouser": "#b3322a",
+       "collar": "#f3ead4",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#7fa08a",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "scale": 0.65
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -3.4,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "03",
+   "hall_cn",
+   "One word from this man, and none of them leave.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eu_council",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "angry",
+      "spec": {
+       "jacket": "#2f5f8f",
+       "jacket_d": "#234a70",
+       "trouser": "#2f5f8f",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#1c181c",
+       "hat_band": "#c8402f",
+       "inner": "#e0b04e",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         40,
+         32,
+         30,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "ship",
+   "Because she's a pirate. And not a small one.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "q",
+     "shot": "medium",
+     "side": -10,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "ship",
+   "It's China, in eighteen ten. She has hundreds of ships, and tens of thousands of pirates.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "grin"
+     },
+     {
+      "id": "a",
+      "who": "visitor",
+      "at": [
+       -0.8,
+       0.35
+      ],
+      "rz": 15,
+      "pose": "CHEER",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#4a5f6a",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      },
+      "mouth": "grin"
+     },
+     {
+      "id": "b2",
+      "who": "visitor",
+      "at": [
+       0.8,
+       0.35
+      ],
+      "rz": -15,
+      "pose": "CHEER",
+      "expr": "angry",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      },
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -4.0,
+      1.6
+     ],
+     "to": [
+      0,
+      0.2,
+      1.1
+     ],
+     "end": [
+      0,
+      -3.5,
+      1.6
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "06",
+   "ship",
+   "Her husband ran the fleet. Then he died in a storm, and she took over.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "neutral",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      }
+     }
+    ],
+    "light": {
+     "elev": 25,
+     "strength": 2.0,
+     "world": [
+      0.18,
+      0.22,
+      0.3
+     ]
+    },
+    "cam": {
+     "on": "q",
+     "shot": "close",
+     "side": 10,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "ship",
+   "The navy tried to stop her. In one year, it lost sixty three ships.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "visitor",
+      "at": [
+       -0.55,
+       0
+      ],
+      "rz": 20,
+      "pose": "CHEER",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#4a5f6a",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      },
+      "mouth": "grin"
+     },
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -20,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "hall_cn",
+   "So the governor offered a deal. Give up, and you can live.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eu_council",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#2f5f8f",
+       "jacket_d": "#234a70",
+       "trouser": "#2f5f8f",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#1c181c",
+       "hat_band": "#c8402f",
+       "inner": "#e0b04e",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         40,
+         32,
+         30,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "hold": "scroll",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "hall_cn",
+   "But the pirates wanted to keep some of their ships. He said no. The talks were over.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "visitor",
+      "at": [
+       -0.6,
+       0
+      ],
+      "rz": 28,
+      "pose": "POINT",
+      "expr": "angry",
+      "spec": {
+       "jacket": "#4a5f6a",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      },
+      "mouth": "talk"
+     },
+     {
+      "id": "b",
+      "who": "eu_council",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -28,
+      "pose": "FACEPALM",
+      "expr": "angry",
+      "spec": {
+       "jacket": "#2f5f8f",
+       "jacket_d": "#234a70",
+       "trouser": "#2f5f8f",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#1c181c",
+       "hat_band": "#c8402f",
+       "inner": "#e0b04e",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         40,
+         32,
+         30,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "hall_cn",
+   "That's why she's standing here now, doing the talking herself.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       -0.55,
+       0
+      ],
+      "rz": 28,
+      "pose": "POINT",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "talk"
+     },
+     {
+      "id": "b",
+      "who": "eu_council",
+      "at": [
+       0.6,
+       0.1
+      ],
+      "rz": -28,
+      "pose": "THINK",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#2f5f8f",
+       "jacket_d": "#234a70",
+       "trouser": "#2f5f8f",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#1c181c",
+       "hat_band": "#c8402f",
+       "inner": "#e0b04e",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         40,
+         32,
+         30,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "hall_cn",
+   "He could have her arrested, right there.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eu_council",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "angry",
+      "spec": {
+       "jacket": "#2f5f8f",
+       "jacket_d": "#234a70",
+       "trouser": "#2f5f8f",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#1c181c",
+       "hat_band": "#c8402f",
+       "inner": "#e0b04e",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         40,
+         32,
+         30,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": -10,
+     "push": true
+    }
+   }
+  ],
+  [
+   "12",
+   "hall_cn",
+   "But he listens. And he agrees.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "eu_council",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#2f5f8f",
+       "jacket_d": "#234a70",
+       "trouser": "#2f5f8f",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#1c181c",
+       "hat_band": "#c8402f",
+       "inner": "#e0b04e",
+       "face": {
+        "moustache": "walrus",
+        "brow_col": [
+         40,
+         32,
+         30,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "13",
+   "ship",
+   "Three days later, more than seventeen thousand pirates give up their weapons.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "visitor",
+      "at": [
+       -0.75,
+       0
+      ],
+      "rz": 12,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#4a5f6a",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      }
+     },
+     {
+      "id": "b2",
+      "who": "visitor",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#7a5a3c",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      }
+     },
+     {
+      "id": "c2",
+      "who": "visitor",
+      "at": [
+       0.75,
+       0
+      ],
+      "rz": -12,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "spec": {
+       "jacket": "#5b7a52",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      }
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      1.0
+     ],
+     "end": [
+      0,
+      -3.3,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "14",
+   "ship",
+   "Not all of them are lucky. The worst are executed.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "spec": {
+       "jacket": "#4a5f6a",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      },
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "elev": 25,
+     "strength": 2.0,
+     "world": [
+      0.18,
+      0.22,
+      0.3
+     ]
+    },
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "15",
+   "hall_cn",
+   "But she walks free. Her partner even gets a job in the navy, with his own ships.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 15,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "smirk"
+     },
+     {
+      "id": "a",
+      "who": "visitor",
+      "at": [
+       0.55,
+       0
+      ],
+      "rz": -15,
+      "pose": "WAVE",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#2f5f8f",
+       "jacket_d": "#33454e",
+       "skin": "#dfb083",
+       "glove": "#dfb083",
+       "hat_main": "#17120f",
+       "trouser": "#3a3632",
+       "face": {
+        "moustache": "thin",
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         223,
+         176,
+         131
+        ]
+       }
+      },
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "16",
+   "hall_cn",
+   "And then? She opens a gambling house.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "hold": "coin",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "q",
+     "shot": "medium",
+     "side": -8,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "table",
+      "at": [
+       0.0,
+       -0.55,
+       0
+      ],
+      "s": 0.9
+     },
+     {
+      "kind": "coin",
+      "at": [
+       0.1,
+       -0.6,
+       0.77
+      ],
+      "s": 2.0
+     },
+     {
+      "kind": "coin",
+      "at": [
+       -0.15,
+       -0.55,
+       0.77
+      ],
+      "s": 2.0
+     },
+     {
+      "kind": "money",
+      "at": [
+       0.35,
+       -0.5,
+       0.76
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ],
+  [
+   "17",
+   "hall_cn",
+   "She lived to about sixty eight, in peace, and with plenty of money.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "sit",
+      "expr": "happy",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "q",
+     "shot": "medium",
+     "side": 12,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       0.8,
+       0.5,
+       0
+      ],
+      "s": 0.9
+     }
+    ]
+   }
+  ],
+  [
+   "18",
+   "ship",
+   "The navy never beat her. She just retired.",
+   {
+    "cast": [
+     {
+      "id": "q",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "confident",
+      "spec": {
+       "jacket": "#b3322a",
+       "jacket_d": "#8e231d",
+       "linen": "#b3322a",
+       "trouser": "#b3322a",
+       "collar": "#e0b04e",
+       "collar_b": "#8e231d",
+       "belt": "#e0b04e",
+       "hat_band": "#e0b04e",
+       "skin": "#edc49a",
+       "glove": "#edc49a",
+       "hat_main": "#14100f",
+       "face": {
+        "moustache": "none",
+        "lashes": true,
+        "brow_col": [
+         24,
+         18,
+         16,
+         255
+        ],
+        "skin": [
+         237,
+         196,
+         154
+        ]
+       }
+      },
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "q",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "The government wants her dead. So she walks into its office.",
+  "She didn't bring an army. She brought seventeen women and children.",
+  "One word from this man, and none of them leave.",
+  "Because she's a pirate. And not a small one.",
+  "It's China, in eighteen ten. She has hundreds of ships, and tens of thousands of pirates.",
+  "Her husband ran the fleet. Then he died in a storm, and she took over.",
+  "The navy tried to stop her. In one year, it lost sixty three ships.",
+  "So the governor offered a deal. Give up, and you can live.",
+  "But the pirates wanted to keep some of their ships. He said no. The talks were over.",
+  "That's why she's standing here now, doing the talking herself.",
+  "He could have her arrested, right there.",
+  "But he listens. And he agrees.",
+  "Three days later, more than seventeen thousand pirates give up their weapons.",
+  "Not all of them are lucky. The worst are executed.",
+  "But she walks free. Her partner even gets a job in the navy, with his own ships.",
+  "And then? She opens a gambling house.",
+  "She lived to about sixty eight, in peace, and with plenty of money.",
+  "The navy never beat her. She just retired."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir"
+ },
+ "facts": [
+  {
+   "claim": "hundreds of ships, tens of thousands of pirates",
+   "source": "https://en.wikipedia.org/wiki/Zheng_Yi_Sao",
+   "proof": "\"approximately 400 junks and between 40,000 and 70,000 pirates\" (1805); 300 vessels and 40,000 in 1810"
+  },
+  {
+   "claim": "husband died in a gale 1807",
+   "source": "https://en.wikipedia.org/wiki/Zheng_Yi_Sao",
+   "proof": "\"fell overboard in a gale\""
+  },
+  {
+   "claim": "63 navy ships in 1808",
+   "source": "https://thechinaproject.com/2022/04/13/chinas-pirate-queen-zheng-yi-saos-final-success-retirement/",
+   "proof": "\"63 out of 135\""
+  },
+  {
+   "claim": "talks failed Feb 1810; 17 April delegation; 20 April 17,318 pirates",
+   "source": "https://en.wikipedia.org/wiki/Zheng_Yi_Sao",
+   "proof": "\"personally led a delegation of 17 women and children\""
+  },
+  {
+   "claim": "pardon, executions, lieutenant, gambling house, about 68",
+   "source": "https://en.wikipedia.org/wiki/Zheng_Yi_Sao",
+   "proof": "see page"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. Zheng Yi Sao as a cartoon.",
+ "edit": {
+  "titles": [
+   [
+    "05",
+    "eighteen",
+    "1810",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    "sixty",
+    "63 SHIPS",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "13",
+    "seventeen",
+    "17,000 PIRATES",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.1,
+    "boom"
+   ],
+   [
+    "03",
+    0.2,
+    "drum"
+   ],
+   [
+    "07",
+    0.3,
+    "boom"
+   ],
+   [
+    "11",
+    0.2,
+    "drum"
+   ],
+   [
+    "12",
+    "agrees",
+    "pop"
+   ],
+   [
+    "16",
+    0.4,
+    "clink"
+   ],
+   [
+    "18",
+    "retired",
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

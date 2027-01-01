@@ -3,19 +3,21 @@
 # and productions/<film>/film.py is a 3-line stub calling storyboard.main(HERE). See docs/toon3d/07-daily-big-head-tales.md.
 #
 # Sets: egypt_village, meso_city, meso_stall, rome_street, rome_fullery, rome_palace, museum, lab, dig, courtyard,
-#       greek_street (rome_street with white walls), egypt_night, meso_tablet (scribe desk in the city).
+#       greek_street (rome_street with white walls), egypt_night, meso_tablet (scribe desk in the city),
+#       from sets/places.py: road, paris, parlor, ship, hall_cn, arena (flooded), arena_dry, college, lake_city, indus.
 # Shot spec keys (all optional):
 #   cast:  [{id, who, at:[x,y], rz, pose, hands:[L,R], expr, mouth, gaze:[x,y], walk:[x,y], scale, hold, spec:{...},
 #            robe:"#hex", tunic:"#hex", toga, emperor, skin:"#hex", hair:"#hex", lines:[t0,t1]}]
 #          expr: neutral happy angry confident surprised confused (sad -> confused)
 #          who = a hybrid preset (eg_worker, eg_scribe, eg_wife, scientist, scientist2, visitor, eu_man, ...) or "roman".
 #          pose = IDLE SHOCK CHEEKS POINT WAVE SHRUG THINK PROUD CHEER HOLD FACEPALM SLUMP ARMS_OUT, or walk, work, write,
-#                 drink, sit. mouth "talk" lip-flaps. hold = cup, bread, coin, scroll, tablet, jar, flask, stylus, bowl.
+#                 drink, sit, run, carry (a sack on the shoulder), faint (leaning back). helm: true = Roman soldier's helmet. mouth "talk" lip-flaps. hold = cup, bread, coin, scroll, tablet, jar, flask, stylus, bowl.
 #   props: [{kind, at:[x,y,z], s, rz, color}]  kinds: jar amphora basket grain_bag scroll tablet ingot column palm rock
 #          flask tray table tub coin bread cup cat stele crown gear_box sign
+#          car curtain sack boat galley tower money; any prop may have move:[x,y,z] (where it ends up at the end of the shot)
 #   exhibit: {kind, s, color}   (museum: an object on the case)
 #   cam:   {from:[..], to:[..], end:[..] (dolly end), lens, fstop, ink}  or  {on:"<cast id>|all", shot:wide|medium|close,
-#          side:deg, push:bool, lens}
+#          side:deg, push:bool, lens}; follow:true keeps the camera beside a walking/running character
 #   light: {elev, azim, strength, world:[r,g,b]}
 import os, sys, math, random, json
 TOON = os.path.dirname(os.path.abspath(__file__))
@@ -37,7 +39,7 @@ def main(here):
     import hybrid
     from core import box, cyl, empty
     from toon import lathe, ball, tube
-    from sets import egypt, mesopotamia as meso, museum, rome, lab
+    from sets import egypt, mesopotamia as meso, museum, rome, lab, places
     L = dict(elev=40, azim=-35, strength=5.0, world=None)
     if SET in ('museum', 'lab'): L.update(azim=-70, strength=3.5)
     if SET == 'egypt_night': L.update(elev=20, strength=1.6, world=(0.06, 0.08, 0.2))
@@ -95,6 +97,16 @@ def main(here):
             o = lathe(name, [(0.0, 0.0), (0.16 * s, 0.0), (0.18 * s, 0.12 * s), (0.0, 0.12 * s)], hexm('gold', '#e8b84a', 0.85), parent, loc=loc, n=24); hull(o, 0.004); return o
         if kind == 'sign':
             o = box(name, (0.9 * s, 0.06, 0.5 * s), (loc[0], loc[1], loc[2] + 0.25 * s), hexm('sign', color or '#f2efe6'), parent, bev=0.02); hull(o, 0.008); return o
+        if kind == 'car': return places.car(name, loc, s, rz)
+        if kind == 'boat': return places.boat(name, loc, s, rz)
+        if kind == 'galley': return places.galley(name, loc, s, rz, color or 'red')
+        if kind == 'curtain': return places.curtain(name, loc, 1.0, 1.3 * s)
+        if kind == 'tower': return places.tower(name, loc, 2.0 * s)
+        if kind == 'sack': return places.sack(name, loc, s, parent)
+        if kind == 'money':
+            for k in range(6):
+                o = box(f'{name}_{k}', (0.3 * s, 0.16 * s, 0.05 * s), (loc[0] + 0.02 * (k % 2), loc[1], loc[2] + 0.03 * s + k * 0.055 * s), hexm('money', '#8fbf7a'), parent, bev=0.01); hull(o, 0.005)
+            return o
         raise SystemExit(f'unknown prop kind {kind}')
 
     def cat(name, loc, s, r, col):
@@ -111,7 +123,7 @@ def main(here):
         return root
 
     # ------------------------------------------------------------------ sets
-    W = {}
+    W = {}; MOVERS = []
     def build():
         if SET in ('egypt_village', 'egypt_night'): egypt.village()
         elif SET in ('meso_city', 'meso_tablet'): meso.city()
@@ -137,6 +149,8 @@ def main(here):
             egypt.basket('dig_basket', (1.4, -0.7, 0.0), 1.0); egypt.hills(40.0)
             for o in bpy.data.objects:
                 if o.name == 'peak': o.hide_render = True   # looks like a pyramid: wrong outside Egypt
+        elif SET in ('arena', 'arena_dry'): places.arena(SET == 'arena')
+        elif SET in ('road', 'paris', 'parlor', 'ship', 'hall_cn', 'college', 'lake_city', 'indus'): getattr(places, SET)()
         elif SET == 'courtyard':
             t1, t2, wall = hexm('k_tile', '#b8543a'), hexm('k_tile2', '#a8482e'), hexm('k_wall', '#f2efe6', 0.8)
             for i in range(12):
@@ -149,12 +163,15 @@ def main(here):
         if SET == 'meso_tablet':
             tb = box('desk', (1.0, 0.7, 0.62), (0.0, -0.25, 0.31), egypt.M('rock1'), bev=0.05); hull(tb, 0.014)
         for k, p in enumerate(spec.get('props', [])):
-            W.setdefault('props', []).append(prop(p['kind'], tuple(p['at']), p.get('s', 1.0), p.get('rz', 0), p.get('color'), name=p.get('name', f"p{k}_{p['kind']}")))
+            o_ = prop(p['kind'], tuple(p['at']), p.get('s', 1.0), p.get('rz', 0), p.get('color'), name=p.get('name', f"p{k}_{p['kind']}"))
+            W.setdefault('props', []).append(o_)
+            if p.get('move'): MOVERS.append((o_, Vector(p['at']), Vector(p['move'])))
         ex = spec.get('exhibit')
         if ex and 'case_top' in W:
             W['exhibit'] = prop(ex['kind'], (0.0, 0.0, W['case_top'] + 0.02), ex.get('s', 1.0), ex.get('rz', 0), ex.get('color'), name='exhibit')
 
     # ------------------------------------------------------------------ cast
+    def pz_carry(c): return c.get('pose') == 'carry'
     C = {}
     def cast():
         for i, c in enumerate(spec.get('cast', [])):
@@ -174,6 +191,13 @@ def main(here):
             if c.get('scale'): R['root'].scale = (c['scale'],) * 3
             if c.get('hold'):
                 R['held'] = prop(c['hold'], (0, -0.05, -0.08), 0.8, parent=R['J']['wrist.R'], name=f'{cid}_held')
+            if c.get('helm'):
+                hd = R['J']['head']; g = hexm('helm', '#d9a93f', 0.82)
+                h = ball(f'{cid}_helm', 0.315, (0, 0.02, 0.33), g, hd, scale=(1, 1, 0.8)); hull(h, 0.01)
+                b = cyl(f'{cid}_brim', 0.33, 0.04, (0, 0.02, 0.33), g, hd, n=32); hull(b, 0.006)
+                for k in range(9):
+                    a = math.radians(-70 + k * 17.5); f = box(f'{cid}_crest{k}', (0.06, 0.1, 0.14), (0, 0.02 + 0.3 * math.sin(a), 0.36 + 0.28 * math.cos(a)), hexm('crest', '#c8402f'), hd, rot=(-a, 0, 0), bev=0.02); hull(f, 0.006)
+            if pz_carry(c): prop('sack', (-0.1, 0.16, 0.3), 0.72, parent=R['J']['spine'], name=f'{cid}_sack')
             if c.get('crown'): prop('crown', (0, 0, 0.42), 1.4, parent=R['J']['head'], name=f'{cid}_crown')
             R['spec'] = c; R['home'] = Vector(loc)
             C[cid] = R
@@ -183,17 +207,31 @@ def main(here):
                        'shoulder.R': (-80 + bht.wobble(t, 16, 6), 0, 14 + bht.wobble(t, 11, 5)), 'elbow.R': (-15, 0, 0)}
     DRINK = lambda t: dict(bht.P_IDLE, **{'shoulder.R': (-95, 0, -10), 'elbow.R': (-125 - 10 * math.sin(t * 2), 0, 0), 'neck': (-12, 0, 0)})
 
+    CARRY = {'spine': (10, 0, 0), 'shoulder.L': (-150, 0, 20), 'elbow.L': (-70, 0, 0), 'shoulder.R': (-150, 0, -20), 'elbow.R': (-70, 0, 0)}
+    FAINT = lambda t: {'spine': (-16 + bht.wobble(t, 4, 3), 0, bht.wobble(t, 3, 5)), 'neck': (-16, 0, bht.wobble(t, 3, 8)), 'shoulder.L': (-5, 0, 10), 'elbow.L': (-5, 0, 0), 'shoulder.R': (-5, 0, -10), 'elbow.R': (-5, 0, 0)}
+    def RUN(t, rate=2.6):
+        s = math.sin(t * rate * math.tau)
+        return {'spine': (14, 0, 3 * s), 'shoulder.L': (-10 + 55 * s, 0, 10), 'elbow.L': (-85, 0, 0), 'shoulder.R': (-10 - 55 * s, 0, -10), 'elbow.R': (-85, 0, 0),
+                'hip.L': (-38 * s, 0, 0), 'hip.R': (38 * s, 0, 0)}, 0.07 * abs(s)
+
     def act(t):
         u = t / DUR
+        for o, p0, p1 in MOVERS: o.location = p0.lerp(p1, u)
         for cid, R in C.items():
             c = R['spec']; pz = c.get('pose', 'IDLE'); hands = tuple(c.get('hands', ('fist', 'fist'))); P = None
             if pz == 'walk' or c.get('walk'):
                 Pw, bob = bht.walk_pose(t, 2.0)
                 if c.get('walk'):
-                    tgt = Vector((c['walk'][0], c['walk'][1], 0)); R['root'].location = R['home'].lerp(tgt, u) + Vector((0, 0, bob))
+                    tgt = Vector((c['walk'][0], c['walk'][1], R['home'].z)); R['root'].location = R['home'].lerp(tgt, u) + Vector((0, 0, bob))
                     d = tgt - R['home']
                     if d.length > 1e-3: R['root'].rotation_euler.z = math.atan2(d.x, -d.y)
                 P = Pw if pz in ('walk', 'IDLE') else POSES.get(pz, Pw)
+                if pz == 'run': P, rb = RUN(t); R['root'].location.z += rb - bob
+                elif pz == 'carry': P = dict(CARRY, **{k: v for k, v in Pw.items() if k.startswith('hip')})
+                elif pz == 'faint': P = dict(FAINT(t), **{k: v for k, v in Pw.items() if k.startswith('hip')})
+            elif pz == 'run': P, rb = RUN(t); R['root'].location.z = R['home'].z + rb
+            elif pz == 'carry': P = CARRY
+            elif pz == 'faint': P = FAINT(t)
             elif pz == 'work': P = WORK(t); hands = ('open', 'open')
             elif pz == 'write': P = WRITE(t); hands = ('open', 'fist')
             elif pz == 'drink': P = DRINK(t)
@@ -221,6 +259,9 @@ def main(here):
             p = lerp3(tuple(CAM['from']), tuple(CAM.get('end', CAM['from'])), u)
             cam(p, tuple(CAM['to']), CAM.get('lens', 30), CAM.get('fstop', 4.0), ink=CAM.get('ink', 1.0)); return
         d, h, lz, lens = DIST[CAM.get('shot', 'medium')]
+        if CAM.get('follow') and CAM.get('on') in C:
+            q = C[CAM['on']]['root'].location; a = math.radians(CAM.get('side', 0)); k = 1.08 - 0.14 * u
+            cam((q.x + math.sin(a) * d * k, q.y - math.cos(a) * d * k, h), (q.x, q.y, lz), CAM.get('lens', lens), CAM.get('fstop', 4.0), ink=CAM.get('ink', 1.0)); return
         if CAM.get('on', 'all') == 'all' or CAM.get('on') not in C:
             pts = [R['home'] for R in C.values()] or [Vector((0, 0, 0))]
             ctr = sum(pts, Vector((0, 0, 0))) / len(pts); spread = max((p - ctr).length for p in pts)

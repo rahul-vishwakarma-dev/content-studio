@@ -1,0 +1,458 @@
+{
+ "id": "indus_toilets",
+ "channel": "Big Head Tales",
+ "title": "They Had Toilets at Home 4,500 Years Ago",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "indus",
+   "Four and a half thousand years ago, some people already had a toilet at home.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "indus",
+   "They lived in the Indus Valley, in cities like Mohenjo-daro, in what is now Pakistan.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       -1.0,
+       -0.1
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "happy",
+      "walk": [
+       0.8,
+       -0.1
+      ],
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.6
+     ],
+     "to": [
+      0,
+      0.3,
+      1.15
+     ],
+     "end": [
+      0,
+      -3.9,
+      1.6
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "03",
+   "indus",
+   "Some houses had a washing platform, and a separate hole in the floor as a toilet.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 10,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tub",
+      "at": [
+       0.9,
+       0.3,
+       0
+      ],
+      "s": 0.6
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "indus",
+   "To flush it, you poured in a jar of water.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "confident",
+      "hold": "jar"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": -8,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "jar",
+      "at": [
+       -0.75,
+       0.3,
+       0
+      ],
+      "s": 1.1
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "indus",
+   "The water ran through a clay pipe, into a brick drain under the street.",
+   {
+    "cast": [],
+    "cam": {
+     "from": [
+      0.3,
+      -2.2,
+      1.9
+     ],
+     "to": [
+      0.2,
+      1.3,
+      0.15
+     ],
+     "end": [
+      -0.3,
+      -1.8,
+      1.7
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "06",
+   "indus",
+   "The drains even had openings, so they could be checked and cleaned.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith2",
+      "at": [
+       0.15,
+       0.5
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "basket",
+      "at": [
+       0.85,
+       0.4,
+       0
+      ],
+      "s": 0.9
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "indus",
+   "And water was never far away. Mohenjo-daro had more than seven hundred wells.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith2",
+      "at": [
+       1.6,
+       1.6
+      ],
+      "rz": -20,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "from": [
+      1.9,
+      -2.0,
+      1.7
+     ],
+     "to": [
+      2.1,
+      2.2,
+      0.9
+     ],
+     "end": [
+      2.0,
+      -1.5,
+      1.6
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "08",
+   "indus",
+   "In another city, Lothal, a covered sewer took the waste outside the town wall.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": -14,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "dig",
+   "All this was buried for thousands of years.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "surprised"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "indus",
+   "They didn't need a palace. Just good bricks, a jar of water, and a plan.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 15,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     },
+     {
+      "id": "b",
+      "who": "in_smith2",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -15,
+      "pose": "PROUD",
+      "expr": "happy",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "indus",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "Four and a half thousand years ago, some people already had a toilet at home.",
+  "They lived in the Indus Valley, in cities like Mohenjo-daro, in what is now Pakistan.",
+  "Some houses had a washing platform, and a separate hole in the floor as a toilet.",
+  "To flush it, you poured in a jar of water.",
+  "The water ran through a clay pipe, into a brick drain under the street.",
+  "The drains even had openings, so they could be checked and cleaned.",
+  "And water was never far away. Mohenjo-daro had more than seven hundred wells.",
+  "In another city, Lothal, a covered sewer took the waste outside the town wall.",
+  "All this was buried for thousands of years.",
+  "They didn't need a palace. Just good bricks, a jar of water, and a plan.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "names": {
+   "Mohenjo-daro": "mOhˌɛnʤO dˈɑɹO",
+   "Lothal": "lˈOtɑl",
+   "Indus": "ˈɪndəs"
+  }
+ },
+ "facts": [
+  {
+   "claim": "4,500 years, toilets in some houses",
+   "source": "https://en.wikipedia.org/wiki/Sanitation_of_the_Indus_Valley_Civilisation",
+   "proof": "\"a dedicated toilet/waste disposal hole\""
+  },
+  {
+   "claim": "jar of water, clay pipe, shared brick drain",
+   "source": "https://en.wikipedia.org/wiki/Sanitation_of_the_Indus_Valley_Civilisation",
+   "proof": "flushed by pouring in a jar of water"
+  },
+  {
+   "claim": "inspection holes, 700 wells, Lothal sewer",
+   "source": "https://en.wikipedia.org/wiki/Sanitation_of_the_Indus_Valley_Civilisation",
+   "proof": "\"more than 700 wells\""
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. ",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.3,
+    "4,500 YEARS AGO",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    "seven",
+    "700 WELLS",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "boom"
+   ],
+   [
+    "04",
+    0.4,
+    "pop"
+   ],
+   [
+    "07",
+    "seven",
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

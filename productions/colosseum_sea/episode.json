@@ -1,0 +1,519 @@
+{
+ "id": "colosseum_sea",
+ "channel": "Big Head Tales",
+ "title": "The Colosseum Once Hosted Sea Battles",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "epic"
+ },
+ "beats": [
+  [
+   "01",
+   "arena",
+   "The Colosseum once hosted sea battles. With real water.",
+   {
+    "cast": [],
+    "cam": {
+     "from": [
+      0,
+      -5.2,
+      1.9
+     ],
+     "to": [
+      0,
+      2.5,
+      1.3
+     ],
+     "end": [
+      0,
+      -4.2,
+      1.8
+     ],
+     "lens": 28
+    },
+    "props": [
+     {
+      "kind": "galley",
+      "at": [
+       -1.0,
+       2.4,
+       0
+      ],
+      "s": 0.9,
+      "move": [
+       -0.3,
+       2.4,
+       0
+      ]
+     },
+     {
+      "kind": "galley",
+      "at": [
+       1.9,
+       4.6,
+       0
+      ],
+      "s": 0.9,
+      "rz": 180,
+      "color": "#3a7fc0",
+      "move": [
+       1.1,
+       4.6,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "arena_dry",
+   "It opened around AD eighty, under Emperor Titus.",
+   {
+    "cast": [
+     {
+      "id": "t",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "toga": true,
+      "emperor": true,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "t",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "03",
+   "rome_street",
+   "The poet Martial wrote about the sea battle there.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "surprised",
+      "tunic": "#3a7fc0",
+      "hold": "scroll",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "arena_dry",
+   "How did they do it? No ancient writer explains it.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "tunic": "#3a7fc0"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "05",
+   "rome_fullery",
+   "But some other Roman arenas had pools in the floor, filled through channels.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "tunic": "#3a7fc0",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": -8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "arena",
+   "The water was probably shallow, just enough to float the ships.",
+   {
+    "cast": [],
+    "cam": {
+     "from": [
+      0,
+      -4.4,
+      1.5
+     ],
+     "to": [
+      0,
+      2.0,
+      1.1
+     ],
+     "end": [
+      0,
+      -3.8,
+      1.4
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "galley",
+      "at": [
+       0.3,
+       2.0,
+       0
+      ],
+      "s": 0.95,
+      "move": [
+       -0.3,
+       2.0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "07",
+   "museum",
+   "And some historians doubt that the ships could really move around.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "scientist",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "rome_palace",
+   "The idea was older. In forty six BC, Julius Caesar had a battle like this, with two thousand fighters, and four thousand rowers.",
+   {
+    "cast": [
+     {
+      "id": "j",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#b3322a",
+      "hair": "#8a8580",
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "on": "j",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "arena_dry",
+   "They were prisoners of war. For them, it wasn't a show.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 12,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "tunic": "#8a7a66"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -12,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "tunic": "#8a7a66",
+      "skin": "#b5794f"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "arena_dry",
+   "So why did the Colosseum stop? Because rooms and tunnels were built under the arena floor.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "work",
+      "expr": "confident",
+      "tunic": "#c0452f"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 10,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "ingot",
+      "at": [
+       0.7,
+       0.2,
+       0.05
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "basket",
+      "at": [
+       -0.8,
+       0.3,
+       0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "11",
+   "museum",
+   "You can still see them there today. And you can't flood a floor that's full of rooms.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "visitor",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": -10,
+     "push": true
+    }
+   }
+  ],
+  [
+   "12",
+   "arena_dry",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "tunic": "#3a7fc0",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "The Colosseum once hosted sea battles. With real water.",
+  "It opened around AD eighty, under Emperor Titus.",
+  "The poet Martial wrote about the sea battle there.",
+  "How did they do it? No ancient writer explains it.",
+  "But some other Roman arenas had pools in the floor, filled through channels.",
+  "The water was probably shallow, just enough to float the ships.",
+  "And some historians doubt that the ships could really move around.",
+  "The idea was older. In forty six BC, Julius Caesar had a battle like this, with two thousand fighters, and four thousand rowers.",
+  "They were prisoners of war. For them, it wasn't a show.",
+  "So why did the Colosseum stop? Because rooms and tunnels were built under the arena floor.",
+  "You can still see them there today. And you can't flood a floor that's full of rooms.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "names": {
+   "Martial": "mˈɑɹʃəl",
+   "Titus": "tˈItəs"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Titus AD 80, Martial describes it",
+   "source": "https://en.wikipedia.org/wiki/Naumachia",
+   "proof": "two naumachiae in 80 AD, one in the amphitheatre"
+  },
+  {
+   "claim": "other arenas: Verona and Mérida basins with conduits",
+   "source": "https://en.wikipedia.org/wiki/Naumachia",
+   "proof": "technical evidence from Verona, Mérida"
+  },
+  {
+   "claim": "shallow; movement doubtful",
+   "source": "https://en.wikipedia.org/wiki/Naumachia",
+   "proof": "\"actual maneuvers or even floating seems doubtful\""
+  },
+  {
+   "claim": "Caesar 46 BC",
+   "source": "https://en.wikipedia.org/wiki/Naumachia",
+   "proof": "\"2,000 combatants and 4,000 rowers, all prisoners of war\""
+  },
+  {
+   "claim": "underground rooms ended it",
+   "source": "https://en.wikipedia.org/wiki/Naumachia",
+   "proof": "Domitian's underground rooms"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. ",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.3,
+    "SEA BATTLES?",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "02",
+    0.3,
+    "AD 80",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    "forty",
+    "46 BC",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "boom"
+   ],
+   [
+    "04",
+    0.2,
+    "drum"
+   ],
+   [
+    "10",
+    0.4,
+    "pop"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

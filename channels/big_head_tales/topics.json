@@ -109,14 +109,6 @@
    "status": "planned"
   },
   {
-   "id": "oxford_aztecs",
-   "title": "Oxford University Is Older Than the Aztec Empire",
-   "story": "Teaching at Oxford began by 1096; Tenochtitlan was founded in 1325.",
-   "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
-   "set": "medieval_town",
-   "status": "planned"
-  },
-  {
    "id": "genghis_tomb",
    "title": "Nobody Knows Where Genghis Khan Is Buried",
    "story": "Legend says his funeral escort hid the grave so well that it has never been found.",
@@ -205,14 +197,6 @@
    "status": "planned"
   },
   {
-   "id": "lustig_eiffel",
-   "title": "The Man Who Sold the Eiffel Tower",
-   "story": "1925: con man Victor Lustig convinced a scrap dealer the Eiffel Tower was for sale.",
-   "source": "https://en.wikipedia.org/wiki/Victor_Lustig",
-   "set": "paris_1920s",
-   "status": "planned"
-  },
-  {
    "id": "augustus_bachelors",
    "title": "Ancient Rome Punished Bachelors",
    "story": "Emperor Augustus passed laws penalising unmarried people and rewarding parents of three or more children.",
@@ -245,36 +229,92 @@
    "status": "planned"
   },
   {
-   "id": "zero_india",
-   "title": "The Number Zero Came From India",
-   "story": "",
-   "source": "https://en.wikipedia.org/wiki/Brahmagupta",
-   "set": "india_temple",
-   "status": "backup"
-  },
-  {
-   "id": "colosseum_sea",
-   "title": "Romans Flooded Arenas for Sea Battles",
-   "story": "",
-   "source": "https://en.wikipedia.org/wiki/Naumachia",
-   "set": "rome_street",
-   "status": "backup"
-  },
-  {
-   "id": "marathon_1904",
-   "title": "The Strangest Olympic Marathon Ever",
-   "story": "",
-   "source": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_–_Men's_marathon",
-   "set": "stadium",
-   "status": "backup"
-  },
-  {
    "id": "tug_of_war",
    "title": "Tug of War Was an Olympic Sport",
    "story": "",
    "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
    "set": "stadium",
    "status": "backup"
+  },
+  {
+   "id": "claudius_curtain",
+   "title": "He Hid Behind a Curtain. They Made Him Emperor.",
+   "story": "In AD 41, Emperor Caligula was killed by his own guards. His uncle Claudius, kept out of sight by his family for years, was found hiding behind a curtain. He expected to die. The guards made him emperor instead, and he ruled for 13 years.",
+   "source": "https://www.roman-emperors.sites.luc.edu/claudius.htm",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "cleopatra_sack",
+   "title": "Cleopatra Snuck Past the Guards in a Sack",
+   "story": "In 48 BC, Cleopatra had lost her throne to her brother. Julius Caesar was in the palace, and her brother's men were all around it. So, the ancient writer Plutarch says, she had herself carried in to Caesar inside a bed sack.",
+   "source": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/war-in-alexandria",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "marathon_1904",
+   "title": "His Own Team Poisoned Him. He Won Olympic Gold.",
+   "story": "St. Louis, 1904. Thomas Hicks ran the Olympic marathon in over 90 degree heat. His helpers refused him water and gave him strychnine, egg white and brandy, which was legal then. The first man to finish had done about 11 miles by car. Hicks ",
+   "source": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-was-one-of-the-most-bizarre-races-in-history-14910747/",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "lustig_eiffel",
+   "title": "He Sold the Eiffel Tower. Then He Tried Again.",
+   "story": "In the 1920s, con man Victor Lustig pretended to be a French official and sold the Eiffel Tower for scrap to a dealer named André Poisson. Poisson was too embarrassed to press charges. So Lustig came back and tried to sell it again.",
+   "source": "https://www.toureiffel.paris/en/news/history-and-culture/who-sold-eiffel-tower",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "pirate_queen",
+   "title": "The Navy Wanted Her Dead. She Walked Into Its Office.",
+   "story": "South China, 1810. Zheng Yi Sao, also called Ching Shih, led hundreds of ships and tens of thousands of pirates. When peace talks failed, she went to the governor-general herself, with 17 women and children. She got a pardon, and a quiet, w",
+   "source": "https://en.wikipedia.org/wiki/Zheng_Yi_Sao",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "colosseum_sea",
+   "title": "The Colosseum Once Hosted Sea Battles",
+   "story": "The poet Martial described a sea battle inside the Colosseum when it opened around AD 80. Historians think the water was shallow, and some doubt the ships could really move. Soon after, rooms were built under the floor, and it could not be ",
+   "source": "https://en.wikipedia.org/wiki/Naumachia",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "indus_toilets",
+   "title": "They Had Toilets at Home 4,500 Years Ago",
+   "story": "In the cities of the Indus Valley, some houses had their own toilet about 4,500 years ago. A jar of water flushed it through a clay pipe into a brick drain under the street. Mohenjo-daro alone had more than 700 wells.",
+   "source": "https://en.wikipedia.org/wiki/Sanitation_of_the_Indus_Valley_Civilisation",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "oxford_aztecs",
+   "title": "Oxford University Is Older Than the Aztec Empire",
+   "story": "There was teaching at Oxford by 1096. The Aztec capital Tenochtitlan was founded in 1325, and the empire grew from an alliance in 1428. It fell in 1521. Oxford is still teaching.",
+   "source": "https://www.smithsonianmag.com/smart-news/oxford-university-is-older-than-the-aztecs-1529607/",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "zero_india",
+   "title": "For Thousands of Years, Nobody Had a Zero",
+   "story": "Babylonian scribes had no sign for an empty place for over 1,000 years. In 7th-century India, Brahmagupta wrote rules for zero as a number. Fibonacci brought India's numbers to Europe around 1200, but zero only became common there in the 16",
+   "source": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+   "set": "storyboard",
+   "status": "in_prep"
+  },
+  {
+   "id": "nose_surgery",
+   "title": "India Was Rebuilding Noses Before London",
+   "story": "The ancient Sushruta Samhita describes rebuilding a nose with skin from the cheek. In the 1790s, a surgeon in India, whose name is lost, rebuilt Cowasjee's nose with skin from his forehead. Joseph Carpue did the same operation in London in ",
+   "source": "https://history.rcp.ac.uk/blog/singular-operation-history-indian-rhinoplastic-surgical-technique",
+   "set": "storyboard",
+   "status": "in_prep"
   }
  ]
 }

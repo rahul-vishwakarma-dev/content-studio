@@ -1,0 +1,1137 @@
+{
+ "id": "claudius_curtain",
+ "channel": "Big Head Tales",
+ "title": "He Hid Behind a Curtain. They Made Him Emperor.",
+ "length_target_s": 75,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "rome_palace",
+   "They've just killed the emperor. And his uncle is hiding behind a curtain.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0.28,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "toga": true,
+      "hair": "#8a8580",
+      "mouth": "O"
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "from": [
+      0.1,
+      -2.3,
+      1.5
+     ],
+     "to": [
+      0.1,
+      0,
+      1.15
+     ],
+     "end": [
+      0.15,
+      -1.75,
+      1.45
+     ],
+     "lens": 32
+    },
+    "props": [
+     {
+      "kind": "curtain",
+      "at": [
+       0.72,
+       0.02,
+       0
+      ],
+      "s": 0.9
+     },
+     {
+      "kind": "curtain",
+      "at": [
+       -0.75,
+       0.05,
+       0
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "rome_palace",
+   "Soldiers are running through the palace.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -1.5,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "angry",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "walk": [
+       1.2,
+       0.0
+      ],
+      "mouth": "talk"
+     },
+     {
+      "id": "h",
+      "who": "roman",
+      "at": [
+       -2.3,
+       0.9
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "angry",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "walk": [
+       0.5,
+       0.8
+      ]
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "from": [
+      0,
+      -4.0,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -4.0,
+      1.5
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "03",
+   "rome_palace",
+   "He's sure that he's next.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0.1,
+       0.25
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "toga": true,
+      "hair": "#8a8580",
+      "mouth": "O"
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "curtain",
+      "at": [
+       0.62,
+       0.0,
+       0
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ],
+  [
+   "04",
+   "rome_palace",
+   "His name is Claudius. It's Rome, in AD forty one.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0.0,
+       0.2
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused",
+      "toga": true,
+      "hair": "#8a8580"
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": -18,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "curtain",
+      "at": [
+       -0.85,
+       0.1,
+       0
+      ],
+      "s": 0.9
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "courtyard",
+   "And all his life, his family has been ashamed of him.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0.75,
+       -0.5
+      ],
+      "rz": -15,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "toga": true,
+      "hair": "#8a8580"
+     },
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.75,
+       0.5
+      ],
+      "rz": 160,
+      "pose": "PROUD",
+      "expr": "confident",
+      "toga": true
+     },
+     {
+      "id": "m",
+      "who": "eg_wife",
+      "at": [
+       -0.2,
+       0.7
+      ],
+      "rz": 170,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "skin": "#e2b48c",
+       "glove": "#e2b48c"
+      }
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "courtyard",
+   "He limps. He stutters. He's often ill.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 0,
+      "pose": "faint",
+      "expr": "confused",
+      "toga": true,
+      "hair": "#8a8580",
+      "walk": [
+       0.5,
+       -0.25
+      ],
+      "mouth": "O"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.0,
+      1.45
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -2.6,
+      1.4
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "07",
+   "courtyard",
+   "His own mother called him a man that nature started, and never finished.",
+   {
+    "cast": [
+     {
+      "id": "m",
+      "who": "eg_wife",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 25,
+      "pose": "POINT",
+      "expr": "angry",
+      "spec": {
+       "skin": "#e2b48c",
+       "glove": "#e2b48c",
+       "hat_main": "#6a5a50"
+      },
+      "mouth": "talk"
+     },
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0.55,
+       0.05
+      ],
+      "rz": -25,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "toga": true,
+      "hair": "#8a8580"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "courtyard",
+   "So they kept him out of sight. And that may be why he's still alive.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0.6
+      ],
+      "rz": 0,
+      "pose": "sit",
+      "expr": "neutral",
+      "toga": true,
+      "hair": "#8a8580"
+     }
+    ],
+    "cam": {
+     "on": "k",
+     "shot": "medium",
+     "side": 12,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "scroll",
+      "at": [
+       0.5,
+       0.3,
+       0.1
+      ],
+      "s": 1.2
+     },
+     {
+      "kind": "scroll",
+      "at": [
+       -0.5,
+       0.4,
+       0.1
+      ],
+      "s": 1.1
+     },
+     {
+      "kind": "basket",
+      "at": [
+       0.9,
+       0.9,
+       0
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "09",
+   "rome_palace",
+   "Then a soldier sees something behind the curtain.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -0.65,
+       -0.35
+      ],
+      "rz": 35,
+      "pose": "THINK",
+      "expr": "confused",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "from": [
+      -0.1,
+      -3.0,
+      1.5
+     ],
+     "to": [
+      0.0,
+      0,
+      1.05
+     ],
+     "end": [
+      0.0,
+      -2.5,
+      1.45
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "curtain",
+      "at": [
+       0.65,
+       0.3,
+       0
+      ],
+      "s": 0.95
+     }
+    ]
+   }
+  ],
+  [
+   "10",
+   "rome_palace",
+   "He pulls it back. And there's Claudius.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -0.75,
+       -0.1
+      ],
+      "rz": 55,
+      "pose": "POINT",
+      "expr": "surprised",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "mouth": "O"
+     },
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0.35,
+       0.3
+      ],
+      "rz": -10,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "toga": true,
+      "hair": "#8a8580",
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "from": [
+      0,
+      -2.9,
+      1.5
+     ],
+     "to": [
+      -0.1,
+      0,
+      1.05
+     ],
+     "end": [
+      0.1,
+      -2.3,
+      1.45
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "curtain",
+      "at": [
+       1.15,
+       0.2,
+       0
+      ],
+      "s": 0.6
+     }
+    ]
+   }
+  ],
+  [
+   "11",
+   "rome_palace",
+   "Claudius waits for the sword.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "toga": true,
+      "hair": "#8a8580",
+      "mouth": "E"
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "on": "k",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "12",
+   "rome_palace",
+   "But the soldier looks at him, and calls him: Emperor.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "happy",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "mouth": "talk"
+     }
+    ],
+    "light": {
+     "strength": 2.6,
+     "elev": 30
+    },
+    "cam": {
+     "on": "g",
+     "shot": "close",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "13",
+   "rome_street",
+   "The guards carry him off to their camp.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -1.1,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "walk": [
+       0.4,
+       0
+      ],
+      "mouth": "grin"
+     },
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       -0.45,
+       0.25
+      ],
+      "rz": 0,
+      "pose": "SHOCK",
+      "expr": "surprised",
+      "toga": true,
+      "hair": "#8a8580",
+      "walk": [
+       1.05,
+       0.25
+      ],
+      "mouth": "O"
+     },
+     {
+      "id": "h",
+      "who": "roman",
+      "at": [
+       -1.7,
+       0.5
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "walk": [
+       -0.2,
+       0.5
+      ]
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "14",
+   "rome_palace",
+   "Meanwhile, the Senate is talking about having no emperors at all.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "roman",
+      "at": [
+       -0.62,
+       0
+      ],
+      "rz": 30,
+      "pose": "POINT",
+      "expr": "angry",
+      "toga": true,
+      "hair": "#9a948a",
+      "mouth": "talk"
+     },
+     {
+      "id": "b",
+      "who": "roman",
+      "at": [
+       0.62,
+       0
+      ],
+      "rz": -30,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "toga": true
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "15",
+   "rome_street",
+   "So Claudius makes the guards an offer. Stand by me, and I'll pay you well.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       -0.55,
+       0
+      ],
+      "rz": 30,
+      "pose": "HOLD",
+      "expr": "confident",
+      "toga": true,
+      "hair": "#8a8580",
+      "mouth": "talk"
+     },
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -30,
+      "pose": "THINK",
+      "expr": "surprised",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "money",
+      "at": [
+       0.02,
+       -0.25,
+       0.0
+      ],
+      "s": 1.5,
+      "color": "#e0b04e"
+     },
+     {
+      "kind": "coin",
+      "at": [
+       0.2,
+       -0.4,
+       0.02
+      ],
+      "s": 2.4
+     },
+     {
+      "kind": "coin",
+      "at": [
+       -0.2,
+       -0.5,
+       0.02
+      ],
+      "s": 2.4
+     }
+    ]
+   }
+  ],
+  [
+   "16",
+   "rome_street",
+   "They say yes. And the Senate has to accept it.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -0.55,
+       0.1
+      ],
+      "rz": 15,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "mouth": "grin"
+     },
+     {
+      "id": "h",
+      "who": "roman",
+      "at": [
+       0.55,
+       0.1
+      ],
+      "rz": -15,
+      "pose": "CHEER",
+      "expr": "happy",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "17",
+   "rome_palace",
+   "Now the man they were ashamed of rules the Roman Empire.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0,
+       0.9
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "toga": true,
+      "hair": "#8a8580",
+      "emperor": true,
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -2.9,
+      1.1
+     ],
+     "to": [
+      0,
+      0.9,
+      1.15
+     ],
+     "end": [
+      0,
+      -1.9,
+      1.2
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "18",
+   "ship",
+   "Two years later, his army lands in Britain, and adds it to the empire.",
+   {
+    "cast": [
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       -0.5,
+       -0.2
+      ],
+      "rz": 10,
+      "pose": "POINT",
+      "expr": "confident",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "mouth": "talk"
+     },
+     {
+      "id": "h",
+      "who": "roman",
+      "at": [
+       0.6,
+       0.1
+      ],
+      "rz": -15,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "19",
+   "rome_palace",
+   "He ruled for thirteen years. And it all started behind this curtain.",
+   {
+    "cast": [
+     {
+      "id": "k",
+      "who": "roman",
+      "at": [
+       0.28,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "toga": true,
+      "hair": "#8a8580",
+      "emperor": true,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "from": [
+      0.1,
+      -1.9,
+      1.45
+     ],
+     "to": [
+      0.1,
+      0,
+      1.15
+     ],
+     "end": [
+      0.1,
+      -2.3,
+      1.5
+     ],
+     "lens": 32
+    },
+    "props": [
+     {
+      "kind": "curtain",
+      "at": [
+       0.72,
+       0.02,
+       0
+      ],
+      "s": 0.9
+     },
+     {
+      "kind": "curtain",
+      "at": [
+       -0.75,
+       0.05,
+       0
+      ],
+      "s": 0.8
+     }
+    ]
+   }
+  ]
+ ],
+ "script": [
+  "They've just killed the emperor. And his uncle is hiding behind a curtain.",
+  "Soldiers are running through the palace.",
+  "He's sure that he's next.",
+  "His name is Claudius. It's Rome, in AD forty one.",
+  "And all his life, his family has been ashamed of him.",
+  "He limps. He stutters. He's often ill.",
+  "His own mother called him a man that nature started, and never finished.",
+  "So they kept him out of sight. And that may be why he's still alive.",
+  "Then a soldier sees something behind the curtain.",
+  "He pulls it back. And there's Claudius.",
+  "Claudius waits for the sword.",
+  "But the soldier looks at him, and calls him: Emperor.",
+  "The guards carry him off to their camp.",
+  "Meanwhile, the Senate is talking about having no emperors at all.",
+  "So Claudius makes the guards an offer. Stand by me, and I'll pay you well.",
+  "They say yes. And the Senate has to accept it.",
+  "Now the man they were ashamed of rules the Roman Empire.",
+  "Two years later, his army lands in Britain, and adds it to the empire.",
+  "He ruled for thirteen years. And it all started behind this curtain."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir"
+ },
+ "facts": [
+  {
+   "claim": "Caligula killed by his own bodyguard, AD 41",
+   "source": "https://en.wikipedia.org/wiki/Gratus",
+   "proof": "\"cut down by discontented members of his own bodyguard\" (roman-emperors.org)"
+  },
+  {
+   "claim": "found behind a curtain",
+   "source": "https://www.roman-emperors.sites.luc.edu/claudius.htm",
+   "proof": "\"cowering behind a curtain\""
+  },
+  {
+   "claim": "limped, stuttered, often ill, kept out of sight",
+   "source": "https://www.roman-emperors.sites.luc.edu/claudius.htm",
+   "proof": "\"He limped, he drooled, he stuttered and was constantly ill\""
+  },
+  {
+   "claim": "mother's insult",
+   "source": "https://www.history.com/news/8-things-you-may-not-know-about-emperor-claudius",
+   "proof": "\"one that nature began and never finished\""
+  },
+  {
+   "claim": "Senate discussed no emperors; donative to the Guard",
+   "source": "https://www.roman-emperors.sites.luc.edu/claudius.htm",
+   "proof": "\"talk of declaring the Republic restored\"; \"huge donative\""
+  },
+  {
+   "claim": "Britain AD 43, reign 41-54",
+   "source": "https://www.roman-emperors.sites.luc.edu/claudius.htm",
+   "proof": "conquest of Britain; died 13 October 54"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. ",
+ "edit": {
+  "titles": [
+   [
+    "04",
+    0.4,
+    "AD 41",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "12",
+    "Emperor",
+    "EMPEROR?!",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "18",
+    0.3,
+    "BRITAIN",
+    "mid",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.1,
+    "boom"
+   ],
+   [
+    "03",
+    0.2,
+    "drum"
+   ],
+   [
+    "10",
+    0.3,
+    "boom"
+   ],
+   [
+    "11",
+    0.2,
+    "drum"
+   ],
+   [
+    "12",
+    "Emperor",
+    "pop"
+   ],
+   [
+    "17",
+    0.3,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

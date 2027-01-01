@@ -1,0 +1,1007 @@
+{
+ "id": "cleopatra_sack",
+ "channel": "Big Head Tales",
+ "title": "Cleopatra Snuck Past the Guards in a Sack",
+ "length_target_s": 75,
+ "tempo": 1.08,
+ "music": {
+  "mood": "mystery"
+ },
+ "beats": [
+  [
+   "01",
+   "egypt_night",
+   "If her brother's men see her tonight, she's dead.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       0.1,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "surprised",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      },
+      "mouth": "E"
+     }
+    ],
+    "cam": {
+     "on": "c",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "02",
+   "egypt_night",
+   "So Cleopatra hides inside a sack.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       -0.45,
+       0.1
+      ],
+      "rz": 35,
+      "pose": "THINK",
+      "expr": "confident",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      },
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -2.9,
+      1.4
+     ],
+     "to": [
+      0,
+      0,
+      0.9
+     ],
+     "end": [
+      0,
+      -2.4,
+      1.3
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "sack",
+      "at": [
+       0.5,
+       -0.05,
+       0
+      ],
+      "s": 1.15
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "courtyard",
+   "She's twenty one. She was the queen of Egypt, until her brother pushed her out.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "eg_scribe",
+      "at": [
+       -0.6,
+       0.1
+      ],
+      "rz": 40,
+      "pose": "POINT",
+      "expr": "angry",
+      "crown": true,
+      "scale": 0.85,
+      "mouth": "talk"
+     },
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       0.6,
+       0
+      ],
+      "rz": -30,
+      "pose": "SHOCK",
+      "expr": "angry",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      }
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "rome_palace",
+   "Now he has the throne, and his guards are everywhere.",
+   {
+    "cast": [
+     {
+      "id": "p",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.8
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "crown": true,
+      "scale": 0.85,
+      "mouth": "smirk"
+     },
+     {
+      "id": "x",
+      "who": "eg_worker",
+      "at": [
+       -0.85,
+       0
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "angry"
+     },
+     {
+      "id": "y",
+      "who": "eg_worker",
+      "at": [
+       0.85,
+       0
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "angry"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "to": [
+      0,
+      0.3,
+      1.0
+     ],
+     "end": [
+      0,
+      -3.3,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "05",
+   "rome_palace",
+   "But inside the palace is a guest. Julius Caesar, the most powerful man in Rome.",
+   {
+    "cast": [
+     {
+      "id": "j",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "tunic": "#b3322a",
+      "hair": "#8a8580",
+      "mouth": "smile"
+     }
+    ],
+    "cam": {
+     "on": "j",
+     "shot": "medium",
+     "side": -10,
+     "push": true
+    }
+   }
+  ],
+  [
+   "06",
+   "egypt_night",
+   "If she can just talk to him, she might get it all back.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "confident",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      },
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "c",
+     "shot": "close",
+     "side": 12,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "ship",
+   "So she takes one friend, Apollodorus, and one small boat.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       -0.45,
+       0
+      ],
+      "rz": 25,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      }
+     },
+     {
+      "id": "a",
+      "who": "eu_man2",
+      "at": [
+       0.5,
+       0
+      ],
+      "rz": -25,
+      "pose": "SHRUG",
+      "expr": "confused",
+      "mouth": "O"
+     }
+    ],
+    "light": {
+     "elev": 12,
+     "strength": 2.2,
+     "world": [
+      0.2,
+      0.16,
+      0.3
+     ]
+    },
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "egypt_night",
+   "It's getting dark when they land at the palace.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eu_man2",
+      "at": [
+       -0.9,
+       0
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "surprised",
+      "walk": [
+       0.3,
+       0
+      ]
+     },
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       -1.5,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "walk",
+      "expr": "confident",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      },
+      "walk": [
+       -0.4,
+       0.3
+      ]
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "09",
+   "egypt_night",
+   "She lies down in a bed sack. He ties it up, and lifts it onto his back.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eu_man2",
+      "at": [
+       -0.1,
+       0
+      ],
+      "rz": 15,
+      "pose": "carry",
+      "expr": "confused",
+      "mouth": "E"
+     }
+    ],
+    "cam": {
+     "on": "a",
+     "shot": "medium",
+     "side": 10,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "egypt_night",
+   "Then he walks straight past the guards, carrying a queen like laundry.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eu_man2",
+      "at": [
+       -1.0,
+       -0.1
+      ],
+      "rz": 0,
+      "pose": "carry",
+      "expr": "happy",
+      "walk": [
+       0.9,
+       -0.1
+      ],
+      "mouth": "grin"
+     },
+     {
+      "id": "x",
+      "who": "eg_worker",
+      "at": [
+       -0.75,
+       0.9
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "neutral"
+     },
+     {
+      "id": "y",
+      "who": "eg_worker",
+      "at": [
+       0.75,
+       0.9
+      ],
+      "rz": 0,
+      "pose": "IDLE",
+      "expr": "neutral"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -3.9,
+      1.5
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "11",
+   "egypt_night",
+   "One sneeze, and it's over.",
+   {
+    "cast": [
+     {
+      "id": "x",
+      "who": "eg_worker",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "x",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "12",
+   "rome_palace",
+   "He finds Caesar's room. He puts down the sack.",
+   {
+    "cast": [
+     {
+      "id": "a",
+      "who": "eu_man2",
+      "at": [
+       -0.65,
+       0
+      ],
+      "rz": 35,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "mouth": "talk"
+     },
+     {
+      "id": "j",
+      "who": "roman",
+      "at": [
+       0.75,
+       0.3
+      ],
+      "rz": -35,
+      "pose": "THINK",
+      "expr": "confused",
+      "tunic": "#b3322a",
+      "hair": "#8a8580"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.3,
+      1.45
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -2.8,
+      1.4
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "sack",
+      "at": [
+       0.05,
+       -0.15,
+       0
+      ],
+      "s": 0.95
+     }
+    ]
+   }
+  ],
+  [
+   "13",
+   "rome_palace",
+   "And out steps Cleopatra.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      },
+      "crown": true,
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "c",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "14",
+   "rome_palace",
+   "The writer Plutarch says this trick is what won Caesar over.",
+   {
+    "cast": [
+     {
+      "id": "j",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEEKS",
+      "expr": "happy",
+      "tunic": "#b3322a",
+      "hair": "#8a8580",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "j",
+     "shot": "close",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "15",
+   "rome_palace",
+   "He orders her brother to share the throne.",
+   {
+    "cast": [
+     {
+      "id": "j",
+      "who": "roman",
+      "at": [
+       0,
+       0.35
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "tunic": "#b3322a",
+      "hair": "#8a8580",
+      "mouth": "talk"
+     },
+     {
+      "id": "p",
+      "who": "eg_scribe",
+      "at": [
+       -0.8,
+       0
+      ],
+      "rz": 25,
+      "pose": "FACEPALM",
+      "expr": "angry",
+      "crown": true,
+      "scale": 0.85
+     },
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       0.8,
+       0
+      ],
+      "rz": -25,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      },
+      "crown": true,
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -3.7,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      1.0
+     ],
+     "end": [
+      0,
+      -3.2,
+      1.45
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "16",
+   "rome_street",
+   "Her brother doesn't like it. Soon, there's a war in the city.",
+   {
+    "cast": [
+     {
+      "id": "x",
+      "who": "eg_worker",
+      "at": [
+       -1.3,
+       0
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "angry",
+      "walk": [
+       0.4,
+       0
+      ],
+      "mouth": "talk"
+     },
+     {
+      "id": "p",
+      "who": "eg_scribe",
+      "at": [
+       -2.0,
+       0.4
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "angry",
+      "crown": true,
+      "scale": 0.85,
+      "walk": [
+       -0.3,
+       0.4
+      ]
+     },
+     {
+      "id": "g",
+      "who": "roman",
+      "at": [
+       1.3,
+       0.1
+      ],
+      "rz": 0,
+      "pose": "run",
+      "expr": "angry",
+      "tunic": "#b3322a",
+      "skin": "#d9a47c",
+      "helm": true,
+      "walk": [
+       0.9,
+       0.1
+      ],
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -4.0,
+      1.5
+     ],
+     "to": [
+      0,
+      0,
+      0.95
+     ],
+     "end": [
+      0,
+      -4.0,
+      1.5
+     ],
+     "lens": 30
+    }
+   }
+  ],
+  [
+   "17",
+   "rome_street",
+   "Caesar wins. Her brother vanishes in the battle.",
+   {
+    "cast": [
+     {
+      "id": "j",
+      "who": "roman",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "confident",
+      "tunic": "#b3322a",
+      "hair": "#8a8580",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "j",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "crown",
+      "at": [
+       0.6,
+       -0.5,
+       0.02
+      ],
+      "s": 1.3
+     }
+    ]
+   }
+  ],
+  [
+   "18",
+   "egypt_village",
+   "And the girl from the sack is the queen of Egypt.",
+   {
+    "cast": [
+     {
+      "id": "c",
+      "who": "eg_wife",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "spec": {
+       "skin": "#c98d60",
+       "glove": "#c98d60",
+       "hat_band": "#e0b04e",
+       "collar": "#e0b04e",
+       "collar_b": "#2f8f8a",
+       "belt": "#e0b04e"
+      },
+      "crown": true,
+      "mouth": "smirk"
+     }
+    ],
+    "cam": {
+     "from": [
+      0,
+      -2.8,
+      1.1
+     ],
+     "to": [
+      0,
+      0,
+      1.1
+     ],
+     "end": [
+      0,
+      -2.1,
+      1.2
+     ],
+     "lens": 30
+    },
+    "props": [
+     {
+      "kind": "sack",
+      "at": [
+       0.75,
+       0.3,
+       0
+      ],
+      "s": 0.95
+     }
+    ]
+   }
+  ]
+ ],
+ "script": [
+  "If her brother's men see her tonight, she's dead.",
+  "So Cleopatra hides inside a sack.",
+  "She's twenty one. She was the queen of Egypt, until her brother pushed her out.",
+  "Now he has the throne, and his guards are everywhere.",
+  "But inside the palace is a guest. Julius Caesar, the most powerful man in Rome.",
+  "If she can just talk to him, she might get it all back.",
+  "So she takes one friend, Apollodorus, and one small boat.",
+  "It's getting dark when they land at the palace.",
+  "She lies down in a bed sack. He ties it up, and lifts it onto his back.",
+  "Then he walks straight past the guards, carrying a queen like laundry.",
+  "One sneeze, and it's over.",
+  "He finds Caesar's room. He puts down the sack.",
+  "And out steps Cleopatra.",
+  "The writer Plutarch says this trick is what won Caesar over.",
+  "He orders her brother to share the throne.",
+  "Her brother doesn't like it. Soon, there's a war in the city.",
+  "Caesar wins. Her brother vanishes in the battle.",
+  "And the girl from the sack is the queen of Egypt."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "names": {
+   "Apollodorus": "əpˌɑləˈdɔɹəs",
+   "Plutarch": "plˈutɑɹk"
+  }
+ },
+ "facts": [
+  {
+   "claim": "small boat, Apollodorus, getting dark, bed-sack",
+   "source": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/war-in-alexandria",
+   "proof": "\"stretched herself out at full length inside a sleeping bag\""
+  },
+  {
+   "claim": "the trick won Caesar",
+   "source": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/war-in-alexandria",
+   "proof": "Plutarch, Caesar 49"
+  },
+  {
+   "claim": "brother: reconciliation, war, missing",
+   "source": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/war-in-alexandria",
+   "proof": "Ptolemy went over to the enemy, was among the missing"
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. Told after Plutarch.",
+ "edit": {
+  "titles": [
+   [
+    "03",
+    0.3,
+    "48 BC",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "05",
+    "Julius",
+    "JULIUS CAESAR",
+    "mid",
+    "Y",
+    220
+   ],
+   [
+    "16",
+    0.4,
+    "WAR",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.1,
+    "boom"
+   ],
+   [
+    "02",
+    0.3,
+    "pop"
+   ],
+   [
+    "09",
+    0.3,
+    "drum"
+   ],
+   [
+    "11",
+    0.1,
+    "drum"
+   ],
+   [
+    "13",
+    0.2,
+    "boom"
+   ],
+   [
+    "18",
+    0.3,
+    "boom"
+   ]
+  ],
+  "cap_y": {}
+ }
+}

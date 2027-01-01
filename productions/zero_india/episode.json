@@ -1,0 +1,523 @@
+{
+ "id": "zero_india",
+ "channel": "Big Head Tales",
+ "title": "For Thousands of Years, Nobody Had a Zero",
+ "length_target_s": 55,
+ "tempo": 1.08,
+ "music": {
+  "mood": "curious"
+ },
+ "beats": [
+  [
+   "01",
+   "meso_tablet",
+   "For thousands of years, people did maths without a zero.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "confused",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "close",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.3,
+       0.66
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "02",
+   "meso_city",
+   "The Babylonians were great at numbers. But for over a thousand years, they had no sign for an empty place.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "PROUD",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0.75,
+       0.2,
+       0.0
+      ],
+      "s": 1.5
+     }
+    ]
+   }
+  ],
+  [
+   "03",
+   "meso_city",
+   "So two hundred sixteen, and two thousand one hundred six, could look exactly the same.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 20,
+      "pose": "HOLD",
+      "expr": "confused",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "hold": "tablet"
+     },
+     {
+      "id": "t",
+      "who": "eg_scribe",
+      "at": [
+       0.55,
+       0
+      ],
+      "rz": -20,
+      "pose": "FACEPALM",
+      "expr": "confused",
+      "robe": "#8a4a3a",
+      "fringe": false
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "04",
+   "meso_tablet",
+   "You had to guess which one it was.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "THINK",
+      "expr": "confused",
+      "robe": "#6a8a3a",
+      "fringe": false
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.3,
+       0.66
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "05",
+   "meso_tablet",
+   "Around four hundred BC, they started to mark the gap with two small wedges. But that was only a space. Not a number.",
+   {
+    "cast": [
+     {
+      "id": "s",
+      "who": "eg_scribe",
+      "at": [
+       0,
+       0.3
+      ],
+      "rz": 0,
+      "pose": "write",
+      "expr": "confident",
+      "robe": "#6a8a3a",
+      "fringe": false,
+      "hold": "stylus"
+     }
+    ],
+    "cam": {
+     "on": "s",
+     "shot": "medium",
+     "side": 10,
+     "push": true
+    },
+    "props": [
+     {
+      "kind": "tablet",
+      "at": [
+       0,
+       -0.3,
+       0.66
+      ],
+      "s": 1.0
+     }
+    ]
+   }
+  ],
+  [
+   "06",
+   "courtyard",
+   "Then, in India, in the seventh century, Brahmagupta treated zero as a real number.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "ARMS_OUT",
+      "expr": "confident",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "07",
+   "courtyard",
+   "He wrote down the rules. Any number times zero, is zero.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "POINT",
+      "expr": "happy",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "close",
+     "side": 8,
+     "push": true
+    }
+   }
+  ],
+  [
+   "08",
+   "courtyard",
+   "He also said that zero divided by zero is zero. That one was wrong.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "in_smith",
+      "at": [
+       -0.5,
+       0
+      ],
+      "rz": 15,
+      "pose": "SHRUG",
+      "expr": "confused"
+     },
+     {
+      "id": "c",
+      "who": "in_smith2",
+      "at": [
+       0.55,
+       0
+      ],
+      "rz": -20,
+      "pose": "THINK",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "09",
+   "greek_street",
+   "Around twelve hundred, Fibonacci brought India's numbers to Europe.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "eu_man",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "HOLD",
+      "expr": "happy",
+      "hold": "scroll",
+      "mouth": "talk"
+     }
+    ],
+    "cam": {
+     "on": "f",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "10",
+   "greek_street",
+   "Many people resisted. In Europe, zero only became common in the sixteen hundreds.",
+   {
+    "cast": [
+     {
+      "id": "f",
+      "who": "eu_council",
+      "at": [
+       -0.55,
+       0
+      ],
+      "rz": 20,
+      "pose": "FACEPALM",
+      "expr": "angry"
+     },
+     {
+      "id": "g",
+      "who": "eu_woman",
+      "at": [
+       0.55,
+       0
+      ],
+      "rz": -20,
+      "pose": "SHRUG",
+      "expr": "confused"
+     }
+    ],
+    "cam": {
+     "on": "all",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "11",
+   "lab",
+   "Today, every phone and every computer runs on ones, and zeros.",
+   {
+    "cast": [
+     {
+      "id": "v",
+      "who": "scientist2",
+      "at": [
+       0,
+       -0.2
+      ],
+      "rz": 0,
+      "pose": "CHEER",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "v",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ],
+  [
+   "12",
+   "courtyard",
+   "Follow for more stories like this.",
+   {
+    "cast": [
+     {
+      "id": "b",
+      "who": "in_smith",
+      "at": [
+       0,
+       0
+      ],
+      "rz": 0,
+      "pose": "WAVE",
+      "expr": "happy",
+      "mouth": "grin"
+     }
+    ],
+    "cam": {
+     "on": "b",
+     "shot": "medium",
+     "side": 0,
+     "push": true
+    }
+   }
+  ]
+ ],
+ "script": [
+  "For thousands of years, people did maths without a zero.",
+  "The Babylonians were great at numbers. But for over a thousand years, they had no sign for an empty place.",
+  "So two hundred sixteen, and two thousand one hundred six, could look exactly the same.",
+  "You had to guess which one it was.",
+  "Around four hundred BC, they started to mark the gap with two small wedges. But that was only a space. Not a number.",
+  "Then, in India, in the seventh century, Brahmagupta treated zero as a real number.",
+  "He wrote down the rules. Any number times zero, is zero.",
+  "He also said that zero divided by zero is zero. That one was wrong.",
+  "Around twelve hundred, Fibonacci brought India's numbers to Europe.",
+  "Many people resisted. In Europe, zero only became common in the sixteen hundreds.",
+  "Today, every phone and every computer runs on ones, and zeros.",
+  "Follow for more stories like this."
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "names": {
+   "Brahmagupta": "bɹˌɑməɡˈuptə",
+   "Fibonacci": "fˌɪbənˈɑʧi"
+  }
+ },
+ "facts": [
+  {
+   "claim": "no empty-place sign for 1000+ years; 216 / 2106; c. 400 BC two wedges",
+   "source": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+   "proof": "see page"
+  },
+  {
+   "claim": "Brahmagupta 7th century rules; 0/0 = 0",
+   "source": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+   "proof": "\"Zero divided by zero is zero\""
+  },
+  {
+   "claim": "Fibonacci c. 1200; 1600s; resistance",
+   "source": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+   "proof": "\"encountering a lot of resistance\""
+  }
+ ],
+ "dropped": [],
+ "cast_note": "Cartoon people only. ",
+ "edit": {
+  "titles": [
+   [
+    "01",
+    0.3,
+    "NO ZERO",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "03",
+    0.3,
+    "216 = 2106 ?",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "07",
+    "Any",
+    "5 x 0 = 0",
+    "big",
+    "Y",
+    220
+   ],
+   [
+    "08",
+    0.3,
+    "0 / 0 = ?",
+    "big",
+    "Y",
+    220
+   ]
+  ],
+  "hits": [
+   [
+    "01",
+    0.3,
+    "boom"
+   ],
+   [
+    "04",
+    0.2,
+    "drum"
+   ],
+   [
+    "06",
+    0.4,
+    "pop"
+   ],
+   [
+    "08",
+    "wrong",
+    "drum"
+   ]
+  ],
+  "cap_y": {}
+ }
+}
