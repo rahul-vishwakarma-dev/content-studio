@@ -1,0 +1,21 @@
+01   hall_cn  4.13s  124f  The government wants her dead. So she walks into its office.
+02   hall_cn  4.47s  134f  She didn't bring an army. She brought seventeen women and children.
+03   hall_cn  3.47s  104f  One word from this man, and none of them leave.
+04   ship     3.37s  101f  Because she's a pirate. And not a small one.
+05   ship     5.97s  179f  It's China, in eighteen ten. She has hundreds of ships, and tens of thousands of pirates.
+06   ship     5.07s  152f  Her husband ran the fleet. Then he died in a storm, and she took over.
+07   ship     4.83s  145f  The navy tried to stop her. In one year, it lost sixty three ships.
+08   hall_cn  4.30s  129f  So the governor offered a deal. Give up, and you can live.
+09   hall_cn  5.97s  179f  But the pirates wanted to keep some of their ships. He said no. The talks were over.
+10   hall_cn  4.03s  121f  That's why she's standing here now, doing the talking herself.
+11   hall_cn  2.87s   86f  He could have her arrested, right there.
+12   hall_cn  2.57s   77f  But he listens. And he agrees.
+13   ship     4.80s  144f  Three days later, more than seventeen thousand pirates give up their weapons.
+14   ship     3.70s  111f  Not all of them are lucky. The worst are executed.
+15   hall_cn  5.67s  170f  But she walks free. Her partner even gets a job in the navy, with his own ships.
+16   hall_cn  2.90s   87f  And then? She opens a gambling house.
+17   hall_cn  4.60s  138f  She lived to about sixty eight, in peace, and with plenty of money.
+18   ship     3.83s  115f  The navy never beat her. She just retired.
+total 71.1s 2134 frames  (ESTIMATED: no voice yet)
+
+FAILED: 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18
