@@ -14,7 +14,7 @@ const Inner: React.FC = () => {
 };
 /** One word at a time, white with a black edge, the scary words in yellow or red. */
 const Captions: React.FC = () => {
-  const F = useCurrentFrame(), all = LINES.flat(), i = all.findIndex((x, n) => F >= x.f0 && F < (all[n + 1] && all[n + 1].f0 - x.f1 < 9 ? all[n + 1].f0 : x.f1 + 6));
+  const F = useCurrentFrame(), all = LINES.flat(), i = all.findIndex((x, n) => F >= x.f0 && F < (all[n + 1] && all[n + 1].f0 - x.f1 < 4 ? all[n + 1].f0 : x.f1 + 2));
   if (i < 0) return null;
   const x = all[i], t = F - x.f0, s = [.8, 1.1, 1.05][t] ?? 1, k = x.t.toLowerCase().replace(/[^a-z']/g, ""), c = ["never", "midnight"].includes(k) ? "#ffd83a" : ["knocked", "mom's"].includes(k) ? "#ff5548" : "#fff";
   return <div style={{ position: "absolute", left: 0, right: 0, top: HEIGHT * .655, textAlign: "center", fontFamily: "Cap", fontWeight: 900, fontSize: 118, color: c, transform: `scale(${s})`, WebkitTextStroke: "22px #0d0a14", paintOrder: "stroke fill", textShadow: "0 9px 0 #0d0a14", letterSpacing: 1 }}>{x.t.replace(/[.,]/g, "").toUpperCase()}</div>;

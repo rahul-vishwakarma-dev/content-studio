@@ -32,7 +32,7 @@ export class World {
     R.add(this.fill, this.key, this.key.target, this.spot, this.spot.target, this.warm, this.cold);
     // ---- street: runs along z, houses on both sides, clock tower at the far end
     const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 20), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, map: tex(1024, 1024, (g) => { const q = g.createLinearGradient(0, 0, 0, 560); q.addColorStop(0, "#0b1238"); q.addColorStop(.6, "#26337f"); q.addColorStop(1, "#6b5bb8"); g.fillStyle = q; g.fillRect(0, 0, 1024, 1024); g.fillStyle = "#fff"; for (let i = 0; i < 260; i++) { g.globalAlpha = .3 + rnd(i) * .7; const s = 1 + rnd(i + 900) * 2; g.fillRect(rnd(i + 300) * 1024, rnd(i + 600) * 480, s, s); } }) })); S.add(sky);
-    const moon = new THREE.Mesh(new THREE.CircleGeometry(17, 40), new THREE.MeshBasicMaterial({ color: "#fff6d6", fog: false })); moon.position.set(-38, 92, -190); S.add(moon);
+    const moon = new THREE.Mesh(new THREE.CircleGeometry(17, 40), new THREE.MeshBasicMaterial({ color: "#fff6d6", fog: false })); moon.position.set(-47, 84, -190); S.add(moon);
     const ground = box(S, 300, .4, 300, "#3f6b4f", 0, -.3, -40, 0), road = box(S, 11, .2, 220, "#4c4f63", 0, -.06, -40, 0); ground.castShadow = road.castShadow = false;
     for (const s of [-1, 1]) box(S, 3, .4, 220, "#8f8ca3", s * 7, 0, -40, .05); for (let i = 0; i < 16; i++) box(S, .5, .06, 3, "#e9d98a", 0, .06, 20 - i * 7, 0);
     const W = ["#e08a6a", "#6fa3c7", "#d9b65c", "#9a7fc4", "#7fb58a", "#c76f86"], Q = ["#7a3240", "#33456e", "#6b4326", "#452f6b", "#2f5a48", "#6b2f4d"], D = ["#3a6ea5", "#c0483e", "#2f8068", "#d08a2e", "#8a3f74", "#3d5fb0"];
@@ -40,6 +40,9 @@ export class World {
     for (const z of [8, -10, -28]) { lamp(S, -6.6, z); lamp(S, 6.6, z - 5); } for (const [x, z, s] of [[-10, 11, .9], [10, -6, 1], [-10, -21, 1.1], [10, -36, 1]]) tree(S, x, z, s);
     // clock tower, minute hand on a pivot
     box(S, 9, 32, 9, "#a7768a", 0, 16, -66, .1); box(S, 10.4, 1, 10.4, "#e6d3c0", 0, 32, -66, .1); box(S, 10.4, .8, 10.4, "#e6d3c0", 0, 20.5, -66, .1);
+    for (let y = 0; y < 15; y++) for (let x = 0; x < 4; x++) if (rnd(y * 7 + x) > .45 && (y < 9 || y > 13)) box(S, 1.7, .8, .15, rnd(y + x * 5) > .5 ? "#94637a" : "#b9879a", -3.3 + x * 2.2 + (y % 2) * .5 - .25, 1.5 + y * 1.25 + (y > 8 ? 3 : 0), -61.5, .04);
+    for (const x of [-2, 2]) { box(S, 2, 3.6, .3, "#e6d3c0", x, 16.3, -61.5, .08); box(S, 1.5, 3.1, .3, glowPane, x, 16.3, -61.35, 0); }
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(4.15, .35, 14, 60), plastic("#ffd34d", .25)); rim.position.set(0, 26.3, -61.4); S.add(rim);
     const cone = new THREE.Mesh(new THREE.ConeGeometry(8, 9, 4), plastic("#3c3f78")); cone.rotation.y = Math.PI / 4; cone.position.set(0, 37, -66); S.add(cone);
     this.clockFace = new THREE.Mesh(new THREE.CircleGeometry(4, 48), new THREE.MeshBasicMaterial({ map: tex(512, 512, (g) => { g.fillStyle = "#fff1c4"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#2a2038"; g.lineWidth = 26; g.beginPath(); g.arc(256, 256, 240, 0, 7); g.stroke(); for (let i = 0; i < 12; i++) { const a = i / 6 * Math.PI; g.lineWidth = i % 3 ? 10 : 22; g.beginPath(); g.moveTo(256 + Math.sin(a) * 176, 256 - Math.cos(a) * 176); g.lineTo(256 + Math.sin(a) * 212, 256 - Math.cos(a) * 212); g.stroke(); } }) }));
     this.clockFace.position.set(0, 26.3, -61.45); S.add(this.clockFace);
