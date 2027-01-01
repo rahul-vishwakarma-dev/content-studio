@@ -326,10 +326,11 @@
        "skin": "#edc49a",
        "glove": "#edc49a",
        "hat_main": "#1c181c",
-       "hat_band": "#c8402f",
+       "hat": "short",
+       "hat_band": null,
        "inner": "#e0b04e",
        "face": {
-        "moustache": "walrus",
+        "moustache": "thin",
         "brow_col": [
          40,
          32,
@@ -342,7 +343,8 @@
          154
         ]
        }
-      }
+      },
+      "qing": true
      }
     ],
     "cam": {
@@ -718,10 +720,11 @@
        "skin": "#edc49a",
        "glove": "#edc49a",
        "hat_main": "#1c181c",
-       "hat_band": "#c8402f",
+       "hat": "short",
+       "hat_band": null,
        "inner": "#e0b04e",
        "face": {
-        "moustache": "walrus",
+        "moustache": "thin",
         "brow_col": [
          40,
          32,
@@ -735,6 +738,7 @@
         ]
        }
       },
+      "qing": true,
       "hold": "scroll",
       "mouth": "talk"
      }
@@ -804,10 +808,11 @@
        "skin": "#edc49a",
        "glove": "#edc49a",
        "hat_main": "#1c181c",
-       "hat_band": "#c8402f",
+       "hat": "short",
+       "hat_band": null,
        "inner": "#e0b04e",
        "face": {
-        "moustache": "walrus",
+        "moustache": "thin",
         "brow_col": [
          40,
          32,
@@ -820,7 +825,8 @@
          154
         ]
        }
-      }
+      },
+      "qing": true
      }
     ],
     "cam": {
@@ -894,10 +900,11 @@
        "skin": "#edc49a",
        "glove": "#edc49a",
        "hat_main": "#1c181c",
-       "hat_band": "#c8402f",
+       "hat": "short",
+       "hat_band": null,
        "inner": "#e0b04e",
        "face": {
-        "moustache": "walrus",
+        "moustache": "thin",
         "brow_col": [
          40,
          32,
@@ -910,7 +917,8 @@
          154
         ]
        }
-      }
+      },
+      "qing": true
      }
     ],
     "cam": {
@@ -944,10 +952,11 @@
        "skin": "#edc49a",
        "glove": "#edc49a",
        "hat_main": "#1c181c",
-       "hat_band": "#c8402f",
+       "hat": "short",
+       "hat_band": null,
        "inner": "#e0b04e",
        "face": {
-        "moustache": "walrus",
+        "moustache": "thin",
         "brow_col": [
          40,
          32,
@@ -961,6 +970,7 @@
         ]
        }
       },
+      "qing": true,
       "mouth": "talk"
      }
     ],
@@ -995,10 +1005,11 @@
        "skin": "#edc49a",
        "glove": "#edc49a",
        "hat_main": "#1c181c",
-       "hat_band": "#c8402f",
+       "hat": "short",
+       "hat_band": null,
        "inner": "#e0b04e",
        "face": {
-        "moustache": "walrus",
+        "moustache": "thin",
         "brow_col": [
          40,
          32,
@@ -1012,6 +1023,7 @@
         ]
        }
       },
+      "qing": true,
       "mouth": "smile"
      }
     ],

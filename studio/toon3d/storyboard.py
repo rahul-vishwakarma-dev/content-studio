@@ -11,7 +11,7 @@
 #          expr: neutral happy angry confident surprised confused (sad -> confused)
 #          who = a hybrid preset (eg_worker, eg_scribe, eg_wife, scientist, scientist2, visitor, eu_man, ...) or "roman".
 #          pose = IDLE SHOCK CHEEKS POINT WAVE SHRUG THINK PROUD CHEER HOLD FACEPALM SLUMP ARMS_OUT, or walk, work, write,
-#                 drink, sit, run, carry (a sack on the shoulder), faint (leaning back). helm: true = Roman soldier's helmet. mouth "talk" lip-flaps. hold = cup, bread, coin, scroll, tablet, jar, flask, stylus, bowl.
+#                 drink, sit, run, carry (a sack on the shoulder), faint (leaning back). helm: true = Roman soldier's helmet, qing: true = Chinese official's hat. mouth "talk" lip-flaps. hold = cup, bread, coin, scroll, tablet, jar, flask, stylus, bowl.
 #   props: [{kind, at:[x,y,z], s, rz, color}]  kinds: jar amphora basket grain_bag scroll tablet ingot column palm rock
 #          flask tray table tub coin bread cup cat stele crown gear_box sign
 #          car curtain sack boat galley tower money coins (a heap of gold); any prop may have move:[x,y,z] (where it ends up at the end of the shot)
@@ -207,6 +207,9 @@ def main(here):
                 b = cyl(f'{cid}_brim', 0.335, 0.045, (0, 0.04, 0.46), g, hd, n=32); hull(b, 0.006)
                 for k in range(9):
                     a = math.radians(-70 + k * 17.5); f = box(f'{cid}_crest{k}', (0.06, 0.1, 0.14), (0, 0.04 + 0.31 * math.sin(a), 0.46 + 0.27 * math.cos(a)), hexm('crest', '#c8402f'), hd, rot=(-a, 0, 0), bev=0.02); hull(f, 0.006)
+            if c.get('qing'):
+                hd = R['J']['head']; o = lathe(f'{cid}_qhat', [(0.0, 0.3), (0.1, 0.27), (0.34, 0.02), (0.36, 0.0), (0.33, -0.01), (0.0, 0.05)], hexm('qhat', '#c8402f'), hd, loc=(0, 0.02, 0.44), n=36); hull(o, 0.01)
+                b = cyl(f'{cid}_qband', 0.365, 0.035, (0, 0.02, 0.44), hexm('qband', '#2a2230'), hd, n=36); hull(b, 0.005); k_ = ball(f'{cid}_qball', 0.05, (0, 0.02, 0.77), hexm('gold', '#e8b84a', 0.85), hd); hull(k_, 0.005)
             if pz_carry(c): prop('sack', (-0.1, 0.16, 0.3), 0.72, parent=R['J']['spine'], name=f'{cid}_sack')
             if c.get('crown'): prop('crown', (0, 0, 0.42), 1.4, parent=R['J']['head'], name=f'{cid}_crown')
             R['spec'] = c; R['home'] = Vector(loc)
