@@ -1,0 +1,14 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 73.3,
+ "lufs": -16.7,
+ "words_per_s": 2.93,
+ "guessed_words": {
+  "St.": "sənt."
+ },
+ "word_error": 0.047,
+ "heard": "He's about to win the Olympic marathon, and his own team is giving him poison. His face is gray, his eyes are empty. And there are still seven miles to go. His name is Thomas Hicks. It's St. Louis in 1904 and it's over 90 degrees. The road is inches deep in dust, and there's only one official place to get water. Hicks is desperate for a drink, his helpers only wet his mouth. When they give him egg white mixed with strychnine, yes, rat poison. Back then, tiny doses were used to keep people going, and it was legal. Then terrible news, another runner Fred Lors has already finished. The crowd cheers but there's a small problem. Lors did about 11 miles of the race in a car. He says it was a joke, they throw him out. So Hicks is winning again and his team gives him more poison, this time with Brandy. Now he's confused, he thinks the finish is still 20 miles away. It's one. At the end his trainers hold him up while his feet keep running in the air. The judges say that counts. Four doctors work on him for an hour before he can leave. Olympic gold in the slowest winning time in Olympic history."
+}
