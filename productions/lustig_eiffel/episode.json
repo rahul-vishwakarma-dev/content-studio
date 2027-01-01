@@ -955,7 +955,7 @@
     "cam": {
      "on": "v",
      "shot": "medium",
-     "side": 0,
+     "side": 45,
      "push": true,
      "follow": true
     }
