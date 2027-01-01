@@ -1,0 +1,15 @@
+{
+ "result": "youtube-direct:quHLRmdCIeI",
+ "url": "https://www.youtube.com/shorts/quHLRmdCIeI",
+ "status": {
+  "uploadStatus": "uploaded",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-06T13:30:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ },
+ "publish_at": "2027-01-06T13:30:00Z",
+ "at": "2027-01-01T01:37:02+00:00"
+}
