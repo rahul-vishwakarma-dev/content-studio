@@ -80,14 +80,19 @@ def parlor():
     _b('dado', (9, 0.14, 0.12), (0, 2.46, 0.66), 'gold', 0.006)
     box('outside', (200, 100, 0.05), (0, 60, -2.0), M('grass'), bev=0); tower('eiffel', (0.5, 20, -2.0), 11.0)
 
-def ship():
-    """Deck of a big Chinese junk at sea, red ribbed sails, more junks behind."""
+def ship(chinese=True):
+    """Deck of a ship at sea: a Chinese junk with red ribbed sails and more junks behind, or an ancient galley with a square sail."""
     box('sea', (400, 400, 0.1), (0, 150, -1.2), M('sea'), bev=0)
     rnd = random.Random(3)
     for i in range(26): box(f'wave{i}', (rnd.uniform(1.5, 4), 0.25, 0.06), (rnd.uniform(-16, 16), rnd.uniform(5, 40), -1.1), M('sea2'), bev=0.02)
     for i in range(14): box(f'deck{i}', (0.58, 8.0, 0.08), (-4 + i * 0.6, -1.0, 0.0), M('wood' if i % 2 else 'wood2'), bev=0.01)
     _b('gunwale', (8.6, 0.16, 0.16), (0, 2.9, 0.85), 'lacq', 0.01)
     for i in range(12): _b(f'bal{i}', (0.1, 0.1, 0.8), (-4 + i * 0.73, 2.9, 0.42), 'wood2', 0.006)
+    if not chinese:
+        m = cyl('mast', 0.1, 6.5, (1.5, 2.2, 3.25), M('wood2'), n=12); hybrid.hull(m, 0.01)
+        _b('sail', (3.4, 0.06, 2.9), (1.5, 2.05, 4.0), 'white', 0.014); _b('sailband', (3.42, 0.07, 0.5), (1.5, 2.04, 4.0), 'red', 0.0); _b('yard', (3.8, 0.12, 0.12), (1.5, 2.02, 5.5), 'wood', 0.008)
+        for i, (x, y, s) in enumerate(((-6, 15, 1.3), (-1.5, 24, 1.5), (7, 22, 1.4), (-12, 30, 1.6))): galley(f'gl{i}', (x, y, -1.1), s)
+        return
     junk_sail('main', (1.9, 2.2, 0), 1.0)
     for i, (x, y, s) in enumerate(((-7, 16, 0.9), (-2.2, 24, 1.0), (5.5, 20, 0.9), (10, 32, 1.1), (-13, 30, 1.0), (1.8, 38, 1.0))): junk(f'jk{i}', (x, y, -1.1), s)
 
@@ -145,7 +150,7 @@ def college():
     for i in range(22): _b(f'mer{i}', (0.32, 0.25, 0.35), (-6.3 + i * 0.6, 4.85, 4.0), 'tuff', 0.008)
     _b('ct', (2.6, 2.6, 7.0), (0, 5.6, 3.5), 'tuff2', 0.02)
     for sx in (-1, 1): p = cyl(f'pin{sx}', 0.25, 1.5, (sx * 1.1, 4.5, 7.7), M('tuff'), n=6, r2=0.02); hybrid.hull(p, 0.01)
-    box('cdoor', (1.2, 0.1, 2.0), (0, 4.27, 1.0), M('wood2'), bev=0.02); d = cyl('cdoor_t', 0.6, 0.1, (0, 4.27, 2.0), M('wood2'), rot=(math.radians(90), 0, 0), n=3); d.scale = (1.0, 1.0, 1.0)
+    box('cdoor', (1.2, 0.1, 2.0), (0, 4.27, 1.0), M('wood2'), bev=0.02); cyl('cdoor_t', 0.6, 0.1, (0, 4.27, 2.0), M('wood2'), rot=(math.radians(90), 0, 0), n=40)
     box('cwin', (0.8, 0.1, 1.6), (0, 4.27, 4.9), M('slate'), bev=0.05)
     for i, x in enumerate((-5.2, -3.9, -2.6, 2.6, 3.9, 5.2)): box(f'cw{i}', (0.55, 0.1, 1.5), (x, 4.77, 1.9), M('slate'), bev=0.06); _b(f'cs{i}', (0.75, 0.16, 0.1), (x, 4.75, 1.1), 'white', 0.005, 0.01)
     tree('ctree0', -4.4, 2.8, 0.8); tree('ctree1', 4.6, 3.0, 0.9, 'leaf2')
