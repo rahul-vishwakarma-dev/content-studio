@@ -1,0 +1,12 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 52.5,
+ "lufs": -16.7,
+ "words_per_s": 2.76,
+ "guessed_words": {},
+ "word_error": 0.146,
+ "heard": "Oxford University is older than the Aztec Empire. Sounds wrong, let's check the dates. There was already teaching at Oxford in 1096. In 1167, the King of England banned English students from the University of Paris. So more of them came to Oxford. By 1264, it had three colleges that students lived in. Now cross the ocean to Mexico, the Aztec capital was founded in 1325 in the middle of a lake. By then, Oxford had been teaching for more than 200 years. In 1428, the Aztecs joined forces with two other cities and took control. But in 1521, the Spanish and their local allies took the city. The empire had lasted less than a hundred years. In Oxford, it still has class on Monday. Follow for more stories like this."
+}
