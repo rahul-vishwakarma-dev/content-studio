@@ -9,7 +9,7 @@
   ],
   "voice": {
     "engine": "kokoro",
-    "narrator": "am_puck",
+    "narrator": "af_heart",
     "audition": {"narrator": ["am_puck", "af_heart"]},
     "speed": {"narrator": 1.25}
   },
