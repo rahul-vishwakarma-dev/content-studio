@@ -1,0 +1,22 @@
+01   paris    4.47s  134f  This man is about to sell the Eiffel Tower. He doesn't own it.
+02   paris    3.73s  112f  If one person checks his story, he's going to prison.
+03   parlor   5.80s  174f  So he makes sure that his papers look perfect. With the seal of the French government.
+04   paris    6.03s  181f  His name is Victor Lustig. It's Paris, in the nineteen twenties. And he's a con man.
+05   parlor   5.33s  160f  He invites the top scrap metal dealers to one of the grandest hotels in the city.
+06   parlor   5.90s  177f  And he tells them a secret. The city is taking the tower down, and selling the iron.
+07   paris    2.10s   63f  Seven thousand tons of it.
+08   parlor   5.53s  166f  It's not such a crazy story. The tower was only meant to stand for twenty years.
+09   parlor   3.93s  118f  One dealer really wants it. His name is André Poisson.
+10   parlor   4.60s  138f  What he doesn't know is that the other buyers are working for Lustig.
+11   parlor   4.40s  132f  They bid against him. The price goes up. And Poisson pays.
+12   road     3.20s   96f  Lustig takes the money, and runs to Austria.
+13   courtyard 4.67s  140f  He reads the newspapers every day, waiting for the story to come out.
+14   courtyard 2.07s   62f  Nothing. Not one word.
+15   parlor   5.23s  157f  Poisson has worked it out. But he's so embarrassed, he never presses charges.
+16   paris    3.60s  108f  So what does Lustig do? He goes back to Paris.
+17   paris    3.27s   98f  And tries to sell the Eiffel Tower. Again.
+18   paris    5.73s  172f  This time it goes wrong, and he ends up in America. And in the end, in prison.
+19   museum   6.17s  185f  When he died, his death certificate had a line for his job. It said: salesman.
+total 80.1s 2402 frames  (ESTIMATED: no voice yet)
+
+FAILED: 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19
