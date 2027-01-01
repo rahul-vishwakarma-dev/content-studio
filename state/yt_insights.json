@@ -1,17 +1,35 @@
 {
- "at": "2026-12-31T23:52:21+00:00",
+ "at": "2027-01-01T15:17:51+00:00",
  "channels": {
   "big-head-tales": {
    "channel_id": "UCNGVk6ECF4cTVN47_NAYmCw",
    "subscribers": 14,
-   "total_views": 21644,
-   "video_count": 26,
+   "total_views": 22109,
+   "video_count": 28,
    "videos": [
+    {
+     "id": "mEG5-NLM3M0",
+     "title": "Archimedes, a Bath, and a Fake Gold Crown #shorts",
+     "publishedAt": "2027-01-01T13:30:25Z",
+     "duration_s": 50,
+     "views": 133,
+     "likes": 4,
+     "comments": 0
+    },
     {
      "id": "UiUxGO8kjVs",
      "title": "Ancient Romans Wrote Funny Graffiti, and It Survived #shorts",
-     "publishedAt": "2026-12-31T16:46:01Z",
+     "publishedAt": "2027-01-01T08:30:10Z",
      "duration_s": 45,
+     "views": 308,
+     "likes": 6,
+     "comments": 0
+    },
+    {
+     "id": "quHLRmdCIeI",
+     "title": "One of the Oldest Beer Recipes Is a Hymn to a Goddess #shorts",
+     "publishedAt": "2027-01-01T01:37:00Z",
+     "duration_s": 43,
      "views": 0,
      "likes": 0,
      "comments": 0
@@ -21,8 +39,8 @@
      "title": "This 3,800-Year-Old Law Would Execute Bad Builders #shorts",
      "publishedAt": "2026-12-31T13:30:39Z",
      "duration_s": 51,
-     "views": 214,
-     "likes": 6,
+     "views": 329,
+     "likes": 10,
      "comments": 0
     },
     {
@@ -30,7 +48,7 @@
      "title": "Why Roman Concrete Still Stands After 2,000 Years #shorts",
      "publishedAt": "2026-12-31T08:30:25Z",
      "duration_s": 47,
-     "views": 100,
+     "views": 106,
      "likes": 1,
      "comments": 0
     },
@@ -48,7 +66,7 @@
      "title": "Ancient Egyptians Loved Cats a Little Too Much #shorts",
      "publishedAt": "2026-12-30T13:30:27Z",
      "duration_s": 45,
-     "views": 1169,
+     "views": 1187,
      "likes": 22,
      "comments": 0
     },
@@ -57,7 +75,7 @@
      "title": "This King Took Poison on Purpose, Every Day #shorts",
      "publishedAt": "2026-12-30T08:30:14Z",
      "duration_s": 44,
-     "views": 864,
+     "views": 867,
      "likes": 5,
      "comments": 0
     },
@@ -84,15 +102,6 @@
      "title": "Why Is an Hour 60 Minutes? Blame Ancient Babylon #shorts",
      "publishedAt": "2026-12-30T05:11:13Z",
      "duration_s": 41,
-     "views": 0,
-     "likes": 0,
-     "comments": 0
-    },
-    {
-     "id": "mEG5-NLM3M0",
-     "title": "Archimedes, a Bath, and a Fake Gold Crown #shorts",
-     "publishedAt": "2026-12-30T05:11:04Z",
-     "duration_s": 50,
      "views": 0,
      "likes": 0,
      "comments": 0
@@ -138,7 +147,7 @@
      "title": "Roman Gladiators Ate Mostly Barley and Beans #shorts",
      "publishedAt": "2026-12-27T08:30:01Z",
      "duration_s": 34,
-     "views": 1063,
+     "views": 1064,
      "likes": 15,
      "comments": 0
     },
@@ -307,10 +316,6 @@
     "profileViews": 0,
     "reach_timeseries": [
      {
-      "date": "2026-12-02",
-      "value": 0
-     },
-     {
       "date": "2026-12-03",
       "value": 0
      },
@@ -425,6 +430,10 @@
      {
       "date": "2026-12-31",
       "value": 0
+     },
+     {
+      "date": "2027-01-01",
+      "value": 0
      }
     ],
     "watch_time_minutes": 6099,
@@ -451,7 +460,7 @@
     },
     "primary_impressions_field": "impressions",
     "missing_reason": "quota",
-    "next_refresh_at": "2027-01-01T00:02:23.848253Z",
+    "next_refresh_at": "2027-01-01T15:27:54.527475Z",
     "missing": {
      "reach": "not_supported",
      "saves": "not_supported",
@@ -463,15 +472,24 @@
   "katha-kosh": {
    "channel_id": "UCJwexYUro-u_mJOxN5OLxcw",
    "subscribers": 49,
-   "total_views": 28012,
-   "video_count": 86,
+   "total_views": 28033,
+   "video_count": 87,
    "videos": [
+    {
+     "id": "43OHc_91Q7s",
+     "title": "एक कटोरी खीर, एक मौत, कातिल कोई नहीं! 🐍 | विक्रम बेताल भाग 8 #shorts",
+     "publishedAt": "2027-01-01T13:30:25Z",
+     "duration_s": 61,
+     "views": 4,
+     "likes": 0,
+     "comments": 0
+    },
     {
      "id": "9s-dCL-qRiw",
      "title": "चोर ने गहनों से लदी दुल्हन को छोड़ दिया! 💎 | विक्रम बेताल भाग 7 #shorts",
      "publishedAt": "2026-12-31T13:30:28Z",
      "duration_s": 67,
-     "views": 6,
+     "views": 11,
      "likes": 0,
      "comments": 0
     },
@@ -570,7 +588,7 @@
      "title": "Indra's Weapon Was Made From A Sage's Bones 😲 | दधीचि और वज्र #shorts",
      "publishedAt": "2026-12-24T13:30:09Z",
      "duration_s": 32,
-     "views": 7,
+     "views": 8,
      "likes": 0,
      "comments": 0
     },
@@ -1245,16 +1263,34 @@
   "kabhi-socha": {
    "channel_id": "UCwVPnnUMcs6--SWZMs6dfMA",
    "subscribers": 10,
-   "total_views": 20539,
-   "video_count": 56,
+   "total_views": 23123,
+   "video_count": 58,
    "videos": [
+    {
+     "id": "hoLQsVFeNr0",
+     "title": "जूते की ये पट्टी एक कुत्ते की वजह से बनी! 🐕 #shorts",
+     "publishedAt": "2027-01-01T14:30:05Z",
+     "duration_s": 32,
+     "views": 7,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "id": "_2HE9EK8Wj0",
+     "title": "अंधेरे में बिल्ली की आँखें चमकती क्यों हैं? 🐈 #shorts",
+     "publishedAt": "2027-01-01T08:30:27Z",
+     "duration_s": 29,
+     "views": 838,
+     "likes": 5,
+     "comments": 0
+    },
     {
      "id": "WBvxq1HxYnc",
      "title": "कोल्ड ड्रिंक के ढक्कन में ये दाँत क्यों होते हैं? 🥤 #shorts",
      "publishedAt": "2026-12-31T14:30:07Z",
      "duration_s": 29,
-     "views": 1057,
-     "likes": 0,
+     "views": 1304,
+     "likes": 2,
      "comments": 0
     },
     {
@@ -1262,7 +1298,7 @@
      "title": "डरते ही रोंगटे खड़े कौन करता है? 😨 #shorts",
      "publishedAt": "2026-12-31T08:30:14Z",
      "duration_s": 29,
-     "views": 1365,
+     "views": 1787,
      "likes": 4,
      "comments": 1
     },
@@ -1271,8 +1307,8 @@
      "title": "टायर हमेशा काला ही क्यों होता है? 🛞 #shorts",
      "publishedAt": "2026-12-30T14:30:29Z",
      "duration_s": 27,
-     "views": 114,
-     "likes": 0,
+     "views": 246,
+     "likes": 1,
      "comments": 0
     },
     {
@@ -1280,8 +1316,8 @@
      "title": "जुगनू बिना बैटरी के चमकता कैसे है? ✨ #shorts",
      "publishedAt": "2026-12-30T08:30:16Z",
      "duration_s": 26,
-     "views": 999,
-     "likes": 6,
+     "views": 1111,
+     "likes": 7,
      "comments": 0
     },
     {
@@ -1289,7 +1325,7 @@
      "title": "कुल्फी खाते ही माथे में दर्द क्यों? 🍦 #shorts",
      "publishedAt": "2026-12-29T14:30:26Z",
      "duration_s": 28,
-     "views": 589,
+     "views": 592,
      "likes": 2,
      "comments": 0
     },
@@ -1298,7 +1334,7 @@
      "title": "सड़क के चमकते बटन में बल्ब कहाँ है? 🛣️ #shorts",
      "publishedAt": "2026-12-29T08:30:16Z",
      "duration_s": 29,
-     "views": 1101,
+     "views": 1103,
      "likes": 4,
      "comments": 0
     },
@@ -1307,7 +1343,7 @@
      "title": "जेब की चॉकलेट पिघली, और माइक्रोवेव बन गया! 🍫 #shorts",
      "publishedAt": "2026-12-28T14:30:37Z",
      "duration_s": 29,
-     "views": 1092,
+     "views": 1094,
      "likes": 13,
      "comments": 0
     },
@@ -1316,7 +1352,7 @@
      "title": "ऊँट के कूबड़ में पानी नहीं होता! 🐫 #shorts",
      "publishedAt": "2026-12-28T08:30:35Z",
      "duration_s": 23,
-     "views": 1185,
+     "views": 1192,
      "likes": 5,
      "comments": 0
     },
@@ -1325,7 +1361,7 @@
      "title": "दरवाज़ा छूते ही करंट क्यों लगता है? ⚡ #shorts",
      "publishedAt": "2026-12-27T14:30:05Z",
      "duration_s": 27,
-     "views": 8,
+     "views": 10,
      "likes": 0,
      "comments": 0
     },
@@ -1334,7 +1370,7 @@
      "title": "छिपकली छत पर उल्टी चलती है, गिरती क्यों नहीं? 🦎 #shorts",
      "publishedAt": "2026-12-27T08:30:26Z",
      "duration_s": 26,
-     "views": 14,
+     "views": 16,
      "likes": 0,
      "comments": 0
     },
@@ -1343,7 +1379,7 @@
      "title": "इंडक्शन पर आग नहीं, फिर पानी उबलता कैसे है? 🍳 #shorts",
      "publishedAt": "2026-12-26T14:30:25Z",
      "duration_s": 27,
-     "views": 717,
+     "views": 719,
      "likes": 0,
      "comments": 0
     },
@@ -1352,7 +1388,7 @@
      "title": "हिचकी में हिक की आवाज़ क्यों निकलती है? 😮 #shorts",
      "publishedAt": "2026-12-26T08:30:31Z",
      "duration_s": 25,
-     "views": 2058,
+     "views": 2065,
      "likes": 8,
      "comments": 0
     },
@@ -1361,7 +1397,7 @@
      "title": "थर्मस में चाय घंटों गर्म कैसे रहती है? ☕ #shorts",
      "publishedAt": "2026-12-25T14:30:11Z",
      "duration_s": 30,
-     "views": 1310,
+     "views": 1311,
      "likes": 6,
      "comments": 0
     },
@@ -1370,7 +1406,7 @@
      "title": "मच्छर एक नहीं, 6 सुइयाँ चुभाता है! 🦟 #shorts",
      "publishedAt": "2026-12-25T08:30:33Z",
      "duration_s": 28,
-     "views": 1716,
+     "views": 1717,
      "likes": 7,
      "comments": 0
     },
@@ -1379,7 +1415,7 @@
      "title": "मक्के का दाना बम की तरह क्यों फटता है? 🍿 #shorts",
      "publishedAt": "2026-12-24T14:30:26Z",
      "duration_s": 32,
-     "views": 1290,
+     "views": 1291,
      "likes": 8,
      "comments": 0
     },
@@ -1388,7 +1424,7 @@
      "title": "लिफ्ट की रस्सी टूट जाए तो क्या होगा? 😱 #shorts",
      "publishedAt": "2026-12-24T05:30:54Z",
      "duration_s": 28,
-     "views": 1353,
+     "views": 1354,
      "likes": 11,
      "comments": 0
     },
@@ -1397,7 +1433,7 @@
      "title": "मिर्च खाकर मुँह क्यों जलता है? 🌶️ #shorts",
      "publishedAt": "2026-12-23T13:30:02Z",
      "duration_s": 26,
-     "views": 27,
+     "views": 28,
      "likes": 0,
      "comments": 0
     },
@@ -1406,7 +1442,7 @@
      "title": "थ्री-पिन प्लग की ऊपर वाली पिन लंबी क्यों होती है? 🔌 #shorts",
      "publishedAt": "2026-12-23T08:30:09Z",
      "duration_s": 26,
-     "views": 515,
+     "views": 516,
      "likes": 5,
      "comments": 0
     },
@@ -1415,7 +1451,7 @@
      "title": "सिक्के के नीचे स्टार या डॉट क्यों होता है? 🪙 #shorts",
      "publishedAt": "2026-12-22T13:30:19Z",
      "duration_s": 20,
-     "views": 475,
+     "views": 480,
      "likes": 5,
      "comments": 0
     },
@@ -1433,7 +1469,7 @@
      "title": "दुकान के अंडे खुले में क्यों रहते हैं? 🥚 #shorts",
      "publishedAt": "2026-12-20T08:08:12Z",
      "duration_s": 34,
-     "views": 18,
+     "views": 19,
      "likes": 0,
      "comments": 0
     },
@@ -1451,7 +1487,7 @@
      "title": "छत का पंखा हमेशा उल्टी दिशा में क्यों घूमता है? 🌀 #shorts",
      "publishedAt": "2026-12-18T07:30:27Z",
      "duration_s": 26,
-     "views": 120,
+     "views": 121,
      "likes": 2,
      "comments": 0
     },
@@ -1750,6 +1786,158 @@
      "duration_s": 41,
      "views": 19,
      "likes": 0,
+     "comments": 0
+    }
+   ]
+  },
+  "oops-ahoy": {
+   "channel_id": "UC8cVSxYY60hWQCiqZS_zXyw",
+   "subscribers": 17,
+   "total_views": 13603,
+   "video_count": 16,
+   "videos": [
+    {
+     "id": "4VcuuVa5xAE",
+     "title": "Beat Her In A Fight, And You Can Marry Her",
+     "publishedAt": "2027-01-01T01:00:09Z",
+     "duration_s": 46,
+     "views": 1227,
+     "likes": 40,
+     "comments": 0
+    },
+    {
+     "id": "WKtdvXstcmU",
+     "title": "5,000 Roman Soldiers Vanished",
+     "publishedAt": "2026-12-31T19:00:24Z",
+     "duration_s": 48,
+     "views": 236,
+     "likes": 4,
+     "comments": 0
+    },
+    {
+     "id": "6Xhgnt8LJw0",
+     "title": "Cleopatra's Tomb Is Still Missing",
+     "publishedAt": "2026-12-31T01:00:14Z",
+     "duration_s": 46,
+     "views": 1360,
+     "likes": 51,
+     "comments": 0
+    },
+    {
+     "id": "iwsbrzeI3QY",
+     "title": "They Threw Three Men Out Of A Window. 30 Years Of War.",
+     "publishedAt": "2026-12-30T19:00:20Z",
+     "duration_s": 48,
+     "views": 329,
+     "likes": 6,
+     "comments": 0
+    },
+    {
+     "id": "-gbvDl-Wmgs",
+     "title": "He Built A Boat To Kill His Mother",
+     "publishedAt": "2026-12-30T01:00:21Z",
+     "duration_s": 47,
+     "views": 541,
+     "likes": 14,
+     "comments": 0
+    },
+    {
+     "id": "UCp0tUrtBQs",
+     "title": "47 Samurai Pretended To Be Losers For A Year",
+     "publishedAt": "2026-12-29T19:00:17Z",
+     "duration_s": 57,
+     "views": 1256,
+     "likes": 36,
+     "comments": 0
+    },
+    {
+     "id": "zpKqVEkrAPg",
+     "title": "The Oldest Murder Mystery In The World",
+     "publishedAt": "2026-12-29T01:00:24Z",
+     "duration_s": 50,
+     "views": 491,
+     "likes": 13,
+     "comments": 0
+    },
+    {
+     "id": "K0q8_elT8Ys",
+     "title": "The Oldest Haunted House Story",
+     "publishedAt": "2026-12-28T19:00:08Z",
+     "duration_s": 47,
+     "views": 1195,
+     "likes": 23,
+     "comments": 0
+    },
+    {
+     "id": "Sfc35n3u65M",
+     "title": "They Opened King Tut's Tomb. Then He Died.",
+     "publishedAt": "2026-12-28T01:00:16Z",
+     "duration_s": 37,
+     "views": 550,
+     "likes": 12,
+     "comments": 0
+    },
+    {
+     "id": "Oxp8Y0P0D4Y",
+     "title": "The Samurai Who Won A Duel With A Boat Oar",
+     "publishedAt": "2026-12-27T19:00:04Z",
+     "duration_s": 54,
+     "views": 1293,
+     "likes": 50,
+     "comments": 0
+    },
+    {
+     "id": "DzEp6GoPcUE",
+     "title": "The Monster That Hunted A Whole Country",
+     "publishedAt": "2026-12-27T01:00:20Z",
+     "duration_s": 50,
+     "views": 1243,
+     "likes": 14,
+     "comments": 0
+    },
+    {
+     "id": "pKqbK_aVGNY",
+     "title": "Someone Bought The Roman Empire At An Auction",
+     "publishedAt": "2026-12-26T19:00:33Z",
+     "duration_s": 46,
+     "views": 1270,
+     "likes": 21,
+     "comments": 0
+    },
+    {
+     "id": "-8CnQ9zVXHM",
+     "title": "The African Samurai Was Real",
+     "publishedAt": "2026-12-26T01:00:13Z",
+     "duration_s": 55,
+     "views": 201,
+     "likes": 7,
+     "comments": 0
+    },
+    {
+     "id": "U0tcOtl_mWY",
+     "title": "King Tut's Dagger Came From Outer Space",
+     "publishedAt": "2026-12-25T19:00:08Z",
+     "duration_s": 41,
+     "views": 1322,
+     "likes": 35,
+     "comments": 0
+    },
+    {
+     "id": "8fHiDdvVJxI",
+     "title": "Four Students Stole The King's Stone On Christmas",
+     "publishedAt": "2026-12-25T01:00:23Z",
+     "duration_s": 57,
+     "views": 997,
+     "likes": 32,
+     "comments": 0
+    },
+    {
+     "id": "Wbnmdp0KSgc",
+     "title": "The Mummy That Looks Like It's Screaming",
+     "publishedAt": "2026-12-24T18:40:28Z",
+     "duration_s": 50,
+     "views": 1397,
+     "likes": 18,
      "comments": 0
     }
    ]
