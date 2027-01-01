@@ -1,0 +1,16 @@
+{
+ "narrator/am_puck": {
+  "seconds": 6.7,
+  "pitch_hz": 124,
+  "pitch_range_st": 10.3,
+  "word_error": 0.125,
+  "heard": "And this town never opened your door after midnight.  Tonight something knocked, using my mom's voice."
+ },
+ "narrator/af_heart": {
+  "seconds": 7.0,
+  "pitch_hz": 210,
+  "pitch_range_st": 9.0,
+  "word_error": 0.0,
+  "heard": "In this town, never open your door after midnight.  Tonight, something knocked, using my mom's voice."
+ }
+}

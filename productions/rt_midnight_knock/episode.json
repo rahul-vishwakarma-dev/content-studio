@@ -1,0 +1,17 @@
+{
+  "id": "rt_midnight_knock",
+  "channel": "New \"In this town\" blocky channel (5 s look sample, not for posting)",
+  "title": "In This Town, Never Open Your Door After Midnight",
+  "lines": [
+    {"who": "narrator", "text": "In this town, never open your door after midnight."},
+    {"who": "narrator", "text": "Tonight, something knocked,"},
+    {"who": "narrator", "text": "using my mom's voice."}
+  ],
+  "voice": {
+    "engine": "kokoro",
+    "narrator": "af_heart",
+    "audition": {"narrator": ["am_puck", "af_heart"]},
+    "speed": {"narrator": 1.25}
+  },
+  "facts": [{"claim": "The town, its rule and the monster are an invented story", "source": "fiction"}]
+}
