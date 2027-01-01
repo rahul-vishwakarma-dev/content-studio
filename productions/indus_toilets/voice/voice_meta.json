@@ -1,0 +1,12 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 46.2,
+ "lufs": -16.7,
+ "words_per_s": 3.01,
+ "guessed_words": {},
+ "word_error": 0.029,
+ "heard": "Four and a half thousand years ago, some people already had a toilet at home. They lived in the Indus Valley in cities like Mohenjo-daro in what is now Pakistan. Some houses had a washing platform and a separate hole in the floor as a toilet. To flush it, you poured in a jar of water. The water ran through a clay pipe into a brick drain under the street. The drains even had openings so they could be checked and cleaned. When water was never far away, Mohenjo-daro had more than 700 wells. In another city, Lotal, a covered sewer took the waste outside the town wall. All this was buried for thousands of years. They didn't need a palace, just good bricks, a jar of water and a plan. Follow for more stories like this."
+}
