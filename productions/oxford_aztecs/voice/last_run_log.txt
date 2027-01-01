@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 105.3 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+voice ok: free am_fenrir, 52.2s, 144 words, 2.76 words/s, -16.7 LUFS
+guessed words (fix with voice.names): {}
+heard differently: 15%: Oxford University is older than the Aztec Empire. Sounds wrong, let's check the dates. There was already teaching at Oxford in 1096. In 1167, the King of England banned English students from the University of Paris. So more of them came to Oxford. By 1264, it had three colleges that students lived in. Now cross the ocean to Mexico, the Aztec capital was founded in 1325 in the middle of a lake. By then, Oxford had been teaching for more than 200 years. In 1428, the Aztecs joined forces with two other cities and took control. But in 1521, the Spanish and their local allies took the city. The empire had lasted less than a hundred years. In Oxford, it still has class on Monday. Follow for more stories like this.
