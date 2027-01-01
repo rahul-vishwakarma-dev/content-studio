@@ -1,0 +1,22 @@
+01   road     5.20s  156f  He's about to win the Olympic marathon. And his own team is giving him poison.
+02   road     2.97s   89f  His face is grey. His eyes are empty.
+03   road     2.83s   85f  And there are still seven miles to go.
+04   road     6.37s  191f  His name is Thomas Hicks. It's St. Louis, in nineteen oh four, and it's over ninety degrees.
+05   road     5.50s  165f  The road is inches deep in dust. And there's only one official place to get water.
+06   road     4.40s  132f  Hicks is desperate for a drink. His helpers only wet his mouth.
+07   road     4.90s  147f  Then they give him egg white, mixed with strychnine. Yes. Rat poison.
+08   road     4.97s  149f  Back then, tiny doses were used to keep people going. And it was legal.
+09   road     4.67s  140f  Then, terrible news. Another runner, Fred Lorz, has already finished.
+10   road     3.37s  101f  The crowd cheers. But there's a small problem.
+11   road     3.50s  105f  Lorz did about eleven miles of the race in a car.
+12   road     3.40s  102f  He says it was a joke. They throw him out.
+13   road     5.97s  179f  So Hicks is winning again. And his team gives him more poison. This time, with brandy.
+14   road     4.53s  136f  Now he's confused. He thinks the finish is still twenty miles away.
+15   road     1.10s   33f  It's one.
+16   road     5.27s  158f  At the end, his trainers hold him up, while his feet keep running in the air.
+17   road     2.20s   66f  The judges say: that counts.
+18   lab      4.03s  121f  Four doctors work on him for an hour, before he can leave.
+19   road     4.77s  143f  Olympic gold. In the slowest winning time in Olympic history.
+total 74.2s 2227 frames  (ESTIMATED: no voice yet)
+
+FAILED: 01 02 03 04 05 06 08 09 11 12 13 14 15 16 18 19
