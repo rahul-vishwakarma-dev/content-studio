@@ -1,0 +1,15 @@
+01   college  3.17s   95f  Oxford University is older than the Aztec Empire.
+02   lake_city 2.77s   83f  Sounds wrong? Let's check the dates.
+03   college  3.67s  110f  There was already teaching at Oxford in ten ninety six.
+04   college  8.03s  241f  In eleven sixty seven, the king of England banned English students from the University of Paris. So more of them came to Oxford.
+05   college  4.40s  132f  By twelve sixty four, it had three colleges that students lived in.
+06   lake_city 7.27s  218f  Now cross the ocean, to Mexico. The Aztec capital was founded in thirteen twenty five, in the middle of a lake.
+07   college  4.37s  131f  By then, Oxford had been teaching for more than two hundred years.
+08   lake_city 5.70s  171f  In fourteen twenty eight, the Aztecs joined forces with two other cities, and took control.
+09   lake_city 4.93s  148f  But in fifteen twenty one, the Spanish and their local allies took the city.
+10   lake_city 3.27s   98f  The empire had lasted less than a hundred years.
+11   college  3.17s   95f  And Oxford? It still has class on Monday.
+12   college  3.07s   92f  Follow for more stories like this.
+total 50.2s 1506 frames  (ESTIMATED: no voice yet)
+
+all shots ok
