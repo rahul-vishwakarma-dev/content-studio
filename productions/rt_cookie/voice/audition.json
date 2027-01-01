@@ -1,0 +1,44 @@
+{
+ "boy/am_puck": {
+  "seconds": 39.8,
+  "pitch_hz": 122,
+  "pitch_range_st": 9.8,
+  "word_error": 0.025,
+  "heard": "In this town, every midnight, you must feed the monster.  The baker leaves a hundred cakes. The mayor leaves a whole roast chicken.  And if your plate is empty, he knocks. Tonight our plate was empty.  Mom whispered, hide. Knock, knock, knock.  All I have is one cookie, so I open the door. He was huge, I said, sorry, it's all we have.  He looked at my cookie, then he broke it in half. And he gave me the bigger piece.  He was never hungry, he was lonely.  A hundred years of food, and nobody ever stayed to eat with him.  So now in this town, every midnight, the monster cooks for us. And he is a terrible cook."
+ },
+ "boy/am_liam": {
+  "seconds": 42.0,
+  "pitch_hz": 123,
+  "pitch_range_st": 16.8,
+  "word_error": 0.0,
+  "heard": "In this town, every midnight, you must feed the monster.  The baker leaves a hundred cakes.  The mayor leaves a whole roast chicken.  And if your plate is empty, he knocks.  Tonight, our plate was empty.  Mom whispered, hide.  Knock, knock, knock.  All I had was one cookie, so I opened the door.  He was huge, I said, sorry, it's all we have.  He looked at my cookie, then he broke it in half.  And he gave me the bigger piece.  He was never hungry, he was lonely.  A hundred years of food, and nobody ever stayed to eat with him.  So now in this town, every midnight, the monster cooks for us.  And he is a terrible cook."
+ },
+ "boy/am_michael": {
+  "seconds": 46.9,
+  "pitch_hz": 118,
+  "pitch_range_st": 15.4,
+  "word_error": 0.0,
+  "heard": "In this town, every midnight, you must feed the monster.  The baker leaves a hundred cakes.  The mayor leaves a whole roast chicken.  And if your plate is empty, he knocks.  Tonight, our plate was empty.  Mom whispered, hide.  Knock, knock, knock.  All I had was one cookie, so I opened the door.  He was huge.  I said, sorry, it's all we have.  He looked at my cookie, then he broke it in half.  And he gave me the bigger piece.  He was never hungry.  He was lonely.  A hundred years of food, and nobody ever stayed to eat with him.  So now, in this town, every midnight, the monster cooks for us.  And he is a terrible cook."
+ },
+ "boy/am_fenrir": {
+  "seconds": 39.6,
+  "pitch_hz": 142,
+  "pitch_range_st": 14.5,
+  "word_error": 0.017,
+  "heard": "In this town, every midnight, you must feed the monster.  Baker leaves a hundred cakes.  Mayor leaves a whole roast chicken.  And if your plate is empty, he knocks.  Tonight our plate was empty.  Mom whispered hide.  Knock, knock, knock.  All I had was one cookie, so I opened the door.  He was huge, I said sorry it's all we have.  He looked at my cookie, then he broke it in half.  And he gave me the bigger piece.  He was never hungry, he was lonely.  A hundred years of food, and nobody ever stayed to eat with him.  So now in this town, every midnight, the monster cooks for us.  And he is a terrible cook."
+ },
+ "boy/am_eric": {
+  "seconds": 40.8,
+  "pitch_hz": 159,
+  "pitch_range_st": 15.2,
+  "word_error": 0.0,
+  "heard": "In this town every midnight you must feed the monster.  The baker leaves a hundred cakes. The mayor leaves a whole roast chicken.  And if your plate is empty he knocks. Tonight our plate was empty.  Mom whispered hide. Knock, knock, knock.  All I had was one cookie so I opened the door. He was huge I said sorry it's all we have.  He looked at my cookie then he broke it in half. And he gave me the bigger piece.  He was never hungry he was lonely. A hundred years of food and nobody ever stayed to eat with him.  So now in this town every midnight the monster cooks for us. And he is a terrible cook."
+ },
+ "boy/am_echo": {
+  "seconds": 46.5,
+  "pitch_hz": 106,
+  "pitch_range_st": 18.2,
+  "word_error": 0.008,
+  "heard": "In this town every midnight, you must feed the monster.  The baker leaves a hundred cakes.  The mayor leaves a whole roast chicken.  And if your plate is empty, he knocks.  Tonight our plate was empty.  Mom whispered, hide.  Knock, knock, knocks.  All I had was one cookie, so I opened the door.  He was huge, I said, sorry, it's all we have.  He looked at my cookie, then he broke it in half.  And he gave me the bigger piece.  He was never hungry, he was lonely.  A hundred years of food, and nobody ever stayed to eat with him.  So now in this town every midnight, the monster cooks for us.  And he is a terrible cook."
+ }
+}
