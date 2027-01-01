@@ -1,0 +1,15 @@
+01   courtyard 4.67s  140f  Surgeons in India could build you a new nose, long before London could.
+02   courtyard 6.17s  185f  The Sushruta Samhita, an ancient medical book, describes how to do it with skin from the cheek.
+03   egypt_village 4.57s  137f  Why noses? Because cutting off a nose was a punishment for crime.
+04   egypt_village 8.17s  245f  In seventeen ninety two, Cowasjee was driving bullocks for the British army. He was captured, and lost his nose, and one hand.
+05   courtyard 4.03s  121f  So he went to a local surgeon, from a caste of potters.
+06   courtyard 3.57s  107f  First, the surgeon shaped a nose out of thin wax.
+07   courtyard 5.40s  162f  He used it as a pattern, and cut the same shape from the skin of the forehead.
+08   courtyard 3.13s   94f  Then he turned it down, into a new nose.
+09   lab      7.90s  237f  In seventeen ninety four, the story was in print. Twenty years later, a surgeon in London, Joseph Carpue, tried it too.
+10   lab      4.47s  134f  The first part took him about fifteen minutes. With no anesthetic.
+11   courtyard 5.47s  164f  We know Cowasjee's name, and we know Carpue's. The Indian surgeon's name is lost.
+12   courtyard 3.13s   94f  Follow for more stories like this.
+total 57.1s 1712 frames  (ESTIMATED: no voice yet)
+
+all shots ok
