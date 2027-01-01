@@ -1,0 +1,15 @@
+{
+ "result": "youtube-direct:CUb861QRKZE",
+ "url": "https://www.youtube.com/shorts/CUb861QRKZE",
+ "status": {
+  "uploadStatus": "uploaded",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-02T08:30:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ },
+ "publish_at": "2027-01-02T08:30:00Z",
+ "at": "2027-01-01T16:56:19+00:00"
+}
