@@ -1,0 +1,21 @@
+01   egypt_night 3.43s  103f  If her brother's men see her tonight, she's dead.
+02   egypt_night 2.50s   75f  So Cleopatra hides inside a sack.
+03   courtyard 5.53s  166f  She's twenty one. She was the queen of Egypt, until her brother pushed her out.
+04   rome_palace 3.77s  113f  Now he has the throne, and his guards are everywhere.
+05   rome_palace 5.53s  166f  But inside the palace is a guest. Julius Caesar, the most powerful man in Rome.
+06   egypt_night 4.13s  124f  If she can just talk to him, she might get it all back.
+07   ship     4.00s  120f  So she takes one friend, Apollodorus, and one small boat.
+08   egypt_night 3.33s  100f  It's getting dark when they land at the palace.
+09   egypt_night 5.43s  163f  She lies down in a bed sack. He ties it up, and lifts it onto his back.
+10   egypt_night 4.63s  139f  Then he walks straight past the guards, carrying a queen like laundry.
+11   egypt_night 2.20s   66f  One sneeze, and it's over.
+12   rome_palace 3.53s  106f  He finds Caesar's room. He puts down the sack.
+13   rome_palace 1.93s   58f  And out steps Cleopatra.
+14   rome_palace 4.03s  121f  The writer Plutarch says this trick is what won Caesar over.
+15   rome_palace 3.07s   92f  He orders her brother to share the throne.
+16   rome_street 4.50s  135f  Her brother doesn't like it. Soon, there's a war in the city.
+17   rome_street 3.53s  106f  Caesar wins. Her brother vanishes in the battle.
+18   egypt_village 4.23s  127f  And the girl from the sack is the queen of Egypt.
+total 63.9s 1918 frames  (ESTIMATED: no voice yet)
+
+all shots ok
