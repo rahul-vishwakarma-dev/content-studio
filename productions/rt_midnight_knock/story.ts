@@ -49,11 +49,11 @@ export const update = (w: World, F: number, cam: THREE.PerspectiveCamera, scene:
     h.root.position.set(0, 0, 4); h.set(t < 7 ? "worried" : "terror", t < 7 ? 0 : 0); h.head.rotation.x = -.05; const s = snap((t - 6) / 6); h.hips.position.y = .12 * s + .03 * Math.sin(F * 2.1); h.armL.rotation.set(-2.5 * s, 0, .38 * s); h.armR.rotation.set(-2.5 * s, 0, -.38 * s);
     L(.7, .7, [-4, 12, 16], [0, 4, 3], "#9fb4ff"); Pt(w.warm, 46, [-3.6, 5.4, 7]); Pt(w.cold, 60, [3.6, 3.2, 1.8]); p = mix([.7, 5.0, 9.6], [.35, 5.0, 8.3], q); l = [0, 4.75, 4]; fov = 48; roll = -.03;
   } else {                                    // the door swings open: it bends down to look in
-    const o = snap(t / 9); w.door.rotation.y = -1.75 * o; h.root.position.set(1.15 + .25 * o, 0, 6.6 + .9 * o); h.root.rotation.y = Math.PI - .12; h.armL.rotation.z = -.4; h.armR.rotation.z = .4; h.hips.rotation.x = -.14; h.hips.position.y = .04 * Math.sin(F * 2.3);
+    const o = snap(t / 9); w.door.rotation.y = -1.75 * o; h.root.visible = false;   // seen through her eyes
     m.root.visible = true; m.root.scale.setScalar(.82); const d = ease((t - 1) / 11), up = ease((t - 9) / 12), b = .98 - .24 * up; m.root.position.set(-.1, 0, -9.5 + 6.3 * d); m.root.rotation.y = 0;   // ducks under the frame, then rises inside
     m.body.rotation.x = b; m.head.rotation.set(-b + .12, 0, .32 * ease((t - 12) / 12)); m.armL.rotation.set(-1.3 - b, 0, -.3 * up); m.armR.rotation.set(-1.3 - b, 0, .3 * up); m.foreL.rotation.set(1.15, 0, 0); m.foreR.rotation.set(1.15, 0, 0);
-    L(.42, .55, [3, 14, 16], [0, 3, 0], "#8fa6ff"); Pt(w.warm, 26, [-5.2, 5, 4]); Pt(w.cold, 85, [0, 7.4, -1.2]); S(190, [-3.2, 4.5, 11], [0, 6, 2], "#ffdcb0", .5);
-    const sh = t < 9 ? .14 * (t % 2 ? -1 : 1) * (1 - t / 9) : 0; p = mix([-.9, 3.9, 17], [-.6, 4.1, 15], ease(q)); l = [sh, 4.9 + sh, 1]; fov = 50; roll = -.05;
+    L(.5, .5, [3, 14, 16], [0, 3, 0], "#8fa6ff"); Pt(w.warm, 26, [-5.2, 5, 4]); Pt(w.cold, 85, [0, 7.4, -1.2]); S(48, [-2.6, 3.4, 10], [0, 6, 2], "#ffdcb0", .5);
+    const sh = t < 9 ? .14 * (t % 2 ? -1 : 1) * (1 - t / 9) : 0; p = mix([-.5, 4.3, 13.2], [-.2, 4.5, 11], ease(q)); l = [sh, 5 + .7 * ease(q) + sh, 1]; fov = 50; roll = -.05;
   }
   w.gap.visible = shot !== "monster"; 
   cam.position.set(...p); cam.up.set(0, 1, 0); cam.fov = fov; cam.near = .1; cam.far = 900; cam.lookAt(...l); cam.rotateZ(roll); cam.updateProjectionMatrix(); w.root.updateMatrixWorld(true);
