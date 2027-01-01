@@ -1,0 +1,12 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 66.7,
+ "lufs": -16.7,
+ "words_per_s": 3.09,
+ "guessed_words": {},
+ "word_error": 0.049,
+ "heard": "government wants her dead, so she walks into its office. She didn't bring an army, she brought 17 women and children. One word from this man and none of them leave. Because she's a pirate and not a small one. It's China in 1810, she has hundreds of ships and tens of thousands of pirates. Her husband ran the fleet, then he died in a storm and she took over. The navy tried to stop her, in one year it lost 63 ships. So the governor offered a deal, give up and you can live. But the pirates wanted to keep some of their ships, he said no, the talks were over. That's why she's standing here now, doing the talking herself. He could have her arrested right there. But he listens and he agrees. Three days later more than 17,000 pirates give up their weapons. Not all of them are lucky, the worst are executed. But she walks free, her partner even gets a job in the navy with his own ships. And then she opens a gambling house. She lived to about 68 in peace and with plenty of money. The navy never beat her, she just retired."
+}
