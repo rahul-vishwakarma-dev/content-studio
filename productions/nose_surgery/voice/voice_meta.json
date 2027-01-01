@@ -1,0 +1,12 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 56.4,
+ "lufs": -16.7,
+ "words_per_s": 2.92,
+ "guessed_words": {},
+ "word_error": 0.073,
+ "heard": "Surgeons in India could build you a new nose, long before London could. The Sushruta Samhita, an ancient medical book, describes how to do it with skin from the cheek. Why noses? Because cutting off a nose was a punishment for crime. In 1792, Kawsji was driving bullocks for the British army. He was captured and lost his nose and one hand. So he went to a local surgeon from a cast of potters. First, the surgeon shaped a nose out of thin wax. He used it as a pattern and cut the same shape from the skin of the forehead. Then he turned it down into a new nose. In 1794, the story was in print. Twenty years later, a surgeon in London, Joseph Carpew, tried it too. The first part took him about 15 minutes, with no anesthetic. We know Kawsji's name and we know Carpew's. The Indian surgeon's name is lost. Follow for more stories like this."
+}
