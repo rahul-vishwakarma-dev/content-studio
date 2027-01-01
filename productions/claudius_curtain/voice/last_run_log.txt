@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 44.6 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+voice ok: free am_fenrir, 63.4s, 191 words, 3.01 words/s, -16.7 LUFS
+guessed words (fix with voice.names): {}
+heard differently: 2%: They've just killed the Emperor and his uncle is hiding behind a curtain. Soldiers are running through the palace. He's sure that he's next. His name is Claudius, it's Rome in AD 41. And all his life, his family has been ashamed of him. He limps, he stutters, he's often ill. His own mother called him a man that nature started and never finished. So they kept him out of sight and that may be why he's still alive. Then a soldier sees something behind the curtain. He pulls it back and there's Claudius. Claudius waits for the sword. But the soldier looks at him and calls him, Emperor. The guards carry him off to their camp. Meanwhile, the Senate is talking about having no emperors at all. So Claudius makes the guards an offer, stand by me and I'll pay you well. They say yes and the Senate has to accept it. Now the man, they were ashamed of rules. The Roman empire. Two years later, his army lands in Britain and adds it to the empire. He ruled for 13 years and it all started behind this curtain.
