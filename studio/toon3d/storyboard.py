@@ -4,7 +4,7 @@
 #
 # Sets: egypt_village, meso_city, meso_stall, rome_street, rome_fullery, rome_palace, museum, lab, dig, courtyard,
 #       greek_street (rome_street with white walls), egypt_night, meso_tablet (scribe desk in the city),
-#       from sets/places.py: road, paris, parlor, ship, hall_cn, arena (flooded), arena_dry, college, lake_city, indus.
+#       from sets/places.py: road, paris, parlor, ship (Chinese junk), ship_med (ancient Mediterranean ship), hall_cn, arena (flooded), arena_dry, college, lake_city, indus.
 # Shot spec keys (all optional):
 #   cast:  [{id, who, at:[x,y], rz, pose, hands:[L,R], expr, mouth, gaze:[x,y], walk:[x,y], scale, hold, spec:{...},
 #            robe:"#hex", tunic:"#hex", toga, emperor, skin:"#hex", hair:"#hex", lines:[t0,t1]}]
@@ -14,7 +14,7 @@
 #                 drink, sit, run, carry (a sack on the shoulder), faint (leaning back). helm: true = Roman soldier's helmet. mouth "talk" lip-flaps. hold = cup, bread, coin, scroll, tablet, jar, flask, stylus, bowl.
 #   props: [{kind, at:[x,y,z], s, rz, color}]  kinds: jar amphora basket grain_bag scroll tablet ingot column palm rock
 #          flask tray table tub coin bread cup cat stele crown gear_box sign
-#          car curtain sack boat galley tower money; any prop may have move:[x,y,z] (where it ends up at the end of the shot)
+#          car curtain sack boat galley tower money coins (a heap of gold); any prop may have move:[x,y,z] (where it ends up at the end of the shot)
 #   exhibit: {kind, s, color}   (museum: an object on the case)
 #   cam:   {from:[..], to:[..], end:[..] (dolly end), lens, fstop, ink}  or  {on:"<cast id>|all", shot:wide|medium|close,
 #          side:deg, push:bool, lens}; follow:true keeps the camera beside a walking/running character
@@ -102,6 +102,13 @@ def main(here):
         if kind == 'galley': return places.galley(name, loc, s, rz, color or 'red')
         if kind == 'curtain': return places.curtain(name, loc, 1.0, 1.3 * s)
         if kind == 'tower': return places.tower(name, loc, 2.0 * s)
+        if kind == 'coins':
+            rnd = random.Random(4)
+            for k in range(34):
+                a, q = rnd.uniform(0, 6.28), rnd.uniform(0, 1) ** 0.7
+                o = cyl(f'{name}_{k}', 0.085 * s, 0.03 * s, (loc[0] + 0.3 * s * q * math.cos(a), loc[1] + 0.22 * s * q * math.sin(a), loc[2] + 0.02 * s + 0.26 * s * (1 - q) * rnd.uniform(0.5, 1)),
+                        hexm('gold', color or '#e8b84a', 0.85), parent, n=20, rot=(rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), 0)); hull(o, 0.005)
+            return o
         if kind == 'sack': return places.sack(name, loc, s, parent)
         if kind == 'money':
             for k in range(6):
@@ -149,6 +156,7 @@ def main(here):
             egypt.basket('dig_basket', (1.4, -0.7, 0.0), 1.0); egypt.hills(40.0)
             for o in bpy.data.objects:
                 if o.name == 'peak': o.hide_render = True   # looks like a pyramid: wrong outside Egypt
+        elif SET == 'ship_med': places.ship(False)
         elif SET in ('arena', 'arena_dry'): places.arena(SET == 'arena')
         elif SET in ('road', 'paris', 'parlor', 'ship', 'hall_cn', 'college', 'lake_city', 'indus'): getattr(places, SET)()
         elif SET == 'courtyard':
@@ -185,7 +193,9 @@ def main(here):
                 if c.get('skin'):
                     h = c['skin']; sp.update(skin=h, glove=h, face=dict(base['face'], skin=tuple(int(h[k:k + 2], 16) for k in (1, 3, 5))))
                 if c.get('hair'): sp.update(hat_main=c['hair'])
+                if c.get('robe'): sp.update(linen=c['robe'])      # the skirt under the robe must not show through
                 sp.update(c.get('spec', {}))
+                sp['face'] = {k: tuple(v) if isinstance(v, list) else v for k, v in {**base['face'], **sp['face']}.items()}   # JSON has no tuples
                 R = hybrid.character(cid, loc, math.radians(rz), sp)
                 if c.get('robe'): meso.robe(R, c['robe'], fringe=c.get('fringe', True))
             if c.get('scale'): R['root'].scale = (c['scale'],) * 3
@@ -193,10 +203,10 @@ def main(here):
                 R['held'] = prop(c['hold'], (0, -0.05, -0.08), 0.8, parent=R['J']['wrist.R'], name=f'{cid}_held')
             if c.get('helm'):
                 hd = R['J']['head']; g = hexm('helm', '#d9a93f', 0.82)
-                h = ball(f'{cid}_helm', 0.315, (0, 0.02, 0.33), g, hd, scale=(1, 1, 0.8)); hull(h, 0.01)
-                b = cyl(f'{cid}_brim', 0.33, 0.04, (0, 0.02, 0.33), g, hd, n=32); hull(b, 0.006)
+                h = ball(f'{cid}_helm', 0.315, (0, 0.04, 0.45), g, hd, scale=(1.04, 1.04, 0.72)); hull(h, 0.01)
+                b = cyl(f'{cid}_brim', 0.335, 0.045, (0, 0.04, 0.46), g, hd, n=32); hull(b, 0.006)
                 for k in range(9):
-                    a = math.radians(-70 + k * 17.5); f = box(f'{cid}_crest{k}', (0.06, 0.1, 0.14), (0, 0.02 + 0.3 * math.sin(a), 0.36 + 0.28 * math.cos(a)), hexm('crest', '#c8402f'), hd, rot=(-a, 0, 0), bev=0.02); hull(f, 0.006)
+                    a = math.radians(-70 + k * 17.5); f = box(f'{cid}_crest{k}', (0.06, 0.1, 0.14), (0, 0.04 + 0.31 * math.sin(a), 0.46 + 0.27 * math.cos(a)), hexm('crest', '#c8402f'), hd, rot=(-a, 0, 0), bev=0.02); hull(f, 0.006)
             if pz_carry(c): prop('sack', (-0.1, 0.16, 0.3), 0.72, parent=R['J']['spine'], name=f'{cid}_sack')
             if c.get('crown'): prop('crown', (0, 0, 0.42), 1.4, parent=R['J']['head'], name=f'{cid}_crown')
             R['spec'] = c; R['home'] = Vector(loc)
