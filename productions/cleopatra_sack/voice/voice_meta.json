@@ -1,0 +1,12 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 59.9,
+ "lufs": -16.7,
+ "words_per_s": 3.09,
+ "guessed_words": {},
+ "word_error": 0.06,
+ "heard": "her brother's men see her tonight she's dead. So Cleopatra hides inside a sack. She's 21, she was the Queen of Egypt until her brother pushed her out. Now he has the throne and his guards are everywhere. But inside the palace is a guest, Julius Caesar the most powerful man in Rome. If she can just talk to him she might get it all back. So she takes one friend, a polydorus and one small boat. It's getting dark when they land at the palace. She lies down in a bed sack, he ties it up and lifts it onto his back. Then he walks straight past the guards carrying a queen like laundry. One sneeze and it's over. He finds Caesar's room, he puts down the sack. It outsteps Cleopatra. The writer Plutarch says this trick is what one sees her over. He orders her brother to share the throne. Her brother doesn't like it, soon there's a war in the city. Caesar wins, her brother vanishes in the battle. And the girl from the sack is the Queen of Egypt."
+}
