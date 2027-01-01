@@ -5,8 +5,6 @@ on:
   workflow_dispatch:
     inputs:
       backfill: { description: "Also save every past day from the git history", type: boolean, default: false }
-      deep: { description: "Also scan every video in depth (state/yt_deep.json)", type: boolean, default: false }
-      niche: { description: "Also list top Shorts of others in our niches (state/yt_niche.json)", type: boolean, default: false }
 jobs:
   pull:
     concurrency: { group: state-writer, cancel-in-progress: false }
@@ -49,28 +47,9 @@ jobs:
           KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
           KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
           OA_YT_REFRESH_TOKEN: ${{ secrets.OA_YT_REFRESH_TOKEN }}
-      - name: Deep scan of every video
-        if: inputs.deep
-        continue-on-error: true
-        run: python tools/yt_deep.py
-        env:
-          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
-          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
-          BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
-          KK_YT_STATS_REFRESH_TOKEN: ${{ secrets.KK_YT_STATS_REFRESH_TOKEN }}
-          KS_YT_STATS_REFRESH_TOKEN: ${{ secrets.KS_YT_STATS_REFRESH_TOKEN }}
-          OA_YT_REFRESH_TOKEN: ${{ secrets.OA_YT_REFRESH_TOKEN }}
-      - name: Top Shorts in our niches
-        if: inputs.niche
-        continue-on-error: true
-        run: python tools/yt_niche.py
-        env:
-          BHT_YT_CLIENT_ID: ${{ secrets.BHT_YT_CLIENT_ID }}
-          BHT_YT_CLIENT_SECRET: ${{ secrets.BHT_YT_CLIENT_SECRET }}
-          BHT_YT_REFRESH_TOKEN: ${{ secrets.BHT_YT_REFRESH_TOKEN }}
       - name: Commit snapshot
         run: |
-          mkdir /tmp/snap; cp state/insights.json state/ks_insights.json state/yt_insights.json state/yt_deep.json state/yt_niche.json /tmp/snap/ 2>/dev/null || true
+          mkdir /tmp/snap; cp state/insights.json state/ks_insights.json state/yt_insights.json /tmp/snap/ 2>/dev/null || true
           git config user.name "content-studio-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main

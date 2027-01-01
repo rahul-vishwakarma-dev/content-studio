@@ -28,7 +28,6 @@ The workflow **Insights · all channels** runs once a day, after midnight IST (G
 | YouTube, all three channels | views, likes: Upload-Post (`tools/yt_stats.py`), Zernio, Buffer. Watch time, retention, traffic, audience: Google (`tools/yt_studio.py`) | yes, 2-3 days late |
 
 - YouTube itself publishes watch time 2-3 days late, so new videos have none at first. Over 100% watched means replays. A run without a number never erases a known one (`keep_known` trigger).
-- Deep scan: run the workflow by hand with **deep** ticked. `tools/yt_deep.py` writes each video's views per day, traffic source, country and subscribed share to `state/yt_deep.json`.
 - Missed days: run the workflow by hand with **backfill** ticked. It replays every snapshot in the git history; running it twice is harmless.
 - New channel: add it to `channels` in the database and to `CHANNELS` in `tools/yt_stats.py` and `tools/yt_studio.py`.
 - Table changes are in `docs/sql/`; apply them before merging code that needs them.
