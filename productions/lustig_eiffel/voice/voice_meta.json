@@ -1,0 +1,14 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 78.0,
+ "lufs": -16.7,
+ "words_per_s": 2.97,
+ "guessed_words": {
+  "Eiffel": "ˈIfᵊl"
+ },
+ "word_error": 0.026,
+ "heard": "This man is about to sell the Eiffel Tower, he doesn't own it. If one person checks his story, he's going to prison. So he makes sure that his papers look perfect, with the seal of the French government. His name is Victor Lustig, it's Paris in the 1920s, and he's a con man. He invites the top scrap metal dealers to one of the grandest hotels in the city. And he tells them a secret, the city is taking the tower down and selling the iron. 7000 tons of it. It's not such a crazy story, the tower was only meant to stand for 20 years. One dealer really wants it, his name is Andre Poisson. What he doesn't know is that the other buyers are working for Lustig. They bid against him, the price goes up, and Poisson pays. Lustig takes the money and runs to Austria. He reads the newspapers every day, waiting for the story to come out. Nothing not one word. Poisson has worked it out, but he's so embarrassed he never presses charges. So what does Lustig do, he goes back to Paris. And tries to sell the Eiffel Tower, again. This time it goes wrong and he ends up in America, and in the end, in prison. When he died, his death certificate had a line for his job, it said salesman."
+}
