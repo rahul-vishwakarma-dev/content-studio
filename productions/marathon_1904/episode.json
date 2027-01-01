@@ -19,7 +19,7 @@
       "who": "visitor",
       "at": [
        -2.0,
-       -0.3
+       -0.1
       ],
       "rz": 0,
       "pose": "run",
@@ -48,7 +48,7 @@
       },
       "walk": [
        2.0,
-       -0.3
+       -0.1
       ],
       "mouth": "E"
      },
@@ -56,17 +56,18 @@
       "id": "a",
       "who": "eu_man",
       "at": [
-       -2.75,
-       -0.1
+       -2.4,
+       -0.68
       ],
       "rz": 0,
       "pose": "run",
       "expr": "confident",
       "hold": "cup",
       "walk": [
-       1.25,
-       -0.1
-      ]
+       1.6,
+       -0.68
+      ],
+      "mouth": "grin"
      }
     ],
     "light": {
@@ -76,9 +77,10 @@
     "cam": {
      "on": "h",
      "shot": "medium",
-     "side": 0,
+     "side": 50,
      "push": true,
-     "follow": true
+     "follow": true,
+     "lens": 25
     }
    }
   ],
@@ -256,7 +258,7 @@
     "cam": {
      "on": "h",
      "shot": "medium",
-     "side": 20,
+     "side": 42,
      "push": true,
      "follow": true
     }
@@ -487,7 +489,7 @@
     "cam": {
      "on": "h",
      "shot": "medium",
-     "side": -15,
+     "side": 60,
      "push": true,
      "follow": true
     }
@@ -1206,18 +1208,7 @@
      "shot": "medium",
      "side": 0,
      "push": true
-    },
-    "props": [
-     {
-      "kind": "crown",
-      "at": [
-       0.55,
-       -0.45,
-       0.0
-      ],
-      "s": 1.1
-     }
-    ]
+    }
    }
   ]
  ],
