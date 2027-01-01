@@ -1,0 +1,22 @@
+01   rome_palace 4.87s  146f  They've just killed the emperor. And his uncle is hiding behind a curtain.
+02   rome_palace 2.73s   82f  Soldiers are running through the palace.
+03   rome_palace 2.03s   61f  He's sure that he's next.
+04   rome_palace 3.77s  113f  His name is Claudius. It's Rome, in AD forty one.
+05   courtyard 3.77s  113f  And all his life, his family has been ashamed of him.
+06   courtyard 3.20s   96f  He limps. He stutters. He's often ill.
+07   courtyard 4.73s  142f  His own mother called him a man that nature started, and never finished.
+08   courtyard 4.90s  147f  So they kept him out of sight. And that may be why he's still alive.
+09   rome_palace 3.27s   98f  Then a soldier sees something behind the curtain.
+10   rome_palace 3.00s   90f  He pulls it back. And there's Claudius.
+11   rome_palace 2.17s   65f  Claudius waits for the sword.
+12   rome_palace 3.80s  114f  But the soldier looks at him, and calls him: Emperor.
+13   rome_street 2.87s   86f  The guards carry him off to their camp.
+14   rome_palace 4.23s  127f  Meanwhile, the Senate is talking about having no emperors at all.
+15   rome_street 5.23s  157f  So Claudius makes the guards an offer. Stand by me, and I'll pay you well.
+16   rome_street 3.57s  107f  They say yes. And the Senate has to accept it.
+17   rome_palace 3.83s  115f  Now the man they were ashamed of rules the Roman Empire.
+18   ship     4.83s  145f  Two years later, his army lands in Britain, and adds it to the empire.
+19   rome_palace 5.23s  157f  He ruled for thirteen years. And it all started behind this curtain.
+total 66.3s 1990 frames  (ESTIMATED: no voice yet)
+
+all shots ok
