@@ -24,6 +24,8 @@
       "rz": 0,
       "pose": "POINT",
       "expr": "confident",
+      "robe": "#e39a3b",
+      "fringe": false,
       "mouth": "smirk"
      }
     ],
@@ -51,6 +53,8 @@
       "rz": 0,
       "pose": "HOLD",
       "expr": "confident",
+      "robe": "#e39a3b",
+      "fringe": false,
       "hold": "scroll",
       "mouth": "talk"
      }
@@ -65,7 +69,7 @@
   ],
   [
    "03",
-   "egypt_village",
+   "indus",
    "Why noses? Because cutting off a nose was a punishment for crime.",
    {
     "cast": [
@@ -79,6 +83,8 @@
       "rz": 0,
       "pose": "CHEEKS",
       "expr": "surprised",
+      "robe": "#e39a3b",
+      "fringe": false,
       "mouth": "O"
      }
     ],
@@ -92,7 +98,7 @@
   ],
   [
    "04",
-   "egypt_village",
+   "indus",
    "In seventeen ninety two, Cowasjee was driving bullocks for the British army. He was captured, and lost his nose, and one hand.",
    {
     "cast": [
@@ -163,6 +169,8 @@
       "rz": -25,
       "pose": "ARMS_OUT",
       "expr": "happy",
+      "robe": "#efe3c8",
+      "fringe": false,
       "mouth": "talk"
      }
     ],
@@ -200,7 +208,9 @@
       ],
       "rz": 0,
       "pose": "HOLD",
-      "expr": "confident"
+      "expr": "confident",
+      "robe": "#efe3c8",
+      "fringe": false
      }
     ],
     "cam": {
@@ -237,7 +247,9 @@
       ],
       "rz": 0,
       "pose": "work",
-      "expr": "confident"
+      "expr": "confident",
+      "robe": "#efe3c8",
+      "fringe": false
      }
     ],
     "cam": {
@@ -364,7 +376,9 @@
       ],
       "rz": 0,
       "pose": "IDLE",
-      "expr": "neutral"
+      "expr": "neutral",
+      "robe": "#efe3c8",
+      "fringe": false
      }
     ],
     "cam": {
@@ -403,6 +417,8 @@
       "rz": 0,
       "pose": "WAVE",
       "expr": "happy",
+      "robe": "#e39a3b",
+      "fringe": false,
       "mouth": "grin"
      }
     ],

@@ -225,6 +225,8 @@
       "rz": 0,
       "pose": "ARMS_OUT",
       "expr": "confident",
+      "robe": "#e39a3b",
+      "fringe": false,
       "mouth": "talk"
      }
     ],
@@ -252,6 +254,8 @@
       "rz": 0,
       "pose": "POINT",
       "expr": "happy",
+      "robe": "#e39a3b",
+      "fringe": false,
       "mouth": "talk"
      }
     ],
@@ -278,7 +282,9 @@
       ],
       "rz": 15,
       "pose": "SHRUG",
-      "expr": "confused"
+      "expr": "confused",
+      "robe": "#e39a3b",
+      "fringe": false
      },
      {
       "id": "c",
@@ -308,7 +314,7 @@
     "cast": [
      {
       "id": "f",
-      "who": "eu_man",
+      "who": "eu_council",
       "at": [
        0,
        0
@@ -408,6 +414,8 @@
       "rz": 0,
       "pose": "WAVE",
       "expr": "happy",
+      "robe": "#e39a3b",
+      "fringe": false,
       "mouth": "grin"
      }
     ],
