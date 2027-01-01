@@ -102,7 +102,7 @@ export class Char {
     if (L.style === "bun") { ball(H, .52, hm, 0, 2.05, -.35); h(1.7, .28, .3, 0, 1.5, .72); }
     if (L.style === "long") { h(1.84, 2.1, .5, 0, .5, -.72); for (const s of [-1, 1]) h(.26, 1.7, .8, s * .9, .62, -.3); h(.9, .46, .32, -.4, 1.42, .74, .22); h(.86, .4, .32, .42, 1.45, .74, -.2); }
     const hc = L.hatC ?? "#2b62d9";
-    if (L.hat === "cap") { box(H, 1.86, .6, 1.8, hc, 0, 1.72, -.06, .26); box(H, 1.3, .13, .85, new THREE.Color(hc).multiplyScalar(.8).getStyle(), 0, 1.5, -1.25, .06).rotation.x = .12; ball(H, .1, "#ffffff", 0, 2.05, -.06); box(H, .9, .2, .1, "#ffd83a", 0, 1.56, .84, .04); }
+    if (L.hat === "cap") { box(H, 1.86, .6, 1.8, hc, 0, 1.72, -.06, .26); box(H, 1.3, .13, .55, new THREE.Color(hc).multiplyScalar(.8).getStyle(), 0, 1.56, -1.12, .06).rotation.x = -.1; ball(H, .1, "#ffffff", 0, 2.05, -.06); box(H, .9, .2, .1, "#ffd83a", 0, 1.56, .84, .04); }
     if (L.hat === "beanie") { box(H, 1.86, .75, 1.8, hc, 0, 1.72, -.02, .3); box(H, 1.92, .3, 1.86, new THREE.Color(hc).multiplyScalar(.75).getStyle(), 0, 1.42, -.02, .1); ball(H, .3, "#ffffff", 0, 2.25, 0); }
     if (L.hat === "chef") { cyl(H, .82, .78, .7, "#ffffff", 0, 1.95, 0); for (let i = 0; i < 6; i++) ball(H, .5, "#ffffff", Math.cos(i * 1.05) * .5, 2.5, Math.sin(i * 1.05) * .5); ball(H, .62, "#ffffff", 0, 2.7, 0); }
     if (L.hat === "top") { cyl(H, 1.25, 1.25, .12, "#241d33", 0, 1.7, 0); cyl(H, .88, .8, 1.5, "#241d33", 0, 2.45, 0); cyl(H, .84, .83, .3, "#e8352c", 0, 1.95, 0); }

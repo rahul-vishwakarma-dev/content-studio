@@ -15,11 +15,11 @@ import { update, redFlash, LINES, WIDTH, HEIGHT } from "./story";
 const seeded = <T,>(f: () => T): T => { const old = Math.random; let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; try { return f(); } finally { Math.random = old; } };
 const Inner: React.FC = () => {
   const F = useCurrentFrame(), { camera, scene, gl } = useThree();
-  const w = useMemo(() => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.2; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; return new World(); }, [gl]);
+  const w = useMemo(() => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; return new World(); }, [gl]);
   const fx = useMemo(() => seeded(() => {   // soft contact shadows and a light glow around lamps and candles
     const size = gl.getDrawingBufferSize(new THREE.Vector2()), c = new EffectComposer(gl, new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4 })); c.setPixelRatio(1); c.setSize(size.x, size.y); c.addPass(new RenderPass(scene, camera));
     const ao = new GTAOPass(scene, camera, size.x, size.y); ao.updateGtaoMaterial({ radius: .9, distanceExponent: 1.4, thickness: 1, scale: 1.15, samples: 12 }); ao.blendIntensity = .85; c.addPass(ao);
-    c.addPass(new UnrealBloomPass(size.clone(), .22, .5, 1)); c.addPass(new OutputPass()); return c; }), [gl, scene, camera]);
+    c.addPass(new UnrealBloomPass(size.clone(), .13, .45, 1)); c.addPass(new OutputPass()); return c; }), [gl, scene, camera]);
   update(w, F, camera as THREE.PerspectiveCamera, scene);
   useFrame(() => fx.render(), 1);
   return <primitive object={w.root} dispose={null} />;
