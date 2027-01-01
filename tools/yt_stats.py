@@ -14,6 +14,7 @@ CHANNELS = {
     "big-head-tales": ("UCNGVk6ECF4cTVN47_NAYmCw", "bigheadtales"),
     "katha-kosh": ("UCJwexYUro-u_mJOxN5OLxcw", "default"),
     "kabhi-socha": ("UCwVPnnUMcs6--SWZMs6dfMA", None),
+    "oops-ahoy": ("UC8cVSxYY60hWQCiqZS_zXyw", None),
 }
 
 
