@@ -235,11 +235,11 @@
       "id": "z",
       "who": "eg_worker",
       "at": [
-       -0.55,
+       -0.35,
        0
       ],
       "rz": 0,
-      "pose": "ARMS_OUT",
+      "pose": "POINT",
       "expr": "happy",
       "spec": {
        "linen": "#f3ecdc",
@@ -420,24 +420,42 @@
    "lake_city",
    "The empire had lasted less than a hundred years.",
    {
-    "cast": [],
+    "cast": [
+     {
+      "id": "z",
+      "who": "eg_worker",
+      "at": [
+       -0.3,
+       0
+      ],
+      "rz": 0,
+      "pose": "SLUMP",
+      "expr": "confused",
+      "spec": {
+       "linen": "#f3ecdc",
+       "belt": "#2f8f8a",
+       "collar": "#2f8f8a",
+       "collar_b": "#c8402f"
+      }
+     }
+    ],
     "cam": {
      "from": [
       0,
       -4.2,
-      2.0
+      1.8
      ],
      "to": [
       0,
-      10,
-      2.6
+      0,
+      1.5
      ],
      "end": [
       0,
-      -3.2,
-      1.9
+      -3.4,
+      1.7
      ],
-     "lens": 30
+     "lens": 28
     }
    }
   ],
