@@ -1,0 +1,12 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 50.7,
+ "lufs": -16.7,
+ "words_per_s": 2.86,
+ "guessed_words": {},
+ "word_error": 0.062,
+ "heard": "The Colosseum once hosted sea battles with real water. It opened around AD 80 under Emperor Titus. The poet Marshall wrote about the sea battle there. How did they do it? No ancient writer explains it. But some other Roman arenas had pools in the floor filled through channels. The water was probably shallow, just enough to float the ships. And some historians doubt that the ships could really move around. The idea was older. In 46 B.C., Julius Caesar had a battle like this with 2,000 fighters and 4,000 rowers. They were prisoners of war, for them it wasn't a show. So why did the Colosseum stop? Because rooms and tunnels were built under the arena floor. You can still see them there today, and you can't flood a floor that's full of rooms. Follow for more stories like this."
+}
