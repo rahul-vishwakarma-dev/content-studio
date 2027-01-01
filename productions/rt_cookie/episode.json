@@ -1,0 +1,29 @@
+{
+  "id": "rt_cookie",
+  "channel": "New \"In this town\" blocky channel (full story sample, not for posting)",
+  "title": "In This Town, You Must Feed The Monster Every Midnight",
+  "lines": [
+    {"who": "boy", "text": "In this town, every midnight, you must feed the monster."},
+    {"who": "boy", "text": "The baker leaves a hundred cakes."},
+    {"who": "boy", "text": "The mayor leaves a whole roast chicken."},
+    {"who": "boy", "text": "And if your plate is empty, he knocks."},
+    {"who": "boy", "text": "Tonight, our plate was empty."},
+    {"who": "boy", "text": "Mom whispered, hide!"},
+    {"who": "boy", "text": "Knock. Knock. Knock."},
+    {"who": "boy", "text": "All I had was one cookie. So I opened the door."},
+    {"who": "boy", "text": "He was huge! I said, sorry, it's all we have."},
+    {"who": "boy", "text": "He looked at my cookie. Then he broke it in half."},
+    {"who": "boy", "text": "And he gave me the bigger piece."},
+    {"who": "boy", "text": "He was never hungry. He was lonely."},
+    {"who": "boy", "text": "A hundred years of food, and nobody ever stayed to eat with him."},
+    {"who": "boy", "text": "So now, in this town, every midnight, the monster cooks for us!"},
+    {"who": "boy", "text": "And he is a terrible cook."}
+  ],
+  "voice": {
+    "engine": "kokoro",
+    "boy": "am_puck",
+    "audition": {"boy": ["am_puck", "am_liam", "am_michael", "am_fenrir", "am_eric", "am_echo"]},
+    "speed": {"boy": 1.15}
+  },
+  "facts": [{"claim": "The town, its rule, the boy and the monster are an invented story", "source": "fiction"}]
+}
