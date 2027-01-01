@@ -1,0 +1,12 @@
+{
+ "engine": "kokoro",
+ "model": "Kokoro-82M",
+ "voice_id": "am_fenrir",
+ "speed": 1.0,
+ "seconds": 56.6,
+ "lufs": -16.7,
+ "words_per_s": 2.74,
+ "guessed_words": {},
+ "word_error": 0.097,
+ "heard": "For thousands of years, people did Maths without a zero. The Babylonians were great at numbers, but for over a thousand years they had no sign for an empty place. So 216 and 2106 could look exactly the same. You had to guess which one it was. Around 400 BC they started to mark the gap with two small wedges, but that was only a space, not a number. Then in India in the 7th century, Brahmagupta treated zero as a real number. He wrote down the rules, any number times zero is zero. He also said that zero divided by zero is zero, that one was wrong. Around 1200 BC Fibonacci brought India's numbers to Europe. Many people resisted, in Europe zero only became common in the 1600s. Today, every phone and every computer runs on ones and zeros. Follow for more stories like this."
+}
