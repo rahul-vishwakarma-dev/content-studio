@@ -17,7 +17,7 @@ for i in range(len(ep["lines"])):
     lines.append([{"t": k["t"], "f0": round((at + k["a"] - a) * FPS), "f1": round((at + k["b"] - a) * FPS)} for k in w]); at += b - a + GAP[i]
 F = int(np.ceil((at + TAIL) * FPS)); w = lambda l, i=0: max(0, lines[l][i]["f0"] - 1); end = lines[14][-1]["f1"]
 cuts = {"hook": 0, "clock": w(0, 3), "plates": w(0, 5), "big": w(0, 8), "baker": w(1), "cakes": w(1, 3), "mayor": w(2), "roast": w(2, 4), "empty": w(3), "fist": w(3, 6), "table": w(4) - 3, "close": w(4, 3), "whisper": w(5), "hide": w(5, 2),
-        "k1": w(6), "k2": w(6, 1), "k3": w(6, 2), "cookie": w(7), "walk": w(7, 6), "open": w(7, 8) + 6, "rise": w(8) - 4, "sorry": w(8, 3), "look": w(9), "brk": w(9, 5), "give": w(10), "joy": w(10, 4), "sit": w(11), "sad": w(11, 4), "alone": w(12), "wide": w(12, 5),
+        "k1": w(6), "k2": w(6, 1), "k3": w(6, 2), "cookie": w(7), "walk": w(7, 6), "open": w(7, 8) + 6, "rise": w(8) - 4, "sorry": w(8, 3) + 3, "look": w(9), "brk": w(9, 5), "give": w(10), "joy": w(10, 4), "sit": w(11), "sad": w(11, 4), "alone": w(12), "wide": w(12, 5),
         "party": w(13) - 8, "cook": w(13, 7), "taste": w(14), "town": end + 6, "offer": end + 32}
 knocks = [cuts["fist"] + 5, cuts["fist"] + 11, cuts["fist"] + 17, cuts["k1"] + 2, cuts["k2"] + 2, cuts["k3"] + 2]; snap = lines[9][7]["f0"] + 3; ill = lines[14][4]["f0"]
 json.dump({"frames": F, "lines": lines, "cuts": cuts, "knocks": knocks, "snap": snap, "ill": ill}, open(f"{P}/timeline.json", "w"), indent=1)
