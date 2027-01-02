@@ -29,7 +29,7 @@
   "2027-01": {
    "buffer": 3,
    "api": 2,
-   "telegram": 2
+   "telegram": 3
   }
  },
  "03_hanuman_bhookh": {
@@ -2775,7 +2775,8 @@
  },
  "n29_savitri": {
   "platforms": [
-   "instagram"
+   "instagram",
+   "telegram"
   ],
   "log": [
    {
@@ -2784,9 +2785,14 @@
     "at": "2027-01-02T03:30:00+00:00",
     "scheduled": true,
     "id": "6b375673392b2fb2d3914dbb"
+   },
+   {
+    "platform": "telegram",
+    "provider": "telegram",
+    "at": "2027-01-02T06:59:22.514124+00:00"
    }
   ],
-  "posted_at": "2027-01-02T03:30:00+00:00"
+  "posted_at": "2027-01-02T06:59:22.514124+00:00"
  },
  "vb_09_vikram_chup": {
   "platforms": [
