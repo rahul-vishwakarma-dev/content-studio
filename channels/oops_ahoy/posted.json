@@ -127,13 +127,15 @@
   "video": "n_uqmVZBc2o",
   "url": "https://www.youtube.com/shorts/n_uqmVZBc2o",
   "publish_at": "2027-01-01T19:00:00Z",
-  "at": "2026-12-29T22:46:13+00:00"
+  "at": "2026-12-29T22:46:13+00:00",
+  "checked": "public"
  },
  "hk_eclipse_battle": {
   "video": "CZmYFGRTFKA",
   "url": "https://www.youtube.com/shorts/CZmYFGRTFKA",
   "publish_at": "2027-01-02T01:00:00Z",
-  "at": "2026-12-30T08:00:05+00:00"
+  "at": "2026-12-30T08:00:05+00:00",
+  "checked": "public"
  },
  "hk_sunken_city": {
   "video": "4e1xcIKgzJw",
@@ -158,5 +160,17 @@
   "url": "https://www.youtube.com/shorts/lU1XEgjkbtU",
   "publish_at": "2027-01-04T01:00:00Z",
   "at": "2027-01-01T08:31:30+00:00"
+ },
+ "hk_dodecahedron": {
+  "video": "0uNpsD8RdlQ",
+  "url": "https://www.youtube.com/shorts/0uNpsD8RdlQ",
+  "publish_at": "2027-01-04T19:00:00Z",
+  "at": "2027-01-02T07:49:19+00:00"
+ },
+ "hk_kadesh": {
+  "video": "-NZWp5icBlM",
+  "url": "https://www.youtube.com/shorts/-NZWp5icBlM",
+  "publish_at": "2027-01-05T01:00:00Z",
+  "at": "2027-01-02T07:49:27+00:00"
  }
 }
